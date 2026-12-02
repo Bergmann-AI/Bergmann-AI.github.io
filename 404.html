@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seite nicht gefunden | Bergmann AI</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06070a">
+<!-- GitHub Pages und Cloudflare Pages zeigen diese Seite unter jeder falschen Adresse: darum alle Pfade ab der Wurzel. -->
+<link rel="icon" href="/logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(/fonts/InstrumentSerif-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url(/fonts/InstrumentSerif-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Work"; src: url(/fonts/WorkSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+/* dieselben Werte wie auf der Startseite: Nachtgrund, Elfenbein, Champagner */
+:root {
+  --bg: #06070a; --ink: #f3eee2; --muted: #bcb8ae; --accent: #d9c9a3; --action-ink: #0b0d12;
+  --hair: rgb(243 238 226 / .16);
+  --font-display: "Instrument Serif", Georgia, serif; --font-text: "Work", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); scrollbar-color: #3a3833 var(--bg); accent-color: var(--accent); }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font-text); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--action-ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; }
+.wrap { width: min(100% - 48px, 1280px); margin-inline: auto; }
+header { border-bottom: 1px solid var(--hair); }
+header .wrap { display: flex; align-items: center; min-height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font: 400 24px/1 var(--font-display); letter-spacing: -0.01em; }
+.brand img { width: 24px; height: 24px; }
+main { flex: 1; display: flex; align-items: center; padding-block: 96px; }
+h1 { max-width: 16ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 4.4vw + 24px, 88px); line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { display: block; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 48px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 2px; background: var(--ink); color: var(--action-ink); font-size: 16px; text-decoration: none; transition: transform .12s var(--ease-out), background-color .16s var(--ease-out); }
+.btn:active { transform: scale(.97); }
+.link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--accent); font-size: 16px; text-decoration: none; }
+.btn svg, .link svg { width: 12px; height: 12px; flex: none; transition: transform .16s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #fffaf0; }
+  .btn:hover svg, .link:hover svg { transform: translateX(3px); }
+  .link:hover { text-decoration: underline; text-underline-offset: 6px; }
+}
+footer { border-top: 1px solid var(--hair); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; min-height: 72px; padding-block: 12px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); }
+  main { padding-block: 64px; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.webp" alt="" width="24" height="24">Bergmann AI</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Diese Seite gibt es nicht. <em>Die Adresse ist falsch oder veraltet.</em></h1>
+    <div class="actions">
+      <a class="btn" href="/">Zur Startseite <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link" href="mailto:bergmannai2@gmail.com">E-Mail schreiben <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bergmann AI</span>
+    <a href="https://bergmann-ai-kundenassistent.vivid-moose-7317.chatgpt.site/impressum/" rel="noopener">Impressum</a>
+    <a href="https://bergmann-ai-kundenassistent.vivid-moose-7317.chatgpt.site/datenschutz/" rel="noopener">Datenschutz</a>
+  </div>
+</footer>
+</body>
+</html>
