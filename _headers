@@ -1,0 +1,19 @@
+# Cloudflare Pages: interne Notizen und Werkzeug-Ordner nicht in Suchmaschinen.
+# (Cloudflare veröffentlicht das Repo ohne Jekyll, darum greift _config.yml dort nicht.)
+# GitHub Pages veröffentlicht diese Datei nicht (Name beginnt mit _).
+/PRODUCT.md
+  X-Robots-Tag: noindex, nofollow
+/DESIGN.md
+  X-Robots-Tag: noindex, nofollow
+/CLAUDE.md
+  X-Robots-Tag: noindex, nofollow
+/*.md
+  X-Robots-Tag: noindex, nofollow
+/.claude/*
+  X-Robots-Tag: noindex, nofollow
+/.impeccable/*
+  X-Robots-Tag: noindex, nofollow
+/websites/_werkzeuge/*
+  X-Robots-Tag: noindex, nofollow
+/vorlagen/*
+  X-Robots-Tag: noindex

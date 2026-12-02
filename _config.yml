@@ -1,0 +1,17 @@
+# GitHub Pages (Jekyll): interne Notizen nicht als Seite veröffentlichen.
+# Ohne diese Liste macht GitHub Pages aus PRODUCT.md, DESIGN.md und CLAUDE.md
+# öffentliche Seiten (z. B. /PRODUCT.html), die auch Google finden kann.
+# Die Dateien bleiben im Repo und werden weiter von den Skills gelesen.
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - CLAUDE.md
+  - "*.md"
+  # Standardwerte von Jekyll, die mit einer eigenen Liste sonst wegfallen
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

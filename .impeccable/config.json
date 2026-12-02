@@ -152,6 +152,21 @@
         ],
         "createdAt": "2026-11-25T22:17:39.343Z",
         "reason": "Agent: Fehlalarm des Datei-Scans beim Lead-Satz im Einstieg (clamp() im font-Kurzwert, Zeilenhöhe 1,45 auch als eigene Eigenschaft gesetzt); die Scans der gerenderten Seite bei 1440 und 390 melden keine enge Zeilenhöhe"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-02T14:12:22.832Z",
+        "reason": "Inhaber: PRODUCT.md Brand Commitments (17.11.2026), Überschriften in Instrument Serif"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-02T14:12:22.844Z",
+        "reason": "Inhaber: PRODUCT.md Brand Commitments, zweite Satzhälfte kursiv; Prüfer-Meldung dazu ausdrücklich behalten"
       }
     ]
   }
