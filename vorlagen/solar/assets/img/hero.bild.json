@@ -1,0 +1,19 @@
+{
+ "name": "hero",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920,
+  2560,
+  2830
+ ],
+ "width": 2830,
+ "height": 1608,
+ "color": "#867f75",
+ "sizes": "(min-width: 1300px) 1240px, 96vw",
+ "source": "tmpxahbfd52.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

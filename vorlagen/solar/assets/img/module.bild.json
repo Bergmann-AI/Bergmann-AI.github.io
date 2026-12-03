@@ -10,7 +10,7 @@
  "width": 1749,
  "height": 968,
  "color": "#242730",
- "sizes": "(min-width: 1200px) 1060px, calc(100vw - 24px)",
- "source": "module.png (Blender-Render aus _werkzeuge/blender/produkte.py)",
+ "sizes": "(min-width: 1180px) 1100px, 90vw",
+ "source": "tmpopyt2wy6.png (Blender-Render, _werkzeuge/blender/produkte.py)",
  "profile": null
 }

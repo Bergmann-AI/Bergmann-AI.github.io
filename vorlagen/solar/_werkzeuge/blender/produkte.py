@@ -2,8 +2,10 @@
 
   python produkte.py <motiv> --out bild.png [--size 1600] [--samples 160] [--vorschau]
 
-Motive: haus (Hero: weißes Architekturmodell mit Solardach, Wärmepumpe und Wallbox), module (drei Solarmodule
-auf Schienen), waermepumpe, speicher, wallbox, luefter (Nahaufnahme der Wärmepumpe von vorn).
+Motive: hero (Hausmodell im Abendlicht für den dunklen Einstieg), haus (dasselbe Modell bei Tageslicht), module (drei
+Solarmodule auf Schienen), modul (Nahaufnahme einer Modulecke), waermepumpe, luefter2 (Wärmepumpe nah von schräg vorn),
+speicher, speicherwahl --module 2|3|4 (gleiche Kamera, für die Größenwahl), wallbox, tag --stunden 6.5,8,… (Bildfolge
+des Hauses von morgens bis nachts für die Scroll-Szene, Dateien <out>-00.png, -01.png …).
 
 Alle Geräte sind eigene, frei erfundene Entwürfe ohne Herstellerzeichen. Jedes Bild entsteht mit transparentem
 Hintergrund; der weiche Schatten liegt im Alphakanal, damit das Bild auf jeder hellen Kachelfarbe steht.
@@ -411,6 +413,7 @@ def common_mats():
         'schwarz': material('Schwarz', SCHWARZ, 0.5),
         'glasschwarz': material('Glas schwarz', srgb('#07080a'), 0.06, coat=1.0, coat_rough=0.01),
         'fenster': material('Fenster', srgb('#20262c'), 0.08, coat=0.6, coat_rough=0.04, spec=0.25),
+        'autoglas': material('Autoglas', srgb('#20262c'), 0.08, coat=0.6, coat_rough=0.04, spec=0.25),
         'rahmen': material('Rahmen', srgb('#141517'), 0.32, metal=0.85),
         'alu': material('Alu', ALU, 0.28, metal=1.0),
         'gummi': noisy_rough(material('Gummi', srgb('#17181a'), 0.55), 0.55, 0.1, 300),
@@ -597,7 +600,7 @@ def auto(M, loc, rot=0.0):
     root = empty('Auto', loc, (0, 0, rot))
     m = M['modell']
     parts = [rbox('auto-unten', (4.3, 1.82, 0.72), 0.26, m, (0, 0, 0.62), seg=8),
-             rbox('auto-kabine', (2.5, 1.62, 0.62), 0.28, M['fenster'], (-0.15, 0, 1.18), seg=8),
+             rbox('auto-kabine', (2.5, 1.62, 0.62), 0.28, M['autoglas'], (-0.15, 0, 1.18), seg=8),
              rbox('auto-dach', (2.2, 1.5, 0.12), 0.06, m, (-0.15, 0, 1.47), seg=6)]
     for x in (-1.35, 1.35):
         for y in (-0.86, 0.86):
@@ -695,8 +698,210 @@ def szene_haus(a, M):
     camera((23.0, -43.0, 21.0), (2.0, 0.6, 2.5), lens=60)
 
 
+def szene_wallbox2(a, M):
+    """Wallbox von links vorn, etwas näher: Lichtring, Glasfront und Kabelbogen, Licht von oben links."""
+    sc = studio(round(a.size * 0.8), a.size, a.samples, a.vorschau)
+    wallbox(M, loc=(0, -0.055, 1.25), rot=0.0)
+    wall(y=0.0)
+    softbox('Key', (-1.8, -1.6, 2.6), (0, 0, 1.15), 1.2, 1.2, 360)
+    # Aufhellung weit seitlich, damit sie sich nicht als helle Fläche in der Glasfront spiegelt
+    softbox('Fill', (2.4, -0.7, 1.15), (0, 0, 1.0), 1.4, 1.4, 150, shadow=False)
+    softbox('Streif', (-0.6, -0.9, 2.9), (0, 0, 1.2), 0.3, 1.4, 90, shadow=False)
+    camera((-0.95, -2.35, 1.42), (0.08, 0, 0.98), lens=78)
+
+
+def szene_speicherwahl(a, M):
+    """Speicher mit 2, 3 oder 4 Modulen, immer gleiche Kamera: Beim Umschalten auf der Seite wächst er sichtbar."""
+    sc = studio(round(a.size * 0.8), a.size, a.samples, a.vorschau)
+    speicher(M, rot=math.radians(-30), modules=a.module)
+    floor(size=8)
+    softbox('Oben', (-0.3, -0.5, 3.6), (0, 0, 0), 2.0, 2.0, 520)
+    softbox('Key', (-2.4, -2.8, 2.8), (0, 0, 0.7), 2.0, 2.0, 560, shadow=False)
+    softbox('Fill', (2.8, -1.8, 1.4), (0, 0, 0.7), 1.6, 2.4, 200, shadow=False)
+    softbox('Kante', (0.8, 2.6, 2.4), (0, 0, 0.8), 1.4, 2.0, 420, shadow=False)
+    camera((-1.6, -5.4, 1.75), (0.0, 0, 0.74), lens=88)
+
+
+def szene_modul(a, M):
+    """Nahaufnahme einer Modulecke: Rahmen, Glas mit weichem Lichtverlauf, Zellen."""
+    sc = studio(a.size, round(a.size * 0.5625), a.samples, a.vorschau)
+    tilt = math.radians(28)
+    root = empty('Feld', (0, 0, 0), (0, 0, math.radians(-18)))
+    parent([pv_module('m0', mats=M, loc=(0, 0, 0.3), rot=(tilt, 0, 0)),
+            pv_module('m1', mats=M, loc=(1.154, 0, 0.3), rot=(tilt, 0, 0))], root)
+    nur_licht(softbox('Oben', (0.0, -0.5, 4.0), (0, 0, 0), 3.0, 3.0, 700))
+    nur_licht(softbox('Key', (-2.6, -2.6, 2.4), (0, 0, 0.3), 2.0, 2.0, 420, shadow=False))
+    ziel = Vector((-0.42, -0.28, 0.06))
+    cam = camera((-1.75, -1.85, 0.42), ziel, lens=42)
+    n = Vector((0, -math.sin(tilt), math.cos(tilt)))
+    n.rotate(root.rotation_euler)
+    v = (ziel - cam.location).normalized()
+    r = v - 2 * v.dot(n) * n
+    reflexkarte('Verlauf', ziel + r * 5.0, -r, 8.0, 5.0, strength=2.4)
+    sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.3
+
+
+def szene_luefter2(a, M):
+    """Wärmepumpe nah von schräg vorn: Lamellen, Ansauggitter an der Seite, Deckel."""
+    sc = studio(a.size, round(a.size * 0.75), a.samples, a.vorschau)
+    waermepumpe(M, rot=math.radians(-34))
+    floor(size=8)
+    softbox('Oben', (-0.4, -0.6, 3.6), (0, 0, 0), 2.6, 2.0, 480)
+    softbox('Key', (-2.6, -2.4, 2.2), (0, 0, 0.5), 2.0, 1.6, 560, shadow=False)
+    softbox('Kante', (1.4, 2.6, 2.4), (0, 0, 0.6), 2.0, 1.0, 420, shadow=False)
+    camera((-1.45, -2.55, 1.25), (-0.12, -0.05, 0.52), lens=62)
+
+
+def szene_hero(a, M):
+    """Hausmodell im warmen, tiefen Abendlicht für den dunklen Einstieg (Hintergrund durchsichtig)."""
+    sc = studio(a.size, round(a.size * 0.5625), a.samples, a.vorschau)
+    sc.view_settings.exposure = -0.2
+    sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.16
+    haus(M)
+    floor(z=-0.45, size=34)
+    sun = bpy.data.lights.new('Sonne', 'SUN')
+    sun.energy = 5.0
+    sun.angle = math.radians(2)
+    sun.color = (1.0, 0.74, 0.48)
+    so = link(bpy.data.objects.new('Sonne', sun))
+    so.location = (-30.0, -16.0, 9.0)
+    aim(so, (0, 0, 0))
+    softbox('Himmel', (-10, -24, 20), (2, 0, 3), 16, 10, 2400, shadow=False)
+    li = softbox('Kante', (18, 22, 12), (2, 0, 3), 12, 10, 7000, shadow=False)
+    li.data.color = (0.75, 0.85, 1.0)
+    camera((20.5, -38.0, 15.5), (2.2, 0.8, 2.6), lens=60)
+
+
+def mix(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def schritt(e0, e1, x):
+    t = min(1.0, max(0.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+# Himmel über den Tag: (Stunde, Horizont, Zenit) in linearen Farben
+HIMMEL = [(6.0, (0.95, 0.62, 0.48), (0.30, 0.38, 0.62)), (8.0, (0.95, 0.85, 0.75), (0.45, 0.62, 0.88)),
+          (12.0, (0.80, 0.90, 0.98), (0.36, 0.60, 0.95)), (17.0, (0.92, 0.88, 0.80), (0.40, 0.58, 0.88)),
+          (19.0, (1.00, 0.52, 0.26), (0.24, 0.32, 0.60)), (20.0, (0.40, 0.22, 0.20), (0.06, 0.09, 0.22)),
+          (21.0, (0.04, 0.06, 0.12), (0.012, 0.018, 0.05)), (23.0, (0.03, 0.045, 0.09), (0.01, 0.014, 0.04))]
+
+
+def himmel(h):
+    for (h0, a0, z0), (h1, a1, z1) in zip(HIMMEL, HIMMEL[1:]):
+        if h <= h1:
+            t = max(0.0, (h - h0) / (h1 - h0))
+            return mix(a0, a1, t), mix(z0, z1, t)
+    return HIMMEL[-1][1], HIMMEL[-1][2]
+
+
+def hohlkehle(name, mat, r=7.0, breite=80.0, tiefe=60.0, hoehe=40.0):
+    """Studio-Hohlkehle: Boden geht in einer Rundung in die Rückwand über (lokal: Wand bei +y)."""
+    bm = bmesh.new()
+    prof = [(-tiefe, 0.0), (0.0, 0.0)] + [(r * math.sin(math.pi / 2 * i / 24), r * (1 - math.cos(math.pi / 2 * i / 24))) for i in range(1, 25)] + [(r, hoehe)]
+    L = [bm.verts.new((-breite / 2, y, z)) for y, z in prof]
+    R = [bm.verts.new((breite / 2, y, z)) for y, z in prof]
+    for i in range(len(prof) - 1):
+        bm.faces.new((L[i], R[i], R[i + 1], L[i + 1]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = link(bpy.data.objects.new(name, me))
+    smooth(ob)
+    ob.data.materials.append(mat)
+    return ob
+
+
+def szene_tag(a, M):
+    """Bildfolge für die Scroll-Szene (16:9, Haus rechts der Mitte): dasselbe Hausmodell von 6:30 bis 22 Uhr. Sonne wandert von Ost über Süd nach West,
+    nach Sonnenuntergang leuchten die Fenster, Licht an der Haustür und im Carport. Hintergrund: Hohlkehle in Himmelsfarbe."""
+    sc = studio(a.size, round(a.size * 9 / 16), a.samples, a.vorschau)   # 16:9, füllt die Bühne über die ganze Breite
+    sc.render.film_transparent = False
+    haus(M)
+    # Hintergrund-Material: unten Boden (wird vom Licht beleuchtet), oben Himmelsverlauf als Leuchten
+    m = bpy.data.materials.new('Himmel')
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (0.62, 0.62, 0.60, 1)
+    p.inputs['Roughness'].default_value = 1.0
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    hoch = nt.nodes.new('ShaderNodeMapRange')
+    hoch.inputs['From Min'].default_value = 0.8
+    hoch.inputs['From Max'].default_value = 18.0
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[1].position = 1.0
+    maske = nt.nodes.new('ShaderNodeMapRange')
+    maske.inputs['From Min'].default_value = 0.3
+    maske.inputs['From Max'].default_value = 3.0
+    staerke = nt.nodes.new('ShaderNodeMath')
+    staerke.operation = 'MULTIPLY'
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
+    nt.links.new(sep.outputs['Z'], hoch.inputs['Value'])
+    nt.links.new(hoch.outputs['Result'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], p.inputs['Emission Color'])
+    nt.links.new(sep.outputs['Z'], maske.inputs['Value'])
+    nt.links.new(maske.outputs['Result'], staerke.inputs[0])
+    nt.links.new(staerke.outputs['Value'], p.inputs['Emission Strength'])
+    kehle = hohlkehle('Kehle', m)
+    blick = Vector((2.0 - 23.0, 0.6 + 43.0, 0)).normalized()
+    kehle.rotation_euler = (0, 0, math.atan2(-blick.x, blick.y))
+    kehle.location = Vector((2.0, 0.6, -0.45)) + blick * 16.0
+    sun = bpy.data.lights.new('Sonne', 'SUN')
+    sun.angle = math.radians(2.5)
+    so = link(bpy.data.objects.new('Sonne', sun))
+    tuer = bpy.data.lights.new('Tür', 'POINT')
+    tuer.color = (1.0, 0.72, 0.42)
+    tuer.shadow_soft_size = 0.2
+    to = link(bpy.data.objects.new('Tür', tuer))
+    to.location = (-0.6, -8.2 / 2 - 0.7, 2.6)
+    carport = bpy.data.lights.new('Carport', 'POINT')
+    carport.color = (1.0, 0.75, 0.48)
+    carport.shadow_soft_size = 0.3
+    co = link(bpy.data.objects.new('Carport', carport))
+    co.location = (10.0 / 2 + 2.0, -0.4, 2.45)
+    fill = softbox('Himmel', (-10, -24, 20), (2, 0, 3), 16, 10, 12000, shadow=False)
+    # Haus rechts der Mitte (Objektivverschiebung, Perspektive bleibt gleich): links ist Platz für die Texte der Seite
+    camera((23.0, -43.0, 21.0), (2.0, 0.6, 2.6), lens=47, shift=(-0.15, 0.02))
+    fenster = M['fenster'].node_tree.nodes['Principled BSDF']
+    fenster.inputs['Emission Color'].default_value = (1.0, 0.70, 0.40, 1)
+    welt = sc.world.node_tree.nodes['Background']
+    stunden = [float(x) for x in a.stunden.split(',')]
+    base, ext = os.path.splitext(os.path.abspath(a.out))
+    for i, h in enumerate(stunden):
+        e = 55.0 * math.sin(math.pi * (h - 6.5) / 13.0) if 6.5 <= h <= 19.5 else -10.0
+        az = math.radians(90.0 + 180.0 * (h - 6.5) / 13.0)
+        el = math.radians(max(e, 1.0))
+        richt = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+        richt = Vector((richt.x, -richt.y, richt.z))      # Süden liegt bei -y (vordere Dachfläche)
+        so.location = Vector((2.0, 0.6, 0.0)) + richt * 40.0
+        aim(so, (2.0, 0.6, 0.0))
+        tag = schritt(-2.0, 14.0, e)
+        warm = 1.0 - schritt(6.0, 30.0, e)
+        sun.energy = 4.4 * schritt(-1.0, 12.0, e)
+        sun.color = mix((1.0, 0.97, 0.93), (1.0, 0.62, 0.36), warm)
+        nacht = schritt(19.2, 20.6, h)
+        fenster.inputs['Emission Strength'].default_value = 5.5 * nacht
+        tuer.energy = 90.0 * nacht
+        carport.energy = 140.0 * nacht
+        fill.data.energy = 12000.0 * tag + 600.0
+        hz, ze = himmel(h)
+        ramp.color_ramp.elements[0].color = (*hz, 1)
+        ramp.color_ramp.elements[1].color = (*ze, 1)
+        staerke.inputs[1].default_value = 1.0
+        welt.inputs['Strength'].default_value = 0.10 + 0.32 * tag
+        sc.view_settings.exposure = -0.35 + 0.75 * nacht
+        sc.render.filepath = f'{base}-{i:02d}{ext}'
+        bpy.ops.render.render(write_still=True)
+        print('gespeichert', sc.render.filepath, h, flush=True)
+
+
 SZENEN = {'waermepumpe': szene_waermepumpe, 'luefter': szene_luefter, 'speicher': szene_speicher,
-          'wallbox': szene_wallbox, 'module': szene_module, 'haus': szene_haus}
+          'wallbox': szene_wallbox, 'module': szene_module, 'haus': szene_haus, 'hero': szene_hero,
+          'speicherwahl': szene_speicherwahl, 'wallbox2': szene_wallbox2, 'modul': szene_modul, 'luefter2': szene_luefter2, 'tag': szene_tag}
 
 
 def main():
@@ -707,6 +912,9 @@ def main():
     ap.add_argument('--size', type=int, default=1600)
     ap.add_argument('--samples', type=int, default=160)
     ap.add_argument('--vorschau', action='store_true')
+    ap.add_argument('--module', type=int, default=3, help='speicherwahl: Zahl der Akkumodule (2, 3 oder 4)')
+    ap.add_argument('--stunden', default='6.5,8,10,12,14,16,17.5,18.5,19.25,20,20.75,21.5',
+                    help='tag: Uhrzeiten der Bilder (Dezimalstunden), je Bild <out>-NN.png')
     a = ap.parse_args(argv)
 
     class Materialien(dict):
@@ -717,6 +925,8 @@ def main():
             return dict.__getitem__(self, k)
 
     SZENEN[a.motiv](a, Materialien())
+    if a.motiv == 'tag':          # rendert seine Bildfolge selbst
+        return
     sc = bpy.context.scene
     sc.render.filepath = os.path.abspath(a.out)
     bpy.ops.render.render(write_still=True)

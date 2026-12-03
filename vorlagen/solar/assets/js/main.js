@@ -1,9 +1,10 @@
-/* Vorlage „Solar“: Menü am Handy, Interesse aus den Kacheln ins Formular übernehmen, Anfrage als fertige E-Mail. */
+/* Vorlage „Solar“: Menü, Highlights zum Blättern, Tag-Szene beim Scrollen, Speicher-Wähler, Anfrage als fertige E-Mail. */
 (function () {
   'use strict';
   var EMPFAENGER = 'anfrage@example.com';   // Für den Kunden: echte Adresse eintragen (oder Formular an den eigenen Dienst senden)
+  var reduziert = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Menü (unter 1000px)
+  // ---------------------------------------------------------------- Menü (unter 1060px)
   var knopf = document.querySelector('.nav__menu');
   var menu = document.getElementById('menu');
   function setMenu(offen) {
@@ -16,10 +17,155 @@
     knopf.addEventListener('click', function () { setMenu(knopf.getAttribute('aria-expanded') !== 'true'); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && knopf.getAttribute('aria-expanded') === 'true') { setMenu(false); knopf.focus(); } });
-    window.matchMedia('(min-width: 1000px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+    window.matchMedia('(min-width: 1060px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
-  // Interesse aus Kachel-Knöpfen vormerken
+  // ---------------------------------------------------------------- Highlights: Pfeilknöpfe und Pfeiltasten
+  var leiste = document.querySelector('.leiste');
+  if (leiste) {
+    var zurueck = document.querySelector('[data-leiste="-1"]');
+    var vor = document.querySelector('[data-leiste="1"]');
+    var schritt = function () { var k = leiste.querySelector('.hl'); return k ? k.getBoundingClientRect().width + 20 : 400; };
+    var blaettern = function (r) { leiste.scrollBy({ left: r * schritt(), behavior: reduziert ? 'auto' : 'smooth' }); };
+    var stand = function () {
+      zurueck.disabled = leiste.scrollLeft < 8;
+      vor.disabled = leiste.scrollLeft > leiste.scrollWidth - leiste.clientWidth - 8;
+    };
+    zurueck.addEventListener('click', function () { blaettern(-1); });
+    vor.addEventListener('click', function () { blaettern(1); });
+    leiste.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); blaettern(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); blaettern(-1); }
+    });
+    leiste.addEventListener('scroll', function () { requestAnimationFrame(stand); }, { passive: true });
+    window.addEventListener('resize', stand);
+    stand();
+  }
+
+  // ---------------------------------------------------------------- Ein Tag am Haus: Bildfolge folgt dem Scrollen
+  // Jede Karte hat eine Uhrzeit (data-stunde). Liegt ihre Mitte auf der Leselinie, zeigt die Bühne genau diese Uhrzeit;
+  // dazwischen wird gleichmäßig weitergezählt und zwischen zwei Nachbarbildern überblendet.
+  var tag = document.getElementById('tag');
+  var fenster = document.querySelector('[data-tag]');
+  if (tag && fenster) {
+    // Uhrzeiten und Breiten der Bilder (müssen zu _werkzeuge/blender/alle.sh und bilder_einsetzen.py passen)
+    var STUNDEN = [6.5, 7.5, 8.5, 10, 11.5, 13, 14.5, 16, 17, 18, 18.75, 19.25, 19.75, 20.25, 20.75, 21.5];
+    var BREITEN = [960, 1600, 2560];
+    var buehne = tag.querySelector('.tag__buehne');
+    var uhr = tag.querySelector('[data-uhr]');
+    var schritte = Array.prototype.slice.call(tag.querySelectorAll('.tag__schritte li'));
+    // Das Mittagsbild im HTML ist nur für Besucher ohne JavaScript: hier entfernen (spart den Download),
+    // seine Beschreibung übernimmt die Bühne. Die zwei Ebenen zum Überblenden sind reine Darstellung.
+    var ersatz = fenster.querySelector('picture');
+    if (ersatz) {
+      fenster.setAttribute('role', 'img');
+      fenster.setAttribute('aria-label', ersatz.querySelector('img').alt);
+      ersatz.parentNode.removeChild(ersatz);
+    }
+    var a = document.createElement('img'), b = document.createElement('img');
+    a.alt = ''; b.alt = ''; a.decoding = 'async'; b.decoding = 'async';
+    a.style.opacity = '0'; b.style.opacity = '0';
+    fenster.appendChild(a); fenster.appendChild(b);
+    var bilder = [], geladen = [], format = 'webp', gestartet = false;
+    var probe = new Image();
+    probe.onload = function () { format = 'avif'; };
+    probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A=';
+    function breite() {
+      // Das Bild füllt die Bühne (cover, 16:9): sichtbare Breite = größere von Bühnenbreite und Bühnenhöhe mal 16/9
+      var r = buehne.getBoundingClientRect();
+      var noetig = Math.max(r.width, r.height * 16 / 9) * Math.min(window.devicePixelRatio || 1, 2);
+      var sparen = navigator.connection && navigator.connection.saveData;
+      if (sparen) return BREITEN[0];
+      for (var i = 0; i < BREITEN.length; i++) if (BREITEN[i] >= noetig * 0.85) return BREITEN[i];
+      return BREITEN[BREITEN.length - 1];
+    }
+    function laden() {
+      if (gestartet) return;
+      gestartet = true;
+      var w = breite();
+      STUNDEN.forEach(function (_, i) {
+        var im = new Image();
+        im.decoding = 'async';
+        im.onload = function () { geladen[i] = true; if (!laufend) zeichnen(); };
+        im.src = 'assets/img/tag/tag-' + (i < 10 ? '0' : '') + i + '-' + w + '.' + format;
+        bilder[i] = im;
+      });
+    }
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) setTimeout(laden, 60); }, { rootMargin: '150% 0px' }).observe(tag);
+
+    // Position der Kartenmitten im Dokument und Leselinie; neu messen, wenn sich die Seite ändert (nicht beim Scrollen)
+    var marken = [], linie = 0, laufend = false;
+    function messen() {
+      var y = window.scrollY, h = window.innerHeight;
+      marken = schritte.map(function (li) {
+        var r = (li.firstElementChild || li).getBoundingClientRect();
+        return { y: r.top + y + r.height / 2, h: parseFloat(li.getAttribute('data-stunde')) };
+      });
+      var rb = buehne.getBoundingClientRect(), oben = parseFloat(getComputedStyle(buehne).top) || 0;
+      // Großer Bildschirm: Karten laufen über das Bild, Leselinie bei 60 %. Schmal: Karten laufen unter dem Bild durch.
+      linie = window.matchMedia('(max-width: 899px)').matches ? oben + rb.height + (h - oben - rb.height) * 0.4 : h * 0.6;
+    }
+    function stunde() {
+      var m = window.scrollY + linie, n = marken.length;
+      if (!n) return STUNDEN[5];
+      if (m <= marken[0].y) return marken[0].h;
+      for (var k = 0; k < n - 1; k++) {
+        if (m < marken[k + 1].y) return marken[k].h + (m - marken[k].y) / (marken[k + 1].y - marken[k].y) * (marken[k + 1].h - marken[k].h);
+      }
+      return marken[n - 1].h;
+    }
+    function zeit(h) { var s = Math.floor(h), m = Math.round((h - s) * 60 / 15) * 15; if (m === 60) { s++; m = 0; } return s + ':' + (m < 10 ? '0' : '') + m; }
+    function zeichnen() {
+      laufend = false;
+      var h = stunde();
+      var i = 0;
+      while (i < STUNDEN.length - 2 && h > STUNDEN[i + 1]) i++;
+      var t = Math.min(1, Math.max(0, (h - STUNDEN[i]) / (STUNDEN[i + 1] - STUNDEN[i])));
+      // Ebene a zeigt die geraden Bilder, b (liegt oben) die ungeraden. So bekommt beim Weiterzählen nur die Ebene
+      // ein neues Bild, die gerade nicht zu sehen ist, und nichts flackert. Deckkraft von b = Anteil ihres Bildes.
+      if (geladen[i] && geladen[i + 1]) {
+        var gerade = i % 2 === 0, ia = gerade ? i : i + 1, ib = gerade ? i + 1 : i;
+        if (a.getAttribute('data-i') !== String(ia)) { a.src = bilder[ia].src; a.setAttribute('data-i', ia); }
+        if (b.getAttribute('data-i') !== String(ib)) { b.src = bilder[ib].src; b.setAttribute('data-i', ib); }
+        a.style.opacity = '1';
+        b.style.opacity = String(gerade ? t : 1 - t);
+      }
+      uhr.textContent = zeit(h);
+      var m = window.scrollY + linie, jetzt = 0, best = Infinity;
+      marken.forEach(function (mk, k) { var d = Math.abs(m - mk.y); if (d < best) { best = d; jetzt = k; } });
+      schritte.forEach(function (li, k) { li.classList.toggle('jetzt', k === jetzt); });
+    }
+    function neu() { messen(); zeichnen(); }
+    window.addEventListener('scroll', function () { if (!laufend) { laufend = true; requestAnimationFrame(zeichnen); } }, { passive: true });
+    window.addEventListener('resize', function () { requestAnimationFrame(neu); });
+    window.addEventListener('load', neu);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(neu);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { requestAnimationFrame(neu); }).observe(document.body);
+    neu();
+  }
+
+  // ---------------------------------------------------------------- Speicher-Wähler: Bild wechselt mit der Größe
+  var wahl = document.querySelector('.wahl');
+  if (wahl) {
+    var knoepfe = Array.prototype.slice.call(wahl.querySelectorAll('button'));
+    var setze = function (btn, fokus) {
+      knoepfe.forEach(function (k) { var an = k === btn; k.setAttribute('aria-checked', String(an)); k.tabIndex = an ? 0 : -1; });
+      document.querySelectorAll('.speicherbild picture').forEach(function (p) {
+        p.classList.toggle('aktiv', p.dataset.motiv === 'speicher-' + btn.dataset.module);
+      });
+      if (fokus) btn.focus();
+    };
+    knoepfe.forEach(function (k, i) {
+      k.addEventListener('click', function () { setze(k); });
+      k.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (n) { e.preventDefault(); setze(knoepfe[(i + n + knoepfe.length) % knoepfe.length], true); }
+      });
+    });
+    setze(wahl.querySelector('[aria-checked="true"]') || knoepfe[0]);
+  }
+
+  // ---------------------------------------------------------------- Interesse aus den Knöpfen vormerken
   var form = document.getElementById('form');
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-interesse]');
@@ -28,7 +174,7 @@
     if (box) box.checked = true;
   });
 
-  // Anfrage: prüfen, dann E-Mail mit allen Angaben öffnen
+  // ---------------------------------------------------------------- Anfrage: prüfen, dann E-Mail mit allen Angaben öffnen
   if (!form) return;
   var status = form.querySelector('.form__status');
   function pruefe(feld) {
@@ -44,20 +190,12 @@
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var felder = Array.prototype.slice.call(form.querySelectorAll('[data-pflicht]'));
-    var falsch = felder.filter(function (f) { return !pruefe(f); });
+    var falsch = Array.prototype.filter.call(form.querySelectorAll('[data-pflicht]'), function (f) { return !pruefe(f); });
     if (falsch.length) { falsch[0].querySelector('input').focus(); return; }
     var d = new FormData(form);
     var themen = d.getAll('interesse');
-    var zeilen = [
-      'Name: ' + d.get('name'),
-      'Ort: ' + (d.get('ort') || '-'),
-      'E-Mail: ' + d.get('email'),
-      'Telefon: ' + (d.get('telefon') || '-'),
-      'Interesse: ' + (themen.length ? themen.join(', ') : '-'),
-      '',
-      d.get('nachricht') || ''
-    ];
+    var zeilen = ['Name: ' + d.get('name'), 'Ort: ' + (d.get('ort') || '-'), 'E-Mail: ' + d.get('email'),
+      'Telefon: ' + (d.get('telefon') || '-'), 'Interesse: ' + (themen.length ? themen.join(', ') : '-'), '', d.get('nachricht') || ''];
     var betreff = 'Beratung anfragen' + (themen.length ? ': ' + themen.join(', ') : '');
     window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(zeilen.join('\n'));
     status.classList.add('an');

@@ -1,11 +1,13 @@
-"""Macht aus den Rohbildern (Blender, mit Transparenz) die Web-Bilder und setzt die <picture>-Bausteine in index.html ein.
+"""Macht aus den Rohbildern (Blender) die Web-Bilder und setzt die <picture>-Bausteine in index.html ein.
 
   python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner-mit-rohbildern> [motiv ...]
 
-Braucht das Skript bilder.py aus dem Skill website-bilder (Pfad in BILDER_PY oder als Standardpfad unten).
+Der Ordner enthält die Ausgaben von _werkzeuge/blender/alle.sh (hero.png, haus.png, module.png, modul.png, speicher.png,
+speicher-2/3/4.png, wallbox.png, waermepumpe.png, luefter2.png, tag-00.png … tag-15.png).
+Braucht das Skript bilder.py aus dem Skill website-bilder (Pfad in BILDER_PY oder Standardpfad unten).
 Ersetzt <!--BILD:motiv--> oder einen vorhandenen <picture data-motiv="motiv"> … </picture>.
 """
-import os, re, subprocess, sys, tempfile
+import os, re, subprocess, sys, tempfile, glob
 import numpy as np
 from PIL import Image
 
@@ -14,76 +16,146 @@ SEITE = os.path.normpath(os.path.join(HIER, '..', 'index.html'))
 ZIEL = os.path.normpath(os.path.join(HIER, '..', 'assets', 'img'))
 BILDER_PY = os.environ.get('BILDER_PY', '/root/.claude/skills/synced/bbae8216-bf62-4369-94b0-3fe1d49e4a8b_47343722-5ce0-4527-9a6e-b3dc989cfea3/website-bilder/scripts/bilder.py')
 
+HL = '(min-width: 980px) 760px, 84vw'
 MOTIVE = {
-    'haus': dict(slot='hero', max='2560', sizes='(min-width: 1360px) 1240px, calc(100vw - 24px)',
-                 alt='Weißes Hausmodell mit schwarzen Solarmodulen auf dem Dach, einer Wärmepumpe vor der Hauswand und einer Wallbox im Carport'),
-    'module': dict(slot='breit', max='2400', sizes='(min-width: 1200px) 1060px, calc(100vw - 24px)',
-                   alt='Drei vollschwarze Solarmodule auf Montageschienen'),
-    'speicher': dict(slot='halb', max='1440', sizes='(min-width: 834px) 44vw, calc(100vw - 48px)',
-                     alt='Weißer Stromspeicher aus drei gestapelten Modulen mit dunkler Glasfront'),
-    'wallbox': dict(slot='halb', max='1440', sizes='(min-width: 834px) 44vw, calc(100vw - 48px)',
+    'hero': dict(datei='hero.png', slot='hero', max='2880', prio=True, sizes='(min-width: 1300px) 1240px, 96vw',
+                 alt='Weißes Hausmodell im Abendlicht mit schwarzen Solarmodulen auf dem Dach, Wärmepumpe vor der Hauswand und Wallbox im Carport'),
+    'modul': dict(datei='modul.png', slot='breit', max='2400', sizes='(min-width: 980px) 1100px, 960px', rand=0.0, leiste=True,
+                  alt='Nahaufnahme vollschwarzer Solarmodule mit schwarzem Rahmen'),
+    'speicher-hl': dict(datei='speicher.png', slot='halb', max='1440', sizes=HL, leiste=True,
+                        alt='Weißer Stromspeicher aus drei gestapelten Modulen mit dunkler Glasfront'),
+    'wallbox': dict(datei='wallbox.png', slot='halb', max='1440', sizes=HL, leiste=True,
                     alt='Weiße Wallbox mit dunkler Glasfront, Lichtring und Ladekabel an der Wand'),
-    'waermepumpe': dict(slot='breit', max='2000', sizes='(min-width: 1200px) 900px, calc(100vw - 24px)',
+    'luefter2': dict(datei='luefter2.png', slot='halb', max='1440', sizes=HL, leiste=True,
+                     alt='Wärmepumpe für außen, schräg von vorn, mit dunklen Lamellen und seitlichem Luftgitter'),
+    'module': dict(datei='module.png', slot='breit', max='2400', sizes='(min-width: 1110px) 1000px, 90vw',
+                   alt='Drei vollschwarze Solarmodule auf Montageschienen'),
+    'wallbox-gross': dict(datei='wallbox2.png', slot='halb', max='1440', sizes='(min-width: 900px) 46vw, 90vw',
+                          alt='Weiße Wallbox an der Wand, das Ladekabel hängt in einem Bogen zum Stecker im Halter'),
+    'waermepumpe': dict(datei='waermepumpe.png', slot='breit', max='2400', sizes='(min-width: 860px) 780px, 90vw',
                         alt='Weiße Wärmepumpe für außen mit dunklen Lamellen an der Vorderseite'),
+    'haus': dict(datei='haus.png', slot='halb', max='1440', sizes='(min-width: 960px) 40vw, 90vw',
+                 alt='Weißes Hausmodell bei Tageslicht mit Solardach, Wärmepumpe und Wallbox'),
 }
+GRUPPE = {   # gleicher Ausschnitt für alle, damit der Speicher beim Umschalten sichtbar wächst
+    'speicher-2': dict(datei='speicher-2.png', alt='Stromspeicher mit zwei Akkumodulen, etwa 5 kWh'),
+    'speicher-3': dict(datei='speicher-3.png', alt='Stromspeicher mit drei Akkumodulen, etwa 7,5 kWh'),
+    'speicher-4': dict(datei='speicher-4.png', alt='Stromspeicher mit vier Akkumodulen, etwa 10 kWh'),
+}
+TAG_BREITEN = (960, 1600, 2560)   # gleiche Liste wie BREITEN in assets/js/main.js
+TAG_QUALI = {960: 60, 1600: 56, 2560: 50}   # AVIF; große Bilder vertragen weniger Qualität
+TAG_FALLBACK = 5     # 13 Uhr: Bild ohne JavaScript
 
 
-def zuschneiden(src, rand=0.035, schwelle=14, kern=48):
-    """Feinen Schleier aus dem Schattenfänger entfernen (Alpha unter der Schwelle wird 0, darüber weich
-    neu verteilt), dann den durchsichtigen Rand abschneiden und gleichmäßig etwas Luft lassen."""
-    im = Image.open(src)
-    im = im.convert('RGBA') if im.mode != 'RGBA' else im
-    px = np.asarray(im).copy()
+def entschleiern(im, schwelle=14):
+    """Feinen Schleier aus dem Schattenfänger entfernen (Alpha unter der Schwelle wird 0, darüber weich neu verteilt)."""
+    px = np.asarray(im.convert('RGBA')).copy()
     al = px[..., 3].astype(np.float32)
-    al = np.clip((al - schwelle) / (255.0 - schwelle), 0, 1) * 255
-    px[..., 3] = np.round(al).astype(np.uint8)
-    im = Image.fromarray(px, 'RGBA')
-    a = px[..., 3]
-    # Rahmen nach Gerät und Kernschatten (Alpha über `kern`), der weiche Rest des Schattens läuft zum Rand hin aus
+    px[..., 3] = np.round(np.clip((al - schwelle) / (255.0 - schwelle), 0, 1) * 255).astype(np.uint8)
+    return Image.fromarray(px, 'RGBA')
+
+
+def rahmen(im, kern=48, rand=0.035):
+    a = np.asarray(im)[..., 3]
     ys, xs = np.where(a > kern)
     x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
     m = int(round(max(x1 - x0, y1 - y0) * rand))
-    x0, y0 = max(0, x0 - m), max(0, y0 - m)
-    x1, y1 = min(im.width, x1 + m), min(im.height, y1 + m)
-    out = im.crop((x0, y0, x1, y1))
-    o = np.asarray(out).copy()
+    return max(0, x0 - m), max(0, y0 - m), min(im.width, x1 + m), min(im.height, y1 + m)
+
+
+def ausblenden(im):
+    """Weicher Rest des Schattens läuft zum Bildrand hin aus, damit keine harte Kante entsteht."""
+    o = np.asarray(im).copy()
     h, w = o.shape[:2]
     f = max(8, int(round(min(w, h) * 0.05)))
     ry = np.clip(np.minimum(np.arange(h), np.arange(h)[::-1]) / f, 0, 1)
     rx = np.clip(np.minimum(np.arange(w), np.arange(w)[::-1]) / f, 0, 1)
-    rampe = np.minimum.outer(ry, rx)
-    o[..., 3] = np.round(o[..., 3] * rampe).astype(np.uint8)
-    out = Image.fromarray(o, 'RGBA')
-    fd, tmp = tempfile.mkstemp(suffix='.png')
+    o[..., 3] = np.round(o[..., 3] * np.minimum.outer(ry, rx)).astype(np.uint8)
+    return Image.fromarray(o, 'RGBA')
+
+
+def temp(im):
+    fd, p = tempfile.mkstemp(suffix='.png')
     os.close(fd)
-    out.save(tmp)
-    return tmp, out.size
+    im.save(p)
+    return p
+
+
+def machen(name, src, slot, mx, sizes, alt, prio=False, leiste=False):
+    """prio: Hauptbild (fetchpriority high). leiste: liegt in der waagerechten Highlight-Leiste, wo der Browser
+    „lazy“ erst beim Wischen lädt; deshalb sofort, aber mit niedriger Priorität. Sonst lazy."""
+    cmd = [sys.executable, '-I', BILDER_PY, 'machen', src, '--slot', slot, '--name', name, '--ziel', ZIEL,
+           '--pfad', 'assets/img', '--max', mx, '--qualitaet', 'hoch', '--alt', alt, '--sizes', sizes]
+    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+    snip = out[out.index('<picture>'):out.index('</picture>') + len('</picture>')]
+    snip = re.sub(r'\s*style="background:[^"]*"', '', snip)
+    snip = snip.replace('<picture>', f'<picture data-motiv="{name}">')
+    if leiste:
+        snip = snip.replace('fetchpriority="high"', 'decoding="async" fetchpriority="low"')
+    elif not prio:
+        snip = snip.replace('fetchpriority="high"', 'loading="lazy" decoding="async"')
+    meta = os.path.join(ZIEL, name + '.bild.json')
+    if os.path.exists(meta):
+        d = open(meta).read()
+        open(meta, 'w').write(re.sub(r'"source": "[^"]*"', '"source": "' + os.path.basename(src) + ' (Blender-Render, _werkzeuge/blender/produkte.py)"', d))
+    return snip
+
+
+def einsetzen(html, name, snip):
+    pat = re.compile(r'<!--BILD:' + re.escape(name) + r'-->|<picture data-motiv="' + re.escape(name) + r'">.*?</picture>', re.S)
+    html, n = pat.subn(lambda _: snip, html, count=1)
+    print(name, 'eingesetzt' if n else 'kein Platz gefunden')
+    return html
 
 
 def main():
     roh = sys.argv[1]
-    want = sys.argv[2:] or list(MOTIVE)
+    want = sys.argv[2:] or list(MOTIVE) + ['speicher', 'tag']
     html = open(SEITE, encoding='utf-8').read()
     for m in want:
-        src = os.path.join(roh, m + '.png')
-        if not os.path.exists(src):
-            print('fehlt noch:', src)
-            continue
-        o = MOTIVE[m]
-        src, size = zuschneiden(src)
-        print(m, 'zugeschnitten auf', size)
-        cmd = [sys.executable, '-I', BILDER_PY, 'machen', src, '--slot', o['slot'], '--name', m, '--ziel', ZIEL,
-               '--pfad', 'assets/img', '--max', o['max'], '--qualitaet', 'hoch', '--alt', o['alt'], '--sizes', o['sizes']]
-        out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
-        out = out.replace(os.path.splitext(os.path.basename(src))[0], m)
-        snip = out[out.index('<picture>'):out.index('</picture>') + len('</picture>')]
-        snip = re.sub(r'\s*style="background:[^"]*"', '', snip)          # transparente Bilder: keine Füllfarbe dahinter
-        snip = snip.replace('<picture>', f'<picture data-motiv="{m}">')
-        if m != 'haus':
-            snip = snip.replace('fetchpriority="high"', 'loading="lazy" decoding="async"')
-        pat = re.compile(r'<!--BILD:' + m + r'-->|<picture data-motiv="' + m + r'">.*?</picture>', re.S)
-        html, n = pat.subn(lambda _: snip, html, count=1)
-        print(m, 'eingesetzt' if n else 'kein Platz gefunden', '|', out.strip().splitlines()[-1] if out else '')
+        if m in MOTIVE:
+            o = MOTIVE[m]
+            src = os.path.join(roh, o['datei'])
+            if not os.path.exists(src):
+                print('fehlt noch:', src); continue
+            im = entschleiern(Image.open(src))
+            if o.get('rand', 0.035) > 0:
+                im = ausblenden(im.crop(rahmen(im, rand=o.get('rand', 0.035))))
+            html = einsetzen(html, m, machen(m, temp(im), o['slot'], o['max'], o['sizes'], o['alt'], o.get('prio', False), o.get('leiste', False)))
+        elif m == 'speicher':
+            bilder = {k: entschleiern(Image.open(os.path.join(roh, v['datei']))) for k, v in GRUPPE.items()
+                      if os.path.exists(os.path.join(roh, v['datei']))}
+            if len(bilder) < 3:
+                print('fehlt noch: speicher-2/3/4'); continue
+            boxen = [rahmen(im) for im in bilder.values()]
+            box = (min(b[0] for b in boxen), min(b[1] for b in boxen), max(b[2] for b in boxen), max(b[3] for b in boxen))
+            for k, im in bilder.items():
+                html = einsetzen(html, k, machen(k, temp(ausblenden(im.crop(box))), 'halb', '1440',
+                                                 '(min-width: 900px) 52vw, 90vw', GRUPPE[k]['alt']))
+        elif m == 'tag':
+            dateien = sorted(glob.glob(os.path.join(roh, 'tag-[0-9][0-9].png')))
+            if not dateien:
+                print('fehlt noch: tag-NN.png'); continue
+            os.makedirs(os.path.join(ZIEL, 'tag'), exist_ok=True)
+            for f in dateien:
+                n = os.path.basename(f)[4:6]
+                im = Image.open(f).convert('RGB')
+                for w in TAG_BREITEN:
+                    r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                    r.save(os.path.join(ZIEL, 'tag', f'tag-{n}-{w}.avif'), 'AVIF', quality=TAG_QUALI[w], speed=5)
+                    r.save(os.path.join(ZIEL, 'tag', f'tag-{n}-{w}.webp'), 'WEBP', quality=78, method=6)
+            n = f'{TAG_FALLBACK:02d}'
+            gross = TAG_BREITEN[-1]
+            hoch = round(gross * Image.open(dateien[0]).height / Image.open(dateien[0]).width)
+            sets = {t: ', '.join(f'assets/img/tag/tag-{n}-{w}.{t} {w}w' for w in TAG_BREITEN) for t in ('avif', 'webp')}
+            groessen = '(min-width: 900px) 105vw, 134vw'   # Bild füllt die Bühne (cover); am Handy ist die Bühne 4:3
+            snip = (f'<picture data-motiv="tag">\n'
+                    f'  <source type="image/avif" srcset="{sets["avif"]}" sizes="{groessen}">\n'
+                    f'  <source type="image/webp" srcset="{sets["webp"]}" sizes="{groessen}">\n'
+                    f'  <img src="assets/img/tag/tag-{n}-1600.webp" width="{gross}" height="{hoch}" alt="Hausmodell mit Solaranlage mittags in der Sonne; beim Scrollen zeigt das Bild den Tag von morgens bis nachts" loading="lazy" decoding="async">\n'
+                    f'</picture>')
+            html = einsetzen(html, 'tag', snip)
+            print('tag:', len(dateien), 'Bilder in', TAG_BREITEN)
     open(SEITE, 'w', encoding='utf-8').write(html)
 
 
