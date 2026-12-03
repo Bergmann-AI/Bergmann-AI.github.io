@@ -211,5 +211,6 @@
         "reason": "Agent: Vorlage vorlagen/fitness hat eigene Radien nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }
