@@ -148,6 +148,7 @@ def main():
             gross = TAG_BREITEN[-1]
             hoch = round(gross * Image.open(dateien[0]).height / Image.open(dateien[0]).width)
             sets = {t: ', '.join(f'assets/img/tag/tag-{n}-{w}.{t} {w}w' for w in TAG_BREITEN) for t in ('avif', 'webp')}
+            # Ersatzbild nur für Besucher ohne JavaScript: steht in index.html innerhalb von <noscript>
             groessen = '(min-width: 900px) 105vw, 134vw'   # Bild füllt die Bühne (cover); am Handy ist die Bühne 4:3
             snip = (f'<picture data-motiv="tag">\n'
                     f'  <source type="image/avif" srcset="{sets["avif"]}" sizes="{groessen}">\n'

@@ -54,14 +54,8 @@
     var buehne = tag.querySelector('.tag__buehne');
     var uhr = tag.querySelector('[data-uhr]');
     var schritte = Array.prototype.slice.call(tag.querySelectorAll('.tag__schritte li'));
-    // Das Mittagsbild im HTML ist nur für Besucher ohne JavaScript: hier entfernen (spart den Download),
-    // seine Beschreibung übernimmt die Bühne. Die zwei Ebenen zum Überblenden sind reine Darstellung.
-    var ersatz = fenster.querySelector('picture');
-    if (ersatz) {
-      fenster.setAttribute('role', 'img');
-      fenster.setAttribute('aria-label', ersatz.querySelector('img').alt);
-      ersatz.parentNode.removeChild(ersatz);
-    }
+    // Das Mittagsbild im HTML steht in <noscript> (nur ohne JavaScript). Die Beschreibung trägt die Bühne selbst
+    // (role="img"), die zwei Ebenen zum Überblenden sind reine Darstellung.
     var a = document.createElement('img'), b = document.createElement('img');
     a.alt = ''; b.alt = ''; a.decoding = 'async'; b.decoding = 'async';
     a.style.opacity = '0'; b.style.opacity = '0';

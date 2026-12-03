@@ -256,17 +256,23 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .tag__schritte li:last-child { min-height: 0; }
 .tag__karte { max-width: 390px; padding: 26px 28px 28px; border-radius: var(--r-gross); background: var(--schwarz); }
 .tag__karte h3 { font-size: clamp(22px, 0.8vw + 16px, 28px); line-height: 1.15; letter-spacing: -0.02em; }
+.tag__zeit { display: block; margin-bottom: 8px; color: var(--accent); font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .tag__karte p { margin-top: 10px; color: var(--leise-d); }
-.js .tag__schritte li:not(.jetzt) h3 { color: #8f8e88; }
-.tag__karte h3, .tag__karte p { transition: color 220ms var(--ease); }
+.js .tag__schritte li:not(.jetzt) h3, .js .tag__schritte li:not(.jetzt) .tag__zeit { color: #8f8e88; }
+.tag__karte h3, .tag__karte p, .tag__zeit { transition: color 220ms var(--ease); }
 @media (max-width: 899px) {
   /* Handy und Tablet hochkant: Bild 4:3 oben (Ausschnitt um das Haus), die Karten laufen darunter durch */
   .tag__buehne { height: auto; aspect-ratio: 4 / 3; max-height: 62svh; z-index: 2; }
   .tag__fenster img { object-position: 84% 50%; }
   .tag__uhr { right: auto; left: var(--pad); top: 12px; }
   .tag__schritte { margin-top: 0; padding: 28px var(--pad) 36svh; }
-  .tag__schritte li { min-height: 62svh; }
+  .tag__schritte li { min-height: 46svh; }
   .tag__karte { max-width: 560px; padding: 0; background: none; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  /* Schmalere Fenster: mehr vom linken Bildrand zeigen und die Karten schmaler halten, damit sie das Haus nicht verdecken */
+  .tag__fenster img { object-position: 60% 50%; }
+  .tag__karte { max-width: 320px; padding: 22px 24px 24px; }
 }
 
 /* Produkte */
