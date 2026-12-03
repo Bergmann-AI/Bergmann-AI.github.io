@@ -1,0 +1,18 @@
+{
+ "name": "modul",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  2000,
+  2400
+ ],
+ "width": 2400,
+ "height": 1350,
+ "color": "#38393f",
+ "sizes": "(min-width: 980px) 820px, 84vw",
+ "source": "tmpvmiff88s.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

@@ -1,0 +1,78 @@
+# Vorlage „Solar“
+
+Website für einen Elektro- und Heizungsbetrieb (Photovoltaik, Stromspeicher, Wallbox, Wärmepumpe), gestaltet nach dem
+Vorbild der Produktseiten von Apple (z. B. der Seite eines Pro-iPhones): schwarze Bühne, riesige Produktbilder,
+große Kennzahlen, Highlights zum Wischen, eine Szene, die beim Scrollen einen Tag am Haus zeigt, und ein Wähler, der
+das Bild wechselt. Übernommen sind nur Aufbau und Gestaltungsprinzipien, keine Texte, Bilder, Schriften oder Code von Apple.
+
+Wunsch des Inhabers vom 02.12.2026 („2 gute Websites von großen Unternehmen wie Apple“, anders als die bisherigen
+Vorlagen). Erste Fassung mit hellen Kacheln am 03.12.2026 vom Inhaber verworfen („sieht sehr langweilig und leer aus,
+das kann nicht von Apple inspiriert sein“); seitdem dieser Aufbau.
+
+Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine fremden Server (Schrift und Bilder liegen im Ordner).
+
+**Ansehen:** im Repo-Ordner `python3 -m http.server` starten und `http://localhost:8000/vorlagen/solar/` öffnen.
+
+## Aufbau der Seite
+
+| Abschnitt | Was passiert |
+|---|---|
+| Einstieg | Schwarze Bühne, riesiges Wort „Solar“ hinter dem Hausmodell im Abendlicht, Überschrift unten links, rechts eine Leiste „Festpreis nach dem Termin“ mit Knopf |
+| Die Highlights | fünf große dunkle Karten zum Wischen (Module, Speicher, Wallbox, Wärmepumpe, App), mit Pfeilknöpfen und Pfeiltasten |
+| Aussage | „Ein Dach. Vier Bausteine. Ein Betrieb.“ mit drei großen Zahlen |
+| Ein Tag mit Ihrer Anlage | Das Bild füllt die ganze Breite und bleibt stehen, beim Scrollen läuft die Uhr von 6:30 bis 21:30: Sonne wandert, Himmel färbt sich, abends gehen die Lichter an. Fünf schwarze Karten mit Uhrzeit und Erklärung laufen links über das Bild |
+| Photovoltaik | große Überschrift, drei Module, drei Kennzahlen (typische Werte) |
+| Speicher | Wähler 5 / 7,5 / 10 kWh: das Bild wechselt auf 2, 3 oder 4 Module, dazu die Karte „Notstrom auf Wunsch“ |
+| Wallbox | großes Bild, zwei Kennzahlen (11 kW, Typ 2) |
+| Wärmepumpe | großes Bild, drei Punkte mit Symbol |
+| Nach der Montage | zwei große Karten: Anmeldungen (Liste) und Ansprechpartner |
+| Vergleich | drei Ausstattungen nebeneinander mit Produktbild: Solar, Solar und Speicher, Komplett |
+| Heller Schluss | Ablauf in vier Schritten, Fragen und Antworten, Formular „Beratung anfragen“ mit Hausmodell bei Tag |
+
+Am Handy steht alles untereinander; in der Tag-Szene bleibt ein Ausschnitt um das Haus oben stehen, die Karten laufen darunter.
+Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
+
+## Für einen Kunden anpassen
+
+1. **Name und Ort:** in `index.html`, `impressum.html` und `datenschutz.html` überall „Firstwerk“, „Musterstraße“ und
+   „Musterstadt“ ersetzen, `<title>` und Beschreibung anpassen. Das Zeichen (Dachfirst mit Sonne) steht als `<symbol>`
+   oben in jeder Seite (hell für die dunkle Kopfzeile, dunkel für den hellen Schluss) und als `assets/img/zeichen.svg`.
+   Durch das Logo des Kunden ersetzen, am besten als SVG.
+2. **Farben und Schrift:** nur im `:root`-Block oben in `assets/css/style.css`. Markenfarbe ist Sonnengelb `#f2b01e` als
+   Knopffläche mit dunkler Schrift (8,9 : 1); auf Schwarz dient es auch als Fokusring (10 : 1).
+3. **Texte:** direkt in `index.html`. Alle Sätze sind Beispieltexte. **Vom Kunden bestätigen lassen:** „Festpreis nach dem
+   Termin“, „Beratung bei Ihnen zu Hause“, Anmeldung und Förderantrag, die Kennzahlen (um 430 W je Modul, 6–15 kWp,
+   2,5 kWh je Speichermodul, 11 kW, Typ 2), „Notstrom auf Wunsch“, die Zahlen in der App (Beispielanlage). Nichts davon ist echt.
+4. **Formular:** öffnet das E-Mail-Programm mit der fertigen Nachricht an `anfrage@example.com` (oben in `assets/js/main.js`,
+   `EMPFAENGER`). Für einen echten Kunden die Adresse eintragen oder an seinen Dienst senden (z. B. n8n-Webhook).
+5. **Impressum und Datenschutz** mit den echten Angaben füllen.
+6. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live gehen soll.
+7. **Fußzeile:** den Satz „Vorlage: … sind Beispiele“ löschen, sobald echte Angaben drinstehen.
+
+## Bilder
+
+- **Alle Bilder sind eigene 3D-Modelle**, mit Blender Cycles gerendert (`_werkzeuge/blender/produkte.py`): frei erfundene
+  Geräte ohne Herstellerzeichen, keine Fotos, keine KI-Bilder. Für einen echten Betrieb besser echte Fotos seiner Arbeit
+  oder Bilder der Hersteller, die er verbaut (Nutzungsrechte klären).
+- **Neu rendern:** `PY=/pfad/zu/python sh vorlagen/solar/_werkzeuge/blender/alle.sh` (Python mit `pip install bpy numpy pillow`,
+  getestet mit bpy 5.3; etwa 2 Stunden auf 4 Kernen). Danach `python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner>`:
+  schneidet zu, entfernt den feinen Schleier aus dem Schattenfänger, erzeugt AVIF und WebP in allen Größen (Skript `bilder.py`
+  aus dem Skill website-bilder) und setzt die `<picture>`-Bausteine ein. Die drei Speicherbilder bekommen denselben Ausschnitt,
+  damit der Speicher beim Umschalten sichtbar wächst.
+- **Tag-Szene:** 16 Bilder im Format 16:9 (`assets/img/tag/tag-00 … 15`, je 960, 1600 und 2560 px breit, AVIF und WebP),
+  das Haus steht rechts der Mitte, damit links Platz für die Karten bleibt. Die Uhrzeiten stehen zweimal: in `alle.sh` und
+  als `STUNDEN` in `assets/js/main.js`. Die Seite lädt nur eine Größe, passend zu Bildschirm und Pixeldichte (bei
+  „Datensparen“ die kleinste), erst wenn die Szene näher kommt, und blendet beim Scrollen zwischen zwei Nachbarbildern über.
+- **Schrift:** Hanken Grotesk, SIL Open Font License (`assets/fonts/HankenGrotesk-OFL.txt`). **Symbole:** Lucide, ISC-Lizenz.
+
+## Technik in Kürze
+
+- Kopfzeile fest oben, deckend dunkel (kein Glas-Effekt). Fokusring überall sichtbar, `scroll-padding-top` hält Sprungziele frei.
+- Highlights: echte waagerechte Scrollfläche mit Einrasten, Pfeilknöpfe und Pfeiltasten; die Scrollleiste ist ausgeblendet.
+  Die Bilder der Leiste stehen als „lazy“ im HTML; das Skript holt sie nach dem Laden der Seite im Hintergrund,
+  damit beim Wischen keine Karte kurz leer ist.
+- Speicher-Wähler: Radiogruppe mit Pfeiltasten, die drei Bilder liegen übereinander und werden überblendet.
+- Tag-Szene: Jede Karte trägt ihre Uhrzeit (`data-stunde`). Liegt die Kartenmitte auf der Leselinie, zeigt das Bild genau
+  diese Uhrzeit, dazwischen wird weitergezählt. Gemessen wird nur beim Laden und wenn sich die Seite ändert, nicht beim Scrollen.
+- Mit „Bewegung reduzieren“ im Betriebssystem fallen Übergänge weg; die Szene folgt weiter dem Scrollen, weil sie nur auf
+  die eigene Bewegung reagiert.

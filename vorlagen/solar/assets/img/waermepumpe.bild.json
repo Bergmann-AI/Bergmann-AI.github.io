@@ -1,0 +1,15 @@
+{
+ "name": "waermepumpe",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280
+ ],
+ "width": 1366,
+ "height": 1207,
+ "color": "#a7a7a7",
+ "sizes": "(min-width: 1180px) 1100px, 90vw",
+ "source": "tmp24si0s3x.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

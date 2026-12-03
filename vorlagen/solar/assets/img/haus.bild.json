@@ -1,0 +1,17 @@
+{
+ "name": "haus",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960,
+  1200,
+  1440
+ ],
+ "width": 1440,
+ "height": 895,
+ "color": "#9c9a96",
+ "sizes": "(min-width: 960px) 40vw, 90vw",
+ "source": "tmp9ppiz0fe.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "profile": null
+}
