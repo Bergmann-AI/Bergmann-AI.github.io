@@ -69,6 +69,8 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
 
 - Kopfzeile fest oben, deckend dunkel (kein Glas-Effekt). Fokusring überall sichtbar, `scroll-padding-top` hält Sprungziele frei.
 - Highlights: echte waagerechte Scrollfläche mit Einrasten, Pfeilknöpfe und Pfeiltasten; die Scrollleiste ist ausgeblendet.
+  Die Bilder der Leiste stehen als „lazy“ im HTML; das Skript holt sie nach dem Laden der Seite im Hintergrund,
+  damit beim Wischen keine Karte kurz leer ist.
 - Speicher-Wähler: Radiogruppe mit Pfeiltasten, die drei Bilder liegen übereinander und werden überblendet.
 - Tag-Szene: Jede Karte trägt ihre Uhrzeit (`data-stunde`). Liegt die Kartenmitte auf der Leselinie, zeigt das Bild genau
   diese Uhrzeit, dazwischen wird weitergezählt. Gemessen wird nur beim Laden und wenn sich die Seite ändert, nicht beim Scrollen.

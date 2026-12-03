@@ -38,6 +38,10 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); blaettern(-1); }
     });
     leiste.addEventListener('scroll', function () { requestAnimationFrame(stand); }, { passive: true });
+    // Die Bilder der Leiste stehen als „lazy“ im HTML. Der Browser würde sie erst laden, wenn eine Karte ins Bild
+    // gewischt wird (dann ist sie kurz leer). Deshalb nach dem Laden der Seite im Hintergrund holen.
+    var nachLaden = function () { leiste.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; }); };
+    if (document.readyState === 'complete') nachLaden(); else window.addEventListener('load', nachLaden);
     window.addEventListener('resize', stand);
     stand();
   }
@@ -58,6 +62,8 @@
     // (role="img"), die zwei Ebenen zum Überblenden sind reine Darstellung.
     var a = document.createElement('img'), b = document.createElement('img');
     a.alt = ''; b.alt = ''; a.decoding = 'async'; b.decoding = 'async';
+    a.width = b.width = 1600; a.height = b.height = 900;   // 16:9 wie die Bilder; die Größe setzt das CSS
+    a.loading = b.loading = 'lazy';   // die Bilder selbst lädt laden(), erst wenn die Szene näher kommt
     a.style.opacity = '0'; b.style.opacity = '0';
     fenster.appendChild(a); fenster.appendChild(b);
     var bilder = [], geladen = [], format = 'webp', gestartet = false;

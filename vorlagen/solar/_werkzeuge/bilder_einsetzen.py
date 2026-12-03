@@ -16,17 +16,17 @@ SEITE = os.path.normpath(os.path.join(HIER, '..', 'index.html'))
 ZIEL = os.path.normpath(os.path.join(HIER, '..', 'assets', 'img'))
 BILDER_PY = os.environ.get('BILDER_PY', '/root/.claude/skills/synced/bbae8216-bf62-4369-94b0-3fe1d49e4a8b_47343722-5ce0-4527-9a6e-b3dc989cfea3/website-bilder/scripts/bilder.py')
 
-HL = '(min-width: 980px) 760px, 84vw'
+# Highlight-Karten: hohe Bilder werden von der Kartenhöhe begrenzt (höchstens etwa 430 px), nicht von der Breite
 MOTIVE = {
     'hero': dict(datei='hero.png', slot='hero', max='2880', prio=True, sizes='(min-width: 1300px) 1240px, 96vw',
                  alt='Weißes Hausmodell im Abendlicht mit schwarzen Solarmodulen auf dem Dach, Wärmepumpe vor der Hauswand und Wallbox im Carport'),
     'modul': dict(datei='modul.png', slot='breit', max='2400', sizes='(min-width: 980px) 1100px, 960px', rand=0.0, leiste=True,
                   alt='Nahaufnahme vollschwarzer Solarmodule mit schwarzem Rahmen'),
-    'speicher-hl': dict(datei='speicher.png', slot='halb', max='1440', sizes=HL, leiste=True,
+    'speicher-hl': dict(datei='speicher.png', slot='halb', max='1440', sizes='260px', leiste=True,
                         alt='Weißer Stromspeicher aus drei gestapelten Modulen mit dunkler Glasfront'),
-    'wallbox': dict(datei='wallbox.png', slot='halb', max='1440', sizes=HL, leiste=True,
+    'wallbox': dict(datei='wallbox.png', slot='halb', max='1440', sizes='210px', leiste=True,
                     alt='Weiße Wallbox mit dunkler Glasfront, Lichtring und Ladekabel an der Wand'),
-    'luefter2': dict(datei='luefter2.png', slot='halb', max='1440', sizes=HL, leiste=True,
+    'luefter2': dict(datei='luefter2.png', slot='halb', max='1440', sizes='(min-width: 980px) 560px, 72vw', leiste=True,
                      alt='Wärmepumpe für außen, schräg von vorn, mit dunklen Lamellen und seitlichem Luftgitter'),
     'module': dict(datei='module.png', slot='breit', max='2400', sizes='(min-width: 1110px) 1000px, 90vw',
                    alt='Drei vollschwarze Solarmodule auf Montageschienen'),
@@ -82,17 +82,15 @@ def temp(im):
 
 
 def machen(name, src, slot, mx, sizes, alt, prio=False, leiste=False):
-    """prio: Hauptbild (fetchpriority high). leiste: liegt in der waagerechten Highlight-Leiste, wo der Browser
-    „lazy“ erst beim Wischen lädt; deshalb sofort, aber mit niedriger Priorität. Sonst lazy."""
+    """prio: Hauptbild (fetchpriority high). Sonst lazy. leiste: liegt in der waagerechten Highlight-Leiste;
+    auch dort lazy im HTML, assets/js/main.js holt diese Bilder nach dem Laden der Seite im Hintergrund."""
     cmd = [sys.executable, '-I', BILDER_PY, 'machen', src, '--slot', slot, '--name', name, '--ziel', ZIEL,
            '--pfad', 'assets/img', '--max', mx, '--qualitaet', 'hoch', '--alt', alt, '--sizes', sizes]
     out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     snip = out[out.index('<picture>'):out.index('</picture>') + len('</picture>')]
     snip = re.sub(r'\s*style="background:[^"]*"', '', snip)
     snip = snip.replace('<picture>', f'<picture data-motiv="{name}">')
-    if leiste:
-        snip = snip.replace('fetchpriority="high"', 'decoding="async" fetchpriority="low"')
-    elif not prio:
+    if not prio:
         snip = snip.replace('fetchpriority="high"', 'loading="lazy" decoding="async"')
     meta = os.path.join(ZIEL, name + '.bild.json')
     if os.path.exists(meta):
