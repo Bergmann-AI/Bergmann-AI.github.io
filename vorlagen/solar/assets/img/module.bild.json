@@ -1,0 +1,16 @@
+{
+ "name": "module",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600
+ ],
+ "width": 1749,
+ "height": 968,
+ "color": "#242730",
+ "sizes": "(min-width: 1200px) 1060px, calc(100vw - 24px)",
+ "source": "module.png (Blender-Render aus _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

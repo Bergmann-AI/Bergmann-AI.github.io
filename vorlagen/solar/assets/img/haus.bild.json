@@ -1,0 +1,18 @@
+{
+ "name": "haus",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920,
+  2173
+ ],
+ "width": 2173,
+ "height": 1350,
+ "color": "#9c9a96",
+ "sizes": "(min-width: 1360px) 1240px, calc(100vw - 24px)",
+ "source": "haus.png (Blender-Render aus _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

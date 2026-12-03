@@ -1,0 +1,16 @@
+{
+ "name": "studio3",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#7f746f",
+ "sizes": "(min-width: 760px) calc((100vw - 96px) * 0.33), calc(100vw - 48px)",
+ "source": "studio3.jpg (Wikimedia Commons, CC BY 2.0, siehe bildnachweis.html)",
+ "profile": null
+}

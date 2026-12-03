@@ -1,0 +1,14 @@
+{
+ "name": "wallbox",
+ "slot": "halb",
+ "widths": [
+  400,
+  640
+ ],
+ "width": 746,
+ "height": 1535,
+ "color": "#424243",
+ "sizes": "(min-width: 834px) 44vw, calc(100vw - 48px)",
+ "source": "wallbox.png (Blender-Render aus _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

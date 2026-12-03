@@ -152,6 +152,18 @@
         ],
         "createdAt": "2026-11-25T22:17:39.343Z",
         "reason": "Agent: Fehlalarm des Datei-Scans beim Lead-Satz im Einstieg (clamp() im font-Kurzwert, Zeilenhöhe 1,45 auch als eigene Eigenschaft gesetzt); die Scans der gerenderten Seite bei 1440 und 390 melden keine enge Zeilenhöhe"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-02T15:13:52.540Z",
+        "reason": "Agent: Vorlage vorlagen/solar hat eine eigene Schriftwelt im Apple-Stil (Nutzer hat am 02.12.2026 Apple als Vorbild gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "createdAt": "2026-12-02T15:22:18.212Z",
+        "reason": "Agent: Vorlage vorlagen/fitness hat eine eigene Schriftwelt im Nike-Stil (Nutzer hat am 02.12.2026 Nike als Vorbild gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   }
