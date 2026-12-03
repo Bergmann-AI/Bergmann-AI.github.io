@@ -158,7 +158,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
   font-size: clamp(120px, 27vw, 440px); font-weight: 700; line-height: 0.8; letter-spacing: -0.055em; color: #6e5832;   /* Bronze wie das Abendlicht im Bild, 3,1 : 1 */
 }
 .start__bild { position: relative; z-index: 1; height: 100%; width: min(1240px, 96vw); display: flex; align-items: flex-end; justify-content: center; }
-.start__bild picture { display: contents; }
+.start__bild picture { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; min-height: 0; }
 .start__bild img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .start__fuss { max-width: var(--wrap); width: 100%; margin: 0 auto; padding: 20px var(--pad) clamp(28px, 4.5vh, 52px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
 .start__fuss > div:first-child { flex: 1 1 auto; max-width: 760px; }
@@ -265,8 +265,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
   .tag__buehne { height: auto; aspect-ratio: 4 / 3; max-height: 62svh; z-index: 2; }
   .tag__fenster img { object-position: 84% 50%; }
   .tag__uhr { right: auto; left: var(--pad); top: 12px; }
-  .tag__schritte { margin-top: 0; padding: 28px var(--pad) 36svh; }
-  .tag__schritte li { min-height: 46svh; }
+  .tag__schritte { margin-top: 0; padding: 28px var(--pad) 10svh; }
+  .tag__schritte li { min-height: 36svh; }
   .tag__karte { max-width: 560px; padding: 0; background: none; }
 }
 @media (min-width: 900px) and (max-width: 1199px) {

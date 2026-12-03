@@ -64,7 +64,7 @@
     a.alt = ''; b.alt = ''; a.decoding = 'async'; b.decoding = 'async';
     a.width = b.width = 1600; a.height = b.height = 900;   // 16:9 wie die Bilder; die Größe setzt das CSS
     a.loading = b.loading = 'lazy';   // die Bilder selbst lädt laden(), erst wenn die Szene näher kommt
-    a.style.opacity = '0'; b.style.opacity = '0';
+    a.style.opacity = '1'; b.style.opacity = '0';   // a ist ohne Bild unsichtbar; kein Einblenden beim Hineinscrollen
     fenster.appendChild(a); fenster.appendChild(b);
     var bilder = [], geladen = [], format = 'webp', gestartet = false;
     var probe = new Image();
