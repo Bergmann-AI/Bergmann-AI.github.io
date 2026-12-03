@@ -164,6 +164,51 @@
         "value": "archivo",
         "createdAt": "2026-12-02T15:22:18.212Z",
         "reason": "Agent: Vorlage vorlagen/fitness hat eine eigene Schriftwelt im Nike-Stil (Nutzer hat am 02.12.2026 Nike als Vorbild gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "vorlagen/solar/index.html"
+        ],
+        "createdAt": "2026-12-03T09:50:31.226Z",
+        "reason": "Agent: nur der Datei-Scan meldet 1.24x; im Browser hat kein Text dieses Verhältnis (gemessen 1440px, alle Elemente), der Scan der gerenderten Seite (1280 und 390) meldet nichts; Zwischenüberschriften stehen jetzt auf 1.35"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/solar/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.242Z",
+        "reason": "Agent: Vorlage vorlagen/solar hat eine eigene Farbwelt nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/solar/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.259Z",
+        "reason": "Agent: Vorlage vorlagen/solar hat eigene Radien nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/fitness/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.275Z",
+        "reason": "Agent: Vorlage vorlagen/fitness hat eine eigene Farbwelt nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/fitness/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.292Z",
+        "reason": "Agent: Vorlage vorlagen/fitness hat eigene Radien nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   }
