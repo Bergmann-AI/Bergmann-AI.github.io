@@ -55,11 +55,11 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
   Geräte ohne Herstellerzeichen, keine Fotos, keine KI-Bilder. Für einen echten Betrieb besser echte Fotos seiner Arbeit
   oder Bilder der Hersteller, die er verbaut (Nutzungsrechte klären).
 - **Neu rendern:** `PY=/pfad/zu/python sh vorlagen/solar/_werkzeuge/blender/alle.sh` (Python mit `pip install bpy numpy pillow`,
-  getestet mit bpy 5.3; etwa 2 Stunden auf 4 Kernen). Danach `python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner>`:
+  getestet mit bpy 5.3; etwa 3½ Stunden auf 4 Kernen). Danach `python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner>`:
   schneidet zu, entfernt den feinen Schleier aus dem Schattenfänger, erzeugt AVIF und WebP in allen Größen (Skript `bilder.py`
   aus dem Skill website-bilder) und setzt die `<picture>`-Bausteine ein. Die drei Speicherbilder bekommen denselben Ausschnitt,
   damit der Speicher beim Umschalten sichtbar wächst.
-- **Tag-Szene:** 16 Bilder im Format 16:9 (`assets/img/tag/tag-00 … 15`, je 960, 1600 und 2560 px breit, AVIF und WebP),
+- **Tag-Szene:** 48 Bilder im Format 16:9 (`assets/img/tag/tag-00 … 47`, je 960, 1600 und 2560 px breit, AVIF und WebP),
   das Haus steht rechts der Mitte, damit links Platz für die Karten bleibt. Die Uhrzeiten stehen zweimal: in `alle.sh` und
   als `STUNDEN` in `assets/js/main.js`. Die Seite lädt nur eine Größe, passend zu Bildschirm und Pixeldichte (bei
   „Datensparen“ die kleinste), erst wenn die Szene näher kommt, und blendet beim Scrollen zwischen zwei Nachbarbildern über.

@@ -53,7 +53,7 @@
   var fenster = document.querySelector('[data-tag]');
   if (tag && fenster) {
     // Uhrzeiten und Breiten der Bilder (müssen zu _werkzeuge/blender/alle.sh und bilder_einsetzen.py passen)
-    var STUNDEN = [6.5, 7.5, 8.5, 10, 11.5, 13, 14.5, 16, 17, 18, 18.75, 19.25, 19.75, 20.25, 20.75, 21.5];
+    var STUNDEN = [6.5, 6.8667, 7.2333, 7.6, 7.9667, 8.3333, 8.7, 9.0667, 9.4333, 9.8, 10.1667, 10.5333, 10.9, 11.2667, 11.6333, 12, 12.3571, 12.7143, 13.0714, 13.4286, 13.7857, 14.1429, 14.5, 14.8571, 15.2143, 15.5714, 15.9286, 16.2857, 16.6429, 17, 17.25, 17.5, 17.75, 18, 18.25, 18.5, 18.75, 19, 19.25, 19.5, 19.75, 20, 20.25, 20.5, 20.75, 21, 21.25, 21.5];   // 48 Bilder; jede Kartenzeit hat ein eigenes Bild
     var BREITEN = [960, 1600, 2560];
     var buehne = tag.querySelector('.tag__buehne');
     var uhr = tag.querySelector('[data-uhr]');
@@ -107,7 +107,7 @@
     }
     function stunde() {
       var m = window.scrollY + linie, n = marken.length;
-      if (!n) return STUNDEN[5];
+      if (!n) return 12;
       if (m <= marken[0].y) return marken[0].h;
       for (var k = 0; k < n - 1; k++) {
         if (m < marken[k + 1].y) return marken[k].h + (m - marken[k].y) / (marken[k + 1].y - marken[k].y) * (marken[k + 1].h - marken[k].h);

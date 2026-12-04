@@ -3,7 +3,7 @@
   python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner-mit-rohbildern> [motiv ...]
 
 Der Ordner enthält die Ausgaben von _werkzeuge/blender/alle.sh (hero.png, haus.png, module.png, modul.png, speicher.png,
-speicher-2/3/4.png, wallbox.png, waermepumpe.png, luefter2.png, tag-00.png … tag-15.png).
+speicher-2/3/4.png, wallbox.png, waermepumpe.png, luefter2.png, tag-00.png … tag-47.png).
 Braucht das Skript bilder.py aus dem Skill website-bilder (Pfad in BILDER_PY oder Standardpfad unten).
 Ersetzt <!--BILD:motiv--> oder einen vorhandenen <picture data-motiv="motiv"> … </picture>.
 """
@@ -44,7 +44,7 @@ GRUPPE = {   # gleicher Ausschnitt für alle, damit der Speicher beim Umschalten
 }
 TAG_BREITEN = (960, 1600, 2560)   # gleiche Liste wie BREITEN in assets/js/main.js
 TAG_QUALI = {960: 60, 1600: 56, 2560: 50}   # AVIF; große Bilder vertragen weniger Qualität
-TAG_FALLBACK = 5     # 13 Uhr: Bild ohne JavaScript
+TAG_FALLBACK = 15    # 12 Uhr: Bild ohne JavaScript
 
 
 def entschleiern(im, schwelle=14):
