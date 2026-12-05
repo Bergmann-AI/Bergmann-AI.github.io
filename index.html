@@ -56,8 +56,6 @@ h1, h2, h3 { text-wrap: balance; }
 /* the serif voice: a section heading in roman, its second half in italic */
 main h2, .closing h2 { line-height: 1.04; }
 main h2 .muted, .closing h2 .muted { font-style: italic; }
-#leistungen .card > h3 { font: 400 var(--t-serif-l)/1.1 var(--font-display); letter-spacing: 0; }
-#leistungen .card > p { color: var(--p-muted); }
 #fragen .faq__item > h3 { font: 400 var(--t-serif-m)/1.2 var(--font-display); letter-spacing: 0; }
 #fragen .faq > .faq__item { align-content: start; border-bottom: none; padding: 0; }
 #fragen .faq { row-gap: var(--s-7); }
@@ -120,7 +118,6 @@ a.btn--secondary:hover::after { transform: translateX(3px); }
 }
 
 
-main > section#leistungen { height: auto !important; }
 @media (max-width: 479px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav__toggle { margin-left: auto !important; } }
 /* ---------- tech background across the page ---------- */
 body { position: relative; }
@@ -140,57 +137,6 @@ main, footer.closing { text-shadow: 0 1px 14px rgb(2 4 11 / .75); }
 
 /* ---------- lines section: one network line at a time ---------- */
 
-/* ---------- services bento ---------- */
-#leistungen .panel { --p-h: 340px; background: none; }
-#leistungen .panel::before, #leistungen .panel::after { display: none; }
-.flow { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-6); }
-.flow svg { width: 100%; max-width: 440px; height: auto; }
-/* the diagram as a route: stations (rings) on thin champagne lines, the words beside them, no boxes */
-.flow .nt { font: 500 13px var(--font-text); fill: var(--board-ink); }
-.flow .ns { font: 400 12px var(--font-mono); fill: var(--board-muted); }
-.flow .wire { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; opacity: .55; }
-.flow .wire--ok { stroke-width: 1.2; opacity: .4; }
-.flow .st { fill: var(--p-bg); stroke: var(--board-ink); stroke-width: 1.6; }
-.flow .st-dot { fill: var(--gold); }
-.flow .alarm { fill: none; stroke: rgb(217 201 163 / .6); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.flow .pulse { fill: var(--board-ink); }
-.flow .pulse--ok { fill: var(--gold); }
-.flow--big { position: static; padding: var(--s-6) var(--s-5); }
-#leistungen .panel--auto { min-height: 0; }
-/* the chatbot card alone in its row: the words left, the chat preview right (like the website showcase) */
-@media (min-width: 1024px) {
-  #leistungen .card--chat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: var(--gutter); align-items: start; }
-  #leistungen .card--chat > h3, #leistungen .card--chat > p { grid-column: 1; }
-  #leistungen .card--chat > .panel { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
-}
-.flow--big svg { max-width: 1080px; }
-.flow--big .flow-tall { display: none; }
-.flow .hd { font: 500 11px var(--font-mono); letter-spacing: .12em; fill: var(--board-muted); }
-.flow .nt--big { font: 400 22px var(--font-display); fill: var(--board-ink); }
-.flow .num { fill: var(--board-ink); }
-.flow .numt { font: 700 12px var(--font-text); fill: #0b0d12; text-anchor: middle; }
-.flow .step-line { stroke: rgb(217 201 163 / .45); stroke-width: 1.5; }
-@media (max-width: 899px) {
-  .flow--big .flow-wide { display: none; }
-  .flow--big .flow-tall { display: block; max-width: 460px; margin: 0 auto; }
-}
-.mini-chat { position: absolute; left: 50%; top: var(--s-6); width: min(330px, calc(100% - 48px)); transform: translateX(-50%); }
-.mini-chat.chat-card { right: auto; bottom: auto; }
-/* ---------- industries: the trades as words, the chosen one in ivory and underlined ---------- */
-.chips { display: flex; flex-wrap: wrap; gap: 0 28px; align-content: start; }
-@media (min-width: 1024px) { .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; } }
-.chips button { height: 44px; padding: 0; border: 0; background: none; color: var(--p-muted); font: 400 16px var(--font-text); text-align: left; justify-self: start; cursor: pointer; transition: color 160ms var(--ease-out), transform 120ms var(--ease-out); }
-.chips button[aria-pressed="true"] { color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 8px; }
-.chips button:active { transform: scale(.97); }
-@media (hover: hover) and (pointer: fine) { .chips button:hover:not([aria-pressed="true"]) { color: var(--p-ink); } }
-.trade { display: grid; gap: var(--s-7); align-content: start; min-height: 100%; }
-.trade h3 { font: 400 var(--t-serif-l)/1.1 var(--font-display); letter-spacing: 0; color: var(--board-ink); }
-.trade__row { display: grid; grid-template-columns: 34px 1fr; gap: var(--s-4); align-items: start; }
-.trade__row p { color: var(--board-ink); font-size: 17px; line-height: 1.55; }
-.trade__row span.lbl { display: block; font-size: 14px; color: var(--board-muted); margin-bottom: 4px; }
-.trade__live { transition: opacity 200ms var(--ease-out), filter 200ms var(--ease-out); }
-.trade__live.is-swapping { opacity: 0; filter: blur(4px); }
-#branchen .grid { align-items: stretch; }
 
 /* ---------- request form ---------- */
 .ask { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--hair); border-radius: 4px; background: var(--p-surface); color: var(--p-ink); box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8); overflow: auto; }
@@ -287,20 +233,6 @@ main, footer.closing { text-shadow: 0 1px 14px rgb(2 4 11 / .75); }
 
 
 
-/* ---------- problem: six pains as free text with a line icon, then the turn in italic ---------- */
-.prob__board { display: grid; gap: var(--s-7); }
-.prob__rows { display: grid; gap: var(--s-6); }
-@media (min-width: 1024px) { .prob__rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 56px; } }
-.prob__row { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-4); align-items: start; }
-.prob__row p { color: var(--p-muted); font-size: 15.5px; line-height: 1.55; }
-.prob__row p b { display: block; margin-bottom: 8px; font: 400 var(--t-serif-m)/1.15 var(--font-display); color: var(--p-ink); }
-.prob__ic { width: 34px; height: 34px; display: grid; place-items: start; }
-.prob__ic svg { width: 28px; height: 28px; fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.prob__lead { font: italic 400 27px/1.28 var(--font-display); color: var(--p-ink); max-width: 36ch; }
-.prob__fix { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-4); align-items: center; }
-.prob__fix p { color: var(--p-ink); font-size: 16.5px; }
-.prob__line { width: 40px; height: 1px; background: var(--gold); }
-@media (max-width: 639px) { .prob__row, .prob__fix { grid-template-columns: 36px 1fr; gap: var(--s-3); } .prob__line { width: 36px; } .prob__lead { font-size: 24px; } }
 /* ---------- trust: two promises side by side, each opened by a small example ---------- */
 .trust { align-items: stretch; row-gap: 56px; }
 .trust__card { display: grid; gap: var(--s-4); align-content: start; }
@@ -323,7 +255,7 @@ main, footer.closing { text-shadow: 0 1px 14px rgb(2 4 11 / .75); }
   .offer { grid-template-columns: 24px 1fr !important; }
   .offer > .offer__btn { grid-column: 2; grid-row: 5; }
 }
-main > section#problem, main > section#vertrauen, main > section#preise, main > section#fragen { height: auto !important; min-height: 0; }
+main > section#vertrauen, main > section#preise, main > section#fragen { height: auto !important; min-height: 0; }
 
 /* ---------- office automation: what the system does, as free text with line icons in three columns ---------- */
 .of-grid > :first-child { grid-column: 1 / -1; }
@@ -346,11 +278,6 @@ main > section#problem, main > section#vertrauen, main > section#preise, main > 
 @media (max-width: 639px) { .of-rules { grid-template-columns: 1fr; gap: var(--s-6); } }
 @media (max-width: 539px) { .of-grid, .of-xgrid { grid-template-columns: 1fr; gap: 24px; } .of-item p, .of-x p { font-size: 13.5px; } }
 main > section#buero { height: auto !important; }
-/* the light points' layer: a sealed box of fixed size over its picture, so their movement is laid out
-   inside the box only (contain: strict makes it a layout boundary) and painted on its own layer */
-.fx-box { position: absolute; contain: strict; pointer-events: none; will-change: transform; }
-.fx-box > svg { display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
-.flow--big { position: relative; }
 
 /* ---------- website showcase ---------- */
 .ws-list { list-style: none; margin: var(--s-6) 0 var(--s-7); padding: 0; display: grid; gap: var(--s-4); }
@@ -430,7 +357,7 @@ main > section#buero { height: auto !important; }
 /* ---------- motion safety ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-map .train { animation: none !important; display: none; }
-  .chat-card [data-step], .trade__live, .consent { transition: none !important; }
+  .chat-card [data-step], .consent { transition: none !important; }
 }
 
 
@@ -489,9 +416,7 @@ body { background: #02040b; }
     <a class="nav__logo" href="#top"><img src="logo.webp" alt="" width="32" height="32" style="border-radius:8px">Bergmann AI</a>
     <nav class="nav__links" aria-label="Hauptmenü">
       <div class="nav__item"><a class="nav__link" href="#buero">Büro</a></div>
-      <div class="nav__item"><a class="nav__link" href="#leistungen">Leistungen</a></div>
       <div class="nav__item"><a class="nav__link" href="#websites">Websites</a></div>
-      <div class="nav__item"><a class="nav__link" href="#branchen">Branchen</a></div>
       <div class="nav__item"><a class="nav__link" href="#preise">Preise</a></div>
     </nav>
     <div class="nav__actions">
@@ -544,25 +469,6 @@ body { background: #02040b; }
     </div>
   </section>
 
-  <section class="section" id="problem" aria-labelledby="problem-h">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="problem-h">Kommt Ihnen das bekannt vor?</h2>
-      </div>
-      <div class="board prob__board" data-reveal style="--d:100ms">
-        <div class="prob__rows">
-          <div class="prob__row"><span class="prob__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p><b>Büroarbeit frisst den Tag.</b>Angebote schreiben, Belege sortieren, Kunden erinnern: Stunden, die im eigentlichen Betrieb fehlen.</p></div>
-          <div class="prob__row"><span class="prob__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v6"/><path d="M14 3v4h4"/><path d="M6 3v18h7"/><path d="M15 18h6M18.5 15.5 21 18l-2.5 2.5"/></svg></span><p><b>Angebote bleiben liegen.</b>Das Angebot ist raus, aber keiner fasst nach, und der Auftrag geht an die Konkurrenz.</p></div>
-          <div class="prob__row"><span class="prob__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l2.5-7h13L21 13v5H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg></span><p><b>Das Postfach quillt über.</b>Wichtiges steckt zwischen Werbung und Rechnungen, und jeden Morgen geht erst mal eine halbe Stunde fürs Sortieren drauf.</p></div>
-          <div class="prob__row"><span class="prob__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><p><b>Abends kommt die Anfrage, morgens ist der Kunde weg.</b>Wer nicht sofort Antwort bekommt, fragt beim Nächsten an.</p></div>
-          <div class="prob__row"><span class="prob__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><p><b>Die Website verkauft nicht.</b>Sie sieht auf dem Handy alt aus, und es kommen kaum Anfragen darüber.</p></div>
-          <div class="prob__row"><span class="prob__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><p><b>Bewertungen fehlen.</b>Zufriedene Kunden gibt es genug, aber niemand fragt sie nach einer Google-Bewertung.</p></div>
-        </div>
-        <p class="t-lead prob__lead">Das muss nicht so bleiben. Vieles davon kann ein System für Sie vorbereiten, und Sie entscheiden nur noch.</p>
-          <div class="prob__fix"><span class="prob__line" aria-hidden="true"></span><p>Mit eingerichteten Abläufen landet jede Anfrage an einer Stelle. Antworten und Nachfass-Mails liegen als Entwurf bereit. Und nach dem Auftrag geht die Bitte um eine Bewertung raus, sobald Sie sie freigeben.</p></div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="buero" aria-labelledby="buero-h">
     <div class="wrap">
@@ -583,36 +489,6 @@ body { background: #02040b; }
     </div>
   </section>
 
-  <section class="section" id="leistungen" aria-labelledby="leistungen-h">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="leistungen-h">Was ich für Sie einrichte. <span class="muted">Einzeln oder später kombiniert.</span></h2>
-      </div>
-      <div class="grid">
-        <article class="card card--open span-12" data-reveal>
-          <h3>Automatisierung fürs Büro</h3>
-          <p>Anfragen sammeln, E-Mails sortieren, Angebote vorbereiten, an Termine erinnern, Belege ordnen: Was sich jede Woche wiederholt, läuft automatisch. So sieht der Weg einer Aufgabe aus, vom Eingang bis zu Ihrer Freigabe.</p>
-          <div class="panel panel--auto" role="img" aria-label="Schaubild: E-Mails, Kontaktformulare, Belege, erledigte Aufträge und anstehende Termine gehen in einen KI-Ablauf. Er liest, erkennt Thema und Dringlichkeit, holt Preisliste und Listen dazu und schreibt Entwürfe oder legt ab. Heraus kommen Antwort- und Angebotsentwürfe, eine Anfragenliste, abgelegte Belege, Erinnerungen und Bewertungsanfragen. Verschickt wird erst nach Ihrer Freigabe. Hakt etwas, gibt es einen Fehler-Alarm.">
-            <div class="flow flow--big"><svg class="flow-wide" viewBox="0 0 1080 430"><text class="hd" x="20" y="26">1 · ES KOMMT REIN</text><text class="hd" x="300" y="26">2 · DAS SYSTEM ARBEITET</text><text class="hd" x="650" y="26">3 · LIEGT BEREIT</text><text class="hd" x="935" y="26">4 · SIE</text><path class="wire wire--in" d="M210 74 C255 74 255 218 296 218"/><path class="wire wire--in" d="M210 144 C255 144 255 218 296 218"/><path class="wire wire--in" d="M210 214 C255 214 255 218 296 218"/><path class="wire wire--in" d="M210 284 C255 284 255 218 296 218"/><path class="wire wire--in" d="M210 354 C255 354 255 218 296 218"/><path class="wire wire--out" d="M584 218 C614 218 614 67 644 67"/><path class="wire wire--ok" d="M880 67 C908 67 908 205 931 205"/><path class="wire wire--out" d="M584 218 C614 218 614 125 644 125"/><path class="wire wire--ok" d="M880 125 C908 125 908 205 931 205"/><path class="wire wire--out" d="M584 218 C614 218 614 183 644 183"/><path class="wire wire--ok" d="M880 183 C908 183 908 205 931 205"/><path class="wire wire--out" d="M584 218 C614 218 614 241 644 241"/><path class="wire wire--ok" d="M880 241 C908 241 908 205 931 205"/><path class="wire wire--out" d="M584 218 C614 218 614 299 644 299"/><path class="wire wire--ok" d="M880 299 C908 299 908 205 931 205"/><path class="wire wire--out" d="M584 218 C614 218 614 357 644 357"/><path class="wire wire--ok" d="M880 357 C908 357 908 205 931 205"/><text class="nt" x="196" y="71" text-anchor="end">Neue E-Mail</text><text class="ns" x="196" y="88" text-anchor="end">Gmail-Postfach</text><text class="nt" x="196" y="141" text-anchor="end">Kontaktformular</text><text class="ns" x="196" y="158" text-anchor="end">auf Ihrer Website</text><text class="nt" x="196" y="211" text-anchor="end">Rechnung, Beleg</text><text class="ns" x="196" y="228" text-anchor="end">PDF oder Foto</text><text class="nt" x="196" y="281" text-anchor="end">Auftrag erledigt</text><text class="ns" x="196" y="298" text-anchor="end">Eintrag in der Liste</text><text class="nt" x="196" y="351" text-anchor="end">Termin steht an</text><text class="ns" x="196" y="368" text-anchor="end">Terminliste</text><text class="nt" x="660" y="64">Antwort-Entwurf</text><text class="ns" x="660" y="81">nach Dringlichkeit sortiert</text><text class="nt" x="660" y="122">Angebots-Entwurf</text><text class="ns" x="660" y="139">aus Ihrer Preisliste</text><text class="nt" x="660" y="180">Anfrage in der Liste</text><text class="ns" x="660" y="197">alles an einer Stelle</text><text class="nt" x="660" y="238">Beleg im Ordner</text><text class="ns" x="660" y="255">sinnvoll benannt</text><text class="nt" x="660" y="296">Erinnerung an Kunden</text><text class="ns" x="660" y="313">Termine, offene Angebote</text><text class="nt" x="660" y="354">Bewertungs-Anfrage</text><text class="ns" x="660" y="371">nur mit Einwilligung</text><text class="nt nt--big" x="330" y="124">KI-Ablauf</text><text class="ns" x="330" y="144">läuft rund um die Uhr</text><circle class="num" cx="342" cy="180" r="11"/><text class="numt" x="342" y="184">1</text><text class="nt" x="362" y="185">Liest Inhalt und Anhang</text><path class="step-line" d="M342 191 V209"/><circle class="num" cx="342" cy="220" r="11"/><text class="numt" x="342" y="224">2</text><text class="nt" x="362" y="225">Erkennt Thema und Dringlichkeit</text><path class="step-line" d="M342 231 V249"/><circle class="num" cx="342" cy="260" r="11"/><text class="numt" x="342" y="264">3</text><text class="nt" x="362" y="265">Holt Preisliste und Listen dazu</text><path class="step-line" d="M342 271 V289"/><circle class="num" cx="342" cy="300" r="11"/><text class="numt" x="342" y="304">4</text><text class="nt" x="362" y="305">Schreibt Entwurf oder legt ab</text><text class="nt nt--big" x="951" y="185">Sie geben</text><text class="nt nt--big" x="951" y="207">frei</text><text class="ns" x="951" y="230">erst dann geht</text><text class="ns" x="951" y="246">etwas raus</text><text class="nt" x="362" y="388">Fehler-Alarm</text><text class="ns" x="362" y="404">hakt etwas, wissen Sie es sofort</text><path class="alarm" d="M342 311 V372"/><circle class="alarm" cx="342" cy="384" r="10"/><circle class="st" cx="210" cy="74" r="5"/><circle class="st" cx="210" cy="144" r="5"/><circle class="st" cx="210" cy="214" r="5"/><circle class="st" cx="210" cy="284" r="5"/><circle class="st" cx="210" cy="354" r="5"/><circle class="st" cx="296" cy="218" r="5"/><circle class="st" cx="584" cy="218" r="5"/><circle class="st" cx="644" cy="67" r="5"/><circle class="st" cx="644" cy="125" r="5"/><circle class="st" cx="644" cy="183" r="5"/><circle class="st" cx="644" cy="241" r="5"/><circle class="st" cx="644" cy="299" r="5"/><circle class="st" cx="644" cy="357" r="5"/><circle class="st" cx="931" cy="205" r="5"/><circle class="st-dot" cx="880" cy="67" r="3"/><circle class="st-dot" cx="880" cy="125" r="3"/><circle class="st-dot" cx="880" cy="183" r="3"/><circle class="st-dot" cx="880" cy="241" r="3"/><circle class="st-dot" cx="880" cy="299" r="3"/><circle class="st-dot" cx="880" cy="357" r="3"/><circle class="pulse" r="4"><animateMotion dur="2.4s" begin="0.00s" repeatCount="indefinite" path="M210 74 C255 74 255 218 296 218"/></circle><circle class="pulse" r="4"><animateMotion dur="2.4s" begin="0.50s" repeatCount="indefinite" path="M210 144 C255 144 255 218 296 218"/></circle><circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.00s" repeatCount="indefinite" path="M210 214 C255 214 255 218 296 218"/></circle><circle class="pulse" r="4"><animateMotion dur="2.4s" begin="1.50s" repeatCount="indefinite" path="M210 284 C255 284 255 218 296 218"/></circle><circle class="pulse" r="4"><animateMotion dur="2.4s" begin="2.00s" repeatCount="indefinite" path="M210 354 C255 354 255 218 296 218"/></circle><circle class="pulse pulse--ok" r="4"><animateMotion dur="2.2s" begin="1.20s" repeatCount="indefinite" path="M584 218 C614 218 614 67 644 67"/></circle><circle class="pulse pulse--ok" r="4"><animateMotion dur="2.2s" begin="1.65s" repeatCount="indefinite" path="M584 218 C614 218 614 125 644 125"/></circle><circle class="pulse pulse--ok" r="4"><animateMotion dur="2.2s" begin="2.10s" repeatCount="indefinite" path="M584 218 C614 218 614 183 644 183"/></circle><circle class="pulse pulse--ok" r="4"><animateMotion dur="2.2s" begin="2.55s" repeatCount="indefinite" path="M584 218 C614 218 614 241 644 241"/></circle><circle class="pulse pulse--ok" r="4"><animateMotion dur="2.2s" begin="3.00s" repeatCount="indefinite" path="M584 218 C614 218 614 299 644 299"/></circle><circle class="pulse pulse--ok" r="4"><animateMotion dur="2.2s" begin="3.45s" repeatCount="indefinite" path="M584 218 C614 218 614 357 644 357"/></circle></svg><svg class="flow-tall" viewBox="0 0 360 812"><text class="hd" x="10" y="18">1 · ES KOMMT REIN</text><text class="nt" x="24" y="50">Neue E-Mail</text><text class="ns" x="24" y="67">Gmail</text><text class="nt" x="199" y="50">Kontaktformular</text><text class="ns" x="199" y="67">Website</text><text class="nt" x="24" y="104">Rechnung, Beleg</text><text class="ns" x="24" y="121">PDF, Foto</text><text class="nt" x="199" y="104">Auftrag erledigt</text><text class="ns" x="199" y="121">Liste</text><text class="nt" x="111" y="158">Termin steht an</text><text class="ns" x="111" y="175">Terminliste</text><path class="wire wire--in" d="M180 186 V212"/><text class="hd" x="10" y="232">2 · DAS SYSTEM ARBEITET</text><text class="nt nt--big" x="28" y="274">KI-Ablauf</text><text class="ns" x="28" y="293">rund um die Uhr</text><circle class="num" cx="38" cy="322" r="11"/><text class="numt" x="38" y="326">1</text><text class="nt" x="58" y="327">Liest Inhalt und Anhang</text><path class="step-line" d="M38 333 V347"/><circle class="num" cx="38" cy="358" r="11"/><text class="numt" x="38" y="362">2</text><text class="nt" x="58" y="363">Erkennt Thema und Dringlichkeit</text><path class="step-line" d="M38 369 V383"/><circle class="num" cx="38" cy="394" r="11"/><text class="numt" x="38" y="398">3</text><text class="nt" x="58" y="399">Holt Preisliste und Listen dazu</text><path class="step-line" d="M38 405 V419"/><circle class="num" cx="38" cy="430" r="11"/><text class="numt" x="38" y="434">4</text><text class="nt" x="58" y="435">Schreibt Entwurf oder legt ab</text><path class="wire wire--out" d="M180 452 V478"/><text class="hd" x="10" y="498">3 · LIEGT BEREIT</text><text class="nt" x="24" y="530">Antwort-Entwurf</text><text class="ns" x="24" y="547">sortiert</text><text class="nt" x="199" y="530">Angebots-Entwurf</text><text class="ns" x="199" y="547">aus Preisliste</text><text class="nt" x="24" y="584">Anfrage-Liste</text><text class="ns" x="24" y="601">an einer Stelle</text><text class="nt" x="199" y="584">Beleg im Ordner</text><text class="ns" x="199" y="601">sinnvoll benannt</text><text class="nt" x="24" y="638">Erinnerung</text><text class="ns" x="24" y="655">Termine, Angebote</text><text class="nt" x="199" y="638">Bewertung</text><text class="ns" x="199" y="655">mit Einwilligung</text><path class="wire wire--ok" d="M180 668 V694"/><text class="nt nt--big" x="28" y="718">Sie geben frei</text><text class="ns" x="28" y="736">erst dann geht etwas raus</text><text class="nt" x="26" y="780">Fehler-Alarm</text><text class="ns" x="26" y="796">hakt etwas, wissen Sie es sofort</text><circle class="st" cx="180" cy="186" r="5"/><circle class="st" cx="180" cy="212" r="5"/><circle class="st" cx="180" cy="452" r="5"/><circle class="st" cx="180" cy="478" r="5"/><circle class="st" cx="180" cy="668" r="5"/><circle class="st" cx="180" cy="694" r="5"/></svg></div>
-          </div>
-        </article>
-        <article class="card card--open card--chat span-12" data-reveal>
-          <h3>KI-Chatbot für Ihre Website</h3>
-          <p>Der Chatbot erscheint als Chatfenster direkt auf Ihrer Website. Dort beantwortet er häufige Fragen Ihrer Kunden rund um die Uhr, zum Beispiel zu Leistungen, Preisen und Öffnungszeiten. Er nimmt Anfragen und Terminwünsche auf. Wenn ein Mensch gefragt ist, gibt er an Sie weiter.</p>
-          <div class="panel" aria-hidden="true">
-            <div class="chat-card mini-chat">
-              <div class="chat-card__h"><span class="av"></span>KI-Assistent · Kosmetikstudio<small>● online</small></div>
-              <div class="chat-card__b">
-                <div class="msg msg--me">Habt ihr am Samstag noch einen Termin für eine Gesichtsbehandlung frei?</div>
-                <div class="msg msg--bot">Ich notiere Ihren Wunsch für Samstag. Das Studio bestätigt ihn per E-Mail.</div>
-                <div class="msg msg--me">Ja, gerne.</div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="websites" aria-labelledby="websites-h">
     <div class="wrap">
@@ -641,26 +517,6 @@ body { background: #02040b; }
     </div>
   </section>
 
-  <section class="section" id="branchen" aria-labelledby="branchen-h">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="branchen-h">Abläufe für Ihren Betrieb. <span class="muted">Wählen Sie Ihre Branche.</span></h2>
-      </div>
-      <div class="grid">
-        <div class="span-5 chips" role="group" aria-label="Branche wählen" id="trade-chips"></div>
-        <div class="board span-7" data-reveal style="--d:100ms">
-          <div class="trade" aria-live="polite">
-            <div class="trade__live" id="trade-live">
-              <h3 id="trade-name">Autowerkstätten</h3>
-            </div>
-            <div class="trade__live trade__row"><span class="tag tag--chat">C1</span><p><span class="lbl">Das klärt der Chatbot</span><span id="trade-q">Terminanfragen, Inspektionen und Fragen zu Leistungen</span></p></div>
-            <div class="trade__live trade__row"><span class="tag tag--mail">M2</span><p><span class="lbl">Automatisch im Hintergrund</span><span id="trade-a">Terminbestätigungen und Erinnerungen sowie vorbereitete Kostenvoranschläge</span></p></div>
-            <div class="trade__live trade__row"><span class="tag tag--office">B3</span><p><span class="lbl">Dazu für jeden Betrieb</span>Eingehende E-Mails sortieren, Antwortentwürfe vorbereiten und Dokumente ablegen.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="preise" aria-labelledby="preise-h">
     <div class="wrap">
@@ -725,7 +581,7 @@ body { background: #02040b; }
           <a class="nav__logo" href="#top"><img src="logo.webp" alt="" width="32" height="32" style="border-radius:8px">Bergmann AI</a>
           <p class="footer__lede">KI-Chatbots, Automatisierungen und Websites für Betriebe. Shawn Bergmann, Halle (Westf.).</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h4>Leistungen</h4><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#buero">Büro</a></li><li><a href="#websites">Websites</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h4>Leistungen</h4><ul><li><a href="#buero">Büro</a></li><li><a href="#websites">Websites</a></li></ul></div>
         <div class="span-2 footer__col"><h4>Bergmann AI</h4><ul><li><a href="#preise">Preise</a></li><li><a href="#fragen">Fragen</a></li></ul></div>
         <div class="span-2 footer__col"><h4>Kontakt</h4><ul><li><a href="mailto:bergmannai2@gmail.com">bergmannai2@gmail.com</a></li><li><a href="https://calendly.com/shawnhunter2501/30min" target="_blank" rel="noopener">Termin</a></li></ul></div>
       </div>
@@ -793,39 +649,6 @@ body { background: #02040b; }
     document.querySelectorAll('main > section, footer.closing').forEach(function (el) { io.observe(el); });
   })();
 
-  /* performance: in the flow diagrams the moving light points get their own layer (a sealed box exactly
-     over the picture), so their movement does not lay out the diagram with its texts, or the page, in
-     every frame */
-  function fxLayer(base, fx, fill) {
-    var box = document.createElement('div'), host = base.parentNode;
-    box.className = 'fx-box'; box.setAttribute('aria-hidden', 'true'); box.appendChild(fx); host.appendChild(box);
-    /* a point that starts later would wait in the corner until then: start it already under way, in the same phase */
-    Array.prototype.forEach.call(fx.querySelectorAll('animateMotion[begin]'), function (m) {
-      var bg = parseFloat(m.getAttribute('begin')), dur = parseFloat(m.getAttribute('dur'));
-      if (bg > 0 && dur > 0) m.setAttribute('begin', (bg - dur * Math.ceil(bg / dur)).toFixed(2) + 's');
-    });
-    if (fill) { box.style.inset = '0'; return; }
-    var place = function () {
-      var r = base.getBoundingClientRect(), h = host.getBoundingClientRect();
-      if (!r.width) { box.style.display = 'none'; return; }
-      box.style.display = '';
-      box.style.left = (r.left - h.left - host.clientLeft) + 'px'; box.style.top = (r.top - h.top - host.clientTop) + 'px';
-      box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
-    };
-    place();
-    if (typeof ResizeObserver === 'function') { var ro = new ResizeObserver(place); ro.observe(base); ro.observe(host); }
-    else window.addEventListener('resize', place);
-  }
-  document.querySelectorAll('.flow svg').forEach(function (sv) {
-    var pts = sv.querySelectorAll('circle.pulse');
-    if (!pts.length) return;
-    if (reduce) { Array.prototype.forEach.call(pts, function (c) { c.remove(); }); return; }   /* reduced motion: no moving points */
-    var fx = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    fx.setAttribute('viewBox', sv.getAttribute('viewBox'));
-    fx.setAttribute('preserveAspectRatio', sv.getAttribute('preserveAspectRatio') || 'xMidYMid meet');
-    Array.prototype.forEach.call(pts, function (c) { fx.appendChild(c); });
-    fxLayer(sv, fx);
-  });
 
 
   /* stars */
@@ -862,44 +685,6 @@ body { background: #02040b; }
   }
 
 
-  /* industries: from the acquisition templates */
-  var T = [
-    ['Autohäuser', 'Fahrzeugverfügbarkeit, Probefahrten und Werkstatttermine', 'Probefahrt- und Werkstatttermine bestätigen und per Erinnerung absichern'],
-    ['Autowerkstätten', 'Terminanfragen, Inspektionen und Fragen zu Leistungen', 'Terminbestätigungen und Erinnerungen sowie vorbereitete Kostenvoranschläge'],
-    ['Immobilienmakler', 'Objektanfragen, Besichtigungstermine und erste Interessentenfragen', 'Besichtigungstermine koordinieren und Interessenten vorsortieren'],
-    ['Friseursalons', 'Terminfragen, Leistungen und Öffnungszeiten', 'Terminbestätigungen, Erinnerungen und Bewertungsanfragen nach dem Besuch'],
-    ['Kosmetikstudios', 'Terminfragen, Behandlungen und Preise', 'Terminbestätigungen, Erinnerungen und Bewertungsanfragen nach dem Besuch'],
-    ['Fitnessstudios', 'Probetraining, Mitgliedschaften und Kurszeiten', 'Probetrainings vereinbaren und danach automatisch nachfassen'],
-    ['Fahrschulen', 'Anmeldung, Führerscheinklassen und Kursstarts', 'Anmeldungen aufnehmen und benötigte Unterlagen automatisch anfordern'],
-    ['Hotels', 'Verfügbarkeit, Check-in und Fragen zur Ausstattung', 'Anfragen beantworten und Buchungsbestätigungen vorbereiten'],
-    ['Pensionen', 'Verfügbarkeit, Anreise und Fragen zur Ausstattung', 'Anfragen beantworten und Buchungsbestätigungen vorbereiten'],
-    ['Handwerksbetriebe', 'Angebotsanfragen, Terminwünsche und Fragen zum Einsatzgebiet', 'Anfragen aufnehmen, Angebote vorbereiten und Termine bestätigen'],
-    ['Elektrobetriebe', 'Terminwünsche, Angebotsanfragen und Fragen zum Einsatzgebiet', 'Anfragen aufnehmen, Angebote vorbereiten und Termine bestätigen'],
-    ['Sanitär und Heizung', 'Störungsmeldungen, Terminwünsche und Angebotsanfragen', 'Störungsmeldungen aufnehmen, Termine bestätigen und Angebote vorbereiten'],
-    ['Steuerberater', 'Terminanfragen, Fragen zu Unterlagen und Erstkontakte', 'Erstanfragen aufnehmen, Unterlagen anfordern und Termine bestätigen'],
-    ['Rechtsanwaltskanzleien', 'Erstanfragen, Terminwünsche und Fragen zum Ablauf', 'Erstanfragen aufnehmen, Unterlagen anfordern und Termine bestätigen'],
-    ['Reisebüros', 'Reiseanfragen, Beratungstermine und Fragen zu Buchungen', 'Reiseanfragen aufnehmen und Beratungstermine koordinieren'],
-    ['Lokale Dienstleister', 'Fragen zu Leistungen, Öffnungszeiten und Terminen', 'Anfragen aufnehmen, Termine bestätigen und Angebote vorbereiten']
-  ];
-  var wrap = document.getElementById('trade-chips');
-  var live = document.querySelectorAll('.trade__live');
-  function show(i, animate) {
-    var set = function () {
-      document.getElementById('trade-name').textContent = T[i][0];
-      document.getElementById('trade-q').textContent = T[i][1];
-      document.getElementById('trade-a').textContent = T[i][2];
-    };
-    wrap.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-pressed', i === j); });
-    if (!animate || reduce) return set();
-    live.forEach(function (l) { l.classList.add('is-swapping'); });
-    setTimeout(function () { set(); live.forEach(function (l) { l.classList.remove('is-swapping'); }); }, 160);
-  }
-  T.forEach(function (t, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = t[0];
-    b.addEventListener('click', function () { show(i, true); });
-    wrap.appendChild(b);
-  });
-  show(1, false);
 
 
 
