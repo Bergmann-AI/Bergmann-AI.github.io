@@ -67,15 +67,6 @@ main h2 .muted, .closing h2 .muted { font-style: italic; }
 /* line codes (C1, M2, B3): small mono letters in champagne, no plate */
 .tag { display: inline-block; min-width: 34px; font: 400 13px/24px var(--font-mono); letter-spacing: .04em; color: var(--gold); }
 
-/* ---------- the mini chat in "Leistungen": only the speech bubbles, no window ---------- */
-.chat-card { position: absolute; right: var(--s-6); bottom: var(--s-6); width: 320px; z-index: 2; color: var(--p-ink); font-size: 14px; }
-.chat-card__h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding-bottom: 12px; font: 400 20px/1.1 var(--font-display); }
-.chat-card__h .av { width: 26px; height: 26px; border-radius: 50%; background: var(--tint); flex: none; }
-.chat-card__h small { margin-left: auto; font: 400 13px var(--font-text); color: var(--p-muted); }
-.chat-card__b { display: grid; gap: 9px; }
-.msg { max-width: 86%; padding: 9px 12px; border-radius: 2px; line-height: 1.42; }
-.msg--me { justify-self: end; background: var(--p-ink); color: #0b0d12; }
-.msg--bot { background: var(--tint); color: var(--p-ink); }
 
 
 /* ---------- space hero ---------- */
@@ -129,7 +120,7 @@ main, footer.closing { position: relative; z-index: 1; }
 main > section.section:not(.hero), footer.closing { background: var(--veil); }
 main > section#vertrauen { background: linear-gradient(to bottom, rgb(2 4 11 / 0), var(--veil) 220px); }
 main, footer.closing { text-shadow: 0 1px 14px rgb(2 4 11 / .75); }
-.btn--primary, .msg--me, .ck-btns span:first-child, .wf-btn { text-shadow: none; }
+.btn--primary, .ck-btns span:first-child { text-shadow: none; }
 /* hero photo */
 
 .hero--space::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 52% 46% at 50% 36%, rgb(5 9 12 / .7), transparent 72%); }
@@ -291,31 +282,14 @@ main > section#buero { height: auto !important; }
 .viewport { position: relative; height: 100%; overflow: hidden; border-radius: 2px 2px 0 0; }
 .phone { position: absolute; right: 5%; bottom: 8%; width: 23%; aspect-ratio: 9 / 19; border-radius: 14px; padding: 8px; background: var(--p-bg); border: 1px solid var(--hair-strong); }
 .phone .viewport { border-radius: 8px; }
-.demo { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms var(--ease-out); color: var(--p-ink); }
-.demo.is-on { opacity: 1; }
-.demo.is-on .wf > * { animation: wfin .7s var(--ease-out) both; }
-.demo.is-on .wf > :nth-child(2) { animation-delay: .15s; } .demo.is-on .wf > :nth-child(3) { animation-delay: .3s; } .demo.is-on .wf > :nth-child(4) { animation-delay: .45s; }
-@keyframes wfin { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
-.wf { display: grid; gap: 12px; padding: 14px 16px; height: 100%; align-content: start; }
-.wf-nav { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--hair); font: 700 12px var(--font-text); }
-.wf-nav i { display: flex; gap: 6px; } .wf-nav i::before, .wf-nav i::after, .wf-nav i b { content: ""; display: block; width: 26px; height: 5px; border-radius: 3px; background: rgb(243 238 226 / .25); }
-.wf-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: center; }
-.wf-hero h4 { font: 400 21px/1.08 var(--font-display); letter-spacing: 0; margin-bottom: 8px; color: var(--p-ink); }
-.wf-line { height: 5px; border-radius: 3px; background: rgb(243 238 226 / .22); margin-bottom: 6px; }
-.wf-line.s { width: 70%; }
-.wf-btn { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 2px; background: var(--p-ink); color: #0b0d12; font-size: 11px; font-weight: 700; }
-.wf-art { aspect-ratio: 4 / 3; display: grid; place-items: center; }
-.wf-art svg { width: 44%; height: auto; fill: none; stroke: var(--gold); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-.wf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.wf-cards span { padding: 9px 0; font-size: 10.5px; color: var(--p-muted); }
-.wf-cards b { display: block; color: var(--p-ink); font-size: 11.5px; margin-bottom: 4px; }
-.dm-chat { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--p-ink); display: grid; place-items: center; animation: bob 3s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-4px); } }
-.phone .wf { padding: 18px 10px 10px; gap: 10px; }
-.phone .wf-hero { grid-template-columns: 1fr; gap: 10px; }
-.phone .wf-hero h4 { font-size: 15px; }
-.phone .wf-cards { grid-template-columns: 1fr; }
-.phone .wf-nav i { display: none; }
+/* the real templates (vorlagen/) run live in the screens; until one has loaded, its still image stands there */
+.tpl { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease-out), visibility 0s linear 500ms; }
+.tpl.is-on { opacity: 1; visibility: visible; transition: opacity 500ms var(--ease-out); }
+.tpl__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.tpl__site { position: absolute; left: 0; top: 0; border: 0; background: #000; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity 600ms var(--ease-out); }
+.tpl.is-loaded .tpl__site { opacity: 1; }
+.tpl:not(.is-on) .tpl__site, .stage-dev.is-away .tpl__site { display: none; }
+.phone .viewport { background: #000; }
 .ws-dots { position: absolute; left: 6%; bottom: 6%; display: flex; gap: 28px; z-index: 3; }
 .ws-dots button { height: 44px; padding: 0; border: 0; background: none; color: var(--p-muted); font: 400 15px var(--font-text); cursor: pointer; transition: background 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out); }
 .ws-dots button[aria-pressed="true"] { color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 8px; }
@@ -342,7 +316,6 @@ main > section#buero { height: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js .hero__text > *, .js .hero-map .stations, .js .hero-map .labels { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
   .js .hero-map .ln { animation: none; stroke-dashoffset: 0; }
-  .dm-chat, .demo.is-on .wf > * { animation: none !important; }
 }
 @media (max-width: 1023px) {
   .stage-dev { min-height: 480px; margin-top: var(--s-7); }
@@ -351,13 +324,13 @@ main > section#buero { height: auto !important; }
   .stage-dev { min-height: 340px; }
   .laptop { left: 6%; width: 84%; top: 8%; }
   .phone { width: 30%; right: 3%; bottom: 14%; padding: 6px; }
-  .dm-hero h4 { font-size: 15px; }   .ws-dots { left: 4%; bottom: 4%; }
+  .ws-dots { left: 4%; bottom: 4%; }
 }
 
 /* ---------- motion safety ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-map .train { animation: none !important; display: none; }
-  .chat-card [data-step], .consent { transition: none !important; }
+  .consent { transition: none !important; }
 }
 
 
@@ -504,13 +477,12 @@ body { background: #02040b; }
           </ul>
           <a data-anfrage="Website für lokale Betriebe" class="btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Website anfragen</a>
         </div>
-        <div class="span-7 stage-dev" data-reveal style="--d:120ms" role="img" aria-label="Schematische Beispiel-Websites für einen Blumenladen, ein Café und eine Fahrradwerkstatt auf Laptop und Handy">
-          <div class="laptop" aria-hidden="true"><div class="laptop__screen"><div class="viewport" data-demos></div></div><div class="laptop__base"></div></div>
-          <div class="phone" aria-hidden="true"><div class="viewport" data-demos data-phone></div></div>
-          <div class="ws-dots" role="group" aria-label="Beispiel wählen">
-            <button type="button" aria-pressed="true" data-ws="0">Blumenladen</button>
-            <button type="button" aria-pressed="false" data-ws="1">Café</button>
-            <button type="button" aria-pressed="false" data-ws="2">Fahrradwerkstatt</button>
+        <div class="span-7 stage-dev" data-reveal style="--d:120ms" role="img" aria-label="Zwei Website-Vorlagen von Bergmann AI auf Laptop und Handy: eine Seite für einen Privatjet-Anbieter und eine für ein Parfumhaus">
+          <div class="laptop" aria-hidden="true" inert><div class="laptop__screen"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/" data-w="1440"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-laptop-600.webp" srcset="assets/img/vorlagen/parfum-laptop-600.webp 600w, assets/img/vorlagen/parfum-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="1440"></iframe></div></div></div><div class="laptop__base"></div></div>
+          <div class="phone" aria-hidden="true" inert><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/?handy=1" data-w="390"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="390"></iframe></div></div></div>
+          <div class="ws-dots" role="group" aria-label="Vorlage wählen">
+            <button type="button" aria-pressed="true" data-ws="0">Privatjet</button>
+            <button type="button" aria-pressed="false" data-ws="1">Parfum</button>
           </div>
         </div>
       </div>
@@ -669,66 +641,58 @@ body { background: #02040b; }
   });
   if (reduce && map) map.pauseAnimations && map.pauseAnimations();
 
-  /* hero chat: replay the conversation, one message after another */
-  var card = document.querySelector('[data-chat-loop]');
-  if (card && !reduce) {
-    var steps = card.querySelectorAll('[data-step]');
-    var play = function () {
-      card.classList.add('is-replaying');
-      steps.forEach(function (s) { s.classList.remove('is-in'); });
-      steps.forEach(function (s, i) { setTimeout(function () { s.classList.add('is-in'); }, 500 + i * 900); });
-      setTimeout(function () { card.classList.remove('is-replaying'); }, 500 + steps.length * 900);
+
+
+
+
+
+  /* website showcase: the real templates run in laptop and phone, scaled from their own width
+     (laptop 1440 px, phone 390 px). They load only after the page has loaded and once the stage comes
+     near, the shown template only; out of sight their frames rest (display: none) */
+  var stage = document.querySelector('.stage-dev');
+  if (stage) {
+    var wsBtns = stage.querySelectorAll('[data-ws]'), wsI = 0, wsNear = false, wsReady = false;
+    var wsFrames = stage.querySelectorAll('.tpl__site');
+    var wsFit = function () {
+      wsFrames.forEach(function (f) {
+        var vp = f.parentNode, w = vp.clientWidth, h = vp.clientHeight, bw = +f.dataset.w;
+        if (!w || !h) return;
+        var k = w / bw;
+        f.style.width = bw + 'px'; f.style.height = Math.round(h / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(5) + ')';
+      });
     };
-    var chatTimer = 0, chatOn = function (on) { clearInterval(chatTimer); chatTimer = 0; if (on) { play(); chatTimer = setInterval(play, 9000); } };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { chatOn(es[es.length - 1].isIntersecting); }).observe(card);   /* replays only while it can be seen */
-    else { setTimeout(play, 600); setInterval(play, 9000); }
+    var wsLoad = function () {
+      if (!wsReady || !wsNear) return;
+      stage.querySelectorAll('.tpl[data-tpl="' + wsI + '"] .tpl__site').forEach(function (f) {
+        if (f.getAttribute('src')) return;
+        f.addEventListener('load', function () {
+          var t = f.parentNode, win = f.contentWindow;
+          /* shown once the template has drawn its first picture, so it matches the still image */
+          try { win.requestAnimationFrame(function () { win.requestAnimationFrame(function () { t.classList.add('is-loaded'); }); }); }
+          catch (e) { t.classList.add('is-loaded'); }
+        }, { once: true });
+        f.src = f.dataset.src;
+      });
+    };
+    var wsShow = function (i) {
+      wsI = i;
+      stage.querySelectorAll('.tpl').forEach(function (t) { t.classList.toggle('is-on', +t.dataset.tpl === i); });
+      wsBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', i === j); });
+      wsLoad();
+    };
+    wsBtns.forEach(function (b) { b.addEventListener('click', function () { wsShow(+b.dataset.ws); }); });
+    wsFit();
+    if (typeof ResizeObserver === 'function') new ResizeObserver(wsFit).observe(stage); else window.addEventListener('resize', wsFit);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        wsNear = es[es.length - 1].isIntersecting;
+        stage.classList.toggle('is-away', !wsNear);
+        wsLoad();
+      }, { rootMargin: '400px 0px' }).observe(stage);
+    } else wsNear = true;
+    var wsGo = function () { wsReady = true; wsLoad(); };
+    if (document.readyState === 'complete') wsGo(); else window.addEventListener('load', wsGo);
   }
-
-
-
-
-
-  /* website showcase */
-  var ART = {
-    flower: '<svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="5"/><path d="M24 13c-3-8 6-8 0 0M29 18c8-3 8 6 0 0M24 23c3 8-6 8 0 0M19 18c-8 3-8-6 0 0"/><path d="M24 23v19M24 34c-5-1-8-4-9-8M24 30c5-1 8-4 9-8"/></svg>',
-    cup: '<svg viewBox="0 0 48 48"><path d="M10 18h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10z"/><path d="M34 21h3a5 5 0 0 1 0 10h-3M16 7c-2 3 2 5 0 8M22 7c-2 3 2 5 0 8M28 7c-2 3 2 5 0 8"/></svg>',
-    bike: '<svg viewBox="0 0 48 48"><circle cx="11" cy="31" r="8"/><circle cx="37" cy="31" r="8"/><path d="M11 31l8-14h12l6 14M19 17l6 14h-14M25 31l6-14M17 13h6"/></svg>'
-  };
-  var DEMOS = [
-    { name: 'Ihr Blumenladen', h: 'Frische Sträuße für jeden Anlass', b: 'Strauß bestellen', art: 'flower', cards: [['Sträuße', 'Saisonal gebunden'], ['Hochzeit', 'Beratung vor Ort'], ['Lieferung', 'Am selben Tag']] },
-    { name: 'Ihr Café', h: 'Kaffee, Kuchen und Frühstück', b: 'Tisch reservieren', art: 'cup', cards: [['Frühstück', 'Ab 8 Uhr'], ['Torten', 'Auf Vorbestellung'], ['Feiern', 'Bis 30 Gäste']] },
-    { name: 'Ihre Fahrradwerkstatt', h: 'Reparatur und Inspektion', b: 'Termin buchen', art: 'bike', cards: [['Inspektion', 'Mit Checkliste'], ['E-Bikes', 'Akku-Service'], ['Ersatzteile', 'Vorrätig']] }
-  ];
-  var bubble = '<span class="dm-chat"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M4 5.5h12v7H9l-3.5 3v-3H4z" fill="none" stroke="#04121a" stroke-width="1.8" stroke-linejoin="round"/></svg></span>';
-  document.querySelectorAll('[data-demos]').forEach(function (vp) {
-    vp.innerHTML = DEMOS.map(function (d, i) {
-      return '<div class="demo' + (i === 0 ? ' is-on' : '') + '"><div class="wf">' +
-        '<div class="wf-nav"><span>' + d.name + '</span><i><b></b></i></div>' +
-        '<div class="wf-hero"><div><h4>' + d.h + '</h4><div class="wf-line"></div><div class="wf-line s"></div><span class="wf-btn">' + d.b + '</span></div><div class="wf-art">' + ART[d.art] + '</div></div>' +
-        '<div class="wf-cards">' + d.cards.map(function (c) { return '<span><b>' + c[0] + '</b>' + c[1] + '</span>'; }).join('') + '</div>' +
-        '</div>' + bubble + '</div>';
-    }).join('');
-  });
-  var wsBtns = document.querySelectorAll('[data-ws]'), wsI = 0, wsTimer;
-  function wsShow(i) {
-    wsI = i;
-    document.querySelectorAll('[data-demos]').forEach(function (vp) { vp.querySelectorAll('.demo').forEach(function (d, j) { d.classList.toggle('is-on', i === j); }); });
-    wsBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', i === j); });
-  }
-  var wsSeen = !('IntersectionObserver' in window);
-  function wsAuto() { clearInterval(wsTimer); wsTimer = 0; if (!reduce && wsSeen) wsTimer = setInterval(function () { wsShow((wsI + 1) % DEMOS.length); }, 5500); }
-  wsBtns.forEach(function (b) { b.addEventListener('click', function () { wsShow(+b.dataset.ws); wsAuto(); }); });
-  /* the slideshow runs only while it can be seen */
-  if (!wsSeen) {
-    var wsVp = document.querySelectorAll('[data-demos]');
-    var wsIo = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.__seen = e.isIntersecting; });
-      var seen = Array.prototype.some.call(wsVp, function (v) { return v.__seen; });
-      if (seen !== wsSeen) { wsSeen = seen; wsAuto(); }
-    });
-    Array.prototype.forEach.call(wsVp, function (v) { wsIo.observe(v); });
-  }
-  wsAuto();
 
   /* reveal on scroll, once */
   if ('IntersectionObserver' in window && !reduce) {
