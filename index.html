@@ -297,8 +297,29 @@ main > section#buero { height: auto !important; }
 .ws-dots button:active { transform: scale(.97); }
 
 /* ---------- reveal and station lighting ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+/* reveal on scroll, once, in reading order (script: "reveal on scroll"). Text and list items rise out of a soft
+   blur; headings come line by line from behind an edge; laptop and phone settle like a camera move, the site
+   inside them easing back from close up. Delay = --d (set in the markup) + --rd (place in the batch). */
+:root { --ease-reveal: cubic-bezier(.16, 1, .3, 1); }
+[data-reveal] { --reveal-wait: calc(var(--d, 0ms) + var(--rd, 0ms)); }
+.js [data-reveal-group] > * { opacity: 0; }
+.js [data-reveal]:not([data-reveal="lines"]):not([data-reveal="chars"]):not(.is-in) { opacity: 0; translate: 0 28px; filter: blur(6px); }
+.js [data-reveal].is-in { transition: opacity 900ms var(--ease-reveal), translate 1100ms var(--ease-reveal), filter 900ms var(--ease-reveal); transition-delay: var(--reveal-wait); }
+.js [data-reveal="lines"]:not(.is-split), .js [data-reveal="chars"]:not(.is-split) { opacity: 0; }
+/* words: an inline block each (also after the reveal, so no line moves); its edge clips only while revealing */
+.rw { display: inline-block; max-width: 100%; vertical-align: top; padding: .1em .08em .18em; margin: -.1em -.08em -.18em; }
+.rw > span { display: inline-block; }
+[data-reveal] .rw { overflow: clip; }
+.js [data-reveal]:not(.is-in) .rw > span { translate: 0 135%; }
+.js [data-reveal].is-in .rw > span { transition: translate 1150ms var(--ease-reveal) calc(var(--reveal-wait) + var(--ln, 0) * 90ms); }
+.js [data-reveal].is-in .rw > .rc { transition: translate 1300ms var(--ease-reveal) calc(var(--reveal-wait) + var(--ci, 0) * 40ms); }
+/* laptop and phone */
+.laptop, .phone { transform-origin: 50% 100%; }
+@media print { .js [data-reveal], .js [data-reveal] .rw > span, .js [data-reveal-group] > * { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; } }
+.js [data-reveal="media"]:not(.is-in) { opacity: 0; translate: 0 64px; scale: .96; filter: none; }
+.js [data-reveal="media"].is-in { transition: opacity 1000ms var(--ease-reveal), translate 1600ms var(--ease-reveal), scale 1600ms var(--ease-reveal); transition-delay: var(--reveal-wait); }
+.js [data-reveal="media"]:not(.is-in) .tpl { scale: 1.14; }
+.js [data-reveal="media"].is-in .tpl { transition: scale 2000ms var(--ease-reveal) var(--reveal-wait), opacity 500ms var(--ease-out); }
 .js .hero-map .ln { stroke-dashoffset: 1; animation: draw 1.6s var(--ease-out) forwards; }
 .js .hero-map .ln[data-line="mail"] { animation-delay: .25s; }
 .js .hero-map .ln[data-line="office"] { animation-delay: .5s; }
@@ -314,8 +335,12 @@ main > section#buero { height: auto !important; }
   
 }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal], .js .hero__text > *, .js .hero-map .stations, .js .hero-map .labels { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .js .hero__text > *, .js .hero-map .stations, .js .hero-map .labels { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
   .js .hero-map .ln { animation: none; stroke-dashoffset: 0; }
+  /* reduced motion: nothing moves, things only fade in */
+  .js [data-reveal]:not(.is-in) { opacity: 0 !important; translate: none !important; scale: none !important; filter: none !important; }
+  .js [data-reveal]:not(.is-in) .tpl { scale: none !important; }
+  .js [data-reveal].is-in { transition: opacity 600ms var(--ease-out) !important; }
 }
 @media (max-width: 1023px) {
   .stage-dev { min-height: 480px; margin-top: var(--s-7); }
@@ -412,8 +437,8 @@ body { background: #02040b; }
 
   <section class="hero hero--space" id="start" aria-labelledby="hero-h">
     <div class="wrap hero-space__inner">
-      <h1 id="hero-h" data-reveal><span class="hl">Automatisierungen</span>, Website-Chatbots und Websites für Betriebe</h1>
-      <div class="btn-row" data-reveal style="--d: 240ms">
+      <h1 id="hero-h" data-reveal="lines"><span class="hl">Automatisierungen</span>, Website-Chatbots und Websites für Betriebe</h1>
+      <div class="btn-row" data-reveal-group style="--d: 360ms">
         <a class="btn btn--primary" href="#demo" data-demo>Chatbot-Demo testen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <a data-anfrage="Allgemeine Anfrage" class="btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Anfrage%20Bergmann%20AI">Nachricht schreiben</a>
       </div>
@@ -422,16 +447,16 @@ body { background: #02040b; }
 
   <section class="section" id="vertrauen" aria-labelledby="vertrauen-h">
     <div class="wrap">
-      <div class="section-head" data-reveal><h2 id="vertrauen-h">Worauf Sie sich verlassen können</h2></div>
+      <div class="section-head"><h2 id="vertrauen-h" data-reveal="lines">Worauf Sie sich verlassen können</h2></div>
       <div class="grid trust">
-        <div class="board trust__card span-6" data-reveal>
+        <div class="board trust__card span-6" data-reveal-group>
           <div class="trust__visual" aria-hidden="true">
             <div class="ck-card"><b>Antwort an Kundin senden?</b><small>Entwurf mit Terminvorschlag für Donnerstag</small><div class="ck-btns"><span>Freigeben</span><span>Ändern</span></div></div>
           </div>
           <h3>Sie behalten die Kontrolle</h3>
           <p>Meine Automatisierungen bereiten vor, Sie geben frei. Ohne Ihr Okay geht nichts an Kunden raus. Was regelmäßig rausgehen soll, etwa Terminerinnerungen, geben Sie einmal frei. Auch der Chatbot auf dieser Seite lädt erst, wenn Sie zustimmen.</p>
         </div>
-        <div class="board trust__card span-6" data-reveal style="--d:100ms">
+        <div class="board trust__card span-6" data-reveal-group>
           <div class="trust__visual trust__visual--me" aria-hidden="true">
             <img src="logo.webp" alt="" width="56" height="56"><div><b>Shawn Bergmann</b><small>Bergmann AI · Halle (Westf.)</small></div>
           </div>
@@ -445,19 +470,19 @@ body { background: #02040b; }
 
   <section class="section" id="buero" aria-labelledby="buero-h">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="buero-h">Was die Büro-Automatisierung heute kann. <span class="muted">Das System bereitet vor, und Sie geben frei.</span></h2>
+      <div class="section-head">
+        <h2 id="buero-h" data-reveal="lines">Was die Büro-Automatisierung heute kann. <span class="muted">Das System bereitet vor, und Sie geben frei.</span></h2>
       </div>
-      <ul class="of-grid" data-reveal>
+      <ul class="of-grid" data-reveal-group>
         <li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l2.5-7h13L21 13v5H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg></span><div><h3>Sammelt Anfragen</h3><p>Erkennt Anfragen aus Kontaktformular und E-Mail und sammelt sie sortiert in einer Liste.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><h3>Sortiert E-Mails</h3><p>Ordnet E-Mails nach Thema und Dringlichkeit und legt einen Antwort-Entwurf dazu.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><div><h3>Entwirft Angebote</h3><p>Aus einer Anfrage und Ihrer Preisliste entsteht ein Angebotsentwurf.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></span><div><h3>Erinnert an Termine</h3><p>Erinnert Kunden an Termine und bereitet das Nachfassen bei offenen Angeboten vor.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><h3>Ordnet Belege</h3><p>Erkennt Rechnungen und Belege, benennt sie einheitlich und legt sie im richtigen Ordner ab.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><div><h3>Bittet um Bewertungen</h3><p>Bittet zufriedene Kunden nach dem Auftrag um eine Google-Bewertung, nur mit ihrer Einwilligung.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><h3>Meldet Fehler</h3><p>Meldet sofort, wenn eine Automatisierung hakt.</p></div></li>
       </ul>
-      <div class="of-rules" data-reveal style="--d:80ms">
+      <div class="of-rules" data-reveal-group>
         <div class="of-rule"><span class="of-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/></svg></span><p><b>Passt zu Ihren Programmen.</b> Alles läuft mit Gmail, Google Sheets, Webformularen und vielen anderen Programmen über Schnittstellen.</p></div>
         <div class="of-rule"><span class="of-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l3 3 5-6"/></svg></span><p><b>Sie haben das letzte Wort.</b> Antworten und Angebote liegen als Entwurf bereit. Verschickt wird nur, was Sie freigeben.</p></div>
       </div>
-      <div class="of-more" data-reveal>
-        <div class="of-more__head"><h3>Auf Wunsch erweiterbar</h3><span class="of-more__tag">Zusatzbausteine auf Anfrage</span></div>
-        <ul class="of-xgrid"><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h4>Monats-Paket für den Steuerberater</h4><p>Alle Belege des Monats gesammelt, umbenannt, mit Übersichtsliste.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M12 11v4M12 18v.5"/></svg></span><div><h4>Offene Rechnungen im Blick</h4><p>Meldet unbezahlte Rechnungen und legt die Zahlungserinnerung als Entwurf bereit.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h4"/></svg></span><div><h4>Rechnungs-Entwurf</h4><p>Nach erledigtem Auftrag direkt in lexoffice oder sevDesk.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><div><h4>Wochenbericht jeden Montag</h4><p>Neue Anfragen, Angebote, offene Rechnungen und Termine auf einen Blick.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><h4>Online-Terminbuchung</h4><p>Mit automatischer Bestätigung und Erinnerung am Vortag.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h4>Rückruf-Aufgaben</h4><p>Ein verpasster Anruf oder eine Anfrage wird zur Aufgabe für den richtigen Mitarbeiter.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><div><h4>Kundenliste (einfaches CRM)</h4><p>Füllt sich von selbst mit jeder neuen Anfrage.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><div><h4>Nachbestell-Erinnerung</h4><p>Erinnert rechtzeitig, wenn Material oder Ware nachbestellt werden muss.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><div><h4>Social-Media-Entwürfe</h4><p>Aus Foto und Stichworten wird ein fertiger Post zum Freigeben.</p></div></li></ul>
+      <div class="of-more">
+        <div class="of-more__head" data-reveal><h3>Auf Wunsch erweiterbar</h3><span class="of-more__tag">Zusatzbausteine auf Anfrage</span></div>
+        <ul class="of-xgrid" data-reveal-group><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><div><h4>Monats-Paket für den Steuerberater</h4><p>Alle Belege des Monats gesammelt, umbenannt, mit Übersichtsliste.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M12 11v4M12 18v.5"/></svg></span><div><h4>Offene Rechnungen im Blick</h4><p>Meldet unbezahlte Rechnungen und legt die Zahlungserinnerung als Entwurf bereit.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h4"/></svg></span><div><h4>Rechnungs-Entwurf</h4><p>Nach erledigtem Auftrag direkt in lexoffice oder sevDesk.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><div><h4>Wochenbericht jeden Montag</h4><p>Neue Anfragen, Angebote, offene Rechnungen und Termine auf einen Blick.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><h4>Online-Terminbuchung</h4><p>Mit automatischer Bestätigung und Erinnerung am Vortag.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h4>Rückruf-Aufgaben</h4><p>Ein verpasster Anruf oder eine Anfrage wird zur Aufgabe für den richtigen Mitarbeiter.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><div><h4>Kundenliste (einfaches CRM)</h4><p>Füllt sich von selbst mit jeder neuen Anfrage.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><div><h4>Nachbestell-Erinnerung</h4><p>Erinnert rechtzeitig, wenn Material oder Ware nachbestellt werden muss.</p></div></li><li class="of-x"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><div><h4>Social-Media-Entwürfe</h4><p>Aus Foto und Stichworten wird ein fertiger Post zum Freigeben.</p></div></li></ul>
       </div>
     </div>
   </section>
@@ -466,21 +491,21 @@ body { background: #02040b; }
   <section class="section" id="websites" aria-labelledby="websites-h">
     <div class="wrap">
       <div class="grid">
-        <div class="span-5" data-reveal>
-          <h2 id="websites-h">Websites für lokale Betriebe</h2>
-          <p class="t-lead" style="margin-top:var(--s-5)">Viele Kunden suchen Sie zuerst auf dem Handy. Ich baue Ihnen eine Seite, die dort gut aussieht und Anfragen direkt zu Ihnen bringt.</p>
-          <ul class="ws-list">
+        <div class="span-5">
+          <h2 id="websites-h" data-reveal="lines">Websites für lokale Betriebe</h2>
+          <p class="t-lead" style="margin-top:var(--s-5)" data-reveal>Viele Kunden suchen Sie zuerst auf dem Handy. Ich baue Ihnen eine Seite, die dort gut aussieht und Anfragen direkt zu Ihnen bringt.</p>
+          <ul class="ws-list" data-reveal-group>
             <li><span>Für das Smartphone gebaut und schnell geladen.</span></li>
             <li><span>Ein klarer Kontaktweg auf jeder Seite, per Anruf, E-Mail oder Chat.</span></li>
             <li><span>Auf Wunsch mit Chatbot, der auch nach Feierabend antwortet.</span></li>
             <li><span>Änderungen an Texten und Öffnungszeiten übernehme ich mit der Pflege für Sie.</span></li>
           </ul>
-          <a data-anfrage="Website für lokale Betriebe" class="btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Website anfragen</a>
+          <a data-anfrage="Website für lokale Betriebe" class="btn btn--secondary" data-reveal href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Website anfragen</a>
         </div>
-        <div class="span-7 stage-dev" data-reveal style="--d:120ms" role="img" aria-label="Zwei Website-Vorlagen von Bergmann AI auf Laptop und Handy: eine Seite für einen Privatjet-Anbieter und eine für ein Parfumhaus">
-          <div class="laptop" aria-hidden="true" inert><div class="laptop__screen"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/" data-w="1440"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-laptop-600.webp" srcset="assets/img/vorlagen/parfum-laptop-600.webp 600w, assets/img/vorlagen/parfum-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="1440"></iframe></div></div></div><div class="laptop__base"></div></div>
-          <div class="phone" aria-hidden="true" inert><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/?handy=1" data-w="390"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="390"></iframe></div></div></div>
-          <div class="ws-dots" role="group" aria-label="Vorlage wählen">
+        <div class="span-7 stage-dev" role="img" aria-label="Zwei Website-Vorlagen von Bergmann AI auf Laptop und Handy: eine Seite für einen Privatjet-Anbieter und eine für ein Parfumhaus">
+          <div class="laptop" aria-hidden="true" inert data-reveal="media"><div class="laptop__screen"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/" data-w="1440"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-laptop-600.webp" srcset="assets/img/vorlagen/parfum-laptop-600.webp 600w, assets/img/vorlagen/parfum-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="1440"></iframe></div></div></div><div class="laptop__base"></div></div>
+          <div class="phone" aria-hidden="true" inert data-reveal="media"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/?handy=1" data-w="390"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="390"></iframe></div></div></div>
+          <div class="ws-dots" data-reveal role="group" aria-label="Vorlage wählen">
             <button type="button" aria-pressed="true" data-ws="0">Privatjet</button>
             <button type="button" aria-pressed="false" data-ws="1">Parfum</button>
           </div>
@@ -492,10 +517,10 @@ body { background: #02040b; }
 
   <section class="section" id="preise" aria-labelledby="preise-h">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2 id="preise-h">Angebote und Preise. <span class="muted">Den Endpreis kennen Sie, bevor es losgeht.</span></h2>
+      <div class="section-head">
+        <h2 id="preise-h" data-reveal="lines">Angebote und Preise. <span class="muted">Den Endpreis kennen Sie, bevor es losgeht.</span></h2>
       </div>
-      <ul class="offers" data-reveal>
+      <ul class="offers" data-reveal-group>
         <li class="offer"><span class="dot" aria-hidden="true"></span><h3>n8n-Workflow</h3><p>Ein Ablauf, der Ihnen jede Woche Arbeit abnimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 249,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="n8n-Workflow" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20n8n-Workflow">Angebot anfragen</a></li>
         <li class="offer"><span class="dot" aria-hidden="true"></span><h3>KI-Chatbot</h3><p>Beantwortet Fragen und nimmt Anfragen auf, rund um die Uhr.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 389,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="KI-Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Chatbot">Angebot anfragen</a></li>
         <li class="offer offer--feature"><span class="dot" aria-hidden="true"></span><h3>Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">1.199,99 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Website%20mit%20Chatbot">Angebot anfragen</a></li>
@@ -505,7 +530,7 @@ body { background: #02040b; }
         <li class="offer"><span class="dot" aria-hidden="true"></span><h3>Büro-Automatisierung komplett</h3><p>Anfragen, E-Mails, Angebote, Erinnerungen und Belege, alles aufeinander abgestimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">1.200 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">79,99 €</span></div><a data-anfrage="Büro-Automatisierung komplett" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Büro-Automatisierung%20komplett">Angebot anfragen</a></li>
         <li class="offer"><span class="dot" aria-hidden="true"></span><h3>KI-Assistent JARVIS</h3><p>Ihr eigener KI-Assistent mit Cockpit, angepasst an Ihren Betrieb.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">499,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="KI-Assistent JARVIS" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Assistent%20JARVIS">Angebot anfragen</a></li>
       </ul>
-      <div class="price-foot">
+      <div class="price-foot" data-reveal-group>
         <p>Bei den vier Websites ist die Pflege freiwillig, ohne feste Laufzeit. Neukunden bekommen 10&nbsp;% Rabatt auf die Einrichtung, bei jedem Angebot. Kreuzen Sie ihn im Anfrage-Fenster an.</p>
         <a data-anfrage="Allgemeine Anfrage" data-rabatt class="btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Anfrage%20mit%20Neukunden-Rabatt">Mit 10&nbsp;% Rabatt anfragen</a>
         <p>Alle Preise netto zzgl. 19 % MwSt. Das Angebot richtet sich an Unternehmen.</p>
@@ -515,8 +540,8 @@ body { background: #02040b; }
 
   <section class="section" id="fragen" aria-labelledby="fragen-h">
     <div class="wrap">
-      <div class="section-head" data-reveal><h2 id="fragen-h">Häufige Fragen</h2></div>
-      <div class="faq">
+      <div class="section-head"><h2 id="fragen-h" data-reveal="lines">Häufige Fragen</h2></div>
+      <div class="faq" data-reveal-group>
         <div class="faq__item"><h3>Brauche ich Technikwissen?</h3><p>Nein. Ich richte alles ein und zeige Ihnen, wie Sie es bedienen.</p></div>
         <div class="faq__item"><h3>Wofür sind die monatlichen Beträge?</h3><p>Sie decken Betreuung und Anpassungen ab. Bei Websites heißt das Pflege und ist freiwillig.</p></div>
         <div class="faq__item"><h3>Kommen noch weitere Kosten dazu?</h3><p>Bei mir nicht. Für Chatbot und Abläufe sind die Kosten für Tidio und n8n im Monatsbetrag enthalten. Eine Website kommt auf Ihre eigene Internetadresse (Domain); die zahlen Sie wie bisher bei Ihrem Anbieter. Online stellen kann ich sie auf Wunsch für Sie.</p></div>
@@ -539,13 +564,13 @@ body { background: #02040b; }
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Finden wir heraus, wo Sie Zeit sparen</h2><p class="t-lead">Schreiben Sie mir kurz, was Sie im Alltag aufhält. Ich melde mich mit einer ehrlichen Einschätzung.</p></div>
-        <div class="btn-row">
+        <div><h2 id="close-h" data-reveal="lines">Finden wir heraus, wo Sie Zeit sparen</h2><p class="t-lead" data-reveal>Schreiben Sie mir kurz, was Sie im Alltag aufhält. Ich melde mich mit einer ehrlichen Einschätzung.</p></div>
+        <div class="btn-row" data-reveal-group>
           <a data-anfrage="Allgemeine Anfrage" class="btn btn--primary" href="mailto:bergmannai2@gmail.com?subject=Anfrage%20Bergmann%20AI">Nachricht schreiben<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#demo" data-demo>Chatbot-Demo testen</a>
         </div>
       </div>
-      <p class="close__word" aria-hidden="true">Bergmann AI</p>
+      <p class="close__word" aria-hidden="true" data-reveal="chars">Bergmann AI</p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -694,15 +719,80 @@ body { background: #02040b; }
     if (document.readyState === 'complete') wsGo(); else window.addEventListener('load', wsGo);
   }
 
-  /* reveal on scroll, once */
-  if ('IntersectionObserver' in window && !reduce) {
+  /* reveal on scroll, once, in reading order: what comes into view together starts one after another
+     (75 ms apart, at most 10 steps). Headings are split into words (the big closing word into letters) that
+     rise from behind an edge, line after line. When an element has arrived, its attribute goes, so it is back
+     to its own styles (hover, press) */
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-reveal-group]'), function (g) {
+      Array.prototype.forEach.call(g.children, function (c) { if (!c.hasAttribute('data-reveal')) c.setAttribute('data-reveal', ''); });
+      g.removeAttribute('data-reveal-group');
+    });
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.removeAttribute('data-reveal'); }); return; }
+
+    function split(el, chars) {
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [], t, ci = 0;
+      while ((t = tw.nextNode())) texts.push(t);
+      texts.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          /* a hyphenated word may still break after its hyphen */
+          part.replace(/-(?=.)/g, '-\u0000').split('\u0000').forEach(function (w) {
+            var rw = document.createElement('span'); rw.className = 'rw';
+            if (chars) Array.from(w).forEach(function (ch) { var c = document.createElement('span'); c.className = 'rc'; c.style.setProperty('--ci', ci++); c.textContent = ch; rw.appendChild(c); });
+            else { var s = document.createElement('span'); s.textContent = w; rw.appendChild(s); }
+            frag.appendChild(rw);
+          });
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+    /* which line each word sits on, for the delay line after line */
+    function lineUp(el) {
+      var last = -1e9, ln = -1;
+      Array.prototype.forEach.call(el.querySelectorAll('.rw'), function (w) {
+        var top = w.getBoundingClientRect().top;
+        if (top - last > 4) { ln++; last = top; }
+        w.style.setProperty('--ln', ln);
+      });
+      el.__lines = ln + 1;
+    }
+    var splits = [];
+    items.forEach(function (el) {
+      var kind = el.getAttribute('data-reveal');
+      if (!reduce && (kind === 'lines' || kind === 'chars')) { split(el, kind === 'chars'); splits.push(el); }
+      el.classList.add('is-split');
+    });
+    var lineAll = function () { splits.forEach(function (el) { if (!el.classList.contains('is-in')) lineUp(el); }); };
+    lineAll();
+    var rlt; window.addEventListener('resize', function () { clearTimeout(rlt); rlt = setTimeout(lineAll, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lineAll);
+
+    var ms = function (el, prop) { var v = parseFloat(getComputedStyle(el).getPropertyValue(prop)); return isNaN(v) ? 0 : v; };
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
-  }
+      var ins = es.filter(function (e) { return e.isIntersecting; });
+      ins.sort(function (a, b) {
+        var d = a.boundingClientRect.top - b.boundingClientRect.top;
+        return Math.abs(d) > 8 ? d : a.boundingClientRect.left - b.boundingClientRect.left;
+      });
+      ins.forEach(function (e, i) {
+        var el = e.target, rd = Math.min(i, 10) * 75;
+        io.unobserve(el);
+        el.style.setProperty('--rd', rd + 'ms');
+        el.classList.add('is-in');
+        var extra = (el.__lines || 1) * 90 + el.querySelectorAll('.rc').length * 40;
+        setTimeout(function () {
+          el.removeAttribute('data-reveal');
+          el.classList.remove('is-in', 'is-split');
+          el.style.removeProperty('--rd');
+        }, ms(el, '--d') + rd + extra + 2200);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
 
   /* chatbot demo: Tidio loads only after consent */
   var TIDIO_KEY = 'sfoicz4obievoq3qgseb8uc9zelzjomr';
