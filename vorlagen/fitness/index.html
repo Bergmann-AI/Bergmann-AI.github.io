@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fitnessstudio in Musterstadt mit Kursen | Supersatz</title>
+  <meta name="description" content="Fitnessstudio in Musterstadt mit Freihanteln, Geräten und Kursen. Montag bis Freitag 6–23 Uhr, am Wochenende 8–21 Uhr. Buch dein Probetraining.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="place">
+  <meta name="page-kind" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!--
+  VORLAGE "Fitness" – Website für ein Fitnessstudio, gestaltet nach dem Vorbild großer Sportmarken-Seiten (Nike):
+  Weiß und Schwarz, große Fotos, riesige schmale Großbuchstaben, runde schwarze Knöpfe. Ansprache: du.
+  Für einen Kunden: "Supersatz" und "Musterstadt" ersetzen, Fotos in assets/img (zurzeit freie Fotos als Platzhalter,
+  Nachweise in bildnachweis.html), Preise, Zeiten und Kurse sind Beispiele. Anleitung: README.md
+-->
+<!--
+  Design-Detektor (impeccable): bewusste Ausnahmen dieser Vorlage, gewünscht als Gestaltung nach Nike (Nutzer, 02.12.2026).
+  impeccable-disable all-caps-heading -- riesige schmale Großbuchstaben sind das Erkennungszeichen des Vorbilds
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Symbole: Lucide (ISC-Lizenz) -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16"/><path d="M4 16h16"/></symbol>
+  <symbol id="i-zu" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-kreis-haken" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="i-fehler" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-vertrag" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<aside class="util" aria-label="Öffnungszeiten heute">
+  <p class="util__offen"><span class="punkt" aria-hidden="true"></span><span data-offen>Täglich geöffnet, Mo–Fr 6–23 Uhr, Sa–So 8–21 Uhr</span></p>
+</aside>
+<header class="nav">
+  <div class="nav__in">
+    <a class="marke" href="#inhalt" aria-label="Supersatz – zum Seitenanfang">Supersatz</a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <a href="#training">Training</a>
+      <a href="#kurse">Kurse</a>
+      <a href="#preise">Preise</a>
+      <a href="#studio">Studio</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <a class="btn btn--fill btn--sm nav__cta" href="#probetraining">Probetraining buchen</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
+      <svg class="icon auf" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon zu" aria-hidden="true"><use href="#i-zu"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <ul>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#kurse">Kurse</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#fragen">Fragen</a></li>
+  </ul>
+  <a class="btn btn--fill" href="#probetraining">Probetraining buchen</a>
+</div>
+
+<main id="inhalt">
+  <section class="hero" aria-labelledby="t-start">
+    <div class="hero__bild"><picture data-foto="hero">
+  <source media="(max-width: 640px)" type="image/avif" srcset="assets/img/hero-handy-400.avif 400w, assets/img/hero-handy-640.avif 640w, assets/img/hero-handy-960.avif 960w, assets/img/hero-handy-1200.avif 1200w, assets/img/hero-handy-1440.avif 1440w" sizes="100vw">
+  <source media="(max-width: 640px)" type="image/webp" srcset="assets/img/hero-handy-400.webp 400w, assets/img/hero-handy-640.webp 640w, assets/img/hero-handy-960.webp 960w, assets/img/hero-handy-1200.webp 1200w, assets/img/hero-handy-1440.webp 1440w" sizes="100vw">
+  <source type="image/avif" srcset="assets/img/hero-640.avif 640w, assets/img/hero-960.avif 960w, assets/img/hero-1280.avif 1280w, assets/img/hero-1600.avif 1600w, assets/img/hero-1920.avif 1920w, assets/img/hero-2560.avif 2560w, assets/img/hero-2880.avif 2880w" sizes="100vw">
+  <source type="image/webp" srcset="assets/img/hero-640.webp 640w, assets/img/hero-960.webp 960w, assets/img/hero-1280.webp 1280w, assets/img/hero-1600.webp 1600w, assets/img/hero-1920.webp 1920w, assets/img/hero-2560.webp 2560w, assets/img/hero-2880.webp 2880w" sizes="100vw">
+  <img src="assets/img/hero-1280.webp" width="2880" height="1920" alt="Kreuzheben: Ein Mann greift eine Langhantel mit schwarzen Scheiben auf dem Studioboden" fetchpriority="high"
+       style="background:#a8a8a6">
+</picture></div>
+    <div class="hero__text">
+      <h1 class="gross t-hero" id="t-start">Fitnessstudio in Musterstadt</h1>
+      <p class="t-lead">Freihanteln, Geräte und Kurse auf einer Fläche. Täglich geöffnet, unter der Woche von 6 bis 23 Uhr.</p>
+      <div class="ctas">
+        <a class="btn btn--fill" href="#probetraining">Probetraining buchen</a>
+        <a class="btn btn--line" href="#preise">Preise ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="training" aria-labelledby="t-training">
+    <div class="kopf">
+      <h2 class="gross t-h2" id="t-training">Training</h2>
+      <p class="t-lead">Ob du Muskeln aufbauen, fitter werden oder einfach regelmäßig trainieren willst: Hier hast du alles auf einer Fläche.</p>
+    </div>
+    <div class="karten">
+      <article class="karte">
+        <div class="karte__bild"><picture data-foto="karte1">
+  <source type="image/avif" srcset="assets/img/karte1-400.avif 400w, assets/img/karte1-640.avif 640w, assets/img/karte1-960.avif 960w, assets/img/karte1-1200.avif 1200w, assets/img/karte1-1440.avif 1440w" sizes="(min-width: 760px) calc(50vw - 54px), calc(100vw - 48px)">
+  <source type="image/webp" srcset="assets/img/karte1-400.webp 400w, assets/img/karte1-640.webp 640w, assets/img/karte1-960.webp 960w, assets/img/karte1-1200.webp 1200w, assets/img/karte1-1440.webp 1440w" sizes="(min-width: 760px) calc(50vw - 54px), calc(100vw - 48px)">
+  <img src="assets/img/karte1-640.webp" width="1440" height="1800" alt="Eine Frau drückt eine Langhantel mit grünen Scheiben über den Kopf, von hinten gesehen" loading="lazy" decoding="async"
+       style="background:#b0afa9">
+</picture></div>
+        <div class="karte__text">
+          <h3 class="t-titel">Freihantelbereich und Geräte</h3>
+          <p class="muted">Racks, Bänke, Kurzhanteln und Kabelzüge. Bei der Einweisung stellen wir die Geräte auf dich ein.</p>
+          <div class="ctas"><a class="btn btn--fill" href="#probetraining">Probetraining buchen</a></div>
+        </div>
+      </article>
+      <article class="karte">
+        <div class="karte__bild"><picture data-foto="karte2">
+  <source type="image/avif" srcset="assets/img/karte2-400.avif 400w, assets/img/karte2-640.avif 640w, assets/img/karte2-960.avif 960w, assets/img/karte2-1200.avif 1200w, assets/img/karte2-1440.avif 1440w" sizes="(min-width: 760px) calc(50vw - 54px), calc(100vw - 48px)">
+  <source type="image/webp" srcset="assets/img/karte2-400.webp 400w, assets/img/karte2-640.webp 640w, assets/img/karte2-960.webp 960w, assets/img/karte2-1200.webp 1200w, assets/img/karte2-1440.webp 1440w" sizes="(min-width: 760px) calc(50vw - 54px), calc(100vw - 48px)">
+  <img src="assets/img/karte2-640.webp" width="1440" height="1800" alt="Ausfallschritt vor Regalen mit Kettlebells, Medizinbällen und Hantelscheiben" loading="lazy" decoding="async"
+       style="background:#69615e">
+</picture></div>
+        <div class="karte__text">
+          <h3 class="t-titel">Kurse jeden Tag</h3>
+          <p class="muted">Von Mobility bis Boxen. Alle Kurse sind in der Mitgliedschaft enthalten, ohne Anmeldung.</p>
+          <div class="ctas"><a class="btn btn--line" href="#kurse">Kursplan ansehen</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-pt">
+    <div class="band__text">
+      <h2 class="gross t-band" id="t-pt">Personal Training</h2>
+      <p>Ein Trainer, ein Plan für dein Ziel. Im Probetraining lernst du dein Trainerteam kennen.</p>
+      <div class="ctas"><a class="btn btn--hell" href="#probetraining">Probetraining buchen</a></div>
+    </div>
+    <div class="band__bild"><picture data-foto="band">
+  <source type="image/avif" srcset="assets/img/band-400.avif 400w, assets/img/band-640.avif 640w, assets/img/band-960.avif 960w, assets/img/band-1200.avif 1200w, assets/img/band-1440.avif 1440w" sizes="(min-width: 760px) 50vw, 100vw">
+  <source type="image/webp" srcset="assets/img/band-400.webp 400w, assets/img/band-640.webp 640w, assets/img/band-960.webp 960w, assets/img/band-1200.webp 1200w, assets/img/band-1440.webp 1440w" sizes="(min-width: 760px) 50vw, 100vw">
+  <img src="assets/img/band-640.webp" width="1440" height="1800" alt="Ein Mann mit einer Langhantel auf den Schultern im Kniebeugen-Gestell" loading="lazy" decoding="async"
+       style="background:#b8bab7">
+</picture></div>
+  </section>
+
+  <section class="section" id="kurse" aria-labelledby="t-kurse">
+    <div class="kopf">
+      <h2 class="gross t-h2" id="t-kurse">Kursplan</h2>
+      <p class="t-lead">Komm einfach zur Kurszeit vorbei. Jeder Kurs dauert 45 Minuten.</p>
+    </div>
+    <div class="plan">
+      <div class="tag"><h3>Montag</h3><ul><li><time>07:00</time>Mobility</li><li><time>18:00</time>Functional</li><li><time>19:15</time>Boxen</li></ul></div>
+      <div class="tag"><h3>Dienstag</h3><ul><li><time>09:30</time>Rücken fit</li><li><time>18:00</time>Indoor Cycling</li><li><time>19:15</time>Yoga</li></ul></div>
+      <div class="tag"><h3>Mittwoch</h3><ul><li><time>07:00</time>Mobility</li><li><time>18:00</time>Langhantel-Technik</li><li><time>19:15</time>Functional</li></ul></div>
+      <div class="tag"><h3>Donnerstag</h3><ul><li><time>09:30</time>Rücken fit</li><li><time>18:00</time>Indoor Cycling</li><li><time>19:15</time>Boxen</li></ul></div>
+      <div class="tag"><h3>Freitag</h3><ul><li><time>07:00</time>Mobility</li><li><time>17:30</time>Zirkel</li><li><time>18:45</time>Yoga</li></ul></div>
+      <div class="tag"><h3>Samstag</h3><ul><li><time>10:00</time>Functional</li><li><time>11:15</time>Indoor Cycling</li></ul></div>
+      <div class="tag"><h3>Sonntag</h3><ul><li><time>10:00</time>Yoga</li><li><time>11:15</time>Mobility</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section section--grau" id="preise" aria-labelledby="t-preise">
+    <div class="kopf">
+      <h2 class="gross t-h2" id="t-preise">Preise</h2>
+      <p class="t-lead">Eine Mitgliedschaft für Geräte, Freihanteln, Kurse und Duschen. Das Probetraining ist kostenlos.</p>
+    </div>
+    <div class="preise">
+      <article class="preis">
+        <h3>Monatlich</h3>
+        <p class="preis__betrag">44,90&nbsp;€<small>im Monat</small></p>
+        <p class="preis__bed muted">Monatlich kündbar</p>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Geräte und Freihanteln</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Alle Kurse</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Einweisung und Trainingsplan</li>
+        </ul>
+        <a class="btn btn--fill" href="#probetraining" data-tarif="Monatlich">Probetraining buchen</a>
+      </article>
+      <article class="preis preis--hervor">
+        <h3>12 Monate</h3>
+        <p class="preis__betrag">34,90&nbsp;€<small>im Monat</small></p>
+        <p class="preis__bed muted">Laufzeit 12 Monate, danach monatlich kündbar</p>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Geräte und Freihanteln</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Alle Kurse</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Zwei Stunden Personal Training im Jahr</li>
+        </ul>
+        <a class="btn btn--fill" href="#probetraining" data-tarif="12 Monate">Probetraining buchen</a>
+      </article>
+      <article class="preis">
+        <h3>Schule und Studium</h3>
+        <p class="preis__betrag">27,90&nbsp;€<small>im Monat</small></p>
+        <p class="preis__bed muted">Mit Nachweis, monatlich kündbar</p>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Geräte und Freihanteln</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Alle Kurse</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Einweisung und Trainingsplan</li>
+        </ul>
+        <a class="btn btn--fill" href="#probetraining" data-tarif="Schule und Studium">Probetraining buchen</a>
+      </article>
+    </div>
+    <p class="preise__fuss">Alle Preise inklusive Mehrwertsteuer. Keine Aufnahmegebühr.</p>
+  </section>
+
+  <section class="section" id="studio" aria-labelledby="t-studio">
+    <div class="kopf">
+      <h2 class="gross t-h2" id="t-studio">Das Studio</h2>
+      <p class="t-lead">Freihantelbereich, Gerätezone, Kursraum und Umkleiden mit Duschen. Mitten in Musterstadt.</p>
+    </div>
+    <div class="galerie">
+      <picture data-foto="studio1">
+  <source type="image/avif" srcset="assets/img/studio1-640.avif 640w, assets/img/studio1-960.avif 960w, assets/img/studio1-1280.avif 1280w, assets/img/studio1-1600.avif 1600w, assets/img/studio1-2000.avif 2000w, assets/img/studio1-2400.avif 2400w" sizes="(min-width: 760px) calc((100vw - 96px) * 0.66), calc(100vw - 48px)">
+  <source type="image/webp" srcset="assets/img/studio1-640.webp 640w, assets/img/studio1-960.webp 960w, assets/img/studio1-1280.webp 1280w, assets/img/studio1-1600.webp 1600w, assets/img/studio1-2000.webp 2000w, assets/img/studio1-2400.webp 2400w" sizes="(min-width: 760px) calc((100vw - 96px) * 0.66), calc(100vw - 48px)">
+  <img src="assets/img/studio1-1280.webp" width="2400" height="1800" alt="Trainingsfläche mit Sprossenwand, Boxsack, Regalen voller Bälle und einer Frau im Unterarmstütz" loading="lazy" decoding="async"
+       style="background:#96958d">
+</picture>
+      <picture data-foto="studio2">
+  <source type="image/avif" srcset="assets/img/studio2-320.avif 320w, assets/img/studio2-480.avif 480w, assets/img/studio2-640.avif 640w, assets/img/studio2-960.avif 960w" sizes="(min-width: 760px) calc((100vw - 96px) * 0.33), calc(100vw - 48px)">
+  <source type="image/webp" srcset="assets/img/studio2-320.webp 320w, assets/img/studio2-480.webp 480w, assets/img/studio2-640.webp 640w, assets/img/studio2-960.webp 960w" sizes="(min-width: 760px) calc((100vw - 96px) * 0.33), calc(100vw - 48px)">
+  <img src="assets/img/studio2-480.webp" width="960" height="720" alt="Hand mit Zughilfe am Griff eines Trainingsgeräts" loading="lazy" decoding="async"
+       style="background:#959393">
+</picture>
+      <picture data-foto="studio3">
+  <source type="image/avif" srcset="assets/img/studio3-320.avif 320w, assets/img/studio3-480.avif 480w, assets/img/studio3-640.avif 640w, assets/img/studio3-960.avif 960w" sizes="(min-width: 760px) calc((100vw - 96px) * 0.33), calc(100vw - 48px)">
+  <source type="image/webp" srcset="assets/img/studio3-320.webp 320w, assets/img/studio3-480.webp 480w, assets/img/studio3-640.webp 640w, assets/img/studio3-960.webp 960w" sizes="(min-width: 760px) calc((100vw - 96px) * 0.33), calc(100vw - 48px)">
+  <img src="assets/img/studio3-480.webp" width="960" height="720" alt="Hand am Griff eines Ausdauergeräts" loading="lazy" decoding="async"
+       style="background:#7f746f">
+</picture>
+    </div>
+    <div class="besuch">
+      <div>
+        <h3>Adresse</h3>
+        <p>Supersatz<br>Musterstraße, Musterstadt</p>
+        <p class="muted" style="margin-top:12px">Parkplätze vor dem Studio, Fahrradständer am Eingang.</p>
+      </div>
+      <div>
+        <h3>Öffnungszeiten</h3>
+        <dl class="zeiten" data-zeiten>
+          <dt data-tage="1,2,3,4,5">Montag bis Freitag</dt><dd>6–23 Uhr</dd>
+          <dt data-tage="6,0">Samstag und Sonntag</dt><dd>8–21 Uhr</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fragen" aria-labelledby="t-fragen">
+    <div class="kopf">
+      <h2 class="gross t-h2" id="t-fragen">Fragen</h2>
+    </div>
+    <div class="fragen">
+      <div class="frage"><h3>Wie läuft das Probetraining ab?</h3><p>Ein Trainer zeigt dir das Studio und trainiert eine Stunde mit dir. Danach entscheidest du in Ruhe, ob du Mitglied wirst.</p></div>
+      <div class="frage"><h3>Brauche ich Erfahrung?</h3><p>Nein. Bei der Einweisung stellen wir die Geräte auf dich ein und zeigen dir die Übungen.</p></div>
+      <div class="frage"><h3>Kann ich monatlich kündigen?</h3><p>Ja, mit der monatlichen Mitgliedschaft. Mit 12 Monaten Laufzeit zahlst du dafür weniger im Monat.</p></div>
+      <div class="frage"><h3>Muss ich mich für Kurse anmelden?</h3><p>Nein. Komm einfach zur Kurszeit in den Kursraum.</p></div>
+      <div class="frage"><h3>Gibt es Duschen und Spinde?</h3><p>Ja, in beiden Umkleiden. Für den Spind bringst du ein eigenes Schloss mit.</p></div>
+      <div class="frage"><h3>Wann ist es am ruhigsten?</h3><p>Vormittags und am frühen Nachmittag. Abends ab 17 Uhr ist am meisten los.</p></div>
+    </div>
+  </section>
+
+  <section class="section section--grau" id="probetraining" aria-labelledby="t-probe">
+    <div class="probe">
+      <div>
+        <h2 class="gross t-h2" id="t-probe">Probetraining</h2>
+        <p class="t-lead" style="margin-top:16px">Komm vorbei, trainier eine Stunde mit einem Trainer und sieh dir alles an. Danach entscheidest du in Ruhe.</p>
+        <ul class="probe__liste">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-uhr"/></svg><span>Eine Stunde, kostenlos</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>Mit Trainer und Einweisung an den Geräten</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-vertrag"/></svg><span>Ohne Vertrag, ohne Verpflichtung</span></li>
+        </ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="fehler" id="e-name"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte gib deinen Namen an.</span>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="f-mail">E-Mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-mail">
+            <span class="fehler" id="e-mail"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte gib eine gültige E-Mail-Adresse an.</span>
+          </div>
+        </div>
+        <div class="feld--zwei">
+          <div class="feld">
+            <label for="f-tel">Telefon <span class="muted">(optional)</span></label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="feld">
+            <label for="f-tag">Wunschtag</label>
+            <select id="f-tag" name="tag">
+              <option>Egal</option><option>Montag</option><option>Dienstag</option><option>Mittwoch</option><option>Donnerstag</option><option>Freitag</option><option>Samstag</option><option>Sonntag</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="feld">
+          <legend>Tageszeit</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="zeit" value="morgens"><span>Morgens</span></label>
+            <label class="chip"><input type="radio" name="zeit" value="mittags"><span>Mittags</span></label>
+            <label class="chip"><input type="radio" name="zeit" value="abends" checked><span>Abends</span></label>
+          </div>
+        </fieldset>
+        <button class="btn btn--fill" type="submit">Probetraining buchen</button>
+        <p class="form__hinweis">Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir melden uns mit einem Termin. Deine Angaben nutzen wir nur dafür (<a href="datenschutz.html">Datenschutz</a>).</p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Nachricht ist fertig. Bitte schick sie in deinem E-Mail-Programm ab.</span></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__spalten">
+    <div>
+      <p class="foot__marke">Supersatz</p>
+      <p>Fitnessstudio in Musterstadt. Musterstraße, Musterstadt.</p>
+    </div>
+    <div>
+      <h2>Training</h2>
+      <ul><li><a href="#training">Freihantel und Geräte</a></li><li><a href="#kurse">Kursplan</a></li><li><a href="#t-pt">Personal Training</a></li></ul>
+    </div>
+    <div>
+      <h2>Mitglied werden</h2>
+      <ul><li><a href="#preise">Preise</a></li><li><a href="#probetraining">Probetraining</a></li><li><a href="#fragen">Fragen</a></li></ul>
+    </div>
+    <div>
+      <h2>Studio</h2>
+      <ul><li><a href="#studio">Adresse und Öffnungszeiten</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
+    </div>
+  </div>
+  <div class="foot__unten">
+    <p>© 2026 Supersatz</p>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="bildnachweis.html">Fotos via Wikimedia Commons (CC BY)</a></nav>
+  </div>
+  <p class="foot__vorlage">Vorlage: Name, Adresse, Preise, Öffnungszeiten und Kurse sind Beispiele. Die Fotos sind Platzhalter aus freien Quellen.</p>
+</footer>
+
+<div class="aktion"><a class="btn btn--fill" href="#probetraining">Probetraining buchen</a></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
