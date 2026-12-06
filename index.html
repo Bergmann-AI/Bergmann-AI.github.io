@@ -315,6 +315,7 @@ main > section#buero { height: auto !important; }
 /* words: an inline block each (also after the reveal, so no line moves); its edge clips only while revealing */
 .rw { display: inline-block; max-width: 100%; vertical-align: top; padding: .1em .08em .18em; margin: -.1em -.08em -.18em; }
 .rw > span { display: inline-block; }
+.rn { white-space: nowrap; }
 [data-reveal] .rw { overflow: clip; }
 .js [data-reveal]:not(.is-in) .rw > span { translate: 0 135%; }
 .js [data-reveal].is-in .rw > span { transition: translate 1150ms var(--ease-reveal) calc(var(--reveal-wait) + var(--ln, 0) * 90ms); }
@@ -443,7 +444,7 @@ body { background: #02040b; }
 
   <section class="hero hero--space" id="start" aria-labelledby="hero-h">
     <div class="wrap hero-space__inner">
-      <h1 id="hero-h" data-reveal="lines"><span class="hl">Automatisierungen</span>, Website-Chatbots und Websites für Betriebe</h1>
+      <h1 id="hero-h" data-reveal="lines"><span class="hl">Automatisierungen</span>, Website-Chatbots</h1>
       <div class="btn-row" data-reveal-group style="--d: 360ms">
         <a class="btn btn--primary" href="#demo" data-demo>Chatbot-Demo testen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <a data-anfrage="Allgemeine Anfrage" class="btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Anfrage%20Bergmann%20AI">Nachricht schreiben</a>
@@ -757,6 +758,13 @@ body { background: #02040b; }
           });
         });
         node.parentNode.replaceChild(frag, node);
+      });
+      /* a punctuation mark stays on the line of the word before it (e.g. the comma after a coloured word) */
+      Array.prototype.forEach.call(el.querySelectorAll('.rw'), function (w) {
+        var prev = w.previousSibling;
+        if (!prev || prev.nodeType !== 1 || !/^[,.;:!?\u2026)\]\u00bb\u201c\u201d"']/.test(w.textContent)) return;
+        var keep = document.createElement('span'); keep.className = 'rn';
+        w.parentNode.insertBefore(keep, prev); keep.appendChild(prev); keep.appendChild(w);
       });
     }
     /* which line each word sits on, for the delay line after line */
