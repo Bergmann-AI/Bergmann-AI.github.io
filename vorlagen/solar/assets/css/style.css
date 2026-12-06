@@ -27,12 +27,12 @@
   --field: #8d8c86;        /* Rand von Eingabefeldern (3 : 1) */
   --ink: #1d1c1a;
   --muted: #696862;        /* Nebentext auf Weiß (5,6 : 1) */
-  --link: #865f00;         /* Textlinks im hellen Teil (5,4 : 1) */
-  /* Marke: Sonnengelb als Knopffläche mit dunkler Schrift (8,9 : 1) */
-  --accent: #f2b01e;
-  --accent-hover: #f7c24a;
+  --link: #715c00;         /* Textlinks im hellen Teil, dunkles Senfgelb (6,5 : 1) */
+  /* Marke: Sonnengelb als Knopffläche mit dunkler Schrift (11,8 : 1) */
+  --accent: #ffd21f;
+  --accent-hover: #ffde4d;
   --accent-ink: #1d1c1a;
-  --focus: #f2b01e;        /* Fokusring auf Schwarz (10 : 1); im hellen Teil --link */
+  --focus: #ffd21f;        /* Fokusring auf Schwarz (14,5 : 1); im hellen Teil --link */
   --success: #12773a;
   --error: #a3201f;
 

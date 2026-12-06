@@ -38,8 +38,9 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
    „Musterstadt“ ersetzen, `<title>` und Beschreibung anpassen. Das Zeichen (Dachfirst mit Sonne) steht als `<symbol>`
    oben in jeder Seite (hell für die dunkle Kopfzeile, dunkel für den hellen Schluss) und als `assets/img/zeichen.svg`.
    Durch das Logo des Kunden ersetzen, am besten als SVG.
-2. **Farben und Schrift:** nur im `:root`-Block oben in `assets/css/style.css`. Markenfarbe ist Sonnengelb `#f2b01e` als
-   Knopffläche mit dunkler Schrift (8,9 : 1); auf Schwarz dient es auch als Fokusring (10 : 1).
+2. **Farben und Schrift:** nur im `:root`-Block oben in `assets/css/style.css`. Markenfarbe ist Sonnengelb `#ffd21f` als
+   Knopffläche mit dunkler Schrift (11,8 : 1); auf Schwarz dient es auch als Fokusring (14,5 : 1). Textlinks im hellen Teil
+   nehmen das dunkle Senfgelb `#715c00` (6,5 : 1), weil Gelb auf Weiß als Schrift nicht lesbar ist.
 3. **Texte:** direkt in `index.html`. Alle Sätze sind Beispieltexte. **Vom Kunden bestätigen lassen:** „Festpreis nach dem
    Termin“, „Beratung bei Ihnen zu Hause“, Anmeldung und Förderantrag, die Kennzahlen (um 430 W je Modul, 6–15 kWp,
    2,5 kWh je Speichermodul, 11 kW, Typ 2), „Notstrom auf Wunsch“, die Zahlen in der App (Beispielanlage). Nichts davon ist echt.
