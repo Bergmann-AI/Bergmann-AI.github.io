@@ -241,7 +241,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .tag__buehne { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); overflow: hidden; background: #161615; }
 .tag__fenster { position: absolute; inset: 0; }
 .tag__fenster picture, .tag__fenster img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tag__fenster img { object-fit: cover; object-position: 78% 50%; transition: opacity 260ms linear; }
+.tag__fenster img { object-fit: cover; object-position: 78% 20%; transition: opacity 260ms linear; }   /* 3:2-Fotos: oben wenig abschneiden, damit der Schornstein bleibt */
 .tag__uhr {
   position: absolute; z-index: 1; top: clamp(16px, 3vh, 32px); right: var(--rand); display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 18px 8px 14px; border-radius: 999px; background: var(--schwarz); color: #fff;

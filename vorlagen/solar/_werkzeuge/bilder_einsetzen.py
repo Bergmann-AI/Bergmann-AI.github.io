@@ -3,7 +3,8 @@
   python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner-mit-rohbildern> [motiv ...]
 
 Der Ordner enthält die Ausgaben von _werkzeuge/blender/alle.sh (hero.png, haus.png, module.png, modul.png, speicher.png,
-speicher-2/3/4.png, wallbox.png, waermepumpe.png, luefter2.png, tag-00.png … tag-47.png).
+speicher-2/3/4.png, wallbox.png, waermepumpe.png, luefter2.png) und die Tag-Bilder tag-00.png … tag-04.png
+aus _werkzeuge/tag_fotos.py.
 Braucht das Skript bilder.py aus dem Skill website-bilder (Pfad in BILDER_PY oder Standardpfad unten).
 Ersetzt <!--BILD:motiv--> oder einen vorhandenen <picture data-motiv="motiv"> … </picture>.
 """
@@ -42,9 +43,9 @@ GRUPPE = {   # gleicher Ausschnitt für alle, damit der Speicher beim Umschalten
     'speicher-3': dict(datei='speicher-3.png', alt='Stromspeicher mit drei Akkumodulen, etwa 7,5 kWh'),
     'speicher-4': dict(datei='speicher-4.png', alt='Stromspeicher mit vier Akkumodulen, etwa 10 kWh'),
 }
-TAG_BREITEN = (960, 1600, 2560)   # gleiche Liste wie BREITEN in assets/js/main.js
-TAG_QUALI = {960: 60, 1600: 56, 2560: 50}   # AVIF; große Bilder vertragen weniger Qualität
-TAG_FALLBACK = 15    # 12 Uhr: Bild ohne JavaScript
+TAG_BREITEN = (960, 1536)   # gleiche Liste wie BREITEN in assets/js/main.js; 1536 = Breite der Fotos, nicht hochrechnen
+TAG_QUALI = {960: 58, 1536: 52}   # AVIF; die Fotos haben viel Feinheit, darunter wird es fleckig
+TAG_FALLBACK = 1     # 12 Uhr: Bild ohne JavaScript
 
 
 def entschleiern(im, schwelle=14):
@@ -139,7 +140,7 @@ def main():
                 n = os.path.basename(f)[4:6]
                 im = Image.open(f).convert('RGB')
                 for w in TAG_BREITEN:
-                    r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                    r = im if w >= im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
                     r.save(os.path.join(ZIEL, 'tag', f'tag-{n}-{w}.avif'), 'AVIF', quality=TAG_QUALI[w], speed=5)
                     r.save(os.path.join(ZIEL, 'tag', f'tag-{n}-{w}.webp'), 'WEBP', quality=78, method=6)
             n = f'{TAG_FALLBACK:02d}'
@@ -147,11 +148,11 @@ def main():
             hoch = round(gross * Image.open(dateien[0]).height / Image.open(dateien[0]).width)
             sets = {t: ', '.join(f'assets/img/tag/tag-{n}-{w}.{t} {w}w' for w in TAG_BREITEN) for t in ('avif', 'webp')}
             # Ersatzbild nur für Besucher ohne JavaScript: steht in index.html innerhalb von <noscript>
-            groessen = '(min-width: 900px) 105vw, 134vw'   # Bild füllt die Bühne (cover); am Handy ist die Bühne 4:3
+            groessen = '(min-width: 900px) 100vw, 113vw'   # Bild füllt die Bühne (cover, 3:2); am Handy ist die Bühne 4:3
             snip = (f'<picture data-motiv="tag">\n'
                     f'  <source type="image/avif" srcset="{sets["avif"]}" sizes="{groessen}">\n'
                     f'  <source type="image/webp" srcset="{sets["webp"]}" sizes="{groessen}">\n'
-                    f'  <img src="assets/img/tag/tag-{n}-1600.webp" width="{gross}" height="{hoch}" alt="Hausmodell mit Solaranlage mittags in der Sonne; beim Scrollen zeigt das Bild den Tag von morgens bis nachts" loading="lazy" decoding="async">\n'
+                    f'  <img src="assets/img/tag/tag-{n}-{gross}.webp" width="{gross}" height="{hoch}" alt="Einfamilienhaus mit Solaranlage mittags in der Sonne; beim Scrollen zeigt das Bild den Tag von morgens bis nachts" loading="lazy" decoding="async">\n'
                     f'</picture>')
             html = einsetzen(html, 'tag', snip)
             print('tag:', len(dateien), 'Bilder in', TAG_BREITEN)

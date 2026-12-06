@@ -20,7 +20,7 @@ Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine fremden Server (Schri
 | Einstieg | Schwarze Bühne, riesiges Wort „Solar“ hinter dem Hausmodell im Abendlicht, Überschrift unten links, rechts eine Leiste „Festpreis nach dem Termin“ mit Knopf |
 | Die Highlights | fünf große dunkle Karten zum Wischen (Module, Speicher, Wallbox, Wärmepumpe, App), mit Pfeilknöpfen und Pfeiltasten |
 | Aussage | „Ein Dach. Vier Bausteine. Ein Betrieb.“ mit drei großen Zahlen |
-| Ein Tag mit Ihrer Anlage | Das Bild füllt die ganze Breite und bleibt stehen, beim Scrollen läuft die Uhr von 6:30 bis 21:30: Sonne wandert, Himmel färbt sich, abends gehen die Lichter an. Fünf schwarze Karten mit Uhrzeit und Erklärung laufen links über das Bild |
+| Ein Tag mit Ihrer Anlage | Das Bild füllt die ganze Breite und bleibt stehen, beim Scrollen läuft die Uhr von 6:30 bis 21:30: Licht und Himmel wechseln, abends gehen die Lichter an. Fünf schwarze Karten mit Uhrzeit und Erklärung laufen links über das Bild |
 | Photovoltaik | große Überschrift, drei Module, drei Kennzahlen (typische Werte) |
 | Speicher | Wähler 5 / 7,5 / 10 kWh: das Bild wechselt auf 2, 3 oder 4 Module, dazu die Karte „Notstrom auf Wunsch“ |
 | Wallbox | großes Bild, zwei Kennzahlen (11 kW, Typ 2) |
@@ -51,17 +51,19 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
 
 ## Bilder
 
-- **Alle Bilder sind eigene 3D-Modelle**, mit Blender Cycles gerendert (`_werkzeuge/blender/produkte.py`): frei erfundene
-  Geräte ohne Herstellerzeichen, keine Fotos, keine KI-Bilder. Für einen echten Betrieb besser echte Fotos seiner Arbeit
+- **Alle Bilder außer der Tag-Szene sind eigene 3D-Modelle**, mit Blender Cycles gerendert (`_werkzeuge/blender/produkte.py`):
+  frei erfundene Geräte ohne Herstellerzeichen, keine Fotos, keine KI-Bilder. Die Tag-Szene zeigt KI-Bilder (siehe unten). Für einen echten Betrieb besser echte Fotos seiner Arbeit
   oder Bilder der Hersteller, die er verbaut (Nutzungsrechte klären).
 - **Neu rendern:** `PY=/pfad/zu/python sh vorlagen/solar/_werkzeuge/blender/alle.sh` (Python mit `pip install bpy numpy pillow`,
   getestet mit bpy 5.3; etwa 3½ Stunden auf 4 Kernen). Danach `python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner>`:
   schneidet zu, entfernt den feinen Schleier aus dem Schattenfänger, erzeugt AVIF und WebP in allen Größen (Skript `bilder.py`
   aus dem Skill website-bilder) und setzt die `<picture>`-Bausteine ein. Die drei Speicherbilder bekommen denselben Ausschnitt,
   damit der Speicher beim Umschalten sichtbar wächst.
-- **Tag-Szene:** 48 Bilder im Format 16:9 (`assets/img/tag/tag-00 … 47`, je 960, 1600 und 2560 px breit, AVIF und WebP),
-  das Haus steht rechts der Mitte, damit links Platz für die Karten bleibt. Die Uhrzeiten stehen zweimal: in `alle.sh` und
-  als `STUNDEN` in `assets/js/main.js`. Die Seite lädt nur eine Größe, passend zu Bildschirm und Pixeldichte (bei
+- **Tag-Szene:** 5 KI-Bilder aus ChatGPT, auf Wunsch eingesetzt (Uhrzeiten 6:30, 12, 17, 19:30, 21:30; alle mit gleichem
+  Ausschnitt). Die Quellen liegen in `_werkzeuge/tag_fotos/`. `python3 vorlagen/solar/_werkzeuge/tag_fotos.py <ordner> <5 Bilder>`
+  legt abends einen hellen Vorhang in die Fenster (das Innere wirkte unruhig), danach `bilder_einsetzen.py <ordner> tag`.
+  Format 3:2, `assets/img/tag/tag-00 … 04`, je 960 und 1536 px breit (größer sind die Quellen nicht), AVIF und WebP.
+  Die Uhrzeiten stehen als `STUNDEN` in `assets/js/main.js`. Die alte Blender-Bildfolge (48 Bilder) steht im Verlauf (Commit f1dff46). Die Seite lädt nur eine Größe, passend zu Bildschirm und Pixeldichte (bei
   „Datensparen“ die kleinste), erst wenn die Szene näher kommt, und blendet beim Scrollen zwischen zwei Nachbarbildern über.
 - **Schrift:** Hanken Grotesk, SIL Open Font License (`assets/fonts/HankenGrotesk-OFL.txt`). **Symbole:** Lucide, ISC-Lizenz.
 

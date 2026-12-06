@@ -52,9 +52,9 @@
   var tag = document.getElementById('tag');
   var fenster = document.querySelector('[data-tag]');
   if (tag && fenster) {
-    // Uhrzeiten und Breiten der Bilder (müssen zu _werkzeuge/blender/alle.sh und bilder_einsetzen.py passen)
-    var STUNDEN = [6.5, 6.8667, 7.2333, 7.6, 7.9667, 8.3333, 8.7, 9.0667, 9.4333, 9.8, 10.1667, 10.5333, 10.9, 11.2667, 11.6333, 12, 12.3571, 12.7143, 13.0714, 13.4286, 13.7857, 14.1429, 14.5, 14.8571, 15.2143, 15.5714, 15.9286, 16.2857, 16.6429, 17, 17.25, 17.5, 17.75, 18, 18.25, 18.5, 18.75, 19, 19.25, 19.5, 19.75, 20, 20.25, 20.5, 20.75, 21, 21.25, 21.5];   // 48 Bilder; jede Kartenzeit hat ein eigenes Bild
-    var BREITEN = [960, 1600, 2560];
+    // Uhrzeiten und Breiten der Bilder (müssen zu _werkzeuge/tag_fotos.py und bilder_einsetzen.py passen)
+    var STUNDEN = [6.5, 12, 17, 19.5, 21.5];   // 5 Fotos, eins je Karte; dazwischen wird überblendet
+    var BREITEN = [960, 1536];   // 1536 = Breite der Fotos
     var buehne = tag.querySelector('.tag__buehne');
     var uhr = tag.querySelector('[data-uhr]');
     var schritte = Array.prototype.slice.call(tag.querySelectorAll('.tag__schritte li'));
@@ -62,7 +62,7 @@
     // (role="img"), die zwei Ebenen zum Überblenden sind reine Darstellung.
     var a = document.createElement('img'), b = document.createElement('img');
     a.alt = ''; b.alt = ''; a.decoding = 'async'; b.decoding = 'async';
-    a.width = b.width = 1600; a.height = b.height = 900;   // 16:9 wie die Bilder; die Größe setzt das CSS
+    a.width = b.width = 1536; a.height = b.height = 1024;   // 3:2 wie die Bilder; die Größe setzt das CSS
     a.loading = b.loading = 'lazy';   // die Bilder selbst lädt laden(), erst wenn die Szene näher kommt
     a.style.opacity = '1'; b.style.opacity = '0';   // a ist ohne Bild unsichtbar; kein Einblenden beim Hineinscrollen
     fenster.appendChild(a); fenster.appendChild(b);
@@ -71,9 +71,9 @@
     probe.onload = function () { format = 'avif'; };
     probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A=';
     function breite() {
-      // Das Bild füllt die Bühne (cover, 16:9): sichtbare Breite = größere von Bühnenbreite und Bühnenhöhe mal 16/9
+      // Das Bild füllt die Bühne (cover, 3:2): sichtbare Breite = größere von Bühnenbreite und Bühnenhöhe mal 3/2
       var r = buehne.getBoundingClientRect();
-      var noetig = Math.max(r.width, r.height * 16 / 9) * Math.min(window.devicePixelRatio || 1, 2);
+      var noetig = Math.max(r.width, r.height * 3 / 2) * Math.min(window.devicePixelRatio || 1, 2);
       var sparen = navigator.connection && navigator.connection.saveData;
       if (sparen) return BREITEN[0];
       for (var i = 0; i < BREITEN.length; i++) if (BREITEN[i] >= noetig * 0.85) return BREITEN[i];
