@@ -1,10 +1,9 @@
-"""Macht aus den Rohbildern (Blender) die Web-Bilder und setzt die <picture>-Bausteine in index.html ein.
+"""Macht aus den Rohbildern (ChatGPT-Fotos und Blender) die Web-Bilder und setzt die <picture>-Bausteine in index.html ein.
 
   python3 vorlagen/solar/_werkzeuge/bilder_einsetzen.py <ordner-mit-rohbildern> [motiv ...]
 
-Der Ordner enthält die Ausgaben von _werkzeuge/blender/alle.sh (hero.png, haus.png, module.png, modul.png, speicher.png,
-speicher-2/3/4.png, wallbox.png, waermepumpe.png, luefter2.png) und die Tag-Bilder tag-00.png … tag-04.png
-aus _werkzeuge/tag_fotos.py.
+Der Ordner enthält die Ausgaben von _werkzeuge/blender/alle.sh (speicher.png, speicher-2/3/4.png), die Tag-Bilder
+tag-00.png … tag-04.png aus _werkzeuge/tag_fotos.py und die foto-*.png aus _werkzeuge/fotos_vorbereiten.py.
 Braucht das Skript bilder.py aus dem Skill website-bilder (Pfad in BILDER_PY oder Standardpfad unten).
 Ersetzt <!--BILD:motiv--> oder einen vorhandenen <picture data-motiv="motiv"> … </picture>.
 """
@@ -17,26 +16,28 @@ SEITE = os.path.normpath(os.path.join(HIER, '..', 'index.html'))
 ZIEL = os.path.normpath(os.path.join(HIER, '..', 'assets', 'img'))
 BILDER_PY = os.environ.get('BILDER_PY', '/root/.claude/skills/synced/bbae8216-bf62-4369-94b0-3fe1d49e4a8b_47343722-5ce0-4527-9a6e-b3dc989cfea3/website-bilder/scripts/bilder.py')
 
-# Highlight-Karten: hohe Bilder werden von der Kartenhöhe begrenzt (höchstens etwa 430 px), nicht von der Breite
+# Fotos (ChatGPT-Bilder, auf Wunsch): foto-*.png kommen aus _werkzeuge/fotos_vorbereiten.py, ohne Freistellen.
+# Gerenderte Bilder (Blender): nur noch der Speicher (GRUPPE und speicher-hl), freigestellt mit Transparenz.
+KI = 'ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py'
 MOTIVE = {
-    'hero': dict(datei='hero.png', slot='hero', max='2880', prio=True, sizes='(min-width: 1300px) 1240px, 96vw',
-                 alt='Weißes Hausmodell im Abendlicht mit schwarzen Solarmodulen auf dem Dach, Wärmepumpe vor der Hauswand und Wallbox im Carport'),
-    'modul': dict(datei='modul.png', slot='breit', max='2400', sizes='(min-width: 980px) 1100px, 960px', rand=0.0, leiste=True,
-                  alt='Nahaufnahme vollschwarzer Solarmodule mit schwarzem Rahmen'),
+    'hero': dict(datei='foto-hero.png', slot='hero', max='2880', prio=True, sizes='100vw', foto=True,
+                 alt='Weißes Einfamilienhaus im Abendlicht mit schwarzen Solarmodulen auf dem Dach, Speicher und Wärmepumpe an der Hauswand und einem Elektroauto im Carport'),
+    'modul': dict(datei='foto-modul.png', slot='karte', max='960', sizes='(min-width: 980px) 300px, 40vw', foto=True, leiste=True,
+                  alt='Vollschwarzes Solarmodul von vorn mit schwarzem Rahmen'),
     'speicher-hl': dict(datei='speicher.png', slot='halb', max='1440', sizes='260px', leiste=True,
                         alt='Weißer Stromspeicher aus drei gestapelten Modulen mit dunkler Glasfront'),
-    'wallbox': dict(datei='wallbox.png', slot='halb', max='1440', sizes='210px', leiste=True,
-                    alt='Weiße Wallbox mit dunkler Glasfront, Lichtring und Ladekabel an der Wand'),
-    'luefter2': dict(datei='luefter2.png', slot='halb', max='1440', sizes='(min-width: 980px) 560px, 72vw', leiste=True,
-                     alt='Wärmepumpe für außen, schräg von vorn, mit dunklen Lamellen und seitlichem Luftgitter'),
-    'module': dict(datei='module.png', slot='breit', max='2400', sizes='(min-width: 1110px) 1000px, 90vw',
-                   alt='Drei vollschwarze Solarmodule auf Montageschienen'),
-    'wallbox-gross': dict(datei='wallbox2.png', slot='halb', max='1440', sizes='(min-width: 900px) 46vw, 90vw',
-                          alt='Weiße Wallbox an der Wand, das Ladekabel hängt in einem Bogen zum Stecker im Halter'),
-    'waermepumpe': dict(datei='waermepumpe.png', slot='breit', max='2400', sizes='(min-width: 860px) 780px, 90vw',
-                        alt='Weiße Wärmepumpe für außen mit dunklen Lamellen an der Vorderseite'),
-    'haus': dict(datei='haus.png', slot='halb', max='1440', sizes='(min-width: 960px) 40vw, 90vw',
-                 alt='Weißes Hausmodell bei Tageslicht mit Solardach, Wärmepumpe und Wallbox'),
+    'wallbox': dict(datei='foto-wallbox.png', slot='halb', max='1440', sizes='(min-width: 980px) 640px, 74vw', foto=True, leiste=True,
+                    alt='Schwarzes Elektroauto lädt an einer Wallbox in einem Kasten an der Hauswand'),
+    'luefter2': dict(datei='foto-luefter.png', slot='halb', max='1440', sizes='(min-width: 980px) 620px, 74vw', foto=True, leiste=True,
+                     alt='Graue Wärmepumpe auf Kies neben der Hauswand, davor Rasen und Sträucher'),
+    'module': dict(datei='foto-dach.png', slot='breit', max='2400', sizes='(min-width: 1110px) 1000px, 90vw', foto=True,
+                   alt='Satteldach eines weißen Hauses mit 18 vollschwarzen Solarmodulen in drei Reihen'),
+    'wallbox-gross': dict(datei='foto-wallbox.png', slot='halb', max='1440', sizes='(min-width: 900px) 46vw, 90vw', foto=True,
+                          alt='Schwarzes Elektroauto lädt an einer Wallbox; das Kabel führt vom Kasten an der Wand zum Auto'),
+    'waermepumpe': dict(datei='foto-waermepumpe.png', slot='halb', max='1440', sizes='(min-width: 860px) 780px, 90vw', foto=True,
+                        alt='Graue Wärmepumpe für außen auf zwei Sockeln im Kiesbett neben der Hauswand'),
+    'haus': dict(datei='foto-haus.png', slot='halb', max='1440', sizes='(min-width: 960px) 40vw, 90vw', foto=True,
+                 alt='Weißes Einfamilienhaus mittags mit Solardach, Speicher, Wärmepumpe und Wallbox im Carport'),
 }
 GRUPPE = {   # gleicher Ausschnitt für alle, damit der Speicher beim Umschalten sichtbar wächst
     'speicher-2': dict(datei='speicher-2.png', alt='Stromspeicher mit zwei Akkumodulen, etwa 5 kWh'),
@@ -82,11 +83,11 @@ def temp(im):
     return p
 
 
-def machen(name, src, slot, mx, sizes, alt, prio=False, leiste=False):
+def machen(name, src, slot, mx, sizes, alt, prio=False, leiste=False, quelle='Blender-Render, _werkzeuge/blender/produkte.py', quali='hoch'):
     """prio: Hauptbild (fetchpriority high). Sonst lazy. leiste: liegt in der waagerechten Highlight-Leiste;
     auch dort lazy im HTML, assets/js/main.js holt diese Bilder nach dem Laden der Seite im Hintergrund."""
     cmd = [sys.executable, '-I', BILDER_PY, 'machen', src, '--slot', slot, '--name', name, '--ziel', ZIEL,
-           '--pfad', 'assets/img', '--max', mx, '--qualitaet', 'hoch', '--alt', alt, '--sizes', sizes]
+           '--pfad', 'assets/img', '--max', mx, '--qualitaet', quali, '--alt', alt, '--sizes', sizes]
     out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
     snip = out[out.index('<picture>'):out.index('</picture>') + len('</picture>')]
     snip = re.sub(r'\s*style="background:[^"]*"', '', snip)
@@ -96,7 +97,7 @@ def machen(name, src, slot, mx, sizes, alt, prio=False, leiste=False):
     meta = os.path.join(ZIEL, name + '.bild.json')
     if os.path.exists(meta):
         d = open(meta).read()
-        open(meta, 'w').write(re.sub(r'"source": "[^"]*"', '"source": "' + os.path.basename(src) + ' (Blender-Render, _werkzeuge/blender/produkte.py)"', d))
+        open(meta, 'w').write(re.sub(r'"source": "[^"]*"', '"source": "' + os.path.basename(src) + ' (' + quelle + ')"', d))
     return snip
 
 
@@ -117,10 +118,14 @@ def main():
             src = os.path.join(roh, o['datei'])
             if not os.path.exists(src):
                 print('fehlt noch:', src); continue
-            im = entschleiern(Image.open(src))
-            if o.get('rand', 0.035) > 0:
-                im = ausblenden(im.crop(rahmen(im, rand=o.get('rand', 0.035))))
-            html = einsetzen(html, m, machen(m, temp(im), o['slot'], o['max'], o['sizes'], o['alt'], o.get('prio', False), o.get('leiste', False)))
+            if o.get('foto'):
+                im, quelle = Image.open(src).convert('RGB'), KI
+            else:
+                im, quelle = entschleiern(Image.open(src)), 'Blender-Render, _werkzeuge/blender/produkte.py'
+                if o.get('rand', 0.035) > 0:
+                    im = ausblenden(im.crop(rahmen(im, rand=o.get('rand', 0.035))))
+            html = einsetzen(html, m, machen(m, temp(im), o['slot'], o['max'], o['sizes'], o['alt'], o.get('prio', False), o.get('leiste', False), quelle,
+                                          'normal' if o.get('foto') else 'hoch'))   # Fotos mit Gras und Laub: normale Qualität reicht
         elif m == 'speicher':
             bilder = {k: entschleiern(Image.open(os.path.join(roh, v['datei']))) for k, v in GRUPPE.items()
                       if os.path.exists(os.path.join(roh, v['datei']))}

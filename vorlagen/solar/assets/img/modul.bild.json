@@ -1,18 +1,13 @@
 {
  "name": "modul",
- "slot": "breit",
+ "slot": "karte",
  "widths": [
-  640,
-  960,
-  1280,
-  1600,
-  2000,
-  2400
+  320
  ],
- "width": 2400,
- "height": 1350,
- "color": "#38393f",
- "sizes": "(min-width: 980px) 820px, 84vw",
- "source": "tmpvmiff88s.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "width": 389,
+ "height": 622,
+ "color": "#29282c",
+ "sizes": "(min-width: 980px) 300px, 40vw",
+ "source": "tmpa5fkktff.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
  "profile": null
 }

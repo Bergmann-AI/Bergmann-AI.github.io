@@ -1,15 +1,15 @@
 {
  "name": "waermepumpe",
- "slot": "breit",
+ "slot": "halb",
  "widths": [
+  400,
   640,
-  960,
-  1280
+  810
  ],
- "width": 1366,
- "height": 1207,
- "color": "#a7a7a7",
- "sizes": "(min-width: 1180px) 1100px, 90vw",
- "source": "tmp24si0s3x.png (Blender-Render, _werkzeuge/blender/produkte.py)",
- "profile": null
+ "width": 810,
+ "height": 780,
+ "color": "#939081",
+ "sizes": "(min-width: 860px) 780px, 90vw",
+ "source": "tmp56nipl2o.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": "Display P3"
 }

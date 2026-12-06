@@ -5,10 +5,10 @@
   400,
   640
  ],
- "width": 746,
- "height": 1535,
- "color": "#424243",
- "sizes": "(min-width: 980px) 760px, 84vw",
- "source": "tmphz8k4mgx.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "width": 736,
+ "height": 552,
+ "color": "#b4aea4",
+ "sizes": "(min-width: 980px) 640px, 74vw",
+ "source": "tmpnuxzguye.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
  "profile": null
 }

@@ -4,14 +4,12 @@
  "widths": [
   400,
   640,
-  960,
-  1200,
-  1440
+  810
  ],
- "width": 1440,
- "height": 1248,
- "color": "#a4a5a5",
- "sizes": "(min-width: 980px) 760px, 84vw",
- "source": "tmp3ynggugn.png (Blender-Render, _werkzeuge/blender/produkte.py)",
- "profile": null
+ "width": 810,
+ "height": 630,
+ "color": "#969386",
+ "sizes": "(min-width: 980px) 620px, 74vw",
+ "source": "tmpyzgunljq.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": "Display P3"
 }
