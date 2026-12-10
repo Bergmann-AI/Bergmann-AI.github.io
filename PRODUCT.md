@@ -18,6 +18,10 @@ Inhaber und Büroleitungen kleiner Betriebe aus den Branchen der eigenen Akquise
 
 Bergmann AI (Shawn Bergmann, Halle (Westf.)) richtet KI-Chatbots (Tidio/Lyro), n8n-Automatisierungen und Websites für kleine Betriebe ein. Erfolg: Besucher testen die Chatbot-Demo oder schreiben eine E-Mail.
 
+## Neue Ausrichtung (10.12.2026)
+
+Der Inhaber hat am 10.12.2026 eine neue Richtung vorgegeben: Premium-Agentur für „Next Generation Websites“ (adaptiv, 3D, KI als Teil der Seite, interaktive Produkterlebnisse, datenschutzkonforme Optimierung). Ganzer Text und Vorgehen in `STRATEGIE.md`. Bis er Zielgruppe, Preise und Angebote neu festlegt, gelten die Angaben unten weiter.
+
 ## Positioning
 
 Ein Ansprechpartner, der Chatbot, Automatisierung und Website aus einer Hand baut, mit transparenten Festpreisen unter dem Marktniveau und eigenem KI-Assistenten JARVIS (n8n-Orchestrator mit Cockpit) als Beleg, dass er die Technik selbst betreibt.

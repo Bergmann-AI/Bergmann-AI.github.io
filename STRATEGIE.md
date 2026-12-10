@@ -1,0 +1,67 @@
+# Bergmann AI – Neue strategische Ausrichtung: Next Generation Websites
+
+Vom Inhaber am 10.12.2026 vorgegeben. Das ist die Richtung und die langfristige Vision, **kein Auftrag**, eine Plattform, ein Framework oder eine komplette Softwarearchitektur zu programmieren. Die eigentliche Aufgabe bleibt die Entwicklung außergewöhnlicher, individueller Kundenwebsites.
+
+In seinen Worten: „Bergmann AI soll Websites erstellen wie sonst niemand – das wird unser Markenzeichen.“
+
+## Vorgehen (Reihenfolge vom Inhaber, 10.12.2026)
+
+1. Das Konzept zuerst auf **eine** Website packen, mit allen neuen Funktionen.
+2. Danach gemeinsam prüfen, ob alle Funktionen überhaupt nötig sind: welche bleiben, welche nicht.
+3. Wenn das fertig ist, kommt das Konzept auf **alle Vorlagen-Websites** (`vorlagen/`).
+
+Welche Website zuerst, ist noch offen (Frage an den Inhaber).
+
+## 1. Vision
+
+Bergmann AI soll sich zu einer Premium-Agentur entwickeln, die eine neue Generation von Unternehmenswebsites erschafft. Nicht einfach klassische Websites mit schönem Design: Die Art, wie Besucher mit Unternehmenswebsites interagieren, soll sich grundlegend weiterentwickeln. Websites sollen keine digitalen Visitenkarten mehr sein, sondern intelligente, interaktive und immersive digitale Erlebnisse.
+
+Leitidee: **Websites, die nicht nur Informationen präsentieren, sondern Besucher begeistern, beraten und zu Kunden machen.**
+
+## 2. Die fünf Bestandteile
+
+**A. Adaptive Websites** – Die Website passt sich an Interessen und Absichten der Besucher an: unterschiedliche Besucher bekommen andere Inhalte, Empfehlungen oder Einstiege.
+
+**B. Immersive 3D-Erlebnisse** – mit Three.js, WebGL und GSAP: realistische 3D-Szenen, flüssige scrollgesteuerte Animationen, interaktive Objekte, räumliche Produktpräsentationen, hochwertige Übergänge und Effekte. Maßstab: Award-Niveau.
+
+**C. KI-Integration** – nicht nur ein gewöhnlicher Chatbot, sondern fester Teil des Erlebnisses: berät Besucher, beantwortet Fragen zum Unternehmen, erklärt Produkte und Leistungen, nimmt Anfragen auf, führt zu passenden Angeboten, löst festgelegte Abläufe aus. Die KI stützt sich nur auf verlässliche Unternehmensinformationen und erfindet keine Leistungen, Preise oder Informationen.
+
+**D. Interaktive Produkt- und Serviceerlebnisse** – Besucher erleben und konfigurieren Produkte direkt auf der Website: Autos konfigurieren, Immobilien erkunden, Yachten individualisieren, Produkte von allen Seiten ansehen, eigene Projekte zusammenstellen.
+
+**E. Intelligente Optimierung** – datenschutzkonforme Nutzungsanalyse: Interaktionen auswerten, Abbruchpunkte erkennen, häufig gefragte Inhalte finden, Conversion-Raten (Anteil der Besucher, die anfragen oder kaufen) untersuchen, Verbesserungen vorschlagen. Änderungen werden kontrolliert getestet, nie ungeprüft automatisch veröffentlicht.
+
+## 3. Technik
+
+HTML, CSS, JavaScript/TypeScript; Three.js und WebGL für 3D; GSAP für Animationen; React und Next.js, wenn es im Projekt sinnvoll ist; Node.js für Backend-Funktionen; KI-APIs; Datenbanken und Schnittstellen für Unternehmensinformationen und Automatisierungen. Vorhandenes, das funktioniert (z. B. n8n, Tidio, die bestehenden Vorlagen), wird möglichst weiterverwendet.
+
+## 4. Arbeitsweise
+
+- Keine öffentliche Website-Bauplattform, keine SaaS-Software zum Selbstbauen. **Bergmann AI bleibt eine Agentur.**
+- Die Websites entwickelt Bergmann AI selbst, mit eigenen wiederverwendbaren Bausteinen: 3D-Szenen und Animationen, Interaktionssysteme, Designkomponenten, KI-Integrationen, adaptive Funktionen, wiederverwendbare technische Lösungen. Sie sparen Zeit und heben die Qualität.
+- Jede Kundenwebsite ist individuell. Nicht jede braucht alle Technologien: Branche, Zielgruppe und Geschäftsziel entscheiden.
+
+## 5. Zielgruppe
+
+Grundsätzlich Unternehmen aller Branchen, z. B. Autohäuser, Immobilienunternehmen, Handwerksbetriebe, Luxusmarken, Yachtbauer, Onlineshops, Dienstleister, weitere mittelständische und größere Unternehmen. Besonders dort, wo eine gewöhnliche Website nicht reicht, um Produkte, Leistungen oder das Unternehmen überzeugend zu zeigen.
+
+## 6. Positionierung
+
+Bergmann AI ist keine gewöhnliche Webdesign-Agentur. **Bergmann AI entwickelt intelligente, immersive und individuell gestaltete digitale Erlebnisse für Unternehmen** und verbindet anspruchsvolles Webdesign, 3D, Animationen, KI und Automatisierungen zu einer einheitlichen Website-Erfahrung.
+
+## 7. Qualitätsansprüche
+
+Jede Website: hochwertiges, professionelles Design; flüssige, durchdachte Animationen; sehr gute Performance; vollständig fürs Handy optimiert; intuitiv bedienbar; technisch sauber; suchmaschinenfreundlich; datenschutzkonform; echter geschäftlicher Mehrwert.
+
+**Effekte dürfen nie zulasten von Tempo, Bedienbarkeit oder Anfragen gehen.**
+
+## 8. Langfristig
+
+Eine eigene technische Arbeitsweise und ein internes Ökosystem für diese neue Website-Generation. Mit jeder Kundenwebsite werden Fähigkeiten, Bausteine und Technik besser. Ziel: Bergmann AI steht für eine neue Qualität von Unternehmenswebsites und unterscheidet sich deutlich von klassischen Agenturen.
+
+## Noch zu klären (Stand 10.12.2026)
+
+Bis der Inhaber entscheidet, gelten die Angaben in `PRODUCT.md` weiter (Zielgruppe, Preise, Angebote, Texte der Live-Seiten). Offen sind unter anderem:
+
+- Welche Website bekommt das Konzept zuerst?
+- Passen die bisherigen Zielgruppe (kleine lokale Betriebe) und die Preise zur Premium-Ausrichtung, und wie wird das Angebot „KI-Website“ („einfacher gestaltet, kann anderen Websites ähneln“) dazu eingeordnet?
+- Die Grundregeln aus `PRODUCT.md` bleiben: nichts erfinden (keine Bewertungen, Zahlen, Preise, Öffnungszeiten), echte Fotos statt KI-Bilder, Glow und Glas nur auf ausdrücklichen Wunsch.
