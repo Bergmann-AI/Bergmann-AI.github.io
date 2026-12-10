@@ -60,8 +60,11 @@ Eine eigene technische Arbeitsweise und ein internes Ökosystem für diese neue 
 
 ## Noch zu klären (Stand 10.12.2026)
 
-Bis der Inhaber entscheidet, gelten die Angaben in `PRODUCT.md` weiter (Zielgruppe, Preise, Angebote, Texte der Live-Seiten). Offen sind unter anderem:
+Bis der Inhaber entscheidet, gelten die Angaben in `PRODUCT.md` weiter (Zielgruppe, Angebote, Texte der Live-Seiten).
+
+Preise: Am 06.12.2026 schon angepasst (Pull Request #36, beim Schreiben noch nicht im Hauptstand): Premium-Website (Bewegung beim Scrollen und 3D-Szenen) 6.499 € mit Chatbot / 6.199 € ohne, Website 3.899 € / 3.599 €, KI-Website („zu 60 % mit KI gebaut“) 2.899 € / 2.599 €, Pflege 39,99 € mit Chatbot / 24,99 € ohne; Büro-Automatisierung 2.999 € + 79,99 €. Die Preise sind damit kein offener Punkt.
+
+Offen sind unter anderem:
 
 - Welche Website bekommt das Konzept zuerst?
-- Passen die bisherigen Zielgruppe (kleine lokale Betriebe) und die Preise zur Premium-Ausrichtung, und wie wird das Angebot „KI-Website“ („einfacher gestaltet, kann anderen Websites ähneln“) dazu eingeordnet?
 - Die Grundregeln aus `PRODUCT.md` bleiben: nichts erfinden (keine Bewertungen, Zahlen, Preise, Öffnungszeiten), echte Fotos statt KI-Bilder, Glow und Glas nur auf ausdrücklichen Wunsch.

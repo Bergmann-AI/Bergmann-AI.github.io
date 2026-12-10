@@ -20,7 +20,7 @@ Bergmann AI (Shawn Bergmann, Halle (Westf.)) richtet KI-Chatbots (Tidio/Lyro), n
 
 ## Neue Ausrichtung (10.12.2026)
 
-Der Inhaber hat am 10.12.2026 eine neue Richtung vorgegeben: Premium-Agentur für „Next Generation Websites“ (adaptiv, 3D, KI als Teil der Seite, interaktive Produkterlebnisse, datenschutzkonforme Optimierung). Ganzer Text und Vorgehen in `STRATEGIE.md`. Bis er Zielgruppe, Preise und Angebote neu festlegt, gelten die Angaben unten weiter.
+Der Inhaber hat am 10.12.2026 eine neue Richtung vorgegeben: Premium-Agentur für „Next Generation Websites“ (adaptiv, 3D, KI als Teil der Seite, interaktive Produkterlebnisse, datenschutzkonforme Optimierung). Ganzer Text und Vorgehen in `STRATEGIE.md`. Bis er Zielgruppe und Angebote neu festlegt, gelten die Angaben unten weiter. Die Preise hat er schon am 06.12.2026 angepasst (Premium-Website mit 3D, siehe Pull Request #36 und `STRATEGIE.md`).
 
 ## Positioning
 
