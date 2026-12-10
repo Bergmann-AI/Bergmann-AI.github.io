@@ -179,6 +179,15 @@
         ],
         "createdAt": "2026-12-10T19:43:08.617Z",
         "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:44:40.255Z",
+        "reason": "Agent: Inter ist in der Nachbau-Vorgabe des Nutzers für vorlagen/soda als Fließtextschrift festgelegt (10.12.2026)"
       }
     ]
   }
