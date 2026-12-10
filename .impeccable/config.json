@@ -152,6 +152,42 @@
         ],
         "createdAt": "2026-11-25T22:17:39.343Z",
         "reason": "Agent: Fehlalarm des Datei-Scans beim Lead-Satz im Einstieg (clamp() im font-Kurzwert, Zeilenhöhe 1,45 auch als eigene Eigenschaft gesetzt); die Scans der gerenderten Seite bei 1440 und 390 melden keine enge Zeilenhöhe"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "galada",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:43:08.587Z",
+        "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:43:08.602Z",
+        "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "outfit",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:43:08.617Z",
+        "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:44:40.255Z",
+        "reason": "Agent: Inter ist in der Nachbau-Vorgabe des Nutzers für vorlagen/soda als Fließtextschrift festgelegt (10.12.2026)"
       }
     ]
   }
