@@ -152,6 +152,33 @@
         ],
         "createdAt": "2026-11-25T22:17:39.343Z",
         "reason": "Agent: Fehlalarm des Datei-Scans beim Lead-Satz im Einstieg (clamp() im font-Kurzwert, Zeilenhöhe 1,45 auch als eigene Eigenschaft gesetzt); die Scans der gerenderten Seite bei 1440 und 390 melden keine enge Zeilenhöhe"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.307Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (mint gradient on 'Harder' and stat values)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.318Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (mint button glow, live dot)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.329Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (Google Fonts Inter 400-900)"
       }
     ]
   }
