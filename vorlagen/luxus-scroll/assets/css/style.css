@@ -630,3 +630,158 @@ html:not(.rm) .w { display: inline-block; will-change: opacity; }
 .js.is-handy .call-btn, .js.is-handy .chat-btn { opacity: 0; }
 .is-ready.is-handy .call-btn, .is-ready.is-handy .chat-btn { opacity: 1; transition: opacity 1.2s var(--ease-out) 1.4s, background-color .3s var(--ease-out), transform .2s var(--ease-out); }
 .rm.is-handy .call-btn, .rm.is-handy .chat-btn { transition: none !important; }
+
+/* ==========================================================================
+   8  NEU (10.12.2026): Anpassung an den Reiseanlass und Flugplaner (assets/js/planer.js)
+   ========================================================================== */
+/* Auswahl-Knöpfe: echte Radio- und Checkbox-Felder, nur anders gezeichnet */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(27,21,15,.3); border-radius: 3px;
+  font: 500 13px/1.2 var(--sans); color: var(--ink);
+  transition: background-color .25s var(--ease-out), border-color .25s var(--ease-out), color .25s var(--ease-out), transform .12s var(--ease-out);
+}
+.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.chip:active span { transform: scale(.97); }
+.chips--dark .chip span { border-color: rgba(243,238,230,.24); color: #d9d2c7; }
+.chips--dark .chip input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+.chips--dark .chip input:focus-visible + span { outline-color: var(--paper); }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover span { border-color: rgba(27,21,15,.62); }
+  .chips--dark .chip:hover span { border-color: rgba(243,238,230,.55); }
+}
+
+/* „Wofür reisen Sie?“ im Erlebnis-Abschnitt */
+.trip { min-width: 0; margin: 10svh 0 0; padding: 0; border: 0; }
+.trip__q { float: left; width: 100%; padding: 0; margin-bottom: 22px; font: 400 clamp(24px, 2.35vw, 90px)/1.2 var(--serif); color: var(--ink); }
+.trip .chips { clear: both; }
+.trip__note { margin-top: 16px; max-width: 62ch; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+
+/* Abschluss mit Flugplaner */
+.finale__lead { max-width: 46ch; margin: 30px auto 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+.planer {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "fields ticket" "send ticket";
+  column-gap: clamp(40px, 6vw, 200px); row-gap: 44px; max-width: 1240px; margin: 10vh auto 0; text-align: left; color-scheme: dark;
+}
+.planer__fields { grid-area: fields; display: grid; gap: 30px; }
+.planer__ticket { grid-area: ticket; position: sticky; top: calc(var(--head-h) + 24px); align-self: start; }
+.planer__send { grid-area: send; }
+.field { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset.field > legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; }
+fieldset.field > .chips { clear: both; }
+.field[hidden] { display: none; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+.field__label { font: 500 13px/1.4 var(--sans); color: #d2cabe; }
+.field__opt { font-weight: 400; color: var(--muted); }
+.field__hint { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.field__err { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.5; color: #e8a993; }
+.field__err[hidden] { display: none; }
+.field__err .ico { width: 15px; height: 15px; margin-top: 1px; stroke-width: 1.5; }
+.input {
+  width: 100%; min-height: 50px; padding: 12px 14px;
+  background: var(--dark-2); border: 1px solid #6f675d; border-radius: 3px;
+  font: 400 16px/1.4 var(--sans); color: var(--paper); caret-color: var(--gold);
+  transition: border-color .2s var(--ease-out);
+}
+.input--area { min-height: 112px; resize: vertical; }
+.input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.input[aria-invalid="true"] { border-color: #e8a993; }
+@media (hover: hover) and (pointer: fine) { .input:hover { border-color: #91887c; } }
+.input::-webkit-calendar-picker-indicator { opacity: .75; cursor: pointer; }
+.input[list]::-webkit-calendar-picker-indicator { display: none !important; }   /* Ortsvorschläge erscheinen beim Tippen, ohne Pfeil */
+
+.stepper { display: inline-flex; align-items: center; width: max-content; background: var(--dark-2); border: 1px solid #6f675d; border-radius: 3px; }
+.stepper__btn { display: grid; place-items: center; width: 50px; height: 50px; color: var(--paper); transition: color .2s var(--ease-out); }
+.stepper__btn .ico { width: 16px; height: 16px; stroke-width: 1.5; transition: transform .12s var(--ease-out); }
+.stepper__btn:active:not(:disabled) .ico { transform: scale(.85); }
+.stepper__btn:disabled { color: #5d564e; cursor: default; }
+.stepper__btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.stepper__val {
+  width: 58px; height: 50px; padding: 0; text-align: center;
+  background: transparent; border: 0; border-inline: 1px solid rgba(243,238,230,.12); border-radius: 0;
+  font: 400 26px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: var(--paper);
+  -moz-appearance: textfield; appearance: textfield;
+}
+.stepper__val::-webkit-inner-spin-button, .stepper__val::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper__val:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+
+/* Bordkarte, die sich beim Ausfüllen füllt (gleiche Gestaltung wie die Bordkarte über dem Globus) */
+.ticket {
+  padding: 30px 28px 22px;
+  background: linear-gradient(160deg, #ddcfad, var(--pass) 45%, #c8b68f); color: #1f1912;
+  border-radius: 2px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.25) inset;
+}
+.ticket__title { margin-top: 30px; font: 400 clamp(30px, 2.6vw, 100px)/1.06 var(--serif); }
+.ticket .pass__route { margin-top: 26px; }
+.ticket .pass__route > div { min-width: 0; }
+.ticket .pass__place { overflow-wrap: anywhere; line-height: 1.1; }
+.ticket__to { text-align: right; }
+.ticket__facts { display: grid; grid-template-columns: 1.3fr .7fr 1.3fr; gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(31,25,18,.22); }
+.ticket__facts dt { font: 500 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: #463b2e; }
+.ticket__facts dd { margin-top: 9px; font: 400 19px/1.2 var(--serif); font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.cabin { width: 100%; height: auto; margin-top: 26px; overflow: visible; }
+.cabin .seat rect, .cabin .seat path { transition: fill .35s var(--ease-out), stroke .35s var(--ease-out); transition-delay: calc(var(--i) * 28ms); }
+.cabin .seat.is-taken rect:first-child { fill: #2a2219; }
+.cabin .seat.is-taken rect:nth-child(2) { fill: #b8955e; stroke: #b8955e; }
+.cabin .seat.is-taken path { stroke: #b8955e; }
+.ticket__seats { margin-top: 12px; font-size: 13px; line-height: 1.5; color: #3f3529; }
+.ticket .pass__foot { margin-top: 20px; }
+
+.send-btn {
+  display: inline-flex; align-items: center; gap: 18px; min-height: 52px; padding: 6px 6px 6px 22px;
+  background: var(--cta); color: #1d160e; border-radius: 3px; font: 500 14px/1 var(--sans);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.45);
+  transition: background-color .3s var(--ease-out), transform .12s var(--ease-out);
+}
+.send-btn .float-cta__box { width: 40px; height: 40px; }
+.send-btn:active:not(:disabled) { transform: scale(.97); }
+.send-btn:disabled { cursor: progress; opacity: .75; }
+.send-btn.is-done { cursor: default; opacity: 1; }
+.send-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .send-btn:hover:not(:disabled) { background: #c3a26b; }
+  .send-btn:hover:not(:disabled) .float-cta__box { transform: translate(1px, -1px); }
+}
+.planer__note { max-width: 52ch; margin-top: 16px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.planer__status { max-width: 52ch; margin-top: 16px; font-size: 14px; line-height: 1.7; color: #e4d7c2; }
+.planer__note a, .planer__status a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Der schwebende Button und der Anruf-Knopf treten zurück, solange der Planer zu sehen ist */
+.intro-done .float-cta { transition: opacity .35s var(--ease-out), visibility 0s, background-color .3s var(--ease-out), transform .2s var(--ease-out); }
+.intro-done.is-planning .float-cta, .intro-done.is-planning .call-btn { opacity: 0; visibility: hidden; transition: opacity .25s var(--ease-out), visibility 0s .25s; }
+
+.rm .cabin .seat rect, .rm .cabin .seat path, .rm .chip span { transition: none; }
+
+@media (min-width: 2200px) {
+  .planer { max-width: calc(1240px * var(--s)); }
+  .chip span { min-height: calc(44px * var(--s)); padding-inline: calc(18px * var(--s)); font-size: calc(13px * var(--s)); }
+  .trip__note, .field__label, .field__hint, .field__err, .planer__note, .ticket__seats { font-size: calc(13px * var(--s)); }
+  .finale__lead { font-size: calc(14px * var(--s)); }
+  .input { min-height: calc(50px * var(--s)); font-size: calc(16px * var(--s)); }
+  .ticket { padding: calc(30px * var(--s)) calc(28px * var(--s)) calc(22px * var(--s)); }
+  .ticket__facts dt { font-size: calc(11px * var(--s)); }
+  .ticket__facts dd { font-size: calc(19px * var(--s)); }
+  .send-btn { min-height: calc(52px * var(--s)); font-size: calc(14px * var(--s)); }
+}
+@media (max-width: 900px) {
+  .planer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fields" "ticket" "send"; row-gap: 40px; margin-top: 8vh; }
+  .planer__ticket { position: static; }
+}
+@media (max-width: 560px) {
+  .trip { margin-top: 7svh; }
+  .trip__q { font-size: clamp(24px, 6.6vw, 30px); }
+  .finale__lead { font-size: 15px; }
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+  .ticket { padding: 24px 20px 18px; }
+  .ticket__title { margin-top: 22px; }
+  .ticket__facts { gap: 10px; }
+  .ticket__facts dd { font-size: 17px; }
+  .send-btn { width: 100%; justify-content: space-between; }
+}
+.is-handy .trip__note, .is-handy .ticket__seats { font-size: 14px; }
+.is-handy .finale__lead { font-size: 16px; }
+.is-handy .ticket__facts dt { font-size: 12px; }
