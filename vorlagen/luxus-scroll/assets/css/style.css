@@ -40,7 +40,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #4a4239 var(--dark); scrollbar-width: thin; }
+html { overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #4a4239 var(--dark); scrollbar-width: thin; }
 body {
   margin: 0;
   background: var(--dark);
