@@ -179,6 +179,15 @@
         ],
         "createdAt": "2026-12-10T20:06:00.862Z",
         "reason": "User's recreation brief prescribes navy@20% shadow on the hero glass cards and a navy modal shadow"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:16:03.184Z",
+        "reason": "User's recreation brief fixes 0.6-0.7rem label sizes (collection card, membership caption, coach and court captions, percent badge); open question to user whether to enforce an 11px floor"
       }
     ]
   }
