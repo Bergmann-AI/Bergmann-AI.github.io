@@ -10,7 +10,7 @@ In seinen Worten: „Bergmann AI soll Websites erstellen wie sonst niemand – d
 2. Danach gemeinsam prüfen, ob alle Funktionen überhaupt nötig sind: welche bleiben, welche nicht.
 3. Wenn das fertig ist, kommt das Konzept auf **alle Vorlagen-Websites** (`vorlagen/`).
 
-Welche Website zuerst, ist noch offen (Frage an den Inhaber).
+Erste Website: die Vorlage **Luxus-Scroll (Privatjet)**, `vorlagen/luxus-scroll` (Entscheidung des Inhabers, 10.12.2026). Sie läuft auch im Handy auf der Unterseite `websites/`.
 
 ## 1. Vision
 
@@ -57,6 +57,13 @@ Jede Website: hochwertiges, professionelles Design; flüssige, durchdachte Anima
 ## 8. Langfristig
 
 Eine eigene technische Arbeitsweise und ein internes Ökosystem für diese neue Website-Generation. Mit jeder Kundenwebsite werden Fähigkeiten, Bausteine und Technik besser. Ziel: Bergmann AI steht für eine neue Qualität von Unternehmenswebsites und unterscheidet sich deutlich von klassischen Agenturen.
+
+## Laufende Kosten (grobe Schätzung, 10.12.2026)
+
+- Kostenlos: Three.js, GSAP (seit 2025 mit allen Plugins frei, auch gewerblich), Blender, Hosting auf GitHub Pages / Cloudflare Pages, cookiefreie Besucherzählung mit Cloudflare Web Analytics, Anpassung an Besucher über deren eigene Auswahl (läuft im Browser).
+- Kostet pro Nutzung: die KI-Antworten. Grobe Rechnung für ein Beratungsgespräch mit etwa 6 Fragen und Antworten: kleines Modell (Claude Haiku 5.5, 0,10 $ / 0,50 $ pro Million Wörterteile) unter 1 Cent pro Gespräch; stärkeres Modell (Claude Sonnet 5.5, 2 $ / 10 $) etwa 5 bis 15 Cent. Bei 1.000 Gesprächen im Monat also grob 1 bis 10 € bzw. 50 bis 150 €. Preise in Dollar, Stand der Anbieterliste vom 03.11.2026.
+- Schutz: Ausgabenlimit beim KI-Anbieter und Höchstzahl an Nachrichten pro Besucher, damit niemand die Kosten in die Höhe treiben kann. Der Zugangsschlüssel liegt nie im Browser, sondern in n8n oder einem kostenlosen Cloudflare Worker.
+- Größter Posten bleibt die eigene Arbeitszeit.
 
 ## Noch zu klären (Stand 10.12.2026)
 
