@@ -1,0 +1,17 @@
+{
+ "name": "karte2",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960,
+  1200,
+  1440
+ ],
+ "width": 1440,
+ "height": 1800,
+ "color": "#69615e",
+ "sizes": "(min-width: 760px) calc(50vw - 54px), calc(100vw - 48px)",
+ "source": "karte2.jpg (Wikimedia Commons, CC BY 2.0, siehe bildnachweis.html)",
+ "profile": null
+}

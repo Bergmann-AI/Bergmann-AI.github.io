@@ -152,7 +152,218 @@
         ],
         "createdAt": "2026-11-25T22:17:39.343Z",
         "reason": "Agent: Fehlalarm des Datei-Scans beim Lead-Satz im Einstieg (clamp() im font-Kurzwert, Zeilenhöhe 1,45 auch als eigene Eigenschaft gesetzt); die Scans der gerenderten Seite bei 1440 und 390 melden keine enge Zeilenhöhe"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-02T15:13:52.540Z",
+        "reason": "Agent: Vorlage vorlagen/solar hat eine eigene Schriftwelt im Apple-Stil (Nutzer hat am 02.12.2026 Apple als Vorbild gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "createdAt": "2026-12-02T15:22:18.212Z",
+        "reason": "Agent: Vorlage vorlagen/fitness hat eine eigene Schriftwelt im Nike-Stil (Nutzer hat am 02.12.2026 Nike als Vorbild gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "vorlagen/solar/index.html"
+        ],
+        "createdAt": "2026-12-03T09:50:31.226Z",
+        "reason": "Agent: nur der Datei-Scan meldet 1.24x; im Browser hat kein Text dieses Verhältnis (gemessen 1440px, alle Elemente), der Scan der gerenderten Seite (1280 und 390) meldet nichts; Zwischenüberschriften stehen jetzt auf 1.35"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/solar/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.242Z",
+        "reason": "Agent: Vorlage vorlagen/solar hat eine eigene Farbwelt nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/solar/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.259Z",
+        "reason": "Agent: Vorlage vorlagen/solar hat eigene Radien nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/fitness/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.275Z",
+        "reason": "Agent: Vorlage vorlagen/fitness hat eine eigene Farbwelt nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/fitness/**"
+        ],
+        "createdAt": "2026-12-03T09:50:31.292Z",
+        "reason": "Agent: Vorlage vorlagen/fitness hat eigene Radien nach dem Vorbild, das der Nutzer am 02.12.2026 gewählt hat; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "galada",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:43:08.587Z",
+        "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:43:08.602Z",
+        "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "outfit",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:43:08.617Z",
+        "reason": "Agent: Vorlage vorlagen/soda ist ein Nachbau nach genauer Vorgabe des Nutzers (10.12.2026), die Schriften Galada, Inter, Manrope und Outfit sind dort festgelegt; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/soda/**"
+        ],
+        "createdAt": "2026-12-10T19:44:40.255Z",
+        "reason": "Agent: Inter ist in der Nachbau-Vorgabe des Nutzers für vorlagen/soda als Fließtextschrift festgelegt (10.12.2026)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.307Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (mint gradient on 'Harder' and stat values)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.318Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (mint button glow, live dot)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.329Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (Google Fonts Inter 400-900)"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.334Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (46x46 .card-icon above each h3 is specified)"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.348Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (own :root palette, not the site DESIGN.md)"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.363Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (radii 6/12/18/26/999 specified)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.378Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (type sizes specified)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.395Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (Inter 400-900 specified)"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.410Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (card title 'Enterprise-grade' is verbatim copy)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "onest",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:06:00.810Z",
+        "reason": "User's recreation brief for the Baseline template prescribes Google Font Onest"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:06:00.842Z",
+        "reason": "User's recreation brief fixes caption sizes 0.6-0.7rem (collection card, membership caption, court captions, percent badge)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:06:00.862Z",
+        "reason": "User's recreation brief prescribes navy@20% shadow on the hero glass cards and a navy modal shadow"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:16:03.184Z",
+        "reason": "User's recreation brief fixes 0.6-0.7rem label sizes (collection card, membership caption, coach and court captions, percent badge); open question to user whether to enforce an 11px floor"
       }
     ]
-  }
+  },
+  "buildPath": "code"
 }

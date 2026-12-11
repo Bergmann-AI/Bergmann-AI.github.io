@@ -1,0 +1,19 @@
+{
+ "name": "hero",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920,
+  2560,
+  2880
+ ],
+ "width": 2880,
+ "height": 1920,
+ "color": "#a8a8a6",
+ "sizes": "100vw",
+ "source": "hero.jpg (Wikimedia Commons, CC BY 2.0, siehe bildnachweis.html)",
+ "profile": null
+}

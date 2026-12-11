@@ -1,0 +1,13 @@
+{
+ "name": "modul",
+ "slot": "karte",
+ "widths": [
+  320
+ ],
+ "width": 389,
+ "height": 622,
+ "color": "#29282c",
+ "sizes": "(min-width: 980px) 300px, 40vw",
+ "source": "tmpa5fkktff.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": null
+}

@@ -1,0 +1,18 @@
+{
+ "name": "studio1",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  2000,
+  2400
+ ],
+ "width": 2400,
+ "height": 1800,
+ "color": "#96958d",
+ "sizes": "(min-width: 760px) calc((100vw - 96px) * 0.66), calc(100vw - 48px)",
+ "source": "studio1.jpg (Wikimedia Commons, CC BY 2.0, siehe bildnachweis.html)",
+ "profile": null
+}
