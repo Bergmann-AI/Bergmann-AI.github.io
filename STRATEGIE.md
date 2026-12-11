@@ -18,6 +18,16 @@ Stand 11.12.2026: Der Inhaber wollte das Konzept als Nächstes auf den anderen V
 - Auf Wunsch des Inhabers in diesen Zweig geholt (Pull Requests #35, #37, #38, #39) und mit Chat versehen: Solar (Chat kreuzt die Ausstattung in der Anfrage an, Paket zeigt „Ihre Auswahl“), Fitness (Ziel und Mitgliedschaft im Formular, passende Kurse im Kursplan markiert), Soda (Chat wechselt die Sorte, Handy scrollbar), Ascend (Chat markiert passende Funktionen), Baseline (Chat empfiehlt das Programm und öffnet das Buchungsfenster). Englische Seiten bekommen einen englischen Chat. Die KIMI-Studie (#40) bleibt außen vor.
 - Offene Punkte aus dieser Runde: Soda zeigt auf Dose und Dosenbildern die Verpackung einer echten Marke, Soda, Ascend und Baseline laden von fremden Servern und haben kein Impressum und keinen Datenschutz. Vor einem Einsatz beheben (steht in den README der Vorlagen).
 
+Stand 11.12.2026, Bestandteil A „Adaptive Websites“: Der Inhaber will Websites, die sich je nach Absicht des Besuchers selbst umbauen (Navigation, Aufbau, Funktionen), aus einer eigenen Engine mit geprüften Bausteinen statt frei erzeugtem Code. Entscheidungen aus dem Gespräch:
+- Jede Branche soll es bekommen, mit einer Technik für alle. Pilot ist **Solar** (`vorlagen/solar`), danach prüfen und auf die anderen Vorlagen übertragen.
+- Erkennen: Startfrage „Was führt Sie zu uns?“ mit großen Karten im Einstieg, dazu im Hintergrund Herkunft (Link, Werbung), Verhalten und Chat.
+- Erst feste Regeln, KI später im selben Bauplan-Format (`window.adaptiv.plan`).
+- Rahmen fest (Kopfzeile, Fußzeile, Impressum), Mitte frei.
+- Klare Herkunft baut sofort um, mit Hinweis und „Ganze Seite ansehen“. Verhalten schlägt nur vor, die Seite springt nie von selbst.
+- Sichtbarer Aufbau beim Umbau. Messen vorerst nicht. Anfragen erst per E-Mail, später über n8n.
+- Solar-Wege: Anlage planen, Störung oder Service, Erst informieren, Nachrüsten. Neue Bausteine: Störungs-Assistent, Dach-Check, Lohnt-sich-Rechner (mit sichtbar markierten Beispielwerten), Wunschtermin.
+- Beschreibung und Einrichtung: `vorlagen/solar/README.md`, Abschnitt „Neu: Adaptive Seite“.
+
 ## 1. Vision
 
 Bergmann AI soll sich zu einer Premium-Agentur entwickeln, die eine neue Generation von Unternehmenswebsites erschafft. Nicht einfach klassische Websites mit schönem Design: Die Art, wie Besucher mit Unternehmenswebsites interagieren, soll sich grundlegend weiterentwickeln. Websites sollen keine digitalen Visitenkarten mehr sein, sondern intelligente, interaktive und immersive digitale Erlebnisse.

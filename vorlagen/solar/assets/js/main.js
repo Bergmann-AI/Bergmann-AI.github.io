@@ -1,7 +1,9 @@
 /* Vorlage „Solar“: Menü, Highlights zum Blättern, Tag-Szene beim Scrollen, Speicher-Wähler, Anfrage als fertige E-Mail. */
 (function () {
   'use strict';
-  var EMPFAENGER = 'anfrage@example.com';   // Für den Kunden: echte Adresse eintragen (oder Formular an den eigenen Dienst senden)
+  // Für den Kunden: echte Adresse in <main data-empfaenger="…"> eintragen (oder Formular an den eigenen Dienst senden)
+  var mainEl = document.querySelector('main');
+  var EMPFAENGER = (mainEl && mainEl.getAttribute('data-empfaenger')) || 'anfrage@example.com';
   var reduziert = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------------------------------------------------------------- Menü (unter 1060px)
@@ -207,6 +209,8 @@
     if (!wert) { try { wert = sessionStorage.getItem('solar-interesse') || ''; } catch (e) {} }
     if (wert) setzeInteresse(liste(wert), true);
   })();
+  // Für die Bausteine der adaptiven Seite (bausteine.js): Ausstattung ankreuzen und Empfänger lesen
+  window.vorlage = { interesse: function (werte, ersetzen) { setzeInteresse(liste(werte), ersetzen !== false); }, empfaenger: EMPFAENGER };
 
   // ---------------------------------------------------------------- Anfrage: prüfen, dann E-Mail mit allen Angaben öffnen
   if (!form) return;
@@ -229,8 +233,14 @@
     var d = new FormData(form);
     var themen = d.getAll('interesse');
     var zeilen = ['Name: ' + d.get('name'), 'Ort: ' + (d.get('ort') || '-'), 'E-Mail: ' + d.get('email'),
-      'Telefon: ' + (d.get('telefon') || '-'), 'Interesse: ' + (themen.length ? themen.join(', ') : '-'), '', d.get('nachricht') || ''];
-    var betreff = 'Beratung anfragen' + (themen.length ? ': ' + themen.join(', ') : '');
+      'Telefon: ' + (d.get('telefon') || '-'), 'Interesse: ' + (themen.length ? themen.join(', ') : '-')];
+    // NEU 11.12.2026: Wunschtermin und Angaben aus den Bausteinen (Ansicht, Dach-Check, Rechner, Nachrüsten)
+    var tage = d.getAll('termin_tag'), zeiten = d.getAll('termin_zeit');
+    if (tage.length || zeiten.length) zeilen.push('Wunschtermin: ' + (tage.join(', ') || 'Tag egal') + (zeiten.length ? ', ' + zeiten.join(' oder ') : ''));
+    form.querySelectorAll('[data-zeile]').forEach(function (f) { if (f.value) zeilen.push(f.getAttribute('data-zeile') + ': ' + f.value); });
+    zeilen.push('', d.get('nachricht') || '');
+    var knopfText = (form.querySelector('[type="submit"]') || {}).textContent || 'Beratung anfragen';
+    var betreff = knopfText.trim() + (themen.length ? ': ' + themen.join(', ') : '');
     window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(zeilen.join('\n'));
     status.classList.add('an');
   });

@@ -13,7 +13,16 @@
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/berater.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/adaptiv.css">
+  <script>
+    document.documentElement.classList.add('js');
+    /* Adaptive Seite: Kommt der Besucher mit einem Weg (?weg=… oder Reload), bleibt die Mitte bis zum Umbau verborgen.
+       Lädt adaptiv.js nicht, zeigt die Seite nach 3 Sekunden trotzdem alles. */
+    try {
+      var w = new URLSearchParams(location.search).get('weg') || sessionStorage.getItem('solar-weg');
+      if (w) { document.documentElement.setAttribute('data-weg-start', w); setTimeout(function () { document.documentElement.classList.add('adaptiv-bereit'); }, 3000); }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 <!--
@@ -43,6 +52,9 @@
   <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></symbol>
   <symbol id="i-dokument" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></symbol>
   <symbol id="i-fehler" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
   <!-- Zeichen von Firstwerk: Dachfirst mit Sonne (eigener Entwurf), hell für dunkle Flächen -->
   <symbol id="zeichen" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f5f5f3"/><path d="M7 21.5 16 12l9 9.5" fill="none" stroke="#1d1c1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="9.5" r="2.6" fill="#e09a00"/></symbol>
   <symbol id="zeichen-dunkel" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1d1c1a"/><path d="M7 21.5 16 12l9 9.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="9.5" r="2.6" fill="#ffd21f"/></symbol>
@@ -53,7 +65,8 @@
 <header class="nav">
   <div class="nav__in">
     <a class="brand" href="#inhalt" aria-label="Firstwerk – zum Seitenanfang"><svg aria-hidden="true"><use href="#zeichen"/></svg>Firstwerk</a>
-    <nav class="nav__links" aria-label="Hauptnavigation">
+    <span class="nav__ansicht" data-adaptiv-anzeige></span>
+    <nav class="nav__links" aria-label="Hauptnavigation" data-adaptiv-nav>
       <a href="#highlights">Highlights</a>
       <a href="#tag">Ein Tag</a>
       <a href="#photovoltaik">Photovoltaik</a>
@@ -62,7 +75,7 @@
       <a href="#waermepumpe">Wärmepumpe</a>
       <a href="#vergleich">Vergleich</a>
     </nav>
-    <a class="btn btn--fill btn--sm nav__cta" href="#anfrage">Beratung anfragen</a>
+    <a class="btn btn--fill btn--sm nav__cta" href="#anfrage" data-adaptiv-cta>Beratung anfragen</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
       <svg class="icon auf" aria-hidden="true"><use href="#i-menu"/></svg>
       <svg class="icon zu" aria-hidden="true"><use href="#i-zu"/></svg>
@@ -70,7 +83,7 @@
   </div>
 </header>
 <div class="menu" id="menu" hidden>
-  <ul>
+  <ul data-adaptiv-nav>
     <li><a href="#highlights">Highlights</a></li>
     <li><a href="#tag">Ein Tag</a></li>
     <li><a href="#photovoltaik">Photovoltaik</a></li>
@@ -80,13 +93,13 @@
     <li><a href="#vergleich">Vergleich</a></li>
     <li><a href="#fragen">Fragen</a></li>
   </ul>
-  <a class="btn btn--fill" href="#anfrage">Beratung anfragen</a>
+  <a class="btn btn--fill" href="#anfrage" data-adaptiv-cta>Beratung anfragen</a>
 </div>
 
-<main id="inhalt">
+<main id="inhalt" data-empfaenger="anfrage@example.com">
 
   <!-- 1 Einstieg: das Haus im Abendlicht über die ganze Breite, darunter Überschrift und Anfrage -->
-  <section class="start" aria-labelledby="t-start">
+  <section class="start" aria-labelledby="t-start" data-adaptiv-start>
     <div class="start__buehne">
       <div class="start__bild"><picture data-motiv="hero">
   <source type="image/avif" srcset="assets/img/hero-640.avif 640w, assets/img/hero-960.avif 960w, assets/img/hero-1280.avif 1280w, assets/img/hero-1536.avif 1536w" sizes="100vw">
@@ -103,11 +116,164 @@
         <p>Festpreis nach dem Termin bei Ihnen vor Ort</p>
         <a class="btn btn--fill" href="#anfrage">Beratung anfragen</a>
       </div>
+      <!-- NEU 11.12.2026: Startkarten der adaptiven Seite. Jede Karte baut die Mitte der Seite für ihren Weg um. -->
+      <div class="wege" role="group" aria-labelledby="t-wege">
+        <h2 class="wege__frage" id="t-wege">Was führt Sie zu uns?</h2>
+        <div class="wege__raster">
+          <button class="weg" type="button" data-weg-wahl="planen" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg><span class="weg__titel">Anlage planen</span><span class="weg__text">Dach-Check, Pakete, Angebot mit Festpreis</span></button>
+          <button class="weg" type="button" data-weg-wahl="stoerung" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg><span class="weg__titel">Störung oder Service</span><span class="weg__text">Fehler melden, Wartung vereinbaren</span></button>
+          <button class="weg" type="button" data-weg-wahl="informieren" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-buch"/></svg><span class="weg__titel">Erst informieren</span><span class="weg__text">Lohnt sich das? Wie läuft es ab?</span></button>
+          <button class="weg" type="button" data-weg-wahl="nachruesten" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="weg__titel">Nachrüsten</span><span class="weg__text">Speicher, Wallbox oder Wärmepumpe dazu</span></button>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- NEU 11.12.2026: Störungs-Assistent. Gehört nur zum Weg „Störung oder Service“. -->
+  <section class="section hell stoerung" id="stoerung" data-baustein="stoerung" data-baustein-name="Störungs-Assistent" data-nur-weg="stoerung" data-braucht-js aria-labelledby="t-stoerung">
+    <div class="wrap anfrage">
+      <div class="anfrage__info">
+        <h2 class="t-h2" id="t-stoerung">Störung melden.</h2>
+        <p class="t-lead">Sagen Sie uns kurz, was los ist. Wir melden uns bei Ihnen. Auch eine Wartung können Sie hier vereinbaren.</p>
+        <div class="warnung" role="note">
+          <svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>
+          <p><strong>Brandgeruch, Rauch oder Funken?</strong> Halten Sie Abstand und rufen Sie die Feuerwehr unter 112.</p>
+        </div>
+        <ul class="anfrage__fakten">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ein fester Ansprechpartner, der Ihre Anlage kennt</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-dokument"/></svg><span>Ein Foto der Anzeige hilft. Hängen Sie es in Ihrem E-Mail-Programm an.</span></li>
+        </ul>
+      </div>
+      <form class="form" id="stoerung-form" novalidate>
+        <fieldset class="feld" data-gruppe-pflicht>
+          <legend>Worum geht es?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="problem" value="Die Anzeige meldet einen Fehler"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Anzeige meldet einen Fehler</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Die Anlage liefert keinen Strom"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Anlage liefert keinen Strom</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Der Speicher lädt nicht"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Der Speicher lädt nicht</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Die Wallbox lädt nicht"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Wallbox lädt nicht</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Die Wärmepumpe heizt nicht"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Wärmepumpe heizt nicht</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Ein ungewohntes Geräusch"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Ein ungewohntes Geräusch</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Wartung vereinbaren"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wartung vereinbaren</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Etwas anderes"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Etwas anderes</span></label>
+          </div>
+          <span class="fehler" id="e-problem"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Wählen Sie aus, worum es geht.</span>
+        </fieldset>
+        <fieldset class="feld" data-nur-problem="stoerung">
+          <legend>Seit wann?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="seit" value="Seit heute"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Seit heute</span></label>
+            <label class="chip"><input type="radio" name="seit" value="Seit ein paar Tagen"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Seit ein paar Tagen</span></label>
+            <label class="chip"><input type="radio" name="seit" value="Seit mehr als einer Woche"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Seit mehr als einer Woche</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="feld" data-nur-problem="wartung" hidden>
+          <legend>Wann passt Ihnen ein Termin? <span class="muted">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="tag" value="Montag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Montag</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Dienstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Dienstag</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Mittwoch"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mittwoch</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Donnerstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Donnerstag</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Freitag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Freitag</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="vormittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>vormittags</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="nachmittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>nachmittags</span></label>
+          </div>
+        </fieldset>
+        <div class="feld" data-nur-problem="stoerung">
+          <label for="s-meldung">Was zeigt die Anzeige? <span class="muted">(optional)</span></label>
+          <input id="s-meldung" name="meldung" type="text" autocomplete="off">
+        </div>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="s-name">Name</label>
+            <input id="s-name" name="name" type="text" autocomplete="name" required aria-describedby="e-s-name">
+            <span class="fehler" id="e-s-name"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie Ihren Namen an.</span>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="s-tel">Telefon für den Rückruf</label>
+            <input id="s-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-s-tel">
+            <span class="fehler" id="e-s-tel"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie eine Telefonnummer an.</span>
+          </div>
+        </div>
+        <div class="feld--zwei">
+          <div class="feld">
+            <label for="s-ort">Ort der Anlage</label>
+            <input id="s-ort" name="ort" type="text" autocomplete="address-level2">
+          </div>
+          <div class="feld">
+            <label for="s-mail">E-Mail <span class="muted">(optional)</span></label>
+            <input id="s-mail" name="email" type="email" autocomplete="email" inputmode="email">
+          </div>
+        </div>
+        <div class="feld">
+          <label for="s-text">Was sollten wir noch wissen? <span class="muted">(optional)</span></label>
+          <textarea id="s-text" name="nachricht" rows="3"></textarea>
+        </div>
+        <button class="btn btn--fill" type="submit" data-stoerung-knopf>Rückruf anfordern</button>
+        <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diese Anfrage (<a href="datenschutz.html">Datenschutz</a>).</p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- NEU 11.12.2026: Nachrüst-Auswahl. Gehört nur zum Weg „Nachrüsten“; „Passendes zeigen“ baut die Ansicht noch einmal um. -->
+  <section class="section nachruesten" id="nachruesten" data-baustein="nachruesten" data-baustein-name="Nachrüst-Auswahl" data-nur-weg="nachruesten" data-braucht-js aria-labelledby="t-nach">
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-nach">Was soll dazukommen?</h2>
+      <p class="t-text">Sie haben schon eine Solaranlage. Wählen Sie, was Sie ergänzen möchten. Danach zeigt Ihnen die Seite nur das Passende.</p>
+    </div>
+    <form class="wrap nach" data-nachruesten>
+      <fieldset class="nach__wahl">
+        <legend class="sr">Was soll dazukommen?</legend>
+        <label class="nach__karte">
+          <input type="checkbox" name="dazu" value="Speicher" data-ziel="speicher">
+          <span class="nach__bild"><img src="assets/img/speicher-hl-400.webp" width="400" height="678" alt="" loading="lazy" decoding="async"></span>
+          <span class="nach__titel">Speicher</span>
+          <span class="nach__text">Strom vom Tag für den Abend.</span>
+          <span class="nach__haken" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span>
+        </label>
+        <label class="nach__karte">
+          <input type="checkbox" name="dazu" value="Wallbox" data-ziel="wallbox">
+          <span class="nach__bild nach__bild--foto"><img src="assets/img/wallbox-400.webp" width="400" height="300" alt="" loading="lazy" decoding="async"></span>
+          <span class="nach__titel">Wallbox</span>
+          <span class="nach__text">Das Auto mit Strom vom Dach laden.</span>
+          <span class="nach__haken" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span>
+        </label>
+        <label class="nach__karte">
+          <input type="checkbox" name="dazu" value="Wärmepumpe" data-ziel="waermepumpe">
+          <span class="nach__bild nach__bild--foto"><img src="assets/img/waermepumpe-400.webp" width="400" height="385" alt="" loading="lazy" decoding="async"></span>
+          <span class="nach__titel">Wärmepumpe</span>
+          <span class="nach__text">Heizen mit Wärme aus der Außenluft.</span>
+          <span class="nach__haken" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span>
+        </label>
+      </fieldset>
+      <div class="nach__fragen">
+        <fieldset class="gruppe gruppe--klein">
+          <legend>Wer hat Ihre Anlage gebaut?</legend>
+          <div class="optionen">
+            <label class="option"><input type="radio" name="erbauer" value="gebaut von Firstwerk"><span>Firstwerk</span></label>
+            <label class="option"><input type="radio" name="erbauer" value="gebaut von einem anderen Betrieb"><span>Ein anderer Betrieb</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gruppe gruppe--klein">
+          <legend>Wie alt ist sie?</legend>
+          <div class="optionen">
+            <label class="option"><input type="radio" name="alter" value="unter 5 Jahre alt"><span>Unter 5 Jahre</span></label>
+            <label class="option"><input type="radio" name="alter" value="5 bis 10 Jahre alt"><span>5 bis 10 Jahre</span></label>
+            <label class="option"><input type="radio" name="alter" value="älter als 10 Jahre"><span>Älter</span></label>
+            <label class="option"><input type="radio" name="alter" value="Alter unbekannt"><span>Weiß ich nicht</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="nach__fuss">
+        <button class="btn btn--fill" type="submit" data-nach-zeigen>Passendes zeigen</button>
+        <p class="nach__hinweis" data-nach-hinweis aria-live="polite">Wählen Sie mindestens einen Baustein.</p>
+      </div>
+    </form>
+  </section>
+
   <!-- 2 Highlights zum Wischen -->
-  <section class="section highlights" id="highlights" aria-labelledby="t-highlights">
+  <section class="section highlights" id="highlights" data-baustein="highlights" data-baustein-name="Highlights" aria-labelledby="t-highlights">
     <div class="wrap kopfzeile">
       <h2 class="t-h2" id="t-highlights">Die Highlights.</h2>
       <a class="link" href="#technik">Technik im Detail<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
@@ -174,7 +340,7 @@
   </section>
 
   <!-- 3 Aussage mit Kennzahlen -->
-  <section class="section aussage" aria-labelledby="t-aussage">
+  <section class="section aussage" id="aussage" data-baustein="aussage" data-baustein-name="Ein Betrieb für alles" aria-labelledby="t-aussage">
     <div class="wrap wrap--schmal mitte">
       <h2 class="t-statement" id="t-aussage">Ein Dach. Vier Bausteine. Ein Betrieb.</h2>
       <p class="t-text">Firstwerk plant Photovoltaik, Speicher, Wallbox und Wärmepumpe <strong>als ein System</strong>. Sie haben vom ersten Termin bis zur Übergabe <strong>einen Ansprechpartner</strong> und bekommen <strong>einen festen Preis</strong>, bevor wir anfangen.</p>
@@ -187,7 +353,7 @@
   </section>
 
   <!-- 4 Ein Tag am Haus: das Bild füllt die Breite und bleibt stehen, die Texte laufen darüber, die Uhr läuft mit -->
-  <section class="tag" id="tag" aria-labelledby="t-tag">
+  <section class="tag" id="tag" data-baustein="tag" data-baustein-name="Ein Tag mit der Anlage" aria-labelledby="t-tag">
     <div class="section tag__kopf">
       <div class="wrap wrap--schmal mitte">
         <h2 class="t-statement" id="t-tag">Ein Tag mit Ihrer Anlage.</h2>
@@ -215,8 +381,42 @@
     </div>
   </section>
 
+  <!-- NEU 11.12.2026: Lohnt-sich-Rechner. Die Anteile in data-rechner liefert der Betrieb.
+       Solange "beispiel": true gilt, steht über der Rechnung sichtbar „Beispielwerte“. -->
+  <section class="section rechner" id="rechner" data-baustein="rechner" data-baustein-name="Lohnt-sich-Rechner" data-braucht-js aria-labelledby="t-rechner"
+    data-rechner='{"anteil_ohne": 0.3, "anteil_mit": 0.6, "beispiel": true}'>
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-rechner">Was Strom vom Dach spart.</h2>
+      <p class="t-text">Tragen Sie Verbrauch und Strompreis ein. Beides steht auf Ihrer letzten Stromrechnung.</p>
+    </div>
+    <div class="wrap rechner__karte">
+      <form class="rechner__eingaben" data-rechner-form>
+        <div class="rfeld">
+          <label for="r-verbrauch">Stromverbrauch im Jahr</label>
+          <div class="rfeld__zeile"><input id="r-verbrauch" type="number" inputmode="numeric" min="0" max="100000" step="100" value="4000"><span>kWh</span></div>
+        </div>
+        <div class="rfeld">
+          <label for="r-preis">Strompreis</label>
+          <div class="rfeld__zeile"><input id="r-preis" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="35"><span>Cent je kWh</span></div>
+        </div>
+        <div class="umschalter" role="radiogroup" aria-label="Mit oder ohne Speicher">
+          <button type="button" role="radio" aria-checked="true" data-speicher="ohne">Ohne Speicher</button>
+          <button type="button" role="radio" aria-checked="false" data-speicher="mit" tabindex="-1">Mit Speicher</button>
+        </div>
+      </form>
+      <div class="rechner__ergebnis" aria-live="polite">
+        <div class="zahl"><span class="zahl__klein">heute</span><span class="zahl__gross" data-r-heute>1.400 €</span><span class="zahl__text">zahlen Sie im Jahr für Strom aus dem Netz.</span></div>
+        <div class="zahl zahl--akzent"><span class="zahl__klein" data-r-art>Beispielrechnung</span><span class="zahl__gross" data-r-spar>rund 420 €</span><span class="zahl__text" data-r-spar-text>weniger im Jahr, wenn das Dach 30 % Ihres Stroms liefert.</span></div>
+        <div class="rbalken" aria-hidden="true"><i data-r-balken></i></div>
+        <div class="rbalken__legende" aria-hidden="true"><span><i class="dach"></i>Vom Dach <b data-r-anteil>30 %</b></span><span><i class="netz"></i>Aus dem Netz <b data-r-netz>70 %</b></span></div>
+      </div>
+      <p class="rechner__hinweis" data-r-hinweis><strong>Beispielwerte.</strong> Gerechnet mit 30 % Strom vom Dach ohne Speicher und 60 % mit Speicher. Nicht eingerechnet sind der Preis der Anlage, die Einspeisung ins Netz und Förderung. Wie viel es bei Ihrem Haus ist, rechnen wir bei der Beratung aus.</p>
+      <a class="btn btn--fill rechner__knopf" href="#anfrage">Beratung anfragen</a>
+    </div>
+  </section>
+
   <!-- 5 Photovoltaik -->
-  <section class="section produkt" id="photovoltaik" aria-labelledby="t-pv">
+  <section class="section produkt" id="photovoltaik" data-baustein="photovoltaik" data-baustein-name="Module" aria-labelledby="t-pv">
     <div class="wrap wrap--schmal mitte">
       <h2 class="t-statement" id="t-pv">Module, die zum Dach passen.</h2>
       <p class="t-text">Vollschwarze Glas-Glas-Module, für Ziegel-, Blech- und Flachdach geplant. Wie viele Module es werden, rechnen wir mit Ihrem Verbrauch aus.</p>
@@ -234,7 +434,7 @@
   </section>
 
   <!-- 6 Speicher mit Größenwahl -->
-  <section class="section produkt" id="speicher" aria-labelledby="t-speicher">
+  <section class="section produkt" id="speicher" data-baustein="speicher" data-baustein-name="Speicher" aria-labelledby="t-speicher">
     <div class="wrap split">
       <div class="split__text">
         <h2 class="t-statement t-statement--links" id="t-speicher">Ein Speicher, der mitwächst.</h2>
@@ -267,7 +467,7 @@
   </section>
 
   <!-- 7 Wallbox -->
-  <section class="section produkt" id="wallbox" aria-labelledby="t-wallbox">
+  <section class="section produkt" id="wallbox" data-baustein="wallbox" data-baustein-name="Wallbox" aria-labelledby="t-wallbox">
     <div class="wrap split split--gedreht">
       <div class="split__bild split__bild--foto"><picture data-motiv="wallbox-gross">
   <source type="image/avif" srcset="assets/img/wallbox-gross-400.avif 400w, assets/img/wallbox-gross-640.avif 640w" sizes="(min-width: 900px) 46vw, 90vw">
@@ -286,7 +486,7 @@
   </section>
 
   <!-- 8 Wärmepumpe -->
-  <section class="section produkt" id="waermepumpe" aria-labelledby="t-wp">
+  <section class="section produkt" id="waermepumpe" data-baustein="waermepumpe" data-baustein-name="Wärmepumpe" aria-labelledby="t-wp">
     <div class="wrap wrap--schmal mitte">
       <h2 class="t-statement" id="t-wp">Wärme aus der Außenluft.</h2>
       <p class="t-text">Die Luft-Wasser-Wärmepumpe steht draußen und heizt das Wasser für Heizung und Dusche. Ob sie zu Ihrem Haus passt, rechnen wir vor dem Angebot aus.</p>
@@ -304,7 +504,7 @@
   </section>
 
   <!-- 9 Anmeldung und App als zwei große Karten -->
-  <section class="section karten2" aria-labelledby="t-service">
+  <section class="section karten2" id="service" data-baustein="service" data-baustein-name="Service nach der Montage" aria-labelledby="t-service">
     <div class="wrap">
       <h2 class="t-h2" id="t-service">Nach der Montage geht es weiter.</h2>
       <div class="karten2__raster">
@@ -334,8 +534,60 @@
     </div>
   </section>
 
+  <!-- NEU 11.12.2026: Dach-Check. Drei Fragen, dann ein Paket-Vorschlag aus den Paketen unten. -->
+  <section class="section check" id="dach-check" data-baustein="dach-check" data-baustein-name="Dach-Check" data-braucht-js aria-labelledby="t-check">
+    <div class="wrap check__in">
+      <div>
+        <h2 class="t-statement t-statement--links" id="t-check">Welches Paket passt zu Ihrem Haus?</h2>
+        <p class="t-text">Drei Fragen, dann sehen Sie einen Vorschlag. Ihr Dach sehen wir uns bei der Beratung trotzdem genau an.</p>
+        <form class="check__fragen" data-dach-check>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">1</span>Welche Form hat Ihr Dach?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="dach" value="Satteldach"><span>Satteldach</span></label>
+              <label class="option"><input type="radio" name="dach" value="Flachdach"><span>Flachdach</span></label>
+              <label class="option"><input type="radio" name="dach" value="Pultdach"><span>Pultdach</span></label>
+              <label class="option"><input type="radio" name="dach" value="unklar"><span>Weiß ich nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">2</span>In welche Richtung zeigt Ihr Dach?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="richtung" value="sued"><span>Süden</span></label>
+              <label class="option"><input type="radio" name="richtung" value="ostwest"><span>Osten und Westen</span></label>
+              <label class="option"><input type="radio" name="richtung" value="nord"><span>Norden</span></label>
+              <label class="option"><input type="radio" name="richtung" value="unklar"><span>Weiß ich nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">3</span>Wofür soll der Strom reichen?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="nutzung" value="tag"><span>Für das Haus am Tag</span></label>
+              <label class="option"><input type="radio" name="nutzung" value="abend"><span>Auch am Abend</span></label>
+              <label class="option"><input type="radio" name="nutzung" value="auto"><span>Auch fürs E-Auto</span></label>
+              <label class="option"><input type="radio" name="nutzung" value="komplett"><span>Auch für Auto und Heizung</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="check__ergebnis" aria-live="polite">
+        <p class="check__label">Ihr Vorschlag</p>
+        <p class="check__offen" data-check-offen>Noch drei Fragen.</p>
+        <div class="check__fertig" data-check-fertig hidden>
+          <h3 class="check__paket" data-check-paket></h3>
+          <p class="check__warum" data-check-warum></p>
+          <ul class="check__hinweise" data-check-hinweise></ul>
+          <div class="check__knoepfe">
+            <a class="btn btn--fill" href="#anfrage" data-check-anfrage>Vorschlag anfragen</a>
+            <a class="link" href="#vergleich">Alle Pakete vergleichen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 10 Vergleich der Ausstattungen -->
-  <section class="section vergleich" id="vergleich" aria-labelledby="t-vergleich">
+  <section class="section vergleich" id="vergleich" data-baustein="vergleich" data-baustein-name="Pakete" aria-labelledby="t-vergleich">
     <div class="wrap">
       <h2 class="t-h2" id="t-vergleich">Welche Ausstattung passt zu Ihnen?</h2>
       <div class="vergleich__raster">
@@ -380,7 +632,7 @@
   </section>
 
   <!-- 11 Heller Schluss: Ablauf, Fragen, Anfrage -->
-  <section class="section hell" id="ablauf" aria-labelledby="t-ablauf">
+  <section class="section hell" id="ablauf" data-baustein="ablauf" data-baustein-name="Ablauf" aria-labelledby="t-ablauf">
     <div class="wrap">
       <div class="section__kopf">
         <h2 class="t-h2" id="t-ablauf">Ablauf in vier Schritten.</h2>
@@ -395,7 +647,7 @@
     </div>
   </section>
 
-  <section class="section hell hell--grau" id="fragen" aria-labelledby="t-fragen">
+  <section class="section hell hell--grau" id="fragen" data-baustein="fragen" data-baustein-name="Fragen und Antworten" aria-labelledby="t-fragen">
     <div class="wrap">
       <div class="section__kopf">
         <h2 class="t-h2" id="t-fragen">Fragen und Antworten.</h2>
@@ -411,11 +663,11 @@
     </div>
   </section>
 
-  <section class="section hell" id="anfrage" aria-labelledby="t-anfrage">
+  <section class="section hell" id="anfrage" data-baustein="anfrage" data-baustein-name="Anfrage" aria-labelledby="t-anfrage">
     <div class="wrap anfrage">
       <div class="anfrage__info">
-        <h2 class="t-h2" id="t-anfrage">Beratung anfragen.</h2>
-        <p class="t-lead">Sagen Sie uns kurz, worum es geht. Wir melden uns mit einem Terminvorschlag.</p>
+        <h2 class="t-h2" id="t-anfrage" data-weg-text='{"informieren": "Frage stellen.", "nachruesten": "Nachrüsten anfragen."}'>Beratung anfragen.</h2>
+        <p class="t-lead" data-weg-text='{"informieren": "Sie möchten erst etwas wissen? Schreiben Sie uns Ihre Frage. Eine Beratung können Sie danach immer noch vereinbaren.", "nachruesten": "Sagen Sie uns, was dazukommen soll. Wir melden uns mit einem Terminvorschlag."}'>Sagen Sie uns kurz, worum es geht. Wir melden uns mit einem Terminvorschlag.</p>
         <div class="anfrage__bild"><picture data-motiv="haus">
   <source type="image/avif" srcset="assets/img/haus-400.avif 400w, assets/img/haus-640.avif 640w, assets/img/haus-960.avif 960w, assets/img/haus-1200.avif 1200w, assets/img/haus-1440.avif 1440w" sizes="(min-width: 960px) 40vw, 90vw">
   <source type="image/webp" srcset="assets/img/haus-400.webp 400w, assets/img/haus-640.webp 640w, assets/img/haus-960.webp 960w, assets/img/haus-1200.webp 1200w, assets/img/haus-1440.webp 1440w" sizes="(min-width: 960px) 40vw, 90vw">
@@ -459,11 +711,28 @@
             <label class="chip"><input type="checkbox" name="interesse" value="Wärmepumpe"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wärmepumpe</span></label>
           </div>
         </fieldset>
+        <fieldset class="feld">
+          <legend>Wann passt Ihnen ein Termin? <span class="muted">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Montag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Montag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Dienstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Dienstag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Mittwoch"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mittwoch</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Donnerstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Donnerstag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Freitag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Freitag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_zeit" value="vormittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>vormittags</span></label>
+            <label class="chip"><input type="checkbox" name="termin_zeit" value="nachmittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>nachmittags</span></label>
+          </div>
+        </fieldset>
         <div class="feld">
           <label for="f-text">Nachricht <span class="muted">(optional)</span></label>
           <textarea id="f-text" name="nachricht" rows="4"></textarea>
         </div>
-        <button class="btn btn--fill" type="submit">Beratung anfragen</button>
+        <!-- Zusatzzeilen für die E-Mail: füllen die Bausteine (Ansicht, Dach-Check, Rechner, Nachrüsten) -->
+        <input type="hidden" name="ansicht" data-zeile="Ansicht">
+        <input type="hidden" name="dach_check" data-zeile="Dach-Check">
+        <input type="hidden" name="rechner" data-zeile="Rechner">
+        <input type="hidden" name="nachruesten" data-zeile="Nachrüsten">
+        <button class="btn btn--fill" type="submit" data-weg-text='{"informieren": "Frage senden", "nachruesten": "Nachrüsten anfragen"}'>Beratung anfragen</button>
         <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diese Anfrage (<a href="datenschutz.html">Datenschutz</a>).</p>
         <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
       </form>
@@ -515,13 +784,14 @@
   "platzhalter": "Ihre Frage …",
   "endpoint": "",
   "frage_feld": "#f-text",
-  "start": ["ausstattung", "kosten", "altbau", "ablauf"],
+  "start": ["ausstattung", "stoerung", "kosten", "ablauf"],
   "themen": {
     "ausstattung": {
       "frage": "Was brauche ich?",
       "stichworte": ["was brauche", "welche ausstattung", "welches paket", "empfehl", "passt zu mir", "womit anfangen", "paket"],
-      "antwort": "Was möchten Sie mit Ihrem Haus vorhaben? Ich kreuze es Ihnen in der Anfrage an.",
-      "weiter": ["nur_solar", "mit_speicher", "komplett", "nur_wp", "eauto"]
+      "antwort": "Was möchten Sie mit Ihrem Haus vorhaben? Ich kreuze es Ihnen in der Anfrage an. Oder Sie beantworten im Dach-Check drei Fragen und bekommen einen Vorschlag.",
+      "aktionen": [{"text": "Dach-Check starten", "ereignis": "weg", "wert": "planen", "springen": "#dach-check"}],
+      "weiter": ["nur_solar", "mit_speicher", "komplett", "nur_wp", "eauto", "nachruesten"]
     },
     "nur_solar": {
       "frage": "Erst einmal Solar",
@@ -578,8 +848,8 @@
     "lohnt": {
       "frage": "Lohnt sich das für mich?",
       "stichworte": ["lohnt", "rentabel", "rechnet sich", "sparen", "ersparnis", "amortis"],
-      "antwort": "Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. In der Beratung rechnen wir es für Ihr Haus durch, bevor Sie sich entscheiden.",
-      "aktionen": [{"text": "Beratung anfragen", "springen": "#anfrage", "fokus": "#f-name"}],
+      "antwort": "Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. Eine erste Beispielrechnung macht der Rechner auf dieser Seite. Genau für Ihr Haus rechnen wir es in der Beratung durch, bevor Sie sich entscheiden.",
+      "aktionen": [{"text": "Rechner öffnen", "springen": "#rechner"}, {"text": "Beratung anfragen", "springen": "#anfrage", "fokus": "#f-name"}],
       "weiter": ["ausstattung", "kosten"]
     },
     "groesse": {
@@ -643,9 +913,36 @@
     },
     "service": {
       "frage": "Und nach der Montage?",
-      "stichworte": ["stoerung", "kaputt", "defekt", "wartung", "service", "hotline", "app", "ansprechpartner"],
+      "stichworte": ["service", "hotline", "app", "ansprechpartner", "nach der montage"],
       "antwort": "Sie haben einen festen Ansprechpartner, der Ihre Anlage kennt. Bei Wartung, Fragen zur App oder einer Störung rufen Sie bei uns an, nicht bei einer Hotline.",
-      "weiter": ["ablauf", "mensch"]
+      "weiter": ["stoerung", "wartung", "mensch"]
+    },
+    "stoerung": {
+      "frage": "Meine Anlage hat eine Störung",
+      "stichworte": ["stoerung", "fehler", "fehlermeldung", "kaputt", "defekt", "ausgefallen", "geht nicht", "funktioniert nicht", "kein strom", "wechselrichter", "laedt nicht", "heizt nicht"],
+      "ereignis": "weg",
+      "wert": "stoerung",
+      "antwort": "Ich habe die Seite auf „Störung oder Service“ umgestellt. Im Störungs-Assistenten sagen Sie uns kurz, was los ist. Wir melden uns bei Ihnen.\nBei Brandgeruch, Rauch oder Funken: Abstand halten und die Feuerwehr unter 112 rufen.",
+      "aktionen": [{"text": "Störung melden", "springen": "#stoerung", "fokus": "#stoerung-form input"}],
+      "weiter": ["wartung", "mensch"]
+    },
+    "wartung": {
+      "frage": "Wartung vereinbaren",
+      "stichworte": ["wartung", "inspektion", "pruefung", "durchsicht", "reinigung"],
+      "ereignis": "weg",
+      "wert": "stoerung",
+      "antwort": "Gern. Im Störungs-Assistenten wählen Sie „Wartung vereinbaren“ und nennen Ihren Wunschtermin. Wir melden uns zur Bestätigung.",
+      "aktionen": [{"text": "Wartung vereinbaren", "ereignis": "problem", "wert": "Wartung vereinbaren", "springen": "#stoerung"}],
+      "weiter": ["service", "mensch"]
+    },
+    "nachruesten": {
+      "frage": "Ich habe schon eine Anlage",
+      "stichworte": ["nachruesten", "nachruestung", "erweitern", "ergaenzen", "schon eine anlage", "habe schon", "bestehende anlage", "speicher nachruesten"],
+      "ereignis": "weg",
+      "wert": "nachruesten",
+      "antwort": "Dann zeigt Ihnen die Seite jetzt die Ansicht „Nachrüsten“. Wählen Sie dort, was dazukommen soll: Speicher, Wallbox oder Wärmepumpe. Ob Ihre Anlage dafür passt, klären wir bei der Beratung.",
+      "aktionen": [{"text": "Auswahl öffnen", "springen": "#nachruesten"}],
+      "weiter": ["speicher", "eauto", "nur_wp"]
     },
     "gebiet": {
       "frage": "Kommen Sie auch zu mir?",
@@ -692,7 +989,87 @@
   }
 }
 </script>
+<!-- NEU 11.12.2026: Baupläne der adaptiven Seite. Nur Bausteine, die oben im HTML stehen.
+     wege[].bausteine: Reihenfolge der Mitte · nav: Navigation · cta: Knopf in der Kopfzeile
+     signale.worte: Wörter in ?utm_campaign, utm_term, utm_content · verweilen: Punkte für Lesezeit (ab 6 Sekunden)
+     signale.klicks: Punkte für Klicks (CSS-Selektor) · ab "schwelle" Punkten schlägt die Seite den Weg einmal vor -->
+<script type="application/json" id="adaptiv-daten">
+{
+  "speicher": "solar-weg",
+  "schwelle": 3,
+  "verweilen_sekunden": 6,
+  "wege": [
+    {
+      "id": "planen",
+      "titel": "Anlage planen",
+      "kurz": "Planen",
+      "bausteine": ["dach-check", "vergleich", "rechner", "photovoltaik", "speicher", "ablauf", "fragen", "anfrage"],
+      "nav": [
+        {"text": "Dach-Check", "ziel": "#dach-check"}, {"text": "Pakete", "ziel": "#vergleich"}, {"text": "Rechner", "ziel": "#rechner"},
+        {"text": "Module", "ziel": "#photovoltaik"}, {"text": "Speicher", "ziel": "#speicher"}, {"text": "Ablauf", "ziel": "#ablauf"}
+      ],
+      "cta": {"text": "Beratung anfragen", "ziel": "#anfrage"},
+      "vorschlag": "Sie planen eine Anlage? Die Seite kann sich auf Planung einstellen: Dach-Check, Pakete und Rechner zuerst.",
+      "signale": {
+        "worte": ["planen", "neubau", "photovoltaik", "pv anlage", "solaranlage", "angebot", "kaufen"],
+        "verweilen": {"vergleich": 2, "photovoltaik": 1, "speicher": 1},
+        "klicks": {"[data-interesse]": 2, ".wahl": 1}
+      }
+    },
+    {
+      "id": "stoerung",
+      "titel": "Störung oder Service",
+      "kurz": "Service",
+      "bausteine": ["stoerung", "service", "fragen"],
+      "nav": [
+        {"text": "Störung melden", "ziel": "#stoerung"}, {"text": "Service", "ziel": "#service"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Störung melden", "ziel": "#stoerung"},
+      "vorschlag": "Geht es um eine bestehende Anlage? Die Seite kann Ihnen direkt den Störungs-Assistenten und den Service zeigen.",
+      "signale": {
+        "worte": ["stoerung", "service", "wartung", "fehler", "kundendienst", "reparatur"],
+        "verweilen": {"service": 3}
+      }
+    },
+    {
+      "id": "informieren",
+      "titel": "Erst informieren",
+      "kurz": "Informieren",
+      "bausteine": ["highlights", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
+      "nav": [
+        {"text": "Highlights", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
+        {"text": "Ablauf", "ziel": "#ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Frage stellen", "ziel": "#anfrage"},
+      "vorschlag": "Sie möchten sich erst einmal umsehen? Die Seite kann Ihnen zuerst zeigen, wie die Anlage arbeitet und was sie spart.",
+      "signale": {
+        "worte": ["ratgeber", "informieren", "lohnt", "kosten", "foerderung", "wie funktioniert"],
+        "verweilen": {"tag": 2, "fragen": 2, "highlights": 1},
+        "klicks": {"#fragen summary": 1}
+      }
+    },
+    {
+      "id": "nachruesten",
+      "titel": "Nachrüsten",
+      "kurz": "Nachrüsten",
+      "bausteine": ["nachruesten", "speicher", "wallbox", "waermepumpe", "ablauf", "fragen", "anfrage"],
+      "nav": [
+        {"text": "Auswahl", "ziel": "#nachruesten"}, {"text": "Speicher", "ziel": "#speicher"}, {"text": "Wallbox", "ziel": "#wallbox"},
+        {"text": "Wärmepumpe", "ziel": "#waermepumpe"}, {"text": "Ablauf", "ziel": "#ablauf"}
+      ],
+      "cta": {"text": "Nachrüsten anfragen", "ziel": "#anfrage"},
+      "vorschlag": "Haben Sie schon eine Solaranlage? Die Seite kann Ihnen nur zeigen, was sich nachrüsten lässt.",
+      "signale": {
+        "worte": ["nachruesten", "nachruestung", "speicher nachruesten", "wallbox", "erweitern"],
+        "verweilen": {"wallbox": 2, "waermepumpe": 1, "speicher": 1}
+      }
+    }
+  ]
+}
+</script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/bausteine.js" defer></script>
+<script src="assets/js/adaptiv.js" defer></script>
 <script src="assets/js/berater.js" defer></script>
 </body>
 </html>

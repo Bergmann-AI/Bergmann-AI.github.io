@@ -107,3 +107,70 @@ beschrieben (`vorlagen/luxus-scroll/README.md`, Abschnitt „Neu: Chat „Concie
   `{"antwort": "…"}`). Dann sagt die Begrüßung, dass es eine KI ist (Pflicht seit 2. August 2026). Der KI-Dienst gehört dann in den
   Datenschutz.
 - Öffnen per Link: `#berater` oder `?berater`.
+
+## Neu: Adaptive Seite (11.12.2026, Pilot)
+
+Die Seite baut ihre Mitte für jeden Besucher passend um. Kopfzeile, Einstieg und Fußzeile bleiben, Navigation, Reihenfolge,
+Knopf oben rechts und einige Texte ändern sich. Sie setzt dabei nur Bausteine zusammen, die schon im HTML stehen. Es entsteht nie
+neuer Code und kein neuer Inhalt.
+
+**Vier Wege**, gewählt über die Karten „Was führt Sie zu uns?“ im Einstieg:
+
+| Weg | Mitte der Seite | Knopf oben |
+|---|---|---|
+| Anlage planen | Dach-Check → Pakete → Rechner → Module → Speicher → Ablauf → Fragen → Anfrage | Beratung anfragen |
+| Störung oder Service | Störungs-Assistent → Service → Fragen | Störung melden |
+| Erst informieren | Highlights → Ein Tag → Rechner → Ein Betrieb für alles → Service → Ablauf → Fragen → Anfrage | Frage stellen |
+| Nachrüsten | Nachrüst-Auswahl → Speicher → Wallbox → Wärmepumpe → Ablauf → Fragen → Anfrage | Nachrüsten anfragen |
+
+Ohne Wahl zeigt sie die ganze Seite wie bisher. Oben links steht dann „Ansicht: …“ zum Wechseln, am Ende „Weitere Themen“ zum
+Dazuholen einzelner Abschnitte. Ein Link oder Chat-Sprung auf einen ausgeblendeten Abschnitt holt ihn automatisch dazu.
+
+**Woran die Seite die Absicht erkennt** (alles im Browser, nichts wird verschickt; nur der gewählte Weg bleibt für den Besuch
+in sessionStorage):
+
+1. Startkarte oder Menü „Ansicht“.
+2. Herkunft: `?weg=stoerung` (z. B. im Wartungs-Newsletter) oder Wörter in `utm_campaign`, `utm_term`, `utm_content`
+   (z. B. Werbeanzeige „wartung-herbst“). Baut sofort um und sagt es in einem Hinweis mit „Ganze Seite ansehen“.
+3. Verhalten: Lesezeit in Abschnitten und Klicks (z. B. zwei Paket-Knöpfe) geben Punkte. Ab der Schwelle erscheint einmal pro
+   Besuch ein Vorschlag. Die Seite springt nie von selbst.
+4. Chat: „Meine Anlage zeigt einen Fehler“, „Wartung“ oder „Ich habe schon eine Anlage“ stellen die Ansicht um.
+
+**Neue Bausteine** (`assets/js/bausteine.js`). Jeder schreibt sein Ergebnis als Zusatzzeile in die Anfrage-Mail:
+
+- **Dach-Check:** drei Fragen (Dachform, Richtung, wofür der Strom reichen soll), dann ein Paket-Vorschlag aus den Paketen der
+  Seite. „Vorschlag anfragen“ kreuzt die Ausstattung in der Anfrage an.
+- **Lohnt-sich-Rechner:** Verbrauch und Strompreis eingeben, mit oder ohne Speicher. Die Anteile stehen im Attribut
+  `data-rechner='{"anteil_ohne": 0.3, "anteil_mit": 0.6, "beispiel": true}'`. **Das sind Beispielwerte.** Solange
+  `"beispiel": true` gilt, steht „Beispielwerte“ sichtbar über der Erklärung. Vor dem Einsatz die Werte vom Kunden holen.
+- **Störungs-Assistent:** Worum geht es, seit wann, was zeigt die Anzeige, Rückrufnummer (Pflicht). „Wartung vereinbaren“
+  fragt stattdessen den Wunschtermin. Mit Hinweis auf 112 bei Brandgeruch, Rauch oder Funken.
+- **Nachrüst-Auswahl:** Speicher, Wallbox, Wärmepumpe ankreuzen, wer die Anlage gebaut hat und wie alt sie ist.
+  „Passendes zeigen“ baut die Ansicht noch einmal nur mit den gewählten Produkten.
+- **Wunschtermin** in der Anfrage: Wochentage und vormittags oder nachmittags (optional).
+
+Anfragen gehen vorerst über das E-Mail-Programm des Besuchers (mailto). Die Empfängeradresse steht einmal in
+`<main data-empfaenger="anfrage@example.com">`. Später kann n8n die Anfrage annehmen.
+
+**Einrichten und ändern:** Die Baupläne stehen in `index.html` im Block `<script type="application/json" id="adaptiv-daten">`:
+
+```json
+{ "id": "stoerung", "titel": "Störung oder Service", "kurz": "Service",
+  "bausteine": ["stoerung", "service", "fragen"],
+  "nav": [{"text": "Störung melden", "ziel": "#stoerung"}],
+  "cta": {"text": "Störung melden", "ziel": "#stoerung"},
+  "vorschlag": "Geht es um eine bestehende Anlage? …",
+  "signale": { "worte": ["wartung", "fehler"], "verweilen": {"service": 3}, "klicks": {"[data-interesse]": 2} } }
+```
+
+Abschnitte bekommen `data-baustein="name"` und `data-baustein-name="Name für Besucher"`. Weitere Attribute:
+`data-weg-text='{"informieren": "Frage senden"}'` (Text je Weg), `data-nur-weg="stoerung"` (nur in diesem Weg),
+`data-braucht-js` (ohne JavaScript ausgeblendet). Die Technik (`assets/js/adaptiv.js`, `assets/css/adaptiv.css`) ist für alle
+Vorlagen gleich gedacht. Farben kommen aus den Variablen `--adaptiv-*` im `:root` von `assets/css/style.css`.
+
+**Für die KI später:** `window.adaptiv.plan({ weg: "planen", bausteine: ["dach-check", "vergleich", "anfrage"] })`. Unbekannte
+Bausteine verwirft die Seite. So kann eine KI nur aus geprüften Teilen zusammenstellen, nie Inhalte erfinden. Jeder Umbau meldet
+das Ereignis `adaptiv:weg` (weg, titel, quelle, bausteine), zum Beispiel für eine spätere, datenschutzfreundliche Messung.
+
+**Barrierefreiheit:** Fokus springt auf die Überschrift des ersten Bausteins, eine unsichtbare Ansage nennt die neue Ansicht,
+„Weniger Bewegung“ im System schaltet den sichtbaren Aufbau ab, ohne JavaScript bleibt die ganze Seite wie bisher.

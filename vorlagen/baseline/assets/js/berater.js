@@ -15,6 +15,7 @@
    Aktionen einer Antwort (Knöpfe im Chat): springen (Abschnitt zeigen), fokus (Feld danach fokussieren),
    link (z. B. mailto:), frage (letzte offene Frage ins Nachrichtenfeld der Anfrage übernehmen),
    ereignis + wert (meldet der Seite "berater:aktion", z. B. Reiseanlass oder Duft wählen).
+   Vor jedem Sprung meldet der Chat "berater:ziel" (detail.ziel), damit die Seite das Ziel zeigen kann.
    Ein Thema mit "ereignis" löst es sofort aus, wenn es beantwortet wird.
    Öffnen: jedes Element mit data-berater-open; gibt es keins, legt diese Datei einen eigenen Knopf an
    ("eigener_knopf": true legt ihn auch dann an, z. B. wenn nur ein Kontakt-Knopf oben den Chat öffnet).
@@ -300,6 +301,8 @@
     if (a.springen) {
       var ziel = document.querySelector(a.springen);
       if (!ziel) return;
+      // Die Seite kann ein Ziel vorher sichtbar machen (adaptive Seite: Abschnitt gehört nicht zur Ansicht)
+      document.dispatchEvent(new CustomEvent('berater:ziel', { detail: { ziel: ziel } }));
       schliessen(false);              // der Besucher will jetzt dorthin; der Chat bleibt beim Öffnen erhalten
       ziel.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
       var fokus = a.fokus && document.querySelector(a.fokus);

@@ -496,3 +496,181 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
   background: var(--accent); color: var(--accent-ink);
   font-size: 13px; font-weight: 600; line-height: 1.2;
 }
+
+/* ==========================================================================
+   NEU (11.12.2026): Adaptive Seite – Startkarten „Was führt Sie zu uns?“, Dach-Check, Rechner,
+   Störungs-Assistent, Nachrüst-Auswahl, Wunschtermin (assets/js/adaptiv.js, assets/js/bausteine.js)
+   ========================================================================== */
+:root {
+  --adaptiv-bg: var(--graphit);
+  --adaptiv-ink: var(--text-d);
+  --adaptiv-ink-2: var(--leise-d);
+  --adaptiv-line: var(--linie-d);
+  --adaptiv-accent: var(--accent);
+  --adaptiv-accent-ink: var(--accent-ink);
+  --adaptiv-focus: var(--focus);
+  --adaptiv-chip-bg: var(--graphit-2);
+  --adaptiv-chip-ink: var(--text-d);
+  --adaptiv-mehr-bg: var(--surface);
+  --adaptiv-mehr-ink: var(--ink);
+  --adaptiv-mehr-ink-2: var(--muted);
+  --adaptiv-mehr-line: var(--field);
+  --adaptiv-mehr-focus: var(--link);
+  --adaptiv-font: var(--font);
+  --adaptiv-radius: var(--r-mittel);
+  --adaptiv-top: calc(var(--nav-h) + 12px);
+  --adaptiv-z: 47;            /* unter Chat (48), Handy-Menü (49) und Kopfzeile (50) */
+  --adaptiv-toast-rechts: 150px;   /* Platz für den Chat-Knopf unten rechts */
+  --adaptiv-bau-unten: 16px;
+  --adaptiv-ease: var(--ease);
+}
+.nav__ansicht:empty { display: none; }
+@media (max-width: 960px) { :root { --adaptiv-bau-unten: 84px; --adaptiv-toast-rechts: 80px; } }   /* über dem runden Chat-Knopf */
+@media (max-width: 1059px) {
+  .nav__ansicht:not(:empty) { margin-left: auto; }
+  .nav__ansicht:not(:empty) ~ .nav__cta { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  html[data-weg] .nav__cta { display: none; }          /* der Knopf steht auch im Menü */
+  .nav__ansicht:not(:empty) ~ .nav__menu { margin-left: 0; }
+}
+
+/* Startkarten im Einstieg: mit JavaScript ersetzen sie die Pille */
+.wege { display: none; }
+.js .start__fuss { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 22px; }
+.js .start__fuss .pille { display: none; }
+.js .wege { display: block; }
+.wege__frage { font-size: 15px; font-weight: 500; color: var(--leise-d); margin-bottom: 10px; }
+.wege__raster { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .wege__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.weg {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; min-height: 64px; padding: 14px 16px;
+  border: 1px solid var(--linie-d); border-radius: var(--r-mittel); background: var(--graphit); color: var(--text-d);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform var(--dur-press) var(--ease);
+}
+.weg .icon { width: 24px; height: 24px; color: var(--accent); stroke-width: 1.8; }
+.weg__titel { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.weg__text { grid-column: 2; font-size: 14px; color: var(--leise-d); line-height: 1.35; }
+@media (max-width: 699px) {
+  .weg__text { display: none; } .weg { padding: 12px 14px; gap: 10px; } .weg__titel { font-size: 16px; }
+  .js .start__fuss { padding-bottom: 84px; }   /* der runde Chat-Knopf unten rechts verdeckt sonst eine Karte */
+}
+@media (hover: hover) { .weg:hover { background: var(--graphit-2); border-color: #55554f; } }
+.weg:active { transform: scale(0.98); }
+.weg[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--graphit-2); }
+
+/* Gemeinsame Teile der Bausteine: Fragegruppen mit großen Antwortflächen (auf Schwarz) */
+.gruppe { border: 0; margin: 0; padding: 0; }
+.gruppe + .gruppe { margin-top: 28px; }
+.gruppe legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.gruppe--klein legend { font-size: 16px; }
+.gruppe__nr { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--graphit-2); color: var(--text-d); font-size: 14px; }
+.optionen { display: flex; flex-wrap: wrap; gap: 8px; }
+.option { position: relative; cursor: pointer; }
+.option input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.option span {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 14px;
+  background: var(--graphit); border: 1px solid var(--linie-d); font-size: 16px; font-weight: 500;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+@media (hover: hover) { .option:hover span { border-color: #75746e; } }
+.option input:checked + span { background: var(--text-d); border-color: var(--text-d); color: var(--ink); }
+.option input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Dach-Check */
+.check__in { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 960px) { .check__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; } .check__ergebnis { position: sticky; top: calc(var(--nav-h) + 24px); } }
+.check .t-text { margin-top: 20px; max-width: 34em; }
+.check__fragen { margin-top: 40px; }
+.check__ergebnis { border-radius: var(--r-gross); background: var(--graphit); padding: clamp(24px, 3vw, 36px); min-height: 220px; }
+.check__label { font-size: 14px; color: var(--leise-d); }
+.check__offen { margin-top: 12px; font-size: 22px; font-weight: 600; color: var(--leise-d); }
+.check__paket { margin-top: 8px; font-size: clamp(30px, 1.4vw + 22px, 40px); letter-spacing: -0.02em; line-height: 1.08; color: var(--accent); }
+.check__warum { margin-top: 12px; font-size: 18px; }
+.check__hinweise { list-style: none; margin: 20px 0 0; padding: 0; }
+.check__hinweise li { padding: 12px 0; border-top: 1px solid var(--linie-d); color: var(--leise-d); font-size: 15px; }
+.check__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+
+/* Lohnt-sich-Rechner */
+.rechner__karte {
+  display: grid; gap: 28px 48px; grid-template-columns: minmax(0, 1fr); margin-top: clamp(40px, 5vw, 64px);
+  border-radius: var(--r-gross); background: var(--graphit); padding: clamp(24px, 3.4vw, 44px);
+}
+@media (min-width: 900px) { .rechner__karte { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .rechner__hinweis, .rechner__knopf { grid-column: 1 / -1; } }
+.rechner__eingaben { display: grid; gap: 20px; align-content: start; }
+.rfeld label { display: block; font-size: 14px; font-weight: 500; color: var(--leise-d); margin-bottom: 6px; }
+.rfeld__zeile { display: flex; align-items: center; gap: 10px; }
+.rfeld__zeile span { font-size: 15px; color: var(--leise-d); white-space: nowrap; }
+.rfeld input {
+  width: 100%; max-width: 180px; min-height: 52px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid #75746e;
+  background: var(--schwarz); color: var(--text-d); font: 600 22px/1 var(--font); font-variant-numeric: tabular-nums;
+}
+.rfeld input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
+.umschalter { display: inline-flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--schwarz); justify-self: start; }
+.umschalter button {
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: transparent; color: var(--text-d);
+  font: 600 15px/1 var(--font); cursor: pointer; transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.umschalter button[aria-checked="true"] { background: var(--text-d); color: var(--ink); }
+@media (hover: hover) { .umschalter button:hover:not([aria-checked="true"]) { background: var(--graphit-2); } }
+.rechner__ergebnis { display: grid; gap: 24px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.rechner__ergebnis .zahl__gross { font-size: clamp(32px, 2vw + 16px, 48px); }
+.zahl--akzent .zahl__gross { color: var(--accent); }
+.rbalken { grid-column: 1 / -1; height: 14px; border-radius: 999px; background: var(--graphit-2); overflow: hidden; }
+.rbalken i { display: block; height: 100%; width: 30%; border-radius: inherit; background: var(--accent); transition: width 400ms var(--ease); }
+.rbalken__legende { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: -14px; font-size: 14px; color: var(--leise-d); }
+.rbalken__legende span { display: inline-flex; align-items: center; gap: 8px; }
+.rbalken__legende i { width: 10px; height: 10px; border-radius: 50%; background: #75746e; }
+.rbalken__legende i.dach { background: var(--accent); }
+.rbalken__legende b { color: var(--text-d); font-weight: 600; }
+.rechner__hinweis { padding: 14px 16px; border-radius: 14px; border: 1px dashed #75746e; font-size: 14px; color: var(--leise-d); }
+.rechner__hinweis strong { color: var(--text-d); }
+.rechner__knopf { justify-self: start; }
+@media (max-width: 520px) { .rechner__ergebnis { grid-template-columns: minmax(0, 1fr); } .rbalken__legende { margin-top: -10px; } }
+
+/* Störungs-Assistent (heller Teil, gleiche Formularteile wie die Anfrage) */
+.warnung { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; padding: 14px 16px; border-radius: 14px; background: #fbeceb; color: #5c1514; }
+.warnung .icon { width: 22px; height: 22px; flex: none; margin-top: 1px; color: var(--error); stroke-width: 2; }
+.form fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.form fieldset.feld legend { padding: 0; margin-bottom: 8px; }
+fieldset.feld.ungueltig .fehler { display: flex; }
+.feld[hidden] { display: none; }
+
+/* Nachrüst-Auswahl */
+.nach { margin-top: clamp(40px, 5vw, 64px); }
+.nach__wahl { border: 0; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .nach__wahl { grid-template-columns: minmax(0, 1fr); } }
+.nach__karte {
+  position: relative; display: grid; grid-template-rows: 180px auto auto; gap: 6px; padding: 20px; cursor: pointer;
+  border-radius: var(--r-gross); background: var(--graphit); border: 1px solid var(--linie-d);
+  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+}
+.nach__karte input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.nach__bild { display: flex; align-items: center; justify-content: center; height: 180px; margin-bottom: 10px; overflow: hidden; }
+.nach__bild img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.nach__bild--foto img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-ctl); }
+.nach__titel { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+.nach__text { color: var(--leise-d); font-size: 15px; }
+@media (max-width: 760px) {
+  .nach__karte { grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px; align-content: center; padding: 14px 56px 14px 14px; }
+  .nach__bild { grid-row: 1 / 3; height: 88px; margin: 0; }
+  .nach__titel { align-self: end; }
+  .nach__text { align-self: start; }
+  .nach__haken { top: 50%; margin-top: -15px; }
+}
+.nach__haken {
+  position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid #75746e; background: var(--schwarz); color: transparent; transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.nach__haken .icon { width: 16px; height: 16px; stroke-width: 2.8; }
+@media (hover: hover) { .nach__karte:hover { border-color: #75746e; } }
+.nach__karte:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.nach__karte input:checked ~ .nach__haken { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.nach__karte:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nach__fragen { display: grid; gap: 28px 48px; grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+@media (min-width: 900px) { .nach__fragen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nach__fragen .gruppe + .gruppe { margin-top: 0; }
+.nach__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; }
+.nach__hinweis { font-size: 15px; color: var(--leise-d); }
+.nach__hinweis.fehlt { color: var(--accent); font-weight: 500; }
