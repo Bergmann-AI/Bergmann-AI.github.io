@@ -15,7 +15,8 @@ Erste Website: die Vorlage **Luxus-Scroll (Privatjet)**, `vorlagen/luxus-scroll`
 Stand 11.12.2026: Der Inhaber wollte das Konzept als Nächstes auf den anderen Vorlagen, „am besten alle mit Chatbot direkt“.
 - Chat-Baustein für alle Vorlagen: `assets/js/berater.js` und `assets/css/berater.css` (in jeder Vorlage gleich), Antworten pro Seite im Block `berater-daten` in `index.html`. Ohne KI-Konto antwortet er nur mit Angaben der Seite und sagt, dass er keine KI ist; mit eingetragener Zwischenstelle (n8n oder Cloudflare Worker) wird er zur KI und sagt das.
 - Privatjet: Chat „Concierge“. Parfum (`vorlagen/parfum`): Duftfinder, Reservierung mit Live-Vorschau, Chat „Duftberatung“.
-- Die übrigen Vorlagen liegen noch in offenen Pull Requests (Solar, Fitness, Soda, Ascend, Baseline). Sie bekommen das Konzept, sobald sie im Hauptzweig sind.
+- Auf Wunsch des Inhabers in diesen Zweig geholt (Pull Requests #35, #37, #38, #39) und mit Chat versehen: Solar (Chat kreuzt die Ausstattung in der Anfrage an, Paket zeigt „Ihre Auswahl“), Fitness (Ziel und Mitgliedschaft im Formular, passende Kurse im Kursplan markiert), Soda (Chat wechselt die Sorte, Handy scrollbar), Ascend (Chat markiert passende Funktionen), Baseline (Chat empfiehlt das Programm und öffnet das Buchungsfenster). Englische Seiten bekommen einen englischen Chat. Die KIMI-Studie (#40) bleibt außen vor.
+- Offene Punkte aus dieser Runde: Soda zeigt auf Dose und Dosenbildern die Verpackung einer echten Marke, Soda, Ascend und Baseline laden von fremden Servern und haben kein Impressum und keinen Datenschutz. Vor einem Einsatz beheben (steht in den README der Vorlagen).
 
 ## 1. Vision
 

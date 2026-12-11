@@ -83,3 +83,27 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
   diese Uhrzeit, dazwischen wird weitergezählt. Gemessen wird nur beim Laden und wenn sich die Seite ändert, nicht beim Scrollen.
 - Mit „Bewegung reduzieren“ im Betriebssystem fallen Übergänge weg; die Szene folgt weiter dem Scrollen, weil sie nur auf
   die eigene Bewegung reagiert.
+
+## Neu: Ausstattung wählen und Chat (11.12.2026)
+
+Unten rechts sitzt der Chat-Knopf „Frage stellen“ (Firstwerk-Assistent).
+
+- **Er arbeitet mit der Seite:** „Was brauche ich?“ fragt, was der Besucher vorhat (erst einmal Solar, Strom am Abend, Strom, Auto
+  und Heizung, nur eine neue Heizung, E-Auto). Er kreuzt die Bausteine in der Anfrage an, und das passende Paket unter
+  „Welche Ausstattung passt zu Ihnen?“ zeigt „Ihre Auswahl“.
+- **Paket-Knöpfe** kreuzen jetzt alle Bausteine des Pakets an (vorher nur einen). Die Wahl bleibt beim Neuladen erhalten
+  (sessionStorage) und geht auch per Link: `?interesse=Photovoltaik,Speicher`.
+- **Offene Fragen:** Was nicht auf der Seite steht, übernimmt der Chat auf Knopfdruck ins Nachrichtenfeld der Anfrage.
+- Keine Preise im Chat: Er verweist auf das Angebot mit Festpreis nach der Beratung, wie die Seite.
+
+Code: `assets/js/berater.js` und `assets/css/berater.css`. Beide Dateien sind in allen Vorlagen gleich. Die Farben kommen aus
+den Variablen `--berater-*` (hier im `:root` von `assets/css/style.css`). Was der Chat sagt, steht nur in `index.html` im Block
+`<script type="application/json" id="berater-daten">`. Aufbau, Stichworte, KI-Betrieb und Datenschutz sind wie beim Privatjet
+beschrieben (`vorlagen/luxus-scroll/README.md`, Abschnitt „Neu: Chat „Concierge““).
+
+- **Ohne KI (jetzt):** `"endpoint": ""`. Er antwortet nur mit Angaben von der Seite und sagt in der Begrüßung, dass er keine KI ist.
+  Nichts verlässt den Browser.
+- **Mit KI (später):** In `"endpoint"` die Adresse einer Zwischenstelle eintragen (n8n-Webhook oder Cloudflare Worker, Antwort
+  `{"antwort": "…"}`). Dann sagt die Begrüßung, dass es eine KI ist (Pflicht seit 2. August 2026). Der KI-Dienst gehört dann in den
+  Datenschutz.
+- Öffnen per Link: `#berater` oder `?berater`.

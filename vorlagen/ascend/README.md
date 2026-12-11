@@ -31,3 +31,22 @@ Die Szene ist three.js r143 (fest, die Shader hängen an dieser Version), Lenis 
 - `<meta name="robots" content="noindex, nofollow">` entfernen, wenn die Seite gefunden werden soll.
 - Kleine graue Schrift (`--muted-2`, Logo-Leiste, Copyright) liegt mit etwa 4,4 : 1 knapp unter 4,5 : 1.
 - Die Texturen im Planetenmodell sind 6000 × 6000 Pixel groß. WebGL 1 verkleinert sie beim Laden auf 4096, das kostet kurz Rechenzeit.
+
+## Neu: Chat (11.12.2026)
+
+- Unten rechts der Knopf „Ask a question“ (Ascend Assistant). „Talk to Sales“ öffnet denselben Chat.
+- **Er arbeitet mit der Seite:** „What can Ascend do for me?“ fragt, was der Besucher verbessern will (Abläufe automatisieren, mehr
+  Leads, Zahlen live, mehrere Länder, Sicherheit), und markiert die passenden Karten unter Features mit „Matches your goal“.
+  Per Link: `?goal=Seamless%20leads` (Überschriften der Karten, mit Komma mehrere).
+- **Kein Formular auf der Seite:** Offene Fragen, Preis-Anfragen und „Start free“ gehen per E-Mail (`mailto:` mit der Frage im Text).
+  `hello@example.com` durch die echte Adresse ersetzen. Preise stehen nicht auf der Seite, das sagt der Chat auch so.
+- Die Kennzahlen der Seite (11k+ Teams, $2.1B) nennt der Chat bewusst nicht: Sie stammen aus der Vorgabe und sind nicht echt.
+
+Code: `assets/js/berater.js` und `assets/css/berater.css` (in allen Vorlagen gleich), Farben über die Variablen `--berater-*`
+im `<style>` der Seite. Was der Chat sagt, steht nur im Block `<script type="application/json" id="berater-daten">`, hier auf
+Englisch wie die Seite. Die festen Wörter der Oberfläche stehen dort unter `"texte"`. Ohne `"endpoint"` antwortet er nur mit Angaben
+der Seite und sagt, dass er keine KI ist; mit `"endpoint"` (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. Mehr dazu:
+`vorlagen/luxus-scroll/README.md`, Abschnitt „Neu: Chat „Concierge““. Öffnen per Link: `#berater` oder `?berater`.
+
+Noch offen (schon vorher so): Privacy, Terms und Security in der Fußzeile zeigen auf `#top`. Für einen echten Einsatz Impressum und
+Datenschutz ergänzen.

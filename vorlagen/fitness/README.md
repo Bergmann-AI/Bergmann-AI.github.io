@@ -70,3 +70,28 @@ und nicht im Repo.
   Knöpfe geben beim Drücken nach. Mit „Bewegung reduzieren“ fällt das weg.
 - Einstiegsfoto mit eigenem quadratischem Ausschnitt fürs Handy (`<source media="(max-width: 640px)">`), lädt sofort
   (`fetchpriority="high"`), alle anderen Fotos erst beim Scrollen.
+
+## Neu: Ziel wählen und Chat (11.12.2026)
+
+Unten rechts sitzt der Chat-Knopf „Frage stellen“ (Supersatz-Assistent, in der Du-Form). Am Handy sitzt er über der Leiste
+„Probetraining buchen“ und hat einen weißen Rand, damit er auch auf dem schwarzen Band sichtbar bleibt.
+
+- **Formular:** neue Felder „Dein Ziel“, „Mitgliedschaft“ und „Nachricht“ (alle freiwillig). Sie gehen mit in die E-Mail.
+- **Ziel:** Wählt der Besucher ein Ziel (im Formular oder im Chat), markiert der Kursplan die passenden Kurse. Unter dem Feld
+  stehen sie mit Tag und Uhrzeit, und die Tageszeit wird passend vorgewählt. Welche Kurse zu welchem Ziel gehören, steht in
+  `assets/js/main.js` (`ZIELE`); die Zeiten liest das Skript aus dem Kursplan.
+- **Mitgliedschaft:** Die Knöpfe unter den Preisen und der Chat (z. B. „Ich bin Schüler oder Student“) wählen den Tarif vor.
+- Per Link: `?ziel=Rücken%20stärken&tarif=12%20Monate`.
+- **Offene Fragen** übernimmt der Chat ins Nachrichtenfeld. Feiertage stehen nicht auf der Seite, darauf antwortet er ehrlich.
+
+Code: `assets/js/berater.js` und `assets/css/berater.css`. Beide Dateien sind in allen Vorlagen gleich. Die Farben kommen aus
+den Variablen `--berater-*` (hier im `:root` von `assets/css/style.css`). Was der Chat sagt, steht nur in `index.html` im Block
+`<script type="application/json" id="berater-daten">`. Aufbau, Stichworte, KI-Betrieb und Datenschutz sind wie beim Privatjet
+beschrieben (`vorlagen/luxus-scroll/README.md`, Abschnitt „Neu: Chat „Concierge““).
+
+- **Ohne KI (jetzt):** `"endpoint": ""`. Er antwortet nur mit Angaben von der Seite und sagt in der Begrüßung, dass er keine KI ist.
+  Nichts verlässt den Browser.
+- **Mit KI (später):** In `"endpoint"` die Adresse einer Zwischenstelle eintragen (n8n-Webhook oder Cloudflare Worker, Antwort
+  `{"antwort": "…"}`). Dann sagt die Begrüßung, dass es eine KI ist (Pflicht seit 2. August 2026). Der KI-Dienst gehört dann in den
+  Datenschutz.
+- Öffnen per Link: `#berater` oder `?berater`.
