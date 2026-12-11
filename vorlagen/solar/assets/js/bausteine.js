@@ -96,7 +96,7 @@
     var netzEl = box.querySelector('[data-r-netz]');
     var hinweis = box.querySelector('[data-r-hinweis]');
     var mitSpeicher = false;
-    if (!p.beispiel && hinweis) hinweis.querySelector('strong').textContent = 'Werte von Firstwerk.';
+    if (!p.beispiel && hinweis) hinweis.querySelector('strong').textContent = 'Werte von SolarPro.';
     artEl.textContent = p.beispiel ? 'Beispielrechnung' : 'Rechnung';
 
     function zahlAus(input, max) {

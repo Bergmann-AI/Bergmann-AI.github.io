@@ -35,7 +35,7 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
 
 ## Für einen Kunden anpassen
 
-1. **Name und Ort:** in `index.html`, `impressum.html` und `datenschutz.html` überall „Firstwerk“, „Musterstraße“ und
+1. **Name und Ort:** in `index.html`, `impressum.html` und `datenschutz.html` überall „SolarPro“, „Musterstraße“ und
    „Musterstadt“ ersetzen, `<title>` und Beschreibung anpassen. Das Zeichen (Dachfirst mit Sonne) steht als `<symbol>`
    oben in jeder Seite (hell für die dunkle Kopfzeile, dunkel für den hellen Schluss) und als `assets/img/zeichen.svg`.
    Durch das Logo des Kunden ersetzen, am besten als SVG.
@@ -91,7 +91,7 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
 
 ## Neu: Ausstattung wählen und Chat (11.12.2026)
 
-Unten rechts sitzt der Chat-Knopf „Frage stellen“ (Firstwerk-Assistent).
+Unten rechts sitzt der Chat-Knopf „Frage stellen“ (SolarPro-Assistent).
 
 - **Er arbeitet mit der Seite:** „Was brauche ich?“ fragt, was der Besucher vorhat (erst einmal Solar, Strom am Abend, Strom, Auto
   und Heizung, nur eine neue Heizung, E-Auto). Er kreuzt die Bausteine in der Anfrage an, und das passende Paket unter

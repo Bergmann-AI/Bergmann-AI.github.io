@@ -148,14 +148,13 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 }
 /* Startseite: über dem Abendfoto durchsichtig (wie im Entwurf), ab dem ersten Scrollen und bei offenem Menü fest (main.js) */
 .nav--klar:not(.nav--fest):not(:has(.nav__menu[aria-expanded="true"])) { background: transparent; border-bottom-color: transparent; }
-/* Über dem Foto (ab Tablet) helle Schrift wie im Entwurf; am Handy steht die Kopfzeile auf Creme */
-@media (min-width: 700px) {
-  .nav--klar:not(.nav--fest):not(:has(.nav__menu[aria-expanded="true"])) { --text-d: var(--hell-auf-foto); --hell-d: var(--hell-auf-foto); --focus: var(--accent); }
-  .nav--klar:not(.nav--fest) .nav__links a:hover { background: rgb(255 255 255 / 0.1); }
-}
+/* Über dem Foto helle Schrift wie im Entwurf, auf jedem Gerät */
+.nav--klar:not(.nav--fest):not(:has(.nav__menu[aria-expanded="true"])) { --text-d: var(--hell-auf-foto); --hell-d: var(--hell-auf-foto); --focus: var(--accent); --pro: var(--accent); }
+.nav--klar:not(.nav--fest) .nav__links a:hover { background: rgb(255 255 255 / 0.1); }
 .nav__in { height: 100%; max-width: calc(var(--wrap) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); display: flex; align-items: center; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -0.02em; min-height: 44px; color: var(--text-d); }
-.brand svg { width: 26px; height: 26px; }
+.brand svg { width: 33px; height: 26px; }
+.brand__pro { color: var(--pro, var(--orange-text)); }
 .nav__links { display: none; margin: 0 auto; gap: 2px; }
 .nav__links a { padding: 8px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; white-space: nowrap; color: var(--hell-d); text-decoration: none; transition: color 160ms var(--ease), background-color 160ms var(--ease); }
 .nav__links a:hover { color: var(--text-d); background: rgb(11 26 43 / 0.06); }
@@ -178,71 +177,56 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
   .nav__links { display: flex; gap: 6px; }
   .nav__cta { margin-left: 0; }
   .brand { font-size: 21px; }
-  .brand svg { width: 30px; height: 30px; }
+  .brand svg { width: 40px; height: 32px; }
+  .brand { font-size: 26px; gap: 10px; }
   .nav__menu, .menu { display: none; }
 }
 @media (max-width: 1059px) { .nav__in { gap: 12px; } }
 @media (max-width: 420px) { .nav__cta { display: none; } .nav__menu { margin-left: auto; } }
 
-/* ---------------------------------------------------------------- Einstieg (NEU 11.12.2026, nach Entwurf)
-   Das Haus am Abend füllt den ganzen Bildschirm, auch hinter der durchsichtigen Kopfzeile. Ein Schleier in Nachtblau
-   trägt links die Schrift und unten die drei Vorteile. Am Handy steht die Schrift oben auf Nachtblau, das Haus darunter. */
+/* ---------------------------------------------------------------- Einstieg (NEU 11.12.2026, Entwurf des Inhabers 1 : 1)
+   Auf jedem Gerät genau wie der Entwurf: Abendfoto im Hochformat, Kopfzeile durchsichtig darüber, Schrift an denselben
+   Stellen (cqw = Prozent der Bildbreite, am Entwurf abgemessen). Das Foto wird nie größer als seine 1086 × 1448 Pixel
+   gezogen, sonst wird es unscharf; breitere Bildschirme bekommen links und rechts Creme. Kein Farbschleier auf dem Foto. */
 .start {
-  position: relative; isolation: isolate; display: flex; flex-direction: column;
-  min-height: 100svh; max-height: 1200px; margin-top: calc(-1 * var(--nav-h)); padding: var(--nav-h) var(--pad) 0;
-  background: var(--nacht); overflow: hidden;
+  position: relative; isolation: isolate; container-type: inline-size;
+  width: min(100%, 1086px); margin: calc(-1 * var(--nav-h)) auto 0; aspect-ratio: 1086 / 1448;
+  display: flex; flex-direction: column; overflow: hidden; background: #1b2638;
+  --text-d: var(--hell-auf-foto); --hell-d: var(--hell-auf-foto); --focus: var(--accent);
 }
 .start__bild { position: absolute; inset: 0; z-index: -1; }
 .start__bild picture { display: contents; }
-.start__bild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
-/* Das Foto bleibt unverändert (Wunsch des Inhabers 11.12.2026): kein Farbschleier. Lesbar über einen neutralen Schatten an der Schrift. */
-.start__text, .start__vorteile { text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 18px rgb(0 0 0 / 0.5); }
+.start__bild img { width: 100%; height: 100%; object-fit: cover; }
+.start__text, .start__vorteile { text-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 14px rgb(0 0 0 / 0.45); }
 .start__cta { text-shadow: none; }
-@media (min-width: 700px) { .start { --text-d: var(--hell-auf-foto); --hell-d: var(--hell-auf-foto); --focus: var(--accent); } }
-.start__in { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: var(--wrap); margin: 0 auto; }
-.start__text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 660px; padding: clamp(32px, 6vh, 72px) 0; }
-.start__kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hell-d); }
-.start__kicker span { white-space: nowrap; }
-.start__titel { margin-top: 22px; font-size: clamp(46px, 4.4vw + 14px, 92px); font-weight: 700; line-height: 1.0; letter-spacing: -0.03em; color: var(--text-d); text-wrap: initial; }
+.start__in { flex: 1; display: flex; flex-direction: column; padding: 21.8cqw 5cqw 0 6.3cqw; }
+.start__text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.start__kicker { font-size: max(9px, 1.35cqw); font-weight: 500; line-height: 1.4; letter-spacing: 0.27em; text-transform: uppercase; color: var(--hell-d); }
+.start__titel { margin-top: 2.6cqw; font-size: 8.5cqw; font-weight: 650; line-height: 0.93; letter-spacing: -0.012em; color: var(--text-d); text-wrap: initial; }
 .start__titel span { display: block; }
 .start__marke { color: var(--accent); }
-.start__sub { margin-top: 26px; max-width: 26em; font-size: clamp(18px, 0.45vw + 15px, 22px); line-height: 1.45; color: var(--hell-d); }
-.start__cta { margin-top: 36px; }
+.start__sub { margin-top: 2.8cqw; max-width: max(230px, 40cqw); font-size: max(12px, 2.05cqw); line-height: 1.45; color: var(--hell-d); }
+.start__cta { margin-top: 3.4cqw; min-height: max(36px, 5.6cqw); padding: 0 max(14px, 2.7cqw); font-size: max(13px, 1.65cqw); font-weight: 600; gap: max(6px, 0.9cqw); }
 .start__vorteile {
-  list-style: none; margin: 0; padding: 0 0 88px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));   /* unten frei für den Chat-Knopf */
+  list-style: none; margin: 0 -5cqw 0 -6.3cqw; padding: 0 0 8.6cqw;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center;
 }
-.start__vorteile li { display: flex; align-items: center; gap: 16px; padding: 4px 28px; border-left: 1px solid color-mix(in oklab, var(--text-d) 24%, transparent); }
-.start__vorteile li:first-child { padding-left: 0; border-left: 0; }
-.start__vorteile .icon { width: 36px; height: 36px; color: var(--accent); stroke-width: 1.5; }
-.start__vorteile strong { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--text-d); }
-.start__vorteile p span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; color: var(--hell-d); }
-@media (max-width: 899px) {
-  .start__vorteile li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 18px; }
-  .start__vorteile .icon { width: 30px; height: 30px; }
-  .start__vorteile strong { font-size: 16px; }
-  .start__vorteile p span { font-size: 14px; }
-}
-@media (max-width: 699px) {
-  /* Handy: Schrift oben, darunter das Foto ohne Schleier, darunter die Vorteile */
-  .start { max-height: none; padding-top: calc(var(--nav-h) + 20px); padding-bottom: 0; }
-  .start { display: flex; }
-  .start__in { display: contents; }
-  .start__text { order: 1; text-shadow: none; }
-  .start__bild { position: relative; inset: auto; z-index: 0; order: 2; margin: 0 calc(-1 * var(--pad)); height: auto; }
-  .start__bild img { height: auto; aspect-ratio: 1086 / 860; object-position: 50% 90%; }
-  .start__vorteile { order: 3; }
-  .start__text { flex: none; justify-content: flex-start; padding: 0 0 24px; }
-  .start__kicker { font-size: 11px; letter-spacing: 0.16em; }
-  .start__titel { margin-top: 14px; font-size: clamp(40px, 11.5vw, 52px); }
-  .start__sub { margin-top: 16px; font-size: 17px; }
-  .start__cta { margin-top: 24px; }
-  .start__in { justify-content: space-between; }
-  .start__vorteile { margin: 0; padding: 24px 0 92px; text-shadow: none; }   /* unten 72px frei für den runden Chat-Knopf */
-  .start__vorteile li { padding: 2px 10px; gap: 8px; }
-  .start__vorteile .icon { width: 26px; height: 26px; color: var(--orange-text); }
-  .start__marke { color: var(--orange-text); }
-  .start__vorteile strong { font-size: 15px; }
-  .start__vorteile p span { font-size: 13px; }
+.start__vorteile li { display: flex; flex-direction: column; align-items: center; gap: 1.3cqw; padding: 0.4cqw 1.6cqw; border-left: 1px solid color-mix(in oklab, var(--text-d) 32%, transparent); }
+.start__vorteile li:first-child { border-left: 0; }
+.start__vorteile .icon { width: max(18px, 4.6cqw); height: max(18px, 4.6cqw); color: var(--accent); stroke-width: 1.5; }
+.start__vorteile strong { display: block; font-size: max(12px, 1.95cqw); font-weight: 500; line-height: 1.3; color: var(--text-d); }
+.start__vorteile p span { display: block; margin-top: 0.25em; font-size: max(10px, 1.6cqw); line-height: 1.35; color: var(--hell-d); }
+@media (min-width: 1086px) {
+  /* Kopfzeile über dem Foto bündig mit dem Bild wie im Entwurf */
+  .nav--klar .nav__in { max-width: 1086px; padding: 0 54px 0 64px; transition: transform 240ms var(--ease); }
+  .nav--klar:not(.nav--fest) .nav__in { transform: translateY(36px); }
+  .nav--klar .brand { font-size: 31px; gap: 20px; }
+  .nav--klar .brand svg { width: 66px; height: 53px; }
+  .nav--klar .nav__links a { font-size: 17px; }
+  .nav--klar .nav__cta { min-height: 50px; padding: 0 26px; font-size: 16px; }
+  .nav--klar.nav--fest .brand { font-size: 24px; gap: 12px; }
+  .nav--klar.nav--fest .brand svg { width: 45px; height: 36px; }
+  .nav--klar.nav--fest .nav__cta { min-height: 40px; }
 }
 
 /* ---------------------------------------------------------------- Abschnitte */
@@ -507,7 +491,7 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 .foot__unten { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-top: 16px; }
 .foot__recht { display: flex; gap: 20px; }
 .foot .brand { font-size: 15px; color: var(--ink); min-height: 32px; }
-.foot .brand svg { width: 20px; height: 20px; }
+.foot .brand svg { width: 25px; height: 20px; }
 
 /* Rechtliche Seiten */
 .legal { background: var(--bg); color: var(--ink); padding: clamp(56px, 8vw, 96px) var(--pad); --focus: var(--link); }
