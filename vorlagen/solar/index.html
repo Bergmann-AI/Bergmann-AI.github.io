@@ -59,6 +59,7 @@
   <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
   <symbol id="i-blatt" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
   <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-sparschwein" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></symbol>
   <!-- Zeichen von SolarPro (nach dem Entwurf des Inhabers): Sonne in Orange über einem Solarmodul; das Modul nimmt die Schriftfarbe an -->
@@ -72,7 +73,7 @@
     <a class="brand" href="#inhalt" aria-label="SolarPro – zum Seitenanfang"><svg aria-hidden="true"><use href="#zeichen"/></svg><span>Solar<span class="brand__pro">Pro</span></span></a>
     <span class="nav__ansicht" data-adaptiv-anzeige></span>
     <nav class="nav__links" aria-label="Hauptnavigation" data-adaptiv-nav>
-      <a href="#highlights">Vorteile</a>
+      <a href="#vorteile">Vorteile</a>
       <a href="#aussage">Leistungen</a>
       <a href="#ablauf">Ablauf</a>
       <a href="#fragen">FAQ</a>
@@ -86,7 +87,7 @@
 </header>
 <div class="menu" id="menu" hidden>
   <ul data-adaptiv-nav>
-    <li><a href="#highlights">Vorteile</a></li>
+    <li><a href="#vorteile">Vorteile</a></li>
     <li><a href="#aussage">Leistungen</a></li>
     <li><a href="#photovoltaik">Photovoltaik</a></li>
     <li><a href="#speicher">Speicher</a></li>
@@ -319,13 +320,13 @@
     </form>
   </section>
 
-  <!-- 2 Produkte (NEU 11.12.2026, statt der Highlights zum Wischen): zehn Produkte wie im Online-Shop, ohne Preise.
+  <!-- 2 Bestandteile (NEU 11.12.2026, statt der Highlights zum Wischen): zehn Produkte wie im Online-Shop, ohne Preise.
        Raster mit 12 Feldern (zwei große Karten über zwei Spalten), passt bei 4, 3 und 2 Spalten ohne Lücke.
        Für einen echten Kunden nur zeigen, was er wirklich anbietet. -->
-  <section class="section produkte" id="highlights" data-baustein="highlights" data-baustein-name="Produkte" aria-labelledby="t-highlights">
+  <section class="section produkte" id="highlights" data-baustein="highlights" data-baustein-name="Bestandteile" aria-labelledby="t-highlights">
     <div class="wrap">
       <div class="kopfzeile kopfzeile--produkte">
-        <h2 class="t-h2" id="t-highlights">Unsere Produkte.</h2>
+        <h2 class="t-h2" id="t-highlights">Diese Bestandteile bietet SolarPro an.</h2>
         <a class="link" href="#technik">Technik im Detail<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
       </div>
       <p class="produkte__lead">Alles für Ihre Anlage aus einer Hand. Was zu Ihrem Dach passt, klären wir in der Beratung.</p>
@@ -412,6 +413,40 @@
       </li>
       </ul>
       <a class="btn btn--fill produkte__cta" href="#anfrage" data-tor-weg="planen">Beratung anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 2b Vorteile (NEU 11.12.2026): sechs Vorteile, abgeleitet aus den Bestandteilen. Keine Zahlen, keine Zusagen.
+       Für einen echten Kunden nur Vorteile nennen, die zu seinem Angebot passen. -->
+  <section class="section vorteile" id="vorteile" data-baustein="vorteile" data-baustein-name="Vorteile" aria-labelledby="t-vorteile">
+    <div class="wrap">
+      <h2 class="t-h2" id="t-vorteile">Deine Vorteile mit unseren Anlagen.</h2>
+      <ul class="vorteile__liste">
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg>Weniger Stromkosten</h3>
+          <p>Strom vom eigenen Dach musst du nicht beim Versorger kaufen. Je mehr du davon selbst nutzt, desto kleiner wird deine Rechnung.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-akku"/></svg>Sonnenstrom auch am Abend</h3>
+          <p>Der Speicher hebt den Strom vom Tag auf. So laufen Licht, Herd und Fernseher abends noch mit deinem eigenen Strom.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Alles aus einer Hand</h3>
+          <p>Module, Speicher, Wallbox und Wärmepumpe plant SolarPro als ein System. Du hast einen Ansprechpartner statt vier Firmen.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>Passend zu deinem Dach</h3>
+          <p>Schwarze, silberne oder ziegelrote Module. Die Montage passt auf Ziegel-, Blech- und Flachdach.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-handy"/></svg>Alles im Blick</h3>
+          <p>Die App zeigt dir, was dein Dach gerade erzeugt, was im Speicher ist und was dein Haus verbraucht.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Fahren und heizen mit Sonne</h3>
+          <p>Wallbox und Wärmepumpe nehmen zuerst den Strom vom eigenen Dach. Das Netz springt nur ein, wenn er nicht reicht.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -1080,7 +1115,7 @@
       "id": "planen",
       "titel": "Anlage planen",
       "kurz": "Planen",
-      "bausteine": ["dach-check", "vergleich", "rechner", "photovoltaik", "speicher", "ablauf", "fragen", "anfrage"],
+      "bausteine": ["dach-check", "vorteile", "vergleich", "rechner", "photovoltaik", "speicher", "ablauf", "fragen", "anfrage"],
       "nav": [
         {"text": "Dach-Check", "ziel": "#dach-check"}, {"text": "Pakete", "ziel": "#vergleich"}, {"text": "Rechner", "ziel": "#rechner"},
         {"text": "Module", "ziel": "#photovoltaik"}, {"text": "Speicher", "ziel": "#speicher"}, {"text": "Ablauf", "ziel": "#ablauf"}
@@ -1112,9 +1147,9 @@
       "id": "informieren",
       "titel": "Erst informieren",
       "kurz": "Informieren",
-      "bausteine": ["highlights", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
+      "bausteine": ["highlights", "vorteile", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
       "nav": [
-        {"text": "Produkte", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
+        {"text": "Bestandteile", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
         {"text": "Ablauf", "ziel": "#ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
       ],
       "cta": {"text": "Frage stellen", "ziel": "#anfrage"},
