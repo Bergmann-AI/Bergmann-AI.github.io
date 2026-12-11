@@ -417,6 +417,40 @@
     </div>
   </section>
 
+  <!-- 2a So funktioniert es (NEU 11.12.2026): Schnittbild mit Nummern, darunter die Schritte als Liste.
+       Die Nummern im Bild sind nur Zierde (aria-hidden), der Inhalt steht in der Liste. Bild: KI-Illustration, für echte Kunden ersetzen oder abstimmen. -->
+  <section class="section funktion" id="funktion" data-baustein="funktion" data-baustein-name="So funktioniert es" aria-labelledby="t-funktion">
+    <div class="wrap">
+      <h2 class="t-h2" id="t-funktion">So funktioniert eine Anlage von SolarPro.</h2>
+      <p class="produkte__lead">Vom Dach bis zur Steckdose in sechs Schritten.</p>
+      <figure class="funktion__bild">
+        <picture>
+          <source type="image/avif" srcset="assets/img/funktion-768.avif 768w, assets/img/funktion-1152.avif 1152w, assets/img/funktion-1536.avif 1536w" sizes="(min-width: 1240px) 1180px, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/funktion-768.webp 768w, assets/img/funktion-1152.webp 1152w, assets/img/funktion-1536.webp 1536w" sizes="(min-width: 1240px) 1180px, calc(100vw - 40px)">
+          <img src="assets/img/funktion-1152.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Schnittbild eines Hauses mit Solaranlage: Strom fließt von den Modulen auf dem Dach zum Wechselrichter im Keller, weiter zu Speicher, Wohnräumen, Wärmepumpe, Wallbox mit E-Auto und über den Zählerschrank zum Stromnetz.">
+        </picture>
+        <div class="funktion__punkte" aria-hidden="true">
+          <span class="funktion__punkt" style="left: 41.7%; top: 17%">1</span>
+          <span class="funktion__punkt" style="left: 31.6%; top: 70%">2</span>
+          <span class="funktion__punkt" style="left: 47.9%; top: 41%">3</span>
+          <span class="funktion__punkt" style="left: 43.6%; top: 68.5%">4</span>
+          <span class="funktion__punkt" style="left: 15.5%; top: 60%">5</span>
+          <span class="funktion__punkt" style="left: 72.3%; top: 54%">5</span>
+          <span class="funktion__punkt" style="left: 55.3%; top: 67%">6</span>
+          <span class="funktion__punkt" style="left: 92.4%; top: 27%">6</span>
+        </div>
+      </figure>
+      <ol class="fschritte">
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">1</span><div><h3>Die Module erzeugen Strom</h3><p>Sonnenlicht trifft auf die Module auf dem Dach. Sie machen daraus Gleichstrom.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">2</span><div><h3>Der Wechselrichter macht ihn nutzbar</h3><p>Er wandelt den Gleichstrom in Wechselstrom um, wie er aus der Steckdose kommt.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">3</span><div><h3>Das Haus nutzt ihn zuerst</h3><p>Licht, Küche und Fernseher laufen mit dem Strom vom eigenen Dach.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">4</span><div><h3>Der Speicher hebt den Rest auf</h3><p>Was mittags übrig bleibt, steht abends und nachts bereit.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">5</span><div><h3>Wärmepumpe und Wallbox nehmen den Überschuss</h3><p>Heizung, Warmwasser und E-Auto laufen mit Sonnenstrom, wenn genug da ist.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">6</span><div><h3>Das Stromnetz gleicht aus</h3><p>Der Zähler misst in beide Richtungen. Überschuss geht ins Netz. Fehlt Strom, kommt er von dort.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- 2b Vorteile (NEU 11.12.2026): sechs Vorteile, abgeleitet aus den Bestandteilen. Keine Zahlen, keine Zusagen.
        Für einen echten Kunden nur Vorteile nennen, die zu seinem Angebot passen. -->
   <section class="section vorteile" id="vorteile" data-baustein="vorteile" data-baustein-name="Vorteile" aria-labelledby="t-vorteile">
@@ -1173,7 +1207,7 @@
       "id": "informieren",
       "titel": "Erst informieren",
       "kurz": "Informieren",
-      "bausteine": ["highlights", "vorteile", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
+      "bausteine": ["highlights", "funktion", "vorteile", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
       "nav": [
         {"text": "Bestandteile", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
         {"text": "Ablauf", "ziel": "#ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
