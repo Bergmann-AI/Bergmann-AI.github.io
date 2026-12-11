@@ -16,7 +16,9 @@
    link (z. B. mailto:), frage (letzte offene Frage ins Nachrichtenfeld der Anfrage übernehmen),
    ereignis + wert (meldet der Seite "berater:aktion", z. B. Reiseanlass oder Duft wählen).
    Ein Thema mit "ereignis" löst es sofort aus, wenn es beantwortet wird.
-   Öffnen: jedes Element mit data-berater-open; gibt es keins, legt diese Datei einen eigenen Knopf an.
+   Öffnen: jedes Element mit data-berater-open; gibt es keins, legt diese Datei einen eigenen Knopf an
+   ("eigener_knopf": true legt ihn auch dann an, z. B. wenn nur ein Kontakt-Knopf oben den Chat öffnet).
+   Seiten ohne Formular: "link" darf {frage} enthalten, z. B. "mailto:…?body={frage}" gibt die offene Frage weiter.
    Feste Wörter der Oberfläche (für Seiten in anderer Sprache) im Block unter "texte": schliessen, vorschlaege,
    frage_label, senden, gast, tippt, datenschutz. Fehlt einer, gilt das deutsche Wort.
    ========================================================================== */
@@ -51,14 +53,14 @@
 
   /* ---------- Aufbau ---------- */
   var openers = Array.prototype.slice.call(document.querySelectorAll('[data-berater-open]'));
-  if (!openers.length) {
+  if (!openers.length || cfg.eigener_knopf) {
     var knopf = el('button', 'berater-btn');
     knopf.type = 'button';
     knopf.setAttribute('data-berater-open', '');
     knopf.innerHTML = svg(ICON_CHAT) + '<span class="berater-btn__text"></span>';
     knopf.lastChild.textContent = cfg.knopf || 'Frage stellen';
     document.body.appendChild(knopf);
-    openers = [knopf];
+    openers.push(knopf);
   }
 
   var panel = el('section', 'berater');
@@ -193,6 +195,7 @@
     var t = themen[id];
     if (!t) return;
     if (t.ereignis) melde(t.ereignis, t.wert);
+    offeneFrage = t.frage || offeneFrage;
     sage({ antwort: ki && t.antwort_ki ? t.antwort_ki : t.antwort, aktionen: t.aktionen, weiter: t.weiter });
   }
 
@@ -221,13 +224,13 @@
 
   function antworteFrei(text, vorweg) {
     var id = finde(text);
+    offeneFrage = text;
     if (id) {
       var t = themen[id];
       if (t.ereignis) melde(t.ereignis, t.wert);
       sage({ antwort: (vorweg || '') + (ki && t.antwort_ki ? t.antwort_ki : t.antwort), aktionen: t.aktionen, weiter: t.weiter });
       return;
     }
-    offeneFrage = text;
     var u = cfg.unbekannt || {};
     sage({ antwort: (vorweg || '') + (u.antwort || 'Dazu kann ich nichts sagen.'), aktionen: u.aktionen, weiter: u.weiter });
   }
@@ -293,7 +296,7 @@
         f.dispatchEvent(new Event('input', { bubbles: true }));
       }
     }
-    if (a.link) { window.location.href = a.link; return; }
+    if (a.link) { window.location.href = a.link.replace('{frage}', encodeURIComponent(offeneFrage || '')); return; }
     if (a.springen) {
       var ziel = document.querySelector(a.springen);
       if (!ziel) return;

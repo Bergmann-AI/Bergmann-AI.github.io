@@ -13,6 +13,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 
+    <link rel="stylesheet" href="assets/css/berater.css">
     <style>
         :root {
             --bg-color: #0a0a0a;
@@ -507,6 +508,51 @@
             .hero-right { align-items: center; text-align: center; }
             .side-title { align-self: center; text-align: center; }
         }
+
+        /* ---------- NEU 11.12.2026 (Bergmann AI): Chat-Farben und Handy ----------
+           Chat: assets/css/berater.css und assets/js/berater.js, Texte im Block berater-daten unten.
+           Handy: Seite darf senkrecht scrollen, nie seitlich; Menü-Leiste ausgeblendet (Links ohne Ziel). */
+        :root {
+            --berater-x: 4%;
+            --berater-y: 24px;
+            --berater-top: 88px;
+            --berater-z: 200;
+            --berater-bg: var(--bg-outer);
+            --berater-ink: #ffffff;
+            --berater-ink-2: rgba(255, 255, 255, 0.72);
+            --berater-line: rgba(255, 255, 255, 0.14);
+            --berater-line-2: rgba(255, 255, 255, 0.32);
+            --berater-hover: rgba(255, 255, 255, 0.08);
+            --berater-bot: rgba(255, 255, 255, 0.08);
+            --berater-gast: #fbcfe8;
+            --berater-gast-ink: #011d17;
+            --berater-accent: #fbcfe8;
+            --berater-accent-ink: #011d17;
+            --berater-focus: #fbcfe8;
+            --berater-font: 'Inter', sans-serif;
+            --berater-display: 'Galada', cursive;
+            --berater-name-size: 26px;
+            --berater-radius: 24px;
+            --berater-btn-size: 0.85rem;
+            --berater-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+        }
+        .contact-btn:focus-visible, .primary-btn:focus-visible, .nav-arrow:focus-visible, .card:focus-visible { outline: 2px solid #fbcfe8; outline-offset: 3px; }
+
+        @media (max-width: 760px) {
+            html, body { overflow-x: hidden; overflow-x: clip; }
+            body { height: auto; min-height: 100vh; min-height: 100svh; overflow-y: auto; }
+            .header { position: absolute; padding: 1.25rem 5%; }   /* scrollt mit, liegt nicht über dem Titel */
+            .nav { display: none; }
+            .contact-btn { padding: 0.75rem 1.25rem; }
+            .hero { height: auto; min-height: 100svh; padding: 6.5rem 5% 7rem; }
+            .hero-content { display: flex; flex-direction: column; height: auto; gap: 2.5rem; }
+            .hero-left { padding: 0; gap: 1.5rem; }
+            .hero-right { width: 100%; padding: 0; gap: 2.5rem; align-items: center; }
+            .main-title { font-size: clamp(3.6rem, 21vw, 5rem); }
+            .side-title { font-size: clamp(2.8rem, 15vw, 5rem); white-space: normal; }
+            .award-badge { margin-top: 0.5rem; }
+            .berry { max-width: 30vw; max-height: 30vw; }
+        }
     </style>
 </head>
 
@@ -528,7 +574,7 @@
             <a href="#" class="nav-item">Eco</a>
             <a href="#" class="nav-item">Reviews</a>
         </nav>
-        <button class="contact-btn">Contact Us</button>
+        <button class="contact-btn" type="button" data-berater-open>Contact Us</button>
     </header>
 
     <main class="hero">
@@ -936,6 +982,147 @@
         }
         setInterval(createBubble, 400);
     </script>
+    <!-- Chat "Soda Assistant" (NEU 11.12.2026, Bergmann AI): Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten,
+         keine KI. Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. hello@example.com durch die echte
+         Adresse ersetzen. "sorte" wechselt die Dose wie ein Klick auf die Karte (classic oder blue), auch per Link ?flavor=blue -->
+    <script type="application/json" id="berater-daten">
+{
+  "name": "Soda Assistant",
+  "knopf": "Ask a question",
+  "eigener_knopf": true,
+  "untertitel": "Automated assistant · not AI",
+  "untertitel_ki": "AI assistant",
+  "begruessung": "Hi. I'm the automated assistant of this page, not an AI. I can show you both flavors and answer with what this page says. Anything else I'll help you send to the Soda team.",
+  "begruessung_ki": "Hi. I'm an AI assistant. I can show you both flavors and answer your questions. Anything I'm not sure about I'll help you send to the Soda team.",
+  "hinweis": "Answers only from this page. What you type stays in your browser.",
+  "hinweis_ki": "Your questions are sent to an AI service to be answered.",
+  "ki_fehler": "The AI isn't reachable right now. Here is what this page says:",
+  "platzhalter": "Your question …",
+  "texte": {
+    "schliessen": "Close chat",
+    "vorschlaege": "Suggestions",
+    "frage_label": "Your question",
+    "senden": "Send question",
+    "gast": "You",
+    "tippt": "typing …",
+    "datenschutz": "Privacy"
+  },
+  "endpoint": "",
+  "start": ["sorten", "preis", "zucker", "kaufen"],
+  "themen": {
+    "sorten": {
+      "frage": "Which flavors are there?",
+      "stichworte": ["flavor", "flavour", "taste", "kinds", "varieties", "options", "choose"],
+      "antwort": "There are two: Diet Classic and Zero Lime, both listed at $2.99. Which one should I show you?",
+      "weiter": ["classic", "lime", "zucker"]
+    },
+    "classic": {
+      "frage": "Show Diet Classic",
+      "stichworte": ["classic", "diet classic", "green", "original"],
+      "ereignis": "sorte",
+      "wert": "classic",
+      "antwort": "Here is Diet Classic, listed at $2.99. I've switched the can for you.",
+      "weiter": ["lime", "zucker", "kaufen"]
+    },
+    "lime": {
+      "frage": "Show Zero Lime",
+      "stichworte": ["lime", "zero lime", "blue"],
+      "ereignis": "sorte",
+      "wert": "blue",
+      "antwort": "Here is Zero Lime, listed at $2.99. I've switched the can for you.",
+      "weiter": ["classic", "zucker", "kaufen"]
+    },
+    "preis": {
+      "frage": "What does it cost?",
+      "stichworte": ["price", "cost", "how much", "dollar", "expensive", "cheap"],
+      "antwort": "Both flavors, Diet Classic and Zero Lime, are listed at $2.99.",
+      "weiter": ["kaufen", "sorten"]
+    },
+    "zucker": {
+      "frage": "Is there sugar in it?",
+      "stichworte": ["sugar", "sweet", "calorie", "kcal", "diet", "zero", "healthy", "keto"],
+      "antwort": "Zero sugar is the idea behind Pure Zero. Calories and sweeteners aren't listed on this page yet. I can help you ask the Soda team.",
+      "aktionen": [{"text": "Email the Soda team", "link": "mailto:hello@example.com?subject=Question%20from%20the%20website&body={frage}"}],
+      "weiter": ["zutaten", "sorten"]
+    },
+    "zutaten": {
+      "frage": "What's in it?",
+      "stichworte": ["ingredient", "contain", "caffeine", "vegan", "allerg", "gluten", "sweetener", "aspartame", "nutrition", "what s in"],
+      "antwort": "The ingredient list isn't on this page yet. I can help you ask the Soda team.",
+      "aktionen": [{"text": "Email the Soda team", "link": "mailto:hello@example.com?subject=Question%20from%20the%20website&body={frage}"}],
+      "weiter": ["zucker", "sorten"]
+    },
+    "kaufen": {
+      "frage": "Where can I buy it?",
+      "stichworte": ["buy", "shop", "order", "store", "stock", "deliver", "shipping", "get it"],
+      "antwort": "The shop isn't linked on this page yet. Ask the Soda team and they'll tell you where to get it.",
+      "aktionen": [{"text": "Email the Soda team", "link": "mailto:hello@example.com?subject=Where%20can%20I%20buy%20Soda%3F&body={frage}"}],
+      "weiter": ["preis", "sorten"]
+    },
+    "kontakt": {
+      "frage": "Contact the team",
+      "stichworte": ["contact", "email", "mail", "talk", "human", "person", "phone", "support", "team"],
+      "antwort": "Write to the Soda team by email.",
+      "aktionen": [{"text": "Email the Soda team", "link": "mailto:hello@example.com?subject=Question%20from%20the%20website"}],
+      "weiter": ["sorten", "kaufen"]
+    },
+    "daten": {
+      "frage": "What happens to my data?",
+      "stichworte": ["data", "privacy", "stored", "store my", "gdpr", "cookies"],
+      "antwort": "This assistant stores nothing. What you type stays in your browser. If you email the team, your own email program sends the message."
+    },
+    "ki": {
+      "frage": "Are you an AI?",
+      "stichworte": ["ai", "bot", "robot", "chatgpt", "artificial", "real person"],
+      "antwort": "No. I'm an automated assistant with fixed answers from this page, not an AI. If I can't answer, I'll help you email the Soda team.",
+      "antwort_ki": "Yes, I'm an AI assistant. If I'm not sure about something, I'll help you email the Soda team.",
+      "weiter": ["sorten", "kontakt"]
+    },
+    "hallo": {
+      "frage": "Hello",
+      "stichworte": ["hello", "hi", "hey", "good morning", "good evening"],
+      "antwort": "Hi. How can I help?"
+    },
+    "danke": {
+      "frage": "Thanks",
+      "stichworte": ["thanks", "thank you", "great", "cool", "perfect"],
+      "antwort": "You're welcome. Ask anytime."
+    }
+  },
+  "unbekannt": {
+    "antwort": "That isn't on this page. I can put your question into an email to the Soda team.",
+    "aktionen": [{"text": "Email my question", "link": "mailto:hello@example.com?subject=Question%20from%20the%20website&body={frage}"}],
+    "weiter": ["sorten", "preis", "kontakt"]
+  }
+}
+    </script>
+    <script>
+        (function () {
+            function zeige(sorte) {
+                var karte = document.querySelector('.card[data-flavor="' + sorte + '"]');
+                if (karte && !karte.classList.contains('active')) karte.click();
+            }
+            document.addEventListener('berater:aktion', function (e) {
+                if (e.detail && e.detail.name === 'sorte') zeige(e.detail.wert);
+            });
+            var m = /[?&]flavor=(classic|blue)\b/.exec(location.search);
+            // Per Link erst wechseln, wenn die Dosen-Texturen geladen sind (sonst bleibt die Dose grün)
+            if (m) {
+                var start = Date.now();
+                (function warte() {
+                    var bereit = typeof blueTexture !== 'undefined' && blueTexture && typeof greenTexture !== 'undefined' && greenTexture;
+                    if (bereit || Date.now() - start > 10000) zeige(m[1]); else setTimeout(warte, 200);
+                })();
+            }
+            // Karten sind mit der Tastatur erreichbar
+            document.querySelectorAll('.card[data-flavor]').forEach(function (k) {
+                k.setAttribute('role', 'button');
+                k.tabIndex = 0;
+                k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); k.click(); } });
+            });
+        })();
+    </script>
+    <script src="assets/js/berater.js" defer></script>
 </body>
 
 </html>
