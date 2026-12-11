@@ -245,6 +245,87 @@
         ],
         "createdAt": "2026-12-10T19:44:40.255Z",
         "reason": "Agent: Inter ist in der Nachbau-Vorgabe des Nutzers für vorlagen/soda als Fließtextschrift festgelegt (10.12.2026)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.307Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (mint gradient on 'Harder' and stat values)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.318Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (mint button glow, live dot)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:02:53.329Z",
+        "reason": "user request: exact single-file recreation brief for the Ascend demo specifies this (Google Fonts Inter 400-900)"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.334Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (46x46 .card-icon above each h3 is specified)"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.348Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (own :root palette, not the site DESIGN.md)"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.363Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (radii 6/12/18/26/999 specified)"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.378Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (type sizes specified)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.395Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (Inter 400-900 specified)"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "vorlagen/ascend/index.html"
+        ],
+        "createdAt": "2026-12-10T20:14:07.410Z",
+        "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (card title 'Enterprise-grade' is verbatim copy)"
       }
     ]
   },
