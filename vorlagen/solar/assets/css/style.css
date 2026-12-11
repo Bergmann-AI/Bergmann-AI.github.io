@@ -186,13 +186,9 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .start__bild { position: absolute; inset: 0; z-index: -1; }
 .start__bild picture { display: contents; }
 .start__bild img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 62%; }
-.start__bild::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    linear-gradient(to right, color-mix(in oklab, var(--nacht) 94%, transparent) 0%, color-mix(in oklab, var(--nacht) 80%, transparent) 30%, color-mix(in oklab, var(--nacht) 28%, transparent) 54%, transparent 70%),
-    linear-gradient(to top, color-mix(in oklab, var(--nacht) 92%, transparent) 0%, color-mix(in oklab, var(--nacht) 45%, transparent) 20%, transparent 36%),
-    linear-gradient(to bottom, color-mix(in oklab, var(--nacht) 60%, transparent) 0%, transparent 18%);
-}
+/* Das Foto bleibt unverändert (Wunsch des Inhabers 11.12.2026): kein Farbschleier. Lesbar über einen neutralen Schatten an der Schrift. */
+.start__text, .start__vorteile { text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 18px rgb(0 0 0 / 0.5); }
+.start__cta { text-shadow: none; }
 .start__in { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: var(--wrap); margin: 0 auto; }
 .start__text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: 660px; padding: clamp(32px, 6vh, 72px) 0; }
 .start__kicker { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hell-d); }
@@ -217,22 +213,21 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
   .start__vorteile p span { font-size: 14px; }
 }
 @media (max-width: 699px) {
-  /* Handy: Schrift oben auf Nachtblau, das Haus füllt die untere Hälfte, die Vorteile liegen unten darauf */
+  /* Handy: Schrift oben, darunter das Foto ohne Schleier, darunter die Vorteile */
   .start { max-height: none; padding-top: calc(var(--nav-h) + 20px); padding-bottom: 0; }
-  .start__bild { top: auto; height: 64%; }
-  .start__bild img { object-position: 74% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%); }
-  .start__bild::after { background: linear-gradient(to top, color-mix(in oklab, var(--nacht) 94%, transparent) 0%, color-mix(in oklab, var(--nacht) 55%, transparent) 30%, transparent 55%); }
+  .start { display: flex; }
+  .start__in { display: contents; }
+  .start__text { order: 1; text-shadow: none; }
+  .start__bild { position: relative; inset: auto; z-index: 0; order: 2; margin: 0 calc(-1 * var(--pad)); height: auto; }
+  .start__bild img { height: auto; aspect-ratio: 4 / 3; object-position: 70% 55%; }
+  .start__vorteile { order: 3; }
   .start__text { flex: none; justify-content: flex-start; padding: 0 0 24px; }
   .start__kicker { font-size: 11px; letter-spacing: 0.16em; }
   .start__titel { margin-top: 14px; font-size: clamp(40px, 11.5vw, 52px); }
   .start__sub { margin-top: 16px; font-size: 17px; }
   .start__cta { margin-top: 24px; }
   .start__in { justify-content: space-between; }
-  /* dunkler Streifen hinter den Vorteilen: lesbar auch über der hellen Hauswand; unten 72px frei für den runden Chat-Knopf */
-  .start__vorteile {
-    margin: auto calc(-1 * var(--pad)) 0; padding: 36px var(--pad) 92px;
-    background: linear-gradient(to bottom, transparent 0, color-mix(in oklab, var(--nacht) 82%, transparent) 36px, color-mix(in oklab, var(--nacht) 96%, transparent) 100%);
-  }
+  .start__vorteile { margin: 0; padding: 24px 0 92px; text-shadow: none; }   /* unten 72px frei für den runden Chat-Knopf */
   .start__vorteile li { padding: 2px 10px; gap: 8px; }
   .start__vorteile .icon { width: 26px; height: 26px; }
   .start__vorteile strong { font-size: 15px; }
