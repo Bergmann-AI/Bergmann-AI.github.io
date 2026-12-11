@@ -21,6 +21,17 @@ Eine einzige Datei `index.html`: reines HTML, CSS und JavaScript, kein Build-Sch
 
 Alle Zeiten, Federwerte und Abstände stehen als feste Werte in der Datei (Abschnitt `<script type="module">`).
 
+## Handy-Fassung (unter 640 px)
+
+Am Desktop bleibt alles wie vorgegeben. Auf dem Handy:
+
+- **Hero:** Titel auf zwei Zeilen („Own The“ / „Court“) über die ganze Breite, Fotoausschnitt so, dass der Spieler rechts neben dem Slogan steht.
+- **Trainer-Abschnitt:** große Wörter einzeln untereinander, abwechselnd links und rechts; Trainer-Karte lässt sich zur Seite wischen.
+- **Plätze und Stimmen:** als Wischreihe, die nächste Karte schaut am Rand hervor.
+- **Buchen-Knopf:** schwebt unten in Daumenhöhe, sobald der Hero vorbei ist; verschwindet an der Fußzeile und unter Menü oder Buchungs-Fenster.
+- **Fußzeile:** Linkspalten nebeneinander statt untereinander.
+- **Lesbarkeit und Bedienung:** kleine Beschriftungen mindestens 11 px, Punkte-Knöpfe mindestens 24 px, Abstand zu Notch und Home-Balken beim iPhone.
+
 ## Kleine Abweichungen von der Vorgabe (bewusst)
 
 - **Titel „Own The Court“:** Grundgröße 12,5vw wie vorgegeben. Mit der Schrift Onest wäre er aber breiter als der Hero (das T fiel ab). Er wird deshalb nur so weit verkleinert, dass er genau passt.
