@@ -34,3 +34,13 @@ Die ersten drei Blöcke liegen gestapelt: Der nächste schiebt sich über den vo
 - Der mitgelieferte Code (Szene, Geräte-Stufen, Kartendaten, Rundenanimation, Punkte-Effekt, Maße) steht wörtlich in der Datei, nur ohne TypeScript-Typen.
 - Drei kleine Ergänzungen gegenüber der Vorlage: Ladefehler der Szene melden die Adresse, bei „Bewegung reduzieren“ stehen alle Einblendungen sofort, und die Kopfzeile trägt `noindex`.
 - Der Prüfer meldet viele Layout-Berechnungen beim Scrollen. Das kommt von der Parallaxe über `top`, die die Vorlage ausdrücklich verlangt.
+
+## Handy
+
+Die Handy-Ansicht folgt der Vorlage (unter 640 px: Startbild untereinander, Zeitleiste als Spalte, Kalender mit drei Karten, Menü als Liste). Geprüft in 360, 375, 390 und 412 px Breite hochkant und 844 × 390 quer: nichts ragt seitlich heraus, keine Fehler in der Konsole.
+
+Ergänzt gegenüber der Vorlage:
+
+- Menü-Knopf und Social-Links haben eine Tippfläche von mindestens 24 × 24 px (WCAG 2.2), sichtbar ändert sich nichts.
+- Die Social-Links im Fußbereich haben am Handy Abstand zueinander (vorher stand dort „INSTXYOUTUBE“).
+- Handy quer (Bildschirm unter 500 px hoch): „The season so far“ passt auf einen Bildschirm, und „From the paddock“ ist mindestens so hoch, dass Zahlen und Text sich nicht überlappen.
