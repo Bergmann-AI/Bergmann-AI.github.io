@@ -326,6 +326,42 @@
         ],
         "createdAt": "2026-12-10T20:14:07.410Z",
         "reason": "user request: exact recreation brief for the Ascend demo, which brings its own tokens and components (card title 'Enterprise-grade' is verbatim copy)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "onest",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:06:00.810Z",
+        "reason": "User's recreation brief for the Baseline template prescribes Google Font Onest"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:06:00.842Z",
+        "reason": "User's recreation brief fixes caption sizes 0.6-0.7rem (collection card, membership caption, court captions, percent badge)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:06:00.862Z",
+        "reason": "User's recreation brief prescribes navy@20% shadow on the hero glass cards and a navy modal shadow"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "vorlagen/baseline/index.html"
+        ],
+        "createdAt": "2026-12-10T20:16:03.184Z",
+        "reason": "User's recreation brief fixes 0.6-0.7rem label sizes (collection card, membership caption, coach and court captions, percent badge); open question to user whether to enforce an 11px floor"
       }
     ]
   },
