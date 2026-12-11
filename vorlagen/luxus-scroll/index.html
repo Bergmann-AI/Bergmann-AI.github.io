@@ -13,6 +13,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" imagesrcset="assets/img/fenster-foto-736.webp 736w, assets/img/fenster-foto-1472.webp 1472w, assets/img/fenster-foto-2208.webp 2208w, assets/img/fenster-foto-2944.webp 2944w" imagesizes="(max-width: 760px) 130vw, 270vh" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungs-Status setzen, damit nichts springt. */
     document.documentElement.classList.add('js');
@@ -430,18 +431,164 @@
 
 <button class="motion-btn" type="button" data-pause aria-pressed="false" aria-label="Bewegung anhalten"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-play" d="M5 3.5v9l7-4.5z"/></svg></button>
 
-<!-- Anruf-Knopf und Chat gibt es nur in der Handy-Ansicht (?handy=1, Seite /websites/, Wunsch des Inhabers 25.11.2026).
+<!-- Anruf-Knopf gibt es nur in der Handy-Ansicht (?handy=1, Seite /websites/, Wunsch des Inhabers 25.11.2026).
      Ohne ?handy=1 ist die Leiste unsichtbar (display: contents) und alles bleibt wie im Original.
+     Den Chat-Knopf gibt es seit 11.12.2026 in jeder Ansicht: Er öffnet den Berater (Antworten im Block berater-daten unten).
      Für einen Kunden: die echte Nummer in href="tel:..." eintragen. -->
 <div class="float-bar">
   <a class="call-btn" href="tel:000000" aria-label="Anrufen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
   <a class="float-cta" href="#anfrage"><span>Flug planen</span><span class="float-cta__box"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span></a>
 </div>
-<button class="chat-btn" type="button" aria-label="Chat öffnen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
+<button class="chat-btn" type="button" aria-label="Chat öffnen" data-berater-open><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
+
+<!-- Berater (Chat): Was er sagt, steht nur hier. Jedes Thema: frage (Knopf im Chat), stichworte (Wortanfänge, klein,
+     ohne Umlaute: ae, oe, ue, ss), antwort, optional aktionen und weiter (nächste Knöpfe). Nur Angaben, die auf der Seite
+     stehen oder vom Kunden kommen. "endpoint" leer = ohne KI. Mit Adresse eines n8n-Webhooks oder Cloudflare Workers = KI
+     (siehe README, Abschnitt Berater). -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Concierge",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich antworte mit den Angaben von dieser Seite. Was hier nicht steht, gebe ich an das Team weiter.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent und beantworte Fragen zu Flug, Kabine und Anfrage. Was ich nicht sicher weiß, gebe ich an das Team weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#pl-text",
+  "start": ["planen", "anlass", "kosten", "mensch"],
+  "themen": {
+    "planen": {
+      "frage": "Flug planen",
+      "stichworte": ["plan", "buch", "anfrag", "reservier", "charter", "mieten"],
+      "antwort": "Im Flugplaner unten tragen Sie Start, Ziel, Datum und Gäste ein. Die Bordkarte daneben füllt sich dabei mit.\nMit „Anfrage senden“ geht alles an das Team, und Sie bekommen einen Vorschlag für Ihre Reise.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["anlass", "gaeste", "zeit", "kosten"]
+    },
+    "anlass": {
+      "frage": "Passend zu meiner Reise",
+      "stichworte": ["anlass", "wofuer", "einstellen", "passend"],
+      "antwort": "Wofür reisen Sie? Danach richtet sich, was Ihnen die Seite zuerst zeigt, und der Flugplaner wird vorbereitet.",
+      "weiter": ["geschaeft", "urlaub", "familie", "feier"]
+    },
+    "geschaeft": {
+      "frage": "Geschäftlich",
+      "stichworte": ["geschaeft", "meeting", "business", "kunde", "arbeit", "dienstreise"],
+      "ereignis": "anlass",
+      "wert": "geschaeft",
+      "antwort": "Für Geschäftsreisen: Sie bestimmen, wann es losgeht. Der Flug richtet sich nach Ihrem Kalender, nicht umgekehrt.\nDie Seite zeigt Ihnen das jetzt zuerst, und der Flugplaner ist vorbereitet.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["zeit", "kosten", "mensch"]
+    },
+    "urlaub": {
+      "frage": "Urlaub",
+      "stichworte": ["urlaub", "ferien", "erholung", "entspann"],
+      "ereignis": "anlass",
+      "wert": "urlaub",
+      "antwort": "Für den Urlaub: Steigen Sie in Ruhe ein und kommen Sie entspannt an. Dazwischen liegt Zeit, die ganz Ihnen gehört.\nDie Seite zeigt Ihnen das jetzt zuerst, und der Flugplaner ist vorbereitet.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["ziele", "kosten", "mensch"]
+    },
+    "familie": {
+      "frage": "Mit Familie oder Freunden",
+      "stichworte": ["familie", "freunde", "gruppe", "zusammen", "gemeinsam"],
+      "ereignis": "anlass",
+      "wert": "familie",
+      "antwort": "Gut, Sie reisen gemeinsam. Die private Kabine lässt Raum für gute Gespräche. Platz ist für bis zu 12 Gäste.\nDie Seite zeigt Ihnen das jetzt zuerst, und der Flugplaner ist vorbereitet.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["gaeste", "kosten", "mensch"]
+    },
+    "feier": {
+      "frage": "Ein besonderer Anlass",
+      "stichworte": ["feier", "geburtstag", "hochzeit", "jubilaeum", "ueberraschung", "besonder"],
+      "ereignis": "anlass",
+      "wert": "feier",
+      "antwort": "Gut, ein besonderer Anlass. Vom Leder der Sitze bis zum Licht in der Kabine ist alles darauf ausgelegt, dass Sie sich wohlfühlen.\nDie Seite zeigt Ihnen das jetzt zuerst, und der Flugplaner ist vorbereitet. Was Sie feiern, können Sie dort im Nachrichtenfeld erzählen.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["gaeste", "kosten", "mensch"]
+    },
+    "gaeste": {
+      "frage": "Wie viele Gäste passen an Bord?",
+      "stichworte": ["gaest", "gast", "personen", "leute", "plaetze", "platz", "wie viele", "passagier"],
+      "antwort": "Die Kabine hat Platz für bis zu 12 Gäste. Im Flugplaner sehen Sie am Kabinenplan, wie viele Sessel Ihre Gruppe belegt.",
+      "aktionen": [{"text": "Gäste eintragen", "springen": "#anfrage", "fokus": "#pl-gaeste"}],
+      "weiter": ["kabine", "kosten", "planen"]
+    },
+    "kosten": {
+      "frage": "Was kostet ein Flug?",
+      "stichworte": ["kost", "preis", "teuer", "euro", "budget", "bezahl", "guenstig", "rechnung"],
+      "antwort": "Preise stehen nicht auf dieser Seite, und raten möchte ich nicht.\nSchicken Sie Ihre Anfrage mit Strecke, Datum und Gästen. Das Team meldet sich dann mit einem Vorschlag.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["planen", "mensch"]
+    },
+    "ziele": {
+      "frage": "Wohin kann ich fliegen?",
+      "stichworte": ["wohin", "ziel", "route", "strecke", "land", "laender", "stadt", "staedte", "destination", "tokio", "paris", "new york", "dubai", "kapstadt", "sydney", "reykjavik", "singapur"],
+      "antwort": "Die Route richtet sich nach Ihnen. Als Beispiele zeigt die Seite Tokio, Paris, New York, Dubai, Kapstadt, Sydney, Reykjavík und Singapur.\nTragen Sie Start und Ziel einfach im Flugplaner ein.",
+      "aktionen": [{"text": "Start und Ziel eintragen", "springen": "#anfrage", "fokus": "#pl-von"}],
+      "weiter": ["zeit", "kosten", "mensch"]
+    },
+    "zeit": {
+      "frage": "Wann kann es losgehen?",
+      "stichworte": ["wann", "datum", "zeitplan", "abflug", "rueckflug", "uhrzeit", "tag"],
+      "antwort": "Sie bestimmen, wann es losgeht. Der Flug richtet sich nach Ihrem Kalender, nicht umgekehrt.\nWählen Sie im Flugplaner Ihr Datum, den Rest klärt das Team mit Ihnen.",
+      "aktionen": [{"text": "Datum wählen", "springen": "#anfrage", "fokus": "#pl-ab"}],
+      "weiter": ["ziele", "kosten", "mensch"]
+    },
+    "kabine": {
+      "frage": "Wie ist es an Bord?",
+      "stichworte": ["kabine", "leder", "licht", "komfort", "ausstattung", "sessel", "langstrecke", "wie ist es"],
+      "antwort": "Eine private Kabine mit Raum zum Nachdenken, für gute Gespräche oder einfach, um die Reise zu genießen. Das Flugzeug ist für die Langstrecke ausgelegt.\nVom Leder der Sitze bis zum Licht ist alles darauf ausgelegt, dass Sie sich vom ersten Moment an wohlfühlen.",
+      "aktionen": [{"text": "„Leben an Bord“ ansehen", "springen": "#an-bord"}, {"text": "Das Flugzeug ansehen", "springen": "#flugzeug"}],
+      "weiter": ["gaeste", "planen", "mensch"]
+    },
+    "mensch": {
+      "frage": "Mit einem Menschen sprechen",
+      "stichworte": ["mensch", "mitarbeiter", "team", "anruf", "telefon", "sprechen", "kontakt", "mail", "persoenlich", "berater", "beratung"],
+      "antwort": "Gern. Schreiben Sie dem Team über den Flugplaner oder direkt per E-Mail. Dann antwortet Ihnen ein Mensch.",
+      "aktionen": [{"text": "Zum Flugplaner", "springen": "#anfrage", "fokus": "#pl-von"}, {"text": "E-Mail schreiben", "link": "mailto:anfrage@example.com?subject=Frage%20zum%20Privatflug"}],
+      "weiter": ["planen", "kosten"]
+    },
+    "daten": {
+      "frage": "Was passiert mit meinen Angaben?",
+      "stichworte": ["daten", "datenschutz", "speicher", "gespeichert", "dsgvo", "cookie", "tracking"],
+      "antwort": "Dieser Assistent läuft nur in Ihrem Browser. Was Sie hier tippen, wird weder gesendet noch gespeichert.\nErst wenn Sie eine Anfrage abschicken, gehen Ihre Angaben an das Team.",
+      "antwort_ki": "Ihre Fragen in diesem Chat gehen zur Beantwortung an einen KI-Dienst. Was mit Ihren Angaben geschieht, steht in der Datenschutzerklärung.",
+      "aktionen": [{"text": "Datenschutzerklärung", "link": "datenschutz.html"}],
+      "weiter": ["planen", "mensch"]
+    },
+    "ki": {
+      "frage": "Sind Sie eine KI?",
+      "stichworte": ["ki", "kuenstlich", "bot", "chatbot", "roboter", "chatgpt", "automatisch", "echter mensch"],
+      "antwort": "Nein. Ich bin ein automatischer Assistent ohne KI. Ich erkenne Stichworte und antworte nur mit dem, was auf dieser Seite steht.\nWas ich nicht weiß, gebe ich an das Team weiter.",
+      "antwort_ki": "Ja, ich bin eine KI. Ich antworte mit den Angaben dieser Seite. Was ich nicht sicher weiß, gebe ich an das Team weiter.",
+      "weiter": ["mensch", "planen"]
+    },
+    "hallo": {
+      "frage": "Hallo",
+      "stichworte": ["hallo", "guten tag", "guten abend", "guten morgen", "moin", "hi", "servus", "hey"],
+      "antwort": "Guten Tag. Wobei kann ich helfen?"
+    },
+    "danke": {
+      "frage": "Danke",
+      "stichworte": ["danke", "dankeschoen", "vielen dank", "super", "toll"],
+      "antwort": "Gern. Wenn noch etwas offen ist, fragen Sie einfach."
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dazu steht nichts auf dieser Seite, und raten möchte ich nicht.\nSoll ich Ihre Frage in die Anfrage übernehmen? Dann antwortet Ihnen das Team persönlich.",
+    "aktionen": [{"text": "Frage in die Anfrage übernehmen", "frage": true, "springen": "#anfrage", "fokus": "#pl-text"}],
+    "weiter": ["planen", "mensch"]
+  }
+}
+</script>
 
 <script src="assets/js/fenster.js" defer></script>
 <script src="assets/js/globe.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/planer.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
 </body>
 </html>

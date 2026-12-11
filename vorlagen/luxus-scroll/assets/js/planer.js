@@ -236,6 +236,12 @@
     new IntersectionObserver(function (es) { root.classList.toggle('is-planning', es[0].isIntersecting); }, { rootMargin: '0px 0px -15% 0px' }).observe(form);
   }
 
+  /* ---------- Berater (Chat) kann den Anlass setzen, NEU 11.12.2026 ---------- */
+  document.addEventListener('berater:aktion', function (e) {
+    var d = e.detail || {};
+    if (d.name === 'anlass') applyAnlass(d.wert, 'berater');
+  });
+
   /* ---------- Start: Anlass aus dem Link oder aus diesem Tab ---------- */
   setGaeste(gIn.value);
   var fromUrl = (/[?&]anlass=([a-z]+)/.exec(location.search) || [])[1];

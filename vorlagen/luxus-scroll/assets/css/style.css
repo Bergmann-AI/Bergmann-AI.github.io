@@ -37,6 +37,27 @@
   --head-h: 84px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --ease-io: cubic-bezier(.65, 0, .25, 1);
+
+  /* Berater (Chat), assets/css/berater.css */
+  --berater-x: max(12px, calc(var(--pad) / 2 - 23px));
+  --berater-y: 22px;
+  --berater-top: 76px;
+  --berater-bg: var(--dark-2);
+  --berater-ink: var(--paper);
+  --berater-ink-2: #a9a298;
+  --berater-line: rgba(243, 238, 230, .13);
+  --berater-line-2: rgba(243, 238, 230, .28);
+  --berater-hover: rgba(243, 238, 230, .07);
+  --berater-bot: rgba(243, 238, 230, .07);
+  --berater-gast: var(--cream);
+  --berater-gast-ink: var(--ink);
+  --berater-accent: var(--cta);
+  --berater-accent-ink: #1d160e;
+  --berater-focus: var(--gold);
+  --berater-font: var(--sans);
+  --berater-display: var(--serif);
+  --berater-name-size: 23px;
+  --berater-radius: 6px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -586,7 +607,22 @@ html:not(.rm) .w { display: inline-block; will-change: opacity; }
    Schrift und Knöpfe fürs Handy (Lesetext 16px, Beschriftungen ab 12px, Tippflächen ab 44px), ein Anruf-Knopf
    neben "Flug planen" und unten rechts der Chat. Die Schriftarten bleiben. Ohne ?handy=1 bleibt alles wie im Original. */
 .float-bar { display: contents; }
-.call-btn, .chat-btn { display: none; }
+.call-btn { display: none; }
+/* Chat-Knopf: öffnet den Berater (assets/js/berater.js, assets/css/berater.css). Seit 11.12.2026 in jeder Ansicht,
+   vorher nur in der Handy-Ansicht. */
+.chat-btn {
+  position: fixed; right: var(--berater-x); bottom: var(--berater-y); z-index: 45;
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--cta); color: #1d160e; box-shadow: 0 10px 30px -12px rgba(0,0,0,.45);
+  transition: background-color .3s var(--ease-out), transform .2s var(--ease-out);
+}
+.chat-btn .ico { width: 20px; height: 20px; stroke-width: 1.6; }
+.chat-btn:hover { background: #c3a26b; }
+.chat-btn:active { transform: scale(.96); }
+.chat-btn[aria-expanded="true"] { background: var(--cta-box); }
+.js .chat-btn { opacity: 0; }
+.is-ready .chat-btn { opacity: 1; transition: opacity 1.2s var(--ease-out) 1.4s, background-color .3s var(--ease-out), transform .2s var(--ease-out); }
+.rm .chat-btn { transition: none !important; }
 .is-handy body { font-size: 16px; }
 .is-handy .head-cta { min-height: 44px; font-size: 15px; }
 .is-handy .site-head .brand { display: inline-flex; align-items: center; min-height: 44px; }
@@ -612,24 +648,24 @@ html:not(.rm) .w { display: inline-block; will-change: opacity; }
 .is-handy .brand--small { font-size: 13px; }
 .is-handy .site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 .is-handy .motion-btn { width: 44px; height: 44px; bottom: 22px; }
+.is-handy { --berater-x: 16px; }
 .is-handy .float-bar { position: fixed; left: 50%; bottom: 22px; z-index: 45; display: flex; align-items: center; gap: 8px; width: max-content; transform: translateX(-50%); }
 .is-handy .float-cta { position: static; padding: 7px 7px 7px 20px; font-size: 15px; transform: none; }
 .is-handy .float-cta:active { transform: scale(.97); }
 .is-handy .float-cta__box { width: 32px; height: 32px; }
-.is-handy .call-btn, .is-handy .chat-btn {
+.is-handy .call-btn {
   display: grid; place-items: center; width: 46px; height: 46px;
   background: var(--cta); color: #1d160e; box-shadow: 0 10px 30px -12px rgba(0,0,0,.45);
   transition: background-color .3s var(--ease-out), transform .2s var(--ease-out);
 }
 .is-handy .call-btn { border-radius: 3px; }
-.is-handy .chat-btn { position: fixed; right: 16px; bottom: 22px; z-index: 45; border-radius: 50%; }
-.is-handy .call-btn .ico, .is-handy .chat-btn .ico { width: 20px; height: 20px; stroke-width: 1.6; }
-.is-handy .call-btn:hover, .is-handy .chat-btn:hover { background: #c3a26b; }
-.is-handy .call-btn:active, .is-handy .chat-btn:active { transform: scale(.96); }
+.is-handy .call-btn .ico { width: 20px; height: 20px; stroke-width: 1.6; }
+.is-handy .call-btn:hover { background: #c3a26b; }
+.is-handy .call-btn:active { transform: scale(.96); }
 /* erscheinen zusammen mit dem schwebenden Button */
-.js.is-handy .call-btn, .js.is-handy .chat-btn { opacity: 0; }
-.is-ready.is-handy .call-btn, .is-ready.is-handy .chat-btn { opacity: 1; transition: opacity 1.2s var(--ease-out) 1.4s, background-color .3s var(--ease-out), transform .2s var(--ease-out); }
-.rm.is-handy .call-btn, .rm.is-handy .chat-btn { transition: none !important; }
+.js.is-handy .call-btn { opacity: 0; }
+.is-ready.is-handy .call-btn { opacity: 1; transition: opacity 1.2s var(--ease-out) 1.4s, background-color .3s var(--ease-out), transform .2s var(--ease-out); }
+.rm.is-handy .call-btn { transition: none !important; }
 
 /* ==========================================================================
    8  NEU (10.12.2026): Anpassung an den Reiseanlass und Flugplaner (assets/js/planer.js)

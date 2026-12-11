@@ -12,6 +12,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
   <script>
     /* Vor dem ersten Zeichnen: JS-, Bewegungs- und 3D-Status setzen, damit nichts springt. */
     (function () {
@@ -115,44 +116,58 @@
         <p class="kicker kicker--center">Die Kollektion</p>
         <h2 class="h2 h2--center">Sechs Düfte. Eine Handschrift.</h2>
         <p class="text text--center">Jeder Duft von Bergmann AI ist ein Eau de Parfum aus einem einzigen Akkord. Derselbe Flakon, dasselbe Siegel, sechs Charaktere.</p>
+        <!-- NEU 11.12.2026: Duftfinder. Die Wahl hebt den passenden Flakon hervor und legt ihn in der Reservierung bereit
+             (assets/js/reservieren.js). value = data-duft der Karte. Auch per Link: ?duft=noir -->
+        <fieldset class="finder" data-finder>
+          <legend class="finder__legend">Was mögen Sie?</legend>
+          <div class="wahl-reihe wahl-reihe--center">
+            <label class="wahl"><input type="radio" name="richtung" value="lumiere"><span>Frisch und hell</span></label>
+            <label class="wahl"><input type="radio" name="richtung" value="rose"><span>Blumig</span></label>
+            <label class="wahl"><input type="radio" name="richtung" value="ambre"><span>Warm und süß</span></label>
+            <label class="wahl"><input type="radio" name="richtung" value="or"><span>Golden und würzig</span></label>
+            <label class="wahl"><input type="radio" name="richtung" value="fumee"><span>Rauchig</span></label>
+            <label class="wahl"><input type="radio" name="richtung" value="noir"><span>Dunkel und ledrig</span></label>
+          </div>
+          <p class="finder__note" data-finder-note aria-live="polite">Ihre Wahl hebt den passenden Duft hervor.</p>
+        </fieldset>
       </header>
       <ul class="grid" role="list">
-        <li class="card" data-name="Or">
+        <li class="card" data-name="Or" data-duft="or">
           <div class="card__frame"><img class="card__img" src="assets/img/flakon-or-800.webp" srcset="assets/img/flakon-or-480.webp 480w, assets/img/flakon-or-800.webp 800w, assets/img/flakon-or-1200.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1200" alt="Flakon Or mit goldener Füllung" loading="lazy" decoding="async"></div>
           <h3 class="card__name">Or</h3>
           <p class="card__notes">Amber · Safran · Oud</p>
           <p class="card__price">420 €<span class="card__base">50 ml · 840 € / 100 ml</span></p>
           <button class="chip" type="button" data-add="Or"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>In den Warenkorb</button>
         </li>
-        <li class="card" data-name="Noir">
+        <li class="card" data-name="Noir" data-duft="noir">
           <div class="card__frame"><img class="card__img" src="assets/img/flakon-noir-800.webp" srcset="assets/img/flakon-noir-480.webp 480w, assets/img/flakon-noir-800.webp 800w, assets/img/flakon-noir-1200.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1200" alt="Flakon Noir mit dunkler, rauchiger Füllung" loading="lazy" decoding="async"></div>
           <h3 class="card__name">Noir</h3>
           <p class="card__notes">Oud · Leder · Tabak</p>
           <p class="card__price">460 €<span class="card__base">50 ml · 920 € / 100 ml</span></p>
           <button class="chip" type="button" data-add="Noir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>In den Warenkorb</button>
         </li>
-        <li class="card" data-name="Ambre">
+        <li class="card" data-name="Ambre" data-duft="ambre">
           <div class="card__frame"><img class="card__img" src="assets/img/flakon-ambre-800.webp" srcset="assets/img/flakon-ambre-480.webp 480w, assets/img/flakon-ambre-800.webp 800w, assets/img/flakon-ambre-1200.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1200" alt="Flakon Ambre mit bernsteinfarbener Füllung" loading="lazy" decoding="async"></div>
           <h3 class="card__name">Ambre</h3>
           <p class="card__notes">Amber · Benzoe · Vanille</p>
           <p class="card__price">440 €<span class="card__base">50 ml · 880 € / 100 ml</span></p>
           <button class="chip" type="button" data-add="Ambre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>In den Warenkorb</button>
         </li>
-        <li class="card" data-name="Rose">
+        <li class="card" data-name="Rose" data-duft="rose">
           <div class="card__frame"><img class="card__img" src="assets/img/flakon-rose-800.webp" srcset="assets/img/flakon-rose-480.webp 480w, assets/img/flakon-rose-800.webp 800w, assets/img/flakon-rose-1200.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1200" alt="Flakon Rose mit rosé-goldener Füllung" loading="lazy" decoding="async"></div>
           <h3 class="card__name">Rose</h3>
           <p class="card__notes">Safran · Rose · Moschus</p>
           <p class="card__price">440 €<span class="card__base">50 ml · 880 € / 100 ml</span></p>
           <button class="chip" type="button" data-add="Rose"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>In den Warenkorb</button>
         </li>
-        <li class="card" data-name="Fumée">
+        <li class="card" data-name="Fumée" data-duft="fumee">
           <div class="card__frame"><img class="card__img" src="assets/img/flakon-fumee-800.webp" srcset="assets/img/flakon-fumee-480.webp 480w, assets/img/flakon-fumee-800.webp 800w, assets/img/flakon-fumee-1200.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1200" alt="Flakon Fumée mit rauchgrauer Füllung" loading="lazy" decoding="async"></div>
           <h3 class="card__name">Fumée</h3>
           <p class="card__notes">Weihrauch · Birke · Rauch</p>
           <p class="card__price">480 €<span class="card__base">50 ml · 960 € / 100 ml</span></p>
           <button class="chip" type="button" data-add="Fumée"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>In den Warenkorb</button>
         </li>
-        <li class="card" data-name="Lumière">
+        <li class="card" data-name="Lumière" data-duft="lumiere">
           <div class="card__frame"><img class="card__img" src="assets/img/flakon-lumiere-800.webp" srcset="assets/img/flakon-lumiere-480.webp 480w, assets/img/flakon-lumiere-800.webp 800w, assets/img/flakon-lumiere-1200.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1200" alt="Flakon Lumière mit heller Champagner-Füllung" loading="lazy" decoding="async"></div>
           <h3 class="card__name">Lumière</h3>
           <p class="card__notes">Neroli · Iris · Moschus</p>
@@ -181,9 +196,102 @@
       <p class="price">420 €<span class="price__base">50 ml · 840 € / 100 ml · inkl. MwSt.</span></p>
       <p class="small">Gravur inklusive · Versand in der Schatulle</p>
       <div class="actions">
-        <a class="btn" href="mailto:anfrage@example.com?subject=Flakon%20reservieren">Flakon reservieren</a>
+        <a class="btn" href="#reservieren">Flakon reservieren</a>
         <a class="link" href="mailto:anfrage@example.com?subject=Beratung%20vereinbaren">Beratung vereinbaren</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 7. NEU 11.12.2026: Reservieren mit Live-Vorschau (assets/js/reservieren.js).
+       Namen, Noten, Preise und Bilder liest die Vorschau aus der Kollektion oben: dort ändern, hier nur die Namen der Auswahl.
+       Senden: per E-Mail-Programm an data-mail oder, wenn eingetragen, an einen Webhook (data-endpoint, z. B. n8n). -->
+  <section class="sec sec--reserve" id="reservieren" data-stage="reserve" aria-labelledby="res-title">
+    <div class="wrap">
+      <form class="res" data-reserve data-mail="anfrage@example.com" data-endpoint="" novalidate>
+        <div class="res__intro">
+          <p class="kicker" data-res-kicker>Reservieren</p>
+          <h2 class="h2" id="res-title">Wählen Sie Ihren Duft.</h2>
+          <p class="text">Reservieren Sie ihn hier. Sie kaufen damit noch nichts: Die Maison meldet sich bei Ihnen und füllt Ihren Flakon auf Bestellung.</p>
+        </div>
+
+        <div class="res__fields">
+          <fieldset class="res__group">
+            <legend class="res__label">Ihr Duft</legend>
+            <div class="picks">
+              <label class="pick"><input type="radio" name="duft" value="or" checked><img src="assets/img/flakon-or-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="pick__name">Or</span></label>
+              <label class="pick"><input type="radio" name="duft" value="noir"><img src="assets/img/flakon-noir-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="pick__name">Noir</span></label>
+              <label class="pick"><input type="radio" name="duft" value="ambre"><img src="assets/img/flakon-ambre-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="pick__name">Ambre</span></label>
+              <label class="pick"><input type="radio" name="duft" value="rose"><img src="assets/img/flakon-rose-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="pick__name">Rose</span></label>
+              <label class="pick"><input type="radio" name="duft" value="fumee"><img src="assets/img/flakon-fumee-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="pick__name">Fumée</span></label>
+              <label class="pick"><input type="radio" name="duft" value="lumiere"><img src="assets/img/flakon-lumiere-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="pick__name">Lumière</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="res__group">
+            <legend class="res__label">Für wen ist der Duft?</legend>
+            <div class="wahl-reihe">
+              <label class="wahl"><input type="radio" name="fuer" value="selbst" checked><span>Für mich</span></label>
+              <label class="wahl"><input type="radio" name="fuer" value="geschenk"><span>Als Geschenk</span></label>
+            </div>
+            <p class="res__hint" data-geschenk-hint hidden>Jeder Flakon kommt in einer lackierten Schatulle.</p>
+          </fieldset>
+
+          <div class="res__group res__group--row">
+            <div>
+              <span class="res__label" id="res-anzahl-l">Anzahl</span>
+              <div class="stepper" role="group" aria-labelledby="res-anzahl-l">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Einen Flakon weniger"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+                <input class="stepper__val" id="res-anzahl" name="anzahl" type="number" inputmode="numeric" min="1" max="10" value="1" aria-labelledby="res-anzahl-l">
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Einen Flakon mehr"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+              </div>
+            </div>
+            <label class="wahl wahl--check"><input type="checkbox" name="beratung" value="ja"><span>Vorher beraten werden</span></label>
+          </div>
+
+          <div class="res__pair">
+            <div class="field">
+              <label class="res__label" for="res-name">Ihr Name</label>
+              <input class="input" id="res-name" name="name" type="text" autocomplete="name" required aria-describedby="res-name-e">
+              <p class="field__err" id="res-name-e" hidden>Bitte nennen Sie Ihren Namen.</p>
+            </div>
+            <div class="field">
+              <label class="res__label" for="res-mail">E-Mail</label>
+              <input class="input" id="res-mail" name="email" type="email" autocomplete="email" required aria-describedby="res-mail-e">
+              <p class="field__err" id="res-mail-e" hidden>Bitte geben Sie eine E-Mail-Adresse an, z. B. name@beispiel.de.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="res__label" for="res-tel">Telefon (freiwillig)</label>
+            <input class="input" id="res-tel" name="telefon" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label class="res__label" for="res-text">Noch etwas, das die Maison wissen sollte? (freiwillig)</label>
+            <textarea class="input input--area" id="res-text" name="nachricht" rows="3"></textarea>
+          </div>
+        </div>
+
+        <aside class="res__preview" aria-label="Ihre Reservierung">
+          <div class="res__flakon"><img data-res-img src="assets/img/flakon-or-800.webp" srcset="assets/img/flakon-or-480.webp 480w, assets/img/flakon-or-800.webp 800w" sizes="(max-width: 760px) 34vw, 24vw" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
+          <div class="res__info">
+            <p class="res__for" data-res-for>Für Sie</p>
+            <p class="res__name" data-res-name>Or</p>
+            <p class="res__notes" data-res-notes>Amber · Safran · Oud</p>
+            <p class="res__plate"><span class="res__no" aria-hidden="true">N°</span>Ihre Nummer wird von Hand graviert</p>
+            <dl class="res__sum">
+              <div><dt>Menge</dt><dd data-res-menge>1 × 50 ml</dd></div>
+              <div><dt>Preis</dt><dd><span data-res-preis>420 €</span> <span class="res__base" data-res-base>840 € / 100 ml</span></dd></div>
+              <div class="res__total"><dt>Summe</dt><dd data-res-summe>420 €</dd></div>
+            </dl>
+            <p class="res__small">inkl. MwSt. · Gravur inklusive · Versand in der Schatulle</p>
+          </div>
+        </aside>
+
+        <div class="res__send">
+          <button class="btn res__btn" type="submit"><span data-send-label>Reservierung senden</span></button>
+          <p class="res__note" data-send-note>Ihr E-Mail-Programm öffnet sich mit allen Angaben. Gesendet wird erst, wenn Sie dort auf Senden tippen.</p>
+          <p class="res__status" data-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -236,6 +344,179 @@
 <p class="toast" role="status" aria-live="polite" data-toast></p>
 
 
+<!-- Berater (Chat): Was er sagt, steht nur hier. Jedes Thema: frage (Knopf im Chat), stichworte (Wortanfänge, klein,
+     ohne Umlaute: ae, oe, ue, ss), antwort, optional aktionen und weiter (nächste Knöpfe). Nur Angaben, die auf der Seite
+     stehen oder vom Kunden kommen. "endpoint" leer = ohne KI. Mit Adresse eines n8n-Webhooks oder Cloudflare Workers = KI
+     (siehe README, Abschnitt Chat). -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Duftberatung",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich helfe Ihnen, einen der sechs Düfte zu finden, und antworte mit den Angaben von dieser Seite. Was hier nicht steht, gebe ich an die Maison weiter.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich helfe Ihnen, einen der sechs Düfte zu finden, und beantworte Fragen zur Reservierung. Was ich nicht sicher weiß, gebe ich an die Maison weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#res-text",
+  "start": ["finden", "preise", "reservieren", "beratung"],
+  "themen": {
+    "finden": {
+      "frage": "Welcher Duft passt zu mir?",
+      "stichworte": ["welcher duft", "welches parfum", "passt zu mir", "empfehl", "finden", "aussuchen", "unterschied", "duefte"],
+      "antwort": "Was mögen Sie eher? Ich zeige Ihnen den passenden der sechs Düfte.",
+      "weiter": ["frisch", "blumig", "warm", "golden", "rauchig", "dunkel"]
+    },
+    "frisch": {
+      "frage": "Frisch und hell",
+      "stichworte": ["frisch", "hell", "lumiere", "neroli", "iris"],
+      "ereignis": "duft",
+      "wert": "lumiere",
+      "antwort": "Dann passt Lumière: Neroli, Iris und Moschus.\nDie Kollektion hebt ihn hervor, und er liegt in der Reservierung bereit.",
+      "aktionen": [{"text": "Lumière reservieren", "springen": "#reservieren", "fokus": "#res-name"}, {"text": "In der Kollektion ansehen", "springen": "#kollektion"}],
+      "weiter": ["finden", "preise", "geschenk"]
+    },
+    "blumig": {
+      "frage": "Blumig",
+      "stichworte": ["blumig", "blume", "blueten", "floral", "rose", "rosen"],
+      "ereignis": "duft",
+      "wert": "rose",
+      "antwort": "Dann passt Rose: Safran, Rose und Moschus.\nDie Kollektion hebt ihn hervor, und er liegt in der Reservierung bereit.",
+      "aktionen": [{"text": "Rose reservieren", "springen": "#reservieren", "fokus": "#res-name"}, {"text": "In der Kollektion ansehen", "springen": "#kollektion"}],
+      "weiter": ["finden", "preise", "geschenk"]
+    },
+    "warm": {
+      "frage": "Warm und süß",
+      "stichworte": ["warm", "suess", "ambre", "vanille", "benzoe"],
+      "ereignis": "duft",
+      "wert": "ambre",
+      "antwort": "Dann passt Ambre: Amber, Benzoe und Vanille.\nDie Kollektion hebt ihn hervor, und er liegt in der Reservierung bereit.",
+      "aktionen": [{"text": "Ambre reservieren", "springen": "#reservieren", "fokus": "#res-name"}, {"text": "In der Kollektion ansehen", "springen": "#kollektion"}],
+      "weiter": ["finden", "preise", "geschenk"]
+    },
+    "golden": {
+      "frage": "Golden und würzig",
+      "stichworte": ["golden", "gold", "wuerzig", "gewuerz", "or", "safran"],
+      "ereignis": "duft",
+      "wert": "or",
+      "antwort": "Dann passt Or: Amber, Safran und Oud.\nDie Kollektion hebt ihn hervor, und er liegt in der Reservierung bereit.",
+      "aktionen": [{"text": "Or reservieren", "springen": "#reservieren", "fokus": "#res-name"}, {"text": "In der Kollektion ansehen", "springen": "#kollektion"}],
+      "weiter": ["finden", "preise", "geschenk"]
+    },
+    "rauchig": {
+      "frage": "Rauchig",
+      "stichworte": ["rauch", "weihrauch", "birke", "fumee", "holzig"],
+      "ereignis": "duft",
+      "wert": "fumee",
+      "antwort": "Dann passt Fumée: Weihrauch, Birke und Rauch.\nDie Kollektion hebt ihn hervor, und er liegt in der Reservierung bereit.",
+      "aktionen": [{"text": "Fumée reservieren", "springen": "#reservieren", "fokus": "#res-name"}, {"text": "In der Kollektion ansehen", "springen": "#kollektion"}],
+      "weiter": ["finden", "preise", "geschenk"]
+    },
+    "dunkel": {
+      "frage": "Dunkel und ledrig",
+      "stichworte": ["dunkel", "leder", "ledrig", "tabak", "noir", "herb"],
+      "ereignis": "duft",
+      "wert": "noir",
+      "antwort": "Dann passt Noir: Oud, Leder und Tabak.\nDie Kollektion hebt ihn hervor, und er liegt in der Reservierung bereit.",
+      "aktionen": [{"text": "Noir reservieren", "springen": "#reservieren", "fokus": "#res-name"}, {"text": "In der Kollektion ansehen", "springen": "#kollektion"}],
+      "weiter": ["finden", "preise", "geschenk"]
+    },
+    "preise": {
+      "frage": "Was kostet ein Flakon?",
+      "stichworte": ["kost", "preis", "teuer", "euro", "guenstig", "bezahl", "ml", "milliliter", "groesse"],
+      "antwort": "Je nach Duft 420 bis 480 € für 50 ml. Die Gravur ist im Preis enthalten.\nDen Preis jedes Dufts sehen Sie in der Kollektion, die Summe in der Reservierung.",
+      "aktionen": [{"text": "Zur Kollektion", "springen": "#kollektion"}, {"text": "Zur Reservierung", "springen": "#reservieren"}],
+      "weiter": ["finden", "versand", "reservieren"]
+    },
+    "reservieren": {
+      "frage": "Flakon reservieren",
+      "stichworte": ["reservier", "bestell", "kauf", "warenkorb", "kasse"],
+      "antwort": "Unten wählen Sie Duft und Anzahl und senden die Reservierung. Sie kaufen damit noch nichts: Die Maison meldet sich bei Ihnen und füllt Ihren Flakon auf Bestellung.",
+      "aktionen": [{"text": "Zur Reservierung", "springen": "#reservieren"}],
+      "weiter": ["finden", "geschenk", "preise"]
+    },
+    "geschenk": {
+      "frage": "Als Geschenk",
+      "stichworte": ["geschenk", "verschenk", "schenk", "geburtstag", "weihnacht", "freundin", "freund", "partner", "mutter", "vater"],
+      "ereignis": "fuer",
+      "wert": "geschenk",
+      "antwort": "Gern. Jeder Flakon kommt in einer lackierten Schatulle. In der Reservierung ist „Als Geschenk“ schon gewählt.\nWenn Sie nicht wissen, welchen Duft: Sagen Sie mir, was die beschenkte Person mag.",
+      "aktionen": [{"text": "Zur Reservierung", "springen": "#reservieren"}],
+      "weiter": ["finden", "preise"]
+    },
+    "noten": {
+      "frage": "Wie ist der Akkord aufgebaut?",
+      "stichworte": ["note", "noten", "akkord", "kopfnote", "herznote", "basisnote", "riecht", "duftet", "haelt", "haltbar", "wie lange"],
+      "antwort": "In drei Akten: oben Bergamotte und Safran, im Herzen Iris und Amber, in der Basis Oud, Vanille und Tonka.\nDer Duft entwickelt sich mit Ihrer Haut und begleitet Sie bis in den Abend.",
+      "aktionen": [{"text": "Die Noten ansehen", "springen": "#noten"}],
+      "weiter": ["finden", "preise"]
+    },
+    "gravur": {
+      "frage": "Was wird graviert?",
+      "stichworte": ["gravur", "graviert", "gravier", "nummer", "nummeriert", "signiert", "name"],
+      "antwort": "Jeder Flakon trägt seine eigene Nummer, von Hand graviert. Die Gravur ist im Preis enthalten.\nOb auch ein Name oder ein Wort möglich ist, steht nicht auf dieser Seite. Das beantwortet Ihnen die Maison.",
+      "aktionen": [{"text": "Zur Gravur anfragen", "link": "mailto:anfrage@example.com?subject=Gravur%20und%20Nachf%C3%BCllen"}],
+      "weiter": ["reservieren", "versand"]
+    },
+    "versand": {
+      "frage": "Wie kommt der Flakon zu mir?",
+      "stichworte": ["versand", "liefer", "schick", "schatulle", "verpack", "post", "paket", "wann kommt"],
+      "antwort": "Jeder Flakon kommt in einer lackierten Schatulle zu Ihnen.\nLieferzeit und Versandkosten stehen nicht auf dieser Seite. Fragen Sie dazu gern die Maison.",
+      "aktionen": [{"text": "Zum Versand fragen", "link": "mailto:anfrage@example.com?subject=Versand%20und%20R%C3%BCckgabe"}],
+      "weiter": ["reservieren", "beratung"]
+    },
+    "atelier": {
+      "frage": "Kann ich das Atelier besuchen?",
+      "stichworte": ["atelier", "besuch", "vorbei", "adresse", "laden", "geschaeft", "vor ort"],
+      "antwort": "Ja, nach Vereinbarung. Die Adresse steht unten auf der Seite. Schreiben Sie der Maison, dann vereinbaren Sie einen Termin.",
+      "aktionen": [{"text": "Termin anfragen", "link": "mailto:anfrage@example.com?subject=Beratung%20vereinbaren"}],
+      "weiter": ["beratung", "finden"]
+    },
+    "beratung": {
+      "frage": "Persönlich beraten werden",
+      "stichworte": ["beratung", "beraten", "mensch", "persoenlich", "sprechen", "kontakt", "mail", "telefon", "anruf", "mitarbeiter"],
+      "antwort": "Gern. Kreuzen Sie in der Reservierung „Vorher beraten werden“ an, oder schreiben Sie der Maison direkt. Im Atelier ist ein Besuch nach Vereinbarung möglich.",
+      "aktionen": [{"text": "In der Reservierung ankreuzen", "ereignis": "beratung", "wert": true, "springen": "#reservieren"}, {"text": "E-Mail schreiben", "link": "mailto:anfrage@example.com?subject=Beratung%20vereinbaren"}],
+      "weiter": ["atelier", "finden"]
+    },
+    "daten": {
+      "frage": "Was passiert mit meinen Angaben?",
+      "stichworte": ["daten", "datenschutz", "speicher", "gespeichert", "dsgvo", "cookie", "tracking"],
+      "antwort": "Dieser Assistent läuft nur in Ihrem Browser. Was Sie hier tippen, wird weder gesendet noch gespeichert.\nErst wenn Sie eine Reservierung abschicken, gehen Ihre Angaben an die Maison.",
+      "antwort_ki": "Ihre Fragen in diesem Chat gehen zur Beantwortung an einen KI-Dienst. Was mit Ihren Angaben geschieht, steht in der Datenschutzerklärung.",
+      "aktionen": [{"text": "Datenschutzerklärung", "link": "datenschutz.html"}],
+      "weiter": ["reservieren", "beratung"]
+    },
+    "ki": {
+      "frage": "Sind Sie eine KI?",
+      "stichworte": ["ki", "kuenstlich", "bot", "chatbot", "roboter", "chatgpt", "automatisch", "echter mensch"],
+      "antwort": "Nein. Ich bin ein automatischer Assistent ohne KI. Ich erkenne Stichworte und antworte nur mit dem, was auf dieser Seite steht.\nWas ich nicht weiß, gebe ich an die Maison weiter.",
+      "antwort_ki": "Ja, ich bin eine KI. Ich antworte mit den Angaben dieser Seite. Was ich nicht sicher weiß, gebe ich an die Maison weiter.",
+      "weiter": ["beratung", "finden"]
+    },
+    "hallo": {
+      "frage": "Hallo",
+      "stichworte": ["hallo", "guten tag", "guten abend", "guten morgen", "moin", "hi", "servus", "hey"],
+      "antwort": "Guten Tag. Wobei kann ich helfen?"
+    },
+    "danke": {
+      "frage": "Danke",
+      "stichworte": ["danke", "dankeschoen", "vielen dank", "super", "toll"],
+      "antwort": "Gern. Wenn noch etwas offen ist, fragen Sie einfach."
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dazu steht nichts auf dieser Seite, und raten möchte ich nicht.\nSoll ich Ihre Frage in die Reservierung übernehmen? Dann antwortet Ihnen die Maison persönlich.",
+    "aktionen": [{"text": "Frage in die Reservierung übernehmen", "frage": true, "springen": "#reservieren", "fokus": "#res-text"}],
+    "weiter": ["finden", "beratung"]
+  }
+}
+</script>
+<script src="assets/js/reservieren.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
 <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

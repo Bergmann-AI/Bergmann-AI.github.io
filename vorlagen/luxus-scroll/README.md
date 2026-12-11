@@ -71,8 +71,28 @@ füllt sich eine Bordkarte live, und im Kabinenplan werden so viele Sessel beset
 **Kabinenplan:** `_werkzeuge/kabine_svg.py` zeichnet den Sitzplan quer und setzt ihn zwischen `KABINE START` und `KABINE ENDE`
 in `index.html` ein (die zwölf Gästesessel tragen `data-seat="1"` bis `"12"`). Nach Änderungen an `sitzplan_svg.py` einfach neu ausführen.
 
-**Noch nicht drin (kommt mit Konto beim KI-Anbieter):** ein KI-Berater, der Fragen zur Vorlage beantwortet. Dafür braucht es eine kleine
-Zwischenstelle (z. B. ein kostenloser Cloudflare Worker oder n8n), damit der Zugangsschlüssel nie im Browser steht.
+## Neu: Chat „Concierge“ (11.12.2026)
+
+Unten rechts sitzt in jeder Ansicht ein Chat-Knopf (vorher nur in der Handy-Ansicht). Er öffnet den Berater, einen kleinen
+Chat-Assistenten. Code: `assets/js/berater.js` und `assets/css/berater.css`. Beide Dateien sind in allen Vorlagen gleich, die Farben
+kommen aus den Variablen `--berater-*` im `:root` von `style.css`.
+
+- **Was er sagt, steht nur in `index.html`** im Block `<script type="application/json" id="berater-daten">`. Jedes Thema hat
+  `frage` (Knopf im Chat), `stichworte` (Wortanfänge, klein, Umlaute als ae, oe, ue, ss), `antwort` und optional `aktionen`
+  (Knöpfe: zu einem Abschnitt springen, ein Feld fokussieren, einen Link öffnen) und `weiter` (die nächsten Knöpfe).
+  Die Antworten nehmen nur Angaben, die auf der Seite stehen. Keine Preise, Zusagen oder Zeiten, die der Kunde nicht geliefert hat.
+- **Ohne KI (jetzt):** `"endpoint": ""`. Er findet die Antwort über Stichworte und sagt in der Begrüßung, dass er keine KI ist.
+  Nichts verlässt den Browser. Was er nicht weiß, beantwortet er nicht: Er bietet an, die Frage ins Nachrichtenfeld des Flugplaners
+  zu übernehmen (`frage_feld`), damit das Team antwortet.
+- **Er arbeitet mit der Seite:** Die Knöpfe Geschäftlich, Urlaub, Familie und Anlass im Chat stellen die Seite genauso ein wie
+  „Wofür reisen Sie?“ (Ereignis `berater:aktion`, in `planer.js` empfangen).
+- **Mit KI (später):** In `"endpoint"` die Adresse einer Zwischenstelle eintragen (n8n-Webhook oder Cloudflare Worker). Freie Fragen gehen
+  dann als JSON per POST dorthin: `frage`, `verlauf` (die letzten Nachrichten), `wissen` (alle Fragen und Antworten aus dem Block),
+  `seite`, `titel`. Die Zwischenstelle fragt die KI (Schlüssel nur dort, nie im Browser) und antwortet mit `{"antwort": "…"}`,
+  optional `"weitergeben": true` (dann zeigt der Chat den Knopf „Frage in die Anfrage übernehmen“). Die Begrüßung sagt dann, dass es
+  eine KI ist (Pflicht seit 2. August 2026), und unten steht ein Hinweis mit Link zum Datenschutz. In die Datenschutzerklärung
+  gehört dann der KI-Dienst. Ist die Zwischenstelle nicht erreichbar, antworten die festen Texte.
+- Öffnen per Link: `#berater` oder `?berater`. Escape schließt, der Fokus geht zurück zum Knopf.
 
 ## Handy-Ansicht für die Seite /websites/ (`?handy=1`)
 

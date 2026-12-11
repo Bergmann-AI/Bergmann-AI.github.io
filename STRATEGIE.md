@@ -12,6 +12,11 @@ In seinen Worten: „Bergmann AI soll Websites erstellen wie sonst niemand – d
 
 Erste Website: die Vorlage **Luxus-Scroll (Privatjet)**, `vorlagen/luxus-scroll` (Entscheidung des Inhabers, 10.12.2026). Sie läuft auch im Handy auf der Unterseite `websites/`.
 
+Stand 11.12.2026: Der Inhaber wollte das Konzept als Nächstes auf den anderen Vorlagen, „am besten alle mit Chatbot direkt“.
+- Chat-Baustein für alle Vorlagen: `assets/js/berater.js` und `assets/css/berater.css` (in jeder Vorlage gleich), Antworten pro Seite im Block `berater-daten` in `index.html`. Ohne KI-Konto antwortet er nur mit Angaben der Seite und sagt, dass er keine KI ist; mit eingetragener Zwischenstelle (n8n oder Cloudflare Worker) wird er zur KI und sagt das.
+- Privatjet: Chat „Concierge“. Parfum (`vorlagen/parfum`): Duftfinder, Reservierung mit Live-Vorschau, Chat „Duftberatung“.
+- Die übrigen Vorlagen liegen noch in offenen Pull Requests (Solar, Fitness, Soda, Ascend, Baseline). Sie bekommen das Konzept, sobald sie im Hauptzweig sind.
+
 ## 1. Vision
 
 Bergmann AI soll sich zu einer Premium-Agentur entwickeln, die eine neue Generation von Unternehmenswebsites erschafft. Nicht einfach klassische Websites mit schönem Design: Die Art, wie Besucher mit Unternehmenswebsites interagieren, soll sich grundlegend weiterentwickeln. Websites sollen keine digitalen Visitenkarten mehr sein, sondern intelligente, interaktive und immersive digitale Erlebnisse.
