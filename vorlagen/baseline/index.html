@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baseline — Tennis Club &amp; Academy</title>
+<meta name="description" content="Baseline Tennis Club &amp; Academy: focused coaching, championship courts and training programs for every level, from first-timers to nationally ranked juniors.">
+<meta name="theme-color" content="#0f2f63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2f63' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M4.8 5.6A9 9 0 0 0 4.8 18.4'/%3E%3Cpath d='M19.2 5.6a9 9 0 0 1 0 12.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.getlayers.ai">
+<link rel="preload" as="image" href="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/hero/hero-court.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&amp;display=swap">
+
+<script>
+  /* Runs before first paint: JS flag, scroll restore off, adaptive rem scale-up above 1920px, failsafe. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
+    function scaleUp() {
+      var reduction = ((BASE_W - innerWidth) / BASE_W) * 100 * COEF;
+      var size = FONT_BASE - (FONT_BASE * reduction) / 100;
+      if (size > FONT_BASE) d.style.fontSize = size + 'px'; else d.style.removeProperty('font-size');
+    }
+    scaleUp();
+    addEventListener('resize', scaleUp);
+    addEventListener('load', scaleUp);
+    /* If the module script never runs, never leave the page behind the curtain. */
+    setTimeout(function () {
+      if (window.__blBoot) return;
+      d.classList.remove('js');
+      var l = document.getElementById('loader');
+      if (l) l.remove();
+    }, 4000);
+  })();
+</script>
+
+<script type="importmap">
+{ "imports": { "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm" } }
+</script>
+
+<style>
+/* ============ Tokens ============ */
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --brand: #2563c9;
+  --brand-deep: #0f2f63;
+  --brand-light: #5790e6;
+  --accent-teal: #0b6e97;
+  --surface: #f4f4f4;
+  --surface-card: #ffffff;
+  --ink: #0a0a0a;
+  --ink-soft: #717784;
+  --ghost: #d7dae1;
+  --hairline: #e6e8ec;
+  --on-brand: #ffffff;
+  --ball: #c2e029;
+
+  --inset: .5rem; /* page frame: 0.5rem phone, 0.75rem from 640px */
+  --radius-card: 1.5rem;
+  --radius-card-lg: 2rem;
+  --radius-pill: 62.5rem;
+
+  --on-brand-90: rgb(255 255 255 / .9);
+  --on-brand-85: rgb(255 255 255 / .85);
+  --on-brand-80: rgb(255 255 255 / .8);
+  --on-brand-70: rgb(255 255 255 / .7);
+  --on-brand-65: rgb(255 255 255 / .65);
+  --on-brand-60: rgb(255 255 255 / .6);
+  --on-brand-55: rgb(255 255 255 / .55);
+  --on-brand-50: rgb(255 255 255 / .5);
+  --on-brand-40: rgb(255 255 255 / .4);
+  --on-brand-25: rgb(255 255 255 / .25);
+  --on-brand-20: rgb(255 255 255 / .2);
+  --on-brand-15: rgb(255 255 255 / .15);
+  --on-brand-10: rgb(255 255 255 / .1);
+  --brand-deep-40: rgb(15 47 99 / .4);
+  --brand-deep-20: rgb(15 47 99 / .2);
+  --accent-teal-55: rgb(11 110 151 / .55);
+
+  --glass-shadow: 0 10px 15px -3px var(--brand-deep-20), 0 4px 6px -4px var(--brand-deep-20);
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (min-width: 640px) { :root { --inset: .75rem; } }
+
+/* ============ Adaptive rem grid ============ */
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 1920px) { html { font-size: 0.833333vw; } } /* base 1920 */
+@media (max-width: 1440px) { html { font-size: 1.111111vw; } } /* base 1440 */
+@media (max-width: 1024px) { html { font-size: 1.5625vw; } }   /* base 1024 */
+@media (max-width: 640px)  { html { font-size: 4.444444vw; } } /* base 360  */
+
+/* ============ Reset ============ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+img, svg, video { display: block; max-width: 100%; }
+img, video { height: auto; }
+h1, h2, h3, p, blockquote, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+a, button { -webkit-tap-highlight-color: transparent; }
+input, textarea { font: inherit; color: inherit; }
+address { font-style: normal; }
+[hidden] { display: none !important; }
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Onest", system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ============ Page frame ============ */
+main {
+  display: block; width: 100%; overflow-x: clip;
+  /* page inset; grows into the iPhone notch / home-bar areas where they exist (zero elsewhere) */
+  padding: max(var(--inset), env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
+           max(var(--inset), env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+}
+
+.mark { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+
+/* ============ Reveal primitives (initial state only with JS) ============ */
+.tl { display: inline; }
+.wclip { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; }
+.win { display: inline-block; }
+.ln { display: block; overflow: hidden; padding-bottom: .14em; }
+.ln > span { display: block; }
+.fw { display: inline-block; }
+.js .win, .js .ln > span, .js .gin { transform: translateY(115%); opacity: 0; }
+.js [data-iv] { opacity: 0; }
+.js .menu-link { opacity: 0; }
+
+/* ============ Shared UI ============ */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .75rem; line-height: 1rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .22em; color: var(--ink-soft);
+}
+.eyebrow::before {
+  content: ""; width: .375rem; height: .375rem; flex-shrink: 0;
+  border-radius: var(--radius-pill); background: var(--brand);
+}
+.eyebrow--light { color: var(--on-brand-70); }
+.eyebrow--light::before { background: var(--brand-light); }
+
+.h-stack { margin-top: 1rem; font-size: 3rem; line-height: .95; font-weight: 500; letter-spacing: -.025em; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border-radius: var(--radius-pill); padding: .875rem 1.75rem;
+  font-size: .875rem; line-height: 1.25rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .025em; white-space: nowrap;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.pill:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 2px; }
+.pill-arrow { display: block; }
+.pill-arrow svg { width: 1rem; height: 1rem; }
+.pill--light { background: var(--on-brand); color: var(--brand-deep); }
+.pill--solid { background: var(--ink); color: var(--on-brand); }
+.pill--outline { border: 1px solid currentColor; color: var(--ink); }
+@media (hover: hover) {
+  .pill--light:hover { background: var(--brand-light); color: var(--on-brand); }
+  .pill--solid:hover { background: var(--brand-deep); }
+  .pill--outline:hover { background: var(--ink); color: var(--on-brand); border-color: var(--ink); }
+}
+
+.arrow-btn {
+  display: grid; place-items: center; width: 3rem; height: 3rem;
+  border-radius: var(--radius-pill); border: 1px solid;
+  transition: background-color .25s, border-color .25s, color .25s;
+}
+@media (min-width: 640px) { .arrow-btn { width: 3.5rem; height: 3.5rem; } }
+.arrow-btn--outline { border-color: var(--hairline); background: transparent; color: var(--ink); }
+.arrow-btn--solid { background: var(--ink); border-color: var(--ink); color: var(--on-brand); }
+@media (hover: hover) {
+  .arrow-btn--outline:hover { border-color: var(--ink); }
+  .arrow-btn--solid:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+}
+.ab-icon { display: block; }
+.ab-icon svg { width: 1.25rem; height: 1.25rem; }
+.flip { transform: scaleX(-1); }
+
+.dots { display: flex; align-items: center; gap: .5rem; }
+.dot { padding: .375rem; border-radius: var(--radius-pill); }
+.dot > span {
+  display: block; height: .375rem; width: .375rem; border-radius: var(--radius-pill);
+  transition: width .45s var(--ease-expo), background-color .3s;
+}
+.dot.is-active > span { width: 1.25rem; }
+.dots--dark .dot > span { background: var(--ghost); }
+.dots--dark .dot.is-active > span { background: var(--ink); }
+.dots--light .dot > span { background: var(--on-brand-40); }
+.dots--light .dot.is-active > span { background: var(--on-brand); }
+
+.close-btn {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0;
+  border-radius: var(--radius-pill); background: var(--surface); color: var(--ink);
+  transition: background-color .2s;
+}
+.close-btn svg { width: 1.125rem; height: 1.125rem; }
+.close-btn > span { display: block; }
+.close-btn--light { background: var(--on-brand-15); color: var(--on-brand); }
+@media (hover: hover) {
+  .close-btn:hover { background: var(--hairline); }
+  .close-btn--light:hover { background: var(--on-brand-25); }
+}
+
+/* ============ Loader ============ */
+.loader {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  background: var(--brand-deep); color: var(--on-brand);
+}
+.js .loader { display: flex; }
+.ld-mark {
+  display: flex; align-items: center; gap: .75rem;
+  font-size: 1.5rem; line-height: 2rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em;
+}
+.js .ld-mark { opacity: 0; }
+.ld-mark .mark { width: 1.75rem; height: 1.75rem; }
+.ld-track {
+  position: relative; width: 10rem; height: 1px; overflow: hidden;
+  border-radius: var(--radius-pill); background: var(--on-brand-20);
+}
+.ld-fill { position: absolute; inset: 0; background: var(--on-brand); transform-origin: left; transform: scaleX(0); }
+
+/* ============ Hero ============ */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  height: calc(100vh - var(--inset) - max(var(--inset), env(safe-area-inset-top)));
+  height: calc(100svh - var(--inset) - max(var(--inset), env(safe-area-inset-top)));
+  min-height: 36rem;
+  border-radius: var(--radius-card-lg);
+  background: var(--brand-deep); color: var(--on-brand);
+}
+.hero-plate { position: absolute; inset: 0; z-index: -10; }
+.hero-plate-inner { position: absolute; left: 0; right: 0; top: -16%; height: 132%; width: 100%; will-change: transform; }
+.hero-plate-inner img { width: 100%; height: 100%; object-fit: cover; }
+.hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(15,47,99,0.65), rgba(15,47,99,0.35), rgba(15,47,99,0.75));
+}
+
+.site-header {
+  position: relative; z-index: 10;
+  display: flex; align-items: center;
+  padding: 1.5rem 1.5rem 0;
+  font-size: .75rem; line-height: 1rem; color: var(--on-brand);
+}
+@media (min-width: 640px) { .site-header { padding: 2rem 2.5rem 0; } }
+.hdr-nav { display: none; flex: 1; gap: 2rem; }
+@media (min-width: 1024px) { .hdr-nav { display: flex; } }
+.hdr-nav a { color: var(--on-brand-90); transition: color .2s; }
+.hdr-nav a:hover { color: var(--on-brand); }
+.brand-slot { flex: 1; display: flex; }
+@media (min-width: 1024px) { .brand-slot { justify-content: center; } }
+.brand {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: 1rem; line-height: 1.5rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em;
+}
+.hdr-right { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 1rem; }
+@media (min-width: 640px) { .hdr-right { gap: 1.25rem; } }
+.hdr-cta { display: none; text-transform: uppercase; letter-spacing: .025em; text-underline-offset: .25em; }
+@media (min-width: 640px) { .hdr-cta { display: inline-block; } }
+.hdr-cta:hover { text-decoration: underline; }
+.burger {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  width: 2.5rem; height: 2.5rem; border-radius: var(--radius-pill);
+  background: var(--on-brand-15);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background-color .2s;
+}
+.burger:hover { background: var(--on-brand-25); }
+.burger span { display: block; width: 1rem; height: 1px; background: var(--on-brand); }
+
+.hero-title-wrap { padding: 1rem 1.5rem 0; }
+@media (min-width: 640px) { .hero-title-wrap { padding-left: 2.5rem; padding-right: 2.5rem; } }
+.hero-title {
+  /* 12.5vw as designed; --fit < 1 only when Onest renders wider than the hero (set in JS) */
+  font-size: calc(12.5vw * var(--fit, 1)); font-weight: 500; text-transform: uppercase;
+  line-height: .85; letter-spacing: -.02em; white-space: nowrap;
+}
+
+.hero-bottom {
+  margin-top: auto; padding: 0 1.5rem 2rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .hero-bottom { flex-direction: row; justify-content: space-between; align-items: flex-end; padding: 0 2.5rem 2.5rem; }
+}
+.hero-tagline {
+  font-size: 2.4rem; font-weight: 500; text-transform: uppercase;
+  line-height: .95; letter-spacing: -.025em; color: var(--on-brand-85);
+}
+.hero-cluster { display: flex; align-items: flex-end; gap: 1rem; }
+
+.glass {
+  border: 1px solid var(--on-brand-15); background: var(--on-brand-10);
+  border-radius: var(--radius-card); padding: .75rem;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.coll { display: none; }
+@media (min-width: 768px) { .coll { display: flex; flex-direction: column; gap: .75rem; width: 16rem; } }
+.coll-stack { display: grid; }
+.coll-card { grid-area: 1 / 1; display: flex; gap: .75rem; }
+.coll-img { width: 3.5rem; height: 3.5rem; flex-shrink: 0; border-radius: .75rem; object-fit: cover; }
+.coll-txt { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.coll-brand { font-size: .7rem; line-height: 1.25; font-weight: 500; text-transform: uppercase; letter-spacing: .025em; }
+.coll-title { font-size: .7rem; line-height: 1.25; text-transform: uppercase; opacity: .8; }
+.coll-cta { margin-top: .375rem; align-self: flex-start; font-size: .65rem; line-height: 1.25; text-decoration: underline; text-underline-offset: .2em; }
+.coll .dots { margin-left: -.375rem; }
+
+.member { display: flex; align-items: stretch; gap: .75rem; width: 100%; max-width: 20rem; }
+@media (min-width: 640px) { .member { max-width: 15rem; } }
+.member-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; }
+.member-v { font-size: 1.875rem; line-height: 1; font-weight: 500; }
+.avatars { display: flex; }
+.avatars span { width: 1.25rem; height: 1.25rem; border-radius: var(--radius-pill); border: 1px solid var(--brand-deep-40); }
+.avatars span + span { margin-left: -.5rem; }
+.av-1 { background: var(--brand-light); }
+.av-2 { background: var(--ball); }
+.av-3 { background: var(--accent-teal); }
+.av-4 { background: var(--on-brand); }
+.member-cap { font-size: .65rem; line-height: 1.25; opacity: .8; }
+.member-img { width: 4rem; aspect-ratio: 3 / 4; flex-shrink: 0; border-radius: .75rem; object-fit: cover; }
+
+/* ============ Trust ============ */
+.trust {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--background); padding: 4rem 1.5rem;
+}
+@media (min-width: 640px) { .trust { padding: 5rem 2.5rem; } }
+.trust-top { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 1.5rem; }
+@media (min-width: 640px) { .trust-top { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
+.pct {
+  display: grid; place-items: center; text-align: center; flex-shrink: 0;
+  width: 7rem; height: 7rem; border-radius: var(--radius-pill); background: var(--surface);
+}
+@media (min-width: 640px) { .pct { width: 8rem; height: 8rem; } }
+.pct-v { display: block; font-size: 1.5rem; line-height: 2rem; font-weight: 500; }
+.pct-c { display: block; max-width: 7em; margin: .125rem auto 0; font-size: .6rem; line-height: 1.25; color: var(--ink-soft); }
+.badge {
+  display: flex; gap: 1rem; max-width: 28rem; padding: 1.25rem;
+  border-radius: var(--radius-card); background: var(--surface);
+}
+@media (min-width: 640px) { .badge { gap: 1.25rem; padding: 1.5rem; } }
+.badge-idx {
+  flex-shrink: 0; align-self: flex-start;
+  border-radius: .75rem; background: var(--background); padding: .5rem 1rem;
+  font-size: 1.25rem; line-height: 1.75rem; font-weight: 500;
+}
+.badge-t { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.badge-b { margin-top: .25rem; font-size: .75rem; line-height: 1.625; color: var(--ink-soft); }
+
+.ghost {
+  position: relative; z-index: 0; pointer-events: none; user-select: none; -webkit-user-select: none;
+  /* 88rem as designed; grows (up to the section width) only when a headline pair is wider, so words never collide */
+  width: max-content; min-width: min(100%, 88rem); max-width: 100%; margin: 3rem auto 0;
+  font-size: 8.2vw; font-weight: 500; text-transform: uppercase; line-height: 1.02; letter-spacing: -.025em;
+}
+.g-row { display: flex; justify-content: space-between; column-gap: .3em; }
+.gw { display: block; will-change: transform; }
+.gclip { display: block; overflow: hidden; padding-bottom: .12em; }
+.gin { display: block; color: var(--ghost); }
+.gw--ink .gin { color: var(--ink); }
+
+.coach-pos { position: relative; z-index: 10; width: 13rem; margin: 3rem auto 0; }
+@media (min-width: 640px) {
+  .coach-pos { position: absolute; left: 50%; top: 50%; width: 16rem; margin: 0; transform: translate(-50%, -50%); }
+}
+.coach {
+  position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: var(--radius-card); background: var(--brand); transform: rotate(6deg);
+}
+.coach-layer { position: absolute; inset: 0; }
+.coach-layer img { width: 100%; height: 100%; object-fit: cover; }
+.coach-cap {
+  position: absolute; left: .75rem; right: .75rem; bottom: .75rem;
+  border-radius: .75rem; background: var(--brand-deep-40); color: var(--on-brand); padding: .5rem .75rem;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.cc-name { display: block; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.cc-role { display: block; font-size: .65rem; line-height: 1.25; opacity: .8; }
+
+.trust-ctrl { position: relative; z-index: 20; margin-top: 3rem; display: flex; align-items: center; justify-content: space-between; }
+@media (min-width: 640px) { .trust-ctrl { margin-top: 6rem; } }
+
+/* ============ Programs ============ */
+.programs { background: var(--surface); padding: 6rem 1.5rem; }
+@media (min-width: 640px) { .programs { padding-left: 2.5rem; padding-right: 2.5rem; } }
+.prog-list { margin-top: 3.5rem; }
+.prog-row { display: block; border-top: 1px solid var(--hairline); outline-offset: -2px; transition: background-color .2s; }
+.prog-list li:last-child .prog-row { border-bottom: 1px solid var(--hairline); }
+.prog-row:focus-visible { background: var(--background); }
+.prog-in { display: flex; align-items: center; gap: 1.5rem; padding: 1.75rem 0; }
+.prog-idx { width: 2.5rem; flex-shrink: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--ink-soft); }
+.prog-body { flex: 1; min-width: 0; }
+.prog-name { display: block; font-size: 1.5rem; line-height: 2rem; font-weight: 500; letter-spacing: -.025em; }
+@media (min-width: 640px) { .prog-name { font-size: 1.875rem; line-height: 2.25rem; } }
+.prog-desc { display: block; margin-top: .25rem; font-size: .875rem; line-height: 1.25rem; color: var(--ink-soft); }
+.prog-arrow {
+  display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem;
+  border-radius: var(--radius-pill); border: 1px solid var(--hairline);
+}
+.prog-arrow svg { width: 1.25rem; height: 1.25rem; }
+
+/* ============ Facilities ============ */
+.facilities {
+  position: relative; z-index: 1; margin-top: -2.5rem;
+  border-radius: var(--radius-card-lg); background: var(--background);
+  padding: 4rem 1.5rem 5rem;
+}
+@media (min-width: 640px) { .facilities { padding-left: 2.5rem; padding-right: 2.5rem; } }
+.fac-grid { display: grid; align-items: end; gap: 2.5rem; }
+@media (min-width: 768px) { .fac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fac-intro { max-width: 24rem; }
+.fac-icon { width: 4rem; height: 4rem; overflow: hidden; border-radius: var(--radius-card); }
+.fac-icon img { width: 100%; height: 100%; object-fit: cover; }
+.fac-title { margin-top: 1.5rem; }
+.fac-body { margin-top: 1.5rem; max-width: 20rem; font-size: .875rem; line-height: 1.25rem; color: var(--ink-soft); }
+.courts { display: flex; align-items: flex-end; gap: 1.25rem; }
+.court-iv { flex: 1; min-width: 0; }
+.court-iv + .court-iv { margin-bottom: 2rem; }
+.court { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius-card); background: var(--surface); }
+.court img { width: 100%; height: 100%; object-fit: cover; }
+.court-cap {
+  position: absolute; left: .75rem; right: .75rem; bottom: .75rem;
+  border-radius: .75rem; padding: .75rem 1rem; color: var(--on-brand);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.court--clay .court-cap { background: var(--brand-deep-40); }
+.court--blue .court-cap { background: var(--accent-teal-55); }
+.court-name { display: block; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.court-desc { display: block; margin-top: .125rem; font-size: .65rem; line-height: 1.35; opacity: .85; }
+
+/* ============ Stats ============ */
+.stats {
+  margin-top: .75rem; border-radius: var(--radius-card-lg);
+  background: var(--brand-deep); color: var(--on-brand); padding: 5rem 1.5rem;
+}
+@media (min-width: 640px) { .stats { padding-left: 2.5rem; padding-right: 2.5rem; } }
+.stats-grid { margin-top: 4rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; row-gap: 3rem; }
+@media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { border-top: 1px solid var(--on-brand-20); padding-top: 1.25rem; }
+.stat-v { font-size: 3.75rem; line-height: 1; font-weight: 500; letter-spacing: -.025em; }
+@media (min-width: 640px) { .stat-v { font-size: 4.5rem; } }
+.stat-l { margin-top: .75rem; font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-65); }
+
+/* ============ Testimonials ============ */
+.testimonials { background: var(--background); padding: 5rem 1.5rem; }
+@media (min-width: 640px) { .testimonials { padding: 6rem 2.5rem; } }
+.t-grid { margin-top: 3.5rem; display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .t-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.t-card {
+  display: flex; flex-direction: column; justify-content: space-between; height: 100%;
+  border-radius: var(--radius-card); background: var(--surface); padding: 1.75rem;
+}
+.t-glyph { display: block; font-size: 2.25rem; line-height: 1; color: var(--brand); }
+.t-quote { margin-top: 1rem; font-size: 1.125rem; line-height: 1.625; color: var(--ink); }
+.t-cap { margin-top: 1.5rem; border-top: 1px solid var(--hairline); padding-top: 1rem; }
+.t-name { display: block; font-weight: 500; }
+.t-role { display: block; font-size: .875rem; line-height: 1.25rem; color: var(--ink-soft); }
+
+/* ============ Footer ============ */
+.footer {
+  margin-top: .75rem; border-radius: var(--radius-card-lg);
+  background: var(--brand-deep); color: var(--on-brand); padding: 3.5rem 1.5rem;
+}
+@media (min-width: 640px) { .footer { padding: 4rem 2.5rem; } }
+.f-cta { display: flex; flex-direction: column; gap: 2rem; border-bottom: 1px solid var(--on-brand-15); padding-bottom: 3.5rem; }
+@media (min-width: 640px) { .f-cta { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+.f-big { margin-top: 1rem; font-size: 3.75rem; line-height: .92; font-weight: 500; letter-spacing: -.025em; }
+.f-cols { display: grid; gap: 2.5rem; padding: 3.5rem 0; }
+@media (min-width: 768px) { .f-cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+.f-brand-col { max-width: 20rem; }
+.f-brand {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em;
+}
+.f-blurb { margin-top: 1rem; font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-65); }
+.f-addr { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: .375rem; font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-80); }
+.f-addr a { transition: color .2s; }
+.f-addr a:hover { color: var(--on-brand); }
+.f-muted { color: var(--on-brand-55); }
+.f-h { font-size: .75rem; line-height: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em; color: var(--on-brand-50); }
+.f-list { margin-top: 1rem; display: flex; flex-direction: column; gap: .75rem; font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-80); }
+.f-list a { transition: color .2s; }
+.f-list a:hover { color: var(--on-brand); }
+.f-bar {
+  display: flex; flex-direction: column; gap: 1.25rem;
+  border-top: 1px solid var(--on-brand-15); padding-top: 2rem;
+  font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-60);
+}
+@media (min-width: 640px) { .f-bar { flex-direction: row; justify-content: space-between; align-items: center; } }
+.f-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.f-links a { transition: color .2s; }
+.f-links a:hover { color: var(--on-brand); }
+
+/* ============ Contact modal ============ */
+.modal {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: flex-end; justify-content: center; padding: .75rem;
+  pointer-events: none;
+}
+@media (min-width: 640px) { .modal { align-items: center; padding: 1.5rem; } }
+.modal.is-open { pointer-events: auto; }
+.modal-backdrop {
+  position: absolute; inset: 0; background: var(--brand-deep-40); opacity: 0;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.modal-panel {
+  position: relative; width: 100%; max-height: 92vh; max-height: 92svh; overflow-y: auto; overscroll-behavior: contain;
+  border-radius: var(--radius-card-lg); background: var(--surface-card); color: var(--ink);
+  padding: 1.5rem; opacity: 0;
+  box-shadow: 0 25px 50px -12px rgb(15 47 99 / .35);
+}
+@media (min-width: 640px) { .modal-panel { max-width: 32rem; padding: 2rem; } }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.modal-title { margin-top: .75rem; font-size: 2.25rem; line-height: .95; font-weight: 500; letter-spacing: -.025em; }
+@media (min-width: 640px) { .modal-title { font-size: 3rem; } }
+.modal-form { margin-top: 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+.field { display: block; }
+.field-l { display: block; font-size: .75rem; line-height: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; color: var(--ink-soft); }
+.field input, .field textarea {
+  display: block; width: 100%; margin-top: .5rem;
+  border-radius: .75rem; border: 1px solid var(--hairline); background: var(--background);
+  padding: .75rem 1rem; font-size: .875rem; line-height: 1.25rem; color: var(--ink);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-soft); opacity: .75; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--brand-light); box-shadow: 0 0 0 1px var(--brand-light); }
+/* iOS zooms into inputs under 16px: keep them at 16px on phones */
+@media (max-width: 639px) { .field input, .field textarea { font-size: max(16px, .875rem); } }
+.btn-ink {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-pill); background: var(--ink); color: var(--on-brand);
+  padding: .875rem 1.75rem; font-size: .875rem; line-height: 1.25rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .025em; transition: background-color .25s, opacity .25s;
+}
+@media (hover: hover) { .btn-ink:hover { background: var(--brand-deep); } }
+.btn-ink:disabled { opacity: .6; cursor: default; background: var(--ink); }
+.modal-form .btn-ink { align-self: flex-start; margin-top: .5rem; }
+.modal-ok { margin-top: 2rem; border-radius: var(--radius-card); background: var(--surface); padding: 1.5rem; text-align: center; }
+.ok-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 auto; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand); }
+.ok-icon svg { width: 1.5rem; height: 1.5rem; }
+.ok-t { margin-top: 1rem; font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.ok-s { margin-top: .5rem; font-size: .875rem; line-height: 1.25rem; color: var(--ink-soft); }
+.modal-ok .btn-ink { margin-top: 1.5rem; }
+
+/* ============ Menu overlay ============ */
+.menu { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; pointer-events: none; }
+.menu-backdrop { position: absolute; inset: 0; background: var(--brand-deep); opacity: 0; }
+.menu.is-open .menu-backdrop { pointer-events: auto; }
+.menu-panel { position: relative; display: flex; flex-direction: column; height: 100%; padding: .5rem; color: var(--on-brand); opacity: 0; pointer-events: none; }
+@media (min-width: 640px) { .menu-panel { padding: .75rem; } }
+.menu.is-open .menu-panel a, .menu.is-open .menu-panel button { pointer-events: auto; }
+.menu-inner { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; }
+@media (min-width: 640px) { .menu-inner { padding: 2rem 2.5rem 2.5rem; } }
+.menu-top { display: flex; align-items: center; justify-content: space-between; }
+.menu-nav { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .5rem; }
+.menu-link { display: block; font-size: 3rem; line-height: 1; font-weight: 500; letter-spacing: -.025em; transition: color .2s; }
+@media (min-width: 640px) { .menu-link { font-size: 4.5rem; } }
+.menu-link:hover { color: var(--brand-light); }
+.menu-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; border-top: 1px solid var(--on-brand-15); padding-top: 2rem; }
+@media (min-width: 640px) { .menu-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+.menu-social { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-70); }
+.menu-social a { transition: color .2s; }
+.menu-social a:hover { color: var(--on-brand); }
+
+/* ============ Safe areas for overlays (zero outside notched phones) ============ */
+.menu-panel {
+  padding: max(var(--inset), env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
+           max(var(--inset), env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+}
+.modal { padding-top: max(.75rem, env(safe-area-inset-top)); padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .modal { padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); } }
+.coach-pos { touch-action: pan-y; }
+
+/* ============ Phone version (below 640px) ============ */
+.m-cta { display: none; }
+@media (max-width: 639px) {
+  /* Hero: title on two lines filling the width (JS --fit trims it to the exact width), player in frame */
+  .tl { display: block; }
+  .hero-title { font-size: calc(20vw * var(--fit, 1)); }
+  .hero-plate-inner img { object-position: 78% 50%; }
+
+  /* Trust: one ghost word per line, alternating sides; 13.5vw fits the longest word (CHAMPIONS, 5.85em) */
+  .ghost { width: auto; min-width: 0; max-width: none; margin-top: 2.5rem; font-size: 13.5vw; }
+  .g-row { flex-direction: column; column-gap: 0; }
+  .g-row > .gw + .gw { align-self: flex-end; }
+  .coach-pos { margin-top: 1.25rem; }
+  .pct { width: 7.5rem; height: 7.5rem; }
+
+  /* Programs: more room for the names */
+  .prog-in { gap: 1rem; padding: 1.5rem 0; }
+  .prog-idx { width: 1.75rem; }
+  .prog-row:active { background: var(--background); }
+
+  /* Courts and testimonials: swipe rows with the next card peeking in */
+  .courts, .t-grid {
+    display: flex; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: -1.5rem; padding-inline: 1.5rem; scroll-padding-inline: 1.5rem;
+    scrollbar-width: none;
+  }
+  .courts::-webkit-scrollbar, .t-grid::-webkit-scrollbar { display: none; }
+  .courts { gap: .75rem; align-items: flex-end; }
+  .court-iv { flex: 0 0 76%; scroll-snap-align: start; }
+  .t-grid { gap: .75rem; align-items: stretch; }
+  .t-grid > li { flex: 0 0 86%; scroll-snap-align: start; }
+
+  /* Footer: link columns side by side */
+  .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .f-brand-col { grid-column: 1 / -1; }
+
+  /* Small labels never below 11px on a phone */
+  .coll-brand, .coll-title { font-size: max(11px, .7rem); }
+  .coll-cta, .member-cap, .cc-role, .court-desc { font-size: max(11px, .65rem); }
+  .pct-c { font-size: max(11px, .6rem); }
+
+  /* Tap targets of at least 24px */
+  .dot { padding: .5rem; }
+
+  /* Booking button in thumb reach: appears after the hero, hides at the footer and under overlays */
+  .m-cta {
+    display: inline-flex; position: fixed; z-index: 60; left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    background: var(--brand); color: var(--on-brand);
+    box-shadow: 0 12px 28px -12px rgb(10 10 10 / .45);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 160%);
+    transition: transform .55s var(--ease-expo), opacity .3s, visibility 0s .55s, background-color .25s;
+  }
+  .m-cta.is-on {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0);
+    transition: transform .55s var(--ease-expo), opacity .3s, visibility 0s, background-color .25s;
+  }
+  .m-cta:active { background: var(--brand-deep); }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .m-cta, .m-cta.is-on { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Intro loader ============ -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="ld-mark">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+    <span>Baseline</span>
+  </div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+</div>
+
+<main id="main">
+
+  <!-- ============ 1–2) Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-plate">
+      <div class="hero-plate-inner">
+        <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/hero/hero-court.webp" alt="Player lunging for a shot on a hard court" width="2752" height="1536" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-shade"></div>
+    </div>
+
+    <header class="site-header">
+      <nav class="hdr-nav" aria-label="Primary">
+        <a href="#programs">Programs &amp; Coaches</a>
+        <a href="#facilities">Club &amp; Events</a>
+      </nav>
+      <div class="brand-slot">
+        <a class="brand" href="#main" aria-label="Baseline, back to top">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+          <span>Baseline</span>
+        </a>
+      </div>
+      <div class="hdr-right">
+        <button class="hdr-cta" type="button" data-open-contact>Book a Visit</button>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open>
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-title-wrap">
+      <h1 id="hero-title" class="hero-title"><span class="tl"><span class="wclip"><span class="win">Own</span></span> <span class="wclip"><span class="win">The</span></span></span> <span class="tl"><span class="wclip"><span class="win">Court</span></span></span></h1>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="hero-tagline" data-lines data-base="350" data-stagger="110" data-dur="900" data-gate="ready"><span class="ln"><span>Show Up,</span></span> <span class="ln"><span>Level Up</span></span></p>
+
+      <div class="hero-cluster">
+        <div class="coll" data-iv="opacity:0;y:28" data-delay="650" data-cfg="200/26" data-gate="ready">
+          <div class="coll-stack">
+            <article class="coll-card glass">
+              <img class="coll-img" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/2.webp" alt="Player driving a backhand on a hard court" width="2752" height="1536" decoding="async">
+              <div class="coll-txt">
+                <p class="coll-brand">Baseline Pro</p>
+                <p class="coll-title">Featured Gear</p>
+                <a class="coll-cta" href="#shop">Shop the kit →</a>
+              </div>
+            </article>
+          </div>
+          <div class="dots dots--light" role="group" aria-label="Choose collection" data-coll-dots>
+            <button class="dot is-active" type="button" aria-label="Show collection 1" aria-current="true"><span></span></button>
+            <button class="dot" type="button" aria-label="Show collection 2"><span></span></button>
+            <button class="dot" type="button" aria-label="Show collection 3"><span></span></button>
+          </div>
+        </div>
+
+        <article class="member glass" data-iv="opacity:0;y:28" data-delay="780" data-cfg="200/26" data-gate="ready">
+          <div class="member-info">
+            <p class="member-v">9K+</p>
+            <div class="avatars" aria-hidden="true"><span class="av-1"></span><span class="av-2"></span><span class="av-3"></span><span class="av-4"></span></div>
+            <p class="member-cap">Members on court</p>
+          </div>
+          <img class="member-img" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/1.webp" alt="Player waiting to return on a clay court" width="1536" height="2752" decoding="async">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3) Trust ============ -->
+  <section class="trust" aria-labelledby="trust-title">
+    <div class="trust-top">
+      <div class="pct" data-iv="opacity:0;scale:0.9" data-cfg="220/22">
+        <p><span class="pct-v">100%</span><span class="pct-c">Coaching built around your game</span></p>
+      </div>
+      <article class="badge" data-iv="opacity:0;y:24" data-delay="120" data-cfg="200/26">
+        <span class="badge-idx">#01</span>
+        <div>
+          <p class="badge-t">Trusted by serious players</p>
+          <p class="badge-b">From first-timers to nationally ranked juniors, players train here because the progress shows up on the scoreboard.</p>
+        </div>
+      </article>
+    </div>
+
+    <h2 id="trust-title" class="ghost">
+      <span class="g-row"><span class="gw" data-px="-3,3"><span class="gclip"><span class="gin">Expert</span></span></span> <span class="gw" data-px="3,-3"><span class="gclip"><span class="gin">Result-</span></span></span></span>
+      <span class="g-row"><span class="gw gw--ink" data-px="-2,4"><span class="gclip"><span class="gin">Driven</span></span></span> <span class="gw" data-px="4,-3"><span class="gclip"><span class="gin">Coaching</span></span></span></span>
+    </h2>
+
+    <div class="coach-pos">
+      <div data-iv="opacity:0;y:60;scale:0.92" data-cfg="170/26">
+        <figure class="coach" aria-label="Featured coach">
+          <div class="coach-layer">
+            <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/5.webp" alt="Head coach set in a ready stance on clay" width="1536" height="2752" loading="lazy" decoding="async">
+            <div class="coach-cap"><span class="cc-name">Marco Vidal</span><span class="cc-role">Head Coach</span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-trust-status></p>
+
+    <div class="trust-ctrl">
+      <button class="arrow-btn arrow-btn--outline" type="button" aria-label="Previous coach" data-trust-prev data-hover-root>
+        <span class="ab-icon" data-hv="scale:1|scale:1.15" data-hv-cfg="320/18"><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+      <div class="dots dots--dark" role="group" aria-label="Choose coach" data-trust-dots>
+        <button class="dot is-active" type="button" aria-label="Show coach 1" aria-current="true"><span></span></button>
+        <button class="dot" type="button" aria-label="Show coach 2"><span></span></button>
+        <button class="dot" type="button" aria-label="Show coach 3"><span></span></button>
+      </div>
+      <button class="arrow-btn arrow-btn--solid" type="button" aria-label="Next coach" data-trust-next data-hover-root>
+        <span class="ab-icon" data-hv="scale:1|scale:1.15" data-hv-cfg="320/18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 4) Programs ============ -->
+  <section id="programs" class="programs" aria-labelledby="programs-title">
+    <p class="eyebrow">Training programs</p>
+    <h2 id="programs-title" class="h-stack" data-lines><span class="ln"><span>Built for</span></span> <span class="ln"><span>every level</span></span></h2>
+
+    <ul class="prog-list">
+      <li>
+        <a class="prog-row" href="#junior" data-hover-root>
+          <div class="prog-in" data-iv="opacity:0;y:26" data-delay="0" data-cfg="190/26">
+            <span class="prog-idx">01</span>
+            <span class="prog-body"><span class="prog-name">Junior Development</span><span class="prog-desc">Fundamentals, footwork, and match play for ages 6–14.</span></span>
+            <span class="prog-arrow" data-hv="x:0;opacity:0.55|x:8;opacity:1" data-hv-cfg="300/20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="prog-row" href="#performance" data-hover-root>
+          <div class="prog-in" data-iv="opacity:0;y:26" data-delay="90" data-cfg="190/26">
+            <span class="prog-idx">02</span>
+            <span class="prog-body"><span class="prog-name">Performance Squad</span><span class="prog-desc">High-volume training for competitive and ranked players.</span></span>
+            <span class="prog-arrow" data-hv="x:0;opacity:0.55|x:8;opacity:1" data-hv-cfg="300/20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="prog-row" href="#adult" data-hover-root>
+          <div class="prog-in" data-iv="opacity:0;y:26" data-delay="180" data-cfg="190/26">
+            <span class="prog-idx">03</span>
+            <span class="prog-body"><span class="prog-name">Adult Clinics</span><span class="prog-desc">Small-group sessions to sharpen technique and fitness.</span></span>
+            <span class="prog-arrow" data-hv="x:0;opacity:0.55|x:8;opacity:1" data-hv-cfg="300/20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="prog-row" href="#private" data-hover-root>
+          <div class="prog-in" data-iv="opacity:0;y:26" data-delay="270" data-cfg="190/26">
+            <span class="prog-idx">04</span>
+            <span class="prog-body"><span class="prog-name">Private Coaching</span><span class="prog-desc">One-to-one sessions tailored to your goals and schedule.</span></span>
+            <span class="prog-arrow" data-hv="x:0;opacity:0.55|x:8;opacity:1" data-hv-cfg="300/20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 5) Facilities ============ -->
+  <section id="facilities" class="facilities" aria-labelledby="facilities-title">
+    <div class="fac-grid">
+      <div class="fac-intro">
+        <div class="fac-icon" data-iv="opacity:0;scale:0.85" data-cfg="240/20">
+          <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/3.webp" alt="Player stretching for a forehand on clay" width="2752" height="1536" loading="lazy" decoding="async">
+        </div>
+        <h2 id="facilities-title" class="h-stack fac-title" data-lines data-stagger="120"><span class="ln"><span>Tour Our</span></span> <span class="ln"><span>World-Class</span></span> <span class="ln"><span>Courts</span></span></h2>
+        <p class="fac-body" data-fadewords>Reserve a court for focused practice, squad drills, or private sessions — and train in the same conditions you'll compete in.</p>
+      </div>
+
+      <div class="courts">
+        <div class="court-iv" data-iv="opacity:0;y:48" data-delay="0" data-cfg="180/26">
+          <figure class="court court--clay" data-hover-root>
+            <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/1.webp" alt="Player on the baseline of an outdoor clay court" width="1536" height="2752" loading="lazy" decoding="async" data-hv="scale:1|scale:1.03" data-hv-cfg="300/22">
+            <figcaption class="court-cap"><span class="court-name">Redline Clay</span><span class="court-desc">A fast outdoor clay court tuned for long, physical rallies.</span></figcaption>
+          </figure>
+        </div>
+        <div class="court-iv" data-iv="opacity:0;y:48" data-delay="140" data-cfg="180/26">
+          <figure class="court court--blue" data-hover-root>
+            <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/4.webp" alt="Player following through on a blue hard court" width="1536" height="2752" loading="lazy" decoding="async" data-hv="scale:1|scale:1.03" data-hv-cfg="300/22">
+            <figcaption class="court-cap"><span class="court-name">Harbor Court</span><span class="court-desc">A sheltered hard court built for precision and night play.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6) Stats ============ -->
+  <section class="stats" aria-labelledby="stats-title">
+    <p class="eyebrow eyebrow--light">By the numbers</p>
+    <h2 id="stats-title" class="h-stack" data-lines><span class="ln"><span>A club that</span></span> <span class="ln"><span>keeps score</span></span></h2>
+    <dl class="stats-grid">
+      <div class="stat" data-iv="opacity:0;y:30" data-delay="0" data-cfg="180/24">
+        <dt class="sr-only">Certified coaches</dt>
+        <dd><span class="stat-v" style="display:block">24</span><span class="stat-l" style="display:block" aria-hidden="true">Certified coaches</span></dd>
+      </div>
+      <div class="stat" data-iv="opacity:0;y:30" data-delay="110" data-cfg="180/24">
+        <dt class="sr-only">Championship courts</dt>
+        <dd><span class="stat-v" style="display:block">12</span><span class="stat-l" style="display:block" aria-hidden="true">Championship courts</span></dd>
+      </div>
+      <div class="stat" data-iv="opacity:0;y:30" data-delay="220" data-cfg="180/24">
+        <dt class="sr-only">Members training</dt>
+        <dd><span class="stat-v" style="display:block">9K+</span><span class="stat-l" style="display:block" aria-hidden="true">Members training</span></dd>
+      </div>
+      <div class="stat" data-iv="opacity:0;y:30" data-delay="330" data-cfg="180/24">
+        <dt class="sr-only">Years on the baseline</dt>
+        <dd><span class="stat-v" style="display:block">15</span><span class="stat-l" style="display:block" aria-hidden="true">Years on the baseline</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ============ 7) Testimonials ============ -->
+  <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
+    <p class="eyebrow">What players say</p>
+    <h2 id="testimonials-title" class="h-stack" data-lines><span class="ln"><span>Loved by</span></span> <span class="ln"><span>the locker room</span></span></h2>
+    <ul class="t-grid">
+      <li data-iv="opacity:0;y:40" data-delay="0" data-cfg="180/26">
+        <figure class="t-card" data-hover-root data-hv="y:0|y:-8" data-hv-cfg="300/22">
+          <div>
+            <span class="t-glyph" aria-hidden="true">“</span>
+            <blockquote class="t-quote">I added a level to my serve in one season. The coaching is detailed and it actually sticks.</blockquote>
+          </div>
+          <figcaption class="t-cap"><span class="t-name">Priya Anand</span><span class="t-role">Performance Squad</span></figcaption>
+        </figure>
+      </li>
+      <li data-iv="opacity:0;y:40" data-delay="120" data-cfg="180/26">
+        <figure class="t-card" data-hover-root data-hv="y:0|y:-8" data-hv-cfg="300/22">
+          <div>
+            <span class="t-glyph" aria-hidden="true">“</span>
+            <blockquote class="t-quote">Best courts in the city and a team that treats every member like a competitor.</blockquote>
+          </div>
+          <figcaption class="t-cap"><span class="t-name">Lukas Brenner</span><span class="t-role">Adult Clinics</span></figcaption>
+        </figure>
+      </li>
+      <li data-iv="opacity:0;y:40" data-delay="240" data-cfg="180/26">
+        <figure class="t-card" data-hover-root data-hv="y:0|y:-8" data-hv-cfg="300/22">
+          <div>
+            <span class="t-glyph" aria-hidden="true">“</span>
+            <blockquote class="t-quote">My daughter went from shy beginner to club champion. Worth every minute.</blockquote>
+          </div>
+          <figcaption class="t-cap"><span class="t-name">Dana Okafor</span><span class="t-role">Parent, Junior Development</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 8) Footer ============ -->
+  <footer id="contact" class="footer">
+    <div class="f-cta">
+      <div>
+        <p class="eyebrow eyebrow--light">Get started</p>
+        <p class="f-big" data-lines><span class="ln"><span>Ready to</span></span> <span class="ln"><span>play?</span></span></p>
+      </div>
+      <div data-iv="opacity:0;y:20" data-delay="150" data-cfg="200/24">
+        <button class="pill pill--light" type="button" data-open-contact data-hover-root>
+          <span>Book a Visit</span>
+          <span class="pill-arrow" data-hv="x:0|x:5" data-hv-cfg="320/20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="f-cols">
+      <div class="f-brand-col">
+        <p class="f-brand">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+          <span>Baseline</span>
+        </p>
+        <p class="f-blurb">A members' tennis club and academy where focused coaching meets championship courts.</p>
+        <address class="f-addr">
+          <a href="mailto:play@baseline.club">play@baseline.club</a>
+          <a href="tel:+12125550148">+1 (212) 555-0148</a>
+          <span class="f-muted">120 Court Lane, New York</span>
+        </address>
+      </div>
+      <nav aria-labelledby="f-programs">
+        <p id="f-programs" class="f-h">Programs</p>
+        <ul class="f-list">
+          <li><a href="#junior">Junior Development</a></li>
+          <li><a href="#performance">Performance Squad</a></li>
+          <li><a href="#adult">Adult Clinics</a></li>
+          <li><a href="#private">Private Coaching</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-club">
+        <p id="f-club" class="f-h">Club</p>
+        <ul class="f-list">
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#club">Events</a></li>
+          <li><a href="#shop">Pro Shop</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <p id="f-company" class="f-h">Company</p>
+        <ul class="f-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Coaches</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="f-bar">
+      <p>© 2026 Baseline Tennis Club. All rights reserved.</p>
+      <nav class="f-links" aria-label="Social">
+        <a href="#instagram">Instagram</a>
+        <a href="#x">X</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#linkedin">LinkedIn</a>
+      </nav>
+      <nav class="f-links" aria-label="Legal">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ Phone: floating booking button ============ -->
+<button class="pill m-cta" type="button" data-open-contact>
+  <span>Book a Visit</span>
+  <span class="pill-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
+
+<!-- ============ Fullscreen menu overlay ============ -->
+<div id="menu" class="menu" inert>
+  <div class="menu-backdrop" data-menu-close></div>
+  <div class="menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-inner">
+      <div class="menu-top">
+        <span class="brand">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+          <span>Baseline</span>
+        </span>
+        <button class="close-btn close-btn--light" type="button" aria-label="Close menu" data-menu-close data-hover-root>
+          <span data-hv="rotate:0|rotate:90" data-hv-cfg="300/18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </button>
+      </div>
+      <nav class="menu-nav" aria-label="Menu">
+        <a class="menu-link" href="#programs">Programs</a>
+        <a class="menu-link" href="#facilities">Facilities</a>
+        <a class="menu-link" href="#testimonials">Reviews</a>
+        <a class="menu-link" href="#contact">Contact</a>
+      </nav>
+      <div class="menu-bottom">
+        <button class="pill pill--light" type="button" data-open-contact data-hover-root>
+          <span>Book a Visit</span>
+          <span class="pill-arrow" data-hv="x:0|x:5" data-hv-cfg="320/20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+        <nav class="menu-social" aria-label="Social">
+          <a href="#instagram">Instagram</a>
+          <a href="#x">X</a>
+          <a href="#youtube">YouTube</a>
+          <a href="#linkedin">LinkedIn</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Contact modal ============ -->
+<div id="contact-modal" class="modal" inert>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-lenis-prevent>
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Book a visit</p>
+        <h2 id="modal-title" class="modal-title" data-lines data-stagger="90" data-dur="800" data-trigger="manual"><span class="ln"><span>Come see</span></span> <span class="ln"><span>the courts</span></span></h2>
+      </div>
+      <button class="close-btn" type="button" aria-label="Close" data-modal-close data-hover-root>
+        <span data-hv="rotate:0|rotate:90" data-hv-cfg="300/18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      </button>
+    </div>
+
+    <form class="modal-form" novalidate data-contact-form>
+      <label class="field">
+        <span class="field-l">Full name</span>
+        <input type="text" name="name" placeholder="Alex Rivera" autocomplete="name">
+      </label>
+      <label class="field">
+        <span class="field-l">Email</span>
+        <input type="email" name="email" placeholder="you@email.com" autocomplete="email">
+      </label>
+      <label class="field">
+        <span class="field-l">What would you like to play?</span>
+        <textarea name="message" rows="3" placeholder="I'd love to try a private lesson on the clay courts…"></textarea>
+      </label>
+      <button class="btn-ink" type="submit">Request a visit</button>
+    </form>
+
+    <div class="modal-ok" role="status" hidden data-contact-ok>
+      <span class="ok-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+      <p class="ok-t">Request received</p>
+      <p class="ok-s">Thanks, <span data-first-name>there</span> — our team will be in touch to lock in your visit.</p>
+      <button class="btn-ink" type="button" data-modal-close>Done</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* =====================================================================
+   Baseline — motion & interaction (no framework)
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ASSET = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/baseline-88535e4000/';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqMobile = matchMedia('(max-width: 768px)');
+const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
+
+/* ---------- Easings ---------- */
+const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/* ---------- Tiny spring / tween engine ----------
+   Spring model matches react-spring (mass 1):
+   a = -tension * (x - target) - friction * v ;  v += a*dt ; x += v*dt  (dt in seconds, 1 ms substeps) */
+const active = new Set();
+const PREC = { opacity: 0.001, scale: 0.0005, scaleX: 0.0005 };
+const IDENTITY = { x: 0, y: 0, xp: 0, yp: 0, rotate: 0, scale: 1, scaleX: 1 };
+
+function renderTransform(el, v) {
+  let t = '';
+  let identity = true;
+  for (const k in IDENTITY) if (v[k] !== undefined && v[k] !== IDENTITY[k]) { identity = false; break; }
+  if (!identity) {
+    if (v.xp !== undefined || v.yp !== undefined) t += `translate(${v.xp || 0}%, ${v.yp || 0}%) `;
+    if (v.x !== undefined || v.y !== undefined) t += `translate3d(${v.x || 0}px, ${v.y || 0}px, 0) `;
+    if (v.scale !== undefined) t += `scale(${v.scale}) `;
+    if (v.scaleX !== undefined) t += `scaleX(${v.scaleX}) `;
+    if (v.rotate !== undefined) t += `rotate(${v.rotate}deg)`;
+  }
+  el.style.transform = identity ? 'none' : t;
+  if (v.opacity !== undefined) el.style.opacity = v.opacity;
+}
+
+class Motion {
+  constructor(el, init) {
+    this.el = el; this.v = { ...init }; this.vel = {}; this.anim = {};
+    this.render();
+  }
+  render() { renderTransform(this.el, this.v); }
+  set(vals) {
+    for (const k in vals) { this.v[k] = vals[k]; this.vel[k] = 0; delete this.anim[k]; }
+    this.render();
+    return this;
+  }
+  spring(to, cfg, delay = 0) {
+    if (RM) return this.set(to);
+    const start = performance.now() + delay;
+    for (const k in to) {
+      this.anim[k] = { type: 's', to: to[k], k: cfg.tension, c: cfg.friction, start, last: null };
+      if (this.vel[k] == null) this.vel[k] = 0;
+    }
+    active.add(this);
+    return this;
+  }
+  tween(to, { duration, easing, delay = 0 }) {
+    if (RM) return this.set(to);
+    const start = performance.now() + delay;
+    for (const k in to) { this.anim[k] = { type: 't', to: to[k], from: null, dur: duration, ease: easing, start }; this.vel[k] = 0; }
+    active.add(this);
+    return this;
+  }
+  step(t) {
+    let busy = false;
+    for (const k in this.anim) {
+      const a = this.anim[k];
+      if (t < a.start) { busy = true; continue; }
+      if (a.type === 't') {
+        if (a.from === null) a.from = this.v[k];
+        const u = Math.min(1, (t - a.start) / a.dur);
+        this.v[k] = a.from + (a.to - a.from) * a.ease(u);
+        if (u >= 1) delete this.anim[k]; else busy = true;
+      } else {
+        const last = a.last ?? a.start;
+        const ms = Math.min(Math.max(t - last, 0), 64);
+        a.last = t;
+        const n = Math.max(1, Math.round(ms));
+        const h = ms / n / 1000;
+        let x = this.v[k], v = this.vel[k];
+        for (let i = 0; i < n; i++) { v += (-a.k * (x - a.to) - a.c * v) * h; x += v * h; }
+        const p = PREC[k] ?? 0.01;
+        if (Math.abs(x - a.to) < p && Math.abs(v) < p * 10) { x = a.to; v = 0; delete this.anim[k]; }
+        else busy = true;
+        this.v[k] = x; this.vel[k] = v;
+      }
+    }
+    this.render();
+    if (!busy) active.delete(this);
+  }
+}
+
+/* ---------- Scroll-linked parallax ----------
+   progress 0 when section top meets viewport bottom, 1 when section bottom meets viewport top */
+const parallax = [];
+const addParallax = (el, section, axis, from, to) => parallax.push({ el, section, axis, from, to, last: null });
+function updateParallax() {
+  if (RM || !parallax.length) return;
+  const vh = innerHeight;
+  const prog = new Map();
+  for (const p of parallax) {
+    if (prog.has(p.section)) continue;
+    const r = p.section.getBoundingClientRect();
+    prog.set(p.section, Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))));
+  }
+  for (const p of parallax) {
+    const val = +(p.from + (p.to - p.from) * prog.get(p.section)).toFixed(3);
+    if (val === p.last) continue;
+    p.last = val;
+    p.el.style.transform = p.axis === 'x' ? `translate3d(${val}%, 0, 0)` : `translate3d(0, ${val}%, 0)`;
+  }
+}
+
+/* ---------- Lenis + scroll lock ---------- */
+let lenis = null;
+const locks = new Set();
+function applyLock() {
+  const on = locks.size > 0;
+  const h = document.documentElement.style;
+  if (on) {
+    lenis?.stop();
+    h.position = 'relative'; h.overflow = 'hidden'; h.height = '100%';
+  } else {
+    lenis?.start();
+    h.removeProperty('position'); h.removeProperty('overflow'); h.removeProperty('height');
+  }
+}
+const lock = (why) => { locks.add(why); applyLock(); };
+const unlock = (why) => { locks.delete(why); applyLock(); };
+
+import('lenis').then(({ default: Lenis }) => {
+  lenis = new Lenis({ smoothWheel: !RM });
+  applyLock();
+}).catch((err) => console.warn('Lenis unavailable, using native scroll', err));
+
+function scrollToEl(el) {
+  if (lenis) lenis.scrollTo(el, { immediate: RM, force: true });
+  else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+}
+
+/* ---------- Main rAF loop (Lenis + parallax + springs) ---------- */
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (lenis) lenis.raf(t);
+  updateParallax();
+  const now = performance.now();
+  for (const m of active) m.step(now);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Ready gate (flipped by the loader) ---------- */
+let isReady = false;
+const readyQueue = [];
+const whenReady = (fn) => (isReady ? fn() : readyQueue.push(fn));
+function setReady() { isReady = true; readyQueue.splice(0).forEach((fn) => safe(fn)); }
+
+/* ---------- Loader ---------- */
+const MIN_VISIBLE_MS = RM ? 200 : 1400;
+const MAX_VISIBLE_MS = 2600;
+const EXIT_MS = 850;
+window.scrollTo(0, 0);
+safe(() => {
+  const loader = $('#loader');
+  if (!loader) { setReady(); return; }
+  lock('loader');
+  new Motion($('.ld-mark', loader), { opacity: 0, y: 16 }).spring({ opacity: 1, y: 0 }, { tension: 200, friction: 22 });
+  new Motion($('.ld-fill', loader), { scaleX: 0 }).tween({ scaleX: 1 }, { duration: 1400 - 120, easing: easeInOutCubic, delay: 120 });
+
+  let revealed = false;
+  let maxTimer = 0;
+  const reveal = () => {
+    if (revealed) return;
+    revealed = true;
+    clearTimeout(maxTimer);
+    setReady();
+    unlock('loader');
+    if (RM) { loader.remove(); return; }
+    new Motion(loader, { yp: 0 }).tween({ yp: -105 }, { duration: EXIT_MS, easing: easeInOutCubic });
+    setTimeout(() => loader.remove(), EXIT_MS);
+  };
+  const startCountdown = () => setTimeout(reveal, MIN_VISIBLE_MS);
+  if (document.readyState === 'complete') startCountdown();
+  else addEventListener('load', startCountdown, { once: true });
+  maxTimer = setTimeout(reveal, MAX_VISIBLE_MS);
+});
+window.__blBoot = true;
+
+/* ---------- In-view observer (play once) ---------- */
+const ioHandlers = new Map();
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    io.unobserve(e.target);
+    (ioHandlers.get(e.target) || []).forEach((fn) => safe(fn));
+    ioHandlers.delete(e.target);
+  }
+}, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+function onInView(el, fn) {
+  if (!ioHandlers.has(el)) ioHandlers.set(el, []);
+  ioHandlers.get(el).push(fn);
+  io.observe(el);
+}
+
+const parseVals = (s) => Object.fromEntries(s.split(';').filter(Boolean).map((p) => {
+  const [k, v] = p.split(':'); return [k.trim(), parseFloat(v)];
+}));
+const parseCfg = (s) => { const [tension, friction] = s.split('/').map(Number); return { tension, friction }; };
+const restOf = (from) => Object.fromEntries(Object.keys(from).map((k) => [k, k in IDENTITY ? IDENTITY[k] : 1]));
+
+/* ---------- Inview reveals ---------- */
+safe(() => {
+  $$('[data-iv]').forEach((el) => {
+    const from = parseVals(el.dataset.iv);
+    const to = restOf(from);
+    const cfg = parseCfg(el.dataset.cfg || '200/26');
+    const delay = +(el.dataset.delay || 0);
+    const m = new Motion(el, from);
+    const play = () => m.spring(to, cfg, delay);
+    /* Hero items sit in the first screen: they play as soon as the loader lifts. */
+    if (el.dataset.gate === 'ready') whenReady(play);
+    else onInView(el, play);
+  });
+});
+
+/* ---------- Hover springs (off at <= 768px) ---------- */
+safe(() => {
+  $$('[data-hv]').forEach((el) => {
+    const [fromS, toS] = el.dataset.hv.split('|');
+    const from = parseVals(fromS.replace(/,/g, ';'));
+    const to = parseVals(toS.replace(/,/g, ';'));
+    const cfg = parseCfg(el.dataset.hvCfg || '300/20');
+    const root = el.closest('[data-hover-root]') || el;
+    const m = new Motion(el, from);
+    root.addEventListener('pointerenter', () => { if (!mqMobile.matches) m.spring(to, cfg); });
+    root.addEventListener('pointerleave', () => m.spring(from, cfg));
+  });
+});
+
+/* ---------- Hero title: keep 12.5vw unless the word set would overflow the hero ---------- */
+safe(() => {
+  const h1 = $('#hero-title');
+  const wrap = h1.parentElement;
+  const fit = () => {
+    h1.style.setProperty('--fit', '1');
+    const cs = getComputedStyle(wrap);
+    const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const natural = h1.scrollWidth;
+    if (natural > avail) h1.style.setProperty('--fit', (Math.floor((avail / natural) * 1e4) / 1e4).toString());
+  };
+  fit();
+  document.fonts?.ready.then(fit);
+  addEventListener('resize', fit);
+});
+
+/* ---------- Text: hero title words (clip-mask, gated by loader) ---------- */
+safe(() => {
+  const words = $$('#hero-title .win').map((w) => new Motion(w, { yp: 115, opacity: 0 }));
+  whenReady(() => words.forEach((m, i) =>
+    m.tween({ yp: 0, opacity: 1 }, { duration: 1100, easing: easeOutExpo, delay: i * 140 })));
+});
+
+/* ---------- Text: stacked lines ---------- */
+const lineCtl = new Map();
+safe(() => {
+  $$('[data-lines]').forEach((el) => {
+    const lines = $$(':scope > .ln > span', el).map((s) => new Motion(s, { yp: 115, opacity: 0 }));
+    const stagger = +(el.dataset.stagger ?? 120);
+    const base = +(el.dataset.base ?? 0);
+    const dur = +(el.dataset.dur ?? 950);
+    const ctl = {
+      play: (extra = 0) => lines.forEach((m, i) =>
+        m.tween({ yp: 0, opacity: 1 }, { duration: dur, easing: easeOutExpo, delay: extra + base + i * stagger })),
+      reset: () => lines.forEach((m) => m.set({ yp: 115, opacity: 0 })),
+    };
+    lineCtl.set(el, ctl);
+    if (el.dataset.trigger === 'manual') return;
+    if (el.dataset.gate === 'ready') whenReady(() => ctl.play());
+    else onInView(el, () => ctl.play());
+  });
+});
+
+/* ---------- Text: facilities body word fade ---------- */
+safe(() => {
+  $$('[data-fadewords]').forEach((el) => {
+    const text = el.textContent.trim().replace(/\s+/g, ' ');
+    el.textContent = '';
+    const words = text.split(' ').map((w, i, arr) => {
+      const s = document.createElement('span');
+      s.className = 'fw'; s.textContent = w;
+      el.append(s);
+      if (i < arr.length - 1) el.append(' ');
+      return new Motion(s, { y: 18, opacity: 0 });
+    });
+    onInView(el, () => words.forEach((m, i) =>
+      m.tween({ y: 0, opacity: 1 }, { duration: 700, easing: easeOutQuart, delay: 250 + i * 28 })));
+  });
+});
+
+/* ---------- Hero parallax plate ---------- */
+safe(() => addParallax($('.hero-plate-inner'), $('.hero'), 'y', 0, 12));
+
+/* ---------- Carousel dots helper ---------- */
+function setDots(wrap, n) {
+  $$('.dot', wrap).forEach((d, i) => {
+    d.classList.toggle('is-active', i === n);
+    if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+  });
+}
+
+/* ---------- Hero collection slider ---------- */
+safe(() => {
+  const COLLECTIONS = [
+    { img: '2.webp', w: 2752, h: 1536, brand: 'Baseline Pro', title: 'Featured Gear', cta: 'Shop the kit', alt: 'Player driving a backhand on a hard court' },
+    { img: '3.webp', w: 2752, h: 1536, brand: 'Court Series', title: 'Summer Drop', cta: 'View the line', alt: 'Player stretching for a forehand on clay' },
+    { img: '5.webp', w: 1536, h: 2752, brand: 'Academy Kit', title: 'Junior Range', cta: 'Browse juniors', alt: 'Player set in a ready stance on clay' },
+  ];
+  const slider = $('.coll');
+  const stack = $('.coll-stack', slider);
+  const dots = $('[data-coll-dots]', slider);
+  const cfg = { tension: 210, friction: 24 };
+  const OUT = { opacity: 0, y: 16, scale: 0.96 };
+  const IN = { opacity: 1, y: 0, scale: 1 };
+  let idx = 0, timer = 0, paused = false;
+
+  const makeCard = (c) => {
+    const a = document.createElement('article');
+    a.className = 'coll-card glass';
+    const img = document.createElement('img');
+    Object.assign(img, { className: 'coll-img', src: ASSET + c.img, alt: c.alt, width: c.w, height: c.h, decoding: 'async' });
+    const txt = document.createElement('div'); txt.className = 'coll-txt';
+    const b = document.createElement('p'); b.className = 'coll-brand'; b.textContent = c.brand;
+    const t = document.createElement('p'); t.className = 'coll-title'; t.textContent = c.title;
+    const l = document.createElement('a'); l.className = 'coll-cta'; l.href = '#shop'; l.textContent = `${c.cta} →`;
+    txt.append(b, t, l); a.append(img, txt);
+    return a;
+  };
+  const go = (n) => {
+    n = (n + COLLECTIONS.length) % COLLECTIONS.length;
+    if (n === idx) return;
+    idx = n;
+    $$('.coll-card', stack).forEach((card) => {
+      if (card.dataset.leaving) return;
+      card.dataset.leaving = '1';
+      card.inert = true;
+      (card._m || (card._m = new Motion(card, { ...IN }))).spring(OUT, cfg);
+      setTimeout(() => card.remove(), 900);
+    });
+    const card = makeCard(COLLECTIONS[n]);
+    stack.append(card);
+    card._m = new Motion(card, { ...OUT }).spring(IN, cfg);
+    setDots(dots, n);
+  };
+  const start = () => {
+    clearInterval(timer);
+    if (RM) return;
+    timer = setInterval(() => { if (!paused && !document.hidden) go(idx + 1); }, 3800);
+  };
+  $$('.dot', dots).forEach((d, i) => d.addEventListener('click', () => { go(i); if (isReady) start(); }));
+  slider.addEventListener('pointerenter', () => { paused = true; });
+  slider.addEventListener('pointerleave', () => { paused = false; });
+  slider.addEventListener('focusin', () => { paused = true; });
+  slider.addEventListener('focusout', () => { paused = false; });
+  whenReady(start);
+});
+
+/* ---------- Trust coach carousel ---------- */
+safe(() => {
+  const TRUST = [
+    { img: '5.webp', name: 'Marco Vidal', role: 'Head Coach', alt: 'Head coach set in a ready stance on clay', headline: ['Expert', 'Result-', 'Driven', 'Coaching'] },
+    { img: '4.webp', name: 'Elena Sokolova', role: 'Performance Coach', alt: 'Performance coach following through on a serve', headline: ['Sharper', 'Faster', 'Stronger', 'Player'] },
+    { img: '1.webp', name: 'James Okoro', role: 'Juniors Lead', alt: 'Juniors lead waiting to return on clay', headline: ['Future', 'Champions', 'Start', 'Here'] },
+  ];
+  const section = $('.trust');
+  const words = $$('.gw', section);
+  const wordMotions = words.map((g) => new Motion($('.gin', g), { yp: 115, opacity: 0 }));
+  const coach = $('.coach', section);
+  const dots = $('[data-trust-dots]', section);
+  const status = $('[data-trust-status]', section);
+  let idx = 0, seen = false;
+
+  words.forEach((g) => { const [a, b] = g.dataset.px.split(',').map(Number); addParallax(g, section, 'x', a, b); });
+
+  const playWords = () => wordMotions.forEach((m, i) =>
+    m.set({ yp: 115, opacity: 0 }).tween({ yp: 0, opacity: 1 }, { duration: 700, easing: easeOutExpo, delay: i * 60 }));
+  onInView($('#trust-title'), () => { seen = true; playWords(); });
+
+  const makeLayer = (s) => {
+    const layer = document.createElement('div'); layer.className = 'coach-layer';
+    const img = document.createElement('img');
+    Object.assign(img, { src: ASSET + s.img, alt: s.alt, width: 1536, height: 2752, decoding: 'async' });
+    const cap = document.createElement('div'); cap.className = 'coach-cap';
+    const nm = document.createElement('span'); nm.className = 'cc-name'; nm.textContent = s.name;
+    const rl = document.createElement('span'); rl.className = 'cc-role'; rl.textContent = s.role;
+    cap.append(nm, rl); layer.append(img, cap);
+    return layer;
+  };
+  const cfg = { tension: 260, friction: 26 };
+  const go = (n) => {
+    n = (n + TRUST.length) % TRUST.length;
+    if (n === idx) return;
+    idx = n;
+    const s = TRUST[n];
+    words.forEach((g, i) => { $('.gin', g).textContent = s.headline[i]; });
+    if (seen) playWords();
+    $$('.coach-layer', coach).forEach((layer) => {
+      if (layer.dataset.leaving) return;
+      layer.dataset.leaving = '1';
+      (layer._m || (layer._m = new Motion(layer, { opacity: 1 }))).spring({ opacity: 0 }, cfg);
+      setTimeout(() => layer.remove(), 900);
+    });
+    const layer = makeLayer(s);
+    coach.append(layer);
+    layer._m = new Motion(layer, { opacity: 0 }).spring({ opacity: 1 }, cfg);
+    setDots(dots, n);
+    status.textContent = `Coach ${n + 1} of ${TRUST.length}: ${s.name}, ${s.role}`;
+  };
+  $('[data-trust-prev]', section).addEventListener('click', () => go(idx - 1));
+  $('[data-trust-next]', section).addEventListener('click', () => go(idx + 1));
+  /* Touch: swipe the coach card sideways to change coach (vertical scrolling stays native) */
+  const swipe = $('.coach-pos', section);
+  let sx = 0, sy = 0, sid = null;
+  swipe.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; sid = e.pointerId; sx = e.clientX; sy = e.clientY; });
+  swipe.addEventListener('pointerup', (e) => {
+    if (e.pointerId !== sid) return;
+    sid = null;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) go(idx + (dx < 0 ? 1 : -1));
+  });
+  swipe.addEventListener('pointercancel', () => { sid = null; });
+  $$('.dot', dots).forEach((d, i) => d.addEventListener('click', () => go(i)));
+});
+
+/* ---------- Focus trap helper ---------- */
+function trapTab(container, e) {
+  const f = $$('a[href], button:not([disabled]), input, textarea, select', container)
+    .filter((x) => x.offsetParent !== null && !x.closest('[hidden]'));
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+/* ---------- Fullscreen menu ---------- */
+const menu = { open: false, show: () => {}, hide: () => {} };
+safe(() => {
+  const el = $('#menu');
+  const burger = $('[data-menu-open]');
+  const bd = new Motion($('.menu-backdrop', el), { opacity: 0 });
+  const panel = new Motion($('.menu-panel', el), { opacity: 0, y: -24 });
+  const links = $$('.menu-link', el).map((a) => new Motion(a, { opacity: 0, y: 28 }));
+  let resetT = 0;
+
+  menu.show = () => {
+    if (menu.open) return;
+    menu.open = true;
+    clearTimeout(resetT);
+    el.inert = false; el.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    lock('menu');
+    syncCta();
+    bd.spring({ opacity: 1 }, { tension: 260, friction: 30 });
+    panel.spring({ opacity: 1, y: 0 }, { tension: 220, friction: 28 });
+    links.forEach((m, i) => m.set({ opacity: 0, y: 28 }).spring({ opacity: 1, y: 0 }, { tension: 200, friction: 26 }, 120 + i * 70));
+    setTimeout(() => $('[data-menu-close].close-btn', el)?.focus({ preventScroll: true }), 60);
+  };
+  menu.hide = ({ restoreFocus = true } = {}) => {
+    if (!menu.open) return;
+    menu.open = false;
+    el.classList.remove('is-open'); el.inert = true;
+    burger.setAttribute('aria-expanded', 'false');
+    bd.spring({ opacity: 0 }, { tension: 260, friction: 30 });
+    panel.spring({ opacity: 0, y: -24 }, { tension: 220, friction: 28 });
+    unlock('menu');
+    syncCta();
+    resetT = setTimeout(() => links.forEach((m) => m.set({ opacity: 0, y: 28 })), 600);
+    if (restoreFocus) burger.focus({ preventScroll: true });
+  };
+  burger.addEventListener('click', menu.show);
+  $$('[data-menu-close]', el).forEach((b) => b.addEventListener('click', () => menu.hide()));
+  menu.el = el;
+});
+
+/* ---------- Contact modal (submit is a local stub, no network) ---------- */
+const modal = { open: false, show: () => {}, hide: () => {} };
+safe(() => {
+  const el = $('#contact-modal');
+  const panelEl = $('.modal-panel', el);
+  const bd = new Motion($('.modal-backdrop', el), { opacity: 0 });
+  const panel = new Motion(panelEl, { opacity: 0, y: 28, scale: 0.96 });
+  const title = lineCtl.get($('#modal-title'));
+  const form = $('[data-contact-form]', el);
+  const ok = $('[data-contact-ok]', el);
+  const submit = $('button[type="submit"]', form);
+  const nameInput = form.elements.name;
+  const okMotion = new Motion(ok, { opacity: 1, y: 0 });
+  let returnFocus = null, resetT = 0, focusT = 0, sendT = 0;
+
+  const resetForm = () => {
+    clearTimeout(sendT);
+    form.reset();
+    form.hidden = false; ok.hidden = true;
+    submit.disabled = false; submit.textContent = 'Request a visit';
+  };
+
+  modal.show = (trigger) => {
+    if (modal.open) return;
+    modal.open = true;
+    clearTimeout(resetT);
+    returnFocus = trigger && !trigger.closest('#menu') ? trigger : $('[data-menu-open]');
+    el.inert = false; el.classList.add('is-open');
+    lock('modal');
+    syncCta();
+    bd.spring({ opacity: 1 }, { tension: 240, friction: 30 });
+    panel.spring({ opacity: 1, y: 0, scale: 1 }, { tension: 240, friction: 26 });
+    panelEl.scrollTop = 0;
+    if (title) { title.reset(); title.play(80); }
+    focusT = setTimeout(() => nameInput.focus({ preventScroll: true }), 120);
+  };
+  modal.hide = () => {
+    if (!modal.open) return;
+    modal.open = false;
+    clearTimeout(focusT);
+    el.classList.remove('is-open'); el.inert = true;
+    bd.spring({ opacity: 0 }, { tension: 240, friction: 30 });
+    panel.spring({ opacity: 0, y: 28, scale: 0.96 }, { tension: 240, friction: 26 });
+    unlock('modal');
+    syncCta();
+    resetT = setTimeout(resetForm, 350);
+    returnFocus?.focus({ preventScroll: true });
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true; submit.textContent = 'Sending…';
+    sendT = setTimeout(() => {
+      const first = nameInput.value.trim().split(/\s+/)[0] || 'there';
+      $('[data-first-name]', ok).textContent = first;
+      form.hidden = true; ok.hidden = false;
+      okMotion.set({ opacity: 0, y: 12 }).spring({ opacity: 1, y: 0 }, { tension: 240, friction: 26 });
+      $('.btn-ink', ok).focus({ preventScroll: true });
+    }, 700);
+  });
+  $$('[data-modal-close]', el).forEach((b) => b.addEventListener('click', () => modal.hide()));
+  modal.el = el; modal.panel = panelEl;
+});
+
+/* ---------- Phone: floating booking button ---------- */
+const mqPhone = matchMedia('(max-width: 639px)');
+const ctaState = { heroGone: false, footerIn: false };
+function syncCta() {
+  const btn = $('.m-cta');
+  if (!btn) return;
+  const on = mqPhone.matches && isReady && ctaState.heroGone && !ctaState.footerIn && !menu.open && !modal.open;
+  btn.classList.toggle('is-on', on);
+}
+safe(() => {
+  const ctaIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.target.matches('.hero')) ctaState.heroGone = e.intersectionRatio < 0.35;
+      else ctaState.footerIn = e.isIntersecting;
+    }
+    syncCta();
+  }, { threshold: [0, 0.35, 0.6, 1] });
+  ctaIO.observe($('.hero'));
+  ctaIO.observe($('#contact'));
+  mqPhone.addEventListener?.('change', syncCta);
+  whenReady(syncCta);
+});
+
+/* ---------- Global wiring ---------- */
+safe(() => {
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-open-contact]');
+    if (opener) {
+      e.preventDefault();
+      if (menu.open) menu.hide({ restoreFocus: false });
+      modal.show(opener);
+      return;
+    }
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (menu.open) menu.hide({ restoreFocus: false });
+    scrollToEl(target);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modal.open) modal.hide();
+      else if (menu.open) menu.hide();
+    } else if (e.key === 'Tab') {
+      if (modal.open) trapTab(modal.panel, e);
+      else if (menu.open) trapTab(menu.el, e);
+    }
+  });
+
+  /* Warm the cache for carousel photos once the intro is done. */
+  whenReady(() => setTimeout(() => {
+    ['1.webp', '3.webp', '4.webp', '5.webp'].forEach((f) => { const i = new Image(); i.decoding = 'async'; i.src = ASSET + f; });
+  }, 900));
+});
+</script>
+</body>
+</html>
