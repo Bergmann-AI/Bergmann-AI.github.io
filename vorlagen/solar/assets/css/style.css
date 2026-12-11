@@ -203,7 +203,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .start__sub { margin-top: 26px; max-width: 26em; font-size: clamp(18px, 0.45vw + 15px, 22px); line-height: 1.45; color: var(--hell-d); }
 .start__cta { margin-top: 36px; }
 .start__vorteile {
-  list-style: none; margin: 0; padding: 0 0 clamp(28px, 5vh, 48px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none; margin: 0; padding: 0 0 88px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));   /* unten frei für den Chat-Knopf */
 }
 .start__vorteile li { display: flex; align-items: center; gap: 16px; padding: 4px 28px; border-left: 1px solid color-mix(in oklab, var(--text-d) 24%, transparent); }
 .start__vorteile li:first-child { padding-left: 0; border-left: 0; }
@@ -218,8 +218,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 }
 @media (max-width: 699px) {
   /* Handy: Schrift oben auf Nachtblau, das Haus füllt die untere Hälfte, die Vorteile liegen unten darauf */
-  .start { max-height: none; padding-top: calc(var(--nav-h) + 20px); padding-bottom: 72px; }   /* unten Platz für den runden Chat-Knopf */
-  .start__bild { top: auto; height: 58%; }
+  .start { max-height: none; padding-top: calc(var(--nav-h) + 20px); padding-bottom: 0; }
+  .start__bild { top: auto; height: 64%; }
   .start__bild img { object-position: 74% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%); }
   .start__bild::after { background: linear-gradient(to top, color-mix(in oklab, var(--nacht) 94%, transparent) 0%, color-mix(in oklab, var(--nacht) 55%, transparent) 30%, transparent 55%); }
   .start__text { flex: none; justify-content: flex-start; padding: 0 0 24px; }
@@ -228,7 +228,11 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
   .start__sub { margin-top: 16px; font-size: 17px; }
   .start__cta { margin-top: 24px; }
   .start__in { justify-content: space-between; }
-  .start__vorteile { margin-top: auto; padding-bottom: 20px; }
+  /* dunkler Streifen hinter den Vorteilen: lesbar auch über der hellen Hauswand; unten 72px frei für den runden Chat-Knopf */
+  .start__vorteile {
+    margin: auto calc(-1 * var(--pad)) 0; padding: 36px var(--pad) 92px;
+    background: linear-gradient(to bottom, transparent 0, color-mix(in oklab, var(--nacht) 82%, transparent) 36px, color-mix(in oklab, var(--nacht) 96%, transparent) 100%);
+  }
   .start__vorteile li { padding: 2px 10px; gap: 8px; }
   .start__vorteile .icon { width: 26px; height: 26px; }
   .start__vorteile strong { font-size: 15px; }
