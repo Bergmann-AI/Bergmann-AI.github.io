@@ -56,13 +56,26 @@ html.lenis,html.lenis body{height:auto}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* ---------- SECTION 1 · HERO ---------- */
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%, rgba(4,6,15,.82) 0%, rgba(4,6,15,.28) 44%, transparent 68%)}
+.hero{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%, rgba(4,6,15,.82) 0%, rgba(4,6,15,.28) 44%, transparent 68%)}
 .nav{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
 .brand-mark{color:var(--accent);font-size:14px;transform:translateY(-1px)}
 .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
 .nav-links a{transition:color .2s ease}
 .nav-links a:hover{color:var(--ink)}
+.nav-end{display:flex;align-items:center;gap:10px}
+/* mobile menu */
+.menu-btn{display:none;width:44px;height:44px;place-items:center;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+.menu{position:absolute;top:calc(100% - 6px);left:16px;right:16px;z-index:3;padding:8px;border-radius:var(--radius);background:rgba(10,15,32,.94);border:1px solid var(--line-strong);box-shadow:var(--shadow);opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.menu.open{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .18s ease}
+.menu a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 16px;border-radius:12px;font-size:17px;font-weight:600;color:var(--ink)}
+.menu a:active,.menu a:hover{background:rgba(255,255,255,.06)}
+.menu a svg{width:18px;height:18px;color:var(--muted-2)}
+.menu .btn{margin-top:8px;justify-content:center;min-height:52px;color:var(--accent-ink)}
 .hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transform:translateY(-10vh)}
 .hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
 .hero-title em{font-style:normal;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
@@ -137,6 +150,7 @@ html.lenis,html.lenis body{height:auto}
 }
 @media (max-width:720px){
   .nav-links{display:none}
+  .menu-btn{display:grid}
   .nav{padding:18px 20px}
   .section{padding:clamp(64px,16vw,110px) 20px}
 }
@@ -156,7 +170,7 @@ html.lenis,html.lenis body{height:auto}
   html{scroll-behavior:auto}
   [data-reveal]{opacity:1;transform:none;transition:none}
   .dashboard.in .dash-bar,.dashboard.in .dash-fill{animation:none}
-  .btn,.card,.card.done{transition:none}
+  .btn,.card,.card.done,.menu,.menu.open{transition:none}
 }
 </style>
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
@@ -183,7 +197,20 @@ html.lenis,html.lenis body{height:auto}
         <a href="#cta">Plans</a>
         <a href="#solutions">Learning</a>
       </div>
-      <a class="btn btn-ghost" href="#cta">Sign Up</a>
+      <div class="nav-end">
+        <a class="btn btn-ghost" href="#cta">Sign Up</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <svg class="i i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <svg class="i i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="menu" id="menu">
+        <a href="#features">Features<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="#solutions">Solutions<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="#cta">Plans<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="#solutions">Learning<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="#cta">Start Free Right Now</a>
+      </div>
     </nav>
 
     <div class="hero-inner">
@@ -343,6 +370,19 @@ html.lenis,html.lenis body{height:auto}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els = document.querySelectorAll('[data-reveal]');
   var year = document.getElementById('year');
+
+  // mobile menu
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  function setMenu(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+  }
+  btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); } });
+  document.addEventListener('click', function (e) { if (menu.classList.contains('open') && !e.target.closest('.nav')) setMenu(false); });
+  window.matchMedia('(min-width: 721px)').addEventListener('change', function () { setMenu(false); });
   if (year) year.textContent = new Date().getFullYear();
 
   function finish(el) {
@@ -598,7 +638,9 @@ function start(renderer) {
   const viewSize = () => ({ w: canvas.clientWidth || innerWidth, h: canvas.clientHeight || innerHeight });
   let { w, h } = viewSize();
 
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // phones: 1.5x is sharp enough for the scene and keeps three passes + bloom smooth
+  const pixelRatio = () => Math.min(devicePixelRatio, innerWidth <= 720 ? 1.5 : 2);
+  renderer.setPixelRatio(pixelRatio());
   renderer.setSize(w, h, false);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.shadowMap.enabled = true;
@@ -990,7 +1032,7 @@ function start(renderer) {
     w = s.w; h = s.h;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(pixelRatio());
     renderer.setSize(w, h, false);
     composers.forEach((c) => { c.setPixelRatio(renderer.getPixelRatio()); c.setSize(w, h); });
     updateRes();
