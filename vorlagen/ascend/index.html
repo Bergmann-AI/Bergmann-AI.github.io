@@ -158,7 +158,13 @@ html.lenis,html.lenis body{height:auto}
   .dashboard.in .dash-bar,.dashboard.in .dash-fill{animation:none}
   .btn,.card,.card.done{transition:none}
 }
+
+/* NEU 11.12.2026 (Bergmann AI): Chat-Farben (assets/css/berater.css, assets/js/berater.js) und vom Chat markierte Karten */
+:root{--berater-x:20px;--berater-y:20px;--berater-top:84px;--berater-z:60;--berater-bg:#070b18;--berater-ink:var(--ink);--berater-ink-2:var(--muted);--berater-line:var(--line-strong);--berater-line-2:rgba(150,175,230,.34);--berater-hover:rgba(150,175,230,.08);--berater-bot:rgba(150,175,230,.08);--berater-gast:var(--accent);--berater-gast-ink:var(--accent-ink);--berater-accent:var(--accent);--berater-accent-ink:var(--accent-ink);--berater-focus:var(--accent);--berater-font:var(--font);--berater-display:var(--font);--berater-name-size:18px;--berater-radius:var(--radius);--berater-btn-size:14px;--berater-shadow:var(--shadow)}
+.card.is-match{border-color:var(--accent);background:var(--glass-2)}
+.card.is-match::after{content:"Matches your goal";position:absolute;top:24px;right:24px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:600;line-height:1.3}
 </style>
+<link rel="stylesheet" href="assets/css/berater.css">
 <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
 <script type="importmap">
 { "imports": {
@@ -308,7 +314,7 @@ html.lenis,html.lenis body{height:auto}
           <a class="btn btn-primary" href="#cta">Start Free Right Now
             <svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a class="btn btn-outline" href="#cta">Talk to Sales</a>
+          <a class="btn btn-outline" href="#cta" data-berater-open>Talk to Sales</a>
         </div>
       </div>
 
@@ -1069,5 +1075,156 @@ function start(renderer) {
   };
 }
 </script>
+<!-- Chat "Ascend Assistant" (NEU 11.12.2026, Bergmann AI): Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten, keine KI.
+     Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. hello@example.com durch die echte Adresse ersetzen.
+     "feature" markiert die Karten mit diesen Überschriften (Komma-Liste), auch per Link ?goal=Seamless%20leads -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Ascend Assistant",
+  "knopf": "Ask a question",
+  "eigener_knopf": true,
+  "untertitel": "Automated assistant · not AI",
+  "untertitel_ki": "AI assistant",
+  "begruessung": "Hi. I'm the automated assistant of this page, not an AI. Tell me what you want to improve and I'll show you the matching part of Ascend. Anything this page doesn't cover I'll help you send to the team.",
+  "begruessung_ki": "Hi. I'm an AI assistant. Tell me what you want to improve and I'll show you the matching part of Ascend. Anything I'm not sure about I'll help you send to the team.",
+  "hinweis": "Answers only from this page. What you type stays in your browser.",
+  "hinweis_ki": "Your questions are sent to an AI service to be answered.",
+  "ki_fehler": "The AI isn't reachable right now. Here is what this page says:",
+  "platzhalter": "Your question …",
+  "texte": {
+    "schliessen": "Close chat",
+    "vorschlaege": "Suggestions",
+    "frage_label": "Your question",
+    "senden": "Send question",
+    "gast": "You",
+    "tippt": "typing …",
+    "datenschutz": "Privacy"
+  },
+  "endpoint": "",
+  "start": ["ziel", "start", "preis", "sicherheit"],
+  "themen": {
+    "ziel": {
+      "frage": "What can Ascend do for me?",
+      "stichworte": ["what can", "what does", "what is ascend", "features", "functions", "help me", "use case", "platform"],
+      "antwort": "Ascend brings lead capture, automation and live numbers into one place. What do you want to improve first? I'll highlight the matching features.",
+      "weiter": ["ablauf", "leads", "zahlen", "global"]
+    },
+    "ablauf": {
+      "frage": "Automate hand-offs",
+      "stichworte": ["automat", "workflow", "hand off", "handoff", "pipeline", "trigger", "manual", "repetitive"],
+      "ereignis": "feature",
+      "wert": "Clever workflows,Instant triggers",
+      "antwort": "That's Clever workflows and Instant triggers: visual, branching pipelines that move deals forward, and actions that fire across your stack the moment intent appears. I've highlighted both.",
+      "aktionen": [{"text": "Show the features", "springen": "#features"}],
+      "weiter": ["leads", "zahlen", "start"]
+    },
+    "leads": {
+      "frage": "Capture more leads",
+      "stichworte": ["lead", "capture", "score", "route", "spreadsheet", "funnel"],
+      "ereignis": "feature",
+      "wert": "Seamless leads",
+      "antwort": "That's Seamless leads: every lead is captured, scored and routed automatically, without spreadsheets. I've highlighted it.",
+      "aktionen": [{"text": "Show the feature", "springen": "#features"}],
+      "weiter": ["ablauf", "zahlen", "start"]
+    },
+    "zahlen": {
+      "frage": "See my numbers live",
+      "stichworte": ["analytics", "dashboard", "report", "numbers", "metrics", "real time", "realtime", "kpi", "insight"],
+      "ereignis": "feature",
+      "wert": "Live analytics",
+      "antwort": "That's Live analytics: real-time dashboards that turn your funnel data into the one number that tells you what to do next. I've highlighted it, and the dashboard below shows the pipeline live.",
+      "aktionen": [{"text": "Show the feature", "springen": "#features"}, {"text": "Show the dashboard", "springen": "#solutions"}],
+      "weiter": ["ablauf", "leads", "start"]
+    },
+    "global": {
+      "frage": "Sell in several countries",
+      "stichworte": ["global", "international", "region", "currency", "currencies", "country", "countries", "latency", "europe"],
+      "ereignis": "feature",
+      "wert": "Global by default",
+      "antwort": "That's Global by default: multi-region, multi-currency and low latency wherever your customers are. I've highlighted it.",
+      "aktionen": [{"text": "Show the feature", "springen": "#features"}],
+      "weiter": ["sicherheit", "start"]
+    },
+    "sicherheit": {
+      "frage": "Is it secure?",
+      "stichworte": ["secur", "soc", "soc 2", "sso", "single sign", "roles", "permission", "enterprise", "compliance", "gdpr"],
+      "ereignis": "feature",
+      "wert": "Enterprise-grade",
+      "antwort": "Ascend lists SOC 2, SSO and granular roles under Enterprise-grade. I've highlighted it. For details or documents, ask the team.",
+      "aktionen": [{"text": "Show the feature", "springen": "#features"}, {"text": "Email the team", "link": "mailto:hello@example.com?subject=Security%20question&body={frage}"}],
+      "weiter": ["start", "preis"]
+    },
+    "start": {
+      "frage": "How do I get started?",
+      "stichworte": ["start", "sign up", "signup", "trial", "free", "try", "register", "account", "get started", "how long", "setup", "set up", "minutes"],
+      "antwort": "You can start free: launch in minutes, no credit card, cancel anytime. Sign-up isn't connected in this template yet, so the team will send you access by email.",
+      "aktionen": [{"text": "Request access by email", "link": "mailto:hello@example.com?subject=I%27d%20like%20to%20start%20with%20Ascend"}],
+      "weiter": ["preis", "kuendigen", "sales"]
+    },
+    "preis": {
+      "frage": "What does it cost?",
+      "stichworte": ["price", "pricing", "cost", "how much", "plan", "plans", "per seat", "per user", "expensive", "cheap", "dollar", "budget"],
+      "antwort": "Prices aren't listed on this page. What it says: you can start free, with no credit card, and cancel anytime. For a quote, talk to sales.",
+      "aktionen": [{"text": "Ask sales for a quote", "link": "mailto:hello@example.com?subject=Pricing%20question&body={frage}"}],
+      "weiter": ["start", "sales"]
+    },
+    "kuendigen": {
+      "frage": "Can I cancel anytime?",
+      "stichworte": ["cancel", "contract", "commitment", "lock in", "credit card", "card"],
+      "antwort": "Yes. The page says: no credit card, cancel anytime.",
+      "weiter": ["start", "preis"]
+    },
+    "sales": {
+      "frage": "Talk to sales",
+      "stichworte": ["sales", "demo", "talk", "call", "meeting", "contact", "human", "person", "email", "support"],
+      "antwort": "Write to the Ascend team and they'll get back to you. If you asked me something before, it's already in the email.",
+      "aktionen": [{"text": "Email the team", "link": "mailto:hello@example.com?subject=Talk%20to%20sales&body={frage}"}],
+      "weiter": ["ziel", "preis"]
+    },
+    "daten": {
+      "frage": "Does this chat store my data?",
+      "stichworte": ["this chat", "chat store", "chat save", "privacy", "cookies", "tracking"],
+      "antwort": "This assistant stores nothing. What you type stays in your browser. If you email the team, your own email program sends the message."
+    },
+    "ki": {
+      "frage": "Are you an AI?",
+      "stichworte": ["ai", "bot", "robot", "chatgpt", "artificial", "real person"],
+      "antwort": "No. I'm an automated assistant with fixed answers from this page, not an AI. If I can't answer, I'll help you email the team.",
+      "antwort_ki": "Yes, I'm an AI assistant. If I'm not sure about something, I'll help you email the team.",
+      "weiter": ["ziel", "sales"]
+    },
+    "hallo": {
+      "frage": "Hello",
+      "stichworte": ["hello", "hi", "hey", "good morning", "good evening"],
+      "antwort": "Hi. How can I help?"
+    },
+    "danke": {
+      "frage": "Thanks",
+      "stichworte": ["thanks", "thank you", "great", "cool", "perfect"],
+      "antwort": "You're welcome. Ask anytime."
+    }
+  },
+  "unbekannt": {
+    "antwort": "That isn't on this page. I can put your question into an email to the Ascend team.",
+    "aktionen": [{"text": "Email my question", "link": "mailto:hello@example.com?subject=Question%20from%20the%20website&body={frage}"}],
+    "weiter": ["ziel", "start", "sales"]
+  }
+}
+</script>
+<script>
+(function(){
+  function markiere(wert){
+    var namen=String(wert||'').split(',').map(function(x){return x.trim();});
+    document.querySelectorAll('.feature-grid .card').forEach(function(k){
+      var h=k.querySelector('h3');
+      k.classList.toggle('is-match',!!h&&namen.indexOf(h.textContent.trim())>-1);
+    });
+  }
+  document.addEventListener('berater:aktion',function(e){if(e.detail&&e.detail.name==='feature')markiere(e.detail.wert);});
+  var m=/[?&]goal=([^&]+)/.exec(location.search);
+  if(m)markiere(decodeURIComponent(m[1].replace(/\+/g,' ')));
+})();
+</script>
+<script src="assets/js/berater.js" defer></script>
 </body>
 </html>

@@ -581,7 +581,27 @@ main { display: block; width: 100%; overflow-x: clip; padding: .5rem; }
 .menu-social { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .875rem; line-height: 1.25rem; color: var(--on-brand-70); }
 .menu-social a { transition: color .2s; }
 .menu-social a:hover { color: var(--on-brand); }
+
+/* ============ NEU 11.12.2026 (Bergmann AI): Chat-Farben und vom Chat markiertes Programm ============
+   Chat: assets/css/berater.css und assets/js/berater.js, Texte im Block berater-daten unten. */
+:root {
+  --berater-x: 1.25rem; --berater-y: 1.25rem; --berater-top: 5.5rem; --berater-z: 60;
+  --berater-bg: var(--background); --berater-ink: var(--ink); --berater-ink-2: #5f6571;
+  --berater-line: var(--hairline); --berater-line-2: #c9cdd5; --berater-hover: var(--surface); --berater-bot: var(--surface);
+  --berater-gast: var(--brand-deep); --berater-gast-ink: var(--on-brand);
+  --berater-accent: var(--brand-deep); --berater-accent-ink: var(--on-brand); --berater-focus: var(--brand);
+  --berater-btn-line: var(--on-brand);
+  --berater-font: 'Onest', system-ui, sans-serif; --berater-display: 'Onest', system-ui, sans-serif;
+  --berater-name-size: 1.2rem; --berater-radius: var(--radius-card); --berater-btn-size: .875rem;
+  --berater-shadow: 0 1.5rem 3rem -1.25rem rgb(15 47 99 / .35);
+}
+.prog-row.is-match .prog-name::after {
+  content: "Your match"; display: inline-block; margin-left: .75rem; padding: .2rem .65rem; vertical-align: middle;
+  border-radius: var(--radius-pill); background: var(--brand-deep); color: var(--on-brand);
+  font-size: .75rem; line-height: 1.2; font-weight: 500; letter-spacing: 0;
+}
 </style>
+<link rel="stylesheet" href="assets/css/berater.css">
 </head>
 <body>
 
@@ -1560,5 +1580,168 @@ safe(() => {
   }, 900));
 });
 </script>
+<!-- Chat "Baseline Assistant" (NEU 11.12.2026, Bergmann AI): Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten,
+     keine KI. Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI.
+     "programm" markiert die passende Zeile unter Training programs (auch per Link ?program=Adult%20Clinics),
+     "besuch" öffnet das Buchungsfenster und schreibt das Programm in die Nachricht. -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Baseline Assistant",
+  "knopf": "Ask a question",
+  "untertitel": "Automated assistant · not AI",
+  "untertitel_ki": "AI assistant",
+  "begruessung": "Hi. I'm the automated assistant of this page, not an AI. I can find the training program that fits you and answer with what this page says. Anything else goes to the club with your visit request.",
+  "begruessung_ki": "Hi. I'm an AI assistant. I can find the training program that fits you and answer your questions. Anything I'm not sure about goes to the club with your visit request.",
+  "hinweis": "Answers only from this page. What you type stays in your browser.",
+  "hinweis_ki": "Your questions are sent to an AI service to be answered.",
+  "ki_fehler": "The AI isn't reachable right now. Here is what this page says:",
+  "platzhalter": "Your question …",
+  "texte": {
+    "schliessen": "Close chat",
+    "vorschlaege": "Suggestions",
+    "frage_label": "Your question",
+    "senden": "Send question",
+    "gast": "You",
+    "tippt": "typing …",
+    "datenschutz": "Privacy"
+  },
+  "endpoint": "",
+  "frage_feld": "#contact-modal textarea[name=\"message\"]",
+  "start": ["programm", "plaetze", "besuch", "kontakt"],
+  "themen": {
+    "programm": {
+      "frage": "Which program fits me?",
+      "stichworte": ["which program", "program", "programs", "course", "lessons", "training", "fits me", "recommend", "level", "start playing", "beginner", "beginners", "new to tennis", "never played"],
+      "antwort": "Who is it for? I'll mark the matching program for you.",
+      "weiter": ["junior", "performance", "adult", "private"]
+    },
+    "junior": {
+      "frage": "My child (6–14)",
+      "stichworte": ["child", "children", "kid", "kids", "son", "daughter", "junior", "juniors", "school", "age"],
+      "ereignis": "programm",
+      "wert": "Junior Development",
+      "antwort": "Then Junior Development fits: fundamentals, footwork and match play for ages 6–14. James Okoro leads the juniors. I've marked the program.",
+      "aktionen": [{"text": "Book a visit for Junior Development", "ereignis": "besuch", "wert": "Junior Development"}, {"text": "Show the programs", "springen": "#programs"}],
+      "weiter": ["plaetze", "kontakt"]
+    },
+    "performance": {
+      "frage": "I play competitively",
+      "stichworte": ["competitive", "compete", "ranked", "ranking", "tournament", "matches", "advanced", "performance", "squad"],
+      "ereignis": "programm",
+      "wert": "Performance Squad",
+      "antwort": "Then Performance Squad fits: high-volume training for competitive and ranked players. Elena Sokolova is the performance coach. I've marked the program.",
+      "aktionen": [{"text": "Book a visit for Performance Squad", "ereignis": "besuch", "wert": "Performance Squad"}, {"text": "Show the programs", "springen": "#programs"}],
+      "weiter": ["plaetze", "kontakt"]
+    },
+    "adult": {
+      "frage": "Adult, in a small group",
+      "stichworte": ["adult", "adults", "group", "clinic", "clinics", "technique", "fitness", "recreational", "friends"],
+      "ereignis": "programm",
+      "wert": "Adult Clinics",
+      "antwort": "Then Adult Clinics fit: small-group sessions to sharpen technique and fitness. I've marked the program.",
+      "aktionen": [{"text": "Book a visit for Adult Clinics", "ereignis": "besuch", "wert": "Adult Clinics"}, {"text": "Show the programs", "springen": "#programs"}],
+      "weiter": ["private", "plaetze", "kontakt"]
+    },
+    "private": {
+      "frage": "One-to-one",
+      "stichworte": ["private", "one to one", "1 on 1", "personal", "individual", "alone", "private lesson", "private lessons"],
+      "ereignis": "programm",
+      "wert": "Private Coaching",
+      "antwort": "Then Private Coaching fits: one-to-one sessions tailored to your goals and schedule. I've marked the program.",
+      "aktionen": [{"text": "Book a visit for Private Coaching", "ereignis": "besuch", "wert": "Private Coaching"}, {"text": "Show the programs", "springen": "#programs"}],
+      "weiter": ["adult", "plaetze", "kontakt"]
+    },
+    "plaetze": {
+      "frage": "What courts do you have?",
+      "stichworte": ["court", "courts", "clay", "hard court", "indoor", "outdoor", "surface", "night", "lights", "reserve", "book a court", "facilities"],
+      "antwort": "Two court types are shown here. Redline Clay: a fast outdoor clay court for long, physical rallies. Harbor Court: a sheltered hard court for precision and night play.",
+      "aktionen": [{"text": "Show the courts", "springen": "#facilities"}],
+      "weiter": ["besuch", "programm"]
+    },
+    "trainer": {
+      "frage": "Who are the coaches?",
+      "stichworte": ["coach", "coaches", "trainer", "trainers", "instructor", "teacher", "who teaches"],
+      "antwort": "The page introduces Marco Vidal (Head Coach), Elena Sokolova (Performance Coach) and James Okoro (Juniors Lead).",
+      "weiter": ["programm", "besuch"]
+    },
+    "preis": {
+      "frage": "What does it cost?",
+      "stichworte": ["price", "prices", "cost", "how much", "fee", "fees", "membership", "member", "join", "dollar", "expensive"],
+      "antwort": "Prices and membership options aren't listed on this page yet. Book a visit and ask; your question goes with the request.",
+      "aktionen": [{"text": "Ask in the visit request", "frage": true, "ereignis": "besuch", "wert": ""}],
+      "weiter": ["programm", "besuch"]
+    },
+    "besuch": {
+      "frage": "Book a visit",
+      "stichworte": ["visit", "book", "booking", "trial", "try", "see the club", "tour", "come by", "appointment"],
+      "antwort": "Happy to. I'll open the visit request. Tell the club what you'd like to play.",
+      "aktionen": [{"text": "Open the visit request", "ereignis": "besuch", "wert": ""}],
+      "weiter": ["programm", "plaetze"]
+    },
+    "kontakt": {
+      "frage": "Where are you?",
+      "stichworte": ["where", "address", "location", "directions", "contact", "phone", "call", "email", "reach"],
+      "antwort": "Baseline is at 120 Court Lane, New York. You can call +1 (212) 555-0148 or send a visit request here.",
+      "aktionen": [{"text": "Call the club", "link": "tel:+12125550148"}, {"text": "Open the visit request", "ereignis": "besuch", "wert": ""}],
+      "weiter": ["besuch", "programm"]
+    },
+    "daten": {
+      "frage": "Does this chat store my data?",
+      "stichworte": ["this chat", "chat store", "privacy", "data", "cookies", "tracking"],
+      "antwort": "This assistant stores nothing. What you type stays in your browser. Only what you send in the visit request goes to the club."
+    },
+    "ki": {
+      "frage": "Are you an AI?",
+      "stichworte": ["ai", "bot", "robot", "chatgpt", "artificial", "real person"],
+      "antwort": "No. I'm an automated assistant with fixed answers from this page, not an AI. If I can't answer, I'll put your question into the visit request.",
+      "antwort_ki": "Yes, I'm an AI assistant. If I'm not sure about something, I'll put your question into the visit request.",
+      "weiter": ["programm", "besuch"]
+    },
+    "hallo": {
+      "frage": "Hello",
+      "stichworte": ["hello", "hi", "hey", "good morning", "good evening"],
+      "antwort": "Hi. How can I help?"
+    },
+    "danke": {
+      "frage": "Thanks",
+      "stichworte": ["thanks", "thank you", "great", "cool", "perfect"],
+      "antwort": "You're welcome. See you on court."
+    }
+  },
+  "unbekannt": {
+    "antwort": "That isn't on this page. I can put your question into the visit request, so the club answers you directly.",
+    "aktionen": [{"text": "Put my question in the request", "frage": true, "ereignis": "besuch", "wert": ""}],
+    "weiter": ["programm", "plaetze", "kontakt"]
+  }
+}
+</script>
+<script>
+(function () {
+  function markiere(name) {
+    document.querySelectorAll('.prog-row').forEach(function (row) {
+      var n = row.querySelector('.prog-name');
+      row.classList.toggle('is-match', !!n && n.textContent.trim() === name);
+    });
+  }
+  function besuch(programm) {
+    if (window.berater) window.berater.schliessen(false);
+    var opener = document.querySelector('.hdr-cta[data-open-contact]') || document.querySelector('[data-open-contact]');
+    if (opener) opener.click();
+    var feld = document.querySelector('#contact-modal textarea[name="message"]');
+    if (feld && programm) {
+      var satz = "I'd like to try " + programm + '.';
+      if (feld.value.indexOf(satz) === -1) feld.value = (satz + (feld.value.trim() ? '\n' + feld.value.trim() : ''));
+    }
+  }
+  document.addEventListener('berater:aktion', function (e) {
+    var d = e.detail || {};
+    if (d.name === 'programm') markiere(d.wert);
+    if (d.name === 'besuch') besuch(d.wert);
+  });
+  var m = /[?&]program=([^&]+)/.exec(location.search);
+  if (m) markiere(decodeURIComponent(m[1].replace(/\+/g, ' ')));
+})();
+</script>
+<script src="assets/js/berater.js" defer></script>
 </body>
 </html>
