@@ -1,7 +1,7 @@
 # Vorlage „Solar“
 
 Website für einen Elektro- und Heizungsbetrieb (Photovoltaik, Stromspeicher, Wallbox, Wärmepumpe), gestaltet nach dem
-Vorbild der Produktseiten von Apple (z. B. der Seite eines Pro-iPhones): schwarze Bühne, riesige Produktbilder,
+Vorbild der Produktseiten von Apple (z. B. der Seite eines Pro-iPhones): nachtblaue Bühne, riesige Produktbilder,
 große Kennzahlen, Highlights zum Wischen, eine Szene, die beim Scrollen einen Tag am Haus zeigt, und ein Wähler, der
 das Bild wechselt. Übernommen sind nur Aufbau und Gestaltungsprinzipien, keine Texte, Bilder, Schriften oder Code von Apple.
 
@@ -17,10 +17,11 @@ Reines HTML, CSS und JavaScript. Kein Build-Schritt, keine fremden Server (Schri
 
 | Abschnitt | Was passiert |
 |---|---|
-| Einstieg | Das Haus im Abendlicht über die ganze Breite; am Laptop liegt die Überschrift unten links auf dem Teil des Fotos, der ins Schwarz ausläuft (am Handy steht sie unter dem Foto), rechts eine Leiste „Festpreis nach dem Termin“ mit Knopf |
+| Einstieg (neu 11.12.2026, nach Entwurf des Inhabers) | Das Haus am Abend füllt den ersten Bildschirm, links läuft das Foto ins Nachtblau aus. Darauf: Zeile „Photovoltaik · Speicher · Wallbox · Wärmepumpe“, Überschrift „Ihre Solaranlage. Ihre Zukunft.“ (das Wort Solaranlage in Orange), Unterzeile, Knopf „Jetzt unverbindlich anfragen“, unten drei Vorteile mit Symbol (Festpreis, Sparen, Unabhängiger). Die Kopfzeile ist über dem Foto durchsichtig und wird beim Scrollen nachtblau |
+| Was führt Sie zu uns? | vier Karten mit Foto (Anlage planen, Störung oder Service, Erst informieren, Nachrüsten), darunter „Ganze Seite ansehen“. Vor der Wahl endet die Seite hier (siehe „Adaptive Seite“) |
 | Die Highlights | fünf große dunkle Karten zum Wischen (Module, Speicher, Wallbox, Wärmepumpe, App), mit Pfeilknöpfen und Pfeiltasten |
 | Aussage | „Ein Dach. Vier Bausteine. Ein Betrieb.“ mit drei großen Zahlen |
-| Ein Tag mit Ihrer Anlage | Das Bild füllt die ganze Breite und bleibt stehen, beim Scrollen läuft die Uhr von 6:30 bis 21:30: Licht und Himmel wechseln, abends gehen die Lichter an. Fünf schwarze Karten mit Uhrzeit und Erklärung laufen links über das Bild |
+| Ein Tag mit Ihrer Anlage | Das Bild füllt die ganze Breite und bleibt stehen, beim Scrollen läuft die Uhr von 6:30 bis 21:30: Licht und Himmel wechseln, abends gehen die Lichter an. Fünf dunkle Karten mit Uhrzeit und Erklärung laufen links über das Bild |
 | Photovoltaik | große Überschrift, Foto vom Dach mit den Modulen, drei Kennzahlen (typische Werte) |
 | Speicher | Wähler 5 / 7,5 / 10 kWh: das Bild wechselt auf 2, 3 oder 4 Module, dazu die Karte „Notstrom auf Wunsch“ |
 | Wallbox | großes Bild, zwei Kennzahlen (11 kW, Typ 2) |
@@ -38,9 +39,13 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
    „Musterstadt“ ersetzen, `<title>` und Beschreibung anpassen. Das Zeichen (Dachfirst mit Sonne) steht als `<symbol>`
    oben in jeder Seite (hell für die dunkle Kopfzeile, dunkel für den hellen Schluss) und als `assets/img/zeichen.svg`.
    Durch das Logo des Kunden ersetzen, am besten als SVG.
-2. **Farben und Schrift:** nur im `:root`-Block oben in `assets/css/style.css`. Markenfarbe ist Sonnengelb `#ffd21f` als
-   Knopffläche mit dunkler Schrift (11,8 : 1); auf Schwarz dient es auch als Fokusring (14,5 : 1). Textlinks im hellen Teil
-   nehmen das dunkle Senfgelb `#715c00` (6,5 : 1), weil Gelb auf Weiß als Schrift nicht lesbar ist.
+2. **Farben und Schrift:** nur im `:root`-Block oben in `assets/css/style.css`. Seit 11.12.2026 kommen die Farben aus dem
+   Abendfoto des Hauses: Nachtblau `#0b1a2b` als Grund (wie der Himmel), Orange `#f7951d` als Markenfarbe (wie das Licht am
+   Horizont). Orange ist Knopffläche mit nachtblauer Schrift (8 : 1) und auf Nachtblau auch Fokusring (7,8 : 1). Textlinks
+   nehmen eigene Töne: auf Nachtblau das hellere `#feb66a` (10 : 1), im hellen Teil das dunkle `#9a5c13` (5,1 : 1), weil
+   Orange auf Weiß als Schrift nicht lesbar ist. Als Knopffläche auf Weiß hat Orange nur 2,2 : 1; das ist erlaubt, weil die
+   Schrift darauf 8 : 1 hat und der Fokusring im hellen Teil die Linkfarbe nimmt (WCAG 1.4.11). Rot und Grün für Fehler und
+   Erfolg stehen nur auf hellen Flächen und immer mit Symbol und Wort.
 3. **Texte:** direkt in `index.html`. Alle Sätze sind Beispieltexte. **Vom Kunden bestätigen lassen:** „Festpreis nach dem
    Termin“, „Beratung bei Ihnen zu Hause“, Anmeldung und Förderantrag, die Kennzahlen (um 430 W je Modul, 6–15 kWp,
    2,5 kWh je Speichermodul, 11 kW, Typ 2), „Notstrom auf Wunsch“, die Zahlen in der App (Beispielanlage). Nichts davon ist echt.
@@ -114,7 +119,7 @@ Die Seite baut ihre Mitte für jeden Besucher passend um. Kopfzeile, Einstieg un
 Knopf oben rechts und einige Texte ändern sich. Sie setzt dabei nur Bausteine zusammen, die schon im HTML stehen. Es entsteht nie
 neuer Code und kein neuer Inhalt.
 
-**Vier Wege**, gewählt über die Karten „Was führt Sie zu uns?“ im Einstieg:
+**Vier Wege**, gewählt über die Karten „Was führt Sie zu uns?“ direkt unter dem Einstieg:
 
 | Weg | Mitte der Seite | Knopf oben |
 |---|---|---|
@@ -123,8 +128,30 @@ neuer Code und kein neuer Inhalt.
 | Erst informieren | Highlights → Ein Tag → Rechner → Ein Betrieb für alles → Service → Ablauf → Fragen → Anfrage | Frage stellen |
 | Nachrüsten | Nachrüst-Auswahl → Speicher → Wallbox → Wärmepumpe → Ablauf → Fragen → Anfrage | Nachrüsten anfragen |
 
-Ohne Wahl zeigt sie die ganze Seite wie bisher. Oben links steht dann „Ansicht: …“ zum Wechseln, am Ende „Weitere Themen“ zum
-Dazuholen einzelner Abschnitte. Ein Link oder Chat-Sprung auf einen ausgeblendeten Abschnitt holt ihn automatisch dazu.
+Nach der Wahl steht oben links „Ansicht: …“ zum Wechseln, am Ende „Weitere Themen“ zum Dazuholen einzelner Abschnitte. Ein
+Link oder Chat-Sprung auf einen ausgeblendeten Abschnitt holt ihn automatisch dazu.
+
+**Erst wählen, dann weiter (neu 11.12.2026, Wunsch des Inhabers).** Beim ersten Besuch endet die Seite mit den vier Karten:
+Man kann nur ein Stück scrollen, bis zur Auswahl. Darunter stehen „Ganze Seite ansehen“ sowie Impressum und Datenschutz (die
+Fußzeile erscheint erst nach der Wahl, Impressum bleibt so mit einem Klick erreichbar). Eingeschaltet mit `"tor": true` im
+Block `adaptiv-daten`; ohne diesen Eintrag zeigt die Seite vor der Wahl wie früher alles.
+
+Die Sperre ist nie eine Falle. Sie entfällt oder öffnet sich, wenn
+
+- der Besucher über einen Link mit `?weg=…`, passenden `utm_`-Wörtern oder mit einem Sprungziel (`#anfrage`, z. B. aus dem
+  Impressum) kommt,
+- er in diesem Besuch schon gewählt hat (auch „Ganze Seite“) und die Seite neu lädt,
+- er einen Link der Kopfzeile, den Knopf im Einstieg oder einen Chat-Sprung nutzt. Der Knopf im Einstieg öffnet den Weg
+  „Anlage planen“ und springt zur Anfrage (`data-tor-weg="planen"`), „FAQ“ öffnet die ganze Seite bei den Fragen,
+- JavaScript fehlt (dann ist alles sichtbar, die Karten sind ausgeblendet) oder `adaptiv.js` nicht lädt (nach 3 Sekunden
+  öffnet ein Notfall-Schalter im Kopf der Seite alles).
+
+**Die Seite baut sich vor dem Besucher auf.** Nach dem Klick wächst aus der Karte eine nachtblaue Fläche. Darauf erscheint der
+Bauplan: Titel des Wegs, die Abschnitte als Bausteine, die nacheinander einrasten, ein Fortschrittsbalken und am Ende „Ihre
+Seite steht“. Dann hebt sich die Fläche nach oben weg, und Überschriften, Texte, Bilder und Karten des ersten Abschnitts
+fliegen an ihren Platz. Dauer etwa 2,5 Sekunden; Tippen, Klicken oder eine Taste überspringt den Bauplan. Mit „Weniger
+Bewegung“ im System gibt es keinen Bauplan und keinen Flug, die Seite steht sofort. Der Fokus landet auf der Überschrift des
+ersten Abschnitts.
 
 **Woran die Seite die Absicht erkennt** (alles im Browser, nichts wird verschickt; nur der gewählte Weg bleibt für den Besuch
 in sessionStorage):
@@ -165,7 +192,10 @@ Anfragen gehen vorerst über das E-Mail-Programm des Besuchers (mailto). Die Emp
 
 Abschnitte bekommen `data-baustein="name"` und `data-baustein-name="Name für Besucher"`. Weitere Attribute:
 `data-weg-text='{"informieren": "Frage senden"}'` (Text je Weg), `data-nur-weg="stoerung"` (nur in diesem Weg),
-`data-braucht-js` (ohne JavaScript ausgeblendet). Die Technik (`assets/js/adaptiv.js`, `assets/css/adaptiv.css`) ist für alle
+`data-braucht-js` (ohne JavaScript ausgeblendet), `data-adaptiv-start` (der Abschnitt mit den Karten),
+`data-weg-alles` (Knopf „Ganze Seite ansehen“), `data-adaptiv-nach-tor` (erst nach der Wahl sichtbar, z. B. Fußzeile),
+`data-adaptiv-nur-tor` (nur vor der Wahl sichtbar, z. B. Impressum unter den Karten), `data-tor-weg="planen"` (welchen Weg ein
+Link vor der Wahl öffnet) und `data-cta-text` (der Teil des Knopfs oben, dessen Text je Weg wechselt; der Pfeil bleibt). Die Technik (`assets/js/adaptiv.js`, `assets/css/adaptiv.css`) ist für alle
 Vorlagen gleich gedacht. Farben kommen aus den Variablen `--adaptiv-*` im `:root` von `assets/css/style.css`.
 
 **Für die KI später:** `window.adaptiv.plan({ weg: "planen", bausteine: ["dach-check", "vergleich", "anfrage"] })`. Unbekannte

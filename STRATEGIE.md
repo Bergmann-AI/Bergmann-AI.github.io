@@ -26,6 +26,7 @@ Stand 11.12.2026, Bestandteil A „Adaptive Websites“: Der Inhaber will Websit
 - Klare Herkunft baut sofort um, mit Hinweis und „Ganze Seite ansehen“. Verhalten schlägt nur vor, die Seite springt nie von selbst.
 - Sichtbarer Aufbau beim Umbau. Messen vorerst nicht. Anfragen erst per E-Mail, später über n8n.
 - Solar-Wege: Anlage planen, Störung oder Service, Erst informieren, Nachrüsten. Neue Bausteine: Störungs-Assistent, Dach-Check, Lohnt-sich-Rechner (mit sichtbar markierten Beispielwerten), Wunschtermin.
+- Nachtrag 11.12.2026 (Entwurf des Inhabers als Bild): Einstieg wie im Entwurf (Haus am Abend, „Ihre Solaranlage. Ihre Zukunft.“), Farben aus dem Foto (Nachtblau und Orange). Beim ersten Besuch endet die Seite mit den Karten, weiter geht es erst nach der Wahl (Schalter `"tor": true`). Nach dem Klick baut sich die Seite sichtbar in Stücken auf (Bauplan, dann fliegen die Teile an ihren Platz, überspringbar, aus bei „Weniger Bewegung“). Impressum und Datenschutz bleiben vor der Wahl erreichbar.
 - Beschreibung und Einrichtung: `vorlagen/solar/README.md`, Abschnitt „Neu: Adaptive Seite“.
 
 ## 1. Vision

@@ -22,6 +22,15 @@
     window.matchMedia('(min-width: 1060px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
+  // ---------------------------------------------------------------- Kopfzeile: über dem Einstieg durchsichtig, ab dem ersten Scrollen fest
+  var kopfzeile = document.querySelector('.nav--klar');
+  if (kopfzeile) {
+    var festLaeuft = false;
+    var fest = function () { festLaeuft = false; kopfzeile.classList.toggle('nav--fest', window.scrollY > 8); };
+    window.addEventListener('scroll', function () { if (!festLaeuft) { festLaeuft = true; requestAnimationFrame(fest); } }, { passive: true });
+    fest();
+  }
+
   // ---------------------------------------------------------------- Highlights: Pfeilknöpfe und Pfeiltasten
   var leiste = document.querySelector('.leiste');
   if (leiste) {

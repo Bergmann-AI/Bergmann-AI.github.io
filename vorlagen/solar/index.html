@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="page-type" content="product">
   <meta name="site-kind" content="other">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0b1a2b">
   <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -17,10 +17,13 @@
   <script>
     document.documentElement.classList.add('js');
     /* Adaptive Seite: Kommt der Besucher mit einem Weg (?weg=… oder Reload), bleibt die Mitte bis zum Umbau verborgen.
+       Ohne Weg (erster Besuch, kein #Ziel im Link) gilt die Sperre: Unter dem Einstieg steht nur die Auswahl
+       „Was führt Sie zu uns?“, der Rest erscheint erst nach dem Klick (adaptiv-tor, NEU 11.12.2026).
        Lädt adaptiv.js nicht, zeigt die Seite nach 3 Sekunden trotzdem alles. */
     try {
-      var w = new URLSearchParams(location.search).get('weg') || sessionStorage.getItem('solar-weg');
-      if (w) { document.documentElement.setAttribute('data-weg-start', w); setTimeout(function () { document.documentElement.classList.add('adaptiv-bereit'); }, 3000); }
+      var d = document.documentElement, w = new URLSearchParams(location.search).get('weg') || sessionStorage.getItem('solar-weg');
+      if (w) { d.setAttribute('data-weg-start', w); setTimeout(function () { d.classList.add('adaptiv-bereit'); }, 3000); }
+      else if (location.hash.length < 2) { d.classList.add('adaptiv-tor'); setTimeout(function () { if (!window.adaptiv) d.classList.remove('adaptiv-tor'); }, 3000); }
     } catch (e) {}
   </script>
 </head>
@@ -55,27 +58,27 @@
   <symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
   <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
-  <!-- Zeichen von Firstwerk: Dachfirst mit Sonne (eigener Entwurf), hell für dunkle Flächen -->
-  <symbol id="zeichen" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f5f5f3"/><path d="M7 21.5 16 12l9 9.5" fill="none" stroke="#1d1c1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="9.5" r="2.6" fill="#e09a00"/></symbol>
-  <symbol id="zeichen-dunkel" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1d1c1a"/><path d="M7 21.5 16 12l9 9.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="9.5" r="2.6" fill="#ffd21f"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-sparschwein" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></symbol>
+  <symbol id="i-preis" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M7 12h5"/><path d="M15 9.4a4 4 0 1 0 0 5.2"/></symbol>
+  <!-- Zeichen von Firstwerk: Dachfirst mit Sonne (eigener Entwurf), hell für dunkle Flächen; Farben wie Abendhimmel und Licht -->
+  <symbol id="zeichen" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#ecf1f5"/><path d="M7 21.5 16 12l9 9.5" fill="none" stroke="#0b1a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="9.5" r="2.6" fill="#e07d00"/></symbol>
+  <symbol id="zeichen-dunkel" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b1a2b"/><path d="M7 21.5 16 12l9 9.5" fill="none" stroke="#ecf1f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="9.5" r="2.6" fill="#f7951d"/></symbol>
 </svg>
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="nav">
+<header class="nav nav--klar">
   <div class="nav__in">
     <a class="brand" href="#inhalt" aria-label="Firstwerk – zum Seitenanfang"><svg aria-hidden="true"><use href="#zeichen"/></svg>Firstwerk</a>
     <span class="nav__ansicht" data-adaptiv-anzeige></span>
     <nav class="nav__links" aria-label="Hauptnavigation" data-adaptiv-nav>
-      <a href="#highlights">Highlights</a>
-      <a href="#tag">Ein Tag</a>
-      <a href="#photovoltaik">Photovoltaik</a>
-      <a href="#speicher">Speicher</a>
-      <a href="#wallbox">Wallbox</a>
-      <a href="#waermepumpe">Wärmepumpe</a>
-      <a href="#vergleich">Vergleich</a>
+      <a href="#highlights">Vorteile</a>
+      <a href="#aussage">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#fragen">FAQ</a>
     </nav>
-    <a class="btn btn--fill btn--sm nav__cta" href="#anfrage" data-adaptiv-cta>Beratung anfragen</a>
+    <a class="btn btn--rand btn--sm nav__cta" href="#anfrage" data-adaptiv-cta data-tor-weg="planen"><span data-cta-text>Beratung anfragen</span><svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
       <svg class="icon auf" aria-hidden="true"><use href="#i-menu"/></svg>
       <svg class="icon zu" aria-hidden="true"><use href="#i-zu"/></svg>
@@ -84,46 +87,92 @@
 </header>
 <div class="menu" id="menu" hidden>
   <ul data-adaptiv-nav>
-    <li><a href="#highlights">Highlights</a></li>
-    <li><a href="#tag">Ein Tag</a></li>
+    <li><a href="#highlights">Vorteile</a></li>
+    <li><a href="#aussage">Leistungen</a></li>
     <li><a href="#photovoltaik">Photovoltaik</a></li>
     <li><a href="#speicher">Speicher</a></li>
     <li><a href="#wallbox">Wallbox</a></li>
     <li><a href="#waermepumpe">Wärmepumpe</a></li>
-    <li><a href="#vergleich">Vergleich</a></li>
-    <li><a href="#fragen">Fragen</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#fragen">FAQ</a></li>
   </ul>
-  <a class="btn btn--fill" href="#anfrage" data-adaptiv-cta>Beratung anfragen</a>
+  <a class="btn btn--fill" href="#anfrage" data-adaptiv-cta data-tor-weg="planen">Beratung anfragen</a>
 </div>
 
 <main id="inhalt" data-empfaenger="anfrage@example.com">
 
-  <!-- 1 Einstieg: das Haus im Abendlicht über die ganze Breite, darunter Überschrift und Anfrage -->
-  <section class="start" aria-labelledby="t-start" data-adaptiv-start>
-    <div class="start__buehne">
-      <div class="start__bild"><picture data-motiv="hero">
-  <source type="image/avif" srcset="assets/img/hero-640.avif 640w, assets/img/hero-960.avif 960w, assets/img/hero-1280.avif 1280w, assets/img/hero-1536.avif 1536w" sizes="100vw">
-  <source type="image/webp" srcset="assets/img/hero-640.webp 640w, assets/img/hero-960.webp 960w, assets/img/hero-1280.webp 1280w, assets/img/hero-1536.webp 1536w" sizes="100vw">
-  <img src="assets/img/hero-1536.webp" width="1536" height="1024" alt="Weißes Einfamilienhaus im Abendlicht mit schwarzen Solarmodulen auf dem Dach, Speicher und Wärmepumpe an der Hauswand und einem Elektroauto im Carport" fetchpriority="high">
+  <!-- 1 Einstieg (NEU 11.12.2026, nach Entwurf des Inhabers): das Haus am Abend über den ganzen Bildschirm,
+       links Überschrift und Anfrage, unten drei Vorteile. Die Kopfzeile liegt durchsichtig darüber. -->
+  <section class="start" aria-labelledby="t-start">
+    <div class="start__bild"><picture data-motiv="hero">
+  <source type="image/avif" srcset="assets/img/tag/tag-04-960.avif 960w, assets/img/tag/tag-04-1536.avif 1536w" sizes="(max-width: 699px) 180vw, 100vw">
+  <source type="image/webp" srcset="assets/img/tag/tag-04-960.webp 960w, assets/img/tag/tag-04-1536.webp 1536w" sizes="(max-width: 699px) 180vw, 100vw">
+  <img src="assets/img/tag/tag-04-1536.webp" width="1536" height="1024" alt="Einfamilienhaus am Abend: Solarmodule auf dem Dach, Speicher und Wärmepumpe an der Hauswand, E-Auto im Carport" fetchpriority="high">
 </picture></div>
+    <div class="start__in">
+      <div class="start__text">
+        <p class="start__kicker"><span>Photovoltaik&nbsp;·</span> <span>Speicher&nbsp;·</span> <span>Wallbox&nbsp;·</span> <span>Wärmepumpe</span></p>
+        <h1 class="start__titel" id="t-start"><span>Ihre</span> <span class="start__marke">Solaranlage.</span> <span>Ihre Zukunft.</span></h1>
+        <p class="start__sub">Strom selbst erzeugen, unabhängiger werden und langfristig Kosten sparen.</p>
+        <a class="btn btn--fill btn--gross start__cta" href="#anfrage" data-tor-weg="planen">Jetzt unverbindlich anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <ul class="start__vorteile" aria-label="Ihre Vorteile">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-preis"/></svg><p><strong>Festpreis</strong><span>Nach dem Termin bei Ihnen vor Ort</span></p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg><p><strong>Sparen</strong><span>Ihre Stromkosten senken</span></p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><p><strong>Unabhängiger</strong><span>Weniger Strom aus dem Netz</span></p></li>
+      </ul>
     </div>
-    <div class="start__fuss">
-      <div>
-        <h1 class="t-hero" id="t-start">Solaranlage und Wärmepumpe für Ihr Haus.</h1>
+  </section>
+
+  <!-- NEU 11.12.2026: Auswahl „Was führt Sie zu uns?“. Bis zur Wahl endet die Seite hier (Sperre, html.adaptiv-tor).
+       Jede Karte baut die Seite für ihren Weg vor den Augen des Besuchers auf. Ohne JavaScript ausgeblendet. -->
+  <section class="wegwahl" id="wegwahl" aria-labelledby="t-wege" data-adaptiv-start data-braucht-js>
+    <div class="wrap">
+      <div class="wegwahl__kopf">
+        <h2 class="t-h2" id="t-wege">Was führt Sie zu uns?</h2>
+        <p class="t-text">Wählen Sie Ihr Anliegen. Danach baut sich die Seite passend für Sie auf.</p>
       </div>
-      <div class="pille">
-        <p>Festpreis nach dem Termin bei Ihnen vor Ort</p>
-        <a class="btn btn--fill" href="#anfrage">Beratung anfragen</a>
+      <div class="wege__raster">
+        <button class="weg" type="button" data-weg-wahl="planen" aria-pressed="false">
+          <span class="weg__bild"><picture>
+            <source type="image/avif" srcset="assets/img/module-640.avif 640w, assets/img/module-960.avif 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/module-640.webp 640w, assets/img/module-960.webp 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/module-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg>Anlage planen</span><span class="weg__text">Dach-Check, Pakete, Angebot mit Festpreis</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="stoerung" aria-pressed="false">
+          <span class="weg__bild"><picture>
+            <source type="image/avif" srcset="assets/img/luefter2-400.avif 400w, assets/img/luefter2-640.avif 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/luefter2-400.webp 400w, assets/img/luefter2-640.webp 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/luefter2-640.webp" width="640" height="498" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Störung oder Service</span><span class="weg__text">Fehler melden, Wartung vereinbaren</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="informieren" aria-pressed="false">
+          <span class="weg__bild"><picture>
+            <source type="image/avif" srcset="assets/img/hero-640.avif 640w, assets/img/hero-960.avif 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/hero-640.webp 640w, assets/img/hero-960.webp 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/hero-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-buch"/></svg>Erst informieren</span><span class="weg__text">Lohnt sich das? Wie läuft es ab?</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="nachruesten" aria-pressed="false">
+          <span class="weg__bild"><picture>
+            <source type="image/avif" srcset="assets/img/wallbox-400.avif 400w, assets/img/wallbox-640.avif 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/wallbox-400.webp 400w, assets/img/wallbox-640.webp 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/wallbox-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nachrüsten</span><span class="weg__text">Speicher, Wallbox oder Wärmepumpe dazu</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
       </div>
-      <!-- NEU 11.12.2026: Startkarten der adaptiven Seite. Jede Karte baut die Mitte der Seite für ihren Weg um. -->
-      <div class="wege" role="group" aria-labelledby="t-wege">
-        <h2 class="wege__frage" id="t-wege">Was führt Sie zu uns?</h2>
-        <div class="wege__raster">
-          <button class="weg" type="button" data-weg-wahl="planen" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg><span class="weg__titel">Anlage planen</span><span class="weg__text">Dach-Check, Pakete, Angebot mit Festpreis</span></button>
-          <button class="weg" type="button" data-weg-wahl="stoerung" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg><span class="weg__titel">Störung oder Service</span><span class="weg__text">Fehler melden, Wartung vereinbaren</span></button>
-          <button class="weg" type="button" data-weg-wahl="informieren" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-buch"/></svg><span class="weg__titel">Erst informieren</span><span class="weg__text">Lohnt sich das? Wie läuft es ab?</span></button>
-          <button class="weg" type="button" data-weg-wahl="nachruesten" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="weg__titel">Nachrüsten</span><span class="weg__text">Speicher, Wallbox oder Wärmepumpe dazu</span></button>
-        </div>
+      <div class="wegwahl__fuss">
+        <button class="btn btn--line" type="button" data-weg-alles>Ganze Seite ansehen</button>
+        <nav class="wegwahl__recht" aria-label="Rechtliches" data-adaptiv-nur-tor><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
       </div>
     </div>
   </section>
@@ -739,7 +788,7 @@
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" data-adaptiv-nach-tor>
   <div class="wrap">
     <div class="foot__klein">
       <p>Vorlage: Firmenname, Adresse und alle Angaben auf dieser Seite sind Beispiele. Die Produktbilder sind eigene 3D-Darstellungen und zeigen keine bestimmten Hersteller. Kennzahlen mit „typisch“ sind übliche Werte, keine Zusage.</p>
@@ -995,6 +1044,7 @@
 <script type="application/json" id="adaptiv-daten">
 {
   "speicher": "solar-weg",
+  "tor": true,
   "schwelle": 3,
   "verweilen_sekunden": 6,
   "wege": [

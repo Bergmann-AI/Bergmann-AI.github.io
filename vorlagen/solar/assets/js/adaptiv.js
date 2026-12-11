@@ -12,6 +12,13 @@
    - Texte je Weg: data-weg-text='{"planen":"…"}'           Nur in bestimmten Wegen: data-nur-weg="planen stoerung"
    - Abschnitte, die JavaScript brauchen: data-braucht-js (ohne JavaScript ausgeblendet)
    - Rezepte und Signale: <script type="application/json" id="adaptiv-daten">
+   - Sperre bis zur Wahl (NEU 11.12.2026): "tor": true in den Rezepten. Beim ersten Besuch ohne Ziel endet die Seite
+     unter der Auswahl. Das Snippet im <head> setzt html.adaptiv-tor früh, damit nichts aufblitzt.
+     Fußzeile: data-adaptiv-nach-tor (erscheint erst nach der Wahl), Ersatz-Links solange: data-adaptiv-nur-tor.
+     Links auf Abschnitte hinter der Sperre öffnen die Seite und springen hin; data-tor-weg="planen" wählt dabei einen Weg.
+     Knopf „Ganze Seite“: data-weg-alles. Text im Knopf, der sich je Weg ändert: <span data-cta-text>.
+   - Sichtbarer Aufbau: Karten und Links an der Sperre zeigen einen Bauplan über den ganzen Bildschirm, danach fliegen
+     die Teile des ersten Abschnitts an ihren Platz. Andere Wege (Menü, Vorschlag, Chat) bauen leichter auf.
 
    Woran die Seite die Absicht erkennt (nur im Browser, nichts wird verschickt oder gespeichert,
    nur der gewählte Weg für diesen Besuch in sessionStorage):
@@ -23,6 +30,7 @@
    Für die KI später: window.adaptiv.plan({ weg, bausteine: [...] }) nimmt einen Bauplan an.
    Unbekannte Bausteine werden verworfen. So kann eine KI nur zusammenstellen, nie Inhalte erfinden.
    Die Seite meldet jeden Umbau als Ereignis "adaptiv:weg" (detail: weg, titel, quelle, bausteine).
+   Mit „Bewegung reduzieren“ im System gibt es keinen Aufbau: Die Seite wechselt sofort.
    ===================================================================== */
 (function () {
   'use strict';
@@ -36,13 +44,25 @@
   var T = {
     ansicht: 'Ansicht', waehlen: 'Ansicht wählen', alles: 'Ganze Seite ansehen', bau: 'Ihre Seite wird zusammengestellt',
     fertig: 'Zusammengestellt', mehr: 'Weitere Themen', mehr_text: 'Diese Abschnitte gehören nicht zu Ihrer Ansicht. Sie können sie dazuholen.',
-    ja: 'Ja, gern', nein: 'Nein, danke', link: 'Passend zu Ihrem Link zeigen wir Ihnen die Ansicht', ok: 'Gut so', schliessen: 'Schließen'
+    ja: 'Ja, gern', nein: 'Nein, danke', link: 'Passend zu Ihrem Link zeigen wir Ihnen die Ansicht', ok: 'Gut so', schliessen: 'Schließen',
+    ganze: 'Ganze Seite', vorhang: 'Ihre Seite wird gebaut', vorhang_fertig: 'Ihre Seite steht', weitere: 'weitere Abschnitte',
+    ueberspringen: 'Klicken oder eine Taste drücken, um zu überspringen', ueberspringen_touch: 'Tippen, um zu überspringen'
   };
   Object.keys(cfg.texte || {}).forEach(function (k) { T[k] = cfg.texte[k]; });
   var KEY = cfg.speicher || 'adaptiv-weg';
   var SCHWELLE = cfg.schwelle || 3;
   var VERWEILEN = (cfg.verweilen_sekunden || 6) * 1000;
   function rm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function neu(tag, klasse, text) { var e = document.createElement(tag); if (klasse) e.className = klasse; if (text != null) e.textContent = text; return e; }
+
+  // Sperre bis zur Wahl: erst wenn der Besucher gewählt hat, steht mehr als Einstieg und Auswahl auf der Seite
+  var TOR = !!cfg.tor;
+  var torOffen = !TOR;
+  function torZu() { return !torOffen; }
+  function torAuf() { if (torOffen) return; torOffen = true; html.classList.remove('adaptiv-tor'); }
+  function hinterTor(el) {
+    return !!(el && el.closest && (el.closest('main > [data-baustein]') || el.closest('[data-adaptiv-nach-tor]') || el.closest('.adaptiv-mehr')));
+  }
 
   var wege = {}, reihe = [];
   (cfg.wege || []).forEach(function (w) { if (w && w.id) { wege[w.id] = w; reihe.push(w.id); } });
@@ -70,7 +90,8 @@
     return { el: el, ur: el.innerHTML, vorlage: el.firstElementChild ? el.firstElementChild.cloneNode(true) : null };
   });
   var ctas = Array.prototype.slice.call(document.querySelectorAll('[data-adaptiv-cta]')).map(function (el) {
-    return { el: el, text: el.textContent, href: el.getAttribute('href') };
+    var t = el.querySelector('[data-cta-text]') || el;   // Text in einem eigenen <span>, damit ein Pfeil im Knopf bleibt
+    return { el: el, t: t, text: t.textContent, href: el.getAttribute('href') };
   });
   var nurWegEls = Array.prototype.filter.call(document.querySelectorAll('[data-nur-weg]'), function (el) { return !el.hasAttribute('data-baustein'); });
   var karten = Array.prototype.slice.call(document.querySelectorAll('[data-weg-wahl]'));
@@ -167,7 +188,7 @@
       });
     });
     ctas.forEach(function (c) {
-      c.el.textContent = w && w.cta ? w.cta.text : c.text;
+      c.t.textContent = w && w.cta ? w.cta.text : c.text;
       c.el.setAttribute('href', w && w.cta ? w.cta.ziel : c.href);
     });
     karten.forEach(function (k) { k.setAttribute('aria-pressed', String(k.getAttribute('data-weg-wahl') === weg)); });
@@ -230,7 +251,7 @@
     sichtbar.push(el);
     mehrLeiste();
     if (springen) {
-      el.scrollIntoView({ behavior: rm() ? 'auto' : 'smooth', block: 'start' });
+      springe(el, false);
       aufbauen([el], false);
       fokus(el);
     }
@@ -249,17 +270,57 @@
     h.focus({ preventScroll: true });
   }
 
+  function springe(el, weich) { el.scrollIntoView({ behavior: weich && !rm() ? 'smooth' : 'auto', block: 'start' }); }
+  function titelVon(weg) { return weg ? (wege[weg].titel || weg) : T.ganze; }
+
   // ---------------------------------------------------------------- Sichtbarer Aufbau
+  // 1) Teile: Was vom Abschnitt gerade im Bild ist, fliegt in Stücken an seinen Platz (Überschriften, Absätze,
+  //    Listenpunkte, Bilder, Knöpfe, Felder). Karten und Flächen blenden vorher kurz auf. Nur transform und opacity.
+  //    Jede Animation hat nur ein Startbild mit offset: 0; das Ziel ist der normale Zustand (ohne offset wäre es umgekehrt).
+  var STUECK = 'h2, h3, p, li, img, .btn, .link, label, legend, .option, .chip, .rund, input, textarea, .umschalter, .tag__uhr, .zahl, .wahl';
+  var FLAECHE = '.hl, .paket, .karte-gross, .karte-info, .nach__karte, .check__ergebnis, .rechner__karte, .form, .tag__karte, .ui-card, .handy, .warnung';
+  function zufall(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+  function stuecke(els, start) {
+    if (rm() || !document.body.animate) return;
+    var vh = window.innerHeight, vw = window.innerWidth;
+    var kopf = document.querySelector('.nav');
+    var oben = kopf ? Math.max(0, kopf.getBoundingClientRect().bottom) : 0;
+    function imBild(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > oben && r.top < vh; }
+    var flaechen = [], teile = [];
+    els.forEach(function (b) {
+      if (b.hidden || !imBild(b)) return;
+      Array.prototype.forEach.call(b.querySelectorAll(FLAECHE), function (f) { if (imBild(f)) flaechen.push(f); });
+      Array.prototype.forEach.call(b.querySelectorAll(STUECK), function (t) {
+        if (teile.length >= 44) return;
+        for (var p = t.parentElement; p && p !== b; p = p.parentElement) { if (teile.indexOf(p) > -1) return; }   // gehört zu einem größeren Stück
+        if (!imBild(t) || getComputedStyle(t).display === 'inline') return;
+        teile.push(t);
+      });
+    });
+    var n = teile.length, schritt = Math.min(40, 600 / Math.max(n, 1)), t0 = start || 0;
+    flaechen.forEach(function (f, i) {
+      f.animate([{ opacity: 0, transform: 'scale(0.95)', offset: 0 }], { duration: 460, delay: t0 + i * 60, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
+    });
+    teile.forEach(function (t, i) {
+      var r = t.getBoundingClientRect(), kf;
+      if (r.width > vw * 0.55 || r.height > vh * 0.5) {
+        kf = [{ opacity: 0, transform: 'scale(0.94)', offset: 0 }];   // große Bilder und Flächen fliegen nicht, sie setzen sich
+      } else {
+        var links = r.left + r.width / 2 < vw / 2;
+        var dx = (links ? -1 : 1) * (50 + zufall(i) * 90);
+        var dy = (zufall(i + 7) - 0.4) * 120;
+        var dreh = (zufall(i + 13) - 0.5) * 16;
+        kf = [{ opacity: 0, transform: 'translate(' + dx.toFixed(0) + 'px, ' + dy.toFixed(0) + 'px) rotate(' + dreh.toFixed(1) + 'deg) scale(0.9)', offset: 0 }];
+      }
+      t.animate(kf, { duration: 660, delay: t0 + 80 + i * schritt, easing: 'cubic-bezier(0.22, 1.18, 0.36, 1)', fill: 'backwards' });
+    });
+  }
+
+  // 2) Leiste unten: listet die Abschnitte der Ansicht (Menü, Vorschlag, Chat, „Weitere Themen“)
   var bau = null, bauTimer = 0;
   function aufbauen(els, mitLeiste, titel) {
     if (rm()) return;
-    els.forEach(function (el, i) {
-      if (!el.animate) return;
-      el.animate([
-        { opacity: 0, transform: 'translateY(56px) scale(0.98)' },
-        { opacity: 1, transform: 'none' }
-      ], { duration: 640, delay: Math.min(i, 6) * 120, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
-    });
+    stuecke(els, 0);
     if (!mitLeiste) return;
     if (!bau) {
       bau = document.createElement('div');
@@ -269,14 +330,10 @@
     }
     clearTimeout(bauTimer);
     bau.innerHTML = '';
-    var kopf = document.createElement('p');
-    kopf.className = 'adaptiv-bau__kopf';
-    kopf.textContent = T.bau;
-    var reiheEl = document.createElement('div');
-    reiheEl.className = 'adaptiv-bau__reihe';
+    var kopf = neu('p', 'adaptiv-bau__kopf', T.bau);
+    var reiheEl = neu('div', 'adaptiv-bau__reihe');
     els.forEach(function (el, i) {
-      var c = document.createElement('span');
-      c.className = 'adaptiv-bau__teil';
+      var c = neu('span', 'adaptiv-bau__teil');
       c.style.setProperty('--i', i);
       c.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       c.appendChild(document.createTextNode(name(el)));
@@ -295,38 +352,161 @@
     }, dauer);
   }
 
+  // 3) Vorhang (Wahl einer Karte, Links an der Sperre): Nachtblau öffnet sich vom Klick aus über den ganzen Bildschirm,
+  //    der Bauplan der Ansicht setzt sich Stein für Stein zusammen, darunter wird die Seite umgebaut. Dann hebt sich
+  //    der Vorhang und die Teile des ersten Abschnitts fliegen an ihren Platz. Klick, Taste oder Scrollen überspringt.
+  var vorhangEl = null, vorhangLauf = 0;
+  var STEIN = 70, MAX_STEINE = 8;
+  function vorhang(weg, o) {
+    var lauf = ++vorhangLauf;
+    var titel = titelVon(weg);
+    var namen = o.bausteine ? gepruefte(o.bausteine) : liste(weg);
+    if (!namen.length) namen = liste(weg);
+    if (!vorhangEl) {
+      vorhangEl = neu('div', 'adaptiv-vorhang');
+      vorhangEl.setAttribute('aria-hidden', 'true');
+      vorhangEl.hidden = true;
+      document.body.appendChild(vorhangEl);
+    }
+    var v = vorhangEl;
+    v.innerHTML = '';
+    var innen = neu('div', 'adaptiv-vorhang__in');
+    var kopf = neu('p', 'adaptiv-vorhang__kopf', T.vorhang);
+    var plan = neu('ol', 'adaptiv-vorhang__plan');
+    var steine = namen.length > MAX_STEINE ? namen.slice(0, MAX_STEINE - 1) : namen;
+    steine.forEach(function (n, i) {
+      var li = neu('li');
+      li.style.setProperty('--i', i);
+      li.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+      li.appendChild(neu('span', '', name(nach[n])));
+      var skizze = neu('i');
+      skizze.style.setProperty('--w', (30 + Math.round(zufall(i + 3) * 40)) + '%');
+      li.appendChild(skizze);
+      plan.appendChild(li);
+    });
+    if (steine.length < namen.length) {
+      var rest = neu('li', 'adaptiv-vorhang__rest');
+      rest.style.setProperty('--i', steine.length);
+      rest.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+      rest.appendChild(neu('span', '', '+ ' + (namen.length - steine.length) + ' ' + T.weitere));
+      plan.appendChild(rest);
+    }
+    var zahl = plan.children.length;
+    var balken = neu('div', 'adaptiv-vorhang__balken');
+    balken.appendChild(neu('i'));
+    innen.appendChild(kopf);
+    innen.appendChild(neu('p', 'adaptiv-vorhang__titel', titel));
+    innen.appendChild(plan);
+    innen.appendChild(balken);
+    var tippen = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+    innen.appendChild(neu('p', 'adaptiv-vorhang__tipp', tippen ? T.ueberspringen_touch : T.ueberspringen));
+    v.appendChild(innen);
+    v.style.setProperty('--n', zahl);
+    var x = window.innerWidth / 2, y = window.innerHeight / 2;
+    if (o.von && o.von.getBoundingClientRect) {
+      var r = o.von.getBoundingClientRect();
+      if (r.width) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    }
+    v.style.setProperty('--x', Math.round(x) + 'px');
+    v.style.setProperty('--y', Math.round(y) + 'px');
+    v.className = 'adaptiv-vorhang';
+    v.hidden = false;
+    void v.offsetWidth;
+    v.classList.add('adaptiv-vorhang--auf');
+    if (bau) { clearTimeout(bauTimer); bau.classList.remove('an', 'fertig'); }
+    toastZu();
+    ansage.textContent = T.vorhang + ': ' + titel + '.';
+
+    var phase = 0, uhren = [];
+    function ziel() { return o.ziel && !o.ziel.hidden ? o.ziel : sichtbar[0]; }
+    function umbau() {
+      if (phase > 0) return;
+      phase = 1;
+      anwenden(weg, o);
+      var z = ziel();
+      if (z) springe(z, false);
+      if (o.hash && o.ziel && o.ziel.id) { try { history.pushState(null, '', '#' + o.ziel.id); } catch (e) {} }
+      v.classList.add('adaptiv-vorhang--bauen');
+    }
+    function heben() {
+      if (phase > 1 || lauf !== vorhangLauf) return;
+      umbau();
+      phase = 2;
+      uhren.forEach(clearTimeout);
+      hoeren(false);
+      kopf.textContent = T.vorhang_fertig;
+      v.classList.add('adaptiv-vorhang--fertig', 'adaptiv-vorhang--hoch');
+      var z = ziel();
+      if (z) fokus(z);
+      requestAnimationFrame(function () { stuecke(sichtbar, 160); });
+      setTimeout(function () { if (lauf === vorhangLauf) { v.hidden = true; v.className = 'adaptiv-vorhang'; } }, 640);
+    }
+    function weiter(e) {
+      if (e.type === 'keydown') {
+        if (e.key === 'Tab' || e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta') return;
+        if ([' ', 'Enter', 'Escape', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
+      }
+      heben();
+    }
+    function hoeren(an) {
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) {
+        if (an) window.addEventListener(t, weiter, { capture: true, passive: t !== 'keydown' });
+        else window.removeEventListener(t, weiter, { capture: true });
+      });
+    }
+    hoeren(true);
+    var bauzeit = zahl * STEIN + 420;
+    uhren.push(setTimeout(umbau, 440));
+    uhren.push(setTimeout(function () { if (phase === 1) { kopf.textContent = T.vorhang_fertig; v.classList.add('adaptiv-vorhang--fertig'); } }, 440 + bauzeit));
+    uhren.push(setTimeout(heben, 440 + bauzeit + 320));
+  }
+
   // ---------------------------------------------------------------- Weg wählen
-  // optionen: quelle (karte, menue, link, chat, vorschlag, speicher, ki), scrollen, animieren
+  // optionen: quelle (karte, anker, menue, link, chat, vorschlag, mehr, speicher, start, ki, skript), scrollen, animieren,
+  //           bausteine (Bauplan), vorhang (großer Aufbau), von (Element, von dem der Aufbau ausgeht), ziel (Sprungziel), hash
+  function fokusNachWahl(o) { return ['karte', 'menue', 'vorschlag', 'mehr', 'anker'].indexOf(o.quelle) > -1; }
   function waehle(weg, optionen) {
     var o = optionen || {};
     if (weg && !wege[weg]) return;
-    var gleich = bereit && (weg || null) === aktuell && !o.bausteine;
+    weg = weg || null;
+    var amTor = torZu() && o.quelle !== 'start';
+    var gleich = bereit && !amTor && weg === aktuell && !o.bausteine;
+    if (gleich) {   // nichts umzubauen: nur zum Ziel
+      var z0 = o.ziel || sichtbar[0];
+      if (o.scrollen !== false && z0) { springe(z0, true); if (fokusNachWahl(o)) fokus(z0); }
+      return;
+    }
+    if (o.vorhang && !rm()) { vorhang(weg, o); return; }
+    anwenden(weg, o);
+    var animieren = o.animieren !== false;
+    var ziel = o.ziel && !o.ziel.hidden ? o.ziel : sichtbar[0];
+    if (o.scrollen !== false && ziel) {
+      springe(ziel, !animieren);   // mit Aufbau sofort hin, damit die Teile im Bild zusammenfliegen
+      if (fokusNachWahl(o)) fokus(ziel);
+    }
+    if (animieren) requestAnimationFrame(function () { aufbauen(sichtbar, true, titelVon(aktuell)); });
+  }
+
+  // Ansicht herstellen: Reihenfolge, Texte, Navigation, Speicher, Ansage, Ereignis
+  function anwenden(weg, o) {
+    if (o.quelle !== 'start') torAuf();
     bereit = true;
     aktuell = weg || null;
     var namen = o.bausteine ? gepruefte(o.bausteine) : liste(aktuell);
     if (!namen.length) namen = liste(aktuell);
-    if (!gleich) {
-      ordne(namen);
-      texte(aktuell);
-      mehrLeiste();
-    }
+    ordne(namen);
+    texte(aktuell);
+    mehrLeiste();
     if (aktuell) html.setAttribute('data-weg', aktuell); else html.removeAttribute('data-weg');
     html.classList.add('adaptiv-bereit');
-    try { if (aktuell) sessionStorage.setItem(KEY, aktuell); else sessionStorage.removeItem(KEY); } catch (e) {}
-    var titel = aktuell ? (wege[aktuell].titel || aktuell) : T.alles;
+    try {
+      if (aktuell) sessionStorage.setItem(KEY, aktuell);
+      else if (TOR && torOffen) sessionStorage.setItem(KEY, '*');   // ganze Seite gewählt: beim Neuladen keine Sperre mehr
+      else sessionStorage.removeItem(KEY);
+    } catch (e) {}
+    var titel = titelVon(aktuell);
     ansage.textContent = T.ansicht + ' „' + titel + '“: ' + sichtbar.map(name).join(', ') + '.';
-
-    var animieren = o.animieren !== false;
-    var scrollen = o.scrollen !== false;
-    var ziel = sichtbar[0];
-    if (scrollen && ziel) {
-      ziel.scrollIntoView({ behavior: rm() ? 'auto' : 'smooth', block: 'start' });
-      if (o.quelle === 'karte' || o.quelle === 'menue' || o.quelle === 'vorschlag' || o.quelle === 'mehr') fokus(ziel);
-    }
-    if (animieren && !gleich) requestAnimationFrame(function () { aufbauen(sichtbar, true, titel); });
-    if (!gleich || o.bausteine) {
-      document.dispatchEvent(new CustomEvent('adaptiv:weg', { detail: { weg: aktuell, titel: aktuell ? titel : '', quelle: o.quelle || '', bausteine: sichtbar.map(function (el) { return el.getAttribute('data-baustein'); }) } }));
-    }
+    document.dispatchEvent(new CustomEvent('adaptiv:weg', { detail: { weg: aktuell, titel: aktuell ? titel : '', quelle: o.quelle || '', bausteine: sichtbar.map(function (el) { return el.getAttribute('data-baustein'); }) } }));
   }
 
   // ---------------------------------------------------------------- Hinweis und Vorschlag (eine Leiste unten)
@@ -443,25 +623,51 @@
     var d = e.detail || {};
     if (d.name === 'weg' && wege[d.wert]) waehle(d.wert, { quelle: 'chat', scrollen: false });
   });
-  document.addEventListener('berater:ziel', function (e) { sichtbarMachen(e.detail && e.detail.ziel); });
+  document.addEventListener('berater:ziel', function (e) {
+    var z = e.detail && e.detail.ziel;
+    if (torZu()) { if (hinterTor(z)) waehle(null, { quelle: 'chat', scrollen: false }); return; }
+    sichtbarMachen(z);
+  });
 
   // Links auf Abschnitte, die gerade nicht zur Ansicht gehören (Fußzeile, Texte): Abschnitt dazuholen
+  // An der Sperre: Link öffnet die Seite mit Aufbau und springt zum Ziel (Kopfzeile, Knöpfe, Menü)
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || a.getAttribute('href').length < 2) return;
     var ziel = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (!ziel) return;
+    if (torZu() && hinterTor(ziel)) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var w = a.getAttribute('data-tor-weg');
+      waehle(w && wege[w] ? w : null, { quelle: 'anker', vorhang: true, von: a, ziel: ziel, hash: true });
+      return;
+    }
     sichtbarMachen(ziel);
   }, true);
-  window.addEventListener('hashchange', function () { if (location.hash.length > 1) sichtbarMachen(document.getElementById(decodeURIComponent(location.hash.slice(1)))); });
+  window.addEventListener('hashchange', function () {
+    if (location.hash.length < 2) return;
+    var z = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!z) return;
+    if (torZu() && hinterTor(z)) { waehle(null, { quelle: 'anker', ziel: z, animieren: false }); return; }
+    sichtbarMachen(z);
+  });
 
   // Startkarten
   karten.forEach(function (k) {
-    k.addEventListener('click', function () { waehle(k.getAttribute('data-weg-wahl'), { quelle: 'karte' }); });
+    k.addEventListener('click', function () { waehle(k.getAttribute('data-weg-wahl'), { quelle: 'karte', vorhang: true, von: k }); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-weg-alles]'), function (b) {
+    b.addEventListener('click', function () { waehle(null, { quelle: 'karte', vorhang: true, von: b }); });
   });
 
   // ---------------------------------------------------------------- Start: Link, sonst gewählter Weg dieses Besuchs
   var vonLink = ausLink(), gemerkt = null;
   try { gemerkt = sessionStorage.getItem(KEY); } catch (e) {}
+  var hashZiel = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  // Sperre nur beim ersten Besuch ohne Ziel: Wer mit Weg, Werbelink, Sprungziel oder schon gewählt kommt, sieht die Seite
+  if (vonLink || hashZiel || gemerkt === '*' || (gemerkt && wege[gemerkt])) torAuf();
+  if (TOR && torZu()) html.classList.add('adaptiv-tor');
   if (vonLink) {
     waehle(vonLink, { quelle: 'link', scrollen: false, animieren: false });
     zeigeToast(T.link + ' „' + (wege[vonLink].titel || vonLink) + '“.', [
@@ -471,7 +677,7 @@
   } else if (gemerkt && wege[gemerkt]) {
     waehle(gemerkt, { quelle: 'speicher', scrollen: false, animieren: false });
   } else {
-    waehle(null, { quelle: 'start', scrollen: false, animieren: false });
+    waehle(null, { quelle: gemerkt === '*' ? 'speicher' : 'start', scrollen: false, animieren: false });
   }
   if (location.hash.length > 1) {
     var h = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -490,6 +696,7 @@
     },
     zeige: function (id) { var el = nach[id] || document.getElementById(id); if (el) sichtbarMachen(el); },
     weg: function () { return aktuell; },
+    tor: function () { return torZu(); },
     wege: function () { return reihe.slice(); },
     bausteine: function () { return alle.map(function (el) { return el.getAttribute('data-baustein'); }); }
   };

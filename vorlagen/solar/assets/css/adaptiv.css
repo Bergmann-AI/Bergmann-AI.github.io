@@ -25,6 +25,8 @@
   --adaptiv-toast-rechts: 96px;
   --adaptiv-bau-unten: 16px;
   --adaptiv-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --adaptiv-vorhang-bg: #1d1c1a;
+  --adaptiv-vorhang-stein: #2a2a28;
 }
 
 /* Ausgeblendete Bausteine und Teile, die nur zu einem Weg gehören */
@@ -33,6 +35,10 @@ html:not(.adaptiv-bereit) [data-nur-weg]:not([data-nur-weg~="standard"]) { displ
 /* Kommt der Besucher mit einem Weg (Link oder Reload), bleibt die Mitte bis zum Umbau unsichtbar: kein Springen */
 html[data-weg-start]:not(.adaptiv-bereit) main > [data-baustein] { visibility: hidden; }
 html:not(.js) [data-braucht-js], html:not(.js) [data-weg-wahl] { display: none !important; }
+/* Sperre bis zur Wahl ("tor": true): unter Einstieg und Auswahl steht noch nichts, auch keine Fußzeile.
+   Solange stehen Impressum und Datenschutz an der Auswahl (data-adaptiv-nur-tor). */
+html.adaptiv-tor main > [data-baustein], html.adaptiv-tor .adaptiv-mehr, html.adaptiv-tor [data-adaptiv-nach-tor] { display: none !important; }
+html:not(.adaptiv-tor) [data-adaptiv-nur-tor] { display: none !important; }
 
 .adaptiv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 
@@ -99,6 +105,45 @@ html:not(.js) [data-braucht-js], html:not(.js) [data-weg-wahl] { display: none !
 .adaptiv-bau.an .adaptiv-bau__teil svg { opacity: 1; color: var(--adaptiv-accent); transition: opacity 200ms var(--adaptiv-ease); transition-delay: calc(var(--i) * 90ms + 180ms); }
 .adaptiv-bau.fertig .adaptiv-bau__kopf { color: var(--adaptiv-accent); }
 
+/* ---------------------------------------------------------------- Vorhang: die Seite baut sich vor den Augen auf
+   Öffnet sich als Kreis vom Klick aus, zeigt den Bauplan Stein für Stein und hebt sich dann nach oben weg. */
+.adaptiv-vorhang {
+  position: fixed; inset: 0; z-index: calc(var(--adaptiv-z) + 12);
+  display: grid; place-items: center; padding: 24px; overflow: hidden;
+  background: var(--adaptiv-vorhang-bg); color: var(--adaptiv-ink); cursor: pointer;
+  clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+}
+.adaptiv-vorhang[hidden] { display: none; }
+.adaptiv-vorhang--auf { clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%)); transition: clip-path 440ms cubic-bezier(0.65, 0, 0.35, 1); }
+.adaptiv-vorhang--hoch { transform: translateY(-100%); transition: clip-path 440ms cubic-bezier(0.65, 0, 0.35, 1), transform 560ms cubic-bezier(0.7, 0, 0.3, 1); }
+.adaptiv-vorhang__in { width: min(540px, 100%); }
+.adaptiv-vorhang__kopf { margin: 0; font: 600 13px/1.4 var(--adaptiv-font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--adaptiv-ink-2); transition: color 200ms var(--adaptiv-ease); }
+.adaptiv-vorhang--fertig .adaptiv-vorhang__kopf { color: var(--adaptiv-accent); }
+.adaptiv-vorhang__titel { margin: 8px 0 24px; font: 700 clamp(30px, 2.2vw + 20px, 46px)/1.05 var(--adaptiv-font); letter-spacing: -0.03em; }
+.adaptiv-vorhang__plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.adaptiv-vorhang__plan li {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 16px; border-radius: 12px;
+  background: var(--adaptiv-vorhang-stein); box-shadow: inset 0 0 0 1px var(--adaptiv-line); font: 500 15px/1.2 var(--adaptiv-font);
+  opacity: 0; transform: translateY(-36px) scale(0.96);
+}
+.adaptiv-vorhang__plan svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--adaptiv-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.4); }
+.adaptiv-vorhang__plan span { flex: none; }
+.adaptiv-vorhang__plan i { flex: 1; max-width: var(--w, 50%); height: 8px; margin-left: auto; border-radius: 4px; background: var(--adaptiv-line); }
+.adaptiv-vorhang__rest { color: var(--adaptiv-ink-2); }
+.adaptiv-vorhang--bauen .adaptiv-vorhang__plan li {
+  opacity: 1; transform: none;
+  transition: opacity 200ms ease-out, transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--i) * 70ms);
+}
+.adaptiv-vorhang--bauen .adaptiv-vorhang__plan svg {
+  opacity: 1; transform: none;
+  transition: opacity 160ms ease-out, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--i) * 70ms + 240ms);
+}
+.adaptiv-vorhang__balken { height: 4px; margin-top: 22px; border-radius: 2px; background: var(--adaptiv-line); overflow: hidden; }
+.adaptiv-vorhang__balken i { display: block; height: 100%; background: var(--adaptiv-accent); transform: scaleX(0); transform-origin: left; }
+.adaptiv-vorhang--bauen .adaptiv-vorhang__balken i { transform: scaleX(1); transition: transform calc(var(--n, 6) * 70ms + 380ms) cubic-bezier(0.4, 0, 0.2, 1); }
+.adaptiv-vorhang__tipp { margin: 16px 0 0; font: 400 13px/1.4 var(--adaptiv-font); color: var(--adaptiv-ink-2); }
+@media (max-height: 640px) { .adaptiv-vorhang__plan li { min-height: 36px; } .adaptiv-vorhang__titel { margin-bottom: 14px; } }
+
 /* ---------------------------------------------------------------- Hinweis und Vorschlag */
 .adaptiv-toast {
   position: fixed; left: 16px; bottom: 16px; z-index: calc(var(--adaptiv-z) + 1);
@@ -138,4 +183,5 @@ html:not(.js) [data-braucht-js], html:not(.js) [data-weg-wahl] { display: none !
 
 @media (prefers-reduced-motion: reduce) {
   .adaptiv-bau, .adaptiv-toast, .adaptiv-menue { transition: none; animation: none; }
+  .adaptiv-vorhang { display: none !important; }
 }
