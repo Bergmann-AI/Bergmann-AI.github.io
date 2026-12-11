@@ -75,7 +75,7 @@ Ohne JavaScript zeigt die Szene das Mittagsbild und alle Texte.
   Format 3:2, `assets/img/tag/tag-00 … 04`, je 960 und 1536 px breit (größer sind die Quellen nicht), AVIF und WebP.
   Die Uhrzeiten stehen als `STUNDEN` in `assets/js/main.js`. Die alte Blender-Bildfolge (48 Bilder) steht im Verlauf (Commit f1dff46). Die Seite lädt nur eine Größe, passend zu Bildschirm und Pixeldichte (bei
   „Datensparen“ die kleinste), erst wenn die Szene näher kommt, und blendet beim Scrollen zwischen zwei Nachbarbildern über.
-- **Schrift:** Hanken Grotesk, SIL Open Font License (`assets/fonts/HankenGrotesk-OFL.txt`). **Symbole:** Lucide, ISC-Lizenz.
+- **Schrift:** Figtree, SIL Open Font License (`assets/fonts/Figtree-OFL.txt`). **Symbole:** Lucide, ISC-Lizenz.
 
 ## Technik in Kürze
 
