@@ -319,70 +319,99 @@
     </form>
   </section>
 
-  <!-- 2 Highlights zum Wischen -->
-  <section class="section highlights" id="highlights" data-baustein="highlights" data-baustein-name="Highlights" aria-labelledby="t-highlights">
-    <div class="wrap kopfzeile">
-      <h2 class="t-h2" id="t-highlights">Die Highlights.</h2>
-      <a class="link" href="#technik">Technik im Detail<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
-    </div>
-    <div class="leiste" tabindex="0" role="region" aria-label="Highlights, zum Weiterblättern wischen oder Pfeiltasten nutzen">
-      <article class="hl hl--schwarz">
-        <div class="hl__text"><h3>Vollschwarze Module.</h3><p>Glas-Glas mit schwarzem Rahmen. Sie fügen sich ruhig ins Dach ein.</p></div>
-        <div class="hl__bild"><picture data-motiv="modul">
-  <source type="image/avif" srcset="assets/img/modul-320.avif 320w" sizes="(min-width: 980px) 300px, 40vw">
-  <source type="image/webp" srcset="assets/img/modul-320.webp 320w" sizes="(min-width: 980px) 300px, 40vw">
-  <img src="assets/img/modul-320.webp" width="389" height="622" alt="Vollschwarzes Solarmodul von vorn mit schwarzem Rahmen" loading="lazy" decoding="async">
-</picture></div>
-      </article>
-      <article class="hl">
-        <div class="hl__text"><h3>Strom für den Abend.</h3><p>Der Speicher hebt den Überschuss vom Tag auf.</p></div>
-        <div class="hl__bild"><picture data-motiv="speicher-hl">
-  <source type="image/avif" srcset="assets/img/speicher-hl-400.avif 400w, assets/img/speicher-hl-640.avif 640w" sizes="260px">
-  <source type="image/webp" srcset="assets/img/speicher-hl-400.webp 400w, assets/img/speicher-hl-640.webp 640w" sizes="260px">
-  <img src="assets/img/speicher-hl-640.webp" width="743" height="1260" alt="Weißer Stromspeicher aus drei gestapelten Modulen mit dunkler Glasfront" loading="lazy" decoding="async">
-</picture></div>
-      </article>
-      <article class="hl">
-        <div class="hl__text"><h3>Laden mit Sonnenstrom.</h3><p>Die Wallbox nimmt zuerst den Strom vom eigenen Dach.</p></div>
-        <div class="hl__bild hl__bild--foto"><picture data-motiv="wallbox">
-  <source type="image/avif" srcset="assets/img/wallbox-400.avif 400w, assets/img/wallbox-640.avif 640w" sizes="(min-width: 980px) 640px, 74vw">
-  <source type="image/webp" srcset="assets/img/wallbox-400.webp 400w, assets/img/wallbox-640.webp 640w" sizes="(min-width: 980px) 640px, 74vw">
-  <img src="assets/img/wallbox-640.webp" width="736" height="552" alt="Schwarzes Elektroauto lädt an einer Wallbox in einem Kasten an der Hauswand" loading="lazy" decoding="async">
-</picture></div>
-      </article>
-      <article class="hl">
-        <div class="hl__text"><h3>Heizen mit Luft.</h3><p>Die Wärmepumpe holt Wärme aus der Außenluft.</p></div>
-        <div class="hl__bild hl__bild--foto"><picture data-motiv="luefter2">
-  <source type="image/avif" srcset="assets/img/luefter2-400.avif 400w, assets/img/luefter2-640.avif 640w, assets/img/luefter2-810.avif 810w" sizes="(min-width: 980px) 620px, 74vw">
-  <source type="image/webp" srcset="assets/img/luefter2-400.webp 400w, assets/img/luefter2-640.webp 640w, assets/img/luefter2-810.webp 810w" sizes="(min-width: 980px) 620px, 74vw">
-  <img src="assets/img/luefter2-640.webp" width="810" height="630" alt="Graue Wärmepumpe auf Kies neben der Hauswand, davor Rasen und Sträucher" loading="lazy" decoding="async">
-</picture></div>
-      </article>
-      <article class="hl hl--app">
-        <div class="hl__text"><h3>Alles im Blick.</h3><p>Ertrag, Speicher und Verbrauch in der App Ihrer Anlage.</p></div>
-        <div class="hl__bild hl__bild--ui">
-          <div class="handy" role="img" aria-label="Handy mit der App einer Beispielanlage: heute 21,4 Kilowattstunden erzeugt, Speicher zu 86 Prozent voll, das Auto lädt mit Solarstrom">
-            <div class="handy__screen" aria-hidden="true">
-              <div class="handy__status"><span>9:41</span><span>Beispielanlage</span></div>
-              <div class="handy__titel">Heute<small>Dienstag, sonnig</small></div>
-              <div class="handy__karte">
-                <div class="handy__label">Erzeugt</div>
-                <div class="handy__zahl">21,4<small>kWh</small></div>
-                <div class="balken"><i class="leer" style="--h:8%"></i><i style="--h:18%"></i><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:71%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:94%"></i><i style="--h:80%"></i><i style="--h:61%"></i><i style="--h:38%"></i><i style="--h:16%"></i><i class="leer" style="--h:6%"></i></div>
-              </div>
-              <div class="handy__zeile">
-                <div class="handy__karte"><div class="handy__label">Speicher</div><div class="handy__zahl">86<small>%</small></div></div>
-                <div class="handy__karte"><div class="handy__label">Verbraucht</div><div class="handy__zahl">12,8<small>kWh</small></div></div>
-              </div>
-              <div class="handy__karte"><div class="handy__label">Wallbox</div><div class="handy__fett">Auto lädt mit Solarstrom</div></div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="wrap leiste__steuer">
-      <button class="rund" type="button" data-leiste="-1" aria-label="Vorheriges Highlight"><svg class="icon" aria-hidden="true"><use href="#i-links"/></svg></button>
-      <button class="rund" type="button" data-leiste="1" aria-label="Nächstes Highlight"><svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></button>
+  <!-- 2 Produkte (NEU 11.12.2026, statt der Highlights zum Wischen): zehn Produkte wie im Online-Shop, ohne Preise.
+       Raster mit 12 Feldern (zwei große Karten über zwei Spalten), passt bei 4, 3 und 2 Spalten ohne Lücke.
+       Für einen echten Kunden nur zeigen, was er wirklich anbietet. -->
+  <section class="section produkte" id="highlights" data-baustein="highlights" data-baustein-name="Produkte" aria-labelledby="t-highlights">
+    <div class="wrap">
+      <div class="kopfzeile kopfzeile--produkte">
+        <h2 class="t-h2" id="t-highlights">Unsere Produkte.</h2>
+        <a class="link" href="#technik">Technik im Detail<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div>
+      <p class="produkte__lead">Alles für Ihre Anlage aus einer Hand. Was zu Ihrem Dach passt, klären wir in der Beratung.</p>
+      <ul class="produkte__raster">
+      <li class="ware ware--gross">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-modul-schwarz-400.avif 400w, assets/img/produkt-modul-schwarz-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-modul-schwarz-400.webp 400w, assets/img/produkt-modul-schwarz-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-modul-schwarz-800.webp" width="800" height="533" alt="Vollschwarzes Solarmodul mit schwarzem Rahmen, leicht schräg stehend" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Vollschwarzes Modul</h3><p>Glas-Glas mit schwarzem Rahmen. Fügt sich ruhig ins Dach ein.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-modul-silber-400.avif 400w, assets/img/produkt-modul-silber-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-modul-silber-400.webp 400w, assets/img/produkt-modul-silber-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-modul-silber-800.webp" width="800" height="533" alt="Solarmodul mit blauen Zellen und silbernem Aluminiumrahmen" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Modul mit Silberrahmen</h3><p>Blaue Zellen im Aluminiumrahmen, der bewährte Klassiker.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-modul-farbig-400.avif 400w, assets/img/produkt-modul-farbig-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-modul-farbig-400.webp 400w, assets/img/produkt-modul-farbig-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-modul-farbig-800.webp" width="800" height="533" alt="Zwei Solarmodule nebeneinander, links vollschwarz, rechts ziegelrot" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Farbige Module</h3><p>In Ziegelrot für rote Dächer, daneben Schwarz zum Vergleich.</p></div>
+      </li>
+      <li class="ware ware--gross">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-speicher-400.avif 400w, assets/img/produkt-speicher-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-speicher-400.webp 400w, assets/img/produkt-speicher-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-speicher-800.webp" width="800" height="533" alt="Weißer Stromspeicher aus drei gestapelten Modulen mit dunkler Glasfront" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Stromspeicher</h3><p>Hebt den Strom vom Tag für den Abend auf. Mit Modulen erweiterbar.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-wechselrichter-400.avif 400w, assets/img/produkt-wechselrichter-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-wechselrichter-400.webp 400w, assets/img/produkt-wechselrichter-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-wechselrichter-800.webp" width="800" height="533" alt="Weißer Wechselrichter zur Wandmontage mit kleinem Anzeigefeld" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Wechselrichter</h3><p>Macht aus dem Strom vom Dach Strom für Ihr Haus.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-energiemanager-400.avif 400w, assets/img/produkt-energiemanager-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-energiemanager-400.webp 400w, assets/img/produkt-energiemanager-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-energiemanager-800.webp" width="800" height="533" alt="Weißes Gerät für den Zählerschrank neben einem Smartphone mit Verbrauchsgrafik" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Energiemanager mit App</h3><p>Zeigt Ertrag, Speicher und Verbrauch auf Ihrem Handy.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-wallbox-400.avif 400w, assets/img/produkt-wallbox-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-wallbox-400.webp 400w, assets/img/produkt-wallbox-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-wallbox-800.webp" width="800" height="533" alt="Schwarze Wallbox mit aufgerolltem Ladekabel und Stecker" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Wallbox</h3><p>Lädt Ihr E-Auto bevorzugt mit Strom vom eigenen Dach.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-waermepumpe-400.avif 400w, assets/img/produkt-waermepumpe-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-waermepumpe-400.webp 400w, assets/img/produkt-waermepumpe-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-waermepumpe-800.webp" width="800" height="533" alt="Hellgraues Außengerät einer Luft-Wasser-Wärmepumpe mit großem Lüfter" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Wärmepumpe</h3><p>Holt Wärme aus der Außenluft für Heizung und Warmwasser.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-balkonkraftwerk-400.avif 400w, assets/img/produkt-balkonkraftwerk-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-balkonkraftwerk-400.webp 400w, assets/img/produkt-balkonkraftwerk-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-balkonkraftwerk-800.webp" width="800" height="533" alt="Zwei schwarze Solarmodule, ein Mikro-Wechselrichter und ein Anschlusskabel" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Balkonkraftwerk</h3><p>Zwei Module und ein kleiner Wechselrichter für Balkon oder Garten.</p></div>
+      </li>
+      <li class="ware">
+        <div class="ware__bild"><picture>
+          <source type="image/avif" srcset="assets/img/produkt-montage-400.avif 400w, assets/img/produkt-montage-800.avif 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <source type="image/webp" srcset="assets/img/produkt-montage-400.webp 400w, assets/img/produkt-montage-800.webp 800w" sizes="(min-width: 1180px) 270px, (min-width: 1000px) 23vw, (min-width: 700px) 30vw, 46vw">
+          <img src="assets/img/produkt-montage-800.webp" width="800" height="533" alt="Aluminium-Montageschienen, Dachhaken, Modulklemmen und Schrauben" loading="lazy" decoding="async">
+        </picture></div>
+        <div class="ware__text"><h3>Montagesystem</h3><p>Schienen, Dachhaken und Klemmen für Ziegel-, Blech- und Flachdach.</p></div>
+      </li>
+      </ul>
+      <a class="btn btn--fill produkte__cta" href="#anfrage" data-tor-weg="planen">Beratung anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
     </div>
   </section>
 
@@ -1085,7 +1114,7 @@
       "kurz": "Informieren",
       "bausteine": ["highlights", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
       "nav": [
-        {"text": "Highlights", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
+        {"text": "Produkte", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
         {"text": "Ablauf", "ziel": "#ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
       ],
       "cta": {"text": "Frage stellen", "ziel": "#anfrage"},

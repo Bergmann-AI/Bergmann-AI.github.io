@@ -232,50 +232,49 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 /* ---------------------------------------------------------------- Abschnitte */
 .section { padding: clamp(80px, 10vw, 150px) var(--pad); }
 
-/* Highlights zum Wischen */
-.highlights { --rand: max(var(--pad), calc((100vw - var(--wrap)) / 2)); padding-left: 0; padding-right: 0; }
-.kopfzeile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; max-width: none; padding: 0 var(--rand); margin-bottom: 32px; }
-.leiste {
-  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--rand) 4px; scroll-padding-inline: var(--rand);
-  scrollbar-width: none; overscroll-behavior-x: contain;
+/* Produkte (NEU 11.12.2026, statt Highlights zum Wischen): Liste wie im Online-Shop, ohne Preise.
+   12 Felder (zwei große Karten über zwei Spalten) gehen in 4, 3 und 2 Spalten ohne Lücke auf.
+   Die Produktfotos haben denselben Grund wie die Karte (--nacht-2), darum ohne sichtbaren Bildrand.
+   Eigene Klassen .ware… (.produkt__bild gehört schon den großen Bildern bei Photovoltaik und Wärmepumpe). */
+.kopfzeile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.produkte__lead { max-width: 36em; font-size: clamp(17px, 0.3vw + 15px, 19px); line-height: 1.45; color: var(--leise-d); }
+.produkte__raster { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .produkte__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .produkte__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
+.ware { display: flex; flex-direction: column; border-radius: var(--r-mittel); background: var(--nacht-2); overflow: hidden; transition: transform 200ms var(--ease); }
+.ware__bild picture { display: contents; }
+.ware__bild img {
+  width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  /* Ränder weich in die Karte auslaufen lassen: die Studiofotos haben leicht hellere und dunklere Ecken */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
 }
-.leiste::-webkit-scrollbar { display: none; }
-.leiste:focus-visible { outline-offset: -2px; }
-.hl {
-  flex: 0 0 min(820px, 84vw); height: clamp(460px, 64vh, 620px); scroll-snap-align: start; position: relative; overflow: hidden;
-  display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: var(--r-gross); background: var(--nacht-2);
+.ware__text { padding: 2px 20px 22px; }
+.ware h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; }
+.ware p { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--leise-d); }
+.ware--gross { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Große Karte: das Foto füllt die ganze linke Hälfte (mindestens 3:2) und läuft nach rechts in die Karte aus */
+.ware--gross .ware__bild { position: relative; }
+.ware--gross .ware__bild::before { content: ''; display: block; padding-top: 66.67%; }
+.ware--gross .ware__bild img {
+  position: absolute; inset: 0; height: 100%; aspect-ratio: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 62%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 62%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
 }
-.hl--schwarz { background: var(--tief); box-shadow: none; --text-d: #ecf1f5; --leise-d: #b7c6d6; --nacht-3: #1c2e42; --linie-d: #2c3d50; --focus: var(--accent); color: var(--text-d); }
-.hl__text { position: relative; z-index: 1; padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0; }
-.hl__text h3 { font-size: clamp(24px, 1.2vw + 16px, 32px); line-height: 1.1; letter-spacing: -0.02em; }
-.hl__text p { margin-top: 8px; color: var(--leise-d); max-width: 30em; }
-.hl__bild { min-height: 0; display: flex; align-items: flex-end; justify-content: center; padding: 16px 24px 28px; }
-.hl__bild picture { display: contents; }
-.hl__bild img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-/* Fotos füllen den unteren Teil der Karte, mit eigenem Rand und runden Ecken */
-.hl__bild--foto { padding: 20px clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px); }
-.hl__bild--foto img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: var(--r-mittel); }
-.hl__bild--ui { padding-bottom: 0; align-items: flex-start; }
-.leiste__steuer { display: flex; justify-content: flex-end; gap: 12px; max-width: none; margin-top: 20px; padding: 0 var(--rand); }
-.rund { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--nacht-3); color: var(--text-d); font-size: 20px; cursor: pointer; transition: background-color 160ms var(--ease), opacity 160ms var(--ease); }
-.rund:hover { background: var(--linie-d); }
-.rund:disabled { opacity: 0.35; cursor: default; }
-
-/* Handy mit der Anlagen-App (echte Oberfläche als HTML, Beispielwerte) */
-.handy { width: 250px; height: 520px; margin: 0 auto -170px; padding: 10px; border-radius: 46px; background: var(--tief); box-shadow: 0 0 0 1.5px var(--linie-d) inset; color: var(--ink); }
-.handy__screen { height: 100%; border-radius: 37px; background: var(--bg); overflow: hidden; padding: 16px 16px; display: flex; flex-direction: column; gap: 11px; font-size: 14px; }
-.handy__status { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; padding: 2px 6px 0; }
-.handy__titel { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-.handy__titel small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 3px; }
-.handy__karte { background: var(--surface); border-radius: 16px; padding: 11px 13px; }
-.handy__zahl { font-size: 25px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.handy__zahl small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 3px; }
-.handy__label { font-size: 13px; color: var(--muted); }
-.handy__fett { font-weight: 600; }
-.balken { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin-top: 10px; }
-.balken i { flex: 1; border-radius: 3px; background: var(--accent); height: var(--h); }
-.balken i.leer { background: var(--surface-2); }
-.handy__zeile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ware--gross .ware__text { align-self: center; padding: 20px 24px 20px 4px; }
+.ware--gross h3 { font-size: clamp(20px, 0.8vw + 13px, 24px); }
+@media (hover: hover) and (pointer: fine) { .ware:hover { transform: translateY(-2px); } }
+@media (max-width: 699px) {
+  .produkte__raster { gap: 12px; }
+  .ware__text { padding: 0 14px 16px; }
+  .ware h3 { font-size: 16px; }
+  .ware p { font-size: 14px; }
+  .ware--gross .ware__text { padding: 14px 16px 14px 0; }
+  .ware--gross h3 { font-size: 18px; }
+}
+.produkte__cta { margin-top: clamp(28px, 4vw, 40px); }
 
 /* Aussage mit Kennzahlen */
 .zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(56px, 7vw, 96px); padding-top: 40px; border-top: 1px solid var(--linie-d); }
