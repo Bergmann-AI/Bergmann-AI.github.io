@@ -165,14 +165,48 @@
     setze(wahl.querySelector('[aria-checked="true"]') || knoepfe[0]);
   }
 
-  // ---------------------------------------------------------------- Interesse aus den Knöpfen vormerken
+  // ---------------------------------------------------------------- Ausstattung vormerken (Pakete, Chat, Link)
+  // NEU 11.12.2026: Ein Paket-Knopf kreuzt alle seine Bausteine an. Der Chat meldet "interesse" (Liste ersetzen)
+  // oder "interesse_plus" (Baustein dazu). Das passende Paket bekommt die Marke "Ihre Auswahl".
+  // Per Link: ?interesse=Photovoltaik,Speicher
   var form = document.getElementById('form');
+  var boxen = form ? Array.prototype.slice.call(form.querySelectorAll('input[name="interesse"]')) : [];
+  function liste(wert) { return String(wert || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function markierePaket() {
+    var an = boxen.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).sort().join(',');
+    document.querySelectorAll('.paket').forEach(function (p) {
+      var btn = p.querySelector('[data-interesse]');
+      var passt = !!btn && an !== '' && liste(btn.getAttribute('data-interesse')).sort().join(',') === an;
+      p.classList.toggle('is-match', passt);
+      var marke = p.querySelector('.paket__marke');
+      if (passt && !marke) { marke = document.createElement('p'); marke.className = 'paket__marke'; marke.textContent = 'Ihre Auswahl'; p.insertBefore(marke, p.firstChild); }
+      if (!passt && marke) marke.remove();
+    });
+  }
+  function setzeInteresse(werte, ersetzen) {
+    if (!boxen.length) return;
+    boxen.forEach(function (b) {
+      if (werte.indexOf(b.value) > -1) b.checked = true;
+      else if (ersetzen) b.checked = false;
+    });
+    markierePaket();
+    try { sessionStorage.setItem('solar-interesse', boxen.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(',')); } catch (e) {}
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-interesse]');
-    if (!a || !form) return;
-    var box = form.querySelector('input[name="interesse"][value="' + a.getAttribute('data-interesse') + '"]');
-    if (box) box.checked = true;
+    if (a) setzeInteresse(liste(a.getAttribute('data-interesse')), true);
   });
+  boxen.forEach(function (b) { b.addEventListener('change', function () { setzeInteresse([], false); }); });
+  document.addEventListener('berater:aktion', function (e) {
+    var d = e.detail || {};
+    if (d.name === 'interesse') setzeInteresse(liste(d.wert), true);
+    if (d.name === 'interesse_plus') setzeInteresse(liste(d.wert), false);
+  });
+  (function () {
+    var m = /[?&]interesse=([^&]+)/.exec(location.search), wert = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    if (!wert) { try { wert = sessionStorage.getItem('solar-interesse') || ''; } catch (e) {} }
+    if (wert) setzeInteresse(liste(wert), true);
+  })();
 
   // ---------------------------------------------------------------- Anfrage: prüfen, dann E-Mail mit allen Angaben öffnen
   if (!form) return;

@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
 </head>
 <body>
 <!--
@@ -289,6 +290,21 @@
             </select>
           </div>
         </div>
+        <div class="feld--zwei">
+          <div class="feld">
+            <label for="f-ziel">Dein Ziel <span class="muted">(optional)</span></label>
+            <select id="f-ziel" name="ziel">
+              <option value="">Noch offen</option><option>Muskeln aufbauen</option><option>Ausdauer verbessern</option><option>Rücken stärken</option><option>Beweglicher werden</option><option>Boxen lernen</option><option>Einfach fitter werden</option>
+            </select>
+          </div>
+          <div class="feld">
+            <label for="f-tarif">Mitgliedschaft <span class="muted">(optional)</span></label>
+            <select id="f-tarif" name="tarif">
+              <option value="">Noch offen</option><option>Monatlich</option><option>12 Monate</option><option>Schule und Studium</option>
+            </select>
+          </div>
+        </div>
+        <p class="ziel-hinweis" data-ziel-hinweis hidden></p>
         <fieldset class="feld">
           <legend>Tageszeit</legend>
           <div class="chips">
@@ -297,6 +313,10 @@
             <label class="chip"><input type="radio" name="zeit" value="abends" checked><span>Abends</span></label>
           </div>
         </fieldset>
+        <div class="feld">
+          <label for="f-text">Nachricht <span class="muted">(optional)</span></label>
+          <textarea id="f-text" name="nachricht" rows="3"></textarea>
+        </div>
         <button class="btn btn--fill" type="submit">Probetraining buchen</button>
         <p class="form__hinweis">Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir melden uns mit einem Termin. Deine Angaben nutzen wir nur dafür (<a href="datenschutz.html">Datenschutz</a>).</p>
         <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Nachricht ist fertig. Bitte schick sie in deinem E-Mail-Programm ab.</span></p>
@@ -334,6 +354,211 @@
 
 <div class="aktion"><a class="btn btn--fill" href="#probetraining">Probetraining buchen</a></div>
 
+<!-- Chat "Supersatz-Assistent" (NEU 11.12.2026): Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten, keine KI.
+     Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. Anleitung: README.md -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Supersatz-Assistent",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Hi. Ich bin der automatische Assistent dieser Seite, keine KI. Ich zeige dir die Kurse, die zu deinem Ziel passen, und antworte mit den Angaben von dieser Seite. Was hier nicht steht, gebe ich ans Studio weiter.",
+  "begruessung_ki": "Hi. Ich bin ein KI-Assistent. Ich zeige dir die Kurse, die zu deinem Ziel passen, und beantworte Fragen zu Preisen und Probetraining. Was ich nicht sicher weiß, gebe ich ans Studio weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was du hier tippst, bleibt in deinem Browser.",
+  "hinweis_ki": "Deine Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Deine Frage …",
+  "texte": {"gast": "Du", "frage_label": "Deine Frage"},
+  "endpoint": "",
+  "frage_feld": "#f-text",
+  "start": ["ziel", "preise", "probetraining", "oeffnung"],
+  "themen": {
+    "ziel": {
+      "frage": "Was passt zu meinem Ziel?",
+      "stichworte": ["ziel", "welcher kurs", "welche kurse", "was passt", "empfehl", "womit anfangen", "fuer mich"],
+      "antwort": "Was willst du erreichen? Ich markiere dir die passenden Kurse im Kursplan.",
+      "weiter": ["muskeln", "ausdauer", "ruecken", "beweglich", "boxen", "fitter"]
+    },
+    "muskeln": {
+      "frage": "Muskeln aufbauen",
+      "stichworte": ["muskel", "kraft", "masse", "hantel", "langhantel", "bankdruecken", "kniebeuge", "bodybuilding", "aufbauen"],
+      "ereignis": "ziel",
+      "wert": "Muskeln aufbauen",
+      "antwort": "Dafür hast du den Freihantelbereich mit Racks, Bänken und Kurzhanteln. Dazu passen die Kurse Langhantel-Technik und Functional. Ich habe sie dir im Kursplan markiert.",
+      "aktionen": [{"text": "Kurse im Plan ansehen", "springen": "#kurse"}, {"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["anfaenger", "personal", "preise"]
+    },
+    "ausdauer": {
+      "frage": "Ausdauer verbessern",
+      "stichworte": ["ausdauer", "kondition", "cardio", "cycling", "spinning", "rad", "zirkel", "puste"],
+      "ereignis": "ziel",
+      "wert": "Ausdauer verbessern",
+      "antwort": "Dazu passen Indoor Cycling und Zirkel. Ich habe dir die Kurse im Kursplan markiert.",
+      "aktionen": [{"text": "Kurse im Plan ansehen", "springen": "#kurse"}, {"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["kurse", "preise", "probetraining"]
+    },
+    "ruecken": {
+      "frage": "Rücken stärken",
+      "stichworte": ["ruecken", "haltung", "bandscheibe", "nacken", "buero"],
+      "ereignis": "ziel",
+      "wert": "Rücken stärken",
+      "antwort": "Dazu passen die Kurse Rücken fit und Mobility. Ich habe sie dir im Kursplan markiert. Hast du Beschwerden, sprich vorher mit deinem Arzt und sag es dem Trainer im Probetraining.",
+      "aktionen": [{"text": "Kurse im Plan ansehen", "springen": "#kurse"}, {"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["ruhig", "anfaenger", "preise"]
+    },
+    "beweglich": {
+      "frage": "Beweglicher werden",
+      "stichworte": ["beweglich", "dehnen", "mobility", "yoga", "flexibel", "steif"],
+      "ereignis": "ziel",
+      "wert": "Beweglicher werden",
+      "antwort": "Dazu passen Mobility und Yoga. Ich habe dir die Kurse im Kursplan markiert.",
+      "aktionen": [{"text": "Kurse im Plan ansehen", "springen": "#kurse"}, {"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["kurse", "preise", "probetraining"]
+    },
+    "boxen": {
+      "frage": "Boxen lernen",
+      "stichworte": ["boxen", "box", "kampfsport", "boxsack", "boxkurs"],
+      "ereignis": "ziel",
+      "wert": "Boxen lernen",
+      "antwort": "Den Boxkurs gibt es montags und donnerstags. Ich habe ihn dir im Kursplan markiert. Wie alle Kurse ist er in der Mitgliedschaft enthalten.",
+      "aktionen": [{"text": "Kurse im Plan ansehen", "springen": "#kurse"}, {"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["anfaenger", "preise"]
+    },
+    "fitter": {
+      "frage": "Einfach fitter werden",
+      "stichworte": ["fitter", "fit werden", "abnehmen", "regelmaessig", "functional", "allgemein"],
+      "ereignis": "ziel",
+      "wert": "Einfach fitter werden",
+      "antwort": "Dazu passen Functional und Zirkel. Ich habe dir die Kurse im Kursplan markiert. Im Probetraining erstellt dir ein Trainer einen Plan für dein Ziel.",
+      "aktionen": [{"text": "Kurse im Plan ansehen", "springen": "#kurse"}, {"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["anfaenger", "personal", "preise"]
+    },
+    "preise": {
+      "frage": "Was kostet das?",
+      "stichworte": ["kost", "preis", "teuer", "euro", "monat", "tarif", "beitrag", "mitgliedschaft", "vertrag"],
+      "antwort": "Monatlich: 44,90 € im Monat, monatlich kündbar.\n12 Monate: 34,90 € im Monat, danach monatlich kündbar, mit zwei Stunden Personal Training im Jahr.\nSchule und Studium: 27,90 € im Monat mit Nachweis, monatlich kündbar.\nAlle Preise inklusive Mehrwertsteuer, keine Aufnahmegebühr. Das Probetraining ist kostenlos.",
+      "aktionen": [{"text": "Preise ansehen", "springen": "#preise"}],
+      "weiter": ["student", "kuendigen", "probetraining"]
+    },
+    "student": {
+      "frage": "Ich bin Schüler oder Student",
+      "stichworte": ["student", "studium", "schueler", "schule", "azubi", "ermaessig", "rabatt", "guenstiger"],
+      "ereignis": "tarif",
+      "wert": "Schule und Studium",
+      "antwort": "Dann gilt für dich „Schule und Studium“: 27,90 € im Monat mit Nachweis, monatlich kündbar. Ich habe es im Formular vorgemerkt.",
+      "aktionen": [{"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["ziel", "probetraining"]
+    },
+    "kuendigen": {
+      "frage": "Kann ich monatlich kündigen?",
+      "stichworte": ["kuendig", "laufzeit", "binden", "gebunden", "monatlich kuendbar", "kuendigungsfrist"],
+      "antwort": "Ja, mit der monatlichen Mitgliedschaft. Mit 12 Monaten Laufzeit zahlst du dafür weniger im Monat, danach ist sie monatlich kündbar.",
+      "weiter": ["preise", "probetraining"]
+    },
+    "aufnahme": {
+      "frage": "Gibt es eine Aufnahmegebühr?",
+      "stichworte": ["aufnahme", "anmeldegebuehr", "startgebuehr", "einmalig", "gebuehr"],
+      "antwort": "Nein. Es gibt keine Aufnahmegebühr.",
+      "weiter": ["preise", "probetraining"]
+    },
+    "probetraining": {
+      "frage": "Wie läuft das Probetraining?",
+      "stichworte": ["probe", "probetraining", "testen", "ausprobieren", "gratis", "kostenlos", "schnuppern"],
+      "antwort": "Ein Trainer zeigt dir das Studio und trainiert eine Stunde mit dir, mit Einweisung an den Geräten. Es ist kostenlos, ohne Vertrag und ohne Verpflichtung. Danach entscheidest du in Ruhe.",
+      "aktionen": [{"text": "Probetraining buchen", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["ziel", "anfaenger", "ruhig"]
+    },
+    "anfaenger": {
+      "frage": "Brauche ich Erfahrung?",
+      "stichworte": ["anfaenger", "erfahrung", "noch nie", "neu", "einsteiger", "einweisung", "keine ahnung"],
+      "antwort": "Nein. Bei der Einweisung stellen wir die Geräte auf dich ein und zeigen dir die Übungen.",
+      "weiter": ["probetraining", "ziel"]
+    },
+    "kurse": {
+      "frage": "Muss ich mich für Kurse anmelden?",
+      "stichworte": ["kurs", "kursplan", "anmelden", "wie lange dauert", "45"],
+      "antwort": "Nein. Komm einfach zur Kurszeit in den Kursraum. Jeder Kurs dauert 45 Minuten, und alle Kurse sind in der Mitgliedschaft enthalten.",
+      "aktionen": [{"text": "Kursplan ansehen", "springen": "#kurse"}],
+      "weiter": ["ziel", "preise"]
+    },
+    "personal": {
+      "frage": "Gibt es Personal Training?",
+      "stichworte": ["personal", "trainer", "betreuung", "trainingsplan", "plan"],
+      "antwort": "Ja: ein Trainer, ein Plan für dein Ziel. Im Probetraining lernst du dein Trainerteam kennen. In der Mitgliedschaft über 12 Monate sind zwei Stunden Personal Training im Jahr enthalten.",
+      "weiter": ["preise", "probetraining"]
+    },
+    "oeffnung": {
+      "frage": "Wann habt ihr geöffnet?",
+      "stichworte": ["offen", "geoeffnet", "oeffnungszeit", "wann", "uhrzeit", "wochenende", "sonntag", "samstag"],
+      "antwort": "Montag bis Freitag von 6 bis 23 Uhr, Samstag und Sonntag von 8 bis 21 Uhr.",
+      "aktionen": [{"text": "Studio ansehen", "springen": "#studio"}],
+      "weiter": ["ruhig", "adresse"]
+    },
+    "feiertag": {
+      "frage": "Habt ihr an Feiertagen offen?",
+      "stichworte": ["feiertag", "weihnacht", "silvester", "neujahr", "ostern", "pfingsten", "heiligabend"],
+      "antwort": "Zu Feiertagen steht auf dieser Seite nichts. Sonst gilt: Montag bis Freitag 6 bis 23 Uhr, Samstag und Sonntag 8 bis 21 Uhr. Schreib deine Frage ins Formular, dann antwortet dir das Studio.",
+      "aktionen": [{"text": "Zum Formular", "springen": "#probetraining", "fokus": "#f-text"}],
+      "weiter": ["oeffnung", "mensch"]
+    },
+    "ruhig": {
+      "frage": "Wann ist es am ruhigsten?",
+      "stichworte": ["ruhig", "voll", "leer", "wenig los", "viel los", "stosszeit"],
+      "antwort": "Vormittags und am frühen Nachmittag. Abends ab 17 Uhr ist am meisten los.",
+      "weiter": ["oeffnung", "probetraining"]
+    },
+    "duschen": {
+      "frage": "Gibt es Duschen und Spinde?",
+      "stichworte": ["dusch", "spind", "umkleide", "schloss", "handtuch", "garderobe"],
+      "antwort": "Ja, in beiden Umkleiden. Für den Spind bringst du ein eigenes Schloss mit.",
+      "weiter": ["oeffnung", "adresse"]
+    },
+    "adresse": {
+      "frage": "Wo ist das Studio?",
+      "stichworte": ["wo", "adresse", "anfahrt", "parken", "parkplatz", "fahrrad", "lage", "finden"],
+      "antwort": "Mitten in Musterstadt, in der Musterstraße. Parkplätze sind vor dem Studio, Fahrradständer am Eingang.",
+      "aktionen": [{"text": "Studio ansehen", "springen": "#studio"}],
+      "weiter": ["oeffnung", "probetraining"]
+    },
+    "mensch": {
+      "frage": "Mit jemandem sprechen",
+      "stichworte": ["mensch", "mitarbeiter", "anrufen", "rueckruf", "telefon", "kontakt", "sprechen"],
+      "antwort": "Gern. Buch das Probetraining und trag deine Telefonnummer ein. Das Studio meldet sich mit einem Termin.",
+      "aktionen": [{"text": "Zum Formular", "springen": "#probetraining", "fokus": "#f-name"}],
+      "weiter": ["probetraining", "preise"]
+    },
+    "daten": {
+      "frage": "Was passiert mit meinen Daten?",
+      "stichworte": ["daten", "datenschutz", "gespeichert", "speichert", "dsgvo"],
+      "antwort": "Dieser Assistent speichert nichts. Was du tippst, bleibt in deinem Browser. Deine Angaben im Formular nutzt das Studio nur für das Probetraining.",
+      "aktionen": [{"text": "Datenschutz lesen", "link": "datenschutz.html"}]
+    },
+    "ki": {
+      "frage": "Bist du eine KI?",
+      "stichworte": ["ki", "bot", "roboter", "chatgpt", "kuenstliche"],
+      "antwort": "Nein. Ich bin ein automatischer Assistent mit festen Antworten aus dieser Seite, keine KI. Bei Fragen, die ich nicht beantworten kann, helfe ich dir, sie ans Studio zu schicken.",
+      "antwort_ki": "Ja, ich bin ein KI-Assistent. Was ich nicht sicher weiß, gebe ich ans Studio weiter.",
+      "weiter": ["ziel", "mensch"]
+    },
+    "hallo": {
+      "frage": "Hallo",
+      "stichworte": ["hallo", "hi", "hey", "moin", "servus", "guten tag"],
+      "antwort": "Hi. Womit kann ich helfen?"
+    },
+    "danke": {
+      "frage": "Danke",
+      "stichworte": ["danke", "vielen dank", "super", "cool", "top"],
+      "antwort": "Gern. Wenn du noch etwas wissen willst, frag einfach."
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dazu steht nichts auf dieser Seite. Ich kann deine Frage ins Formular übernehmen, dann antwortet dir das Studio direkt.",
+    "aktionen": [{"text": "Frage ins Formular übernehmen", "frage": true, "springen": "#probetraining", "fokus": "#f-text"}],
+    "weiter": ["ziel", "preise", "mensch"]
+  }
+}
+</script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
 </body>
 </html>

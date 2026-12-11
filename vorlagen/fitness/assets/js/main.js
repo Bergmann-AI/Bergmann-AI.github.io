@@ -49,8 +49,55 @@
   // Probetraining: prüfen, dann E-Mail mit allen Angaben öffnen
   var form = document.getElementById('form');
   if (!form) return;
-  var tarif = '';
-  document.addEventListener('click', function (e) { var a = e.target.closest('[data-tarif]'); if (a) tarif = a.getAttribute('data-tarif'); });
+  // NEU 11.12.2026: Ziel und Mitgliedschaft. Ein Ziel hebt die passenden Kurse im Kursplan hervor, nennt sie unter
+  // dem Feld und stellt die Tageszeit ein. Der Chat setzt beides über "berater:aktion" (ziel, tarif).
+  // Per Link: ?ziel=Rücken%20stärken&tarif=12%20Monate. Kurse je Ziel nur aus dem Kursplan der Seite.
+  var ZIELE = {
+    'Muskeln aufbauen': { kurse: ['Langhantel-Technik', 'Functional'], zeit: 'abends' },
+    'Ausdauer verbessern': { kurse: ['Indoor Cycling', 'Zirkel'], zeit: 'abends' },
+    'Rücken stärken': { kurse: ['Rücken fit', 'Mobility'], zeit: 'morgens' },
+    'Beweglicher werden': { kurse: ['Mobility', 'Yoga'], zeit: 'morgens' },
+    'Boxen lernen': { kurse: ['Boxen'], zeit: 'abends' },
+    'Einfach fitter werden': { kurse: ['Functional', 'Zirkel'], zeit: 'abends' }
+  };
+  var KURZ = { Montag: 'Mo', Dienstag: 'Di', Mittwoch: 'Mi', Donnerstag: 'Do', Freitag: 'Fr', Samstag: 'Sa', Sonntag: 'So' };
+  var zielFeld = document.getElementById('f-ziel');
+  var tarifFeld = document.getElementById('f-tarif');
+  var zielHinweis = form.querySelector('[data-ziel-hinweis]');
+  function zeigeZiel(wert, zeitSetzen) {
+    var z = ZIELE[wert];
+    if (zielFeld && zielFeld.value !== wert) zielFeld.value = z ? wert : '';
+    var termine = {};
+    document.querySelectorAll('.plan .tag').forEach(function (tag) {
+      var tagName = tag.querySelector('h3').textContent.trim();
+      tag.querySelectorAll('li').forEach(function (li) {
+        var zeit = li.querySelector('time'), kurs = li.textContent.replace(zeit ? zeit.textContent : '', '').trim();
+        var passt = !!z && z.kurse.indexOf(kurs) > -1;
+        li.classList.toggle('is-match', passt);
+        if (passt) (termine[kurs] = termine[kurs] || []).push((KURZ[tagName] || tagName) + ' ' + (zeit ? zeit.textContent.replace(/^0/, '') : ''));
+      });
+    });
+    if (zielHinweis) {
+      zielHinweis.hidden = !z;
+      zielHinweis.textContent = z ? 'Passende Kurse: ' + z.kurse.map(function (k) { return k + ' (' + (termine[k] || []).join(', ') + ')'; }).join(' und ') + '. Im Kursplan sind sie markiert.' : '';
+    }
+    if (z && zeitSetzen) { var r = form.querySelector('input[name="zeit"][value="' + z.zeit + '"]'); if (r) r.checked = true; }
+    try { sessionStorage.setItem('fitness-ziel', z ? wert : ''); } catch (e) {}
+  }
+  function setzeTarif(wert) { if (tarifFeld && Array.prototype.some.call(tarifFeld.options, function (o) { return o.value === wert; })) tarifFeld.value = wert; }
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-tarif]'); if (a) setzeTarif(a.getAttribute('data-tarif')); });
+  if (zielFeld) zielFeld.addEventListener('change', function () { zeigeZiel(zielFeld.value, true); });
+  document.addEventListener('berater:aktion', function (e) {
+    var d = e.detail || {};
+    if (d.name === 'ziel') zeigeZiel(d.wert, true);
+    if (d.name === 'tarif') setzeTarif(d.wert);
+  });
+  (function () {
+    var q = new URLSearchParams(location.search), ziel = q.get('ziel') || '';
+    if (!ziel) { try { ziel = sessionStorage.getItem('fitness-ziel') || ''; } catch (e) {} }
+    if (ziel) zeigeZiel(ziel, true);
+    if (q.get('tarif')) setzeTarif(q.get('tarif'));
+  })();
   var status = form.querySelector('.form__status');
   function pruefe(feld) {
     var input = feld.querySelector('input');
@@ -70,7 +117,9 @@
     var d = new FormData(form);
     var zeilen = ['Name: ' + d.get('name'), 'E-Mail: ' + d.get('email'), 'Telefon: ' + (d.get('telefon') || '-'),
       'Wunschtag: ' + d.get('tag'), 'Tageszeit: ' + (d.get('zeit') || '-')];
-    if (tarif) zeilen.push('Interesse an: ' + tarif);
+    if (d.get('ziel')) zeilen.push('Ziel: ' + d.get('ziel'));
+    if (d.get('tarif')) zeilen.push('Interesse an: ' + d.get('tarif'));
+    if (d.get('nachricht')) zeilen.push('', d.get('nachricht'));
     window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent('Probetraining buchen') + '&body=' + encodeURIComponent(zeilen.join('\n'));
     status.classList.add('an');
   });

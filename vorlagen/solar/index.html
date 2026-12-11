@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -360,7 +361,7 @@
             <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Wallbox <span class="sr">nicht enthalten</span></li>
             <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-luefter"/></svg>Wärmepumpe <span class="sr">nicht enthalten</span></li>
           </ul>
-          <a class="btn btn--fill" href="#anfrage" data-interesse="Speicher">Beratung anfragen</a>
+          <a class="btn btn--fill" href="#anfrage" data-interesse="Photovoltaik,Speicher">Beratung anfragen</a>
         </article>
         <article class="paket paket--voll">
           <div class="paket__bild" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/haus-400.avif 400w, assets/img/haus-640.avif 640w" sizes="260px"><source type="image/webp" srcset="assets/img/haus-400.webp 400w, assets/img/haus-640.webp 640w" sizes="260px"><img class="foto" src="assets/img/haus-400.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture></div>
@@ -372,7 +373,7 @@
             <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Wallbox</li>
             <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-luefter"/></svg>Wärmepumpe</li>
           </ul>
-          <a class="btn btn--fill" href="#anfrage" data-interesse="Wärmepumpe">Beratung anfragen</a>
+          <a class="btn btn--fill" href="#anfrage" data-interesse="Photovoltaik,Speicher,Wallbox,Wärmepumpe">Beratung anfragen</a>
         </article>
       </div>
     </div>
@@ -498,6 +499,200 @@
   </div>
 </footer>
 
+<!-- Chat "Firstwerk-Assistent" (NEU 11.12.2026): Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten, keine KI.
+     Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. Anleitung: README.md -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Firstwerk-Assistent",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich helfe Ihnen, die passende Ausstattung zu finden, und antworte mit den Angaben von dieser Seite. Was hier nicht steht, gebe ich an Firstwerk weiter.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich helfe Ihnen, die passende Ausstattung zu finden, und beantworte Fragen zu Solar, Speicher, Wallbox und Wärmepumpe. Was ich nicht sicher weiß, gebe ich an Firstwerk weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#f-text",
+  "start": ["ausstattung", "kosten", "altbau", "ablauf"],
+  "themen": {
+    "ausstattung": {
+      "frage": "Was brauche ich?",
+      "stichworte": ["was brauche", "welche ausstattung", "welches paket", "empfehl", "passt zu mir", "womit anfangen", "paket"],
+      "antwort": "Was möchten Sie mit Ihrem Haus vorhaben? Ich kreuze es Ihnen in der Anfrage an.",
+      "weiter": ["nur_solar", "mit_speicher", "komplett", "nur_wp", "eauto"]
+    },
+    "nur_solar": {
+      "frage": "Erst einmal Solar",
+      "stichworte": ["nur solar", "erst einmal solar", "einstieg", "nur photovoltaik"],
+      "ereignis": "interesse",
+      "wert": "Photovoltaik",
+      "antwort": "Dann passt „Solar“: eigener Strom tagsüber. Einen Speicher können wir später nachrüsten.\nIn der Anfrage ist Photovoltaik angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Module ansehen", "springen": "#photovoltaik"}],
+      "weiter": ["eauto", "kosten", "dach"]
+    },
+    "mit_speicher": {
+      "frage": "Strom auch am Abend",
+      "stichworte": ["abend", "nachts", "solar und speicher", "mit speicher"],
+      "ereignis": "interesse",
+      "wert": "Photovoltaik,Speicher",
+      "antwort": "Dann passt „Solar und Speicher“: Der Speicher hebt den Überschuss vom Tag für den Abend auf.\nIn der Anfrage sind Photovoltaik und Speicher angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Speichergrößen ansehen", "springen": "#speicher"}],
+      "weiter": ["speicher", "eauto", "kosten"]
+    },
+    "komplett": {
+      "frage": "Strom, Auto und Heizung",
+      "stichworte": ["komplett", "alle vier", "strom auto und heizung"],
+      "ereignis": "interesse",
+      "wert": "Photovoltaik,Speicher,Wallbox,Wärmepumpe",
+      "antwort": "Dann passt „Komplett“: Strom, Auto und Heizung aus einer Planung.\nIn der Anfrage sind alle vier Bausteine angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Einen Tag mit der Anlage ansehen", "springen": "#tag"}],
+      "weiter": ["altbau", "foerderung", "kosten"]
+    },
+    "nur_wp": {
+      "frage": "Nur eine neue Heizung",
+      "stichworte": ["neue heizung", "heizung tauschen", "nur waermepumpe", "gasheizung", "oelheizung", "heizung ersetzen"],
+      "ereignis": "interesse",
+      "wert": "Wärmepumpe",
+      "antwort": "Dann geht es um die Wärmepumpe. Ob sie zu Ihrem Haus passt, rechnen wir vor dem Angebot aus, Raum für Raum.\nIn der Anfrage ist die Wärmepumpe angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Wärmepumpe ansehen", "springen": "#waermepumpe"}],
+      "weiter": ["altbau", "foerderung", "ablauf"]
+    },
+    "eauto": {
+      "frage": "Ich habe ein E-Auto",
+      "stichworte": ["e auto", "elektroauto", "auto laden", "wallbox", "laden", "ladestation", "typ 2"],
+      "ereignis": "interesse_plus",
+      "wert": "Wallbox",
+      "antwort": "Dann gehört die Wallbox dazu. Sie lädt mit bis zu 11 kW und bevorzugt mit dem Strom vom eigenen Dach. Der Stecker ist Typ 2, passend für fast alle E-Autos in Europa.\nIn der Anfrage ist die Wallbox jetzt zusätzlich angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Wallbox ansehen", "springen": "#wallbox"}],
+      "weiter": ["ausstattung", "kosten"]
+    },
+    "kosten": {
+      "frage": "Was kostet das?",
+      "stichworte": ["kost", "preis", "teuer", "euro", "budget", "festpreis", "angebot"],
+      "antwort": "Feste Preise stehen nicht auf der Seite, weil jedes Dach und jedes Haus anders ist. Nach der Beratung bei Ihnen bekommen Sie ein Angebot mit Festpreis und allen Teilen. Dann entscheiden Sie.",
+      "aktionen": [{"text": "Beratung anfragen", "springen": "#anfrage", "fokus": "#f-name"}],
+      "weiter": ["lohnt", "foerderung", "ablauf"]
+    },
+    "lohnt": {
+      "frage": "Lohnt sich das für mich?",
+      "stichworte": ["lohnt", "rentabel", "rechnet sich", "sparen", "ersparnis", "amortis"],
+      "antwort": "Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. In der Beratung rechnen wir es für Ihr Haus durch, bevor Sie sich entscheiden.",
+      "aktionen": [{"text": "Beratung anfragen", "springen": "#anfrage", "fokus": "#f-name"}],
+      "weiter": ["ausstattung", "kosten"]
+    },
+    "groesse": {
+      "frage": "Wie groß wird die Anlage?",
+      "stichworte": ["wie gross", "kwp", "wie viele module", "anzahl module", "leistung", "watt"],
+      "antwort": "Für ein Einfamilienhaus sind 6 bis 15 kWp typisch, mit Modulen um 430 W. Wie viele Module es bei Ihnen werden, rechnen wir mit Ihrem Verbrauch aus.",
+      "aktionen": [{"text": "Module ansehen", "springen": "#photovoltaik"}],
+      "weiter": ["dach", "speicher", "kosten"]
+    },
+    "dach": {
+      "frage": "Passt mein Dach?",
+      "stichworte": ["dach", "ziegel", "blech", "flachdach", "module", "glas glas", "schwarz"],
+      "antwort": "Die Module sind vollschwarz in Glas-Glas-Bauart und werden für Ziegel-, Blech- und Flachdach geplant. Ihr Dach sehen wir uns bei der Beratung vor Ort an.",
+      "aktionen": [{"text": "Module ansehen", "springen": "#photovoltaik"}],
+      "weiter": ["groesse", "lohnt"]
+    },
+    "speicher": {
+      "frage": "Brauche ich einen Speicher?",
+      "stichworte": ["speicher", "akku", "batterie", "kwh"],
+      "antwort": "Nicht unbedingt. Ein Speicher lohnt sich vor allem, wenn Sie abends viel Strom brauchen. Er besteht aus gleichen Modulen mit je 2,5 kWh und lässt sich später erweitern. Welche Größe passt, steht im Angebot.",
+      "aktionen": [{"text": "Speichergrößen ansehen", "springen": "#speicher"}],
+      "weiter": ["mit_speicher", "notstrom"]
+    },
+    "notstrom": {
+      "frage": "Gibt es Notstrom?",
+      "stichworte": ["notstrom", "stromausfall", "netz ausfall", "ersatzstrom", "blackout"],
+      "antwort": "Auf Wunsch ja. Fällt das Netz aus, versorgt der Speicher wichtige Stromkreise weiter.",
+      "weiter": ["speicher", "ausstattung"]
+    },
+    "altbau": {
+      "frage": "Geht eine Wärmepumpe im Altbau?",
+      "stichworte": ["altbau", "aelteres haus", "bestand", "heizkoerper", "vorlauf", "daemmung", "waermepumpe", "heizlast"],
+      "antwort": "Oft ja, auch mit Heizkörpern, wenn die Vorlauftemperatur passt. Das zeigt die Heizlastberechnung: Wir prüfen Heizkörper, Dämmung und Vorlauftemperatur vor dem Angebot.",
+      "aktionen": [{"text": "Wärmepumpe ansehen", "springen": "#waermepumpe"}],
+      "weiter": ["nur_wp", "foerderung"]
+    },
+    "foerderung": {
+      "frage": "Hilft Firstwerk bei der Förderung?",
+      "stichworte": ["foerder", "zuschuss", "kfw", "bafa", "antrag"],
+      "antwort": "Ja. Beim Förderantrag gehen wir die Unterlagen mit Ihnen durch. Wie viel Förderung es für Ihr Haus gibt, klären wir dabei.",
+      "weiter": ["anmeldung", "kosten"]
+    },
+    "anmeldung": {
+      "frage": "Wer meldet die Anlage an?",
+      "stichworte": ["anmeld", "netzbetreiber", "marktstammdaten", "melden", "papierkram", "formular"],
+      "antwort": "Das machen wir. Wir melden die Anlage beim Netzbetreiber und im Marktstammdatenregister an. Die Anmeldung ist inklusive.",
+      "weiter": ["foerderung", "ablauf"]
+    },
+    "ablauf": {
+      "frage": "Wie läuft das ab?",
+      "stichworte": ["ablauf", "wie laeuft", "schritte", "vorgehen", "termin", "beratung vor ort"],
+      "antwort": "In vier Schritten: Beratung bei Ihnen, Angebot mit Festpreis, Montage und Übergabe. Bei der Übergabe zeigen wir Ihnen die App und bleiben Ihr Ansprechpartner.",
+      "aktionen": [{"text": "Ablauf ansehen", "springen": "#ablauf"}],
+      "weiter": ["dauer", "kosten", "mensch"]
+    },
+    "dauer": {
+      "frage": "Wie lange dauert die Montage?",
+      "stichworte": ["wie lange", "dauer", "montage", "wann fertig", "geruest", "zeitplan"],
+      "antwort": "Den Zeitplan finden Sie im Angebot. Er richtet sich danach, was wir einbauen und ob ein Gerüst nötig ist.",
+      "weiter": ["ablauf", "mensch"]
+    },
+    "service": {
+      "frage": "Und nach der Montage?",
+      "stichworte": ["stoerung", "kaputt", "defekt", "wartung", "service", "hotline", "app", "ansprechpartner"],
+      "antwort": "Sie haben einen festen Ansprechpartner, der Ihre Anlage kennt. Bei Wartung, Fragen zur App oder einer Störung rufen Sie bei uns an, nicht bei einer Hotline.",
+      "weiter": ["ablauf", "mensch"]
+    },
+    "gebiet": {
+      "frage": "Kommen Sie auch zu mir?",
+      "stichworte": ["wo", "gebiet", "umgebung", "region", "kommen sie", "anfahrt", "ort"],
+      "antwort": "Die Beratung findet bei Ihnen zu Hause statt, in Musterstadt und Umgebung. Schreiben Sie Ihren Ort in die Anfrage, dann sagen wir Ihnen Bescheid.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-ort"}],
+      "weiter": ["ablauf", "mensch"]
+    },
+    "mensch": {
+      "frage": "Mit einem Menschen sprechen",
+      "stichworte": ["mensch", "mitarbeiter", "anrufen", "rueckruf", "telefon", "kontakt", "sprechen"],
+      "antwort": "Gern. Schicken Sie uns die Anfrage und tragen Sie Ihre Telefonnummer ein. Wir melden uns mit einem Terminvorschlag.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}],
+      "weiter": ["ausstattung", "kosten"]
+    },
+    "daten": {
+      "frage": "Was passiert mit meinen Daten?",
+      "stichworte": ["daten", "datenschutz", "gespeichert", "speichern sie", "dsgvo"],
+      "antwort": "Dieser Assistent speichert nichts. Was Sie tippen, bleibt in Ihrem Browser. Ihre Angaben aus der Anfrage nutzen wir nur für diese Anfrage.",
+      "aktionen": [{"text": "Datenschutz lesen", "link": "datenschutz.html"}]
+    },
+    "ki": {
+      "frage": "Sind Sie eine KI?",
+      "stichworte": ["ki", "bot", "roboter", "chatgpt", "kuenstliche", "mensch oder"],
+      "antwort": "Nein. Ich bin ein automatischer Assistent mit festen Antworten aus dieser Seite, keine KI. Bei Fragen, die ich nicht beantworten kann, helfe ich Ihnen, sie an Firstwerk zu schicken.",
+      "antwort_ki": "Ja, ich bin ein KI-Assistent. Was ich nicht sicher weiß, gebe ich an Firstwerk weiter.",
+      "weiter": ["ausstattung", "mensch"]
+    },
+    "hallo": {
+      "frage": "Hallo",
+      "stichworte": ["hallo", "hi", "guten tag", "moin", "servus", "hey"],
+      "antwort": "Guten Tag. Womit kann ich helfen?"
+    },
+    "danke": {
+      "frage": "Danke",
+      "stichworte": ["danke", "vielen dank", "super", "prima", "toll"],
+      "antwort": "Gern. Wenn Sie noch etwas wissen möchten, fragen Sie einfach."
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dazu steht nichts auf dieser Seite. Ich kann Ihre Frage in die Anfrage übernehmen, dann antwortet Firstwerk Ihnen direkt.",
+    "aktionen": [{"text": "Frage in die Anfrage übernehmen", "frage": true, "springen": "#anfrage", "fokus": "#f-text"}],
+    "weiter": ["ausstattung", "kosten", "mensch"]
+  }
+}
+</script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
 </body>
 </html>

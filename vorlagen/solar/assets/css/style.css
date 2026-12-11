@@ -459,3 +459,40 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .btn:active { transform: none; }
 }
+
+/* ==========================================================================
+   NEU (11.12.2026): Ausstattung aus Chat oder Paket vorgemerkt, Farben für den Chat
+   (assets/css/berater.css, assets/js/berater.js)
+   ========================================================================== */
+:root {
+  --berater-x: 16px;
+  --berater-y: 16px;
+  --berater-top: calc(var(--nav-h) + 12px);
+  --berater-z: 48;            /* unter Kopfzeile (50) und Handy-Menü (49) */
+  --berater-bg: var(--graphit);
+  --berater-ink: var(--text-d);
+  --berater-ink-2: var(--leise-d);
+  --berater-line: var(--linie-d);
+  --berater-line-2: #55554f;
+  --berater-hover: rgba(245, 245, 243, .07);
+  --berater-bot: var(--graphit-2);
+  --berater-gast: var(--accent);
+  --berater-gast-ink: var(--accent-ink);
+  --berater-accent: var(--accent);
+  --berater-accent-ink: var(--accent-ink);
+  --berater-focus: var(--focus);
+  --berater-font: var(--font);
+  --berater-display: var(--font);
+  --berater-name-size: 19px;
+  --berater-radius: var(--r-mittel);
+  --berater-btn-size: 15px;
+  --berater-shadow: 0 18px 44px -16px rgba(0, 0, 0, .55);
+}
+.paket { position: relative; }
+.paket.is-match { box-shadow: inset 0 0 0 2.5px var(--accent); }
+.paket__marke {
+  position: absolute; top: 18px; left: 18px; margin: 0;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 13px; font-weight: 600; line-height: 1.2;
+}

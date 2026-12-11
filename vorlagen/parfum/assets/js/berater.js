@@ -17,6 +17,8 @@
    ereignis + wert (meldet der Seite "berater:aktion", z. B. Reiseanlass oder Duft wählen).
    Ein Thema mit "ereignis" löst es sofort aus, wenn es beantwortet wird.
    Öffnen: jedes Element mit data-berater-open; gibt es keins, legt diese Datei einen eigenen Knopf an.
+   Feste Wörter der Oberfläche (für Seiten in anderer Sprache) im Block unter "texte": schliessen, vorschlaege,
+   frage_label, senden, gast, tippt, datenschutz. Fehlt einer, gilt das deutsche Wort.
    ========================================================================== */
 (function () {
   'use strict';
@@ -27,6 +29,8 @@
   try { cfg = JSON.parse(quelle.textContent); } catch (e) { console.error('Berater: Daten im Block berater-daten sind kein gültiges JSON.', e); return; }
 
   var themen = cfg.themen || {};
+  var T = cfg.texte || {};
+  function w(k, d) { return T[k] || d; }
   var ki = !!(cfg.endpoint && String(cfg.endpoint).trim());
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var verlauf = [];
@@ -65,14 +69,14 @@
   panel.innerHTML =
     '<header class="berater__head">' +
       '<div class="berater__who"><p class="berater__name" id="berater-name"></p><p class="berater__sub"></p></div>' +
-      '<button class="berater__close" type="button" aria-label="Chat schließen">' + svg(ICON_X) + '</button>' +
+      '<button class="berater__close" type="button" aria-label="' + w('schliessen', 'Chat schließen') + '">' + svg(ICON_X) + '</button>' +
     '</header>' +
     '<div class="berater__log" role="log" aria-live="polite" tabindex="-1"></div>' +
-    '<div class="berater__chips" role="group" aria-label="Vorschläge"></div>' +
+    '<div class="berater__chips" role="group" aria-label="' + w('vorschlaege', 'Vorschläge') + '"></div>' +
     '<form class="berater__form" autocomplete="off">' +
-      '<label class="berater__sr" for="berater-frage">Ihre Frage</label>' +
+      '<label class="berater__sr" for="berater-frage">' + w('frage_label', 'Ihre Frage') + '</label>' +
       '<input class="berater__input" id="berater-frage" type="text" maxlength="300" enterkeyhint="send">' +
-      '<button class="berater__send" type="submit" aria-label="Frage senden">' + svg(ICON_SEND) + '</button>' +
+      '<button class="berater__send" type="submit" aria-label="' + w('senden', 'Frage senden') + '">' + svg(ICON_SEND) + '</button>' +
     '</form>' +
     '<p class="berater__note"></p>';
   document.body.appendChild(panel);
@@ -88,7 +92,7 @@
   var note = panel.querySelector('.berater__note');
   note.textContent = ki ? (cfg.hinweis_ki || '') : (cfg.hinweis || '');
   if (ki && cfg.datenschutz) {
-    var dl = el('a', null, 'Datenschutz');
+    var dl = el('a', null, w('datenschutz', 'Datenschutz'));
     dl.href = cfg.datenschutz;
     note.appendChild(document.createTextNode(' '));
     note.appendChild(dl);
@@ -142,7 +146,7 @@
 
   function zeileGast(text) {
     var m = el('div', 'berater-msg berater-msg--gast');
-    m.appendChild(el('span', 'berater__sr', 'Sie: '));
+    m.appendChild(el('span', 'berater__sr', w('gast', 'Sie') + ': '));
     m.appendChild(el('p', null, text));
     log.appendChild(m);
     verlauf.push({ rolle: 'gast', text: text });
@@ -234,7 +238,7 @@
   }
   function frageKI(text) {
     var tippt = el('div', 'berater-msg berater-msg--bot berater-msg--tippt');
-    tippt.appendChild(el('p', null, 'schreibt …'));
+    tippt.appendChild(el('p', null, w('tippt', 'schreibt …')));
     log.appendChild(tippt);
     nachUnten();
     input.disabled = true;

@@ -3,7 +3,7 @@
    Gleiche Datei in jeder Vorlage. Farben und Schriften kommen aus den Variablen --berater-*,
    gesetzt in style.css der Vorlage. Ohne sie gelten die Werte hier (dunkel, neutral).
    ========================================================================== */
-:root {
+:where(:root) {            /* ohne Gewicht: Werte aus style.css der Vorlage gehen immer vor */
   --berater-x: 20px;            /* Abstand zum rechten Rand */
   --berater-y: 20px;            /* Abstand zum unteren Rand */
   --berater-top: 84px;          /* am Handy: Platz oben für die Kopfzeile */
