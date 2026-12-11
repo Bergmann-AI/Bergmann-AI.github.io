@@ -1,0 +1,17 @@
+{
+ "name": "haus",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960,
+  1200,
+  1440
+ ],
+ "width": 1440,
+ "height": 960,
+ "color": "#77828b",
+ "sizes": "(min-width: 960px) 40vw, 90vw",
+ "source": "tmp3hr6uws7.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": null
+}
