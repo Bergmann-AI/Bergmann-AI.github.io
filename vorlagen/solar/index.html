@@ -60,6 +60,7 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
   <symbol id="i-blatt" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
   <symbol id="i-handy" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-auf" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-sparschwein" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></symbol>
   <!-- Zeichen von SolarPro (nach dem Entwurf des Inhabers): Sonne in Orange über einem Solarmodul; das Modul nimmt die Schriftfarbe an -->
@@ -431,8 +432,8 @@
           <p>Der Speicher hebt den Strom vom Tag auf. So laufen Licht, Herd und Fernseher abends noch mit deinem eigenen Strom.</p>
         </li>
         <li class="vorteil">
-          <h3><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Alles aus einer Hand</h3>
-          <p>Module, Speicher, Wallbox und Wärmepumpe plant SolarPro als ein System. Du hast einen Ansprechpartner statt vier Firmen.</p>
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Ein Ansprechpartner für alles</h3>
+          <p>Module, Speicher, Wallbox und Wärmepumpe plant SolarPro als ein System. Du sprichst mit einer Person statt mit vier Firmen.</p>
         </li>
         <li class="vorteil">
           <h3><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>Passend zu deinem Dach</h3>
@@ -763,13 +764,38 @@
       <div class="section__kopf">
         <h2 class="t-h2" id="t-fragen">Fragen und Antworten.</h2>
       </div>
+      <!-- Fragen zum Aufklappen (11.12.2026 auf 20 erweitert). Für einen echten Kunden: Antworten mit ihm abstimmen,
+           v. a. Vertrag, Unternehmen als Kunden und was in der Beratung gerechnet wird. -->
       <div class="fragen">
-        <div class="frage"><h3 class="t-h3">Lohnt sich eine Solaranlage auf meinem Dach?</h3><p>Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. In der Beratung rechnen wir es für Ihr Haus durch, bevor Sie sich entscheiden.</p></div>
-        <div class="frage"><h3 class="t-h3">Brauche ich einen Stromspeicher?</h3><p>Nicht unbedingt. Ein Speicher lohnt sich vor allem, wenn Sie abends viel Strom brauchen. Er lässt sich auch später nachrüsten.</p></div>
-        <div class="frage"><h3 class="t-h3">Passt eine Wärmepumpe in ein älteres Haus?</h3><p>Oft ja. Ob sie passt, zeigt die Heizlastberechnung: Wir prüfen Heizkörper, Dämmung und Vorlauftemperatur vor dem Angebot.</p></div>
-        <div class="frage"><h3 class="t-h3">Wie lange dauert die Montage?</h3><p>Den Zeitplan finden Sie im Angebot. Er richtet sich danach, was wir einbauen und ob ein Gerüst nötig ist.</p></div>
-        <div class="frage"><h3 class="t-h3">Wer kümmert sich um die Anmeldung?</h3><p>Wir melden die Anlage beim Netzbetreiber und im Marktstammdatenregister an. Beim Förderantrag gehen wir die Formulare mit Ihnen durch.</p></div>
-        <div class="frage"><h3 class="t-h3">An wen wende ich mich bei einer Störung?</h3><p>An uns. Sie haben auch nach der Montage einen festen Ansprechpartner, der Ihre Anlage kennt.</p></div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Planung und Kosten</h3>
+          <details class="frage"><summary>Lohnt sich eine Solaranlage auf meinem Dach?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. In der Beratung rechnen wir es für Ihr Haus durch, bevor Sie sich entscheiden.</p></details>
+          <details class="frage"><summary>Wann ist eine PV-Anlage mit Speicher sinnvoll?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Wenn Sie viel Strom am Abend oder in der Nacht brauchen, zum Beispiel weil tagsüber niemand zu Hause ist. Dann hebt der Speicher den Strom vom Mittag für später auf. In der Beratung vergleichen wir für Ihren Verbrauch beide Varianten: mit und ohne Speicher.</p></details>
+          <details class="frage"><summary>Brauche ich einen Stromspeicher?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Nicht unbedingt. Ein Speicher lohnt sich vor allem, wenn Sie abends viel Strom brauchen. Er lässt sich auch später nachrüsten.</p></details>
+          <details class="frage"><summary>Wie groß sollte meine Solaranlage sein?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Das richtet sich nach Ihrem Stromverbrauch und der freien Dachfläche. Wichtig ist auch, was noch dazukommen soll, etwa ein E-Auto oder eine Wärmepumpe. Ihren Verbrauch finden Sie auf der Jahresabrechnung. Mit ihm und ein paar Fotos vom Dach machen wir einen ersten Vorschlag.</p></details>
+          <details class="frage"><summary>Wann amortisiert sich die Anschaffung einer Komplettanlage?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Also: Wann haben die gesparten Stromkosten die Anlage bezahlt? Das hängt vom Preis der Anlage, Ihrem Strompreis und davon ab, wie viel Sonnenstrom Sie selbst nutzen. Eine erste Schätzung gibt der Lohnt-sich-Rechner auf dieser Seite. Die genaue Rechnung steht im Angebot.</p></details>
+          <details class="frage"><summary>Welche Himmelsrichtung ist für eine Solaranlage am besten?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Ein Süddach bringt über den Tag den meisten Strom. Ost- und Westdächer funktionieren aber auch gut: Sie verteilen den Strom auf Morgen und Abend, wenn viele Haushalte ihn brauchen. Schwierig sind meist nur reine Norddächer.</p></details>
+          <details class="frage"><summary>Sind Verschattungen auf dem Dach ein Problem?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Schatten von Gauben, Kaminen oder Bäumen kostet Ertrag. Wie viel, hängt davon ab, wann und wo er fällt. Wir planen die Module um den Schatten herum. Wo das nicht reicht, helfen kleine Zusatzgeräte an einzelnen Modulen (Optimierer).</p></details>
+          <details class="frage"><summary>Kann ich mit einer PV-Anlage unabhängig vom Stromnetz werden?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Zu einem großen Teil, aber nicht ganz. Im Sommer deckt eine Anlage mit Speicher viel vom Bedarf. Im Winter liefert die Sonne zu wenig, dann kommt Strom aus dem Netz. Darum bleibt Ihr Haus am Netz angeschlossen.</p></details>
+          <details class="frage"><summary>Wie viel CO₂ kann ich durch eine PV-Anlage mit Speicher einsparen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Jede Kilowattstunde vom eigenen Dach ersetzt Strom aus dem Netz, der zum Teil noch aus Kohle und Gas kommt. Wie viel CO₂ das bei Ihnen ausmacht, hängt von der Größe der Anlage und Ihrem Verbrauch ab. In der Beratung schätzen wir es für Ihr Haus.</p></details>
+          <details class="frage"><summary>Lohnt sich eine PV-Anlage eher für Privathaushalte oder für Unternehmen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Für beide kann sie sich lohnen. Am meisten bringt sie, wenn der Strom dann verbraucht wird, wenn die Sonne scheint. In Betrieben ist das oft tagsüber der Fall. Im Haushalt hilft ein Speicher, den Strom in den Abend zu bringen.</p></details>
+          <details class="frage"><summary>Kann ich als Mieterin oder Mieter von Solarstrom profitieren?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Über eine Anlage auf dem Dach entscheidet der Eigentümer. Sie können aber ein Balkonkraftwerk nutzen: zwei Module und ein kleiner Wechselrichter für Balkon oder Garten. Sprechen Sie vorher mit Ihrem Vermieter.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Vertrag, Montage und Service</h3>
+          <details class="frage"><summary>Mit wem schließe ich den Vertrag ab?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Mit SolarPro. Planung, Lieferung und Montage stehen in einem Angebot, und Sie haben einen Ansprechpartner.</p></details>
+          <details class="frage"><summary>Wie lange dauert die Montage?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Den Zeitplan finden Sie im Angebot. Er richtet sich danach, was wir einbauen und ob ein Gerüst nötig ist.</p></details>
+          <details class="frage"><summary>Wer kümmert sich um die Anmeldung?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Wir melden die Anlage beim Netzbetreiber und im Marktstammdatenregister an. Beim Förderantrag gehen wir die Formulare mit Ihnen durch.</p></details>
+          <details class="frage"><summary>An wen wende ich mich bei einer Störung?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>An uns. Sie haben auch nach der Montage einen festen Ansprechpartner, der Ihre Anlage kennt.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Zusammenspiel mit Wärmepumpe und Wallbox</h3>
+          <details class="frage"><summary>Kann eine PV-Anlage eine Wärmepumpe und ein E-Auto vollständig versorgen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Einen guten Teil, vollständig meist nicht. Die Wärmepumpe braucht den meisten Strom im Winter, wenn die Sonne wenig liefert. Das E-Auto lässt sich dagegen gut mittags mit Sonnenstrom laden. Wie viel Sie selbst decken, zeigt die Planung für Ihr Haus.</p></details>
+          <details class="frage"><summary>Kann ich die PV-Anlage mit meiner vorhandenen Wärmepumpe kombinieren?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>In der Regel ja. Wir prüfen, ob Ihre Wärmepumpe ein Signal vom Energiemanager annehmen kann, zum Beispiel über die Schnittstelle „SG Ready“. Dann läuft sie bevorzugt, wenn das Dach Strom liefert.</p></details>
+          <details class="frage"><summary>Wie werden PV-Anlage und Wallbox miteinander gekoppelt?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Über den Energiemanager. Er misst, wie viel Strom das Dach gerade übrig hat, und gibt der Wallbox Bescheid. Die Wallbox lädt dann mit diesem Überschuss. Dafür müssen beide Geräte miteinander sprechen können. Das prüfen wir vor dem Kauf.</p></details>
+          <details class="frage"><summary>Worauf muss ich achten, wenn ich eine Wallbox kaufe?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Sie sollte mit Ihrem Energiemanager zusammenarbeiten, damit sie mit Sonnenstrom laden kann. Ihre Leistung muss zum Hausanschluss passen. Und jede Wallbox muss beim Netzbetreiber gemeldet werden. Wallboxen mit 22 kW brauchen zusätzlich seine Zustimmung.</p></details>
+          <details class="frage"><summary>Passt eine Wärmepumpe in ein älteres Haus?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Oft ja. Ob sie passt, zeigt die Heizlastberechnung: Wir prüfen Heizkörper, Dämmung und Vorlauftemperatur vor dem Angebot.</p></details>
+        </div>
       </div>
     </div>
   </section>

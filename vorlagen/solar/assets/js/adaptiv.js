@@ -277,7 +277,7 @@
   // 1) Teile: Was vom Abschnitt gerade im Bild ist, fliegt in Stücken an seinen Platz (Überschriften, Absätze,
   //    Listenpunkte, Bilder, Knöpfe, Felder). Karten und Flächen blenden vorher kurz auf. Nur transform und opacity.
   //    Jede Animation hat nur ein Startbild mit offset: 0; das Ziel ist der normale Zustand (ohne offset wäre es umgekehrt).
-  var STUECK = 'h2, h3, p, li, img, .btn, .link, label, legend, .option, .chip, input, textarea, .umschalter, .tag__uhr, .zahl, .wahl';
+  var STUECK = 'h2, h3, p, li, summary, img, .btn, .link, label, legend, .option, .chip, input, textarea, .umschalter, .tag__uhr, .zahl, .wahl';
   var FLAECHE = '.ware, .paket, .karte-gross, .karte-info, .nach__karte, .check__ergebnis, .rechner__karte, .form, .tag__karte, .ui-card, .warnung';
   function zufall(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
   function stuecke(els, start) {

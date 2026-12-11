@@ -440,10 +440,17 @@ html:not(.js) .speicherbild picture:not([data-motiv="speicher-3"]) { display: no
 .schritte li { padding-top: 20px; border-top: 1px solid var(--line); }
 .schritte .nr { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; margin-bottom: 16px; }
 .schritte p { margin-top: 8px; }
-.fragen { display: grid; gap: 0 48px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .fragen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.frage { padding: 24px 0 28px; border-top: 1px solid var(--line); }
-.frage p { margin-top: 10px; }
+.fragen { display: grid; gap: clamp(40px, 5vw, 64px); max-width: 880px; }
+.fragen__titel { font-size: 21px; line-height: 1.3; letter-spacing: -0.012em; margin-bottom: 12px; }
+.frage { border-top: 1px solid var(--line); }
+.frage:last-child { border-bottom: 1px solid var(--line); }
+.frage summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; padding: 18px 0; cursor: pointer; font-size: clamp(17px, 0.2vw + 16px, 19px); font-weight: 600; line-height: 1.35; }
+.frage summary::-webkit-details-marker { display: none; }
+.frage summary .icon { width: 22px; height: 22px; color: var(--link); transition: transform 200ms var(--ease); }
+.frage[open] summary .icon { transform: rotate(45deg); }
+@media (hover: hover) and (pointer: fine) { .frage summary:hover { color: var(--link); } }
+.frage p { margin: -4px 0 24px; max-width: 42em; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .frage summary .icon { transition: none; } }
 .anfrage { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 960px) { .anfrage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
 .anfrage__info .t-lead { margin-top: 16px; }
