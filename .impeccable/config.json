@@ -362,6 +362,12 @@
         ],
         "createdAt": "2026-12-10T20:16:03.184Z",
         "reason": "User's recreation brief fixes 0.6-0.7rem label sizes (collection card, membership caption, coach and court captions, percent badge); open question to user whether to enforce an 11px floor"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "figtree",
+        "createdAt": "2026-12-11T19:45:52.113Z",
+        "reason": "user confirmed 11.12.2026: Schrift aus dem Entwurf für die Vorlage Solar übernehmen; DESIGN.md im Hauptordner gilt für die Bergmann-AI-Seite, nicht für vorlagen/solar"
       }
     ]
   },
