@@ -31,27 +31,31 @@
     fest();
   }
 
-  // ---------------------------------------------------------------- Film am Anfang: läuft dauerhaft in Schleife, Knopf nur für den Ton
-  // (Browser lassen Ton erst nach einem Klick zu, darum startet der Film stumm)
+  // ---------------------------------------------------------------- Film ganz oben: läuft dreimal, dann bleibt er stehen. Knopf nur für den Ton
+  // (Browser lassen Ton erst nach einem Klick zu, darum startet der Film stumm). Bleibt auch nach der Auswahl oben stehen.
   var film = document.querySelector('.film__video');
   var tonKnopf = document.querySelector('.film__knopf');
   if (film && tonKnopf) {
+    var LAEUFE = 3, gelaufen = 0;
+    var spielen = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
     film.muted = true;
+    film.loop = false;
     tonKnopf.hidden = false;
     var tonZeig = function () {
       tonKnopf.setAttribute('aria-pressed', String(!film.muted));
       tonKnopf.querySelector('use').setAttribute('href', film.muted ? '#i-ton-aus' : '#i-ton-an');
     };
+    film.addEventListener('ended', function () {
+      gelaufen++;
+      if (gelaufen < LAEUFE) { film.currentTime = 0; spielen(); }
+    });
+    // Ton an, während der Film steht (Ende oder „Bewegung reduzieren“): einmal mit Ton abspielen
     tonKnopf.addEventListener('click', function () {
       film.muted = !film.muted;
-      if (film.paused) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+      if (film.paused && !film.muted) { if (gelaufen >= LAEUFE) gelaufen = LAEUFE - 1; spielen(); }
       tonZeig();
     });
-    // Der Film steht nur vor der Auswahl (html.adaptiv-tor). Danach ist er ausgeblendet und hält an.
-    var amTor = function () { return document.documentElement.classList.contains('adaptiv-tor'); };
-    if (!reduziert && amTor()) { var start = film.play(); if (start && start.catch) start.catch(function () {}); }
-    new MutationObserver(function () { if (!amTor() && !film.paused) film.pause(); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    if (!reduziert) spielen();
     tonZeig();
   }
 

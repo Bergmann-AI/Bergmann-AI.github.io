@@ -7,6 +7,7 @@
    So wird es eingebaut (Anleitung mit Beispiel: README.md der Vorlage):
    - Abschnitte in <main> bekommen data-baustein="name" und data-baustein-name="Name für Besucher".
    - Der Einstieg bekommt data-adaptiv-start. Darunter setzt die Seite die Bausteine ein.
+     Optional data-adaptiv-kopf: ein Abschnitt direkt darunter, der den geöffneten Bereich anführt (Bausteine folgen ihm).
    - Startkarten:  <button data-weg-wahl="planen">        Kopfzeile: <span data-adaptiv-anzeige></span>
    - Navigation:   data-adaptiv-nav an jeder Linkliste,     Knopf: data-adaptiv-cta
    - Texte je Weg: data-weg-text='{"planen":"…"}'           Nur in bestimmten Wegen: data-nur-weg="planen stoerung"
@@ -69,6 +70,9 @@
 
   // ---------------------------------------------------------------- Bausteine einsammeln
   var start = main.querySelector('[data-adaptiv-start]');
+  // Optional: Kopf des geöffneten Bereichs (data-adaptiv-kopf) direkt unter dem Einstieg. Die Bausteine kommen darunter,
+  // und ohne eigenes Sprungziel springt die Seite nach der Wahl zu ihm statt zum ersten Baustein.
+  var bereichKopf = main.querySelector('[data-adaptiv-kopf]');
   var alle = Array.prototype.filter.call(main.children, function (el) { return el.hasAttribute('data-baustein'); });
   var urOrdnung = alle.slice();
   var nach = {};
@@ -161,7 +165,7 @@
 
   function ordne(namen) {
     var els = namen.map(function (n) { return nach[n]; });
-    var ref = start ? start.nextSibling : main.firstChild;
+    var ref = bereichKopf ? bereichKopf.nextSibling : start ? start.nextSibling : main.firstChild;
     els.forEach(function (el) { main.insertBefore(el, ref); ref = el.nextSibling; el.hidden = false; });
     alle.forEach(function (el) { if (els.indexOf(el) < 0) { el.hidden = true; main.insertBefore(el, mehr); } });
     main.appendChild(mehr);
@@ -418,7 +422,7 @@
     ansage.textContent = T.vorhang + ': ' + titel + '.';
 
     var phase = 0, uhren = [];
-    function ziel() { return o.ziel && !o.ziel.hidden ? o.ziel : sichtbar[0]; }
+    function ziel() { return o.ziel && !o.ziel.hidden ? o.ziel : bereichKopf || sichtbar[0]; }
     function umbau() {
       if (phase > 0) return;
       phase = 1;
@@ -472,14 +476,14 @@
     var amTor = torZu() && o.quelle !== 'start';
     var gleich = bereit && !amTor && weg === aktuell && !o.bausteine;
     if (gleich) {   // nichts umzubauen: nur zum Ziel
-      var z0 = o.ziel || sichtbar[0];
+      var z0 = o.ziel || bereichKopf || sichtbar[0];
       if (o.scrollen !== false && z0) { springe(z0, true); if (fokusNachWahl(o)) fokus(z0); }
       return;
     }
     if (o.vorhang && !rm()) { vorhang(weg, o); return; }
     anwenden(weg, o);
     var animieren = o.animieren !== false;
-    var ziel = o.ziel && !o.ziel.hidden ? o.ziel : sichtbar[0];
+    var ziel = o.ziel && !o.ziel.hidden ? o.ziel : bereichKopf || sichtbar[0];
     if (o.scrollen !== false && ziel) {
       springe(ziel, !animieren);   // mit Aufbau sofort hin, damit die Teile im Bild zusammenfliegen
       if (fokusNachWahl(o)) fokus(ziel);

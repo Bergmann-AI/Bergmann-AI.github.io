@@ -104,43 +104,19 @@
 
 <main id="inhalt" data-empfaenger="anfrage@example.com">
 
-  <!-- 1 Einstieg (NEU 11.12.2026, nach Entwurf des Inhabers): das Haus am Abend über den ganzen Bildschirm,
-       links Überschrift und Anfrage, unten drei Vorteile. Die Kopfzeile liegt durchsichtig darüber. -->
-  <!-- 0 Film am Anfang (12.12.2026 vom Nutzer gewünscht): 8 Sekunden, wie der Strom vom Dach ins Haus kommt. Läuft dauerhaft in Schleife,
-       ohne Pause-Knopf (Wunsch des Nutzers). Mit Ton: Browser erlauben Ton erst nach einem Klick, darum startet er stumm und der
-       Lautsprecher-Knopf schaltet den Ton ein. Bei „Bewegung reduzieren“ startet er nicht von selbst.
-       Nur vor der Auswahl „Was führt Sie zu uns?“ (data-adaptiv-nur-tor). Nach der Wahl steht oben wieder der Einstieg mit dem Abendfoto
-       (data-adaptiv-nach-tor), so vom Nutzer gewünscht. Quelle 1280 × 720, darum höchstens 1086 px breit wie der Einstieg. -->
-  <section class="film" aria-labelledby="t-film" data-adaptiv-nur-tor>
+  <!-- Film am Anfang (12.12.2026 vom Nutzer gewünscht): 8 Sekunden, wie der Strom vom Dach ins Haus kommt. Steht immer ganz oben,
+       auch nach der Auswahl. Läuft dreimal und bleibt dann stehen, ohne Pause-Knopf (Wunsch des Nutzers). Mit Ton: Browser erlauben
+       Ton erst nach einem Klick, darum startet er stumm und der Lautsprecher-Knopf schaltet den Ton ein. Bei „Bewegung reduzieren“
+       startet er nicht von selbst. Quelle 1280 × 720, darum höchstens 1086 px breit. -->
+  <section class="film" aria-labelledby="t-film">
     <h1 class="sr" id="t-film">Deine Solaranlage. Deine Zukunft.</h1>
-    <video class="film__video" muted loop playsinline preload="metadata" width="1280" height="720" poster="assets/img/start-film-poster-1280.webp" aria-describedby="film-text">
+    <video class="film__video" muted playsinline preload="metadata" width="1280" height="720" poster="assets/img/start-film-poster-1280.webp" aria-describedby="film-text">
       <source src="assets/img/start-film-480.mp4" type="video/mp4" media="(max-width: 700px)">
       <source src="assets/img/start-film-720.webm" type="video/webm">
       <source src="assets/img/start-film-720.mp4" type="video/mp4">
     </video>
-    <p class="sr" id="film-text">Kurzer Film in Schleife: Die Kamera fliegt zu einem Haus mit Solarmodulen auf dem Dach. Leuchtende Linien zeigen, wie der Strom vom Dach zum Wechselrichter und in den Speicher fließt und am Abend das ganze Haus versorgt.</p>
+    <p class="sr" id="film-text">Kurzer Film, läuft dreimal: Die Kamera fliegt zu einem Haus mit Solarmodulen auf dem Dach. Leuchtende Linien zeigen, wie der Strom vom Dach zum Wechselrichter und in den Speicher fließt und am Abend das ganze Haus versorgt.</p>
     <button class="film__knopf" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-ton-aus"/></svg><span class="sr">Ton</span></button>
-  </section>
-
-  <section class="start" aria-labelledby="t-start" data-adaptiv-nach-tor>
-    <div class="start__bild"><picture data-motiv="hero">
-  <source type="image/avif" srcset="assets/img/haus-abend-640.avif 640w, assets/img/haus-abend-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
-  <source type="image/webp" srcset="assets/img/haus-abend-640.webp 640w, assets/img/haus-abend-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
-  <img src="assets/img/haus-abend-1086.webp" width="1086" height="1448" alt="Modernes Einfamilienhaus am Abend mit Solarmodulen auf dem Dach, warm beleuchteten Fenstern und Terrasse" fetchpriority="high">
-</picture></div>
-    <div class="start__in">
-      <div class="start__text">
-        <p class="start__kicker">Saubere Energie. Eine starke Zukunft.</p>
-        <h1 class="start__titel" id="t-start"><span>Deine</span> <span class="start__marke">Solaranlage.</span> <span>Deine Zukunft.</span></h1>
-        <p class="start__sub">Strom selbst erzeugen, unabhängig sein und langfristig Kosten sparen.</p>
-        <a class="btn btn--fill start__cta" href="#anfrage" data-tor-weg="planen">Jetzt unverbindlich anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
-      </div>
-      <ul class="start__vorteile" aria-label="Deine Vorteile">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-blatt"/></svg><p><strong>Nachhaltig</strong><span>Für eine grünere Zukunft</span></p></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg><p><strong>Sparen</strong><span>Deine Stromkosten senken</span></p></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><p><strong>Unabhängig</strong><span>Deine Energie, deine Freiheit</span></p></li>
-      </ul>
-    </div>
   </section>
 
   <!-- NEU 11.12.2026: Auswahl „Was führt Sie zu uns?“. Bis zur Wahl endet die Seite hier (Sperre, html.adaptiv-tor).
@@ -193,6 +169,29 @@
         <button class="btn btn--line" type="button" data-weg-alles>Ganze Seite ansehen</button>
         <nav class="wegwahl__recht" aria-label="Rechtliches" data-adaptiv-nur-tor><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
       </div>
+    </div>
+  </section>
+
+  <!-- Einstieg mit dem Abendfoto (12.12.2026 vom Nutzer gewünscht): steht erst nach der Wahl, als Anfang des Bereichs, der sich öffnet,
+       vor den Informationen (data-adaptiv-kopf: die Bausteine kommen darunter, nach der Wahl springt die Seite hierher). -->
+  <section class="start" aria-labelledby="t-start" data-adaptiv-nach-tor data-adaptiv-kopf>
+    <div class="start__bild"><picture data-motiv="hero">
+  <source type="image/avif" srcset="assets/img/haus-abend-640.avif 640w, assets/img/haus-abend-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/haus-abend-640.webp 640w, assets/img/haus-abend-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/haus-abend-1086.webp" width="1086" height="1448" alt="Modernes Einfamilienhaus am Abend mit Solarmodulen auf dem Dach, warm beleuchteten Fenstern und Terrasse" decoding="async">
+</picture></div>
+    <div class="start__in">
+      <div class="start__text">
+        <p class="start__kicker">Saubere Energie. Eine starke Zukunft.</p>
+        <h2 class="start__titel" id="t-start"><span>Deine</span> <span class="start__marke">Solaranlage.</span> <span>Deine Zukunft.</span></h2>
+        <p class="start__sub">Strom selbst erzeugen, unabhängig sein und langfristig Kosten sparen.</p>
+        <a class="btn btn--fill start__cta" href="#anfrage" data-tor-weg="planen">Jetzt unverbindlich anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <ul class="start__vorteile" aria-label="Deine Vorteile">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-blatt"/></svg><p><strong>Nachhaltig</strong><span>Für eine grünere Zukunft</span></p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg><p><strong>Sparen</strong><span>Deine Stromkosten senken</span></p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><p><strong>Unabhängig</strong><span>Deine Energie, deine Freiheit</span></p></li>
+      </ul>
     </div>
   </section>
 
