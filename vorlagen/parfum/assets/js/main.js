@@ -89,11 +89,13 @@ function motionSwitch(szene) {
   });
 }
 
-/* ---------- 3D-Szene ---------- */
+/* ---------- Film (Standard) oder 3D-Szene (mit ?3d) ---------- */
 if (!doc.classList.contains('no-3d')) {
   const canvas = document.querySelector('.scene');
-  import('../3d/szene.js')
+  const mode3d = doc.classList.contains('mode-3d');
+  import(mode3d ? '../3d/szene.js' : './film.js')
     .then((m) => m.start({ canvas, stage, reduced }))
-    .then((szene) => { doc.classList.add('has-3d'); if (!reduced) motionSwitch(szene); })
+    // Der Film bewegt sich nur beim Scrollen und braucht keinen Schalter; die 3D-Szene bewegt sich ständig
+    .then((szene) => { doc.classList.add('has-3d'); if (mode3d && !reduced) motionSwitch(szene); })
     .catch((err) => { console.error(err); doc.classList.add('no-3d'); });
 }

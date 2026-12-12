@@ -6,6 +6,13 @@ Reines HTML, CSS und JavaScript, dazu three.js lokal im Ordner. Kein Build-Schri
 **Ansehen:** Ordner über einen lokalen Server öffnen, z. B. `python3 -m http.server` im Ordner `vorlagen/parfum` und dann `http://localhost:8000`.
 (Per Doppelklick lädt die 3D-Szene nicht, weil der Browser Module nur über einen Server lädt.)
 
+## Film statt 3D-Szene (seit 12.12.2026)
+
+Hinter der Seite läuft jetzt ein Film, der beim Scrollen vor- und zurückläuft: `assets/js/film.js` mit 192 Einzelbildern in `assets/film/quer` (1280 × 720, zusammen etwa 6 MB, laden nach und nach). Der Film kommt aus Google Veo, als Startbild diente ein Bild aus der 3D-Szene (der Flakon aus Blender), damit Flasche und Logo stimmen. Welche Stelle der Seite welche Sekunde im Film zeigt, steht in `FILM` oben in `film.js`. Am Handy steht der Film als Band über die volle Breite (im Einstieg oben, in den Textabschnitten unten, `bandY`).
+
+- Die frühere 3D-Szene bleibt erhalten: mit `?3d` an der Adresse (die Tabelle unten beschreibt sie).
+- Neuer Film: Video in Einzelbilder zerlegen, z. B. `ffmpeg -i film.mp4 -an -c:v libwebp -quality 80 -start_number 0 assets/film/quer/f%03d.webp`, dann `N` und `FPS` in `film.js` anpassen. Ein Video in 1080p wird am großen Bildschirm schärfer.
+
 ## Aufbau der Seite
 
 | Nr. | Abschnitt | Was die Szene zeigt |
