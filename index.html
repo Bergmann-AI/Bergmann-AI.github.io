@@ -8,6 +8,14 @@
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <script>document.documentElement.classList.add('js')</script>
+<script>/* Adaptive Seite (NEU 12.12.2026, Technik aus der Vorlage Solar): Beim ersten Besuch ohne Sprungziel endet die Seite
+   unter der Auswahl „Was führt Sie zu mir?“ (html.adaptiv-tor), bis der Besucher wählt. Kommt er mit einem Weg
+   (?weg=… oder schon gewählt), bleibt die Mitte bis zum Umbau verborgen. Lädt adaptiv.js nicht, steht nach 3 s alles da. */
+(function () { try {
+  var d = document.documentElement, w = new URLSearchParams(location.search).get('weg') || sessionStorage.getItem('bergmann-weg');
+  if (w) { d.setAttribute('data-weg-start', w); setTimeout(function () { d.classList.add('adaptiv-bereit'); }, 3000); }
+  else if (location.hash.length < 2) { d.classList.add('adaptiv-tor'); setTimeout(function () { if (!window.adaptiv) d.classList.remove('adaptiv-tor'); }, 3000); }
+} catch (e) {} })();</script>
 <script>/* 3D vor dem ersten Zeichnen prüfen: Ohne WebGL2 gilt no-3d sofort, sonst springt die Seite, wenn der Einstieg nach dem Laden wegfällt. */
 (function () { try { var gl = document.createElement('canvas').getContext('webgl2'); if (gl) { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return; } } catch (e) {} document.documentElement.classList.add('no-3d'); })();</script>
 <link rel="icon" href="logo.webp" type="image/webp">
@@ -17,6 +25,7 @@
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/adaptiv/adaptiv.css">
 <style>
 @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url(fonts/InstrumentSerif-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
@@ -402,6 +411,88 @@ body { background: #02040b; }
 .intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(217 201 163 / .12); transition: opacity .4s var(--ease-out); }
 .intro__bar i { display: block; height: 100%; background: linear-gradient(90deg, rgb(217 201 163 / .4), var(--gold)); transform-origin: left; transform: scaleX(var(--ip, 0)); }
 .film-done .intro__bar { opacity: 0; }
+/* ---------- adaptive page (NEU 12.12.2026): the visitor picks a concern, the page builds itself for it ---------- */
+/* engine colours in the page's own voice: night ground, ivory ink, champagne marks, hairlines, sharp corners */
+:root {
+  --adaptiv-bg: #121419; --adaptiv-ink: #f3eee2; --adaptiv-ink-2: #bcb8ae; --adaptiv-line: rgb(243 238 226 / .16);
+  --adaptiv-accent: #d9c9a3; --adaptiv-accent-ink: #0b0d12; --adaptiv-focus: #f3eee2;
+  --adaptiv-chip-bg: rgb(243 238 226 / .08); --adaptiv-chip-ink: #f3eee2;
+  --adaptiv-mehr-bg: #06070a; --adaptiv-mehr-ink: #f3eee2; --adaptiv-mehr-ink-2: #bcb8ae; --adaptiv-mehr-line: rgb(243 238 226 / .3); --adaptiv-mehr-focus: #f3eee2;
+  --adaptiv-font: var(--font-text); --adaptiv-radius: 2px; --adaptiv-top: calc(var(--nav) + 8px); --adaptiv-z: 52;
+  --adaptiv-toast-rechts: 16px; --adaptiv-vorhang-bg: #06070a; --adaptiv-vorhang-stein: transparent;
+}
+/* the choice: six rows on hairlines, no boxes; title in the serif, what you get, a hard fact in mono */
+.wegwahl .section-head { margin-bottom: var(--s-8); }
+.wege { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-7); }
+.weg {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "titel pfeil" "text text" "fakt fakt";
+  row-gap: var(--s-2); align-content: start; width: 100%; min-height: 0; margin: 0; padding: var(--s-6) 0 var(--s-7);
+  border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; color: var(--p-ink);
+  font: inherit; text-align: left; cursor: pointer; transition: border-color 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.weg__titel { grid-area: titel; font: 400 var(--t-serif-m)/1.15 var(--font-display); letter-spacing: 0; transition: color 200ms var(--ease-out); }
+.weg__text { grid-area: text; max-width: 34ch; color: var(--p-muted); font-size: 16px; line-height: 1.45; }
+.weg__fakt { grid-area: fakt; margin-top: var(--s-2); font: 400 13px/24px var(--font-mono); letter-spacing: .04em; color: var(--gold); }
+.weg__pfeil { grid-area: pfeil; align-self: center; width: 14px; height: 14px; color: var(--gold); transition: transform 180ms var(--ease-out); }
+.weg__pfeil path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.weg:active { transform: scale(.985); }
+.weg:focus-visible { outline: 2px solid #f3eee2; outline-offset: 4px; }
+.weg[aria-pressed="true"] { border-top-color: var(--gold); }
+.weg[aria-pressed="true"] .weg__titel { color: var(--gold); }
+@media (hover: hover) and (pointer: fine) {
+  .weg:hover { border-top-color: var(--hair-strong); }
+  .weg:hover .weg__pfeil { transform: translateX(4px); }
+}
+.wegwahl__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-7); margin-top: var(--s-4); padding-top: var(--s-6); border-top: 1px solid var(--hair); }
+.wegwahl__fuss p { margin: 0; color: var(--p-muted); font-size: 14px; }
+.wegwahl__recht { display: flex; gap: var(--s-5); margin-left: auto; font-size: 14px; }
+.wegwahl__recht a { display: inline-flex; align-items: center; min-height: 24px; color: var(--p-muted); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1023px) { .wege { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .wege { grid-template-columns: minmax(0, 1fr); }
+  .weg { padding: var(--s-5) 0 var(--s-6); }
+  .wegwahl__recht { margin-left: 0; }
+}
+/* the n8n view: one line under the office heading, only there */
+.buero__einzeln { color: var(--p-muted); }
+/* in a view, the offer that fits it best comes first */
+html[data-weg="buero"] .offer[data-offer="buero"], html[data-weg="chatbot"] .offer[data-offer="chatbot"] { order: -1; }
+html[data-weg="chatbot"] .faq__item[data-faq="chatbot"] { order: -1; }
+/* the view in the bar, next to the logo: quiet, on a hairline (logo and view share the bar's first column) */
+.nav__start { display: flex; align-items: center; gap: var(--s-5); min-width: 0; grid-column: 1; grid-row: 1; justify-self: start; }
+.nav__ansicht { flex: none; }
+.adaptiv-chip { border-radius: var(--r-btn, 2px); background: none; box-shadow: inset 0 0 0 1px var(--hair-strong); color: var(--p-muted); font-size: 14px; }
+.adaptiv-chip strong { color: var(--p-ink); font-weight: 400; }
+.adaptiv-menue, .adaptiv-menue__punkt { border-radius: 2px; }
+.adaptiv-menue__punkt:last-child { border-radius: 0; }
+@media (max-width: 1023px) { .nav__start { gap: var(--s-3); } }
+@media (max-width: 1023px) { .adaptiv-chip__vor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+/* a phone with a view: the view takes the main button's place in the bar; the button waits in the menu sheet */
+@media (max-width: 639px) {
+  html[data-weg] .nav:not(.is-open) .nav__actions { display: none !important; }
+  html[data-weg] .nav__toggle { margin-left: auto !important; }
+}
+/* the curtain: night ground, the plan on hairlines, title in the serif, kicker in mono */
+.adaptiv-vorhang__kopf { font: 400 13px/1.4 var(--font-mono); letter-spacing: .12em; }
+.adaptiv-vorhang__titel { font: 400 clamp(38px, 2.476vw + 28.34px, 64px)/1.04 var(--font-display); letter-spacing: -0.01em; }
+.adaptiv-vorhang__plan { gap: 0; }
+.adaptiv-vorhang__plan li { border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--hair); padding: 0 2px; font-size: 16px; }
+.adaptiv-vorhang__plan li:first-child { border-top: 1px solid var(--hair); }
+.adaptiv-vorhang__plan i { height: 1px; border-radius: 0; background: var(--hair-strong); }
+.adaptiv-vorhang__balken { height: 1px; border-radius: 0; background: var(--hair); }
+/* hint and suggestion, and the closing row of a view */
+.adaptiv-toast { box-shadow: 0 0 0 1px var(--hair), 0 18px 44px -16px rgb(0 0 0 / .7); }
+.adaptiv-toast button { border-radius: var(--r-btn, 2px); }
+.adaptiv-toast .adaptiv-toast__ja { background: var(--p-action); color: var(--p-action-ink); }
+.adaptiv-bau__teil { border-radius: 2px; }
+.adaptiv-mehr { border-top: 1px solid var(--hair); padding-block: var(--padt, 96px) var(--padb, 96px); }
+.adaptiv-mehr__in { max-width: var(--max, 1180px); }
+.adaptiv-mehr h2 { font: 400 var(--t-serif-l)/1.1 var(--font-display); letter-spacing: 0; }
+.adaptiv-mehr p { font-size: 16px; }
+.adaptiv-mehr__reihe { column-gap: var(--s-6); row-gap: var(--s-2); margin-top: var(--s-5); }
+.adaptiv-mehr__chip, .adaptiv-mehr__alles { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--gold); font-size: 16px; text-underline-offset: 6px; }
+.adaptiv-mehr__alles { background: none; color: var(--p-ink); border: 0; }
+@media (hover: hover) and (pointer: fine) { .adaptiv-mehr__chip:hover, .adaptiv-mehr__alles:hover { background: none; text-decoration: underline; text-decoration-thickness: 1px; } }
 @media (max-width: 700px) {
   .intro__hint { bottom: calc(92px + env(safe-area-inset-bottom)); }
   .intro__skip { right: 50%; transform: translateX(50%); }
@@ -417,15 +508,15 @@ body { background: #02040b; }
      moments: none; effect: none (the network map is the page's own diagram world) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
-    <a class="sr-only" href="#vertrauen">Zum Inhalt springen</a>
-    <a class="nav__logo" href="#top"><img src="logo.webp" alt="" width="32" height="32" style="border-radius:8px">Bergmann AI</a>
-    <nav class="nav__links" aria-label="Hauptmenü">
-      <div class="nav__item"><a class="nav__link" href="#buero">Büro</a></div>
-      <div class="nav__item"><a class="nav__link" href="#websites">Websites</a></div>
-      <div class="nav__item"><a class="nav__link" href="#preise">Preise</a></div>
+    <a class="sr-only" href="#wegwahl">Zum Inhalt springen</a>
+    <div class="nav__start"><a class="nav__logo" href="#top"><img src="logo.webp" alt="" width="32" height="32" style="border-radius:8px">Bergmann AI</a><span class="nav__ansicht" data-adaptiv-anzeige></span></div>
+    <nav class="nav__links" aria-label="Hauptmenü" data-adaptiv-nav>
+      <div class="nav__item"><a class="nav__link" href="#buero" data-tor-weg="buero">Büro</a></div>
+      <div class="nav__item"><a class="nav__link" href="#websites" data-tor-weg="website">Websites</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preise" data-tor-weg="preise">Preise</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#demo" data-demo>Chatbot-Demo testen</a>
+      <a class="btn btn--primary" href="#demo" data-demo data-adaptiv-cta>Chatbot-Demo testen</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -452,7 +543,29 @@ body { background: #02040b; }
     </div>
   </section>
 
-  <section class="section" id="vertrauen" aria-labelledby="vertrauen-h">
+  <!-- NEU 12.12.2026: Auswahl „Was führt Sie zu mir?“ (Technik: assets/adaptiv, aus der Vorlage Solar). Bis zur Wahl
+       endet die Seite hier (html.adaptiv-tor). Jede Karte baut die Seite für ihr Anliegen sichtbar auf: Abschnitte,
+       Reihenfolge, Menü, Knopf oben, passende Preise und Fragen. Rezepte: JSON-Block „adaptiv-daten“ unten.
+       Ohne JavaScript ausgeblendet, dann steht die ganze Seite wie bisher. -->
+  <section class="section wegwahl" id="wegwahl" aria-labelledby="wegwahl-h" data-adaptiv-start data-braucht-js>
+    <div class="wrap">
+      <div class="section-head"><h2 id="wegwahl-h" data-reveal="lines">Was führt Sie zu mir? <span class="muted">Wählen Sie Ihr Anliegen, dann baut sich die Seite für Sie auf.</span></h2></div>
+      <div class="wege" role="group" aria-label="Anliegen wählen" data-reveal-group>
+        <button class="weg" type="button" data-weg-wahl="website" aria-pressed="false"><span class="weg__titel">Website gewünscht</span><svg class="weg__pfeil" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg><span class="weg__text">Vorlagen auf Laptop und Handy ansehen, sechs Pakete vergleichen</span><span class="weg__fakt">2 Vorlagen live</span></button>
+        <button class="weg" type="button" data-weg-wahl="chatbot" aria-pressed="false"><span class="weg__titel">Chatbot für meine Seite</span><svg class="weg__pfeil" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg><span class="weg__text">Beantwortet Fragen und nimmt Anfragen auf, rund um die Uhr</span><span class="weg__fakt">Demo zum Testen</span></button>
+        <button class="weg" type="button" data-weg-wahl="buero" aria-pressed="false"><span class="weg__titel">Büro entlasten</span><svg class="weg__pfeil" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg><span class="weg__text">Anfragen, E-Mails, Angebote und Belege, alles aufeinander abgestimmt</span><span class="weg__fakt">7 Aufgaben</span></button>
+        <button class="weg" type="button" data-weg-wahl="n8n" aria-pressed="false"><span class="weg__titel">n8n-Workflows</span><svg class="weg__pfeil" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg><span class="weg__text">Ein einzelner Ablauf, der Ihnen jede Woche Arbeit abnimmt</span><span class="weg__fakt">Einzeln buchbar</span></button>
+        <button class="weg" type="button" data-weg-wahl="preise" aria-pressed="false"><span class="weg__titel">Nur Preise ansehen</span><svg class="weg__pfeil" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg><span class="weg__text">Alle zehn Angebote mit Einrichtung und Monatsbetrag</span><span class="weg__fakt">10 Angebote</span></button>
+        <button class="weg" type="button" data-weg-wahl="umsehen" aria-pressed="false"><span class="weg__titel">Erst umsehen</span><svg class="weg__pfeil" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg><span class="weg__text">Wer ich bin, was ich baue und was es kostet</span><span class="weg__fakt">Alle Themen</span></button>
+      </div>
+      <div class="wegwahl__fuss">
+        <button class="btn btn--secondary" type="button" data-weg-alles>Ganze Seite ansehen</button>
+        <nav class="wegwahl__recht" aria-label="Rechtliches" data-adaptiv-nur-tor><a href="https://bergmann-ai-kundenassistent.vivid-moose-7317.chatgpt.site/impressum/" target="_blank" rel="noopener">Impressum</a><a href="https://bergmann-ai-kundenassistent.vivid-moose-7317.chatgpt.site/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vertrauen" aria-labelledby="vertrauen-h" data-baustein="vertrauen" data-baustein-name="Worauf Sie sich verlassen können">
     <div class="wrap">
       <div class="section-head"><h2 id="vertrauen-h" data-reveal="lines">Worauf Sie sich verlassen können</h2></div>
       <div class="grid trust">
@@ -475,10 +588,11 @@ body { background: #02040b; }
   </section>
 
 
-  <section class="section" id="buero" aria-labelledby="buero-h">
+  <section class="section" id="buero" aria-labelledby="buero-h" data-baustein="buero" data-baustein-name="Büro-Automatisierung">
     <div class="wrap">
       <div class="section-head">
         <h2 id="buero-h" data-reveal="lines">Was die Büro-Automatisierung heute kann. <span class="muted">Das System bereitet vor, und Sie geben frei.</span></h2>
+        <p class="t-lead buero__einzeln" data-nur-weg="n8n" data-reveal>Sie können mit einem einzelnen Ablauf anfangen, als n8n-Workflow, und ihn später erweitern.</p>
       </div>
       <ul class="of-grid" data-reveal-group>
         <li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l2.5-7h13L21 13v5H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg></span><div><h3>Sammelt Anfragen</h3><p>Erkennt Anfragen aus Kontaktformular und E-Mail und sammelt sie sortiert in einer Liste.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><h3>Sortiert E-Mails</h3><p>Ordnet E-Mails nach Thema und Dringlichkeit und legt einen Antwort-Entwurf dazu.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><div><h3>Entwirft Angebote</h3><p>Aus einer Anfrage und Ihrer Preisliste entsteht ein Angebotsentwurf.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg></span><div><h3>Erinnert an Termine</h3><p>Erinnert Kunden an Termine und bereitet das Nachfassen bei offenen Angeboten vor.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><h3>Ordnet Belege</h3><p>Erkennt Rechnungen und Belege, benennt sie einheitlich und legt sie im richtigen Ordner ab.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><div><h3>Bittet um Bewertungen</h3><p>Bittet zufriedene Kunden nach dem Auftrag um eine Google-Bewertung, nur mit ihrer Einwilligung.</p></div></li><li class="of-item"><span class="of-ic of-ic--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></span><div><h3>Meldet Fehler</h3><p>Meldet sofort, wenn eine Automatisierung hakt.</p></div></li>
@@ -495,7 +609,7 @@ body { background: #02040b; }
   </section>
 
 
-  <section class="section" id="websites" aria-labelledby="websites-h">
+  <section class="section" id="websites" aria-labelledby="websites-h" data-baustein="websites" data-baustein-name="Website-Vorlagen">
     <div class="wrap">
       <div class="grid">
         <div class="span-5">
@@ -522,23 +636,23 @@ body { background: #02040b; }
   </section>
 
 
-  <section class="section" id="preise" aria-labelledby="preise-h">
+  <section class="section" id="preise" aria-labelledby="preise-h" data-baustein="preise" data-baustein-name="Angebote und Preise">
     <div class="wrap">
       <div class="section-head">
         <h2 id="preise-h" data-reveal="lines">Angebote und Preise. <span class="muted">Den Endpreis kennen Sie, bevor es losgeht.</span></h2>
       </div>
       <svg class="crown-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".5" stop-color="#d9b25e"/><stop offset="1" stop-color="#a77b34"/></linearGradient></defs></svg>
       <ul class="offers" data-reveal-group>
-        <li class="offer offer--feature offer--premium"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Premium-Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.499 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Premium-Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website%20mit%20Chatbot">Angebot anfragen</a></li>
-        <li class="offer offer--premium"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website</h3><p>Mit Bewegung beim Scrollen und 3D-Szenen, wie die Vorlagen Privatjet und Parfum.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.199 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="Premium-Website" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website">Angebot anfragen</a></li>
-        <li class="offer"><span class="dot" aria-hidden="true"></span><h3>n8n-Workflow</h3><p>Ein Ablauf, der Ihnen jede Woche Arbeit abnimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 249,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="n8n-Workflow" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20n8n-Workflow">Angebot anfragen</a></li>
-        <li class="offer"><span class="dot" aria-hidden="true"></span><h3>KI-Chatbot</h3><p>Beantwortet Fragen und nimmt Anfragen auf, rund um die Uhr.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 389,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="KI-Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Chatbot">Angebot anfragen</a></li>
-        <li class="offer offer--feature"><span class="dot" aria-hidden="true"></span><h3>Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">3.899 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Website%20mit%20Chatbot">Angebot anfragen</a></li>
-        <li class="offer"><span class="dot" aria-hidden="true"></span><h3>Website für lokale Betriebe</h3><p>Fürs Handy gebaut, mit klarem Kontaktweg auf jeder Seite.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">3.599 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="Website für lokale Betriebe" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Website%20für%20lokale%20Betriebe">Angebot anfragen</a></li>
-        <li class="offer offer--feature"><span class="dot" aria-hidden="true"></span><h3>KI-Website mit Chatbot <span class="badge-line">Paket</span></h3><p>KI-Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">2.899 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="KI-Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Website%20mit%20Chatbot">Angebot anfragen</a></li>
-        <li class="offer"><span class="dot" aria-hidden="true"></span><h3>KI-Website</h3><p>Zu 60 % mit KI gebaut: schneller fertig und günstiger, dafür einfacher gestaltet.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">2.599 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="KI-Website" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Website">Angebot anfragen</a></li>
-        <li class="offer"><span class="dot" aria-hidden="true"></span><h3>Büro-Automatisierung komplett</h3><p>Anfragen, E-Mails, Angebote, Erinnerungen und Belege, alles aufeinander abgestimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">2.999 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">79,99 €</span></div><a data-anfrage="Büro-Automatisierung komplett" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Büro-Automatisierung%20komplett">Angebot anfragen</a></li>
-        <li class="offer"><span class="dot" aria-hidden="true"></span><h3>KI-Assistent JARVIS</h3><p>Ihr eigener KI-Assistent mit Cockpit, angepasst an Ihren Betrieb.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">499,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="KI-Assistent JARVIS" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Assistent%20JARVIS">Angebot anfragen</a></li>
+        <li class="offer offer--feature offer--premium" data-nur-weg="standard website chatbot preise umsehen"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Premium-Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.499 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Premium-Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website%20mit%20Chatbot">Angebot anfragen</a></li>
+        <li class="offer offer--premium" data-nur-weg="standard website preise umsehen"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website</h3><p>Mit Bewegung beim Scrollen und 3D-Szenen, wie die Vorlagen Privatjet und Parfum.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.199 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="Premium-Website" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website">Angebot anfragen</a></li>
+        <li class="offer" data-nur-weg="standard buero n8n preise umsehen"><span class="dot" aria-hidden="true"></span><h3>n8n-Workflow</h3><p>Ein Ablauf, der Ihnen jede Woche Arbeit abnimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 249,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="n8n-Workflow" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20n8n-Workflow">Angebot anfragen</a></li>
+        <li class="offer" data-nur-weg="standard chatbot preise umsehen" data-offer="chatbot"><span class="dot" aria-hidden="true"></span><h3>KI-Chatbot</h3><p>Beantwortet Fragen und nimmt Anfragen auf, rund um die Uhr.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 389,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="KI-Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Chatbot">Angebot anfragen</a></li>
+        <li class="offer offer--feature" data-nur-weg="standard website chatbot preise umsehen"><span class="dot" aria-hidden="true"></span><h3>Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">3.899 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Website%20mit%20Chatbot">Angebot anfragen</a></li>
+        <li class="offer" data-nur-weg="standard website preise umsehen"><span class="dot" aria-hidden="true"></span><h3>Website für lokale Betriebe</h3><p>Fürs Handy gebaut, mit klarem Kontaktweg auf jeder Seite.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">3.599 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="Website für lokale Betriebe" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Website%20für%20lokale%20Betriebe">Angebot anfragen</a></li>
+        <li class="offer offer--feature" data-nur-weg="standard website chatbot preise umsehen"><span class="dot" aria-hidden="true"></span><h3>KI-Website mit Chatbot <span class="badge-line">Paket</span></h3><p>KI-Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">2.899 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="KI-Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Website%20mit%20Chatbot">Angebot anfragen</a></li>
+        <li class="offer" data-nur-weg="standard website preise umsehen"><span class="dot" aria-hidden="true"></span><h3>KI-Website</h3><p>Zu 60 % mit KI gebaut: schneller fertig und günstiger, dafür einfacher gestaltet.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">2.599 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="KI-Website" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Website">Angebot anfragen</a></li>
+        <li class="offer" data-nur-weg="standard buero n8n preise umsehen" data-offer="buero"><span class="dot" aria-hidden="true"></span><h3>Büro-Automatisierung komplett</h3><p>Anfragen, E-Mails, Angebote, Erinnerungen und Belege, alles aufeinander abgestimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">2.999 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">79,99 €</span></div><a data-anfrage="Büro-Automatisierung komplett" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Büro-Automatisierung%20komplett">Angebot anfragen</a></li>
+        <li class="offer" data-nur-weg="standard buero preise umsehen"><span class="dot" aria-hidden="true"></span><h3>KI-Assistent JARVIS</h3><p>Ihr eigener KI-Assistent mit Cockpit, angepasst an Ihren Betrieb.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">499,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="KI-Assistent JARVIS" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Assistent%20JARVIS">Angebot anfragen</a></li>
       </ul>
       <div class="price-foot" data-reveal-group>
         <p>Bei den sechs Websites ist die Pflege freiwillig, ohne feste Laufzeit. Neukunden bekommen 10&nbsp;% Rabatt auf die Einrichtung, bei jedem Angebot. Kreuzen Sie ihn im Anfrage-Fenster an.</p>
@@ -548,7 +662,7 @@ body { background: #02040b; }
     </div>
   </section>
 
-  <section class="section" id="fragen" aria-labelledby="fragen-h">
+  <section class="section" id="fragen" aria-labelledby="fragen-h" data-baustein="fragen" data-baustein-name="Häufige Fragen">
     <div class="wrap">
       <div class="section-head"><h2 id="fragen-h" data-reveal="lines">Häufige Fragen</h2></div>
       <div class="faq" data-reveal-group>
@@ -557,20 +671,20 @@ body { background: #02040b; }
         <div class="faq__item"><h3>Kommen noch weitere Kosten dazu?</h3><p>Bei mir nicht. Für Chatbot und Abläufe sind die Kosten für Tidio und n8n im Monatsbetrag enthalten. Eine Website kommt auf Ihre eigene Internetadresse (Domain); die zahlen Sie wie bisher bei Ihrem Anbieter. Online stellen kann ich sie auf Wunsch für Sie.</p></div>
         <div class="faq__item"><h3>Wie lange bin ich gebunden?</h3><p>Es gibt keine feste Laufzeit. Der Monatsbetrag läuft, solange Sie das Angebot nutzen und Betreuung möchten. Brauchen Sie das nicht mehr, sagen Sie einfach Bescheid. Bei Websites ist die Pflege ohnehin freiwillig.</p></div>
         <div class="faq__item"><h3>Gibt es einen Rabatt für Neukunden?</h3><p>Ja. Kaufen Sie zum ersten Mal bei mir, bekommen Sie 10&nbsp;% auf die Einrichtung, bei jedem Angebot. Kreuzen Sie ihn im Anfrage-Fenster an, dann ziehe ich ihn in Ihrem Vorschlag ab.</p></div>
-        <div class="faq__item"><h3>Verschickt das System selbst Nachrichten?</h3><p>Nur was Sie freigeben. Regelmäßige Nachrichten wie Terminerinnerungen geben Sie einmal frei, alles andere einzeln.</p></div>
-        <div class="faq__item"><h3>Kann ich klein anfangen?</h3><p>Ja. Zum Beispiel mit einem einzelnen Ablauf, den wir später erweitern.</p></div>
+        <div class="faq__item" data-nur-weg="standard buero n8n preise umsehen"><h3>Verschickt das System selbst Nachrichten?</h3><p>Nur was Sie freigeben. Regelmäßige Nachrichten wie Terminerinnerungen geben Sie einmal frei, alles andere einzeln.</p></div>
+        <div class="faq__item" data-nur-weg="standard buero n8n preise umsehen"><h3>Kann ich klein anfangen?</h3><p>Ja. Zum Beispiel mit einem einzelnen Ablauf, den wir später erweitern.</p></div>
         <div class="faq__item"><h3>Wie schnell geht es los?</h3><p>Ihren Vorschlag bekommen Sie meist innerhalb weniger Stunden, manchmal schon nach wenigen Minuten. Wie lange die Einrichtung dauert, hängt vom Angebot ab: Ein einzelner Ablauf geht schneller als die komplette Büro-Automatisierung.</p></div>
-        <div class="faq__item"><h3>Kann der Chatbot Termine vereinbaren?</h3><p>Er nimmt Terminwünsche auf oder leitet zu Ihrer bestehenden Buchung weiter. Fest buchen kann er nur, wenn ein Kalender angebunden ist.</p></div>
-        <div class="faq__item"><h3>Muss der Chatbot sagen, dass er eine KI ist?</h3><p>Ja. Seit August 2026 müssen Ihre Kunden erkennen können, dass sie mit einer KI schreiben. Ich richte die Begrüßung so ein, dass das sofort klar ist.</p></div>
-        <div class="faq__item"><h3>Was passiert, wenn der Chatbot falsch antwortet?</h3><p>KI kann sich irren. Deshalb testen wir die typischen Fragen vor dem Start gemeinsam. Ich lege fest, worauf er antworten darf. Und es gibt immer einen Weg zu Ihnen persönlich.</p></div>
-        <div class="faq__item"><h3>Was ist bei der KI-Website anders?</h3><p>Ich baue sie zu 60 % mit KI. Darum ist sie schneller fertig und günstiger. Sie ist aber einfacher gestaltet und kann anderen Websites ähneln, und manche Texte schreibt die KI. Jede Seite prüfe ich trotzdem selbst.</p></div>
-        <div class="faq__item"><h3>Bekomme ich auch Impressum und Datenschutz?</h3><p>Für Websites liefere ich beides als Entwurf. Rechtlich prüfen muss es der Betrieb selbst.</p></div>
+        <div class="faq__item" data-nur-weg="standard website chatbot preise umsehen" data-faq="chatbot"><h3>Kann der Chatbot Termine vereinbaren?</h3><p>Er nimmt Terminwünsche auf oder leitet zu Ihrer bestehenden Buchung weiter. Fest buchen kann er nur, wenn ein Kalender angebunden ist.</p></div>
+        <div class="faq__item" data-nur-weg="standard website chatbot preise umsehen" data-faq="chatbot"><h3>Muss der Chatbot sagen, dass er eine KI ist?</h3><p>Ja. Seit August 2026 müssen Ihre Kunden erkennen können, dass sie mit einer KI schreiben. Ich richte die Begrüßung so ein, dass das sofort klar ist.</p></div>
+        <div class="faq__item" data-nur-weg="standard website chatbot preise umsehen" data-faq="chatbot"><h3>Was passiert, wenn der Chatbot falsch antwortet?</h3><p>KI kann sich irren. Deshalb testen wir die typischen Fragen vor dem Start gemeinsam. Ich lege fest, worauf er antworten darf. Und es gibt immer einen Weg zu Ihnen persönlich.</p></div>
+        <div class="faq__item" data-nur-weg="standard website preise umsehen"><h3>Was ist bei der KI-Website anders?</h3><p>Ich baue sie zu 60 % mit KI. Darum ist sie schneller fertig und günstiger. Sie ist aber einfacher gestaltet und kann anderen Websites ähneln, und manche Texte schreibt die KI. Jede Seite prüfe ich trotzdem selbst.</p></div>
+        <div class="faq__item" data-nur-weg="standard website preise umsehen"><h3>Bekomme ich auch Impressum und Datenschutz?</h3><p>Für Websites liefere ich beides als Entwurf. Rechtlich prüfen muss es der Betrieb selbst.</p></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-labelledby="close-h" data-adaptiv-nach-tor>
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
@@ -809,12 +923,30 @@ body { background: #02040b; }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
+
+    /* adaptive page: what is in view when a view is built flies in with adaptiv.js. It is finished here at once,
+       so nothing rises twice; the rest still rises on scroll. Headings that were hidden get their lines counted again */
+    document.addEventListener('adaptiv:aufbau', function (e) {
+      var vh = window.innerHeight;
+      e.detail.bausteine.forEach(function (b) {
+        Array.prototype.forEach.call(b.querySelectorAll('[data-reveal]'), function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.bottom <= 0 || r.top >= vh) return;
+          io.unobserve(el);
+          el.removeAttribute('data-reveal');
+          el.classList.remove('is-in', 'is-split');
+          el.style.removeProperty('--rd');
+        });
+      });
+    });
+    document.addEventListener('adaptiv:weg', function () { requestAnimationFrame(lineAll); });
   })();
 
   /* chatbot demo: Tidio loads only after consent */
   var TIDIO_KEY = 'sfoicz4obievoq3qgseb8uc9zelzjomr';
   var box = document.getElementById('demo'), last = null;
-  function openBox(e) { e.preventDefault(); last = e.currentTarget; box.hidden = false; document.getElementById('consent-yes').focus(); }
+  /* the button at the top changes with the view (adaptiv.js): it opens the demo only while it carries data-demo */
+  function openBox(e) { if (!e.currentTarget.hasAttribute('data-demo')) return; e.preventDefault(); last = e.currentTarget; box.hidden = false; document.getElementById('consent-yes').focus(); }
   function closeBox() { box.hidden = true; if (last) last.focus(); }
   document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', openBox); });
   document.getElementById('consent-no').addEventListener('click', closeBox);
@@ -887,6 +1019,288 @@ body { background: #02040b; }
   });
 })();
 </script>
+<!-- Rezepte der adaptiven Seite (NEU 12.12.2026). Je Anliegen: Abschnitte in Reihenfolge, Menü, Knopf oben (mit Daten
+     für Demo oder Anfrage-Fenster), Vorschlag und Signale. Preise und Fragen filtert data-nur-weg im HTML. -->
+<script type="application/json" id="adaptiv-daten">
+{
+  "speicher": "bergmann-weg",
+  "tor": true,
+  "schwelle": 3,
+  "verweilen_sekunden": 6,
+  "stuecke": "h2, h3, h4, p, li, img, .btn, .ws-dots, .laptop, .phone, .of-rule",
+  "flaechen": ".offer",
+  "texte": {
+    "mehr_text": "Diese Abschnitte gehören nicht zu Ihrer Ansicht. Sie können sie dazuholen.",
+    "link": "Passend zu Ihrem Link sehen Sie die Ansicht"
+  },
+  "wege": [
+    {
+      "id": "website",
+      "titel": "Website gewünscht",
+      "kurz": "Website",
+      "bausteine": [
+        "websites",
+        "preise",
+        "fragen",
+        "vertrauen"
+      ],
+      "nav": [
+        {
+          "text": "Vorlagen",
+          "ziel": "#websites"
+        },
+        {
+          "text": "Preise",
+          "ziel": "#preise"
+        },
+        {
+          "text": "Fragen",
+          "ziel": "#fragen"
+        }
+      ],
+      "cta": {
+        "text": "Website anfragen",
+        "ziel": "#websites",
+        "daten": {
+          "demo": null,
+          "anfrage": "Website für lokale Betriebe"
+        }
+      },
+      "vorschlag": "Suchen Sie eine Website? Die Seite kann sich darauf einstellen: Vorlagen, Website-Preise und passende Fragen zuerst.",
+      "signale": {
+        "worte": [
+          "website",
+          "webseite",
+          "homepage",
+          "internetseite",
+          "webdesign"
+        ],
+        "verweilen": {
+          "websites": 2
+        },
+        "klicks": {
+          "[data-ws]": 1
+        }
+      }
+    },
+    {
+      "id": "chatbot",
+      "titel": "Chatbot für meine Seite",
+      "kurz": "Chatbot",
+      "bausteine": [
+        "fragen",
+        "preise",
+        "websites",
+        "vertrauen"
+      ],
+      "nav": [
+        {
+          "text": "Fragen",
+          "ziel": "#fragen"
+        },
+        {
+          "text": "Preise",
+          "ziel": "#preise"
+        },
+        {
+          "text": "Websites",
+          "ziel": "#websites"
+        }
+      ],
+      "cta": {
+        "text": "Chatbot-Demo testen",
+        "ziel": "#demo"
+      },
+      "vorschlag": "Interessiert Sie der Chatbot? Die Seite kann Ihnen zuerst die Fragen zum Chatbot und danach die Preise zeigen.",
+      "signale": {
+        "worte": [
+          "chatbot",
+          "chat bot",
+          "tidio",
+          "lyro",
+          "kundenchat"
+        ],
+        "klicks": {
+          "[data-demo]": 2
+        }
+      }
+    },
+    {
+      "id": "buero",
+      "titel": "Büro entlasten",
+      "kurz": "Büro",
+      "bausteine": [
+        "buero",
+        "preise",
+        "vertrauen",
+        "fragen"
+      ],
+      "nav": [
+        {
+          "text": "Büro",
+          "ziel": "#buero"
+        },
+        {
+          "text": "Preise",
+          "ziel": "#preise"
+        },
+        {
+          "text": "Fragen",
+          "ziel": "#fragen"
+        }
+      ],
+      "cta": {
+        "text": "Ablauf besprechen",
+        "ziel": "#buero",
+        "daten": {
+          "demo": null,
+          "anfrage": "Büro-Automatisierung komplett"
+        }
+      },
+      "vorschlag": "Geht es um Ihr Büro? Die Seite kann Ihnen zuerst zeigen, was die Büro-Automatisierung erledigt und was sie kostet.",
+      "signale": {
+        "worte": [
+          "buero",
+          "automatisierung",
+          "automatisieren",
+          "entlasten",
+          "belege",
+          "e mails"
+        ],
+        "verweilen": {
+          "buero": 2
+        }
+      }
+    },
+    {
+      "id": "n8n",
+      "titel": "n8n-Workflows",
+      "kurz": "n8n",
+      "bausteine": [
+        "buero",
+        "preise",
+        "fragen",
+        "vertrauen"
+      ],
+      "nav": [
+        {
+          "text": "Abläufe",
+          "ziel": "#buero"
+        },
+        {
+          "text": "Preise",
+          "ziel": "#preise"
+        },
+        {
+          "text": "Fragen",
+          "ziel": "#fragen"
+        }
+      ],
+      "cta": {
+        "text": "Workflow anfragen",
+        "ziel": "#preise",
+        "daten": {
+          "demo": null,
+          "anfrage": "n8n-Workflow"
+        }
+      },
+      "vorschlag": "Suchen Sie einen einzelnen Ablauf? Die Seite kann Ihnen zuerst die n8n-Workflows und ihre Preise zeigen.",
+      "signale": {
+        "worte": [
+          "n8n",
+          "workflow",
+          "workflows",
+          "ablauf"
+        ]
+      }
+    },
+    {
+      "id": "preise",
+      "titel": "Nur Preise ansehen",
+      "kurz": "Preise",
+      "bausteine": [
+        "preise",
+        "fragen"
+      ],
+      "nav": [
+        {
+          "text": "Preise",
+          "ziel": "#preise"
+        },
+        {
+          "text": "Fragen",
+          "ziel": "#fragen"
+        }
+      ],
+      "cta": {
+        "text": "Nachricht schreiben",
+        "ziel": "#preise",
+        "daten": {
+          "demo": null,
+          "anfrage": "Allgemeine Anfrage"
+        }
+      },
+      "vorschlag": "Möchten Sie nur die Preise sehen? Die Seite kann Ihnen alle Angebote und die Fragen dazu zeigen.",
+      "signale": {
+        "worte": [
+          "preis",
+          "preise",
+          "kosten",
+          "angebot"
+        ],
+        "verweilen": {
+          "preise": 2
+        }
+      }
+    },
+    {
+      "id": "umsehen",
+      "titel": "Erst umsehen",
+      "kurz": "Umsehen",
+      "bausteine": [
+        "vertrauen",
+        "buero",
+        "websites",
+        "fragen",
+        "preise"
+      ],
+      "nav": [
+        {
+          "text": "Büro",
+          "ziel": "#buero"
+        },
+        {
+          "text": "Websites",
+          "ziel": "#websites"
+        },
+        {
+          "text": "Fragen",
+          "ziel": "#fragen"
+        },
+        {
+          "text": "Preise",
+          "ziel": "#preise"
+        }
+      ],
+      "vorschlag": "Möchten Sie sich erst umsehen? Die Seite kann Ihnen zuerst zeigen, wer ich bin und was ich baue.",
+      "signale": {
+        "worte": [
+          "ueber",
+          "kennenlernen",
+          "informieren"
+        ],
+        "verweilen": {
+          "vertrauen": 2
+        },
+        "klicks": {
+          "#fragen h3": 1
+        }
+      }
+    }
+  ]
+}
+</script>
+<script defer src="assets/adaptiv/adaptiv.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

@@ -259,7 +259,12 @@ A short conversation beside the chatbot card's words (desktop: words left, previ
 Rows without rules, 32px apart: champagne ring, serif name (the package marked by an italic champagne "Paket"), warm-grey description, serif prices, a champagne text link on the text edge.
 
 ### Navigation
-Fixed 72px bar on night with an ivory hairline below, logo plus serif wordmark, Work Sans links, one ivory button; below 480px the button hides behind the menu toggle.
+Fixed 72px bar on night with an ivory hairline below, logo plus serif wordmark, Work Sans links, one ivory button; below 480px the button hides behind the menu toggle. With a chosen view, the links and the button follow the view, and the view chip sits beside the wordmark; below 640px the chip takes the button's place in the bar.
+
+### Choice of Concern (adaptive page, 12.12.2026)
+Right after the hero: "Was führt Sie zu mir?" as a serif heading with the italic second half, then six choice rows on ivory hairlines in three columns (two on a tablet, one on a phone). Each row: serif title with a champagne arrow on the right, a warm-grey line of what the visitor gets, one fact in champagne mono (no prices here: prices stay in the second half of the page). The chosen row turns its hairline and title champagne. Below: "Ganze Seite ansehen" as a champagne text button, and while the page is still closed, Impressum and Datenschutz in warm grey.
+
+After a choice a curtain in night opens from the tap: mono kicker "Ihre Seite wird gebaut", the concern as a big serif title, the plan of sections on hairlines with champagne ticks, a one-pixel progress line. It lifts after about a second and a half (any tap or key skips it), and the parts in view fly into place. In the bar, next to the logo, a quiet hairline chip names the view ("Ansicht: Büro") and opens a menu to switch. At the end of a view, "Weitere Themen" lists the left-out sections as champagne text buttons. With reduced motion there is no curtain and no flight: the page simply switches. Engine and its colours: `assets/adaptiv/` (copied from the Solar template), the page sets the `--adaptiv-*` tokens.
 
 ### Request Dialog and Consent Note
 Sheet surface, 4px corners, hairline border, serif heading, square inputs with ivory focus outline.
