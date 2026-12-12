@@ -249,6 +249,9 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
   radial-gradient(55% 50% at 88% 62%, #ece2d2 0%, transparent 70%),
   radial-gradient(50% 40% at 40% 100%, #f3e6d3 0%, transparent 70%),
   var(--bg); }
+/* Bestandteile: das Braun kommt jetzt aus dem Verlauf hinter den Karten (.produktbilder). Oben nur ein warmer Schimmer am Titel,
+   der vor den Kanten des Abschnitts endet, damit oben und unten keine Farbkante zum Nachbarabschnitt entsteht. */
+.produkte { background: radial-gradient(760px 380px at 12% 400px, #f1dfc6 0%, transparent 70%), var(--bg); }
 .ware, .paket {
   --glas-schatten: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(11 26 43 / 0.04), 0 1px 2px rgb(11 26 43 / 0.05), 0 22px 44px -22px rgb(60 40 15 / 0.28);
   --glas-schatten-hoch: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(11 26 43 / 0.04), 0 1px 2px rgb(11 26 43 / 0.05), 0 30px 54px -22px rgb(60 40 15 / 0.34);
@@ -299,6 +302,13 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 /* Produktkarten als fertige Bilder (Text steckt im Bild): eine Spalte bis 899px, darüber zwei, damit die Schrift im Bild lesbar bleibt.
    Neun Bilder plus eine Frage-Karte = zehn Felder, geht in 1 und 2 Spalten ohne Lücke auf. */
 .produktbilder { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+/* Farbverlauf hinter den Produktkarten (12.12.2026 vom Nutzer gewünscht): ab Beginn der Karten von Creme in ein helles Braun, etwas heller als der Grund der Kartenbilder,
+   unten im Abstand zum nächsten Abschnitt wieder zurück zu Creme (die Reihenfolge der Abschnitte wechselt je Besucherweg).
+   Als border-image mit Überstand: reicht über die volle Breite, ohne Querscrollen und ohne Zusatz-Element. Unterer Überstand = unterer Abstand von .section. */
+.produktbilder {
+  --sand-hell: #e8dbcd; --sand: #dccab8;
+  border-image: linear-gradient(to bottom, rgb(232 219 205 / 0) 0, var(--sand-hell) 240px, var(--sand) 55%, var(--sand) calc(100% - clamp(80px, 10vw, 150px) - 40px), rgb(220 202 184 / 0) 100%) fill 0 / 0 / 48px 100vw clamp(80px, 10vw, 150px);
+}
 @media (min-width: 900px) { .produktbilder { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
 .produktbild { position: relative; top: 0; border-radius: var(--r-mittel); overflow: hidden;
   box-shadow: 0 1px 2px rgb(11 26 43 / 0.06), 0 22px 44px -22px rgb(60 40 15 / 0.38); transition: top 200ms var(--ease), box-shadow 200ms var(--ease); }
