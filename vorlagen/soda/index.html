@@ -115,7 +115,8 @@
         .header.scrolled {
             padding-top: 1rem;
             padding-bottom: 1rem;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.45);
+            background: color-mix(in srgb, var(--bg-outer) 82%, transparent);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
@@ -564,7 +565,8 @@
         }
 
         .panel {
-            background: var(--glass-bg);
+            background: rgba(0, 0, 0, 0.35);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)), color-mix(in srgb, var(--bg-outer) 62%, transparent);
             border: 1px solid var(--glass-border);
             border-radius: 28px;
             padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -604,8 +606,8 @@
             overflow: hidden;
         }
 
-        .product--classic { background: linear-gradient(140deg, rgba(11, 138, 120, 0.45), rgba(255, 255, 255, 0.03)); }
-        .product--blue { background: linear-gradient(140deg, rgba(11, 79, 138, 0.55), rgba(255, 255, 255, 0.03)); }
+        .product--classic { background: linear-gradient(140deg, rgba(11, 138, 120, 0.55), rgba(255, 255, 255, 0.03)), color-mix(in srgb, var(--bg-outer) 62%, transparent); }
+        .product--blue { background: linear-gradient(140deg, rgba(11, 79, 138, 0.65), rgba(255, 255, 255, 0.03)), color-mix(in srgb, var(--bg-outer) 62%, transparent); }
 
         .product img {
             width: 100%;
@@ -634,7 +636,7 @@
         .facts .sub th { padding-left: 1rem; color: var(--muted-color); }
 
         /* Reviews: dashed boxes until real reviews arrive */
-        .review { background: transparent; border-style: dashed; display: flex; flex-direction: column; gap: 1.25rem; min-height: 220px; }
+        .review { border-style: dashed; display: flex; flex-direction: column; gap: 1.25rem; min-height: 220px; }
         .review svg { color: #fbcfe8; }
         .review footer { margin-top: auto; font-size: 0.85rem; color: var(--muted-color); }
 
@@ -706,10 +708,11 @@
             .footer-legal { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
         }
 
-        @media (max-width: 420px) {
-            .product { grid-template-columns: minmax(0, 1fr); text-align: center; }
-            .product img { max-width: 200px; margin: 0 auto; }
-            .product .primary-btn { margin: 0 auto; }
+        @media (max-width: 560px) {
+            .product { grid-template-columns: 96px minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem 1.25rem; }
+            .product-name { font-size: 2.3rem; }
+            .product-text { margin-bottom: 1.1rem; }
+            .footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
         }
 
         /* ---------- Responsive ---------- */
@@ -776,7 +779,13 @@
                 border-radius: 24px;
             }
 
-            .nav.glass { position: absolute; background: rgba(0, 0, 0, 0.6); }
+            /* The header's own blur stops the panel from blurring the page, so the panel is solid */
+            .nav.glass {
+                position: absolute;
+                background: rgba(3, 22, 20, 0.97);
+                background: color-mix(in srgb, var(--bg-outer) 94%, #000000);
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            }
             .header.menu-open .nav { display: flex; }
             .nav-item { font-size: 1rem; padding: 0.9rem 1.2rem; }
 
@@ -789,12 +798,22 @@
             }
 
             .hero-content {
+                --title-size: clamp(3.4rem, 17vw, 5.5rem);
+                --can-height: max(260px, min(56vh, 480px));
                 flex-direction: column;
-                align-items: center;
+                align-items: flex-start;
                 height: auto;
                 padding-top: 0;
                 gap: 1.5rem;
-                text-align: center;
+                text-align: left;
+            }
+
+            /* Fruit and leaves only around the can, never over cards, text or buttons */
+            .leaves-container,
+            .berries-container,
+            .berries-container-bg {
+                top: calc(var(--title-size) * 1.6 + 1.5rem);
+                height: var(--can-height);
             }
 
             .hero-left,
@@ -802,11 +821,12 @@
 
             .main-title,
             .side-title {
-                font-size: clamp(3.2rem, 17vw, 5.5rem);
+                font-size: var(--title-size);
                 position: relative;
                 z-index: 100;
-                text-align: center;
             }
+
+            .main-title { text-align: left; }
 
             .main-title { order: 1; }
 
@@ -814,8 +834,7 @@
                 order: 2;
                 position: relative;
                 width: 100%;
-                height: min(56vh, 480px);
-                min-height: 260px;
+                height: var(--can-height);
             }
 
             .main-product-3d {
@@ -843,6 +862,7 @@
                 order: 3;
                 position: relative;
                 z-index: 100;
+                align-self: center;
                 align-items: center;
                 margin-top: 2.5rem;
             }
@@ -852,7 +872,7 @@
             /* Fruit floats behind the text, never over it */
             .berries-container { z-index: 50; }
 
-            .side-title { order: 6; margin-top: 1rem; }
+            .side-title { order: 6; margin-top: 1.5rem; align-self: flex-end; text-align: right; }
 
             .award-badge {
                 order: 7;
@@ -876,6 +896,9 @@
             .l2 { width: 90px; height: 90px; }
             .l3 { width: 55px; height: 55px; }
             .l4 { width: 80px; height: 80px; }
+
+            /* Blueberry models fill their box more than cherries: keep them smaller on phones */
+            body.blue-theme .berry { scale: 0.62; }
         }
     </style>
 </head>
@@ -1269,6 +1292,15 @@
             card.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
             });
+            // Phones: the cards sit below the can, so scroll up a little to show the switch
+            card.addEventListener('click', () => {
+                if (window.innerWidth > 900) return;
+                const r = document.querySelector('.hero-center').getBoundingClientRect();
+                const mid = r.top + r.height / 2;
+                if (mid < window.innerHeight * 0.3) {
+                    window.scrollBy({ top: mid - window.innerHeight * 0.42, behavior: reduceMotion ? 'auto' : 'smooth' });
+                }
+            });
         });
 
         // Pick a flavor from anywhere on the page: bring the can into view first, then switch
@@ -1368,16 +1400,19 @@
             berries.forEach((berry, i) => {
                 const bW = berry.offsetWidth / 2;
                 const bH = berry.offsetHeight / 2;
-                const centerX = (window.innerWidth / 2 - berry.offsetLeft - bW);
-                const centerY = (window.innerHeight / 2 - berry.offsetTop - bH);
+                const canBox = heroCenter.getBoundingClientRect();
+                const layerBox = berry.offsetParent.getBoundingClientRect();
+                const centerX = (canBox.left + canBox.width / 2 - layerBox.left - berry.offsetLeft - bW);
+                const centerY = (canBox.top + canBox.height / 2 - layerBox.top - berry.offsetTop - bH);
 
                 const startAngle = parseFloat(berry.dataset.angle) || 0;
                 const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
                 const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
 
                 // New random target position - Increased range for visibility
-                const nextBaseX = (Math.random() - 0.5) * 200;
-                const nextBaseY = (Math.random() - 0.5) * 200;
+                const spread = window.innerWidth <= 900 ? 110 : 200;
+                const nextBaseX = (Math.random() - 0.5) * spread;
+                const nextBaseY = (Math.random() - 0.5) * spread;
 
                 gsap.set(berry, {
                     rotation: startAngle,
