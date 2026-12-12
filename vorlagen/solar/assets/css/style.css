@@ -241,21 +241,27 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .produkte__raster { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 700px) { .produkte__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .produkte__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
-/* Glas-Look (12.12.2026 vom Nutzer ausdrücklich gewünscht): halbtransparente Fläche mit heller Kante und weichem Schatten,
-   ohne backdrop-filter (zehn Karten). Dahinter ein ruhiger warmer Verlauf, damit das Glas als Glas lesbar ist.
+/* Glas-Look (12.12.2026 vom Nutzer ausdrücklich gewünscht, für Produktkarten und Pakete): halbtransparente Fläche mit heller Kante und weichem Schatten,
+   Lichtkante oben links als zweite Hintergrundebene, ohne backdrop-filter (dreizehn Karten). Dahinter ein ruhiger warmer Verlauf, damit das Glas als Glas lesbar ist.
    Produktfotos haben weißen Grund und mischen sich per multiply in die Karte: kein sichtbarer Bildrand. */
-.produkte { background:
+.produkte, .vergleich { background:
   radial-gradient(60% 45% at 12% 18%, #f1dfc6 0%, transparent 70%),
   radial-gradient(55% 50% at 88% 62%, #ece2d2 0%, transparent 70%),
   radial-gradient(50% 40% at 40% 100%, #f3e6d3 0%, transparent 70%),
   var(--bg); }
-.ware { position: relative; display: flex; flex-direction: column; border-radius: var(--r-mittel); overflow: hidden;
-  background: linear-gradient(150deg, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.46) 55%, rgb(255 255 255 / 0.32) 100%);
+.ware, .paket {
+  --glas-schatten: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(11 26 43 / 0.04), 0 1px 2px rgb(11 26 43 / 0.05), 0 22px 44px -22px rgb(60 40 15 / 0.28);
+  --glas-schatten-hoch: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(11 26 43 / 0.04), 0 1px 2px rgb(11 26 43 / 0.05), 0 30px 54px -22px rgb(60 40 15 / 0.34);
+  position: relative; top: 0;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.45) 0%, rgb(255 255 255 / 0) 32%),
+    linear-gradient(150deg, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.46) 55%, rgb(255 255 255 / 0.32) 100%);
   border: 1px solid rgb(255 255 255 / 0.85);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(11 26 43 / 0.04), 0 1px 2px rgb(11 26 43 / 0.05), 0 22px 44px -22px rgb(60 40 15 / 0.28);
-  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease); }
-.ware::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.45) 0%, rgb(255 255 255 / 0) 32%); }
+  box-shadow: var(--glas-schatten);
+  transition: top 200ms var(--ease), box-shadow 200ms var(--ease); }
+/* Anheben über top statt transform: transform würde die Karte isolieren, dann wäre der weiße Fotogrund (multiply) als Fläche sichtbar */
+@media (hover: hover) and (pointer: fine) { .ware:hover, .paket:hover { top: -2px; box-shadow: var(--glas-schatten-hoch); } }
+.ware { display: flex; flex-direction: column; border-radius: var(--r-mittel); overflow: hidden; }
 .ware__bild picture { display: contents; }
 .ware__bild img {
   width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
@@ -280,7 +286,6 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 }
 .ware--gross .ware__text { align-self: center; padding: 20px 24px 20px 4px; }
 .ware--gross h3 { font-size: clamp(20px, 0.8vw + 13px, 24px); }
-@media (hover: hover) and (pointer: fine) { .ware:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(11 26 43 / 0.04), 0 1px 2px rgb(11 26 43 / 0.05), 0 30px 54px -22px rgb(60 40 15 / 0.34); } }
 @media (max-width: 699px) {
   .produkte__raster { gap: 12px; }
   .ware__text { padding: 0 14px 16px; }
@@ -441,16 +446,15 @@ html:not(.js) .speicherbild picture:not([data-motiv="speicher-3"]) { display: no
 .vergleich .t-h2 { margin-bottom: 40px; }
 .vergleich__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 900px) { .vergleich__raster { grid-template-columns: minmax(0, 1fr); } }
-.paket { display: flex; flex-direction: column; border-radius: var(--r-gross); background: var(--nacht-2); padding: 32px; transition: transform 200ms var(--ease); }
+.paket { display: flex; flex-direction: column; border-radius: var(--r-gross); padding: 32px; }
 @media (hover: hover) and (pointer: fine) {
-  .paket:hover { transform: translateY(-2px); }
   .paket:hover .btn--fill { background: var(--accent-hover); }
 }
 .paket__bild { height: 150px; display: flex; align-items: flex-end; justify-content: center; margin: 0 0 28px; }
 .paket__bild picture { display: contents; }
 .paket__bild img { max-height: 100%; width: auto; max-width: 100%; min-width: 0; object-fit: contain; }
 .paket__bild--zwei img.hinten { max-height: 76%; }
-.paket__bild--zwei img.vorn { position: relative; margin-left: 4px;
+.paket__bild--zwei img.vorn { position: relative; margin-left: 4px; mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
 .paket__bild img.foto { border-radius: var(--r-ctl); }
 .paket h3 { font-size: 28px; letter-spacing: -0.02em; }
@@ -584,7 +588,7 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
   --berater-shadow: 0 18px 44px -16px rgba(11, 26, 43, .35);
 }
 .paket { position: relative; }
-.paket.is-match { box-shadow: inset 0 0 0 2.5px var(--accent); }
+.paket.is-match { box-shadow: inset 0 0 0 2.5px var(--accent), var(--glas-schatten); }
 .paket__marke {
   position: absolute; top: 18px; left: 18px; margin: 0;
   padding: 5px 11px; border-radius: 999px;
