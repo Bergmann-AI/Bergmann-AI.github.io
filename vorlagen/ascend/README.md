@@ -13,7 +13,7 @@ SaaS-Landingpage für ein ausgedachtes Produkt „Ascend“, nachgebaut nach ein
 | 3 | Dashboard und vier Kennzahlen | schwenkt nach rechts |
 | 4 | Abschluss-Karte und Fußzeile | kommt mittig zur Ruhe |
 
-Die Szene ist three.js r143 (fest, die Shader hängen an dieser Version), Lenis für weiches Scrollen. Beides kommt per CDN (unpkg), der Draco-Decoder von gstatic, Schrift Inter von Google Fonts, die drei 3D-Dateien vom getlayers-Speicher.
+Die Szene ist three.js r143 (fest, die Shader hängen an dieser Version), Lenis für weiches Scrollen. Beides kommt per CDN (unpkg), Schrift Inter von Google Fonts. Die 3D-Dateien liegen in `assets/`.
 
 ## Wo vom Wortlaut der Vorgabe abgewichen wurde
 
@@ -21,6 +21,8 @@ Die Szene ist three.js r143 (fest, die Shader hängen an dieser Version), Lenis 
 - Der Schlussdurchgang liest pro Bild den Puffer, in dem jede Kette wirklich fertig ist. Die Glow-Kette wechselt ihre Puffer jedes Bild, ein fester `renderTarget1` würde flackern.
 - Pixeldichte höchstens 2.
 - Der Halo erscheint erst mit dem Planeten.
+- **3D-Dateien selbst gehostet und verkleinert:** Die Originale vom getlayers-Speicher haben drei Texturen mit je 6000 × 6000 Pixeln. Die Seite brauchte beim Laden rund 1,3 GB Speicher, Handys stürzten ab. Jetzt liegen in `assets/` dieselben Modelle ohne Draco-Komprimierung: `planet-4k.glb` für den Desktop (4096, so viel zeigte WebGL 1 vorher ohnehin), `planet-2k.glb` für Handys und Tablets (2048), dazu `planet-lights-2k.glb` und `planet-clouds.png`. Der Planet braucht jetzt rund 260 MB statt rund 1100 MB. Erzeugt mit gltf-transform (`textureCompress`, WebP, Lanczos).
+- Verliert das Handy die 3D-Grafik trotzdem, blendet die Seite den Planeten aus und bleibt bedienbar.
 - Die Navigation liegt über dem nach oben verschobenen Hero-Block, sonst ließen sich die Links nicht anklicken.
 - Die Balken im Dashboard wachsen, sobald das Dashboard ins Bild kommt, nicht schon beim Laden.
 - Fußzeile mit leichtem Textschatten, damit sie über dem hellen Planeten lesbar bleibt.
@@ -30,4 +32,3 @@ Die Szene ist three.js r143 (fest, die Shader hängen an dieser Version), Lenis 
 - Für eine deutsche Kundenseite Schrift, three.js, Lenis und Decoder selbst hosten. Laden von fremden Servern ohne Einwilligung ist nach DSGVO heikel. Dazu Impressum und Datenschutz ergänzen.
 - `<meta name="robots" content="noindex, nofollow">` entfernen, wenn die Seite gefunden werden soll.
 - Kleine graue Schrift (`--muted-2`, Logo-Leiste, Copyright) liegt mit etwa 4,4 : 1 knapp unter 4,5 : 1.
-- Die Texturen im Planetenmodell sind 6000 × 6000 Pixel groß. WebGL 1 verkleinert sie beim Laden auf 4096, das kostet kurz Rechenzeit.
