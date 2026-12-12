@@ -31,6 +31,29 @@
     fest();
   }
 
+  // ---------------------------------------------------------------- Film am Anfang: läuft einmal ohne Ton, eigener Knopf statt Leiste
+  var film = document.querySelector('.film__video');
+  var filmKnopf = document.querySelector('.film__knopf');
+  if (film && filmKnopf) {
+    film.removeAttribute('controls');
+    film.muted = true;
+    filmKnopf.hidden = false;
+    var filmZeig = function () {
+      var z = film.ended ? 'nochmal' : (film.paused ? 'abspielen' : 'pause');
+      var text = { nochmal: 'Film noch einmal abspielen', abspielen: 'Film abspielen', pause: 'Film anhalten' }[z];
+      filmKnopf.dataset.zustand = z;
+      filmKnopf.querySelector('use').setAttribute('href', '#i-' + z);
+      filmKnopf.querySelector('.sr').textContent = text;
+    };
+    ['play', 'pause', 'ended'].forEach(function (e) { film.addEventListener(e, filmZeig); });
+    filmKnopf.addEventListener('click', function () {
+      if (film.ended) film.currentTime = 0;
+      if (film.paused) { var p = film.play(); if (p && p.catch) p.catch(filmZeig); } else film.pause();
+    });
+    if (!reduziert) { var start = film.play(); if (start && start.catch) start.catch(filmZeig); }
+    filmZeig();
+  }
+
   // ---------------------------------------------------------------- Highlights: Pfeilknöpfe und Pfeiltasten
   var leiste = document.querySelector('.leiste');
   if (leiste) {
