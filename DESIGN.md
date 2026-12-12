@@ -169,6 +169,7 @@ Ivory and the Bergmann AI blue on near-black, with the photographic earth as the
 - **Ivory** (#f3eee2): headings, emphasis, the one filled button per action group, the visitor's speech bubbles, the diagram's station rings, focus outline.
 
 ### Secondary
+- **Less blue (owner, 12.12.2026, same day):** blue now marks only the hero word, every arrow, chosen states (choice row, template switch, view menu) and progress marks. Text links are ivory with a blue arrow; facts, "Paket", list rings and price dots are warm grey; line icons are ivory. The veil behind sections and the dark patch behind the hero are gone so the earth shows fully; text holds with a tight 2px shadow (wide blurred shadows showed as boxes). Where the list below says otherwise, this line wins.
 - **Bergmann Blue** (gradient #3b92f7 to #0faefc, left to right): the logo's blue (#077cf2 lifted a little so 13px type holds 6.4:1 on night) running into the logo's light blue. Always the gradient, never a flat fill: the highlighted word in the hero (italic), every secondary action as a text link (its arrow in the end blue), the facts and chosen row of the choice, the italic "Paket", thin line icons, list rings, price dots, line codes, the intro's progress line, the curtain's ticks and progress line, the chosen view in the view menu. Flat #3b92f7 only where a browser cannot draw a gradient: selection background, checkbox tick.
 
 ### Tertiary
