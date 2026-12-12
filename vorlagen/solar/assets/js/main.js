@@ -50,7 +50,11 @@
       if (film.ended) film.currentTime = 0;
       if (film.paused) { var p = film.play(); if (p && p.catch) p.catch(filmZeig); } else film.pause();
     });
-    if (!reduziert) { var start = film.play(); if (start && start.catch) start.catch(filmZeig); }
+    // Der Film steht nur vor der Auswahl (html.adaptiv-tor). Danach ist er ausgeblendet und hält an.
+    var amTor = function () { return document.documentElement.classList.contains('adaptiv-tor'); };
+    if (!reduziert && amTor()) { var start = film.play(); if (start && start.catch) start.catch(filmZeig); }
+    new MutationObserver(function () { if (!amTor() && !film.paused) film.pause(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     filmZeig();
   }
 

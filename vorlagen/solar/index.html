@@ -109,8 +109,10 @@
        links Überschrift und Anfrage, unten drei Vorteile. Die Kopfzeile liegt durchsichtig darüber. -->
   <!-- 0 Film am Anfang (12.12.2026 vom Nutzer gewünscht): 8 Sekunden, wie der Strom vom Dach ins Haus kommt. Ohne Ton, läuft einmal
        und bleibt auf dem letzten Bild stehen; Knopf zum Anhalten und Wiederholen. Bei „Bewegung reduzieren“ startet er nicht von selbst.
-       Darunter bleibt der Einstieg mit dem Abendfoto unverändert. Quelle 1280 × 720, darum höchstens 1086 px breit wie der Einstieg. -->
-  <section class="film" aria-label="Film: So kommt der Strom vom Dach ins Haus">
+       Nur vor der Auswahl „Was führt Sie zu uns?“ (data-adaptiv-nur-tor). Nach der Wahl steht oben wieder der Einstieg mit dem Abendfoto
+       (data-adaptiv-nach-tor), so vom Nutzer gewünscht. Quelle 1280 × 720, darum höchstens 1086 px breit wie der Einstieg. -->
+  <section class="film" aria-labelledby="t-film" data-adaptiv-nur-tor>
+    <h1 class="sr" id="t-film">Deine Solaranlage. Deine Zukunft.</h1>
     <video class="film__video" controls muted playsinline preload="metadata" width="1280" height="720" poster="assets/img/start-film-poster-1280.webp" aria-describedby="film-text">
       <source src="assets/img/start-film-480.mp4" type="video/mp4" media="(max-width: 700px)">
       <source src="assets/img/start-film-720.webm" type="video/webm">
@@ -120,7 +122,7 @@
     <button class="film__knopf" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">Film anhalten</span></button>
   </section>
 
-  <section class="start" aria-labelledby="t-start">
+  <section class="start" aria-labelledby="t-start" data-adaptiv-nach-tor>
     <div class="start__bild"><picture data-motiv="hero">
   <source type="image/avif" srcset="assets/img/haus-abend-640.avif 640w, assets/img/haus-abend-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
   <source type="image/webp" srcset="assets/img/haus-abend-640.webp 640w, assets/img/haus-abend-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
