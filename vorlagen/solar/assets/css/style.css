@@ -671,7 +671,8 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 @media (min-width: 1100px) { .wege__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .weg {
   position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden;
-  border: 1px solid var(--linie-d); border-radius: var(--r-gross); background: var(--nacht-2); color: var(--text-d);
+  /* 12.12.2026 auf Wunsch: Cremeweiß ohne Gold-Stich (vorher --nacht-2 #f0e8da mit Rand --linie-d) */
+  border: 1px solid #e8e2d9; border-radius: var(--r-gross); background: #fffcf7; color: var(--text-d);
   font: inherit; text-align: left; cursor: pointer;
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform 200ms var(--ease);
 }
