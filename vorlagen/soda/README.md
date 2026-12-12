@@ -7,8 +7,8 @@ Reines HTML, CSS und JavaScript in `index.html`. GSAP und model-viewer kommen pe
 
 | Abschnitt | Inhalt |
 |---|---|
-| Start (`#home`) | 3D-Dose, Sortenkarten, „Pure Zero“, „Refreshingly Clean“ |
-| Sorten (`#shop`) | zwei Produktkacheln mit Preis, „See it in 3D“ wechselt die Dose oben |
+| Start (`#home`) | 3D-Dose, Sortenkarten, „Null Zucker“, „Erfrischend klar“ |
+| Sorten (`#shop`) | zwei Produktkacheln mit Preis, „In 3D ansehen“ wechselt die Dose oben |
 | Zutaten (`#ingredients`) | vier Zutaten, Nährwerttabelle je 100 ml |
 | Geschmack (`#taste`) | drei Tipps |
 | Umwelt (`#eco`) | drei Felder |
@@ -21,9 +21,18 @@ Bis 900 px Breite stehen alle Inhalte untereinander, die Navigation steckt hinte
 ## Für einen Kunden anpassen
 
 1. **Platzhalter:** Jede rosa Zeile „Platzhalter: …“ nennt, was der Kunde liefern muss. Danach die Zeile löschen. Nichts erfinden: keine Bewertungen, Nährwerte, Umweltaussagen oder Auszeichnungen ohne Beleg.
-2. **Auszeichnung im Start:** „DESIGN AWARDS – PREMIUM BEVERAGE 2025“ stammt aus der Vorlage und ist nicht echt. Ohne echte Auszeichnung entfernen.
+2. **Auszeichnungen:** Die erfundene Auszeichnung aus dem ursprünglichen Entwurf ist entfernt. Nur echte Auszeichnungen mit Beleg ergänzen.
 3. **Marke auf der Dose:** Das 3D-Modell und die Dosenbilder zeigen das Design einer echten Marke (Guaraná Antarctica). Vor einer Veröffentlichung durch eigene Modelle und Bilder des Kunden ersetzen.
-4. **Preise:** Bei Getränken gehört der Grundpreis pro Liter dazu (Preisangabenverordnung).
+4. **Preise und Angaben:** 2,99 € ist ein Beispielpreis aus dem Entwurf. Echten Endpreis inkl. MwSt. und den Grundpreis pro Liter eintragen (Preisangabenverordnung). „Ohne Zucker“ und „Null Zucker“ nur, wenn das Getränk höchstens 0,5 g Zucker pro 100 ml hat (Health-Claims-Verordnung).
 5. **Datenschutz:** Schriften, Bibliotheken, Draco-Entpacker (`www.gstatic.com`) und Modelle laden von fremden Servern. Für eine echte Seite alles auf den eigenen Server legen.
 6. **Impressum und Datenschutz:** `impressum.html` und `datenschutz.html` mit echten Angaben füllen.
 7. **Suchmaschinen:** `noindex` im Kopf von `index.html` entfernen, sobald die Seite live gehen soll.
+
+## Animationen
+
+- Alle Bewegungen laufen zeitbasiert und sind bei 60 Hz, 120 Hz und nach einem langsamen Bild gleich schnell.
+- Der Farbwechsel blendet zwei feste Verlaufsebenen über die Deckkraft über. Die Seite muss dabei nicht neu berechnet werden.
+- Früchte und Blätter bewegen sich nur, solange der Startbereich zu sehen ist.
+- Das zweite Fruchtmodell lädt schon beim Öffnen der Seite, damit es beim Wechsel sofort da ist.
+- Bei „Bewegung reduzieren“ im Betriebssystem stehen Früchte und Blasen still.
+

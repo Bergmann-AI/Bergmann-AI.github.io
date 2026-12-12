@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diet Soda | Pure Zero Refreshment</title>
-    <meta name="description" content="Experience the crisp, clean taste of Diet Soda. Zero sugar, zero compromise.">
+    <title>Soda | Erfrischungsgetränk ohne Zucker</title>
+    <meta name="description" content="Soda ohne Zucker in zwei Sorten: Diet Classic und Zero Lime. Zutaten, Nährwerte, Tipps zum Servieren und wo es Soda gibt.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23044e3b%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M16 11v10M11 16h10%22 stroke=%22white%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
     <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,15 +50,29 @@
             transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* The gradient sits on a fixed layer, so every screen of the page gets the same colors */
-        body::before {
+        /* The gradients sit on two fixed layers, so every screen of the page gets the same colors.
+           Switching flavors fades the blue layer in or out: only opacity changes, which stays smooth on phones. */
+        body::before,
+        body::after {
             content: "";
             position: fixed;
             inset: 0;
             z-index: -2;
             pointer-events: none;
-            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 50%, var(--bg-outer) 100%);
         }
+
+        body::before {
+            background: radial-gradient(circle at center, #0b8a78 0%, #044e3b 50%, #011411 100%);
+        }
+
+        body::after {
+            background: radial-gradient(circle at center, #0b4f8a 0%, #04294e 50%, #010c14 100%);
+            opacity: 0;
+            transition: opacity 1.5s cubic-bezier(0.45, 0, 0.55, 1);
+            will-change: opacity;
+        }
+
+        body.bg-blue::after { opacity: 1; }
 
         @media (prefers-reduced-motion: no-preference) {
             html { scroll-behavior: smooth; }
@@ -109,16 +124,14 @@
             top: 0;
             width: 100%;
             z-index: 200;
-            transition: padding 0.3s ease, background 0.3s ease;
+            transition: padding 0.3s ease, background-color 0.6s ease;
         }
 
         .header.scrolled {
             padding-top: 1rem;
             padding-bottom: 1rem;
-            background: rgba(0, 0, 0, 0.45);
-            background: color-mix(in srgb, var(--bg-outer) 82%, transparent);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background-color: rgba(2, 18, 16, 0.92);
+            background-color: color-mix(in srgb, var(--bg-outer) 92%, transparent);
         }
 
         .logo {
@@ -232,7 +245,6 @@
             height: 100%;
             pointer-events: none;
             z-index: -1; /* Even further behind */
-            transition: transform 0.1s ease-out;
         }
 
         .leaf {
@@ -308,28 +320,6 @@
             border: none;
         }
 
-        .award-badge {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-top: auto; /* Push to bottom */
-        }
-
-        .award-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .award-text { display: flex; flex-direction: column; }
-        .award-title { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted-color); }
-        .award-subtitle { font-size: 0.85rem; font-weight: 600; }
-
         /* ---------- Center product ---------- */
         .hero-center {
             display: flex;
@@ -379,7 +369,6 @@
             height: 100%;
             pointer-events: none;
             z-index: 110; /* Above text (100) and can (50) */
-            transition: transform 0.1s ease-out;
         }
 
         .berries-container-bg {
@@ -390,7 +379,6 @@
             height: 100%;
             pointer-events: none;
             z-index: 0; /* Behind everything */
-            transition: transform 0.1s ease-out;
         }
 
         .berry {
@@ -400,10 +388,28 @@
             outline: none;
             --progress-bar-color: transparent;
             filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .berry.no-animation { animation: none !important; }
+
+        /* Hidden helpers that load the second fruit model ahead of time (display: none would skip loading) */
+        .model-preload {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 4px;
+            overflow: hidden;
+            opacity: 0.01;
+            pointer-events: none;
+            z-index: -3;
+        }
+
+        .model-preload model-viewer {
+            width: 4px;
+            height: 4px;
+            --progress-bar-color: transparent;
+        }
 
         .b1 { top: 25%; left: 30%; width: 220px; height: 220px; }
         .b2 { top: 60%; left: 42%; width: 100px; height: 100px; }
@@ -642,7 +648,7 @@
 
         /* Contact */
         .contact-list { list-style: none; display: grid; gap: 1.25rem; margin-bottom: 2rem; }
-        .contact-list span { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted-color); margin-bottom: 0.25rem; }
+        .contact-list span { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-color); margin-bottom: 0.25rem; }
         .contact-list a, .contact-list p { color: var(--text-color); font-size: 1.1rem; text-decoration: none; }
         .contact-list a:hover { text-decoration: underline; }
         .contact-list a { display: inline-block; padding: 0.25rem 0; }
@@ -693,6 +699,7 @@
         @media (prefers-reduced-motion: reduce) {
             .hero-center { animation: fadeIn 0.6s ease-out forwards; transform: translateY(0); }
             .card, .card img, .primary-btn, .contact-btn, .nav-item, .header { transition: none !important; }
+            body::after { transition: none; }
         }
 
         @media (max-width: 1100px) {
@@ -718,6 +725,13 @@
         /* ---------- Responsive ---------- */
         @media (max-width: 1200px) {
             .main-product-3d { width: 100vw; height: 60vh; top: 40%; }
+        }
+
+        /* Tablet landscape and small laptops: smaller can, so it stays clear of the flavor cards */
+        @media (min-width: 901px) and (max-width: 1200px) {
+            .main-product-3d { width: 50vw; height: 52vh; top: 52%; left: 45%; }
+            .b3 { left: 52%; }
+            .b6 { left: 60%; }
         }
 
         @media (max-width: 1200px) {
@@ -874,14 +888,6 @@
 
             .side-title { order: 6; margin-top: 1.5rem; align-self: flex-end; text-align: right; }
 
-            .award-badge {
-                order: 7;
-                position: relative;
-                z-index: 100;
-                margin-top: 1rem;
-                text-align: left;
-            }
-
             /* Smaller fruit and leaves */
             .b1 { width: 120px; height: 120px; }
             .b2 { width: 70px; height: 70px; }
@@ -899,6 +905,9 @@
 
             /* Blueberry models fill their box more than cherries: keep them smaller on phones */
             body.blue-theme .berry { scale: 0.62; }
+
+            /* Phones: no live blur behind the flavor cards, it costs a redraw on every animation frame */
+            .card { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255, 255, 255, 0.07); }
         }
     </style>
 </head>
@@ -915,14 +924,14 @@
             <span>Soda</span>
         </div>
         <nav class="nav glass">
-            <a href="#home" class="nav-item active">Home</a>
-            <a href="#ingredients" class="nav-item">Ingredients</a>
-            <a href="#taste" class="nav-item">Taste</a>
-            <a href="#eco" class="nav-item">Eco</a>
-            <a href="#reviews" class="nav-item">Reviews</a>
+            <a href="#home" class="nav-item active">Start</a>
+            <a href="#ingredients" class="nav-item">Zutaten</a>
+            <a href="#taste" class="nav-item">Geschmack</a>
+            <a href="#eco" class="nav-item">Umwelt</a>
+            <a href="#reviews" class="nav-item">Bewertungen</a>
         </nav>
-        <button class="contact-btn">Contact Us</button>
-        <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+        <button class="contact-btn">Kontakt</button>
+        <button class="menu-btn" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
     </header>
 
     <main>
@@ -939,31 +948,19 @@
             <!-- Left column -->
             <div class="hero-left">
                 <h1 class="main-title large-animation-1">
-                    <span class="outline">Pure</span><br>
-                    Zero
+                    <span class="outline">Null</span><br>
+                    Zucker
                 </h1>
                 <p class="description">
-                    Unleash the crisp taste of zero sugar. <br>
-                    Refreshment redefined in every bubble — <br>
-                    all in one sleek design.
+                    Prickelnd frisch und ohne Zucker. <br>
+                    Zwei Sorten in der Dose: <br>
+                    Diet Classic und Zero Lime.
                 </p>
                 <div class="cta-group">
                     <button class="primary-btn">
-                        Shop Now
+                        Sorten ansehen
                         <span class="plus-icon">+</span>
                     </button>
-                </div>
-                <div class="award-badge">
-                    <div class="award-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 15L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <div class="award-text">
-                        <span class="award-title">DESIGN AWARDS</span>
-                        <span class="award-subtitle">PREMIUM BEVERAGE 2025</span>
-                    </div>
                 </div>
             </div>
 
@@ -976,7 +973,7 @@
 
             <!-- Center product (the 3D can) -->
             <div class="hero-center">
-                <model-viewer id="product-model" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="Diet Soda 3D Model" camera-controls
+                <model-viewer id="product-model" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb" alt="3D-Modell der Dose" camera-controls
                     disable-zoom shadow-intensity="0" environment-image="neutral" exposure="1.5"
                     interaction-prompt="none" camera-orbit="0deg 90deg 380%" field-of-view="30deg"
                     class="main-product-3d">
@@ -997,29 +994,29 @@
             <div class="hero-right">
                 <div class="product-carousel">
                     <div class="carousel-cards">
-                        <div class="card active" data-flavor="classic" role="button" tabindex="0" aria-label="Diet Classic, $2.99">
+                        <div class="card active" data-flavor="classic" role="button" tabindex="0" aria-label="Diet Classic, 2,99 €">
                             <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Diet Classic">
                             <div class="card-info">
                                 <span>Diet Classic</span>
-                                <span>$2.99</span>
+                                <span>2,99 €</span>
                             </div>
                         </div>
-                        <div class="card" data-flavor="blue" role="button" tabindex="0" aria-label="Zero Lime, $2.99">
+                        <div class="card" data-flavor="blue" role="button" tabindex="0" aria-label="Zero Lime, 2,99 €">
                             <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime" style="filter: brightness(0.7);">
                             <div class="card-info">
                                 <span>Zero Lime</span>
-                                <span>$2.99</span>
+                                <span>2,99 €</span>
                             </div>
                         </div>
                     </div>
                     <div class="carousel-nav">
-                        <button class="nav-arrow" aria-label="Previous flavor">←</button>
-                        <button class="nav-arrow" aria-label="Next flavor">→</button>
+                        <button class="nav-arrow" aria-label="Vorherige Sorte">←</button>
+                        <button class="nav-arrow" aria-label="Nächste Sorte">→</button>
                     </div>
                 </div>
                 <h2 class="side-title large-animation-1">
-                    <span class="outline">Refreshingly</span><br>
-                    Clean
+                    <span class="outline">Erfrischend</span><br>
+                    klar
                 </h2>
             </div>
         </div>
@@ -1029,30 +1026,30 @@
     <section class="section" id="shop">
         <div class="section-inner">
             <div class="section-head">
-                <h2 class="section-title">Two flavors.<br>Zero sugar.</h2>
-                <p class="section-lead">Pick the one you like. Tap “See it in 3D” and the can at the top of the page turns into your flavor.</p>
+                <h2 class="section-title">Zwei Sorten.<br>Ihre Wahl.</h2>
+                <p class="section-lead">Wählen Sie Ihre Sorte. Mit „In 3D ansehen“ dreht sich die Dose oben auf der Seite zu Ihrer Sorte.</p>
             </div>
             <div class="products">
                 <article class="product product--classic">
-                    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Can of Diet Classic" width="1024" height="1024" loading="lazy">
+                    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Dose Diet Classic" width="1024" height="1024" loading="lazy">
                     <div>
                         <h3 class="product-name">Diet Classic</h3>
-                        <p class="product-price">$2.99</p>
-                        <p class="product-text">The classic taste, without the sugar.</p>
-                        <button class="primary-btn product-btn" data-flavor="classic">See it in 3D <span class="plus-icon">+</span></button>
+                        <p class="product-price">2,99 €</p>
+                        <p class="product-text">Der klassische Geschmack, ohne Zucker.</p>
+                        <button class="primary-btn product-btn" data-flavor="classic">In 3D ansehen <span class="plus-icon">+</span></button>
                     </div>
                 </article>
                 <article class="product product--blue">
-                    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Can of Zero Lime" width="1024" height="1024" loading="lazy">
+                    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Dose Zero Lime" width="1024" height="1024" loading="lazy">
                     <div>
                         <h3 class="product-name">Zero Lime</h3>
-                        <p class="product-price">$2.99</p>
-                        <p class="product-text">Crisp lime taste, without the sugar.</p>
-                        <button class="primary-btn product-btn" data-flavor="blue">See it in 3D <span class="plus-icon">+</span></button>
+                        <p class="product-price">2,99 €</p>
+                        <p class="product-text">Frische Limette, ohne Zucker.</p>
+                        <button class="primary-btn product-btn" data-flavor="blue">In 3D ansehen <span class="plus-icon">+</span></button>
                     </div>
                 </article>
             </div>
-            <p class="note">Platzhalter: Produkttexte, Füllmenge und Grundpreis pro Liter (Preisangabenverordnung) vom Kunden eintragen.</p>
+            <p class="note">Platzhalter: echte Preise (Endpreis inkl. MwSt.), Füllmenge und Grundpreis pro Liter (Preisangabenverordnung) vom Kunden eintragen. „Ohne Zucker“ und „Null Zucker“ nur, wenn höchstens 0,5 g Zucker pro 100 ml (Health-Claims-Verordnung).</p>
         </div>
     </section>
 
@@ -1060,45 +1057,45 @@
     <section class="section" id="ingredients">
         <div class="section-inner">
             <div class="section-head">
-                <h2 class="section-title">What's inside</h2>
-                <p class="section-lead">A short list in plain words: every ingredient, and why it is in the can.</p>
+                <h2 class="section-title">Was drin ist</h2>
+                <p class="section-lead">Alle Zutaten in einfachen Worten, und wozu sie in der Dose sind.</p>
             </div>
             <div class="split">
                 <div class="grid-2">
                     <article class="panel">
-                        <h3>Sparkling water</h3>
-                        <p>The base of every can, carbonated for the fizz you hear when you open it.</p>
+                        <h3>Wasser mit Kohlensäure</h3>
+                        <p>Die Grundlage jeder Dose. Die Kohlensäure zischt, wenn Sie die Dose öffnen.</p>
                     </article>
                     <article class="panel">
-                        <h3>Flavor</h3>
-                        <p>What makes Classic taste like Classic and Lime taste like lime.</p>
+                        <h3>Aroma</h3>
+                        <p>Gibt jeder Sorte ihren eigenen Geschmack.</p>
                     </article>
                     <article class="panel">
-                        <h3>Sweetener</h3>
-                        <p>Sweet taste without sugar. Name the sweetener here, exactly as on the label.</p>
+                        <h3>Süßungsmittel</h3>
+                        <p>Sorgt für den süßen Geschmack, ohne Zucker.</p>
                     </article>
                     <article class="panel">
-                        <h3>Acidity</h3>
-                        <p>A touch of tartness that keeps every sip crisp.</p>
+                        <h3>Säuerungsmittel</h3>
+                        <p>Ein Hauch Säure macht jeden Schluck frisch.</p>
                     </article>
                 </div>
                 <div class="panel">
                     <table class="facts">
-                        <caption>Nutrition facts</caption>
-                        <thead><tr><th scope="col">Average values</th><th scope="col">per 100 ml</th></tr></thead>
+                        <caption>Nährwerte</caption>
+                        <thead><tr><th scope="col">Durchschnittlich</th><th scope="col">pro 100 ml</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Energy</th><td>– kJ / – kcal</td></tr>
-                            <tr><th scope="row">Fat</th><td>– g</td></tr>
-                            <tr class="sub"><th scope="row">of which saturates</th><td>– g</td></tr>
-                            <tr><th scope="row">Carbohydrate</th><td>– g</td></tr>
-                            <tr class="sub"><th scope="row">of which sugars</th><td>– g</td></tr>
-                            <tr><th scope="row">Protein</th><td>– g</td></tr>
-                            <tr><th scope="row">Salt</th><td>– g</td></tr>
+                            <tr><th scope="row">Energie</th><td>– kJ / – kcal</td></tr>
+                            <tr><th scope="row">Fett</th><td>– g</td></tr>
+                            <tr class="sub"><th scope="row">davon gesättigte Fettsäuren</th><td>– g</td></tr>
+                            <tr><th scope="row">Kohlenhydrate</th><td>– g</td></tr>
+                            <tr class="sub"><th scope="row">davon Zucker</th><td>– g</td></tr>
+                            <tr><th scope="row">Eiweiß</th><td>– g</td></tr>
+                            <tr><th scope="row">Salz</th><td>– g</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <p class="note">Platzhalter: Zutatenliste und Nährwerte genau wie auf dem Etikett eintragen (LMIV), Allergene hervorheben.</p>
+            <p class="note">Platzhalter: Zutatenliste und Nährwerte genau wie auf dem Etikett eintragen (LMIV), Süßungsmittel mit Namen nennen, Allergene hervorheben.</p>
         </div>
     </section>
 
@@ -1106,21 +1103,21 @@
     <section class="section" id="taste">
         <div class="section-inner">
             <div class="section-head">
-                <h2 class="section-title">How it tastes</h2>
-                <p class="section-lead">Cold, crisp and light. Three ways to get the most out of every can.</p>
+                <h2 class="section-title">So schmeckt’s</h2>
+                <p class="section-lead">Kalt und prickelnd. Drei Tipps für jede Dose.</p>
             </div>
             <div class="grid-3">
                 <article class="panel">
-                    <h3>Serve it cold</h3>
-                    <p>Straight from the fridge, or poured over plenty of ice.</p>
+                    <h3>Kalt servieren</h3>
+                    <p>Direkt aus dem Kühlschrank oder über viel Eis.</p>
                 </article>
                 <article class="panel">
-                    <h3>Pour it slowly</h3>
-                    <p>Tilt the glass while you pour, so the bubbles stay in the drink.</p>
+                    <h3>Langsam einschenken</h3>
+                    <p>Halten Sie das Glas schräg, dann bleibt die Kohlensäure im Getränk.</p>
                 </article>
                 <article class="panel">
-                    <h3>Share it</h3>
-                    <p>With lunch, on the go, or at the next barbecue with friends.</p>
+                    <h3>Teilen</h3>
+                    <p>Zum Mittagessen, unterwegs oder beim nächsten Grillabend mit Freunden.</p>
                 </article>
             </div>
             <p class="note">Platzhalter: Geschmacksbeschreibung und Tipps des Kunden eintragen.</p>
@@ -1131,21 +1128,21 @@
     <section class="section" id="eco">
         <div class="section-inner">
             <div class="section-head">
-                <h2 class="section-title">After the last sip</h2>
-                <p class="section-lead">What the can is made of, where it goes, and how the drinks get to you.</p>
+                <h2 class="section-title">Nach dem letzten Schluck</h2>
+                <p class="section-lead">Woraus die Dose besteht, wohin sie danach geht und wie die Getränke zu Ihnen kommen.</p>
             </div>
             <div class="grid-3">
                 <article class="panel">
-                    <h3>The can</h3>
-                    <p>What the can is made of, and how to return it.</p>
+                    <h3>Die Dose</h3>
+                    <p>Woraus sie besteht und wie Sie sie zurückgeben.</p>
                 </article>
                 <article class="panel">
-                    <h3>The ingredients</h3>
-                    <p>Where the main ingredients come from.</p>
+                    <h3>Die Zutaten</h3>
+                    <p>Woher die wichtigsten Zutaten kommen.</p>
                 </article>
                 <article class="panel">
-                    <h3>The journey</h3>
-                    <p>How the cans travel from production to the shop.</p>
+                    <h3>Der Weg</h3>
+                    <p>Wie die Dosen von der Abfüllung in den Laden kommen.</p>
                 </article>
             </div>
             <p class="note">Platzhalter: nur Umweltaussagen mit Beleg (UWG, Green Claims). Ohne Beleg diesen Abschnitt weglassen.</p>
@@ -1156,24 +1153,24 @@
     <section class="section" id="reviews">
         <div class="section-inner">
             <div class="section-head">
-                <h2 class="section-title">What people say</h2>
-                <p class="section-lead">Real reviews from real customers, shown here word for word.</p>
+                <h2 class="section-title">Was Kunden sagen</h2>
+                <p class="section-lead">Bewertungen von Kundinnen und Kunden, hier im Wortlaut.</p>
             </div>
             <div class="grid-3">
                     <article class="panel review">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6.6 4 9.3 4 13v5h6v-6H7c0-2.3 1.4-3.6 3-4l-.5-2zm10 0c-3 .6-5.5 3.3-5.5 7v5h6v-6h-3c0-2.3 1.4-3.6 3-4l-.5-2z"/></svg>
-                        <p>Space for a real customer review, in the customer's own words.</p>
-                        <footer>Name · City</footer>
+                        <p>Platz für eine echte Bewertung, im Wortlaut der Kundin oder des Kunden.</p>
+                        <footer>Name · Ort</footer>
                     </article>
                     <article class="panel review">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6.6 4 9.3 4 13v5h6v-6H7c0-2.3 1.4-3.6 3-4l-.5-2zm10 0c-3 .6-5.5 3.3-5.5 7v5h6v-6h-3c0-2.3 1.4-3.6 3-4l-.5-2z"/></svg>
-                        <p>Space for a real customer review, in the customer's own words.</p>
-                        <footer>Name · City</footer>
+                        <p>Platz für eine echte Bewertung, im Wortlaut der Kundin oder des Kunden.</p>
+                        <footer>Name · Ort</footer>
                     </article>
                     <article class="panel review">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6.6 4 9.3 4 13v5h6v-6H7c0-2.3 1.4-3.6 3-4l-.5-2zm10 0c-3 .6-5.5 3.3-5.5 7v5h6v-6h-3c0-2.3 1.4-3.6 3-4l-.5-2z"/></svg>
-                        <p>Space for a real customer review, in the customer's own words.</p>
-                        <footer>Name · City</footer>
+                        <p>Platz für eine echte Bewertung, im Wortlaut der Kundin oder des Kunden.</p>
+                        <footer>Name · Ort</footer>
                     </article>
             </div>
             <p class="note">Platzhalter: nur echte Bewertungen mit Erlaubnis der Kunden (UWG). Keine erfundenen Stimmen.</p>
@@ -1184,24 +1181,24 @@
     <section class="section" id="contact">
         <div class="section-inner">
             <div class="section-head">
-                <h2 class="section-title">Say hello</h2>
-                <p class="section-lead">Questions about a flavor, a shop near you or a larger order? Write to us.</p>
+                <h2 class="section-title">Kontakt</h2>
+                <p class="section-lead">Fragen zu einer Sorte, zu einem Laden in Ihrer Nähe oder zu einer größeren Bestellung? Schreiben Sie uns.</p>
             </div>
             <div class="split">
                 <div class="panel">
                     <ul class="contact-list">
-                        <li><span>EMAIL</span><a href="mailto:hello@example.com">hello@example.com</a></li>
-                        <li><span>PHONE</span><p>+49 000 0000000</p></li>
-                        <li><span>ADDRESS</span><p>Musterstraße 1, 12345 Musterstadt</p></li>
+                        <li><span>E-Mail</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+                        <li><span>Telefon</span><p>+49 000 0000000</p></li>
+                        <li><span>Adresse</span><p>Musterstraße 1, 12345 Musterstadt</p></li>
                     </ul>
-                    <a class="primary-btn" href="mailto:hello@example.com">Write an email <span class="plus-icon">+</span></a>
+                    <a class="primary-btn" href="mailto:hello@example.com">E-Mail schreiben <span class="plus-icon">+</span></a>
                 </div>
                 <div class="panel">
-                    <h3>Where to buy</h3>
+                    <h3>Hier gibt es Soda</h3>
                     <ul class="stockists">
-                        <li><span>Shop name</span><span>City</span></li>
-                        <li><span>Shop name</span><span>City</span></li>
-                        <li><span>Online shop</span><span>Website</span></li>
+                        <li><span>Name des Ladens</span><span>Ort</span></li>
+                        <li><span>Name des Ladens</span><span>Ort</span></li>
+                        <li><span>Onlineshop</span><span>Website</span></li>
                     </ul>
                 </div>
             </div>
@@ -1220,15 +1217,15 @@
             </svg>
                     <span>Soda</span>
                 </div>
-                <p>Pure zero refreshment.</p>
+                <p>Erfrischung ohne Zucker.</p>
             </div>
-            <nav class="footer-nav" aria-label="Footer">
-                <a href="#shop">Flavors</a>
-                <a href="#ingredients">Ingredients</a>
-                <a href="#taste">Taste</a>
-                <a href="#eco">Eco</a>
-                <a href="#reviews">Reviews</a>
-                <a href="#contact">Contact</a>
+            <nav class="footer-nav" aria-label="Fußzeile">
+                <a href="#shop">Sorten</a>
+                <a href="#ingredients">Zutaten</a>
+                <a href="#taste">Geschmack</a>
+                <a href="#eco">Umwelt</a>
+                <a href="#reviews">Bewertungen</a>
+                <a href="#contact">Kontakt</a>
             </nav>
             <div class="footer-legal">
                 <span>© 2026 Soda</span>
@@ -1243,10 +1240,10 @@
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="80" xChannelSelector="R" yChannelSelector="G" />
         </filter>
     </svg>
-    <div style="display: none;">
-        <!-- Preload berry models to avoid lag during switch -->
-        <model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb"></model-viewer>
-        <model-viewer src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb"></model-viewer>
+    <div class="model-preload" aria-hidden="true">
+        <!-- Preload berry models to avoid lag during switch: tiny but on screen, so they load and get drawn once -->
+        <model-viewer loading="eager" environment-image="neutral" interaction-prompt="none" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb"></model-viewer>
+        <model-viewer loading="eager" environment-image="neutral" interaction-prompt="none" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb"></model-viewer>
     </div>
 
     <script>
@@ -1332,18 +1329,8 @@
             const berries = document.querySelectorAll('.berry');
             const heroCenter = document.querySelector('.hero-center');
 
-            // 1. Background Animation
-            const targetColors = flavor === 'blue' ?
-                { inner: '#0b4f8a', mid: '#04294e', outer: '#010c14' } :
-                { inner: '#0b8a78', mid: '#044e3b', outer: '#011411' };
-
-            gsap.to(body, {
-                '--bg-inner': targetColors.inner,
-                '--bg-mid': targetColors.mid,
-                '--bg-outer': targetColors.outer,
-                duration: 1.5,
-                ease: 'power2.inOut'
-            });
+            // 1. Background Animation: the blue layer fades in or out (opacity only, see body::after)
+            body.classList.toggle('bg-blue', flavor === 'blue');
 
             // 2. Can Spin Animation (Simple 360 spin + blur with back settle)
             const spinObj = { val: 0, blur: 0 };
@@ -1397,17 +1384,24 @@
 
             // 3. Berries "Hide & Reveal" with Dynamic Positioning
             let completedBerries = 0;
-            berries.forEach((berry, i) => {
-                const bW = berry.offsetWidth / 2;
-                const bH = berry.offsetHeight / 2;
-                const canBox = heroCenter.getBoundingClientRect();
+            // Read all sizes in one go before anything moves (no layout work between frames)
+            const canBox = heroCenter.getBoundingClientRect();
+            const targets = [...berries].map(berry => {
                 const layerBox = berry.offsetParent.getBoundingClientRect();
-                const centerX = (canBox.left + canBox.width / 2 - layerBox.left - berry.offsetLeft - bW);
-                const centerY = (canBox.top + canBox.height / 2 - layerBox.top - berry.offsetTop - bH);
+                return {
+                    x: canBox.left + canBox.width / 2 - layerBox.left - berry.offsetLeft - berry.offsetWidth / 2,
+                    y: canBox.top + canBox.height / 2 - layerBox.top - berry.offsetTop - berry.offsetHeight / 2
+                };
+            });
+            berries.forEach((berry, i) => {
+                const centerX = targets[i].x;
+                const centerY = targets[i].y;
 
-                const startAngle = parseFloat(berry.dataset.angle) || 0;
-                const currentBaseX = parseFloat(berry.dataset.baseX) || 0;
-                const currentBaseY = parseFloat(berry.dataset.baseY) || 0;
+                // Start exactly where the berry is drawn right now (float and push included), so nothing jumps
+                const cur = berry._cur || { x: parseFloat(berry.dataset.baseX) || 0, y: parseFloat(berry.dataset.baseY) || 0, a: parseFloat(berry.dataset.angle) || 0 };
+                const startAngle = cur.a;
+                const currentBaseX = cur.x;
+                const currentBaseY = cur.y;
 
                 // New random target position - Increased range for visibility
                 const spread = window.innerWidth <= 900 ? 110 : 200;
@@ -1431,7 +1425,10 @@
                     duration: 0.5,
                     ease: "power2.in",
                     onComplete: () => {
-                        berry.src = flavor === 'blue' ? 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb' : 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb';
+                        // Swap the models one after another while they are hidden, not all in the same frame
+                        setTimeout(() => {
+                            berry.src = flavor === 'blue' ? 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb' : 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb';
+                        }, i * 25);
                         heroCenter.style.zIndex = 50;
                     }
                 })
@@ -1455,6 +1452,7 @@
                         berry.dataset.baseY = nextBaseY;
                         berry.dataset.rx = 0;
                         berry.dataset.ry = 0;
+                        berry.dataset.fw = 0; // float eases back in from here, no jump
 
                         completedBerries++;
                         if (completedBerries === berries.length) {
@@ -1524,84 +1522,105 @@
         }, { rootMargin: '-45% 0px -50% 0px' });
         ['home', 'ingredients', 'taste', 'eco', 'reviews'].forEach(id => spy.observe(document.getElementById(id)));
 
-        function animate() {
-            const time = Date.now() * 0.001;
+        // Only animate the hero while it is on screen (saves battery and keeps scrolling smooth)
+        let heroVisible = true;
+        new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; })
+            .observe(document.querySelector('.hero'));
+
+        const allLeaves = document.querySelectorAll('.leaf');
+        const floatDur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10];
+        let lastFrame = performance.now();
+
+        function animate(now) {
+            requestAnimationFrame(animate);
+            // Time-based smoothing: same speed at 60 Hz, 120 Hz or after a slow frame
+            const dt = Math.min((now - lastFrame) / 1000, 0.05);
+            lastFrame = now;
+            if (!heroVisible) return;
+            const f = dt * 60;
+            const k05 = 1 - Math.pow(0.95, f);
+            const k10 = 1 - Math.pow(0.9, f);
+            // Reduced motion: no floating or spinning by itself, only what the visitor does
+            const time = reduceMotion ? 0 : now * 0.001;
+
             if (isTouch && !reduceMotion) {
                 mouse.x = Math.sin(time * 0.6) * 0.35;
                 mouse.y = Math.cos(time * 0.45) * 0.25;
             }
-            // Target camera position based on mouse
             // Smoothly interpolate current mouse to target mouse
-            currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-            currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
+            currentMouse.x += (mouse.x - currentMouse.x) * k05;
+            currentMouse.y += (mouse.y - currentMouse.y) * k05;
+
+            // Read berry positions first (all reads before any writes: no forced layout in the loop)
+            const pointerActive = mouse.px > -1000;
+            const centers = (!isSwitching && pointerActive) ? [...allBerries].map(b => {
+                const r = b.getBoundingClientRect();
+                return [r.left + r.width / 2, r.top + r.height / 2];
+            }) : null;
 
             // Tilt the product can + add switch spin
             modelViewer.cameraOrbit = `${(currentMouse.x * 40) + switchSpin}deg ${90 + (currentMouse.y * 20)}deg 380%`;
 
-            // Update parallax containers - Always
-            berriesFG.style.transform = `translate(${currentMouse.x * 60}px, ${currentMouse.y * 60}px)`;
-            berriesBG.style.transform = `translate(${currentMouse.x * -30}px, ${currentMouse.y * -30}px)`;
-            leavesBG.style.transform = `translate(${currentMouse.x * -15}px, ${currentMouse.y * -15}px)`;
+            // Parallax layers
+            berriesFG.style.transform = `translate3d(${currentMouse.x * 60}px, ${currentMouse.y * 60}px, 0)`;
+            berriesBG.style.transform = `translate3d(${currentMouse.x * -30}px, ${currentMouse.y * -30}px, 0)`;
+            leavesBG.style.transform = `translate3d(${currentMouse.x * -15}px, ${currentMouse.y * -15}px, 0)`;
 
-            // Update each berry with its own smoothing and float - ONLY IF NOT SWITCHING
+            // Each berry: push away from the pointer, slow spin and float (not while switching)
             if (!isSwitching) {
                 allBerries.forEach((berry, i) => {
-                    const berryRect = berry.getBoundingClientRect();
-                    const berryX = berryRect.left + berryRect.width / 2;
-                    const berryY = berryRect.top + berryRect.height / 2;
-
-                    const diffX = mouse.px - berryX;
-                    const diffY = mouse.py - berryY;
-                    const distance = Math.sqrt(diffX * diffX + diffY * diffY);
-
                     let targetRx = 0, targetRy = 0, speedMult = 1;
-
-                    if (distance < 400) {
-                        const force = (400 - distance) / 400;
-                        targetRx = (diffX / distance) * force * -80;
-                        targetRy = (diffY / distance) * force * -80;
-                        speedMult = 1 + force * 5;
+                    if (centers) {
+                        const diffX = mouse.px - centers[i][0];
+                        const diffY = mouse.py - centers[i][1];
+                        const distance = Math.sqrt(diffX * diffX + diffY * diffY);
+                        if (distance < 400 && distance > 0) {
+                            const force = (400 - distance) / 400;
+                            targetRx = (diffX / distance) * force * -80;
+                            targetRy = (diffY / distance) * force * -80;
+                            speedMult = 1 + force * 5;
+                        }
                     }
 
-                    // Lerp repulsion values
                     let rx = parseFloat(berry.dataset.rx) || 0;
                     let ry = parseFloat(berry.dataset.ry) || 0;
                     let angle = parseFloat(berry.dataset.angle) || 0;
-                    let baseX = parseFloat(berry.dataset.baseX) || 0;
-                    let baseY = parseFloat(berry.dataset.baseY) || 0;
+                    const baseX = parseFloat(berry.dataset.baseX) || 0;
+                    const baseY = parseFloat(berry.dataset.baseY) || 0;
+                    let fw = berry.dataset.fw === undefined ? 1 : parseFloat(berry.dataset.fw);
 
-                    rx += (targetRx - rx) * 0.1;
-                    ry += (targetRy - ry) * 0.1;
-                    angle += 0.2 * speedMult;
+                    rx += (targetRx - rx) * k10;
+                    ry += (targetRy - ry) * k10;
+                    if (!reduceMotion) angle += 0.2 * speedMult * f;
+                    fw += (1 - fw) * k05;
 
                     berry.dataset.rx = rx;
                     berry.dataset.ry = ry;
                     berry.dataset.angle = angle;
+                    berry.dataset.fw = fw;
 
-                    // Floating effect
-                    const dur = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10][i % 9];
+                    const dur = floatDur[i % 9];
                     const phase = (time + i * 0.7) * (Math.PI * 2 / dur);
-                    const floatY = Math.sin(phase) * 15;
-                    const floatAngle = Math.cos(phase) * 6;
-
-                    berry.style.transform = `translate(calc(${rx + baseX}px), calc(${ry + baseY}px + ${floatY}px)) rotate(calc(${angle}deg + ${floatAngle}deg))`;
+                    const x = rx + baseX;
+                    const y = ry + baseY + Math.sin(phase) * 15 * fw;
+                    const a = angle + Math.cos(phase) * 6 * fw;
+                    berry._cur = { x, y, a };
+                    berry.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${a}deg)`;
                 });
             }
 
-            // Update leaves with float - ALWAYS
-            document.querySelectorAll('.leaf').forEach((leaf, i) => {
+            // Leaves float gently
+            allLeaves.forEach((leaf, i) => {
                 const dur = 10 + i * 2;
                 const phase = (time + i * 1.2) * (Math.PI * 2 / dur);
                 const floatY = Math.sin(phase) * 20;
                 const floatX = Math.cos(phase * 0.5) * 15;
                 const floatAngle = Math.sin(phase * 0.3) * 15;
-                leaf.style.transform = `translate(${floatX}px, ${floatY}px) rotate(${floatAngle}deg)`;
+                leaf.style.transform = `translate3d(${floatX}px, ${floatY}px, 0) rotate(${floatAngle}deg)`;
             });
-
-            requestAnimationFrame(animate);
         }
 
-        animate();
+        requestAnimationFrame(animate);
 
         // Bubbles Generator using bubble.png
         const bubblesContainer = document.getElementById('bubbles-container');
