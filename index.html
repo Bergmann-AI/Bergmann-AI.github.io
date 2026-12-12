@@ -311,19 +311,21 @@ main > section#buero { height: auto !important; }
 .viewport { position: relative; height: 100%; overflow: hidden; border-radius: 2px 2px 0 0; }
 .phone { position: absolute; right: 5%; bottom: 8%; width: 23%; aspect-ratio: 9 / 19; border-radius: 14px; padding: 8px; background: var(--p-bg); border: 1px solid var(--hair-strong); }
 .phone .viewport { border-radius: 8px; }
-/* the real templates (vorlagen/) run live in the screens; until one has loaded, its still image stands there */
+/* each template runs as a short video, top to bottom of the page (owner, 12.12.2026: "wie ein Video, kein Scroll-Effekt");
+   until it plays, its first frame stands there as a still image */
 .tpl { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease-out), visibility 0s linear 500ms; }
 .tpl.is-on { opacity: 1; visibility: visible; transition: opacity 500ms var(--ease-out); }
-.tpl__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.tpl__site { position: absolute; left: 0; top: 0; border: 0; background: #000; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity 600ms var(--ease-out); }
-.tpl.is-loaded .tpl__site { opacity: 1; }
-.tpl:not(.is-on) .tpl__site, .stage-dev.is-away .tpl__site { display: none; }
+.tpl__poster, .tpl__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.tpl__film { pointer-events: none; opacity: 0; transition: opacity 400ms var(--ease-out); }
+.tpl.is-playing .tpl__film { opacity: 1; }
 .phone .viewport { background: #000; }
 .ws-dots { position: absolute; left: 6%; bottom: 6%; display: flex; gap: 28px; z-index: 3; }
 .ws-dots button { height: 44px; padding: 0; border: 0; background: none; color: var(--p-muted); font: 400 15px var(--font-text); cursor: pointer; transition: background 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out); }
 .ws-dots button[aria-pressed="true"] { color: var(--p-ink); background: var(--blau) 0 calc(50% + 15px) / 100% 1px no-repeat; }
 @media (hover: hover) and (pointer: fine) { .ws-dots button:hover:not([aria-pressed="true"]) { color: var(--p-ink); } }
 .ws-dots button:active { transform: scale(.97); }
+.ws-dots .ws-pause { margin-left: 4px; font-size: 13px; }
+.ws-dots .ws-pause[aria-pressed="true"] { background: none; color: var(--p-muted); }
 
 /* ---------- reveal and station lighting ---------- */
 /* reveal on scroll, once, in reading order (script: "reveal on scroll"). Text and list items rise out of a soft
@@ -646,12 +648,15 @@ html[data-weg="chatbot"] .faq__item[data-faq="chatbot"] { order: -1; }
           </ul>
           <a data-anfrage="Website für lokale Betriebe" class="btn btn--secondary" data-reveal href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Website anfragen</a>
         </div>
-        <div class="span-7 stage-dev" role="img" aria-label="Zwei Website-Vorlagen von Bergmann AI auf Laptop und Handy: eine Seite für einen Privatjet-Anbieter und eine für ein Parfumhaus">
-          <div class="laptop" aria-hidden="true" inert data-reveal="media"><div class="laptop__screen"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/" data-w="1440"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-laptop-600.webp" srcset="assets/img/vorlagen/parfum-laptop-600.webp 600w, assets/img/vorlagen/parfum-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="1440"></iframe></div></div></div><div class="laptop__base"></div></div>
-          <div class="phone" aria-hidden="true" inert data-reveal="media"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/luxus-scroll/?handy=1" data-w="390"></iframe></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/parfum-handy-390.webp" alt="" width="390" height="823" loading="lazy" decoding="async"><iframe class="tpl__site" title="" tabindex="-1" scrolling="no" data-src="vorlagen/parfum/" data-w="390"></iframe></div></div></div>
+        <div class="span-7 stage-dev">
+          <p class="sr-only">Drei Website-Vorlagen von Bergmann AI auf Laptop und Handy, jeweils als kurzes Video von oben bis unten: eine Seite für einen Privatjet-Anbieter, eine für eine Getränkemarke und eine für einen Solarbetrieb.</p>
+          <div class="laptop" aria-hidden="true" inert data-reveal="media"><div class="laptop__screen"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="tpl__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-laptop.mp4"></video></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/getraenk-laptop-600.webp" srcset="assets/img/vorlagen/getraenk-laptop-600.webp 600w, assets/img/vorlagen/getraenk-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="tpl__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/getraenk-laptop.mp4"></video></div><div class="tpl" data-tpl="2"><img class="tpl__poster" src="assets/img/vorlagen/solar-laptop-600.webp" srcset="assets/img/vorlagen/solar-laptop-600.webp 600w, assets/img/vorlagen/solar-laptop-1200.webp 1200w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 70vw, 560px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="tpl__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-laptop.mp4"></video></div></div></div><div class="laptop__base"></div></div>
+          <div class="phone" aria-hidden="true" inert data-reveal="media"><div class="viewport"><div class="tpl is-on" data-tpl="0"><img class="tpl__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="tpl__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-handy.mp4"></video></div><div class="tpl" data-tpl="1"><img class="tpl__poster" src="assets/img/vorlagen/getraenk-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="tpl__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/getraenk-handy.mp4"></video></div><div class="tpl" data-tpl="2"><img class="tpl__poster" src="assets/img/vorlagen/solar-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="tpl__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-handy.mp4"></video></div></div></div>
           <div class="ws-dots" data-reveal role="group" aria-label="Vorlage wählen">
             <button type="button" aria-pressed="true" data-ws="0">Privatjet</button>
-            <button type="button" aria-pressed="false" data-ws="1">Parfum</button>
+            <button type="button" aria-pressed="false" data-ws="1">Getränk</button>
+            <button type="button" aria-pressed="false" data-ws="2">Solar</button>
+            <button type="button" class="ws-pause" aria-pressed="false" hidden>Anhalten</button>
           </div>
         </div>
       </div>
@@ -667,7 +672,7 @@ html[data-weg="chatbot"] .faq__item[data-faq="chatbot"] { order: -1; }
       <svg class="crown-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".5" stop-color="#d9b25e"/><stop offset="1" stop-color="#a77b34"/></linearGradient></defs></svg>
       <ul class="offers" data-reveal-group>
         <li class="offer offer--feature offer--premium" data-nur-weg="standard website chatbot preise umsehen"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Premium-Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.499 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Premium-Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website%20mit%20Chatbot">Angebot anfragen</a></li>
-        <li class="offer offer--premium" data-nur-weg="standard website preise umsehen"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website</h3><p>Mit Bewegung beim Scrollen und 3D-Szenen, wie die Vorlagen Privatjet und Parfum.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.199 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="Premium-Website" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website">Angebot anfragen</a></li>
+        <li class="offer offer--premium" data-nur-weg="standard website preise umsehen"><svg class="crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></svg><h3>Premium-Website</h3><p>Mit Bewegung beim Scrollen und 3D-Szenen, wie die Vorlagen Privatjet und Getränk.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">6.199 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">24,99 €</span></div><a data-anfrage="Premium-Website" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Premium-Website">Angebot anfragen</a></li>
         <li class="offer" data-nur-weg="standard buero n8n preise umsehen"><span class="dot" aria-hidden="true"></span><h3>n8n-Workflow</h3><p>Ein Ablauf, der Ihnen jede Woche Arbeit abnimmt.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 249,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">19,99 €</span></div><a data-anfrage="n8n-Workflow" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20n8n-Workflow">Angebot anfragen</a></li>
         <li class="offer" data-nur-weg="standard chatbot preise umsehen" data-offer="chatbot"><span class="dot" aria-hidden="true"></span><h3>KI-Chatbot</h3><p>Beantwortet Fragen und nimmt Anfragen auf, rund um die Uhr.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">ab 389,99 €</span></div><div class="pr-month"><span class="price-label">pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="KI-Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20KI-Chatbot">Angebot anfragen</a></li>
         <li class="offer offer--feature" data-nur-weg="standard website chatbot preise umsehen"><span class="dot" aria-hidden="true"></span><h3>Website mit Chatbot <span class="badge-line">Paket</span></h3><p>Website und Chatbot zusammen, günstiger als beides einzeln.</p><div class="pr-setup"><span class="price-label">Einrichtung</span><span class="price-amount">3.899 €</span></div><div class="pr-month"><span class="price-label">Pflege pro Monat</span><span class="price-amount">39,99 €</span></div><a data-anfrage="Website mit Chatbot" class="offer__btn btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Angebot%20anfragen:%20Website%20mit%20Chatbot">Angebot anfragen</a></li>
@@ -818,51 +823,46 @@ html[data-weg="chatbot"] .faq__item[data-faq="chatbot"] { order: -1; }
 
 
 
-  /* website showcase: the real templates run in laptop and phone, scaled from their own width
-     (laptop 1440 px, phone 390 px). They load only after the page has loaded and once the stage comes
-     near, the shown template only; out of sight their frames rest (display: none) */
+  /* website showcase: each template plays as a short video in laptop and phone, from the top of the page to the bottom.
+     A name starts its video from the beginning. Videos load only after the page has loaded and once the stage comes near,
+     the shown template only, and rest out of sight. Reduced motion: still image until a name is chosen. */
   var stage = document.querySelector('.stage-dev');
   if (stage) {
-    var wsBtns = stage.querySelectorAll('[data-ws]'), wsI = 0, wsNear = false, wsReady = false;
-    var wsFrames = stage.querySelectorAll('.tpl__site');
-    var wsFit = function () {
-      wsFrames.forEach(function (f) {
-        var vp = f.parentNode, w = vp.clientWidth, h = vp.clientHeight, bw = +f.dataset.w;
-        if (!w || !h) return;
-        var k = w / bw;
-        f.style.width = bw + 'px'; f.style.height = Math.round(h / k) + 'px'; f.style.transform = 'scale(' + k.toFixed(5) + ')';
+    var wsBtns = stage.querySelectorAll('[data-ws]'), wsPause = stage.querySelector('.ws-pause');
+    var wsI = 0, wsNear = false, wsReady = false, wsHalt = reduce;
+    var wsFilms = function (i) { return stage.querySelectorAll('.tpl[data-tpl="' + i + '"] .tpl__film'); };
+    var wsPlay = function (fromStart) {
+      if (!wsReady || !wsNear || wsHalt) return;
+      wsFilms(wsI).forEach(function (v) {
+        if (!v.getAttribute('src')) {
+          v.addEventListener('playing', function () { v.parentNode.classList.add('is-playing'); });
+          v.src = v.dataset.src;
+        }
+        if (fromStart) { try { v.currentTime = 0; } catch (e) {} }
+        var r = v.play(); if (r && r.catch) r.catch(function () {});
       });
     };
-    var wsLoad = function () {
-      if (!wsReady || !wsNear) return;
-      stage.querySelectorAll('.tpl[data-tpl="' + wsI + '"] .tpl__site').forEach(function (f) {
-        if (f.getAttribute('src')) return;
-        f.addEventListener('load', function () {
-          var t = f.parentNode, win = f.contentWindow;
-          /* shown once the template has drawn its first picture, so it matches the still image */
-          try { win.requestAnimationFrame(function () { win.requestAnimationFrame(function () { t.classList.add('is-loaded'); }); }); }
-          catch (e) { t.classList.add('is-loaded'); }
-        }, { once: true });
-        f.src = f.dataset.src;
-      });
-    };
+    var wsStop = function () { stage.querySelectorAll('.tpl__film').forEach(function (v) { v.pause(); }); };
+    var wsMark = function () { if (wsPause) { wsPause.setAttribute('aria-pressed', wsHalt); wsPause.textContent = wsHalt ? 'Abspielen' : 'Anhalten'; } };
     var wsShow = function (i) {
-      wsI = i;
+      wsI = i; wsHalt = false; wsMark();
+      wsStop();
       stage.querySelectorAll('.tpl').forEach(function (t) { t.classList.toggle('is-on', +t.dataset.tpl === i); });
       wsBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', i === j); });
-      wsLoad();
+      wsPlay(true);
     };
     wsBtns.forEach(function (b) { b.addEventListener('click', function () { wsShow(+b.dataset.ws); }); });
-    wsFit();
-    if (typeof ResizeObserver === 'function') new ResizeObserver(wsFit).observe(stage); else window.addEventListener('resize', wsFit);
+    if (wsPause) {
+      wsPause.hidden = false; wsMark();
+      wsPause.addEventListener('click', function () { wsHalt = !wsHalt; wsMark(); if (wsHalt) wsStop(); else wsPlay(false); });
+    }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         wsNear = es[es.length - 1].isIntersecting;
-        stage.classList.toggle('is-away', !wsNear);
-        wsLoad();
-      }, { rootMargin: '400px 0px' }).observe(stage);
+        if (wsNear) wsPlay(false); else wsStop();
+      }, { rootMargin: '200px 0px' }).observe(stage);
     } else wsNear = true;
-    var wsGo = function () { wsReady = true; wsLoad(); };
+    var wsGo = function () { wsReady = true; wsPlay(false); };
     if (document.readyState === 'complete') wsGo(); else window.addEventListener('load', wsGo);
   }
 
