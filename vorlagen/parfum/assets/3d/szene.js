@@ -21,12 +21,27 @@ const sm = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (
 const lin = (a, b, x) => clamp01((x - a) / (b - a));
 const mix = (a, b, t) => a + (b - a) * t;
 const easeOut = t => 1 - Math.pow(1 - clamp01(t), 3);
-// Wert aus Stützstellen [[S, Wert], …], weich übergeblendet
-const track = (keys, s) => {
-  let i = 0;
-  while (i < keys.length - 2 && s > keys[i + 1][0]) i++;
-  return mix(keys[i][1], keys[i + 1][1], sm(keys[i][0], keys[i + 1][0], s));
-};
+/* Weiche Kurve durch Stützstellen [[S, Wert], …] ohne Stop-and-go: Die Bewegung läuft durch die Zwischenpunkte
+   durch (monotone kubische Kurve nach Fritsch-Carlson), schießt nie über und hält, wo zwei Werte gleich sind.
+   Am Anfang und Ende läuft sie weich an und aus. col wählt die Spalte (für L.path mit mehreren Werten). */
+function curve(keys, col = 1) {
+  const n = keys.length, x = keys.map(k => k[0]), y = keys.map(k => k[col]);
+  const d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) continue;
+    const h0 = x[i] - x[i - 1], h1 = x[i + 1] - x[i];
+    m[i] = 3 * (h0 + h1) / ((2 * h1 + h0) / d[i - 1] + (h1 + 2 * h0) / d[i]);
+  }
+  return (s) => {
+    if (s <= x[0]) return y[0];
+    if (s >= x[n - 1]) return y[n - 1];
+    let i = 0;
+    while (i < n - 2 && s > x[i + 1]) i++;
+    const h = x[i + 1] - x[i], t = (s - x[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * y[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
 const rand = (() => { let s = 1234567; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
 
 const POOL_Y = -9;          // Höhe der Beckenoberfläche
@@ -217,6 +232,10 @@ export async function start({ canvas, stage, reduced = false }) {
       [2.5, 0.52, -0.03, AIR_CAM, 1, -0.06], [3.1, 0.62, 0.46, AIR_CAM, 1, -0.82],
       [3.8, 0.05, 0.1, 8.6, 1.15, -0.35], [4.25, 0.24, -0.16, 8.2, 1, 0.22]
     ];
+    // weiche Kurven durch die Stützstellen (einmal je Größe gerechnet)
+    L.yawC = curve(L.yaw);
+    L.pathC = [1, 2, 3, 4, 5].map(c => curve(L.path, c));
+    L.pathEnd = L.path[L.path.length - 1][0];
     // Becken: Kamera näher, Flakon rechts der Mitte (am Handy mittig)
     const pd = 7.2;
     const phw = tanH * pd * aspect;
@@ -254,13 +273,8 @@ export async function start({ canvas, stage, reduced = false }) {
 
     // Bildschirmweg des Flakons bis kurz vor dem Eintauchen (siehe L.path): schwebt rechts im Licht,
     // steigt bei der Kollektion auf, fällt groß und gedimmt hinter den Karten herunter
-    const KN = L.path;
-    let i = 0;
-    while (i < KN.length - 2 && s > KN[i + 1][0]) i++;
-    const ka = KN[i], kb = KN[i + 1];
-    const kk = sm(ka[0], kb[0], s);
-    const nx = mix(ka[1], kb[1], kk), ny = mix(ka[2], kb[2], kk), dd = mix(ka[3], kb[3], kk), sf = mix(ka[4], kb[4], kk);
-    let rz = mix(ka[5], kb[5], kk);
+    const [nx, ny, dd, sf, rz0] = L.pathC.map(f => f(s));
+    let rz = rz0;
     const float = Math.sin(t * 0.7) * 0.05 * (1 - sm(3.3, 3.8, s));
     const airPt = tmp.set(nx * tanH * aspect * dd, ny * tanH * dd, -dd).applyMatrix4(camera.matrixWorld).clone();
     const sx = airPt.x, sy = airPt.y + float + (1 - intro) * -0.18, sz = airPt.z;
@@ -287,7 +301,7 @@ export async function start({ canvas, stage, reduced = false }) {
     bottle.position.set(pos[0], pos[1], pos[2]);
     // Drehung aus der Bildfolge (beim Scrollen, dazu ein langsames Pendeln); die Fläche selbst
     // dreht sich nur um die Hochachse zur Kamera, geneigt wird um die Blickachse
-    hero.setYaw(track(L.yaw, s) + Math.sin(t * 0.33) * mix(3.5, 1.2, sm(4.25, 4.6, s)));
+    hero.setYaw(L.yawC(s) + Math.sin(t * 0.33) * mix(3.5, 1.2, sm(4.25, 4.6, s)));
     bottle.rotation.set(0, Math.atan2(camera.position.x - pos[0], camera.position.z - pos[2]), rz);
     bottle.scale.setScalar(sc);
 
@@ -398,7 +412,7 @@ export async function start({ canvas, stage, reduced = false }) {
     if (!paused) clock += dt;
     const t = clock;
     intro = reduced ? 1 : Math.min(1, t / 2.4);
-    S = override ?? stage();
+    S = follow(override ?? stage(), dt);
     if ((reduced || paused) && Math.abs(S - lastS) < 1e-4 && !needs) return;
     lastS = S; needs = false;
     pose(S, reduced ? 8 : t);
@@ -422,6 +436,22 @@ export async function start({ canvas, stage, reduced = false }) {
     }
   }
   let override = null;
+  /* Die Szene folgt dem Scrollen gedämpft: zwei hintereinander geschaltete Glätter. So läuft jede Bewegung weich an
+     und aus (keine Zuckung bei Mausrad-Schritten oder beim Richtungswechsel) und schießt nie über das Ziel hinaus.
+     Ein Sprung (Anker-Link, Taste Ende) spielt höchstens 1,6 Stellen ab. Bei reduzierter Bewegung und mit
+     window.__szene.set() steht die Szene sofort an der Stelle. */
+  const TAU = 0.09, JUMP = 1.6;
+  let f1 = null, f2 = 0;
+  function follow(target, dt) {
+    if (f1 === null || reduced || override !== null) { f1 = f2 = target; return target; }
+    const gap = target - f2;
+    if (Math.abs(gap) > JUMP) { const sh = gap - Math.sign(gap) * JUMP; f1 += sh; f2 += sh; }
+    const k = 1 - Math.exp(-dt / TAU);
+    f1 += (target - f1) * k;
+    f2 += (f1 - f2) * k;
+    if (Math.abs(target - f2) < 1e-4 && Math.abs(target - f1) < 1e-4) f1 = f2 = target;
+    return f2;
+  }
   requestAnimationFrame(frame);
   // übrige Bilder der Drehfolge erst nach dem Laden der Seite holen
   const rest = () => setTimeout(() => hero.loadRest(renderer, () => { needs = true; }), 300);
