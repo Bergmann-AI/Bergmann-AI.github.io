@@ -17,10 +17,10 @@
   color-scheme: light;
   /* Hauptteil: Cremeweiß wie die Hauswand im Foto (OKLCH-Farbton um 80°, Leiter über die Helligkeit) */
   --nacht: #f8f3ea;        /* Grund der Seite: Cremeweiß */
-  --nacht-2: #f0e8da;      /* Karten auf dem Grund */
+  --nacht-2: #fffcf7;      /* Karten auf dem Grund: Cremeweiß ohne Gold-Stich (12.12.2026 auf Wunsch, vorher #f0e8da) */
   --nacht-3: #e6dccb;      /* Knöpfe und Flächen in Karten */
   --tief: #0b1a2b;         /* bewusst dunkel: Handy-Rahmen, schwarze Modul-Karte */
-  --linie-d: #dbcfbb;      /* Haarlinien */
+  --linie-d: #e4ddd2;      /* Haarlinien und Kartenränder, neutraler (vorher #dbcfbb) */
   --rand-d: #857a68;       /* Ränder von Bedienelementen (3,5 : 1 auf Karten) */
   --text-d: #0b1a2b;       /* Text: Nachtblau wie das Dach (15,9 : 1) */
   --hell-d: #3d4855;       /* Navigation und Unterzeile im Einstieg (8,4 : 1) */
@@ -89,6 +89,8 @@ p { margin: 0; text-wrap: pretty; }
 h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 ::selection { background: color-mix(in oklab, var(--accent) 45%, transparent); color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+/* Überschriften, auf die die Seite nach einer Auswahl den Fokus setzt (tabindex=-1): kein Rahmen, sie sind nicht bedienbar */
+[tabindex="-1"]:focus { outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip {
   position: absolute; left: 12px; top: 8px; z-index: 100; padding: 10px 16px; border-radius: 999px;
@@ -524,7 +526,7 @@ html:not(.js) .speicherbild picture:not([data-motiv="speicher-3"]) { display: no
 .anfrage__fakten { list-style: none; margin: 24px 0 0; padding: 0; }
 .anfrage__fakten li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
 .anfrage__fakten .icon { width: 22px; height: 22px; margin-top: 2px; stroke-width: 1.7; }
-.form { background: var(--surface); border-radius: var(--r-gross); padding: clamp(24px, 3.4vw, 40px); }
+.form { background: var(--nacht-2); border: 1px solid var(--linie-d); border-radius: var(--r-gross); padding: clamp(24px, 3.4vw, 40px); }
 .feld { display: grid; gap: 6px; margin-bottom: 18px; }
 .feld label, .feld legend { font-size: 14px; font-weight: 500; }
 .feld input, .feld textarea {
@@ -671,8 +673,7 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 @media (min-width: 1100px) { .wege__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .weg {
   position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden;
-  /* 12.12.2026 auf Wunsch: Cremeweiß ohne Gold-Stich (vorher --nacht-2 #f0e8da mit Rand --linie-d) */
-  border: 1px solid #e8e2d9; border-radius: var(--r-gross); background: #fffcf7; color: var(--text-d);
+  border: 1px solid var(--linie-d); border-radius: var(--r-gross); background: var(--nacht-2); color: var(--text-d);
   font: inherit; text-align: left; cursor: pointer;
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform 200ms var(--ease);
 }
