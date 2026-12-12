@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum – Soda</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@400;700&family=Galada&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #011411; color: #ffffff; font-family: 'Inter', sans-serif; min-height: 100vh; line-height: 1.6; }
+        body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at center, #0b8a78 0%, #044e3b 50%, #011411 100%); }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 5%; max-width: 900px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-family: 'Galada', cursive; font-size: 1.2rem; color: #ffffff; text-decoration: none; }
+        .back { font-family: 'Manrope', sans-serif; font-size: 0.9rem; color: #011d17; background: #fbcfe8; padding: 0.7rem 1.3rem; border-radius: 100px; text-decoration: none; }
+        main { max-width: 900px; margin: 0 auto; padding: 2rem 5% 5rem; }
+        h1 { font-family: 'Galada', cursive; font-weight: 400; font-size: clamp(3rem, 8vw, 5rem); line-height: 1; margin-bottom: 1.5rem; }
+        h2 { font-family: 'Manrope', sans-serif; font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+        p { color: rgba(255, 255, 255, 0.75); }
+        .note { color: #fbcfe8; font-size: 0.9rem; }
+        a:focus-visible { outline: 2px solid #fbcfe8; outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" /><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            <span>Soda</span>
+        </a>
+        <a class="back" href="index.html">Zur Startseite</a>
+    </header>
+    <main>
+        <h1>Impressum</h1>
+        <p class="note">Vorlage: Diese Seite mit den echten Angaben des Kunden füllen.</p>
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>Firmenname<br>Straße<br>PLZ Ort</p>
+        <h2>Kontakt</h2>
+        <p>E-Mail: hello@example.com</p>
+        <h2>Vertreten durch</h2>
+        <p>Vor- und Nachname</p>
+        <h2>Verantwortlich für den Inhalt</h2>
+        <p>Vor- und Nachname, Anschrift wie oben</p>
+    </main>
+</body>
+</html>

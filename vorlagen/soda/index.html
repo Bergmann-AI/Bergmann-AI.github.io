@@ -36,13 +36,31 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-padding-top: 6rem;
+        }
+
         body {
-            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 50%, var(--bg-outer) 100%);
+            background: var(--bg-outer);
             color: var(--text-color);
             font-family: var(--font-main);
-            overflow: hidden; /* Remove scroll */
-            height: 100vh;
+            overflow-x: hidden;
+            min-height: 100vh;
             transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* The gradient sits on a fixed layer, so every screen of the page gets the same colors */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background: radial-gradient(circle at center, var(--bg-inner) 0%, var(--bg-mid) 50%, var(--bg-outer) 100%);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
         }
 
         body.blue-theme {
@@ -90,7 +108,16 @@
             position: fixed;
             top: 0;
             width: 100%;
-            z-index: 100;
+            z-index: 200;
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
 
         .logo {
@@ -164,6 +191,7 @@
             justify-content: center;
             padding: 0 4%;
             padding-top: 5rem;
+            overflow-x: clip; /* floating fruit must not widen the page */
         }
 
         .hero-content {
@@ -495,6 +523,195 @@
             to { transform: translateX(200%) rotate(45deg); }
         }
 
+        /* ---------- Website sections ---------- */
+        .section {
+            position: relative;
+            z-index: 2;
+            padding: clamp(5rem, 9vw, 8rem) 4%;
+        }
+
+        .section-inner { max-width: 1240px; margin: 0 auto; }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem 3rem;
+            margin-bottom: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            font-size: clamp(3.2rem, 7vw, 7rem);
+            line-height: 0.85;
+        }
+
+        .section-lead {
+            color: var(--muted-color);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        /* Pink hint lines mark sample content: delete them once the real content is in */
+        .note {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #fbcfe8;
+            margin-top: 1rem;
+        }
+
+        .panel {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: clamp(1.5rem, 3vw, 2.25rem);
+        }
+
+        .panel h3 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .panel p { color: var(--muted-color); line-height: 1.6; font-size: 0.95rem; }
+
+        .grid-2, .grid-3 { display: grid; gap: 1rem; }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            gap: 1rem;
+            align-items: start;
+        }
+
+        /* Flavors */
+        .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+        .product {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 1rem;
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            padding: clamp(1.25rem, 3vw, 2rem);
+            overflow: hidden;
+        }
+
+        .product--classic { background: linear-gradient(140deg, rgba(11, 138, 120, 0.45), rgba(255, 255, 255, 0.03)); }
+        .product--blue { background: linear-gradient(140deg, rgba(11, 79, 138, 0.55), rgba(255, 255, 255, 0.03)); }
+
+        .product img {
+            width: 100%;
+            height: auto;
+            transform: rotate(-12deg);
+            filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.5));
+        }
+
+        .product-name {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            line-height: 0.9;
+        }
+
+        .product-price { font-size: 1.1rem; font-weight: 500; margin: 0.6rem 0 1rem; }
+        .product-text { color: var(--muted-color); line-height: 1.6; margin-bottom: 1.5rem; }
+
+        /* Nutrition table */
+        .facts { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .facts caption { text-align: left; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; }
+        .facts th, .facts td { padding: 0.7rem 0; border-bottom: 1px solid var(--glass-border); text-align: left; font-weight: 400; }
+        .facts td { text-align: right; color: var(--muted-color); }
+        .facts thead th { color: var(--muted-color); font-size: 0.8rem; }
+        .facts thead th:last-child { text-align: right; }
+        .facts .sub th { padding-left: 1rem; color: var(--muted-color); }
+
+        /* Reviews: dashed boxes until real reviews arrive */
+        .review { background: transparent; border-style: dashed; display: flex; flex-direction: column; gap: 1.25rem; min-height: 220px; }
+        .review svg { color: #fbcfe8; }
+        .review footer { margin-top: auto; font-size: 0.85rem; color: var(--muted-color); }
+
+        /* Contact */
+        .contact-list { list-style: none; display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+        .contact-list span { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted-color); margin-bottom: 0.25rem; }
+        .contact-list a, .contact-list p { color: var(--text-color); font-size: 1.1rem; text-decoration: none; }
+        .contact-list a:hover { text-decoration: underline; }
+        .contact-list a { display: inline-block; padding: 0.25rem 0; }
+        a.primary-btn { text-decoration: none; }
+        .stockists { list-style: none; display: grid; gap: 0.25rem; }
+        .stockists li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--glass-border); color: var(--muted-color); }
+        .stockists li span:first-child { color: var(--text-color); }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 4% 2.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .footer-brand p { color: var(--muted-color); margin-top: 0.75rem; font-size: 0.9rem; }
+        .footer-nav, .footer-legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+        .footer-nav a, .footer-legal a { color: var(--muted-color); text-decoration: none; font-family: 'Manrope', sans-serif; font-size: 0.9rem; padding: 0.5rem 0; }
+        .footer-nav a:hover, .footer-legal a:hover { color: var(--text-color); }
+        .footer-legal { width: 100%; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1.5rem; color: var(--muted-color); font-size: 0.85rem; }
+        .footer-legal div { display: flex; gap: 1.5rem; }
+
+        /* Keyboard focus */
+        a:focus-visible, button:focus-visible, .card:focus-visible {
+            outline: 2px solid #fbcfe8;
+            outline-offset: 3px;
+        }
+
+        /* Touch screens: no hover jump that sticks after a tap */
+        @media (hover: none) {
+            .card:hover img { transform: none !important; }
+            .card:hover { background: var(--glass-bg); border-color: var(--glass-border); }
+            .card.active:hover { border-color: #fbcfe8; }
+            .primary-btn:hover, .contact-btn:hover { transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-center { animation: fadeIn 0.6s ease-out forwards; transform: translateY(0); }
+            .card, .card img, .primary-btn, .contact-btn, .nav-item, .header { transition: none !important; }
+        }
+
+        @media (max-width: 1100px) {
+            .products, .split { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 700px) {
+            .section { padding-top: 4rem; padding-bottom: 4rem; }
+            .section-head { margin-bottom: 2rem; }
+            .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+            .product { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+            .section-lead { font-size: 1rem; }
+            .footer-legal { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+        }
+
+        @media (max-width: 420px) {
+            .product { grid-template-columns: minmax(0, 1fr); text-align: center; }
+            .product img { max-width: 200px; margin: 0 auto; }
+            .product .primary-btn { margin: 0 auto; }
+        }
+
         /* ---------- Responsive ---------- */
         @media (max-width: 1200px) {
             .main-product-3d { width: 100vw; height: 60vh; top: 40%; }
@@ -512,15 +729,9 @@
         .menu-btn { display: none; }
 
         @media (max-width: 900px) {
-            body {
-                height: auto;
-                min-height: 100vh;
-                overflow-x: hidden;
-                overflow-y: auto;
-            }
-
             /* Header: logo, contact, menu button; nav opens as a panel */
-            .header { padding: 1.25rem 5%; gap: 0.75rem; z-index: 200; } /* menu panel above the headline */
+            .header { padding: 1.25rem 5%; gap: 0.75rem; }
+            .header.scrolled { padding-top: 0.75rem; padding-bottom: 0.75rem; }
             .logo { margin-right: auto; }
             .contact-btn { padding: 0.8rem 1.3rem; }
 
@@ -574,8 +785,7 @@
                 display: block;
                 height: auto;
                 min-height: 100vh;
-                padding: 6.5rem 5% 3rem;
-                overflow-x: clip; /* floating fruit must not widen the page */
+                padding: 6.5rem 5% 2rem;
             }
 
             .hero-content {
@@ -604,7 +814,8 @@
                 order: 2;
                 position: relative;
                 width: 100%;
-                height: min(62vh, 520px);
+                height: min(56vh, 480px);
+                min-height: 260px;
             }
 
             .main-product-3d {
@@ -618,7 +829,7 @@
             .main-product-3d[camera-controls] { pointer-events: none; }
 
             .description {
-                order: 3;
+                order: 4;
                 position: relative;
                 z-index: 100;
                 font-size: 1rem;
@@ -626,15 +837,20 @@
             }
 
             .description br { display: none; }
-            .cta-group { order: 4; position: relative; z-index: 100; }
+            .cta-group { order: 5; position: relative; z-index: 100; }
 
             .product-carousel {
-                order: 5;
+                order: 3;
                 position: relative;
                 z-index: 100;
                 align-items: center;
-                margin-top: 4.5rem;
+                margin-top: 2.5rem;
             }
+
+            .nav-arrow { width: 44px; height: 44px; }
+
+            /* Fruit floats behind the text, never over it */
+            .berries-container { z-index: 50; }
 
             .side-title { order: 6; margin-top: 1rem; }
 
@@ -676,17 +892,18 @@
             <span>Soda</span>
         </div>
         <nav class="nav glass">
-            <a href="#" class="nav-item active">Home</a>
-            <a href="#" class="nav-item">Ingredients</a>
-            <a href="#" class="nav-item">Taste</a>
-            <a href="#" class="nav-item">Eco</a>
-            <a href="#" class="nav-item">Reviews</a>
+            <a href="#home" class="nav-item active">Home</a>
+            <a href="#ingredients" class="nav-item">Ingredients</a>
+            <a href="#taste" class="nav-item">Taste</a>
+            <a href="#eco" class="nav-item">Eco</a>
+            <a href="#reviews" class="nav-item">Reviews</a>
         </nav>
         <button class="contact-btn">Contact Us</button>
         <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </header>
 
-    <main class="hero">
+    <main>
+    <section class="hero" id="home">
         <div class="hero-content">
             <!-- Floating leaves (far background) -->
             <div class="leaves-container">
@@ -757,14 +974,14 @@
             <div class="hero-right">
                 <div class="product-carousel">
                     <div class="carousel-cards">
-                        <div class="card active" data-flavor="classic">
+                        <div class="card active" data-flavor="classic" role="button" tabindex="0" aria-label="Diet Classic, $2.99">
                             <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Diet Classic">
                             <div class="card-info">
                                 <span>Diet Classic</span>
                                 <span>$2.99</span>
                             </div>
                         </div>
-                        <div class="card" data-flavor="blue">
+                        <div class="card" data-flavor="blue" role="button" tabindex="0" aria-label="Zero Lime, $2.99">
                             <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Zero Lime" style="filter: brightness(0.7);">
                             <div class="card-info">
                                 <span>Zero Lime</span>
@@ -773,8 +990,8 @@
                         </div>
                     </div>
                     <div class="carousel-nav">
-                        <button class="nav-arrow">←</button>
-                        <button class="nav-arrow">→</button>
+                        <button class="nav-arrow" aria-label="Previous flavor">←</button>
+                        <button class="nav-arrow" aria-label="Next flavor">→</button>
                     </div>
                 </div>
                 <h2 class="side-title large-animation-1">
@@ -783,7 +1000,219 @@
                 </h2>
             </div>
         </div>
+    </section>
+
+    <!-- ===== Flavors ===== -->
+    <section class="section" id="shop">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">Two flavors.<br>Zero sugar.</h2>
+                <p class="section-lead">Pick the one you like. Tap “See it in 3D” and the can at the top of the page turns into your flavor.</p>
+            </div>
+            <div class="products">
+                <article class="product product--classic">
+                    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png" alt="Can of Diet Classic" width="1024" height="1024" loading="lazy">
+                    <div>
+                        <h3 class="product-name">Diet Classic</h3>
+                        <p class="product-price">$2.99</p>
+                        <p class="product-text">The classic taste, without the sugar.</p>
+                        <button class="primary-btn product-btn" data-flavor="classic">See it in 3D <span class="plus-icon">+</span></button>
+                    </div>
+                </article>
+                <article class="product product--blue">
+                    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png" alt="Can of Zero Lime" width="1024" height="1024" loading="lazy">
+                    <div>
+                        <h3 class="product-name">Zero Lime</h3>
+                        <p class="product-price">$2.99</p>
+                        <p class="product-text">Crisp lime taste, without the sugar.</p>
+                        <button class="primary-btn product-btn" data-flavor="blue">See it in 3D <span class="plus-icon">+</span></button>
+                    </div>
+                </article>
+            </div>
+            <p class="note">Platzhalter: Produkttexte, Füllmenge und Grundpreis pro Liter (Preisangabenverordnung) vom Kunden eintragen.</p>
+        </div>
+    </section>
+
+    <!-- ===== Ingredients ===== -->
+    <section class="section" id="ingredients">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">What's inside</h2>
+                <p class="section-lead">A short list in plain words: every ingredient, and why it is in the can.</p>
+            </div>
+            <div class="split">
+                <div class="grid-2">
+                    <article class="panel">
+                        <h3>Sparkling water</h3>
+                        <p>The base of every can, carbonated for the fizz you hear when you open it.</p>
+                    </article>
+                    <article class="panel">
+                        <h3>Flavor</h3>
+                        <p>What makes Classic taste like Classic and Lime taste like lime.</p>
+                    </article>
+                    <article class="panel">
+                        <h3>Sweetener</h3>
+                        <p>Sweet taste without sugar. Name the sweetener here, exactly as on the label.</p>
+                    </article>
+                    <article class="panel">
+                        <h3>Acidity</h3>
+                        <p>A touch of tartness that keeps every sip crisp.</p>
+                    </article>
+                </div>
+                <div class="panel">
+                    <table class="facts">
+                        <caption>Nutrition facts</caption>
+                        <thead><tr><th scope="col">Average values</th><th scope="col">per 100 ml</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Energy</th><td>– kJ / – kcal</td></tr>
+                            <tr><th scope="row">Fat</th><td>– g</td></tr>
+                            <tr class="sub"><th scope="row">of which saturates</th><td>– g</td></tr>
+                            <tr><th scope="row">Carbohydrate</th><td>– g</td></tr>
+                            <tr class="sub"><th scope="row">of which sugars</th><td>– g</td></tr>
+                            <tr><th scope="row">Protein</th><td>– g</td></tr>
+                            <tr><th scope="row">Salt</th><td>– g</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="note">Platzhalter: Zutatenliste und Nährwerte genau wie auf dem Etikett eintragen (LMIV), Allergene hervorheben.</p>
+        </div>
+    </section>
+
+    <!-- ===== Taste ===== -->
+    <section class="section" id="taste">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">How it tastes</h2>
+                <p class="section-lead">Cold, crisp and light. Three ways to get the most out of every can.</p>
+            </div>
+            <div class="grid-3">
+                <article class="panel">
+                    <h3>Serve it cold</h3>
+                    <p>Straight from the fridge, or poured over plenty of ice.</p>
+                </article>
+                <article class="panel">
+                    <h3>Pour it slowly</h3>
+                    <p>Tilt the glass while you pour, so the bubbles stay in the drink.</p>
+                </article>
+                <article class="panel">
+                    <h3>Share it</h3>
+                    <p>With lunch, on the go, or at the next barbecue with friends.</p>
+                </article>
+            </div>
+            <p class="note">Platzhalter: Geschmacksbeschreibung und Tipps des Kunden eintragen.</p>
+        </div>
+    </section>
+
+    <!-- ===== Eco ===== -->
+    <section class="section" id="eco">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">After the last sip</h2>
+                <p class="section-lead">What the can is made of, where it goes, and how the drinks get to you.</p>
+            </div>
+            <div class="grid-3">
+                <article class="panel">
+                    <h3>The can</h3>
+                    <p>What the can is made of, and how to return it.</p>
+                </article>
+                <article class="panel">
+                    <h3>The ingredients</h3>
+                    <p>Where the main ingredients come from.</p>
+                </article>
+                <article class="panel">
+                    <h3>The journey</h3>
+                    <p>How the cans travel from production to the shop.</p>
+                </article>
+            </div>
+            <p class="note">Platzhalter: nur Umweltaussagen mit Beleg (UWG, Green Claims). Ohne Beleg diesen Abschnitt weglassen.</p>
+        </div>
+    </section>
+
+    <!-- ===== Reviews ===== -->
+    <section class="section" id="reviews">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">What people say</h2>
+                <p class="section-lead">Real reviews from real customers, shown here word for word.</p>
+            </div>
+            <div class="grid-3">
+                    <article class="panel review">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6.6 4 9.3 4 13v5h6v-6H7c0-2.3 1.4-3.6 3-4l-.5-2zm10 0c-3 .6-5.5 3.3-5.5 7v5h6v-6h-3c0-2.3 1.4-3.6 3-4l-.5-2z"/></svg>
+                        <p>Space for a real customer review, in the customer's own words.</p>
+                        <footer>Name · City</footer>
+                    </article>
+                    <article class="panel review">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6.6 4 9.3 4 13v5h6v-6H7c0-2.3 1.4-3.6 3-4l-.5-2zm10 0c-3 .6-5.5 3.3-5.5 7v5h6v-6h-3c0-2.3 1.4-3.6 3-4l-.5-2z"/></svg>
+                        <p>Space for a real customer review, in the customer's own words.</p>
+                        <footer>Name · City</footer>
+                    </article>
+                    <article class="panel review">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 6.6 4 9.3 4 13v5h6v-6H7c0-2.3 1.4-3.6 3-4l-.5-2zm10 0c-3 .6-5.5 3.3-5.5 7v5h6v-6h-3c0-2.3 1.4-3.6 3-4l-.5-2z"/></svg>
+                        <p>Space for a real customer review, in the customer's own words.</p>
+                        <footer>Name · City</footer>
+                    </article>
+            </div>
+            <p class="note">Platzhalter: nur echte Bewertungen mit Erlaubnis der Kunden (UWG). Keine erfundenen Stimmen.</p>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact">
+        <div class="section-inner">
+            <div class="section-head">
+                <h2 class="section-title">Say hello</h2>
+                <p class="section-lead">Questions about a flavor, a shop near you or a larger order? Write to us.</p>
+            </div>
+            <div class="split">
+                <div class="panel">
+                    <ul class="contact-list">
+                        <li><span>EMAIL</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+                        <li><span>PHONE</span><p>+49 000 0000000</p></li>
+                        <li><span>ADDRESS</span><p>Musterstraße 1, 12345 Musterstadt</p></li>
+                    </ul>
+                    <a class="primary-btn" href="mailto:hello@example.com">Write an email <span class="plus-icon">+</span></a>
+                </div>
+                <div class="panel">
+                    <h3>Where to buy</h3>
+                    <ul class="stockists">
+                        <li><span>Shop name</span><span>City</span></li>
+                        <li><span>Shop name</span><span>City</span></li>
+                        <li><span>Online shop</span><span>Website</span></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="note">Platzhalter: echte E-Mail, Telefon, Adresse und Händler eintragen.</p>
+        </div>
+    </section>
     </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+                    <span>Soda</span>
+                </div>
+                <p>Pure zero refreshment.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Footer">
+                <a href="#shop">Flavors</a>
+                <a href="#ingredients">Ingredients</a>
+                <a href="#taste">Taste</a>
+                <a href="#eco">Eco</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="footer-legal">
+                <span>© 2026 Soda</span>
+                <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+            </div>
+        </div>
+    </footer>
 
     <svg style="position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none;">
         <filter id="frosted">
@@ -837,7 +1266,32 @@
                 const flavor = card.dataset.flavor;
                 switchFlavor(flavor);
             });
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+            });
         });
+
+        // Pick a flavor from anywhere on the page: bring the can into view first, then switch
+        function chooseFlavor(flavor) {
+            if (isSwitching) return;
+            const card = document.querySelector(`.card[data-flavor="${flavor}"]`);
+            const r = document.querySelector('.hero-center').getBoundingClientRect();
+            const visible = r.top > -r.height * 0.3 && r.bottom < window.innerHeight + r.height * 0.3;
+            if (!visible) document.querySelector('.hero-center').scrollIntoView({ block: 'center' });
+            setTimeout(() => card.click(), visible ? 0 : 600);
+        }
+
+        // Arrows: two flavors, so both arrows switch to the other one
+        document.querySelectorAll('.nav-arrow').forEach(btn => btn.addEventListener('click', () => {
+            const current = document.querySelector('.card.active').dataset.flavor;
+            chooseFlavor(current === 'blue' ? 'classic' : 'blue');
+        }));
+
+        document.querySelectorAll('.product-btn').forEach(btn => btn.addEventListener('click', () => chooseFlavor(btn.dataset.flavor)));
+
+        // Buttons in the header and hero lead to their sections
+        document.querySelector('.contact-btn').addEventListener('click', () => document.getElementById('contact').scrollIntoView());
+        document.querySelector('.cta-group .primary-btn').addEventListener('click', () => document.getElementById('shop').scrollIntoView());
 
         async function switchFlavor(flavor) {
             if (isSwitching) return;
@@ -996,6 +1450,7 @@
 
         // Touch devices: the finger pushes the berries away, the can sways by itself
         const isTouch = window.matchMedia('(hover: none)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (isTouch) {
             mouse.px = -9999; mouse.py = -9999;
             const onTouch = (e) => {
@@ -1019,9 +1474,24 @@
             menuBtn.setAttribute('aria-expanded', 'false');
         }));
 
+        // Header gets a bar once the page scrolls
+        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Highlight the menu item of the section on screen
+        const navItems = document.querySelectorAll('.nav-item');
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        ['home', 'ingredients', 'taste', 'eco', 'reviews'].forEach(id => spy.observe(document.getElementById(id)));
+
         function animate() {
             const time = Date.now() * 0.001;
-            if (isTouch) {
+            if (isTouch && !reduceMotion) {
                 mouse.x = Math.sin(time * 0.6) * 0.35;
                 mouse.y = Math.cos(time * 0.45) * 0.25;
             }
@@ -1101,7 +1571,7 @@
         // Bubbles Generator using bubble.png
         const bubblesContainer = document.getElementById('bubbles-container');
         function createBubble() {
-            if (!bubblesContainer) return;
+            if (!bubblesContainer || reduceMotion) return;
             const bubble = document.createElement('img');
             bubble.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/bubble.png';
             bubble.className = 'bubble-img';
