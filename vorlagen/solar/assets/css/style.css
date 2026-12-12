@@ -90,7 +90,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 ::selection { background: color-mix(in oklab, var(--accent) 45%, transparent); color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 /* Überschriften, auf die die Seite nach einer Auswahl den Fokus setzt (tabindex=-1): kein Rahmen, sie sind nicht bedienbar */
-[tabindex="-1"]:focus { outline: none; }
+:is(h1, h2, h3)[tabindex="-1"]:focus { outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip {
   position: absolute; left: 12px; top: 8px; z-index: 100; padding: 10px 16px; border-radius: 999px;
@@ -412,6 +412,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .produkt__bild--breit { width: min(1000px, 100%); }
 .produkt__bild--mittel { width: min(780px, 100%); }
 .produkt__bild--foto img, .split__bild--foto img, .anfrage__bild img { border-radius: var(--r-gross); }
+.produkt__bild--produkt img, .split__bild--produkt img { mix-blend-mode: multiply; }   /* Produktbilder mit weißem Grund */
 .produkt__bild--breit.produkt__bild--foto { width: min(1220px, 100%); }   /* Dachfoto: Quelle 1220 px breit, nicht größer zeigen */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .split--gedreht { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
@@ -434,7 +435,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .wahl button:hover:not([aria-checked="true"]) { background: var(--nacht-3); }
 .wahl__hinweis { margin-top: 12px; font-size: 14px; color: var(--leise-d); }
 .speicherbild { position: relative; display: grid; }
-.speicherbild picture { display: block; grid-area: 1 / 1; transition: opacity 300ms var(--ease); }
+.speicherbild picture { display: block; grid-area: 1 / 1; transition: opacity 300ms var(--ease); mix-blend-mode: multiply; }   /* weißer Bildgrund verschwindet; multiply am picture, weil opacity dort die Gruppe bildet */
 .speicherbild picture img { width: 100%; max-height: 80vh; object-fit: contain; object-position: center bottom; }
 .speicherbild picture:not(.aktiv) { opacity: 0; }
 .js .speicherbild picture:not(.aktiv) img { pointer-events: none; }
@@ -484,6 +485,7 @@ html:not(.js) .speicherbild picture:not([data-motiv="speicher-3"]) { display: no
 .paket__bild--zwei img.vorn { position: relative; margin-left: 4px; mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
 .paket__bild img.foto { border-radius: var(--r-ctl); }
+.paket__bild img.hinten, .paket__bild img:not(.foto):not(.vorn) { mix-blend-mode: multiply; }
 .paket h3 { font-size: 28px; letter-spacing: -0.02em; }
 .paket__fuer { margin-top: 6px; color: var(--leise-d); }
 .paket ul { list-style: none; margin: 24px 0 28px; padding: 0; }
@@ -680,6 +682,9 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 .weg__bild { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--nacht-3); }
 .weg__bild picture { display: contents; }
 .weg__bild img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
+/* Produktbilder (weißer Grund, 12.12.2026): ganz zeigen und per multiply in die Karte mischen, kein sichtbarer Bildrand */
+.weg__bild--produkt { background: var(--nacht-2); }
+.weg__bild--produkt img { object-fit: contain; padding: 4% 6%; mix-blend-mode: multiply; }
 .weg__koerper { display: flex; flex-direction: column; gap: 6px; padding: 20px 56px 22px 22px; }
 .weg__titel { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 .weg__titel .icon { width: 22px; height: 22px; color: var(--orange-text); stroke-width: 1.9; }
@@ -800,7 +805,7 @@ fieldset.feld.ungueltig .fehler { display: flex; }
 }
 .nach__karte input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .nach__bild { display: flex; align-items: center; justify-content: center; height: 180px; margin-bottom: 10px; overflow: hidden; }
-.nach__bild img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.nach__bild img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .nach__bild--foto img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-ctl); }
 .nach__titel { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
 .nach__text { color: var(--leise-d); font-size: 15px; }
