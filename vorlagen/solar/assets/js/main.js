@@ -31,31 +31,28 @@
     fest();
   }
 
-  // ---------------------------------------------------------------- Film am Anfang: läuft einmal ohne Ton, eigener Knopf statt Leiste
+  // ---------------------------------------------------------------- Film am Anfang: läuft dauerhaft in Schleife, Knopf nur für den Ton
+  // (Browser lassen Ton erst nach einem Klick zu, darum startet der Film stumm)
   var film = document.querySelector('.film__video');
-  var filmKnopf = document.querySelector('.film__knopf');
-  if (film && filmKnopf) {
-    film.removeAttribute('controls');
+  var tonKnopf = document.querySelector('.film__knopf');
+  if (film && tonKnopf) {
     film.muted = true;
-    filmKnopf.hidden = false;
-    var filmZeig = function () {
-      var z = film.ended ? 'nochmal' : (film.paused ? 'abspielen' : 'pause');
-      var text = { nochmal: 'Film noch einmal abspielen', abspielen: 'Film abspielen', pause: 'Film anhalten' }[z];
-      filmKnopf.dataset.zustand = z;
-      filmKnopf.querySelector('use').setAttribute('href', '#i-' + z);
-      filmKnopf.querySelector('.sr').textContent = text;
+    tonKnopf.hidden = false;
+    var tonZeig = function () {
+      tonKnopf.setAttribute('aria-pressed', String(!film.muted));
+      tonKnopf.querySelector('use').setAttribute('href', film.muted ? '#i-ton-aus' : '#i-ton-an');
     };
-    ['play', 'pause', 'ended'].forEach(function (e) { film.addEventListener(e, filmZeig); });
-    filmKnopf.addEventListener('click', function () {
-      if (film.ended) film.currentTime = 0;
-      if (film.paused) { var p = film.play(); if (p && p.catch) p.catch(filmZeig); } else film.pause();
+    tonKnopf.addEventListener('click', function () {
+      film.muted = !film.muted;
+      if (film.paused) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+      tonZeig();
     });
     // Der Film steht nur vor der Auswahl (html.adaptiv-tor). Danach ist er ausgeblendet und hält an.
     var amTor = function () { return document.documentElement.classList.contains('adaptiv-tor'); };
-    if (!reduziert && amTor()) { var start = film.play(); if (start && start.catch) start.catch(filmZeig); }
+    if (!reduziert && amTor()) { var start = film.play(); if (start && start.catch) start.catch(function () {}); }
     new MutationObserver(function () { if (!amTor() && !film.paused) film.pause(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    filmZeig();
+    tonZeig();
   }
 
   // ---------------------------------------------------------------- Highlights: Pfeilknöpfe und Pfeiltasten
