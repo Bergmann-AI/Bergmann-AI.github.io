@@ -125,14 +125,11 @@ export function start({ canvas, stage, reduced = false }) {
   function draw(s) {
     const sec = filmAt(s);
     const f = Math.min(N - 1, Math.max(0, sec * FPS));
-    const i = Math.floor(f), frac = f - i;
+    const i = Math.round(f);
     const a = nearest(i);
     if (!a) return false;
     place(a, s, sec);
-    cover(a, 1);
-    // zwischen zwei Bildern weich überblenden: der Film läuft so auch beim langsamen Scrollen ruhig
-    const b = frac > 0.02 && i + 1 < N ? frames[i + 1] : null;
-    if (b && a === frames[i]) cover(b, frac);
+    cover(a, 1);                       // kein Überblenden: bei schneller Bewegung gäbe das Doppelbilder
     if (narrow) edges();
     else {
       // Computer: links, wo der Text steht, leicht abdunkeln (helles Gold im Becken hinter der Schrift)

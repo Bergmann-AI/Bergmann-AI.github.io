@@ -89,10 +89,10 @@ function motionSwitch(szene) {
   });
 }
 
-/* ---------- Film (Standard) oder 3D-Szene (mit ?3d) ---------- */
+/* ---------- 3D-Szene (Standard) oder zum Vergleich der Film (mit ?film) ---------- */
 if (!doc.classList.contains('no-3d')) {
   const canvas = document.querySelector('.scene');
-  const mode3d = doc.classList.contains('mode-3d');
+  const mode3d = !doc.classList.contains('mode-film');
   import(mode3d ? '../3d/szene.js' : './film.js')
     .then((m) => m.start({ canvas, stage, reduced }))
     // Der Film bewegt sich nur beim Scrollen und braucht keinen Schalter; die 3D-Szene bewegt sich ständig

@@ -12,18 +12,17 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="preload" href="assets/film/quer/f000.webp" as="image">
   <script>
-    /* Vor dem ersten Zeichnen: JS-, Bewegungs- und Szenen-Status setzen, damit nichts springt.
-       Hinter der Seite läuft der Film (assets/js/film.js, ohne WebGL). Mit ?3d die frühere 3D-Szene (braucht WebGL2),
-       mit ?no3d nur das Standbild. */
+    /* Vor dem ersten Zeichnen: JS-, Bewegungs- und 3D-Status setzen, damit nichts springt.
+       Hinter der Seite läuft die 3D-Szene (braucht WebGL2). Mit ?film zum Vergleich der Film aus Google Veo
+       (assets/js/film.js, ohne WebGL), mit ?no3d nur das Standbild. */
     (function () {
       var d = document.documentElement, q = location.search;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
       var ok = true;
-      if (/[?&]3d\b/.test(q)) {
-        d.classList.add('mode-3d');
+      if (/[?&]film\b/.test(q)) d.classList.add('mode-film');
+      else {
         try {
           var c = document.createElement('canvas');
           ok = !!(window.WebGL2RenderingContext && c.getContext('webgl2'));
@@ -38,7 +37,7 @@
   VORLAGE "Parfum" – Nachbau einer Parfum-Seite aus einem Referenzvideo, auf Deutsch, mit dem Logo von Bergmann AI.
   Für einen Kunden: "Bergmann AI" ersetzen, Logo in assets/img (logo.webp, logo-b.webp) und auf den Flakons
   (_werkzeuge/blender/logo-etikett.png, dann neu rendern). Farben: :root in assets/css/style.css.
-  Film hinter der Seite: assets/js/film.js mit den Bildern in assets/film. Frühere 3D-Szene (mit ?3d): assets/3d/szene.js. Flakons: Blender-Renders (_werkzeuge/blender/render.py).
+  3D-Szene (Goldband, Becken): assets/3d/szene.js. Zum Vergleich mit ?film: Film aus Google Veo (assets/js/film.js, assets/film). Flakons: Blender-Renders (_werkzeuge/blender/render.py).
   Preise, Duftnoten und Atelier sind Beispielwerte. Anleitung: README.md
 -->
 <!--
