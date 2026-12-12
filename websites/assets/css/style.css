@@ -266,6 +266,10 @@ h3 { font: 400 var(--t-h3)/1.15 var(--serif); color: var(--fg); }
 .tier { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: 40px; align-items: start; margin-top: 64px; }
 .tier__head { grid-column: 1 / -1; }
 .tier__name { font: italic 400 var(--t-h3)/1.1 var(--serif); color: var(--mark); }
+/* Premium: golden crown before the name (owner, 06.12.2026); dark edge so it holds on cream */
+.tier__name .crown { display: inline-block; width: .95em; height: .95em; margin: 0 .32em .08em 0; vertical-align: -.06em; overflow: visible; }
+.crown__body { fill: url(#crown-gold); stroke: #6f5226; stroke-width: 1; stroke-linejoin: round; }
+.crown__base { fill: none; stroke: #8a6630; stroke-width: 2; stroke-linecap: round; }
 .tier__head > p + p { margin-top: 12px; max-width: 46ch; font-size: 16px; line-height: 1.55; color: var(--fg2); }
 .offer { grid-column: 1 / span 6; }
 .offer + .offer { grid-column: 7 / span 6; }

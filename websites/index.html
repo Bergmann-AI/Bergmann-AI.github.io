@@ -28,6 +28,8 @@
      stehen in den Handy-Plätzen (.phone[data-pose]) Standbilder. Knöpfe in Cognac-Braun (Inhaber, 27.11.2026; vorher Leder).
      Symbole nach Lucide (ISC-Lizenz). -->
 <svg class="sprite" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="crown-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#d4a94f"/><stop offset="1" stop-color="#9c7230"/></linearGradient></defs>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path class="crown__body" d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path class="crown__base" d="M5 21h14"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
@@ -115,7 +117,7 @@
     </div>
   </section>
 
-  <!-- 3 Was im Preis enthalten ist (gilt für alle vier Angebote). Am Laptop Überschrift und Satz nebeneinander, darunter
+  <!-- 3 Was im Preis enthalten ist (gilt für alle sechs Angebote). Am Laptop Überschrift und Satz nebeneinander, darunter
        die Liste in zwei Spalten -->
   <section class="section" id="leistungen" data-theme="light" data-ground="ivory" aria-labelledby="leistungen-h">
     <div class="wrap grid12 incl">
@@ -153,12 +155,36 @@
     </div>
   </section>
 
-  <!-- 5 Preise (erst ab der Seitenmitte). Vier Angebote (Wunsch des Inhabers, 25.11.2026): oben die Website, darunter die
-       KI-Website, jeweils erst mit, dann ohne Chatbot, also nach Preis absteigend. Am Laptop links die Erklärung der
+  <!-- 5 Preise (erst ab der Seitenmitte). Sechs Angebote (Wunsch des Inhabers, 06.12.2026): oben die Premium-Website
+       mit goldener Krone, dann die Website, dann die KI-Website, jeweils erst mit, dann ohne Chatbot, also nach Preis absteigend. Am Laptop links die Erklärung der
        Reihe, rechts die zwei Angebote; darunter der Neukunden-Rabatt. Am Handy alles untereinander. -->
   <section class="section" id="preise" data-theme="light" data-ground="cream" aria-labelledby="preise-h">
     <div class="wrap grid12 prices">
       <h2 id="preise-h">Preise für Ihre Website. <span class="muted">Den Endpreis kennen Sie, bevor es losgeht.</span></h2>
+      <div class="tier tier--premium">
+        <div class="tier__head">
+          <p class="tier__name"><svg class="crown" aria-hidden="true" focusable="false"><use href="#i-crown"/></svg>Premium-Website</p>
+          <p>Alles wie bei der Website, dazu Bewegung beim Scrollen und 3D-Szenen. So wie die Vorlage im Handy oben auf dieser Seite.</p>
+        </div>
+        <article class="offer">
+          <h3>Premium-Website mit Chatbot <em>Paket</em></h3>
+          <p>Premium-Website und Chatbot zusammen, günstiger als beides einzeln.</p>
+          <dl class="offer__prices">
+            <div class="offer__setup"><dt>Einrichtung</dt><dd>6.499&nbsp;€</dd></div>
+            <div class="offer__month"><dt>Pflege pro Monat, freiwillig</dt><dd>39,99&nbsp;€</dd></div>
+          </dl>
+          <a class="link" href="mailto:bergmannai2@gmail.com?subject=Premium-Website%20mit%20Chatbot%20anfragen" data-anfrage="Premium-Website mit Chatbot">Paket anfragen</a>
+        </article>
+        <article class="offer">
+          <h3>Premium-Website</h3>
+          <p>Mit Bewegung beim Scrollen und 3D. Einen Chatbot können Sie später dazunehmen.</p>
+          <dl class="offer__prices">
+            <div class="offer__setup"><dt>Einrichtung</dt><dd>6.199&nbsp;€</dd></div>
+            <div class="offer__month"><dt>Pflege pro Monat, freiwillig</dt><dd>24,99&nbsp;€</dd></div>
+          </dl>
+          <a class="link" href="mailto:bergmannai2@gmail.com?subject=Premium-Website%20anfragen" data-anfrage="Premium-Website">Angebot anfragen</a>
+        </article>
+      </div>
       <div class="tier">
         <div class="tier__head">
           <p class="tier__name">Website</p>
@@ -168,7 +194,7 @@
           <h3>Website mit Chatbot <em>Paket</em></h3>
           <p>Website und Chatbot zusammen, günstiger als beides einzeln.</p>
           <dl class="offer__prices">
-            <div class="offer__setup"><dt>Einrichtung</dt><dd>1.199,99&nbsp;€</dd></div>
+            <div class="offer__setup"><dt>Einrichtung</dt><dd>3.899&nbsp;€</dd></div>
             <div class="offer__month"><dt>Pflege pro Monat, freiwillig</dt><dd>39,99&nbsp;€</dd></div>
           </dl>
           <a class="link" href="mailto:bergmannai2@gmail.com?subject=Website%20mit%20Chatbot%20anfragen" data-anfrage="Website mit Chatbot">Paket anfragen</a>
@@ -177,7 +203,7 @@
           <h3>Website für lokale Betriebe</h3>
           <p>Fürs Handy gebaut, mit klarem Kontaktweg auf jeder Seite.</p>
           <dl class="offer__prices">
-            <div class="offer__setup"><dt>Einrichtung</dt><dd>899,99&nbsp;€</dd></div>
+            <div class="offer__setup"><dt>Einrichtung</dt><dd>3.599&nbsp;€</dd></div>
             <div class="offer__month"><dt>Pflege pro Monat, freiwillig</dt><dd>24,99&nbsp;€</dd></div>
           </dl>
           <a class="link" href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen" data-anfrage="Website für lokale Betriebe">Angebot anfragen</a>
@@ -186,13 +212,13 @@
       <div class="tier">
         <div class="tier__head">
           <p class="tier__name">KI-Website</p>
-          <p>Schneller fertig und günstiger, weil KI beim Bauen hilft. Sie ist einfacher gestaltet und kann anderen Websites ähneln. Manche Texte schreibt die KI, jede Seite prüfe ich selbst.</p>
+          <p>Zu 60&nbsp;% mit KI gebaut, darum schneller fertig und günstiger. Sie ist einfacher gestaltet und kann anderen Websites ähneln. Manche Texte schreibt die KI, jede Seite prüfe ich selbst.</p>
         </div>
         <article class="offer">
           <h3>KI-Website mit Chatbot <em>Paket</em></h3>
           <p>KI-Website und Chatbot zusammen, günstiger als beides einzeln.</p>
           <dl class="offer__prices">
-            <div class="offer__setup"><dt>Einrichtung</dt><dd>749,99&nbsp;€</dd></div>
+            <div class="offer__setup"><dt>Einrichtung</dt><dd>2.899&nbsp;€</dd></div>
             <div class="offer__month"><dt>Pflege pro Monat, freiwillig</dt><dd>39,99&nbsp;€</dd></div>
           </dl>
           <a class="link" href="mailto:bergmannai2@gmail.com?subject=KI-Website%20mit%20Chatbot%20anfragen" data-anfrage="KI-Website mit Chatbot">Paket anfragen</a>
@@ -201,7 +227,7 @@
           <h3>KI-Website</h3>
           <p>Schnell fertig. Einen Chatbot können Sie später dazunehmen.</p>
           <dl class="offer__prices">
-            <div class="offer__setup"><dt>Einrichtung</dt><dd>449,99&nbsp;€</dd></div>
+            <div class="offer__setup"><dt>Einrichtung</dt><dd>2.599&nbsp;€</dd></div>
             <div class="offer__month"><dt>Pflege pro Monat, freiwillig</dt><dd>24,99&nbsp;€</dd></div>
           </dl>
           <a class="link" href="mailto:bergmannai2@gmail.com?subject=KI-Website%20anfragen" data-anfrage="KI-Website">Angebot anfragen</a>
@@ -234,7 +260,7 @@
       <h2 id="fragen-h">Häufige Fragen zur Website</h2>
       <div class="faq grid12">
         <div class="faq__item"><h3>Muss ich die Pflege buchen?</h3><p>Nein, sie ist freiwillig und hat keine feste Laufzeit. Mit Pflege ändere ich Texte oder Öffnungszeiten für Sie und betreue Ihre Website. Ohne Pflege bekommen Sie die fertige Website, mehr nicht. Ein Chatbot läuft auch ohne Pflege weiter.</p></div>
-        <div class="faq__item"><h3>Was ist bei der KI-Website anders?</h3><p>Ich baue sie mit Unterstützung von KI. Darum ist sie schneller fertig und günstiger. Sie ist aber einfacher gestaltet und kann anderen Websites ähneln, und manche Texte schreibt die KI. Jede Seite prüfe ich trotzdem selbst.</p></div>
+        <div class="faq__item"><h3>Was ist bei der KI-Website anders?</h3><p>Ich baue sie zu 60&nbsp;% mit KI. Darum ist sie schneller fertig und günstiger. Sie ist aber einfacher gestaltet und kann anderen Websites ähneln, und manche Texte schreibt die KI. Jede Seite prüfe ich trotzdem selbst.</p></div>
         <div class="faq__item"><h3>Wie bekomme ich den Neukunden-Rabatt?</h3><p>Kaufen Sie zum ersten Mal bei mir, bekommen Sie 10&nbsp;% auf die Einrichtung, bei jedem Angebot. Kreuzen Sie ihn im Anfrage-Fenster an, dann ziehe ich ihn in Ihrem Vorschlag ab.</p></div>
         <div class="faq__item"><h3>Wie schnell geht es los?</h3><p>Ihren Vorschlag bekommen Sie meist innerhalb weniger Stunden. Die Einrichtung selbst geht schnell, die KI-Website noch schneller. Wenn gerade mehrere Aufträge anstehen, kann es etwas länger dauern.</p></div>
         <div class="faq__item"><h3>Wie viele Unterseiten bekomme ich?</h3><p>So viele, wie Ihr Betrieb braucht. Der Preis bleibt gleich, egal wie viele Unterseiten es werden.</p></div>
@@ -284,7 +310,7 @@
       <h2 id="ask-h">Website anfragen</h2>
       <p class="ask__intro">Sie brauchen dafür kein bestimmtes E-Mail-Konto. Ihre Nachricht kommt direkt bei mir an, und ich melde mich bei Ihnen.</p>
       <label class="ask__f"><span>Worum geht es?</span>
-        <select name="angebot"><option>Website mit Chatbot</option><option>Website für lokale Betriebe</option><option>KI-Website mit Chatbot</option><option>KI-Website</option><option>Allgemeine Anfrage</option></select>
+        <select name="angebot"><option>Premium-Website mit Chatbot</option><option>Premium-Website</option><option>Website mit Chatbot</option><option>Website für lokale Betriebe</option><option>KI-Website mit Chatbot</option><option>KI-Website</option><option>Allgemeine Anfrage</option></select>
       </label>
       <label class="ask__rabatt"><input type="checkbox" name="rabatt" value="Neukunden-Rabatt 10 % auf die Einrichtung"><span>Neukunden-Rabatt nutzen: 10&nbsp;% auf die Einrichtung, wenn Sie zum ersten Mal bei mir kaufen</span></label>
       <div class="ask__two">
