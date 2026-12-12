@@ -391,12 +391,16 @@ body { background: #02040b; }
 .hero--space::after { display: none; }
 .hero--space::before { background: radial-gradient(ellipse 60% 42% at 50% 46%, rgb(2 4 11 / .62), transparent 72%) !important; }
 .hero--space { align-content: center; padding-bottom: clamp(48px, 9vh, 110px); }
+/* 12.12.2026 (owner): less distance before "Was führt Sie zu mir?": the hero is only as tall as its heading needs,
+   and the choice follows close below it */
+main > section.hero--space { height: auto; min-height: 58vh; min-height: 58svh; padding-bottom: clamp(16px, 3vh, 32px); }
+main > section#wegwahl { height: auto !important; min-height: 0; padding-top: clamp(24px, 4vh, 48px); }
 
 /* ---------- the scroll film before the page: an empty runway, the canvas behind it plays ---------- */
-#intro { display: none; position: relative; z-index: 1; height: 300vh; height: 300svh; min-height: 0; padding: 0; }
+#intro { display: none; position: relative; z-index: 1; height: 200vh; height: 200svh; min-height: 0; padding: 0; }   /* 12.12.2026: 300 -> 200, the choice comes sooner (owner) */
 .js #intro { display: block; }
 .no-3d #intro { display: none; }
-@media (max-width: 700px) { #intro { height: 290vh; height: 290svh; } }
+@media (max-width: 700px) { #intro { height: 190vh; height: 190svh; } }
 @media (prefers-reduced-motion: reduce) { .js #intro { display: none; } }
 .intro__view { position: sticky; top: 0; height: 100vh; height: 100svh; pointer-events: none; }
 .intro__hint { position: absolute; left: 50%; bottom: calc(36px + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; display: grid; justify-items: center; gap: 12px; font: 500 12px/1 var(--font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--p-muted); text-shadow: 0 1px 12px rgb(2 4 11 / .9); transition: opacity .6s var(--ease-out); }
@@ -537,7 +541,6 @@ html[data-weg="chatbot"] .faq__item[data-faq="chatbot"] { order: -1; }
     <div class="wrap hero-space__inner">
       <h1 id="hero-h" data-reveal="lines"><span class="hl">Automatisierungen</span>, Website-Chatbots</h1>
       <div class="btn-row" data-reveal-group style="--d: 360ms">
-        <a class="btn btn--primary" href="#demo" data-demo>Chatbot-Demo testen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         <a data-anfrage="Allgemeine Anfrage" class="btn btn--secondary" href="mailto:bergmannai2@gmail.com?subject=Anfrage%20Bergmann%20AI">Nachricht schreiben</a>
       </div>
     </div>
