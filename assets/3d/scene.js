@@ -391,7 +391,7 @@ function start() {
   function frame(now) {
     if (!visible) return;
     // the sky stage of the websites (assets/himmel) fills the whole screen: nothing of the globe shows, nothing is drawn
-    if (root.classList.contains('sky-cover')) { covered = true; return; }
+    if (root.classList.contains('sky-cover') || root.classList.contains('lila-on')) { covered = true; return; }
     if (covered) { covered = false; last = now; }
     const ms = now - last;
     const dt = Math.min(0.05, ms / 1000); last = now;
