@@ -147,14 +147,34 @@
     hardTimer = setTimeout(function () { land(); }, 14000);
   }
   if (dive) {
-    dive.addEventListener('playing', function () { if (!landed) sky.classList.add('is-diving'); });
+    dive.addEventListener('playing', function () { if (!landed) { sky.classList.add('is-diving'); lock(true); } });
     dive.addEventListener('ended', function () { land(); });
     dive.addEventListener('error', function () { land(true); });
   }
+  // Während des Flugs steht die Seite still (Wunsch des Inhabers, 13.12.2026): erst die Bühne ganz ins Bild,
+  // dann kein Scrollen per Rad, Wischen oder Taste, bis der Flug gelandet ist (spätestens nach 6 s)
+  var locked = false, lockTimer = 0;
+  function lock(on) {
+    if (on === locked) return;
+    locked = on;
+    root.classList.toggle('sky-locked', on);
+    clearTimeout(lockTimer);
+    if (on) {
+      var y = scrollY + sky.getBoundingClientRect().top;
+      if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: 'smooth' });
+      lockTimer = setTimeout(function () { lock(false); }, 6000);
+    }
+  }
+  function hold(e) { if (locked && e.cancelable) e.preventDefault(); }
+  addEventListener('wheel', hold, { passive: false });
+  addEventListener('touchmove', hold, { passive: false });
+  addEventListener('keydown', function (e) {
+    if (locked && /^(PageDown|PageUp|ArrowDown|ArrowUp|Home|End| |Spacebar)$/.test(e.key)) e.preventDefault();
+  });
   function land(instant) {
     if (landed) return;
     landed = true; diveState = 2;
-    clearTimeout(failTimer); clearTimeout(hardTimer);
+    clearTimeout(failTimer); clearTimeout(hardTimer); lock(false);
     sky.classList.remove('is-diving'); sky.classList.add('is-landed');
     ent = instant || mode === 'still' ? 1 : 0; entT0 = performance.now() + (instant ? 0 : 200);
     if (btnPause) btnPause.hidden = false;
@@ -365,7 +385,7 @@
   var lila = document.querySelector('.lila-bg'), wsSec = sky.closest('section'), lilaRaf = 0;
   function lilaCheck() {
     lilaRaf = 0;
-    var on = !!lila && root.getAttribute('data-weg') === 'website' && !!wsSec && !wsSec.hidden && sky.getBoundingClientRect().bottom < innerHeight * 0.5;
+    var on = !!lila && root.getAttribute('data-weg') === 'website' && !!wsSec && !wsSec.hidden && sky.getBoundingClientRect().bottom < innerHeight - 1;
     root.classList.toggle('lila-on', on);
   }
   if (lila) {
