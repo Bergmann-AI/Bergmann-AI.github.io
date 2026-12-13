@@ -355,9 +355,10 @@ html:not(.js) .sky__film, html:not(.js) .sky__ctl { display: none; }
 /* a soft evening light at the foot, so the words hold over the bright clouds: it starts under the band and is deep
    enough at the caption (--sky-cap, set by the script) for 4.5:1; at the end the clouds go dark into the page */
 .sky__shade { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1.1s var(--ease-out);
-  background: linear-gradient(to bottom, rgb(2 4 11 / .3), rgb(2 4 11 / 0) 22%, rgb(2 4 11 / 0) calc(var(--sky-cap, 78%) - 15%),
-    rgb(2 4 11 / .1) calc(var(--sky-cap, 78%) - 11%), rgb(2 4 11 / .32) calc(var(--sky-cap, 78%) - 7%), rgb(2 4 11 / .54) calc(var(--sky-cap, 78%) - 3%),
-    rgb(2 4 11 / .66) var(--sky-cap, 78%), rgb(2 4 11 / .76)); }
+  background: linear-gradient(to bottom, rgb(2 4 11 / .55), rgb(2 4 11 / .44) var(--sky-tit, 22%), rgb(2 4 11 / .2) calc(var(--sky-tit, 22%) + 4%),
+    rgb(2 4 11 / .08) calc(var(--sky-tit, 22%) + 8%), rgb(2 4 11 / 0) calc(var(--sky-tit, 22%) + 12%), rgb(2 4 11 / 0) calc(var(--sky-cap, 78%) - 15%),
+    rgb(2 4 11 / .08) calc(var(--sky-cap, 78%) - 11%), rgb(2 4 11 / .24) calc(var(--sky-cap, 78%) - 7%), rgb(2 4 11 / .4) calc(var(--sky-cap, 78%) - 3%),
+    rgb(2 4 11 / .5) var(--sky-cap, 78%), rgb(2 4 11 / .62)); }
 .sky.is-landed .sky__shade, html:not(.js) .sky__shade { opacity: 1; }
 .sky__shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(2 4 11 / 0) 25%, #02040b 92%); opacity: var(--sky-tail, 0); }
 /* words and controls */
@@ -714,7 +715,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
       <div class="sky__stage">
         <p class="sr-only">Drei Website-Vorlagen als kurze Videos, je am Laptop und am Handy: für einen Privatjet-Anbieter, eine Getränkemarke und einen Solarbetrieb.</p>
         <div class="sky__media" aria-hidden="true">
-          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img class="sky__bg" src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img class="sky__bg" src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture>
           <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/flug-start-hoch-720.webp"><img class="sky__start" src="assets/img/himmel/flug-start-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
           <video class="sky__dive" muted playsinline preload="none" tabindex="-1" data-src="assets/video/himmel/flug.mp4" data-src-hoch="assets/video/himmel/flug-hoch.mp4"></video>
         </div>
@@ -726,7 +727,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
         <div class="sky__panel sky__panel--quer" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-laptop-600.webp" srcset="assets/img/vorlagen/solar-laptop-600.webp 600w, assets/img/vorlagen/solar-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-laptop.mp4"></video></div>
         <div class="sky__panel sky__panel--hoch" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-handy.mp4"></video></div>
         </div>
-        <div class="sky__front" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+        <div class="sky__front" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
         <div class="sky__shade" aria-hidden="true"></div>
         <div class="sky__ui">
           <div class="wrap sky__wrap">

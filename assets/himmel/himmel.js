@@ -94,6 +94,7 @@
       capY = offY(elCap); foot = capY - (small ? 18 : 24);
     }
     sky.style.setProperty('--sky-cap', (capY / H * 100).toFixed(2) + '%');
+    sky.style.setProperty('--sky-tit', ((offY(elTitle) + elTitle.offsetHeight) / H * 100).toFixed(2) + '%');
     if (foot - top > 100) hp = Math.min(hp, Math.floor((foot - top) / (up + down)));
     rp(hp);
     var yc = H * (small ? 0.47 : 0.45);
