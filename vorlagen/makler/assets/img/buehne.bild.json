@@ -1,0 +1,17 @@
+{
+ "name": "buehne",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#6f7278",
+ "sizes": "(min-width: 1310px) 1180px, 100vw",
+ "source": "bergkamp.jpg",
+ "profile": null
+}

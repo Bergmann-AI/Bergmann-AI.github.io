@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Immobilienmakler für Halle (Westf.) | Immobilien Mustermann</title>
+  <meta name="description" content="Immobilie verkaufen, bewerten lassen, kaufen, mieten oder vermieten in Halle (Westf.) und Umgebung. Ablauf, Kosten und Unterlagen auf einen Blick.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="service">
+  <meta name="theme-color" content="#fbfbfa">
+  <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
+  <link rel="stylesheet" href="assets/css/adaptiv.css">
+  <script>
+    document.documentElement.classList.add('js');
+    /* Adaptive Seite: Kommt der Besucher mit einem Weg (?weg=… oder Reload), bleibt die Mitte bis zum Umbau verborgen.
+       Ohne Weg (erster Besuch, kein #Ziel im Link) gilt die Sperre: Unter dem Einstieg steht nur die Auswahl
+       „Was führt Sie zu uns?“, der Rest erscheint erst nach dem Klick. Lädt adaptiv.js nicht, zeigt die Seite nach 3 Sekunden alles. */
+    try {
+      var d = document.documentElement, w = new URLSearchParams(location.search).get('weg') || sessionStorage.getItem('makler-weg');
+      if (w) { d.setAttribute('data-weg-start', w); setTimeout(function () { d.classList.add('adaptiv-bereit'); }, 3000); }
+      else if (location.hash.length < 2) { d.classList.add('adaptiv-tor'); setTimeout(function () { if (!window.adaptiv) d.classList.remove('adaptiv-tor'); }, 3000); }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Makler" (13.12.2026) – Website für ein inhabergeführtes Maklerbüro in Halle (Westf.) und Umgebung.
+  Adaptive Seite wie "Solar": Oben die Bühne (Platz für die Animation), darunter „Was führt Sie zu uns?“ mit acht Wegen.
+  Texte nach dem Vergleich echter Makler-Seiten (TEXTVERGLEICH.md). Für einen Kunden: Name, Adresse, Bilder und alle
+  Beispielangaben ersetzen, Farben und Schrift im :root von assets/css/style.css. Anleitung: README.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Symbole: Lucide (ISC-Lizenz), Strichstärke einheitlich -->
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-kreis-haken" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-zu" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-auf" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-haus" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-preis" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-rechnen" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+  <symbol id="i-schluessel" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-tuer" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></symbol>
+  <symbol id="i-gebaeude" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-menschen" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-mensch" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-dokument" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 13h4"/><path d="M10 17h4"/></symbol>
+  <symbol id="i-waage" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+  <symbol id="i-sessel" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-drucker" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-zitat" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-fehler" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-extern" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-flamme" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-ton-aus" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+  <symbol id="i-ton-an" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+  <!-- Zeichen von Immobilien Mustermann (Beispiel): Dach in Klinkerrot über einem Haus in Anthrazit -->
+  <symbol id="zeichen" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#23272b"/><path d="M6 16.5 16 8l10 8.5" fill="none" stroke="#c4553b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 14.5V24h13v-9.5" fill="none" stroke="#fbfbfa" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 24v-5h4v5" fill="none" stroke="#fbfbfa" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="#inhalt" aria-label="Immobilien Mustermann – zum Seitenanfang"><svg aria-hidden="true"><use href="#zeichen"/></svg><span class="brand__text"><span class="brand__zeile">Immobilien</span> Mustermann</span></a>
+    <span class="nav__ansicht" data-adaptiv-anzeige></span>
+    <nav class="nav__links" aria-label="Hauptnavigation" data-adaptiv-nav>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#wert-check">Wert-Check</a>
+      <a href="#objekte">Angebote</a>
+      <a href="#kosten">Kosten</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <a class="btn btn--fill btn--sm nav__cta" href="#kontakt" data-adaptiv-cta><span data-cta-text>Rückruf anfordern</span></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
+      <svg class="icon auf" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon zu" aria-hidden="true"><use href="#i-zu"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <ul data-adaptiv-nav>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#wert-check">Wert-Check</a></li>
+    <li><a href="#verkauf-ablauf">Verkaufen</a></li>
+    <li><a href="#objekte">Angebote</a></li>
+    <li><a href="#vermieten">Vermieten</a></li>
+    <li><a href="#kosten">Kosten</a></li>
+    <li><a href="#fragen">Fragen</a></li>
+  </ul>
+  <a class="btn btn--fill" href="#kontakt" data-adaptiv-cta><span data-cta-text>Rückruf anfordern</span></a>
+</div>
+
+<main id="inhalt" data-empfaenger="anfrage@example.com">
+
+  <!-- BÜHNE (13.12.2026 vom Nutzer gewünscht): Hier kommt später die Animation hin, die der Nutzer selbst macht.
+       Bis dahin steht ein echtes Foto aus Halle (Westf.) da (Wikimedia Commons, Nachweis in der Fußzeile).
+       Steht immer ganz oben, auch nach der Auswahl. Animation einbauen: das <picture> durch ein <video class="film__video">
+       ersetzen (Muster: vorlagen/solar, Abschnitt .film) und den Ton-Knopf dazu; main.js spielt den Film dann einmal ab
+       und blendet den Ton-Knopf danach aus. Format 16:9. -->
+  <section class="buehne" aria-label="Halle (Westf.)">
+    <div class="buehne__rahmen">
+      <picture>
+        <source type="image/avif" srcset="assets/img/buehne-640.avif 640w, assets/img/buehne-960.avif 960w, assets/img/buehne-1280.avif 1280w, assets/img/buehne-1600.avif 1600w, assets/img/buehne-1920.avif 1920w" sizes="(min-width: 1310px) 1180px, (min-width: 700px) 90vw, 100vw">
+        <source type="image/webp" srcset="assets/img/buehne-640.webp 640w, assets/img/buehne-960.webp 960w, assets/img/buehne-1280.webp 1280w, assets/img/buehne-1600.webp 1600w, assets/img/buehne-1920.webp 1920w" sizes="(min-width: 1310px) 1180px, (min-width: 700px) 90vw, 100vw">
+        <img src="assets/img/buehne-1280.webp" width="1920" height="1080" alt="Weißes Fachwerkhaus mit rotem Ziegeldach hinter einem schmiedeeisernen Tor, daneben eine Fachwerkscheune, an einem Sommertag in Halle (Westf.)" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </section>
+
+  <!-- Auswahl „Was führt Sie zu uns?“: acht Wege. Bis zur Wahl endet die Seite hier (Sperre, html.adaptiv-tor).
+       Jede Karte baut die Seite für ihren Weg auf. Ohne JavaScript ausgeblendet, dann steht die ganze Seite da. -->
+  <section class="wegwahl" id="wegwahl" aria-labelledby="t-start" data-adaptiv-start>
+    <div class="wrap">
+      <div class="wegwahl__kopf">
+        <h1 class="t-hero" id="t-start">Immobilienmakler für Halle (Westf.) und Umgebung</h1>
+        <p class="t-lead"><strong>Was führt Sie zu uns?</strong> Wählen Sie Ihr Anliegen. Danach zeigt Ihnen die Seite zuerst das, was Sie brauchen.</p>
+      </div>
+      <div class="wege__raster" data-braucht-js>
+        <button class="weg" type="button" data-weg-wahl="verkaufen" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-preis"/></svg>Immobilie verkaufen</span>
+          <span class="weg__text">Wert, Ablauf, Kosten und Unterlagen</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="wert" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-rechnen"/></svg>Wert erfahren</span>
+          <span class="weg__text">Eckdaten eingeben, Einschätzung bekommen</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="kaufen" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-schluessel"/></svg>Immobilie kaufen</span>
+          <span class="weg__text">Angebote, Suchauftrag, Nebenkosten</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="mieten" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-tuer"/></svg>Wohnung oder Haus mieten</span>
+          <span class="weg__text">Angebote und Unterlagen für die Bewerbung</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="vermieten" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-gebaeude"/></svg>Vermieten</span>
+          <span class="weg__text">Mieter finden, prüfen und einziehen lassen</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="lebenslage" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-menschen"/></svg>Erbe, Trennung, Umzug</span>
+          <span class="weg__text">Wenn sich das Leben ändert</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="anlage" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Kapitalanlage</span>
+          <span class="weg__text">Rendite überschlagen, Objekte prüfen</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="informieren" aria-pressed="false">
+          <span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-buch"/></svg>Erst informieren</span>
+          <span class="weg__text">Wie läuft das ab, was kostet es?</span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+      </div>
+      <div class="wegwahl__fuss" data-braucht-js>
+        <button class="btn btn--line" type="button" data-weg-alles>Ganze Seite ansehen</button>
+        <nav class="wegwahl__recht" aria-label="Rechtliches" data-adaptiv-nur-tor><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anfang des Bereichs, der sich nach der Wahl öffnet (data-adaptiv-kopf): Überschrift und Satz passen sich dem Weg an.
+       Die Bausteine kommen darunter, nach der Wahl springt die Seite hierher. -->
+  <section class="bereich" aria-labelledby="t-bereich" data-adaptiv-nach-tor data-adaptiv-kopf>
+    <div class="wrap bereich__in">
+      <div>
+        <h2 class="t-h2" id="t-bereich" data-weg-text='{"verkaufen": "Ihre Immobilie verkaufen, Schritt für Schritt.", "wert": "Was ist Ihre Immobilie wert?", "kaufen": "Ein Zuhause in Halle (Westf.) und Umgebung finden.", "mieten": "Eine Wohnung oder ein Haus mieten.", "vermieten": "Mieter finden für Ihre Wohnung oder Ihr Haus.", "lebenslage": "Wenn sich das Leben ändert.", "anlage": "Immobilien als Kapitalanlage.", "informieren": "Erst einmal informieren."}'>Alles auf einen Blick.</h2>
+        <p class="t-lead" data-weg-text='{"verkaufen": "Erst der Wert, dann der Plan. Nach dem ersten Gespräch entscheiden Sie, ob wir zusammenarbeiten.", "wert": "Geben Sie ein paar Eckdaten ein. Die Einschätzung bekommen Sie von einem Menschen, der den Ort kennt.", "kaufen": "Angebote, ein Suchauftrag für neue Objekte und alle Kosten, die zum Kaufpreis dazukommen.", "mieten": "Angebote, die Unterlagen für Ihre Bewerbung und die Antwort, wann Sie als Mieter Provision zahlen.", "vermieten": "Wir kümmern uns um Anzeige, Besichtigungen und die Prüfung der Unterlagen. Sie entscheiden, wer einzieht.", "lebenslage": "Erbe, Trennung oder Umzug ins Alter: Wir erklären jeden Schritt, bevor Sie etwas entscheiden.", "anlage": "Rendite überschlagen, Nebenkosten rechnen und Mietverhältnisse prüfen, bevor Sie kaufen.", "informieren": "Wie ein Verkauf abläuft, was er kostet und was Käufer zahlen. Fragen stellen Sie jederzeit im Chat."}'>Verkaufen, bewerten, kaufen, mieten und vermieten in Halle (Westf.) und den Orten ringsum.</p>
+      </div>
+      <a class="btn btn--fill btn--gross" href="#kontakt">Rückruf anfordern<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Leistungen im Überblick: Icon neben der Überschrift, jeder Punkt führt zu seinem Abschnitt -->
+  <section class="section leistungen ton-flaeche" id="leistungen" data-baustein="leistungen" data-baustein-name="Leistungen" aria-labelledby="t-leistungen">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-leistungen">Was wir für Sie übernehmen.</h2>
+        <p class="t-lead">Ein Büro für alles rund um Haus und Wohnung, von der ersten Frage bis zur Schlüsselübergabe.</p>
+      </div>
+      <ul class="leistungen__liste">
+        <li class="leistung">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-preis"/></svg>Verkaufen</h3>
+          <p>Wert einschätzen, Exposé und Fotos, Besichtigungen, Verhandlung und Notartermin.</p>
+          <a class="link" href="#verkauf-ablauf">Ablauf ansehen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </li>
+        <li class="leistung">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-rechnen"/></svg>Bewerten</h3>
+          <p>Eine Einschätzung, die Lage, Zustand und Verkäufe in der Nähe berücksichtigt.</p>
+          <a class="link" href="#wert-check">Wert-Check starten<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </li>
+        <li class="leistung">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-schluessel"/></svg>Kaufen</h3>
+          <p>Angebote, ein Suchauftrag für neue Objekte und ein Rechner für die Nebenkosten.</p>
+          <a class="link" href="#objekte">Angebote ansehen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </li>
+        <li class="leistung">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-gebaeude"/></svg>Vermieten</h3>
+          <p>Miete einschätzen, Interessenten prüfen, Mietvertrag vorbereiten und übergeben.</p>
+          <a class="link" href="#vermieten">Vermietung ansehen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </li>
+        <li class="leistung">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-menschen"/></svg>Erbe, Trennung, Umzug</h3>
+          <p>Wenn ein Haus verkauft werden muss, weil sich das Leben ändert.</p>
+          <a class="link" href="#lebenslagen">Mehr dazu<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </li>
+        <li class="leistung">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>Kapitalanlage</h3>
+          <p>Mietrendite überschlagen und vermietete Objekte vor dem Kauf prüfen.</p>
+          <a class="link" href="#kapitalanlage">Rendite rechnen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Wert-Check: fragt Eckdaten ab und rechnet bewusst KEINE Zahl aus (keine erfundenen Werte). Die Einschätzung macht der Makler.
+       Später möglich: amtliche Daten aus BORIS-NRW als Grundlage. Ergebnis geht als Zusatzzeile in die Anfrage. -->
+  <section class="section wertcheck" id="wert-check" data-baustein="wert-check" data-baustein-name="Wert-Check" data-braucht-js aria-labelledby="t-wert">
+    <div class="wrap wertcheck__in">
+      <div>
+        <h2 class="t-h2" id="t-wert">Wert-Check.</h2>
+        <p class="t-lead">Fünf Fragen, dann wählen Sie: Einschätzung am Telefon oder Bewertung bei Ihnen vor Ort.</p>
+        <form class="wertcheck__fragen" data-wert-check novalidate>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">1</span>Was möchten Sie bewerten lassen?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="objektart" value="Einfamilienhaus"><span>Einfamilienhaus</span></label>
+              <label class="option"><input type="radio" name="objektart" value="Doppelhaushälfte"><span>Doppelhaushälfte</span></label>
+              <label class="option"><input type="radio" name="objektart" value="Reihenhaus"><span>Reihenhaus</span></label>
+              <label class="option"><input type="radio" name="objektart" value="Eigentumswohnung"><span>Eigentumswohnung</span></label>
+              <label class="option"><input type="radio" name="objektart" value="Mehrfamilienhaus"><span>Mehrfamilienhaus</span></label>
+              <label class="option"><input type="radio" name="objektart" value="Grundstück"><span>Grundstück</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">2</span>Eckdaten <span class="muted">(ungefähr reicht)</span></legend>
+            <div class="eckdaten">
+              <div class="rfeld" data-ohne="Grundstück">
+                <label for="w-flaeche">Wohnfläche</label>
+                <div class="rfeld__zeile"><input id="w-flaeche" name="wohnflaeche" type="number" inputmode="numeric" min="10" max="2000" step="1"><span>m²</span></div>
+              </div>
+              <div class="rfeld" data-ohne="Eigentumswohnung">
+                <label for="w-grund">Grundstück</label>
+                <div class="rfeld__zeile"><input id="w-grund" name="grundstueck" type="number" inputmode="numeric" min="10" max="100000" step="1"><span>m²</span></div>
+              </div>
+              <div class="rfeld" data-ohne="Grundstück">
+                <label for="w-baujahr">Baujahr</label>
+                <div class="rfeld__zeile"><input id="w-baujahr" name="baujahr" type="number" inputmode="numeric" min="1500" max="2030" step="1"></div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe" data-ohne="Grundstück">
+            <legend><span class="gruppe__nr" aria-hidden="true">3</span>In welchem Zustand ist sie?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="zustand" value="neu oder vor Kurzem saniert"><span>Neu oder vor Kurzem saniert</span></label>
+              <label class="option"><input type="radio" name="zustand" value="gepflegt"><span>Gepflegt</span></label>
+              <label class="option"><input type="radio" name="zustand" value="renovierungsbedürftig"><span>Renovierung nötig</span></label>
+              <label class="option"><input type="radio" name="zustand" value="Zustand unklar"><span>Weiß ich nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">4</span>Wo liegt sie?</legend>
+            <div class="rfeld rfeld--breit">
+              <label for="w-ort">Ort oder Ortsteil</label>
+              <input id="w-ort" name="ort" type="text" list="orte" autocomplete="off">
+              <datalist id="orte">
+                <option value="Halle (Westf.)"><option value="Halle (Westf.)-Künsebeck"><option value="Halle (Westf.)-Hörste"><option value="Halle (Westf.)-Bokel">
+                <option value="Halle (Westf.)-Hesseln"><option value="Halle (Westf.)-Kölkebeck"><option value="Halle (Westf.)-Tatenhausen"><option value="Halle (Westf.)-Ascheloh">
+                <option value="Steinhagen"><option value="Werther (Westf.)"><option value="Borgholzhausen"><option value="Versmold"><option value="Bielefeld">
+              </datalist>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">5</span>Warum möchten Sie den Wert wissen?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="anlass" value="Verkauf geplant"><span>Ich plane den Verkauf</span></label>
+              <label class="option"><input type="radio" name="anlass" value="Erbe"><span>Erbe</span></label>
+              <label class="option"><input type="radio" name="anlass" value="Trennung"><span>Trennung</span></label>
+              <label class="option"><input type="radio" name="anlass" value="Umzug"><span>Umzug</span></label>
+              <label class="option"><input type="radio" name="anlass" value="nur Interesse"><span>Ich möchte es nur wissen</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="wertcheck__ergebnis" aria-live="polite">
+        <p class="check__label">Ihre Angaben</p>
+        <p class="check__offen" data-wert-offen>Wählen Sie zuerst, was Sie bewerten lassen möchten.</p>
+        <div data-wert-fertig hidden>
+          <ul class="wertcheck__liste" data-wert-liste></ul>
+          <p class="wertcheck__frage">Wie möchten Sie Ihre Einschätzung bekommen?</p>
+          <div class="wertcheck__knoepfe">
+            <a class="btn btn--fill" href="#kontakt" data-wert-weg="Einschätzung am Telefon">Am Telefon<svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg></a>
+            <a class="btn btn--line" href="#kontakt" data-wert-weg="Bewertung vor Ort">Termin vor Ort<svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg></a>
+          </div>
+        </div>
+        <div class="hinweis">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          <p><strong>Warum hier keine Zahl steht:</strong> Ein Wert aus dem Internet ohne Besichtigung ist nur ein grober Richtwert. Für Ihre Immobilie sehen wir uns Lage, Zustand und Verkäufe in der Nähe an. Amtliche Bodenrichtwerte finden Sie kostenlos bei <a href="https://www.boris.nrw.de" rel="noopener">BORIS-NRW</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verkauf in fünf Schritten: je Schritt, was der Eigentümer tut und was das Büro übernimmt -->
+  <section class="section verkauf ton-flaeche" id="verkauf-ablauf" data-baustein="verkauf-ablauf" data-baustein-name="Ablauf beim Verkauf" aria-labelledby="t-verkauf">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-verkauf">So läuft ein Verkauf ab.</h2>
+        <p class="t-lead">Fünf Schritte bis zum Notar. Bei jedem steht, was Sie tun und was wir übernehmen.</p>
+      </div>
+      <ol class="ablauf">
+        <li class="ablauf__schritt">
+          <span class="ablauf__nr" aria-hidden="true">1</span>
+          <h3>Gespräch und Bewertung</h3>
+          <dl class="ablauf__wer"><dt>Sie</dt><dd>zeigen uns Haus oder Wohnung und erzählen, was Ihnen wichtig ist.</dd><dt>Wir</dt><dd>schätzen den Wert ein und schlagen einen Angebotspreis vor, mit Begründung.</dd></dl>
+        </li>
+        <li class="ablauf__schritt">
+          <span class="ablauf__nr" aria-hidden="true">2</span>
+          <h3>Unterlagen und Exposé</h3>
+          <dl class="ablauf__wer"><dt>Sie</dt><dd>suchen die Unterlagen zusammen. Die Liste unten hilft dabei.</dd><dt>Wir</dt><dd>machen Fotos und Grundrisse, prüfen den Energieausweis und schreiben das Exposé.</dd></dl>
+        </li>
+        <li class="ablauf__schritt">
+          <span class="ablauf__nr" aria-hidden="true">3</span>
+          <h3>Anzeigen und Besichtigungen</h3>
+          <dl class="ablauf__wer"><dt>Sie</dt><dd>sagen uns, wann Besichtigungen passen.</dd><dt>Wir</dt><dd>veröffentlichen die Anzeige, sortieren Anfragen vor und führen die Besichtigungen.</dd></dl>
+        </li>
+        <li class="ablauf__schritt">
+          <span class="ablauf__nr" aria-hidden="true">4</span>
+          <h3>Käufer wählen</h3>
+          <dl class="ablauf__wer"><dt>Sie</dt><dd>entscheiden, an wen Sie verkaufen.</dd><dt>Wir</dt><dd>verhandeln den Preis und lassen uns die Finanzierung des Käufers bestätigen.</dd></dl>
+        </li>
+        <li class="ablauf__schritt">
+          <span class="ablauf__nr" aria-hidden="true">5</span>
+          <h3>Notar und Übergabe</h3>
+          <dl class="ablauf__wer"><dt>Sie</dt><dd>unterschreiben beim Notar und übergeben die Schlüssel.</dd><dt>Wir</dt><dd>gehen den Vertragsentwurf mit Ihnen durch und schreiben das Übergabeprotokoll.</dd></dl>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Unterlagen zum Abhaken: Haken bleiben für diesen Besuch im Browser (sessionStorage), Stand geht als Zusatzzeile in die Anfrage -->
+  <section class="section unterlagen" id="unterlagen" data-baustein="unterlagen" data-baustein-name="Unterlagen-Liste" aria-labelledby="t-unterlagen">
+    <div class="wrap unterlagen__in">
+      <div class="unterlagen__text">
+        <h2 class="t-h2" id="t-unterlagen">Diese Unterlagen brauchen Sie.</h2>
+        <p class="t-lead">Haken Sie ab, was Sie schon haben. Was fehlt, besorgen wir gern mit Ihnen, zum Beispiel beim Grundbuchamt.</p>
+        <p class="unterlagen__stand" aria-live="polite"><strong data-unterlagen-zahl>0 von 12</strong> bereit</p>
+        <div class="unterlagen__balken" aria-hidden="true"><i data-unterlagen-balken></i></div>
+        <button class="btn btn--line unterlagen__drucken" type="button" data-drucken data-braucht-js><svg class="icon" aria-hidden="true"><use href="#i-drucker"/></svg>Liste drucken</button>
+      </div>
+      <ul class="liste" data-unterlagen>
+        <li><label class="haken"><input type="checkbox" value="Grundbuchauszug"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Grundbuchauszug</strong><span>Zeigt, wem das Haus gehört und was eingetragen ist. Gibt es beim Grundbuchamt.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Flurkarte"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Flurkarte</strong><span>Lageplan des Grundstücks vom Katasteramt.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Energieausweis"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Energieausweis</strong><span>Pflicht beim Verkauf. Seine Werte gehören schon in die Anzeige.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Grundrisse"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Grundrisse und Schnitte</strong><span>Am besten aus den Bauunterlagen.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Wohnflächenberechnung"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Wohnflächenberechnung</strong><span>Damit die Fläche in der Anzeige stimmt.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Baugenehmigung"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Baugenehmigung und Baubeschreibung</strong><span>Auch für Anbauten, Wintergarten oder ausgebautes Dach.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Nachweise über Modernisierungen"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Nachweise über Modernisierungen</strong><span>Rechnungen für Dach, Fenster, Heizung oder Bad.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Grundsteuerbescheid"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Grundsteuerbescheid</strong><span>Der aktuelle Bescheid der Stadt.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Wohngebäudeversicherung"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Wohngebäudeversicherung</strong><span>Police und letzte Beitragsrechnung.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Mietverträge"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Mietverträge</strong><span>Nur wenn das Haus oder die Wohnung vermietet ist.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Teilungserklärung"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Teilungserklärung</strong><span>Nur bei Wohnungen. Regelt, was Ihnen gehört und was allen.</span></span></label></li>
+        <li><label class="haken"><input type="checkbox" value="Protokolle und Wirtschaftsplan"><span class="haken__box" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span><span class="haken__text"><strong>Protokolle, Wirtschaftsplan, Hausgeld</strong><span>Nur bei Wohnungen. Die Protokolle der letzten drei Jahre.</span></span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kosten offen (stärkster Punkt aus dem Textvergleich). Nur Gesetz und Ablauf, keine Provisionssätze: die Höhe liefert der Kunde.
+       Quellen: § 652 BGB (Lohn nur bei Erfolg), §§ 656a–656d BGB (Textform, Teilung bei Wohnung und Einfamilienhaus),
+       § 2 Abs. 1a WoVermittG (Bestellerprinzip bei Mietwohnungen). -->
+  <section class="section kosten" id="kosten" data-baustein="kosten" data-baustein-name="Kosten" aria-labelledby="t-kosten">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-kosten">Was kostet ein Makler?</h2>
+        <p class="t-lead">Provision zahlen Sie nur, wenn ein Vertrag zustande kommt. Wie hoch sie ist, steht im Maklervertrag, bevor wir anfangen.</p>
+      </div>
+      <div class="kosten__raster">
+        <div class="kosten__spalte">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-preis"/></svg>Wenn Sie verkaufen</h3>
+          <ul class="kosten__punkte">
+            <li>Provision nur bei Erfolg, also wenn der Kaufvertrag beim Notar unterschrieben ist.</li>
+            <li>Bei einer Wohnung oder einem Einfamilienhaus zahlen Sie und der Käufer gleich viel.</li>
+            <li>Der Maklervertrag steht vorher in Textform. Eine E-Mail reicht dafür.</li>
+          </ul>
+        </div>
+        <div class="kosten__spalte">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-schluessel"/></svg>Wenn Sie kaufen</h3>
+          <ul class="kosten__punkte">
+            <li>Die Käuferprovision steht in jedem Exposé.</li>
+            <li>Bei Wohnung oder Einfamilienhaus zahlen Sie höchstens die Hälfte der gesamten Provision.</li>
+            <li>Dazu kommen Grunderwerbsteuer, Notar und Grundbuch. Der Rechner zeigt, wie viel.</li>
+          </ul>
+          <a class="link" href="#nebenkosten">Nebenkosten rechnen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </div>
+        <div class="kosten__spalte">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-tuer"/></svg>Wenn Sie mieten oder vermieten</h3>
+          <ul class="kosten__punkte">
+            <li>Wer uns beauftragt, zahlt. Das schreibt das Gesetz bei Mietwohnungen so vor.</li>
+            <li>Mieter zahlen also nur, wenn sie uns selbst mit der Suche beauftragt haben.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="kosten__fuss">Das erste Gespräch kostet Sie nichts. Danach entscheiden Sie, ob wir zusammenarbeiten.</p>
+    </div>
+  </section>
+
+  <!-- Lebenslagen: fehlt auf fast allen Makler-Startseiten (Textvergleich), darum eigener Weg. Nur Rechtliches, das sicher stimmt;
+       Steuer- und Rechtsfragen verweisen auf Beratung. Quellen: GNotKG KV 14110 (Grundbuchberichtigung gebührenfrei binnen 2 Jahren),
+       § 2040 BGB (Erbengemeinschaft verfügt gemeinsam). -->
+  <section class="section lebenslagen" id="lebenslagen" data-baustein="lebenslagen" data-baustein-name="Erbe, Trennung, Umzug" aria-labelledby="t-leben">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-leben">Erbe, Trennung, Umzug ins Alter.</h2>
+        <p class="t-lead">Oft muss ein Haus verkauft werden, weil sich das Leben ändert. Dann zählen Ruhe und klare Schritte mehr als Tempo.</p>
+      </div>
+      <div class="lagen">
+        <article class="lage">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-dokument"/></svg>Sie haben ein Haus geerbt</h3>
+          <ul>
+            <li>Zuerst kommen die Erben ins Grundbuch. Dafür brauchen Sie den Erbschein oder ein notarielles Testament.</li>
+            <li>Stellen Sie den Antrag innerhalb von zwei Jahren nach dem Erbfall, kostet die Änderung im Grundbuch keine Gebühr.</li>
+            <li>Gehört das Haus mehreren Erben, müssen alle dem Verkauf zustimmen. Ein Wert, den alle nachvollziehen können, hilft dabei.</li>
+          </ul>
+        </article>
+        <article class="lage">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-waage"/></svg>Sie trennen sich</h3>
+          <ul>
+            <li>Ein neutraler Marktwert ist die Grundlage, ob einer das Haus übernimmt oder beide verkaufen.</li>
+            <li>Auf Wunsch sprechen wir mit Ihnen beiden, gemeinsam oder getrennt.</li>
+            <li>Rechtliche Fragen klären Sie mit Ihrer Anwältin oder Ihrem Anwalt.</li>
+          </ul>
+        </article>
+        <article class="lage">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-sessel"/></svg>Das Haus wird zu groß</h3>
+          <ul>
+            <li>Verkaufen und trotzdem wohnen bleiben geht mit einem Wohnrecht oder Nießbrauch im Kaufvertrag.</li>
+            <li>Wir nehmen uns Zeit für Gespräche mit Ihnen und, wenn Sie möchten, mit Ihren Kindern.</li>
+            <li>Steuerfragen klären Sie mit Ihrer Steuerberatung.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Angebote. ACHTUNG: Die drei Objekte sind Beispiele mit erfundenen Werten (sichtbar markiert). Für einen Kunden: echte Objekte,
+       echte Fotos und die Pflichtangaben aus dem Energieausweis nach § 87 GEG (Art des Ausweises, Endenergie, Energieträger,
+       Baujahr, Effizienzklasse). Später möglich: automatisch aus dem Makler-Programm (z. B. per Schnittstelle). -->
+  <section class="section objekte ton-flaeche" id="objekte" data-baustein="objekte" data-baustein-name="Angebote" aria-labelledby="t-objekte">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-objekte">Aktuelle Angebote.</h2>
+        <p class="t-lead">So stehen Ihre Angebote hier. Die drei Objekte sind Beispiele für die Vorlage, ihre Werte sind erfunden.</p>
+      </div>
+      <ul class="objekte__raster">
+        <li class="objekt">
+          <div class="objekt__bild"><svg class="icon" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto vom Objekt</span></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--art">Kauf</span><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Einfamilienhaus mit Garten</h3>
+            <p class="objekt__ort"><svg class="icon" aria-hidden="true"><use href="#i-ort"/></svg>Halle (Westf.)-Künsebeck</p>
+            <dl class="objekt__daten"><div><dt>Wohnfläche</dt><dd>142 m²</dd></div><div><dt>Zimmer</dt><dd>5</dd></div><div><dt>Grundstück</dt><dd>610 m²</dd></div></dl>
+            <p class="objekt__preis">429.000 € <span>Kaufpreis</span></p>
+            <p class="objekt__energie"><svg class="icon" aria-hidden="true"><use href="#i-flamme"/></svg>Bedarfsausweis · 112 kWh/(m²·a) · Gas · Baujahr 1996 · Klasse D</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Einfamilienhaus mit Garten, Halle (Westf.)-Künsebeck" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+        <li class="objekt">
+          <div class="objekt__bild"><svg class="icon" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto vom Objekt</span></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--art">Kauf</span><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Eigentumswohnung mit Balkon</h3>
+            <p class="objekt__ort"><svg class="icon" aria-hidden="true"><use href="#i-ort"/></svg>Halle (Westf.), nahe der Innenstadt</p>
+            <dl class="objekt__daten"><div><dt>Wohnfläche</dt><dd>78 m²</dd></div><div><dt>Zimmer</dt><dd>3</dd></div><div><dt>Etage</dt><dd>1. OG</dd></div></dl>
+            <p class="objekt__preis">239.000 € <span>Kaufpreis</span></p>
+            <p class="objekt__energie"><svg class="icon" aria-hidden="true"><use href="#i-flamme"/></svg>Verbrauchsausweis · 96 kWh/(m²·a) · Gas · Baujahr 2004 · Klasse C</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Eigentumswohnung mit Balkon, Halle (Westf.)" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+        <li class="objekt">
+          <div class="objekt__bild"><svg class="icon" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto vom Objekt</span></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--art">Miete</span><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Doppelhaushälfte zur Miete</h3>
+            <p class="objekt__ort"><svg class="icon" aria-hidden="true"><use href="#i-ort"/></svg>Steinhagen</p>
+            <dl class="objekt__daten"><div><dt>Wohnfläche</dt><dd>118 m²</dd></div><div><dt>Zimmer</dt><dd>4</dd></div><div><dt>Frei ab</dt><dd>nach Absprache</dd></div></dl>
+            <p class="objekt__preis">1.290 € <span>Kaltmiete im Monat, zuzüglich Nebenkosten</span></p>
+            <p class="objekt__energie"><svg class="icon" aria-hidden="true"><use href="#i-flamme"/></svg>Bedarfsausweis · 54 kWh/(m²·a) · Strom (Wärmepumpe) · Baujahr 2012 · Klasse B</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Doppelhaushälfte zur Miete, Steinhagen" data-anliegen="Mieten">Exposé anfordern</a>
+          </div>
+        </li>
+      </ul>
+      <p class="objekte__fuss">Nichts Passendes dabei? <a class="link" href="#suchauftrag">Suchauftrag anlegen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- Suchauftrag: eigenes Formular, öffnet eine fertige E-Mail (data-mail-form, main.js) -->
+  <section class="section suchauftrag" id="suchauftrag" data-baustein="suchauftrag" data-baustein-name="Suchauftrag" aria-labelledby="t-such">
+    <div class="wrap anfrage">
+      <div class="anfrage__info">
+        <h2 class="t-h2" id="t-such">Suchauftrag anlegen.</h2>
+        <p class="t-lead">Sagen Sie uns, was Sie suchen. Kommt ein passendes Objekt herein, melden wir uns bei Ihnen.</p>
+        <ul class="anfrage__fakten">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-suche"/></svg><span>Manche Eigentümer möchten ihr Haus nicht öffentlich anbieten. Mit einem Suchauftrag erfahren Sie trotzdem davon.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Sie können den Suchauftrag jederzeit ändern oder beenden.</span></li>
+        </ul>
+      </div>
+      <form class="form" id="such-form" data-mail-form data-betreff="Suchauftrag" novalidate>
+        <fieldset class="feld">
+          <legend>Kaufen oder mieten?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="suche" value="Kaufen" checked><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Kaufen</span></label>
+            <label class="chip"><input type="radio" name="suche" value="Mieten"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mieten</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="feld">
+          <legend>Was suchen Sie?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="objektart" value="Haus"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Haus</span></label>
+            <label class="chip"><input type="checkbox" name="objektart" value="Wohnung"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wohnung</span></label>
+            <label class="chip"><input type="checkbox" name="objektart" value="Grundstück"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Grundstück</span></label>
+            <label class="chip"><input type="checkbox" name="objektart" value="Mehrfamilienhaus"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mehrfamilienhaus</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="feld">
+          <legend>Wo? <span class="muted">(mehrere möglich)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="orte" value="Halle (Westf.)"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Halle (Westf.)</span></label>
+            <label class="chip"><input type="checkbox" name="orte" value="Steinhagen"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Steinhagen</span></label>
+            <label class="chip"><input type="checkbox" name="orte" value="Werther (Westf.)"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Werther</span></label>
+            <label class="chip"><input type="checkbox" name="orte" value="Borgholzhausen"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Borgholzhausen</span></label>
+            <label class="chip"><input type="checkbox" name="orte" value="Versmold"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Versmold</span></label>
+            <label class="chip"><input type="checkbox" name="orte" value="Bielefeld"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Bielefeld</span></label>
+          </div>
+        </fieldset>
+        <div class="feld--zwei">
+          <div class="feld">
+            <label for="s-zimmer">Zimmer, mindestens</label>
+            <input id="s-zimmer" name="zimmer" type="number" inputmode="numeric" min="1" max="20" step="1">
+          </div>
+          <div class="feld">
+            <label for="s-preis" data-weg-text='{"mieten": "Kaltmiete bis (Euro im Monat)"}'>Preis bis (Euro)</label>
+            <input id="s-preis" name="preis_bis" type="number" inputmode="numeric" min="0" step="1000">
+          </div>
+        </div>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="s-name">Name</label>
+            <input id="s-name" name="name" type="text" autocomplete="name" required aria-describedby="e-s-name">
+            <span class="fehler" id="e-s-name"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie Ihren Namen an.</span>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="s-mail">E-Mail für neue Angebote</label>
+            <input id="s-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-s-mail">
+            <span class="fehler" id="e-s-mail"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie eine gültige E-Mail-Adresse an.</span>
+          </div>
+        </div>
+        <div class="feld">
+          <label for="s-text">Was ist Ihnen noch wichtig? <span class="muted">(optional)</span></label>
+          <textarea id="s-text" name="nachricht" rows="3"></textarea>
+        </div>
+        <button class="btn btn--fill" type="submit">Suchauftrag senden</button>
+        <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diesen Suchauftrag (<a href="datenschutz.html">Datenschutz</a>).</p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Kauf in fünf Schritten (Käufer). Quellen: § 311b BGB (Kauf erst beim Notar verbindlich), § 17 Abs. 2a BeurkG (Entwurf in der Regel zwei Wochen vorher) -->
+  <section class="section kauf ton-flaeche" id="kauf-ablauf" data-baustein="kauf-ablauf" data-baustein-name="Ablauf beim Kauf" aria-labelledby="t-kauf">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-kauf">So läuft ein Kauf ab.</h2>
+        <p class="t-lead">Vom ersten Exposé bis zum Schlüssel. Verbindlich wird der Kauf erst beim Notar.</p>
+      </div>
+      <ol class="ablauf">
+        <li class="ablauf__schritt"><span class="ablauf__nr" aria-hidden="true">1</span><h3>Finanzierung klären</h3><p>Sprechen Sie vor der ersten Besichtigung mit Ihrer Bank. Eine Bestätigung der Finanzierung brauchen Sie später ohnehin.</p></li>
+        <li class="ablauf__schritt"><span class="ablauf__nr" aria-hidden="true">2</span><h3>Exposé und Besichtigung</h3><p>Sie bekommen alle Unterlagen vorab. Bei der Besichtigung beantworten wir Ihre Fragen vor Ort.</p></li>
+        <li class="ablauf__schritt"><span class="ablauf__nr" aria-hidden="true">3</span><h3>Kaufzusage</h3><p>Sie sagen dem Eigentümer zu, wir besprechen den Preis und die Termine.</p></li>
+        <li class="ablauf__schritt"><span class="ablauf__nr" aria-hidden="true">4</span><h3>Vertragsentwurf</h3><p>Der Notar schickt Ihnen den Entwurf, in der Regel zwei Wochen vor dem Termin. So haben Sie Zeit für Fragen.</p></li>
+        <li class="ablauf__schritt"><span class="ablauf__nr" aria-hidden="true">5</span><h3>Notar, Zahlung, Übergabe</h3><p>Nach dem Termin sagt Ihnen der Notar, wann der Kaufpreis fällig ist. Danach bekommen Sie die Schlüssel.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Kaufnebenkosten-Rechner. Grunderwerbsteuer NRW 6,5 % (Gesetz, Stand 2026). Notar und Grundbuch: übliche Schätzung, sichtbar markiert.
+       Käuferprovision: kein erfundener Satz. "provision": null = Feld leer; der Kunde kann seinen Satz eintragen. -->
+  <section class="section rechner" id="nebenkosten" data-baustein="nebenkosten" data-baustein-name="Nebenkosten-Rechner" data-braucht-js aria-labelledby="t-neben"
+    data-nebenkosten='{"grunderwerbsteuer": 6.5, "notar": 1.5, "grundbuch": 0.5, "provision": null}'>
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-neben">Was kommt zum Kaufpreis dazu?</h2>
+        <p class="t-lead">Tragen Sie den Kaufpreis ein. Die Käuferprovision steht im Exposé.</p>
+      </div>
+      <div class="rechner__karte">
+        <form class="rechner__eingaben" data-nebenkosten-form>
+          <div class="rfeld">
+            <label for="n-preis">Kaufpreis</label>
+            <div class="rfeld__zeile"><input id="n-preis" type="number" inputmode="numeric" min="0" step="1000" value="300000"><span>€</span></div>
+          </div>
+          <div class="rfeld">
+            <label for="n-provision">Käuferprovision laut Exposé</label>
+            <div class="rfeld__zeile"><input id="n-provision" type="number" inputmode="decimal" min="0" max="10" step="0.01" placeholder="0"><span>%</span></div>
+          </div>
+        </form>
+        <div class="rechner__ergebnis" aria-live="polite">
+          <dl class="posten">
+            <div><dt>Grunderwerbsteuer NRW <span>6,5 %</span></dt><dd data-n="steuer">19.500 €</dd></div>
+            <div><dt>Notar und Grundbuch <span>rund 2 %, Schätzung</span></dt><dd data-n="notar">6.000 €</dd></div>
+            <div><dt>Käuferprovision <span data-n="prov-satz">nicht eingetragen</span></dt><dd data-n="provision">0 €</dd></div>
+            <div class="posten__summe"><dt>Nebenkosten zusammen</dt><dd data-n="summe">25.500 €</dd></div>
+            <div class="posten__gesamt"><dt>Kaufpreis und Nebenkosten</dt><dd data-n="gesamt">325.500 €</dd></div>
+          </dl>
+        </div>
+        <p class="rechner__hinweis"><strong>So ist gerechnet:</strong> Die Grunderwerbsteuer in Nordrhein-Westfalen beträgt 6,5 % des Kaufpreises. Notar und Grundbuch kosten meist rund 2 %; den genauen Betrag nennt Ihnen der Notar. Nicht enthalten sind Umzug, Renovierung und Zinsen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mieten: für Wohnungssuchende. Quellen: § 2 Abs. 1a WoVermittG (Bestellerprinzip), § 551 BGB (Kaution höchstens drei Nettokaltmieten, in drei Raten) -->
+  <section class="section mieten ton-flaeche" id="mieten" data-baustein="mieten" data-baustein-name="Mieten" aria-labelledby="t-mieten">
+    <div class="wrap zwei">
+      <div>
+        <h2 class="t-h2" id="t-mieten">Gut vorbereitet zur Besichtigung.</h2>
+        <p class="t-lead">Vermieter entscheiden oft schnell. Mit diesen Unterlagen sind Sie bereit, wenn Ihnen eine Wohnung gefällt.</p>
+        <ul class="haken-liste">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Ausgefüllte Selbstauskunft für Mieter</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Nachweise über Ihr Einkommen, meist der letzten drei Monate</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Auskunft über Ihre Bonität, zum Beispiel von der SCHUFA</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Personalausweis</li>
+        </ul>
+      </div>
+      <div class="infokarten">
+        <div class="infokarte">
+          <h3>Zahle ich Provision?</h3>
+          <p>Nur wenn Sie uns selbst mit der Suche beauftragt haben. Hat der Vermieter uns beauftragt, zahlt er.</p>
+        </div>
+        <div class="infokarte">
+          <h3>Wie hoch darf die Kaution sein?</h3>
+          <p>Höchstens drei Monatsmieten ohne Nebenkosten. Sie dürfen sie in drei Raten zahlen.</p>
+        </div>
+        <a class="btn btn--fill" href="#suchauftrag">Suchauftrag für Mietobjekte<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vermieten: für Eigentümer -->
+  <section class="section vermieten" id="vermieten" data-baustein="vermieten" data-baustein-name="Vermieten" aria-labelledby="t-vermieten">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-vermieten">Vermieten, ohne jede Anfrage selbst zu beantworten.</h2>
+        <p class="t-lead">Wir übernehmen die Arbeit bis zum Einzug. Die Entscheidung, wer einzieht, bleibt bei Ihnen.</p>
+      </div>
+      <ol class="leiste">
+        <li><span class="leiste__nr" aria-hidden="true">1</span><h3>Miete einschätzen</h3><p>Was Wohnungen in der Nähe kosten und was der Zustand hergibt.</p></li>
+        <li><span class="leiste__nr" aria-hidden="true">2</span><h3>Anzeige mit Fotos</h3><p>Mit Grundriss und den Angaben aus dem Energieausweis.</p></li>
+        <li><span class="leiste__nr" aria-hidden="true">3</span><h3>Anfragen vorsortieren</h3><p>Wir sprechen mit den Interessenten, bevor sie besichtigen.</p></li>
+        <li><span class="leiste__nr" aria-hidden="true">4</span><h3>Unterlagen prüfen</h3><p>Selbstauskunft, Einkommen und Bonität legen wir Ihnen vor.</p></li>
+        <li><span class="leiste__nr" aria-hidden="true">5</span><h3>Vertrag und Übergabe</h3><p>Mietvertrag vorbereiten, Zähler ablesen, Protokoll schreiben.</p></li>
+      </ol>
+      <p class="vermieten__fuss"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Als Auftraggeber zahlen Sie die Provision. Wie hoch sie ist, steht vorher im Vertrag.</p>
+    </div>
+  </section>
+
+  <!-- Kapitalanlage mit Rendite-Rechner (reine Rechnung mit den Werten des Besuchers, nichts erfunden). Startwerte sind Beispiele. -->
+  <section class="section rechner anlage ton-flaeche" id="kapitalanlage" data-baustein="kapitalanlage" data-baustein-name="Kapitalanlage" aria-labelledby="t-anlage">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-anlage">Lohnt sich die Wohnung als Anlage?</h2>
+        <p class="t-lead">Eine erste Antwort gibt die Mietrendite: Wie viel Miete bringt das Objekt im Jahr, gemessen am Kaufpreis?</p>
+      </div>
+      <div class="rechner__karte" data-braucht-js>
+        <form class="rechner__eingaben" data-rendite-form>
+          <div class="rfeld">
+            <label for="r-preis">Kaufpreis</label>
+            <div class="rfeld__zeile"><input id="r-preis" type="number" inputmode="numeric" min="0" step="1000" value="250000"><span>€</span></div>
+          </div>
+          <div class="rfeld">
+            <label for="r-miete">Kaltmiete im Monat</label>
+            <div class="rfeld__zeile"><input id="r-miete" type="number" inputmode="numeric" min="0" step="10" value="900"><span>€</span></div>
+          </div>
+        </form>
+        <div class="rechner__ergebnis rechner__ergebnis--zwei" aria-live="polite">
+          <div class="zahl"><span class="zahl__klein">Bruttomietrendite</span><span class="zahl__gross" data-r="rendite">4,3 %</span><span class="zahl__text" data-r="jahresmiete">10.800 € Kaltmiete im Jahr</span></div>
+          <div class="zahl"><span class="zahl__klein">Kaufpreisfaktor</span><span class="zahl__gross" data-r="faktor">23,1</span><span class="zahl__text">Jahresmieten bezahlen den Kaufpreis</span></div>
+        </div>
+        <p class="rechner__hinweis"><strong>Beispielwerte.</strong> Brutto heißt: ohne Nebenkosten beim Kauf, ohne Instandhaltung, Verwaltung und Leerstand. Diese Kosten senken die Rendite. Bei vermieteten Objekten prüfen wir mit Ihnen Mietverträge, Zustand und bei Wohnungen die Rücklage der Gemeinschaft.</p>
+      </div>
+      <div class="anlage__links">
+        <a class="link" href="#nebenkosten">Nebenkosten rechnen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        <a class="link" href="#suchauftrag">Suchauftrag für Anlageobjekte<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gebiet: Orte mit echten Namen (Halle (Westf.) und Altkreis Halle), dazu amtliche Daten statt erfundener Quadratmeterpreise.
+       Für einen Kunden: zu jedem Ort zwei Sätze, die der Makler aus eigener Erfahrung kennt. -->
+  <section class="section gebiet" id="gebiet" data-baustein="gebiet" data-baustein-name="Unser Gebiet" aria-labelledby="t-gebiet">
+    <div class="wrap zwei">
+      <div>
+        <h2 class="t-h2" id="t-gebiet">Halle (Westf.) und die Orte ringsum.</h2>
+        <p class="t-lead">Wir arbeiten in Halle am Teutoburger Wald und in den Nachbarorten. Liegt Ihr Haus woanders, fragen Sie trotzdem.</p>
+        <div class="orte">
+          <h3>Halle (Westf.)</h3>
+          <ul class="orte__liste"><li>Innenstadt</li><li>Künsebeck</li><li>Hörste</li><li>Bokel</li><li>Hesseln</li><li>Kölkebeck</li><li>Tatenhausen</li><li>Ascheloh</li></ul>
+          <h3>Nachbarorte</h3>
+          <ul class="orte__liste"><li>Steinhagen</li><li>Werther (Westf.)</li><li>Borgholzhausen</li><li>Versmold</li><li>Bielefeld</li></ul>
+        </div>
+      </div>
+      <div class="infokarten">
+        <div class="infokarte">
+          <h3>Bodenrichtwerte</h3>
+          <p>Was ein Quadratmeter Bauland in Ihrer Straße ungefähr wert ist, zeigt die amtliche Karte BORIS-NRW.</p>
+          <a class="link" href="https://www.boris.nrw.de" rel="noopener">BORIS-NRW öffnen<svg class="icon" aria-hidden="true"><use href="#i-extern"/></svg></a>
+        </div>
+        <div class="infokarte">
+          <h3>Grundstücksmarktbericht</h3>
+          <p>Der Gutachterausschuss im Kreis Gütersloh wertet jedes Jahr die Kaufpreise aus. Den Bericht finden Sie ebenfalls bei BORIS-NRW.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team: Platzhalter. Keine erfundenen Personen, Fotos oder Titel. Für einen Kunden: echte Fotos, Namen, Qualifikation mit Quelle
+       (z. B. Sachkunde, Weiterbildung nach § 34c Abs. 2a GewO), Telefon-Durchwahl. -->
+  <section class="section team ton-flaeche" id="team" data-baustein="team" data-baustein-name="Wer Sie berät" aria-labelledby="t-team">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-team">Wer Sie berät.</h2>
+        <p class="t-lead">Wer Ihr Haus verkauft, sollten Sie kennen. Hier stellt sich das Büro mit Foto, Namen und Ausbildung vor.</p>
+      </div>
+      <ul class="platz__raster">
+        <li class="platz"><svg class="icon" aria-hidden="true"><use href="#i-mensch"/></svg><p><strong>Foto und Name</strong><span>Inhaberin oder Inhaber, mit Ausbildung und Durchwahl</span></p></li>
+        <li class="platz"><svg class="icon" aria-hidden="true"><use href="#i-mensch"/></svg><p><strong>Foto und Name</strong><span>Ansprechpartner für Vermietung</span></p></li>
+        <li class="platz"><svg class="icon" aria-hidden="true"><use href="#i-mensch"/></svg><p><strong>Foto und Name</strong><span>Assistenz, Termine und Unterlagen</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kundenstimmen: bewusst leer. Wir erfinden keine Bewertungen (UWG). Für einen Kunden: echte Stimmen mit Namen und Erlaubnis,
+       am besten mit Link zu Google oder einem Bewertungsportal, damit man sie prüfen kann. -->
+  <section class="section stimmen" id="stimmen" data-baustein="stimmen" data-baustein-name="Kundenstimmen" aria-labelledby="t-stimmen">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-stimmen">Was Kunden sagen.</h2>
+      </div>
+      <div class="platz platz--breit">
+        <svg class="icon" aria-hidden="true"><use href="#i-zitat"/></svg>
+        <p><strong>Platz für echte Bewertungen</strong><span>Mit Namen, Ort und Erlaubnis der Kunden. In der Vorlage bleibt er leer, weil wir keine Stimmen erfinden.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fragen-bereich ton-flaeche" id="fragen" data-baustein="fragen" data-baustein-name="Fragen und Antworten" aria-labelledby="t-fragen">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-fragen">Fragen und Antworten.</h2>
+      </div>
+      <!-- Antworten nur mit gesicherten Angaben (Gesetz) oder allgemein. Für einen Kunden: mit ihm abstimmen.
+           Quellen: § 87 GEG, § 79 Abs. 4 GEG, § 23 EStG, § 656a BGB, § 311b BGB, § 17 Abs. 2a BeurkG, § 551 BGB, § 34c GewO -->
+      <div class="fragen">
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Verkaufen</h3>
+          <details class="frage"><summary>Was kostet mich der Verkauf mit einem Makler?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Provision zahlen Sie nur, wenn der Kaufvertrag zustande kommt. Wie hoch sie ist, steht im Maklervertrag. Bei einer Wohnung oder einem Einfamilienhaus zahlen Sie und der Käufer gleich viel.</p></details>
+          <details class="frage"><summary>Wie lange dauert ein Hausverkauf?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Das hängt vor allem von Preis, Lage und den Unterlagen ab. Nach dem Notartermin vergehen meist noch einige Wochen bis zum Geld. Der Notar prüft vorher, ob alles erledigt ist, zum Beispiel die Löschung alter Grundschulden.</p></details>
+          <details class="frage"><summary>Brauche ich einen Energieausweis?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Ja, beim Verkauf und bei der Vermietung. Seine wichtigsten Werte müssen schon in der Anzeige stehen, spätestens bei der Besichtigung muss er vorliegen. Ausgenommen sind Baudenkmäler.</p></details>
+          <details class="frage"><summary>Kann ich verkaufen, wenn das Haus noch nicht abbezahlt ist?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Ja. Der Rest des Kredits wird aus dem Kaufpreis bezahlt, das regelt der Notar. Ob Ihre Bank eine Gebühr für die frühe Rückzahlung verlangt, klären Sie vorher mit ihr.</p></details>
+          <details class="frage"><summary>Muss ich auf den Verkauf Steuern zahlen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Haben Sie selbst darin gewohnt, im Jahr des Verkaufs und in den zwei Jahren davor, meist nicht. Sonst kann Steuer anfallen, wenn zwischen Kauf und Verkauf weniger als zehn Jahre liegen. Das klären Sie mit Ihrer Steuerberatung.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Kaufen</h3>
+          <details class="frage"><summary>Welche Nebenkosten kommen zum Kaufpreis dazu?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>In Nordrhein-Westfalen 6,5 % Grunderwerbsteuer, rund 2 % für Notar und Grundbuch und, falls im Exposé genannt, die Käuferprovision. Der Rechner auf dieser Seite zeigt die Beträge.</p></details>
+          <details class="frage"><summary>Ab wann ist ein Kauf verbindlich?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Erst mit dem Termin beim Notar. Eine Zusage vorher ist wichtig für die Planung, aber noch kein Vertrag.</p></details>
+          <details class="frage"><summary>Wann bekomme ich den Kaufvertrag zu lesen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Der Notar schickt Ihnen den Entwurf in der Regel zwei Wochen vor dem Termin. Fragen dazu beantworten der Notar und wir.</p></details>
+          <details class="frage"><summary>Wie viel Eigenkapital brauche ich?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Das entscheidet Ihre Bank. Viele Banken möchten, dass Sie mindestens die Nebenkosten selbst zahlen. Klären Sie das am besten vor der ersten Besichtigung.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Mieten und vermieten</h3>
+          <details class="frage"><summary>Zahle ich als Mieter eine Provision?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Nur wenn Sie uns selbst mit der Suche beauftragt haben. Hat der Vermieter uns beauftragt, zahlt er.</p></details>
+          <details class="frage"><summary>Welche Unterlagen brauche ich für eine Wohnung?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Meist eine Selbstauskunft, Nachweise über Ihr Einkommen, eine Auskunft über Ihre Bonität und den Personalausweis.</p></details>
+          <details class="frage"><summary>Wie hoch darf die Kaution sein?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Höchstens drei Monatsmieten ohne Nebenkosten. Mieter dürfen sie in drei Raten zahlen.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Vertrag und Vertrauen</h3>
+          <details class="frage"><summary>Brauche ich einen schriftlichen Maklervertrag?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Beim Verkauf einer Wohnung oder eines Einfamilienhauses muss er in Textform vorliegen. Eine E-Mail reicht dafür.</p></details>
+          <details class="frage"><summary>Wer prüft Immobilienmakler?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Makler brauchen eine Erlaubnis nach § 34c der Gewerbeordnung. Welche Behörde uns die Erlaubnis erteilt hat, steht im Impressum.</p></details>
+          <details class="frage"><summary>Was passiert mit meinen Daten?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Wir nutzen sie nur für Ihre Anfrage. Der Chat auf dieser Seite speichert nichts, was Sie tippen, bleibt in Ihrem Browser.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt: Rückruf als kleinster Schritt (Textvergleich: von Poll). Name und Telefon reichen. -->
+  <section class="section kontakt" id="kontakt" data-baustein="kontakt" data-baustein-name="Rückruf und Anfrage" aria-labelledby="t-kontakt">
+    <div class="wrap anfrage">
+      <div class="anfrage__info">
+        <h2 class="t-h2" id="t-kontakt" data-weg-text='{"informieren": "Frage stellen.", "kaufen": "Exposé oder Rückruf anfordern.", "mieten": "Exposé oder Rückruf anfordern."}'>Rückruf anfordern.</h2>
+        <p class="t-lead">Name und Telefonnummer reichen. Sagen Sie uns, wann wir Sie am besten erreichen.</p>
+        <ul class="anfrage__fakten">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span>Wir rufen zu der Zeit an, die Sie wählen.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Das erste Gespräch kostet Sie nichts und verpflichtet Sie zu nichts.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-ort"/></svg><span>Immobilien Mustermann, Musterstraße, 33790 Halle (Westf.)</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:anfrage@example.com">anfrage@example.com</a></li>
+        </ul>
+      </div>
+      <form class="form" id="form" data-mail-form data-betreff="Rückruf" novalidate>
+        <fieldset class="feld">
+          <legend>Worum geht es?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="anliegen" value="Verkaufen"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Verkaufen</span></label>
+            <label class="chip"><input type="checkbox" name="anliegen" value="Wert erfahren"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wert erfahren</span></label>
+            <label class="chip"><input type="checkbox" name="anliegen" value="Kaufen"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Kaufen</span></label>
+            <label class="chip"><input type="checkbox" name="anliegen" value="Mieten"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mieten</span></label>
+            <label class="chip"><input type="checkbox" name="anliegen" value="Vermieten"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Vermieten</span></label>
+            <label class="chip"><input type="checkbox" name="anliegen" value="Erbe, Trennung oder Umzug"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Erbe, Trennung, Umzug</span></label>
+            <label class="chip"><input type="checkbox" name="anliegen" value="Kapitalanlage"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Kapitalanlage</span></label>
+          </div>
+        </fieldset>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="fehler" id="e-name"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie Ihren Namen an.</span>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="f-tel">Telefon</label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-tel">
+            <span class="fehler" id="e-tel"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie eine Telefonnummer an.</span>
+          </div>
+        </div>
+        <fieldset class="feld">
+          <legend>Wann erreichen wir Sie am besten? <span class="muted">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="zeit" value="vormittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Vormittags</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="mittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mittags</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="nachmittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Nachmittags</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="abends"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Abends</span></label>
+          </div>
+        </fieldset>
+        <div class="feld--zwei">
+          <div class="feld">
+            <label for="f-mail">E-Mail <span class="muted">(optional)</span></label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-mail">
+            <span class="fehler" id="e-mail"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte prüfen Sie die E-Mail-Adresse.</span>
+          </div>
+          <div class="feld">
+            <label for="f-ort">Ort der Immobilie <span class="muted">(optional)</span></label>
+            <input id="f-ort" name="ort" type="text" autocomplete="address-level2" list="orte">
+          </div>
+        </div>
+        <div class="feld">
+          <label for="f-text">Nachricht <span class="muted">(optional)</span></label>
+          <textarea id="f-text" name="nachricht" rows="3"></textarea>
+        </div>
+        <!-- Zusatzzeilen für die E-Mail: füllen die Bausteine (Ansicht, Wert-Check, Unterlagen, Objekt) -->
+        <input type="hidden" name="ansicht" data-zeile="Ansicht">
+        <input type="hidden" name="wert_check" data-zeile="Wert-Check">
+        <input type="hidden" name="wunsch" data-zeile="Wunsch">
+        <input type="hidden" name="objekt" data-zeile="Objekt">
+        <input type="hidden" name="unterlagen" data-zeile="Unterlagen">
+        <button class="btn btn--fill btn--gross" type="submit" data-weg-text='{"informieren": "Frage senden"}'>Rückruf anfordern</button>
+        <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diese Anfrage (<a href="datenschutz.html">Datenschutz</a>).</p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-adaptiv-nach-tor>
+  <div class="wrap">
+    <div class="foot__spalten">
+      <div>
+        <h2>Leistungen</h2>
+        <ul><li><a href="#verkauf-ablauf">Verkaufen</a></li><li><a href="#wert-check">Wert-Check</a></li><li><a href="#objekte">Kaufen und mieten</a></li><li><a href="#vermieten">Vermieten</a></li><li><a href="#kapitalanlage">Kapitalanlage</a></li></ul>
+      </div>
+      <div>
+        <h2>Wissen</h2>
+        <ul><li><a href="#kosten">Kosten</a></li><li><a href="#unterlagen">Unterlagen-Liste</a></li><li><a href="#nebenkosten">Nebenkosten-Rechner</a></li><li><a href="#lebenslagen">Erbe, Trennung, Umzug</a></li><li><a href="#fragen">Fragen und Antworten</a></li></ul>
+      </div>
+      <div>
+        <h2>Immobilien Mustermann</h2>
+        <ul><li><a href="#kontakt">Musterstraße, 33790 Halle (Westf.)</a></li><li><a href="#kontakt">Rückruf anfordern</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
+      </div>
+    </div>
+    <div class="foot__klein">
+      <p>Vorlage: Firmenname, Adresse, Objekte und alle Beispielangaben sind erfunden. Rechtliche Hinweise sind allgemein und ersetzen keine Beratung im Einzelfall.</p>
+      <p>Foto oben: „Halle (Westf.) - Bergkamp 1“ von DeFra290185, Wikimedia Commons, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten.</p>
+    </div>
+    <div class="foot__unten">
+      <a class="brand" href="#inhalt"><svg aria-hidden="true"><use href="#zeichen"/></svg><span class="brand__text"><span class="brand__zeile">Immobilien</span> Mustermann</span></a>
+      <p>© 2026 Immobilien Mustermann</p>
+      <nav class="foot__recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Chat "Assistent von Immobilien Mustermann": Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten, keine KI.
+     Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. Anleitung: README.md -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Mustermann-Assistent",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich antworte mit den Angaben von dieser Seite und zeige Ihnen den passenden Abschnitt. Was hier nicht steht, gebe ich an das Büro weiter.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich beantworte Fragen zu Verkauf, Kauf, Miete und Vermietung. Was ich nicht sicher weiß, gebe ich an das Büro weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#f-text",
+  "start": ["verkaufen", "wert", "kaufen", "kosten"],
+  "themen": {
+    "verkaufen": {
+      "frage": "Ich möchte verkaufen",
+      "stichworte": ["verkaufen", "verkauf", "haus loswerden", "wohnung verkaufen", "haus verkaufen", "abgeben"],
+      "ereignis": "weg",
+      "wert": "verkaufen",
+      "antwort": "Ich habe die Seite auf „Immobilie verkaufen“ umgestellt. Am Anfang steht der Wert, dann der Ablauf in fünf Schritten bis zum Notar. Nach dem ersten Gespräch entscheiden Sie, ob Sie mit dem Büro zusammenarbeiten.",
+      "aktionen": [{"text": "Ablauf ansehen", "springen": "#verkauf-ablauf"}, {"text": "Rückruf anfordern", "ereignis": "anliegen", "wert": "Verkaufen", "springen": "#kontakt", "fokus": "#f-name"}],
+      "weiter": ["wert", "kosten", "unterlagen", "dauer"]
+    },
+    "wert": {
+      "frage": "Was ist mein Haus wert?",
+      "stichworte": ["wert", "wie viel bekomme", "bewertung", "bewerten", "marktwert", "was bringt", "schaetzen", "einschaetzung", "preis meines"],
+      "ereignis": "weg",
+      "wert": "wert",
+      "antwort": "Im Wert-Check beantworten Sie fünf Fragen. Eine Zahl rechnet die Seite bewusst nicht aus: Ein Wert ohne Besichtigung ist nur ein grober Richtwert. Die Einschätzung bekommen Sie vom Büro, am Telefon oder bei einem Termin vor Ort.",
+      "aktionen": [{"text": "Wert-Check starten", "springen": "#wert-check"}],
+      "weiter": ["bodenrichtwert", "verkaufen", "kosten"]
+    },
+    "bodenrichtwert": {
+      "frage": "Wo finde ich Bodenrichtwerte?",
+      "stichworte": ["bodenrichtwert", "boris", "grundstueckswert", "quadratmeterpreis", "marktbericht", "gutachterausschuss"],
+      "antwort": "Amtliche Bodenrichtwerte zeigt die Karte BORIS-NRW, kostenlos. Dort steht auch der Grundstücksmarktbericht des Gutachterausschusses im Kreis Gütersloh.",
+      "aktionen": [{"text": "BORIS-NRW öffnen", "link": "https://www.boris.nrw.de"}],
+      "weiter": ["wert", "gebiet"]
+    },
+    "kosten": {
+      "frage": "Was kostet ein Makler?",
+      "stichworte": ["kost", "provision", "courtage", "gebuehr", "was verlangen", "teuer", "prozent"],
+      "antwort": "Provision zahlen Sie nur, wenn ein Vertrag zustande kommt. Wie hoch sie ist, steht im Maklervertrag, bevor das Büro anfängt. Bei Wohnung oder Einfamilienhaus zahlen Verkäufer und Käufer gleich viel. Das erste Gespräch kostet nichts.",
+      "aktionen": [{"text": "Kosten ansehen", "springen": "#kosten"}],
+      "weiter": ["nebenkosten", "vertrag", "mieter_provision"]
+    },
+    "vertrag": {
+      "frage": "Brauche ich einen Maklervertrag?",
+      "stichworte": ["maklervertrag", "vertrag", "textform", "schriftlich", "alleinauftrag", "unterschreiben"],
+      "antwort": "Beim Verkauf einer Wohnung oder eines Einfamilienhauses muss der Maklervertrag in Textform vorliegen. Eine E-Mail reicht. Darin steht auch die Höhe der Provision.",
+      "weiter": ["kosten", "verkaufen"]
+    },
+    "ablauf": {
+      "frage": "Wie läuft ein Verkauf ab?",
+      "stichworte": ["ablauf", "wie laeuft", "schritte", "vorgehen", "was passiert", "notar"],
+      "antwort": "In fünf Schritten: Gespräch und Bewertung, Unterlagen und Exposé, Anzeigen und Besichtigungen, Käufer wählen, Notar und Übergabe. Bei jedem Schritt steht auf der Seite, was Sie tun und was das Büro übernimmt.",
+      "aktionen": [{"text": "Ablauf ansehen", "springen": "#verkauf-ablauf"}],
+      "weiter": ["unterlagen", "dauer", "kosten"]
+    },
+    "unterlagen": {
+      "frage": "Welche Unterlagen brauche ich?",
+      "stichworte": ["unterlagen", "dokumente", "papiere", "grundbuch", "flurkarte", "grundriss", "teilungserklaerung"],
+      "antwort": "Unter anderem Grundbuchauszug, Flurkarte, Energieausweis, Grundrisse und Wohnflächenberechnung. Bei Wohnungen kommen Teilungserklärung und Protokolle dazu. Die Liste auf der Seite können Sie abhaken und drucken.",
+      "aktionen": [{"text": "Liste öffnen", "springen": "#unterlagen"}],
+      "weiter": ["energieausweis", "ablauf"]
+    },
+    "energieausweis": {
+      "frage": "Brauche ich einen Energieausweis?",
+      "stichworte": ["energieausweis", "energie", "bedarfsausweis", "verbrauchsausweis", "effizienzklasse", "geg"],
+      "antwort": "Ja, beim Verkauf und bei der Vermietung. Seine wichtigsten Werte gehören schon in die Anzeige, spätestens bei der Besichtigung muss er vorliegen. Ausgenommen sind Baudenkmäler.",
+      "weiter": ["unterlagen", "verkaufen"]
+    },
+    "dauer": {
+      "frage": "Wie lange dauert ein Verkauf?",
+      "stichworte": ["wie lange", "dauer", "wann verkauft", "zeit", "schnell"],
+      "antwort": "Das hängt vor allem von Preis, Lage und den Unterlagen ab. Nach dem Notartermin vergehen meist noch einige Wochen bis zum Geld, weil der Notar vorher prüft, ob alles erledigt ist.",
+      "weiter": ["ablauf", "mensch"]
+    },
+    "steuer": {
+      "frage": "Muss ich Steuern zahlen?",
+      "stichworte": ["steuer", "spekulationsfrist", "spekulationssteuer", "finanzamt", "zehn jahre"],
+      "antwort": "Haben Sie selbst darin gewohnt, im Jahr des Verkaufs und in den zwei Jahren davor, meist nicht. Sonst kann Steuer anfallen, wenn zwischen Kauf und Verkauf weniger als zehn Jahre liegen. Das klären Sie bitte mit Ihrer Steuerberatung.",
+      "weiter": ["verkaufen", "erbe"]
+    },
+    "kaufen": {
+      "frage": "Ich suche ein Haus oder eine Wohnung",
+      "stichworte": ["kaufen", "suche ein haus", "suche eine wohnung", "angebote", "objekte", "exposes", "zum kauf"],
+      "ereignis": "weg",
+      "wert": "kaufen",
+      "antwort": "Ich habe die Seite auf „Immobilie kaufen“ umgestellt: Angebote, Suchauftrag und der Rechner für die Nebenkosten stehen jetzt oben.",
+      "aktionen": [{"text": "Angebote ansehen", "springen": "#objekte"}, {"text": "Suchauftrag anlegen", "springen": "#suchauftrag"}],
+      "weiter": ["nebenkosten", "suchauftrag", "verbindlich"]
+    },
+    "suchauftrag": {
+      "frage": "Suchauftrag anlegen",
+      "stichworte": ["suchauftrag", "suchprofil", "benachrichtigen", "melden wenn", "neue angebote"],
+      "antwort": "Im Suchauftrag sagen Sie, was Sie suchen und wo. Kommt ein passendes Objekt herein, meldet sich das Büro bei Ihnen. Manche Eigentümer bieten ihr Haus nicht öffentlich an, auch davon erfahren Sie so.",
+      "aktionen": [{"text": "Suchauftrag öffnen", "springen": "#suchauftrag", "fokus": "#such-form input"}],
+      "weiter": ["kaufen", "mieten"]
+    },
+    "nebenkosten": {
+      "frage": "Welche Nebenkosten kommen dazu?",
+      "stichworte": ["nebenkosten", "kaufnebenkosten", "grunderwerbsteuer", "notarkosten", "grundbuch", "eigenkapital"],
+      "antwort": "In Nordrhein-Westfalen 6,5 % Grunderwerbsteuer, rund 2 % für Notar und Grundbuch und, wenn im Exposé genannt, die Käuferprovision. Der Rechner auf der Seite zeigt die Beträge für Ihren Kaufpreis.",
+      "aktionen": [{"text": "Rechner öffnen", "springen": "#nebenkosten"}],
+      "weiter": ["verbindlich", "kaufen"]
+    },
+    "verbindlich": {
+      "frage": "Wann ist ein Kauf verbindlich?",
+      "stichworte": ["verbindlich", "reservieren", "reservierung", "zusage", "kaufvertrag", "entwurf"],
+      "antwort": "Erst mit dem Termin beim Notar. Den Vertragsentwurf bekommen Sie in der Regel zwei Wochen vorher, damit Sie ihn in Ruhe lesen können.",
+      "aktionen": [{"text": "Ablauf beim Kauf", "springen": "#kauf-ablauf"}],
+      "weiter": ["nebenkosten", "kaufen"]
+    },
+    "mieten": {
+      "frage": "Ich suche eine Mietwohnung",
+      "stichworte": ["mieten", "mietwohnung", "wohnung suchen", "miete", "zur miete", "mieter"],
+      "ereignis": "weg",
+      "wert": "mieten",
+      "antwort": "Ich habe die Seite auf „Wohnung oder Haus mieten“ umgestellt. Dort stehen die Angebote und die Unterlagen, die Vermieter meist sehen möchten.",
+      "aktionen": [{"text": "Unterlagen ansehen", "springen": "#mieten"}],
+      "weiter": ["mieter_provision", "kaution", "suchauftrag"]
+    },
+    "mieter_provision": {
+      "frage": "Zahle ich als Mieter Provision?",
+      "stichworte": ["mieter provision", "bestellerprinzip", "provision mieter", "maklergebuehr miete", "zahlt der mieter"],
+      "antwort": "Nur wenn Sie das Büro selbst mit der Suche beauftragt haben. Hat der Vermieter es beauftragt, zahlt er. So schreibt es das Gesetz bei Mietwohnungen vor.",
+      "weiter": ["kaution", "mieten"]
+    },
+    "kaution": {
+      "frage": "Wie hoch darf die Kaution sein?",
+      "stichworte": ["kaution", "mietsicherheit", "drei monatsmieten"],
+      "antwort": "Höchstens drei Monatsmieten ohne Nebenkosten. Sie dürfen die Kaution in drei Raten zahlen.",
+      "weiter": ["mieten", "mieter_provision"]
+    },
+    "vermieten": {
+      "frage": "Ich möchte vermieten",
+      "stichworte": ["vermieten", "vermietung", "mieter finden", "neuer mieter", "vermieter"],
+      "ereignis": "weg",
+      "wert": "vermieten",
+      "antwort": "Ich habe die Seite auf „Vermieten“ umgestellt. Das Büro übernimmt Anzeige, Besichtigungen und die Prüfung der Unterlagen. Wer einzieht, entscheiden Sie. Als Auftraggeber zahlen Sie die Provision.",
+      "aktionen": [{"text": "Vermietung ansehen", "springen": "#vermieten"}, {"text": "Rückruf anfordern", "ereignis": "anliegen", "wert": "Vermieten", "springen": "#kontakt", "fokus": "#f-name"}],
+      "weiter": ["energieausweis", "kosten"]
+    },
+    "erbe": {
+      "frage": "Ich habe ein Haus geerbt",
+      "stichworte": ["geerbt", "erbe", "erbschaft", "erbengemeinschaft", "nachlass", "erbschein", "verstorben"],
+      "ereignis": "weg",
+      "wert": "lebenslage",
+      "antwort": "Zuerst kommen die Erben ins Grundbuch, dafür brauchen Sie den Erbschein oder ein notarielles Testament. Innerhalb von zwei Jahren nach dem Erbfall kostet diese Änderung keine Gebühr. Gehört das Haus mehreren Erben, müssen alle dem Verkauf zustimmen.",
+      "aktionen": [{"text": "Mehr dazu", "springen": "#lebenslagen"}, {"text": "Wert-Check starten", "springen": "#wert-check"}],
+      "weiter": ["wert", "steuer", "mensch"]
+    },
+    "trennung": {
+      "frage": "Wir trennen uns",
+      "stichworte": ["trennung", "scheidung", "getrennt", "ex partner", "auszug"],
+      "ereignis": "weg",
+      "wert": "lebenslage",
+      "antwort": "Ein neutraler Marktwert ist die Grundlage, ob einer das Haus übernimmt oder beide verkaufen. Auf Wunsch spricht das Büro mit Ihnen beiden. Rechtliche Fragen klären Sie bitte mit Ihrer Anwältin oder Ihrem Anwalt.",
+      "aktionen": [{"text": "Wert-Check starten", "springen": "#wert-check"}],
+      "weiter": ["wert", "mensch"]
+    },
+    "alter": {
+      "frage": "Das Haus wird uns zu groß",
+      "stichworte": ["zu gross", "alter", "seniorenwohnung", "pflege", "wohnrecht", "niessbrauch", "kleiner wohnen"],
+      "ereignis": "weg",
+      "wert": "lebenslage",
+      "antwort": "Verkaufen und trotzdem wohnen bleiben geht mit einem Wohnrecht oder Nießbrauch im Kaufvertrag. Das Büro nimmt sich Zeit für Gespräche mit Ihnen und, wenn Sie möchten, mit Ihren Kindern.",
+      "aktionen": [{"text": "Mehr dazu", "springen": "#lebenslagen"}],
+      "weiter": ["wert", "steuer", "mensch"]
+    },
+    "anlage": {
+      "frage": "Rendite einer Wohnung",
+      "stichworte": ["rendite", "kapitalanlage", "anlage", "investieren", "anleger", "kaufpreisfaktor", "vermietet kaufen"],
+      "ereignis": "weg",
+      "wert": "anlage",
+      "antwort": "Der Rechner auf der Seite zeigt die Bruttomietrendite und den Kaufpreisfaktor für Ihre Zahlen. Brutto heißt: ohne Nebenkosten, Instandhaltung, Verwaltung und Leerstand.",
+      "aktionen": [{"text": "Rendite rechnen", "springen": "#kapitalanlage"}],
+      "weiter": ["nebenkosten", "suchauftrag"]
+    },
+    "gebiet": {
+      "frage": "In welchen Orten sind Sie tätig?",
+      "stichworte": ["wo", "gebiet", "umgebung", "region", "steinhagen", "werther", "borgholzhausen", "versmold", "bielefeld", "ortsteil"],
+      "antwort": "In Halle (Westf.) und den Nachbarorten Steinhagen, Werther, Borgholzhausen, Versmold und Bielefeld. Liegt Ihr Haus woanders, fragen Sie trotzdem.",
+      "aktionen": [{"text": "Gebiet ansehen", "springen": "#gebiet"}],
+      "weiter": ["wert", "mensch"]
+    },
+    "mensch": {
+      "frage": "Mit einem Menschen sprechen",
+      "stichworte": ["mensch", "mitarbeiter", "anrufen", "rueckruf", "telefon", "kontakt", "sprechen", "termin"],
+      "antwort": "Gern. Fordern Sie einen Rückruf an und wählen Sie, wann es Ihnen passt. Name und Telefonnummer reichen.",
+      "aktionen": [{"text": "Rückruf anfordern", "springen": "#kontakt", "fokus": "#f-name"}],
+      "weiter": ["kosten", "wert"]
+    },
+    "daten": {
+      "frage": "Was passiert mit meinen Daten?",
+      "stichworte": ["daten", "datenschutz", "gespeichert", "speichern sie", "dsgvo"],
+      "antwort": "Dieser Assistent speichert nichts. Was Sie tippen, bleibt in Ihrem Browser. Ihre Angaben aus einer Anfrage nutzt das Büro nur für diese Anfrage.",
+      "aktionen": [{"text": "Datenschutz lesen", "link": "datenschutz.html"}]
+    },
+    "ki": {
+      "frage": "Sind Sie eine KI?",
+      "stichworte": ["ki", "bot", "roboter", "chatgpt", "kuenstliche", "mensch oder"],
+      "antwort": "Nein. Ich bin ein automatischer Assistent mit festen Antworten aus dieser Seite, keine KI. Fragen, die ich nicht beantworten kann, helfe ich Ihnen an das Büro zu schicken.",
+      "antwort_ki": "Ja, ich bin ein KI-Assistent. Was ich nicht sicher weiß, gebe ich an das Büro weiter.",
+      "weiter": ["mensch", "kosten"]
+    },
+    "hallo": {
+      "frage": "Hallo",
+      "stichworte": ["hallo", "hi", "guten tag", "moin", "servus", "hey"],
+      "antwort": "Guten Tag. Möchten Sie verkaufen, kaufen, mieten oder vermieten?",
+      "weiter": ["verkaufen", "kaufen", "mieten", "vermieten"]
+    },
+    "danke": {
+      "frage": "Danke",
+      "stichworte": ["danke", "vielen dank", "super", "prima", "toll"],
+      "antwort": "Gern. Wenn Sie noch etwas wissen möchten, fragen Sie einfach."
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dazu steht nichts auf dieser Seite. Ich kann Ihre Frage in die Anfrage übernehmen, dann antwortet das Büro Ihnen direkt.",
+    "aktionen": [{"text": "Frage in die Anfrage übernehmen", "frage": true, "springen": "#kontakt", "fokus": "#f-text"}],
+    "weiter": ["verkaufen", "kosten", "mensch"]
+  }
+}
+</script>
+<!-- Baupläne der adaptiven Seite. Nur Bausteine, die oben im HTML stehen.
+     wege[].bausteine: Reihenfolge der Mitte · nav: Navigation · cta: Knopf in der Kopfzeile
+     signale.worte: Wörter in ?utm_campaign, utm_term, utm_content · verweilen: Punkte für Lesezeit (ab 6 Sekunden)
+     signale.klicks: Punkte für Klicks (CSS-Selektor) · ab "schwelle" Punkten schlägt die Seite den Weg einmal vor -->
+<script type="application/json" id="adaptiv-daten">
+{
+  "speicher": "makler-weg",
+  "tor": true,
+  "schwelle": 3,
+  "verweilen_sekunden": 6,
+  "wege": [
+    {
+      "id": "verkaufen",
+      "titel": "Immobilie verkaufen",
+      "kurz": "Verkaufen",
+      "bausteine": ["wert-check", "verkauf-ablauf", "kosten", "unterlagen", "lebenslagen", "gebiet", "team", "stimmen", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Wert-Check", "ziel": "#wert-check"}, {"text": "Ablauf", "ziel": "#verkauf-ablauf"}, {"text": "Kosten", "ziel": "#kosten"},
+        {"text": "Unterlagen", "ziel": "#unterlagen"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Rückruf anfordern", "ziel": "#kontakt"},
+      "vorschlag": "Möchten Sie verkaufen? Die Seite kann sich darauf einstellen: Wert-Check, Ablauf und Kosten zuerst.",
+      "signale": {
+        "worte": ["verkaufen", "verkauf", "haus verkaufen", "wohnung verkaufen", "eigentuemer"],
+        "verweilen": {"verkauf-ablauf": 2, "kosten": 1, "unterlagen": 2},
+        "klicks": {"[data-unterlagen] input": 1}
+      }
+    },
+    {
+      "id": "wert",
+      "titel": "Wert erfahren",
+      "kurz": "Wert",
+      "bausteine": ["wert-check", "gebiet", "verkauf-ablauf", "kosten", "unterlagen", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Wert-Check", "ziel": "#wert-check"}, {"text": "Gebiet", "ziel": "#gebiet"}, {"text": "Ablauf", "ziel": "#verkauf-ablauf"},
+        {"text": "Kosten", "ziel": "#kosten"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Wert-Check starten", "ziel": "#wert-check"},
+      "vorschlag": "Möchten Sie wissen, was Ihre Immobilie wert ist? Die Seite kann Ihnen zuerst den Wert-Check zeigen.",
+      "signale": {
+        "worte": ["bewertung", "wert", "immobilienbewertung", "marktwert", "was ist mein haus wert"],
+        "verweilen": {"wert-check": 3, "gebiet": 1},
+        "klicks": {"[data-wert-check] input": 1}
+      }
+    },
+    {
+      "id": "kaufen",
+      "titel": "Immobilie kaufen",
+      "kurz": "Kaufen",
+      "bausteine": ["objekte", "suchauftrag", "nebenkosten", "kauf-ablauf", "gebiet", "kosten", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Angebote", "ziel": "#objekte"}, {"text": "Suchauftrag", "ziel": "#suchauftrag"}, {"text": "Nebenkosten", "ziel": "#nebenkosten"},
+        {"text": "Ablauf", "ziel": "#kauf-ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Suchauftrag anlegen", "ziel": "#suchauftrag"},
+      "vorschlag": "Suchen Sie ein Haus oder eine Wohnung? Die Seite kann Ihnen zuerst Angebote, Suchauftrag und Nebenkosten zeigen.",
+      "signale": {
+        "worte": ["kaufen", "haus kaufen", "wohnung kaufen", "eigentumswohnung", "angebote", "expose"],
+        "verweilen": {"objekte": 2, "nebenkosten": 2, "kauf-ablauf": 1},
+        "klicks": {"[data-objekt]": 2, "[data-nebenkosten-form] input": 1}
+      }
+    },
+    {
+      "id": "mieten",
+      "titel": "Wohnung oder Haus mieten",
+      "kurz": "Mieten",
+      "bausteine": ["objekte", "mieten", "suchauftrag", "gebiet", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Angebote", "ziel": "#objekte"}, {"text": "Unterlagen", "ziel": "#mieten"}, {"text": "Suchauftrag", "ziel": "#suchauftrag"},
+        {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Suchauftrag anlegen", "ziel": "#suchauftrag"},
+      "vorschlag": "Suchen Sie eine Wohnung zur Miete? Die Seite kann Ihnen zuerst Angebote und die nötigen Unterlagen zeigen.",
+      "signale": {
+        "worte": ["mieten", "mietwohnung", "wohnung mieten", "haus mieten", "miete"],
+        "verweilen": {"mieten": 3}
+      }
+    },
+    {
+      "id": "vermieten",
+      "titel": "Vermieten",
+      "kurz": "Vermieten",
+      "bausteine": ["vermieten", "kosten", "wert-check", "team", "stimmen", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Vermietung", "ziel": "#vermieten"}, {"text": "Kosten", "ziel": "#kosten"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Rückruf anfordern", "ziel": "#kontakt"},
+      "vorschlag": "Möchten Sie eine Wohnung oder ein Haus vermieten? Die Seite kann Ihnen zuerst zeigen, was das Büro dabei übernimmt.",
+      "signale": {
+        "worte": ["vermieten", "vermietung", "mieter finden", "vermieter"],
+        "verweilen": {"vermieten": 3}
+      }
+    },
+    {
+      "id": "lebenslage",
+      "titel": "Erbe, Trennung, Umzug",
+      "kurz": "Lebenslage",
+      "bausteine": ["lebenslagen", "wert-check", "verkauf-ablauf", "kosten", "team", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Lebenslagen", "ziel": "#lebenslagen"}, {"text": "Wert-Check", "ziel": "#wert-check"}, {"text": "Ablauf", "ziel": "#verkauf-ablauf"},
+        {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Rückruf anfordern", "ziel": "#kontakt"},
+      "vorschlag": "Geht es um ein Erbe, eine Trennung oder einen Umzug? Die Seite kann Ihnen zuerst die wichtigsten Schritte zeigen.",
+      "signale": {
+        "worte": ["erbe", "geerbt", "erbschaft", "scheidung", "trennung", "pflege", "senioren"],
+        "verweilen": {"lebenslagen": 3}
+      }
+    },
+    {
+      "id": "anlage",
+      "titel": "Kapitalanlage",
+      "kurz": "Anlage",
+      "bausteine": ["kapitalanlage", "objekte", "nebenkosten", "suchauftrag", "kauf-ablauf", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Rendite", "ziel": "#kapitalanlage"}, {"text": "Angebote", "ziel": "#objekte"}, {"text": "Nebenkosten", "ziel": "#nebenkosten"},
+        {"text": "Suchauftrag", "ziel": "#suchauftrag"}
+      ],
+      "cta": {"text": "Suchauftrag anlegen", "ziel": "#suchauftrag"},
+      "vorschlag": "Suchen Sie eine Kapitalanlage? Die Seite kann Ihnen zuerst den Rendite-Rechner und passende Angebote zeigen.",
+      "signale": {
+        "worte": ["kapitalanlage", "rendite", "anlageimmobilie", "investment", "mehrfamilienhaus"],
+        "verweilen": {"kapitalanlage": 3},
+        "klicks": {"[data-rendite-form] input": 2}
+      }
+    },
+    {
+      "id": "informieren",
+      "titel": "Erst informieren",
+      "kurz": "Informieren",
+      "bausteine": ["leistungen", "verkauf-ablauf", "kosten", "kauf-ablauf", "lebenslagen", "gebiet", "team", "stimmen", "fragen", "kontakt"],
+      "nav": [
+        {"text": "Leistungen", "ziel": "#leistungen"}, {"text": "Verkauf", "ziel": "#verkauf-ablauf"}, {"text": "Kosten", "ziel": "#kosten"},
+        {"text": "Kauf", "ziel": "#kauf-ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Frage stellen", "ziel": "#kontakt"},
+      "vorschlag": "Möchten Sie sich erst einmal umsehen? Die Seite kann Ihnen zuerst Abläufe und Kosten zeigen.",
+      "signale": {
+        "worte": ["ratgeber", "informieren", "tipps", "wie funktioniert", "kosten makler"],
+        "verweilen": {"fragen": 2, "kosten": 2, "leistungen": 1},
+        "klicks": {"#fragen summary": 1}
+      }
+    }
+  ]
+}
+</script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/bausteine.js" defer></script>
+<script src="assets/js/adaptiv.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
+</body>
+</html>
