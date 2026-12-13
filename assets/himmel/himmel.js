@@ -1,7 +1,8 @@
 /* Websites: der Flug aus dem All zu den Wolken (eigene Animation von Bergmann AI), danach die drei Vorlagen als
    gebogenes Band über den Wolken, wie im Vorbild-Reel (Wunsch vom 12.12.2026).
    - Der Flug spielt einmal von selbst, sobald die Bühne fast ganz zu sehen ist. Scrollt man währenddessen weiter,
-     läuft er schneller zu Ende. Er läuft überall im Originalformat (1280 × 720, unverändert), am Handy quer in der Mitte.
+     läuft er schneller zu Ende. Laptop und Tablet: das Original quer (1280 × 720, unverändert, nie größer). Handy: die eigene Hochformat-Animation
+     (720 × 1280, unverändert), ganz vorn im Bereich, damit sie nach dem Antippen als Erstes kommt.
    - Laptop (Maus): Die Bühne steht, das Band folgt dem Scrollen; ziehen mit der Maus scrollt mit.
    - Handy und Tablet: wischen, das Band rastet je Bild ein. Pfeile und Zähler gehen überall.
    - Weniger Bewegung gewünscht: kein Flug, das Band steht, die Pfeile wechseln, Videos erst auf „Abspielen“.
@@ -82,6 +83,7 @@
     // weil das Auge über der Mitte steht (siehe perspectiveOrigin unten)
     // sehr niedrige Bühne (Handy quer): Überschrift und Bildtitel nur für Screenreader, damit das Band Platz hat
     sky.classList.toggle('sky--low', H < 560);
+    sky.classList.toggle('sky--hoch', portrait());
     rp(hp);
     var s = edgeScale(), up = 0.32 + 0.18 * s, down = 0.82 * s - 0.32;
     var capY = offY(elCap), top = offY(elTitle) + elTitle.offsetHeight + (small ? 20 : 28), foot = capY - (small ? 18 : 24);
@@ -117,8 +119,11 @@
 
   // ---------------------------------------------------------------- Flug
   function diveSrc() {
-    return dive.getAttribute('data-src');
+    return portrait() && dive.getAttribute('data-src-hoch') ? dive.getAttribute('data-src-hoch') : dive.getAttribute('data-src');
   }
+  function portrait() { return stage.clientWidth / Math.max(1, stage.clientHeight) < 0.7; }
+  // solange der Umbau-Vorhang der Ansichten liegt, wartet der Flug (sonst liefe er ungesehen dahinter)
+  function curtain() { var v = document.querySelector('.adaptiv-vorhang'); return !!(v && !v.hidden); }
   function preloadDive() {
     if (!dive || dive.getAttribute('src') || landed || mode === 'still' || sparen) return;
     dive.preload = 'auto'; dive.src = diveSrc();
@@ -208,6 +213,8 @@
   function frame(now) {
     if (!running) return;
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    // war der Bereich beim Laden noch zu (Ansichten), hat die Bühne erst jetzt ihre Maße
+    if (stage.clientWidth !== W || stage.clientHeight !== H) layout();
     var r = sky.getBoundingClientRect(), s = stage.getBoundingClientRect(), vh = innerHeight;
     var seenPart = Math.max(0, Math.min(s.bottom, vh) - Math.max(s.top, 0)) / Math.max(1, s.height);
     if (mode === 'scroll') {
@@ -231,7 +238,7 @@
       earth.style.opacity = (1 - clamp((covers - 0.12) / 0.55, 0, 1)).toFixed(3);
     }
     if (s.top < vh * 2.5) preloadDive();
-    if (!diveState && seenPart >= 0.7) startDive();
+    if (!diveState && seenPart >= 0.7 && !curtain()) startDive();
     if (diveState === 1 && !landed && dive) {
       if (seenPart < 0.25 && !dive.paused) dive.pause();
       else if (seenPart >= 0.5 && dive.paused && sky.classList.contains('is-diving')) { var pr = dive.play(); if (pr && pr.catch) pr.catch(function () {}); }
