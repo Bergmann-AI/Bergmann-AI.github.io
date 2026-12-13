@@ -182,7 +182,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   font: inherit; text-align: left; cursor: pointer;
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform 200ms var(--ease), box-shadow 200ms var(--ease);
 }
-.weg__titel { display: flex; align-items: flex-start; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; font-stretch: 94%; }
+.weg__titel { display: flex; align-items: flex-start; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; font-stretch: 94%; }
 .weg__titel .icon { width: 22px; height: 22px; margin-top: -1px; color: var(--link); stroke-width: 1.9; }
 .weg__text { padding-left: 32px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 .weg__pfeil { position: absolute; right: 20px; bottom: 22px; width: 20px; height: 20px; color: var(--link); stroke-width: 2.2; transition: transform 200ms var(--ease); }
@@ -232,7 +232,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 @media (min-width: 700px) { .leistungen__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .leistungen__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .leistung { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 0 28px; border-top: 1px solid var(--line); }
-.leistung h3 { display: flex; align-items: center; gap: 12px; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; font-stretch: 94%; }
+.leistung h3 { display: flex; align-items: center; gap: 12px; font-size: 21px; line-height: 1.3; letter-spacing: -0.015em; font-stretch: 94%; }
 .leistung h3 .icon { width: 24px; height: 24px; color: var(--link); stroke-width: 1.9; }
 .leistung p { color: var(--muted); max-width: 34em; }
 
@@ -292,7 +292,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 @media (min-width: 1100px) { .ablauf { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .ablauf__schritt { position: relative; padding: 22px 20px 24px; border-radius: var(--r-mittel); background: var(--karte); border: 1px solid var(--karte-rand); }
 .ablauf__nr { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px; }
-.ablauf__schritt h3 { margin-top: 16px; font-size: 19px; line-height: 1.25; letter-spacing: -0.012em; font-stretch: 94%; }
+.ablauf__schritt h3 { margin-top: 16px; font-size: 19px; line-height: 1.3; letter-spacing: -0.012em; font-stretch: 94%; }
 .ablauf__schritt > p { margin-top: 8px; font-size: 15px; color: var(--muted); }
 .ablauf__wer { margin: 12px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; font-size: 15px; }
 .ablauf__wer dt { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); padding-top: 2px; }
@@ -407,6 +407,7 @@ fieldset.feld legend { padding: 0; margin-bottom: 8px; }
 .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 .form .btn { margin-top: 6px; }
 .form__hinweis { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.form__pflicht { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
 .form__hinweis a { color: var(--link); }
 .form__status { margin-top: 14px; font-size: 15px; display: none; align-items: center; gap: 8px; }
 .form__status.an { display: flex; }

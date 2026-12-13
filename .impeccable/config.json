@@ -368,6 +368,33 @@
         "value": "figtree",
         "createdAt": "2026-12-11T19:45:52.113Z",
         "reason": "user confirmed 11.12.2026: Schrift aus dem Entwurf für die Vorlage Solar übernehmen; DESIGN.md im Hauptordner gilt für die Bergmann-AI-Seite, nicht für vorlagen/solar"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "vorlagen/makler/index.html"
+        ],
+        "createdAt": "2026-12-13T13:33:13.000Z",
+        "reason": "Agent: nur der Datei-Scan meldet 1.27x; im Browser hat kein Text dieses Verhältnis (gemessen 1440 und 390 px, alle Elemente), der Scan der gerenderten Seite (1280 und 390) meldet nichts; Zwischenüberschriften stehen jetzt auf 1.3, nur große Überschriften ab 30 px sind enger gesetzt"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "vorlagen/makler/**"
+        ],
+        "createdAt": "2026-12-13T13:33:13.000Z",
+        "reason": "Agent: Vorlage vorlagen/makler hat eine eigene Farbwelt (Look „klar und modern“, vom Nutzer am 13.12.2026 gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          "vorlagen/makler/**"
+        ],
+        "createdAt": "2026-12-13T13:33:13.000Z",
+        "reason": "Agent: Vorlage vorlagen/makler hat eigene Radien (Look „klar und modern“, vom Nutzer am 13.12.2026 gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   },

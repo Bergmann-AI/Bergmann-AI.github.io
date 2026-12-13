@@ -824,6 +824,7 @@
         </ul>
       </div>
       <form class="form" id="form" data-mail-form data-betreff="Rückruf" novalidate>
+        <p class="form__pflicht">Nötig sind nur Name und Telefon. Alles andere ist freiwillig.</p>
         <fieldset class="feld">
           <legend>Worum geht es?</legend>
           <div class="chips">
@@ -849,7 +850,7 @@
           </div>
         </div>
         <fieldset class="feld">
-          <legend>Wann erreichen wir Sie am besten? <span class="muted">(optional)</span></legend>
+          <legend>Wann erreichen wir Sie am besten?</legend>
           <div class="chips">
             <label class="chip"><input type="checkbox" name="zeit" value="vormittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Vormittags</span></label>
             <label class="chip"><input type="checkbox" name="zeit" value="mittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mittags</span></label>
@@ -859,17 +860,17 @@
         </fieldset>
         <div class="feld--zwei">
           <div class="feld">
-            <label for="f-mail">E-Mail <span class="muted">(optional)</span></label>
+            <label for="f-mail">E-Mail</label>
             <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-mail">
             <span class="fehler" id="e-mail"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte prüfen Sie die E-Mail-Adresse.</span>
           </div>
           <div class="feld">
-            <label for="f-ort">Ort der Immobilie <span class="muted">(optional)</span></label>
+            <label for="f-ort">Ort der Immobilie</label>
             <input id="f-ort" name="ort" type="text" autocomplete="address-level2" list="orte">
           </div>
         </div>
         <div class="feld">
-          <label for="f-text">Nachricht <span class="muted">(optional)</span></label>
+          <label for="f-text">Nachricht</label>
           <textarea id="f-text" name="nachricht" rows="3"></textarea>
         </div>
         <!-- Zusatzzeilen für die E-Mail: füllen die Bausteine (Ansicht, Wert-Check, Unterlagen, Objekt) -->
