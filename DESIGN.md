@@ -182,7 +182,7 @@ Ivory and the Bergmann AI blue on near-black, with the photographic earth as the
 - **Veil** (rgba(2, 4, 11, 0.72)): laid over the earth behind every section after the hero; the trust section fades into it from transparent over its first 220px.
 - **Sheet** (#121419): the only floating surfaces, the request dialog and the chatbot consent note.
 - **Ink Dark** (#0b0d12): text on ivory.
-- **Hairline / Hairline Strong** (ivory at 16% / 30%): the navigation's bottom rule, input borders, the thin outline of the laptop and phone pictures. Price rows and questions have no rules; air parts them.
+- **Hairline / Hairline Strong** (ivory at 16% / 30%): the navigation's bottom rule, input borders. Price rows and questions have no rules; air parts them.
 - **Tint** (white at 8%): the chatbot's speech bubbles and avatar.
 - **Error Rose** (#ffb8ab): only form error text.
 
@@ -235,7 +235,7 @@ Flat. Depth is the earth itself behind a dark veil; content never lifts off the 
 
 ## Shapes
 
-Nearly square: 2px corners on buttons, speech bubbles and inputs, 4px on the dialog, the consent note and the laptop screen, 14px only on the phone picture (8px on its screen and on the logo tile, 3px on the placeholder text bars inside the example websites). Circles for station rings, list rings, price dots, avatars and the status dot. Lines are 1px hairlines; diagram lines 1.2 to 1.4px in the blue gradient.
+Nearly square: 2px corners on buttons, speech bubbles and inputs, 4px on the dialog and the consent note, 3px on the template pictures in the sky stage. Circles for station rings, list rings, price dots, avatars and the status dot. Lines are 1px hairlines; diagram lines 1.2 to 1.4px in the blue gradient.
 
 ## Components
 
@@ -267,6 +267,13 @@ Fixed 72px bar on night with an ivory hairline below, logo plus serif wordmark, 
 Right after the hero: "Was führt Sie zu mir?" as a serif heading with the italic second half, then six choice rows on ivory hairlines in three columns (two on a tablet, one on a phone). Each row: serif title with a blue arrow on the right, a warm-grey line of what the visitor gets, one fact in blue gradient mono (no prices here: prices stay in the second half of the page). The chosen row turns its hairline and title into the blue gradient. Below: "Ganze Seite ansehen" as a blue text button, and while the page is still closed, Impressum and Datenschutz in warm grey.
 
 After a choice a curtain in night opens from the tap: mono kicker "Ihre Seite wird gebaut", the concern as a big serif title, the plan of sections on hairlines with blue ticks, a one-pixel blue progress line. It lifts after about a second and a half (any tap or key skips it), and the parts in view fly into place. In the bar, next to the logo, a quiet hairline chip names the view ("Ansicht: Büro") and opens a menu to switch. At the end of a view, "Weitere Themen" lists the left-out sections as blue text buttons. With reduced motion there is no curtain and no flight: the page simply switches. Engine and its colours: `assets/adaptiv/` (copied from the Solar template), the page sets the `--adaptiv-*` tokens.
+
+### Sky Stage (websites, owner, 12.12.2026)
+Where the website preview starts, one full screen of sky takes over (the earth behind the page steps back while it shows). First the owner's own flight from space down to the clouds plays once by itself (a 4 s video; on phones a portrait version that starts from the owner's portrait earth). Then the three templates, each as a laptop and a phone picture, stand as one curved band above a sea of clouds, like the owner's reference reel: the middle stands flat, the sides come nearer and grow, the eye sits a little above the band. The pictures touch, with 3px corners, a fine warm rim (rgb(255 238 220 / .26)) and a soft drop shadow; the front clouds pass over their feet. The band drops in from above when the flight ends; at the end of the run it rises a little and the clouds go dark into the page.
+- Desktop with a mouse: the stage stays, the band follows the scroll (one template pair per stop), and dragging with the mouse scrolls too. Phones and tablets: swipe, the band snaps per picture. Arrows and the counter "01 / 03" bottom right, everywhere.
+- Words: heading top left in serif with the italic second half; bottom left a 13.5px meta line ("Vorlage · Getränkemarke"), the sentence about the template in serif, and "Ähnliche Website anfragen" as a text button. The band is fitted between heading and caption on every screen; on very low screens (phone landscape) heading and sentence stay for screen readers only.
+- Light: a soft full-width gradient darkens the top a little and the foot from just under the band down to 76% black, deep enough for 8:1 behind the caption. No box behind any text.
+- Video: only the pictures in view load and play; "Anhalten" stops them. With reduced motion there is no flight, the band stands, the arrows switch, the videos start on "Abspielen". Without JavaScript a row of stills scrolls sideways.
 
 ### Request Dialog and Consent Note
 Sheet surface, 4px corners, hairline border, serif heading, square inputs with ivory focus outline.
