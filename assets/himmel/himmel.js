@@ -361,6 +361,19 @@
   var rz = 0;
   addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(refresh, 120); });
   if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { if (mqReduce.matches) { halted = true; markPause(); } refresh(); });
+  // Ansicht „Website“: unter der Szene die lila Wolken statt der Erde (nur dort; die anderen Ansichten behalten die Erde)
+  var lila = document.querySelector('.lila-bg'), wsSec = sky.closest('section'), lilaRaf = 0;
+  function lilaCheck() {
+    lilaRaf = 0;
+    var on = !!lila && root.getAttribute('data-weg') === 'website' && !!wsSec && !wsSec.hidden && sky.getBoundingClientRect().bottom < innerHeight * 0.5;
+    root.classList.toggle('lila-on', on);
+  }
+  if (lila) {
+    addEventListener('scroll', function () { if (!lilaRaf) lilaRaf = requestAnimationFrame(lilaCheck); }, { passive: true });
+    addEventListener('resize', lilaCheck);
+    if (window.MutationObserver) new MutationObserver(lilaCheck).observe(root, { attributes: true, attributeFilter: ['data-weg'] });
+    lilaCheck();
+  }
   setMode();
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); kick(); });
