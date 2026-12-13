@@ -31,12 +31,12 @@
     fest();
   }
 
-  // ---------------------------------------------------------------- Film ganz oben: läuft dreimal, dann bleibt er stehen. Knopf nur für den Ton
-  // (Browser lassen Ton erst nach einem Klick zu, darum startet der Film stumm). Bleibt auch nach der Auswahl oben stehen.
+  // ---------------------------------------------------------------- Film ganz oben: läuft einmal, dann bleibt er auf dem letzten Bild stehen.
+  // Der Knopf schaltet nur den Ton (Browser lassen Ton erst nach einem Klick zu, darum startet der Film stumm) und verschwindet,
+  // sobald der Film einmal durchgelaufen ist. Bleibt auch nach der Auswahl oben stehen.
   var film = document.querySelector('.film__video');
   var tonKnopf = document.querySelector('.film__knopf');
   if (film && tonKnopf) {
-    var LAEUFE = 3, gelaufen = 0;
     var spielen = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
     film.muted = true;
     film.loop = false;
@@ -46,13 +46,13 @@
       tonKnopf.querySelector('use').setAttribute('href', film.muted ? '#i-ton-aus' : '#i-ton-an');
     };
     film.addEventListener('ended', function () {
-      gelaufen++;
-      if (gelaufen < LAEUFE) { film.currentTime = 0; spielen(); }
+      if (tonKnopf.contains(document.activeElement)) tonKnopf.blur();
+      tonKnopf.hidden = true;
     });
-    // Ton an, während der Film steht (Ende oder „Bewegung reduzieren“): einmal mit Ton abspielen
+    // Bei „Bewegung reduzieren“ startet der Film nicht von selbst: Ton an spielt ihn dann einmal ab
     tonKnopf.addEventListener('click', function () {
       film.muted = !film.muted;
-      if (film.paused && !film.muted) { if (gelaufen >= LAEUFE) gelaufen = LAEUFE - 1; spielen(); }
+      if (film.paused && !film.muted) spielen();
       tonZeig();
     });
     if (!reduziert) spielen();
