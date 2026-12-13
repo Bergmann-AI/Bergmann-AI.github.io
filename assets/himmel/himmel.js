@@ -89,12 +89,12 @@
     // reicht der Platz für das Band nicht (kleines Handy), stehen die vier Punkte nur für Screenreader da
     sky.classList.remove('sky--tight');
     var capY = offY(elCap), top = offY(elTitle) + elTitle.offsetHeight + (small ? 20 : 28), foot = capY - (small ? 18 : 24);
-    if (foot - top < 170 && H >= 560) {
+    if (foot - top < (small ? 120 : 170) && H >= 560) {
       sky.classList.add('sky--tight');
       capY = offY(elCap); foot = capY - (small ? 18 : 24);
     }
     sky.style.setProperty('--sky-cap', (capY / H * 100).toFixed(2) + '%');
-    if (foot - top > 120) hp = Math.min(hp, Math.floor((foot - top) / (up + down)));
+    if (foot - top > 100) hp = Math.min(hp, Math.floor((foot - top) / (up + down)));
     rp(hp);
     var yc = H * (small ? 0.47 : 0.45);
     yc = Math.max(top + up * hp, Math.min(yc, foot - down * hp));
