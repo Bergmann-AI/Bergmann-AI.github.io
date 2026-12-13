@@ -304,12 +304,18 @@ main > section#buero { height: auto !important; }
 .ws-list li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s-3); align-items: start; font-size: 17px; }
 .ws-list li::before { content: ""; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--p-muted); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.25px)); mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.25px)); }
 .ws-list b { font-weight: 700; }
-/* the preview (owner, 12.12.2026, after his reel): his flight from space down to a sea of clouds plays once by itself,
+/* the preview (owner, 12.12.2026, after the owner's reference reel): the owner's flight from space down to a sea of clouds plays once by itself,
    then the three templates stand as one curved band above the clouds. Laptop: the band follows the scroll while the
    stage stands; phone and tablet: swipe. Each template twice, as its laptop and its phone video. assets/himmel/himmel.js */
 main > section#websites { height: auto !important; min-height: 0; padding-bottom: 0; }
 @media (min-width: 1024px) { .ws-head { align-items: start; } .ws-head .ws-list { margin-top: 10px; } }
 .sky { position: relative; margin-top: clamp(56px, 9vh, 120px); }
+/* phones: the flight comes first in the section, right where a tap on "Website gewünscht" or "Vorlagen" lands; heading and list follow (owner, 13.12.2026) */
+@media (max-width: 760px) {
+  main > section#websites { display: flex; flex-direction: column; padding-top: 0; }
+  #websites .sky { order: -1; margin-top: 0; }
+  #websites > .wrap { padding-top: clamp(48px, 8vh, 80px); padding-bottom: clamp(48px, 8vh, 80px); }
+}
 .sky__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #02040b; color: var(--p-ink); isolation: isolate; }
 .sky--scroll { height: calc(100vh + var(--sky-run, 0px)); }
 .sky--scroll .sky__stage { position: sticky; top: 0; height: 100vh; }
@@ -319,6 +325,9 @@ main > section#websites { height: auto !important; min-height: 0; padding-bottom
 /* the owner's flight shows in its own format and size (1280 x 720, untouched): never cropped or stretched
    past its size; on phones it plays as a landscape picture in the middle (owner, 13.12.2026) */
 .sky__media .sky__start, .sky__media .sky__dive { inset: 0; margin: auto; max-width: 1280px; max-height: 720px; object-fit: contain; scale: calc(1 / 1.05); }
+/* phones (portrait): the owner's own portrait animation (720 x 1280, untouched) fills the screen, cut only a little at the sides
+   (owner, 13.12.2026); the clouds after it are its last frame */
+.sky--hoch .sky__media .sky__start, .sky--hoch .sky__media .sky__dive { max-width: none; max-height: none; object-fit: cover; scale: 1; }
 .sky__start { z-index: 1; }
 .sky__dive { z-index: 2; opacity: 0; }
 .js .sky__bg { opacity: 0; transition: opacity 1.1s var(--ease-out); }
@@ -709,16 +718,16 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
         </div>
       </div>
     </div>
-    <!-- Ab hier die Vorschau (Wunsch des Inhabers, 12.12.2026): Sein Flug aus dem All zu den Wolken spielt einmal von selbst,
+    <!-- Ab hier die Vorschau (Wunsch des Inhabers, 12.12.2026): Der eigene Flug aus dem All zu den Wolken spielt einmal von selbst,
          danach stehen die drei Vorlagen als gebogenes Band über den Wolken, wie im Reel. Laptop: scrollen, Handy: wischen.
          Steuerung: assets/himmel/himmel.js -->
     <div class="sky" data-sky-scene>
       <div class="sky__stage">
         <p class="sr-only">Drei Website-Vorlagen als kurze Videos, je am Laptop und am Handy: für einen Privatjet-Anbieter, eine Getränkemarke und einen Solarbetrieb.</p>
         <div class="sky__media" aria-hidden="true">
-          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-760.webp 760w, assets/img/himmel/wolken-hoch-1140.webp 1140w" sizes="100vw"><img class="sky__bg" src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
-          <img class="sky__start" src="assets/img/himmel/flug-start-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          <video class="sky__dive" muted playsinline preload="none" tabindex="-1" data-src="assets/video/himmel/flug.mp4"></video>
+          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img class="sky__bg" src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/flug-start-hoch-720.webp"><img class="sky__start" src="assets/img/himmel/flug-start-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture>
+          <video class="sky__dive" muted playsinline preload="none" tabindex="-1" data-src="assets/video/himmel/flug.mp4" data-src-hoch="assets/video/himmel/flug-hoch.mp4"></video>
         </div>
         <div class="sky__band" aria-hidden="true">
         <div class="sky__panel sky__panel--quer" data-k="jet"><img class="sky__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-laptop.mp4"></video></div>
@@ -728,7 +737,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
         <div class="sky__panel sky__panel--quer" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-laptop-600.webp" srcset="assets/img/vorlagen/solar-laptop-600.webp 600w, assets/img/vorlagen/solar-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-laptop.mp4"></video></div>
         <div class="sky__panel sky__panel--hoch" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-handy.mp4"></video></div>
         </div>
-        <div class="sky__front" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-760.webp 760w, assets/img/himmel/wolken-hoch-1140.webp 1140w" sizes="100vw"><img src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+        <div class="sky__front" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
         <div class="sky__shade" aria-hidden="true"></div>
         <div class="sky__ui">
           <div class="wrap sky__wrap">
