@@ -152,29 +152,38 @@
     dive.addEventListener('error', function () { land(true); });
   }
   // Während des Flugs steht die Seite still (Wunsch des Inhabers, 13.12.2026): erst die Bühne ganz ins Bild,
-  // dann kein Scrollen per Rad, Wischen oder Taste, bis der Flug gelandet ist (spätestens nach 6 s)
-  var locked = false, lockTimer = 0;
+  // dann kein Scrollen per Rad, Wischen, Taste oder Scrollleiste, bis das Band mit den Websites ganz da ist
+  // (spätestens nach 9 s). Am Handy hält overflow:hidden zusätzlich den Schwung eines Wischers an.
+  var locked = false, lockTimer = 0, lockY = 0;
   function lock(on) {
     if (on === locked) return;
     locked = on;
     root.classList.toggle('sky-locked', on);
+    document.body.classList.toggle('sky-hold', on && mode !== 'scroll');
     clearTimeout(lockTimer);
     if (on) {
-      var y = scrollY + sky.getBoundingClientRect().top;
-      if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: 'smooth' });
-      lockTimer = setTimeout(function () { lock(false); }, 6000);
+      lockY = Math.round(scrollY + sky.getBoundingClientRect().top);
+      if (Math.abs(lockY - scrollY) > 1) scrollTo({ top: lockY, behavior: 'smooth' });
+      lockTimer = setTimeout(function () { lock(false); }, 9000);
     }
   }
-  function hold(e) { if (locked && e.cancelable) e.preventDefault(); }
+  function inDialog(e) { return !!(e.target && e.target.closest && e.target.closest('dialog')); }
+  function hold(e) { if (locked && e.cancelable && !inDialog(e)) e.preventDefault(); }
   addEventListener('wheel', hold, { passive: false });
   addEventListener('touchmove', hold, { passive: false });
   addEventListener('keydown', function (e) {
-    if (locked && /^(PageDown|PageUp|ArrowDown|ArrowUp|Home|End| |Spacebar)$/.test(e.key)) e.preventDefault();
+    if (locked && !inDialog(e) && /^(PageDown|PageUp|ArrowDown|ArrowUp|Home|End| |Spacebar)$/.test(e.key)) e.preventDefault();
   });
+  // was trotzdem nach unten rutscht (Scrollleiste, Schwung), geht sofort zurück
+  addEventListener('scroll', function () { if (locked && scrollY > lockY + 2) scrollTo(scrollX, lockY); }, { passive: true });
+  // ein Klick auf einen Link der Seite (Menü) gibt die Seite frei
+  document.addEventListener('click', function (e) {
+    if (locked && e.target.closest && e.target.closest('a[href]') && !sky.contains(e.target)) lock(false);
+  }, true);
   function land(instant) {
     if (landed) return;
     landed = true; diveState = 2;
-    clearTimeout(failTimer); clearTimeout(hardTimer); lock(false);
+    clearTimeout(failTimer); clearTimeout(hardTimer);
     sky.classList.remove('is-diving'); sky.classList.add('is-landed');
     ent = instant || mode === 'still' ? 1 : 0; entT0 = performance.now() + (instant ? 0 : 200);
     if (btnPause) btnPause.hidden = false;
@@ -271,6 +280,11 @@
       else if (seenPart >= 0.5 && dive.paused && sky.classList.contains('is-diving')) { var pr = dive.play(); if (pr && pr.catch) pr.catch(function () {}); }
     }
     if (landed && ent < 1) ent = clamp((now - entT0) / ENT_MS, 0, 1);
+    if (locked) {
+      lockY = Math.round(scrollY + r.top);
+      // frei erst, wenn das Band mit den Websites ganz hereingekommen ist
+      if (landed && ent >= 1) lock(false);
+    }
     if (!dragging) {
       var k = mode === 'still' ? 1 : 1 - Math.exp(-dt * (mode === 'scroll' ? 10 : 8));
       u += (uT - u) * k;
@@ -287,6 +301,7 @@
   function kick() { if (running) return; running = true; last = 0; requestAnimationFrame(frame); }
   function rest() {
     running = false;
+    lock(false);
     root.classList.remove('sky-cover', 'sky-on');
     if (earth) { earth.style.opacity = ''; earth.style.transition = ''; }
     films_(false);
@@ -382,10 +397,12 @@
   addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(refresh, 120); });
   if (mqReduce.addEventListener) mqReduce.addEventListener('change', function () { if (mqReduce.matches) { halted = true; markPause(); } refresh(); });
   // Ansicht „Website“: unter der Szene die lila Wolken statt der Erde (nur dort; die anderen Ansichten behalten die Erde)
+  // Sie schalten schon ein, sobald die Bühne oben ankommt und den Bildschirm füllt (dahinter unsichtbar),
+  // damit beim Weiterscrollen nie die Erde durchscheint.
   var lila = document.querySelector('.lila-bg'), wsSec = sky.closest('section'), lilaRaf = 0;
   function lilaCheck() {
     lilaRaf = 0;
-    var on = !!lila && root.getAttribute('data-weg') === 'website' && !!wsSec && !wsSec.hidden && sky.getBoundingClientRect().bottom < innerHeight - 1;
+    var on = !!lila && root.getAttribute('data-weg') === 'website' && !!wsSec && !wsSec.hidden && sky.getBoundingClientRect().top <= 1;
     root.classList.toggle('lila-on', on);
   }
   if (lila) {
