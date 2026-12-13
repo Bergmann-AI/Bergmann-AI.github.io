@@ -1,7 +1,7 @@
 /* Websites: der Flug aus dem All zu den Wolken (eigene Animation von Bergmann AI), danach die drei Vorlagen als
    gebogenes Band über den Wolken, wie im Vorbild-Reel (Wunsch vom 12.12.2026).
    - Der Flug spielt einmal von selbst, sobald die Bühne fast ganz zu sehen ist. Scrollt man währenddessen weiter,
-     läuft er schneller zu Ende. Am Handy beginnt er mit dem Hochformat-Bild der Erde (eigenes Video).
+     läuft er schneller zu Ende. Er läuft überall im Originalformat (1280 × 720, unverändert), am Handy quer in der Mitte.
    - Laptop (Maus): Die Bühne steht, das Band folgt dem Scrollen; ziehen mit der Maus scrollt mit.
    - Handy und Tablet: wischen, das Band rastet je Bild ein. Pfeile und Zähler gehen überall.
    - Weniger Bewegung gewünscht: kein Flug, das Band steht, die Pfeile wechseln, Videos erst auf „Abspielen“.
@@ -117,7 +117,7 @@
 
   // ---------------------------------------------------------------- Flug
   function diveSrc() {
-    return stage.clientWidth / Math.max(1, stage.clientHeight) < 0.7 ? dive.getAttribute('data-src-hoch') : dive.getAttribute('data-src');
+    return dive.getAttribute('data-src');
   }
   function preloadDive() {
     if (!dive || dive.getAttribute('src') || landed || mode === 'still' || sparen) return;
