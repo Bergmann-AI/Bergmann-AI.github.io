@@ -394,7 +394,13 @@ html:not(.js) .sky__film, html:not(.js) .sky__ctl { display: none; }
 .sky.is-dragging .sky__panel { pointer-events: none; }
 @media (max-width: 760px) {
   .sky__wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
-  .sky__list.ws-list li { font-size: 15px; }
+  .sky__wrap { padding-top: calc(var(--nav) + 14px); padding-bottom: 14px; }
+  .sky__title { font-size: 19px; line-height: 1.24; }
+  .sky__list.ws-list { gap: 5px; }
+  .sky__list.ws-list li { font-size: 14px; line-height: 1.38; grid-template-columns: 18px 1fr; gap: 8px; }
+  .sky__list.ws-list li::before { width: 8px; height: 8px; margin-top: 5px; }
+  .sky__cap { gap: 4px; }
+  .sky__ctl { margin-top: 0; }
   .sky__cap { max-width: none; }
   .sky__ctl { grid-column: 1; grid-row: 4; justify-self: start; margin: 6px 0 0 -12px; }
 }
