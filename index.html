@@ -584,6 +584,7 @@ html[data-weg="chatbot"] .faq__item[data-faq="chatbot"] { order: -1; }
 /* hint and suggestion, and the closing row of a view */
 .adaptiv-toast { box-shadow: 0 0 0 1px var(--hair), 0 18px 44px -16px rgb(0 0 0 / .7); }
 /* while the sky stage of the websites fills the screen, the view hint waits (it would sit on the caption) */
+html.sky-locked { overscroll-behavior: none; }
 html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
 .adaptiv-toast button { border-radius: var(--r-btn, 2px); }
 .adaptiv-toast .adaptiv-toast__ja { background: var(--p-action); color: var(--p-action-ink); }
@@ -608,7 +609,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 <canvas id="earth3d" class="earth3d" aria-hidden="true"></canvas>
 <div class="earth3d-veil" aria-hidden="true"></div>
 <!-- Ansicht „Website“: unter der Wolken-Szene stehen die übrigen Abschnitte vor den lila Abendwolken des Inhabers statt vor der Erde (13.12.2026) -->
-<div class="lila-bg" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+<div class="lila-bg" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" decoding="async"></picture></div>
 <!-- type: software (AI service studio with its own software)
      deal: hero collage, nav nav-centre, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark: client logo
      moments: none; effect: none (the network map is the page's own diagram world) -->
