@@ -86,7 +86,13 @@
     sky.classList.toggle('sky--hoch', portrait());
     rp(hp);
     var s = edgeScale(), up = 0.32 + 0.18 * s, down = 0.82 * s - 0.32;
+    // reicht der Platz für das Band nicht (kleines Handy), stehen die vier Punkte nur für Screenreader da
+    sky.classList.remove('sky--tight');
     var capY = offY(elCap), top = offY(elTitle) + elTitle.offsetHeight + (small ? 20 : 28), foot = capY - (small ? 18 : 24);
+    if (foot - top < 170 && H >= 560) {
+      sky.classList.add('sky--tight');
+      capY = offY(elCap); foot = capY - (small ? 18 : 24);
+    }
     sky.style.setProperty('--sky-cap', (capY / H * 100).toFixed(2) + '%');
     if (foot - top > 120) hp = Math.min(hp, Math.floor((foot - top) / (up + down)));
     rp(hp);

@@ -308,13 +308,11 @@ main > section#buero { height: auto !important; }
    then the three templates stand as one curved band above the clouds. Laptop: the band follows the scroll while the
    stage stands; phone and tablet: swipe. Each template twice, as its laptop and its phone video. assets/himmel/himmel.js */
 main > section#websites { height: auto !important; min-height: 0; padding-bottom: 0; }
-@media (min-width: 1024px) { .ws-head { align-items: start; } .ws-head .ws-list { margin-top: 10px; } }
-.sky { position: relative; margin-top: clamp(56px, 9vh, 120px); }
+.sky { position: relative; }
 /* phones: the flight comes first in the section, right where a tap on "Website gewünscht" or "Vorlagen" lands; heading and list follow (owner, 13.12.2026) */
 @media (max-width: 760px) {
   main > section#websites { display: flex; flex-direction: column; padding-top: 0; }
   #websites .sky { order: -1; margin-top: 0; }
-  #websites > .wrap { padding-top: clamp(48px, 8vh, 80px); padding-bottom: clamp(48px, 8vh, 80px); }
 }
 .sky__stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #02040b; color: var(--p-ink); isolation: isolate; }
 .sky--scroll { height: calc(100vh + var(--sky-run, 0px)); }
@@ -366,12 +364,12 @@ html:not(.js) .sky__film, html:not(.js) .sky__ctl { display: none; }
 .sky__ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .sky__wrap { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--s-6);
   padding-top: calc(var(--nav) + clamp(20px, 4.5vh, 52px)); padding-bottom: clamp(20px, 4.5vh, 48px); }
-.sky__title { grid-column: 1 / -1; grid-row: 1; font: 400 clamp(32px, 1.6vw + 21px, 50px)/1.04 var(--font-display); letter-spacing: -0.01em; max-width: 18ch; }
-.sky__title i { font-style: italic; }
+.sky__title { grid-column: 1 / -1; grid-row: 1; margin: 0; font: 400 clamp(23px, .9vw + 16px, 31px)/1.2 var(--font-display); letter-spacing: 0; max-width: 21em; text-wrap: balance; }
 .sky__cap { grid-column: 1; grid-row: 3; align-self: end; display: grid; gap: 6px; justify-items: start; max-width: 480px; pointer-events: auto; }
-.sky__meta { font: 500 13.5px/1.3 var(--font-text); letter-spacing: .02em; color: #efe7d8; }
-.sky__name { max-width: 15em; font: 400 clamp(25px, .9vw + 17px, 32px)/1.12 var(--font-display); letter-spacing: 0; text-wrap: balance; }
-.sky__ask { margin-top: 4px; }
+.sky__list.ws-list { margin: 0; gap: 8px; }
+.sky__list.ws-list li { font-size: 15.5px; line-height: 1.45; }
+.sky__list.ws-list li::before { margin-top: 6px; background: #efe7d8; }
+.sky__cta { margin-top: 2px; }
 .sky__ctl { grid-column: 2; grid-row: 3; align-self: end; display: flex; align-items: center; gap: 4px; pointer-events: auto; }
 .sky__btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--p-ink); cursor: pointer;
   transition: background 160ms var(--ease-out), transform 120ms var(--ease-out), opacity 160ms var(--ease-out); }
@@ -389,14 +387,14 @@ html:not(.js) .sky__film, html:not(.js) .sky__ctl { display: none; }
 .sky.is-landed .sky__wrap > .sky__cap { transition-delay: .7s; }
 .sky.is-landed .sky__wrap > .sky__ctl { transition-delay: .85s; }
 .sky--low .sky__wrap { padding-top: calc(var(--nav) + 14px); padding-bottom: 12px; }
-.sky--low .sky__title, .sky--low .sky__name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sky--low .sky__title, .sky--low .sky__list, .sky--tight .sky__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sky--swipe .sky__stage, .sky--still .sky__stage { touch-action: pan-y; }
 .sky.is-landed.sky--swipe .sky__stage, .sky.is-landed.sky--scroll .sky__stage { cursor: grab; }
 .sky.is-dragging .sky__stage { cursor: grabbing; }
 .sky.is-dragging .sky__panel { pointer-events: none; }
 @media (max-width: 760px) {
   .sky__wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
-  .sky__title { max-width: 13ch; }
+  .sky__list.ws-list li { font-size: 15px; }
   .sky__cap { max-width: none; }
   .sky__ctl { grid-column: 1; grid-row: 4; justify-self: start; margin: 6px 0 0 -12px; }
 }
@@ -701,23 +699,8 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 
 
   <section class="section" id="websites" aria-labelledby="websites-h" data-baustein="websites" data-baustein-name="Website-Vorlagen">
-    <div class="wrap">
-      <div class="grid ws-head">
-        <div class="span-6">
-          <h2 id="websites-h" data-reveal="lines">Websites für lokale Betriebe</h2>
-          <p class="t-lead" style="margin-top:var(--s-5)" data-reveal>Viele Kunden suchen Sie zuerst auf dem Handy. Ich baue Ihnen eine Seite, die dort gut aussieht und Anfragen direkt zu Ihnen bringt.</p>
-        </div>
-        <div class="span-5 start-8">
-          <ul class="ws-list" data-reveal-group>
-            <li><span>Für das Smartphone gebaut und schnell geladen.</span></li>
-            <li><span>Ein klarer Kontaktweg auf jeder Seite, per Anruf, E-Mail oder Chat.</span></li>
-            <li><span>Auf Wunsch mit Chatbot, der auch nach Feierabend antwortet.</span></li>
-            <li><span>Änderungen an Texten und Öffnungszeiten übernehme ich mit der Pflege für Sie.</span></li>
-          </ul>
-          <a data-anfrage="Website für lokale Betriebe" class="btn btn--secondary" data-reveal href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Website anfragen</a>
-        </div>
-      </div>
-    </div>
+    <!-- Überschrift nur für Screenreader und Gliederung; sichtbar steht sie nicht mehr (Wunsch des Inhabers, 13.12.2026) -->
+    <h2 id="websites-h" class="sr-only">Websites für lokale Betriebe</h2>
     <!-- Ab hier die Vorschau (Wunsch des Inhabers, 12.12.2026): Der eigene Flug aus dem All zu den Wolken spielt einmal von selbst,
          danach stehen die drei Vorlagen als gebogenes Band über den Wolken, wie im Reel. Laptop: scrollen, Handy: wischen.
          Steuerung: assets/himmel/himmel.js -->
@@ -741,11 +724,16 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
         <div class="sky__shade" aria-hidden="true"></div>
         <div class="sky__ui">
           <div class="wrap sky__wrap">
-            <h3 class="sky__title">Drei Vorlagen, <i>am Laptop und am Handy</i></h3>
+            <!-- Satz, Punkte und Anfrage stehen in der Szene (Wunsch des Inhabers, 13.12.2026) -->
+            <p class="sky__title">Viele Kunden suchen Sie zuerst auf dem Handy. Ich baue Ihnen eine Seite, die dort gut aussieht und Anfragen direkt zu Ihnen bringt.</p>
             <div class="sky__cap">
-              <p class="sky__meta">Vorlage · <span data-sky-art>Privatjet-Anbieter</span></p>
-              <p class="sky__name" aria-live="polite" data-sky-name>Ein Flug im Abendlicht, Szene für Szene beim Scrollen.</p>
-              <a class="btn btn--secondary sky__ask" data-anfrage="Premium-Website" href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Ähnliche Website anfragen</a>
+              <ul class="ws-list sky__list">
+                <li><span>Für das Smartphone gebaut und schnell geladen.</span></li>
+                <li><span>Ein klarer Kontaktweg auf jeder Seite, per Anruf, E-Mail oder Chat.</span></li>
+                <li><span>Auf Wunsch mit Chatbot, der auch nach Feierabend antwortet.</span></li>
+                <li><span>Änderungen an Texten und Öffnungszeiten übernehme ich mit der Pflege für Sie.</span></li>
+              </ul>
+              <a data-anfrage="Website für lokale Betriebe" class="btn btn--secondary sky__cta" href="mailto:bergmannai2@gmail.com?subject=Website%20anfragen">Website anfragen</a>
             </div>
             <div class="sky__ctl" role="group" aria-label="Vorlagen durchblättern">
               <button type="button" class="sky__btn" data-sky="zurueck" aria-label="Vorherige Vorlage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
