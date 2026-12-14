@@ -210,6 +210,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .film__knopf:active { transform: scale(0.96); }
 .film__knopf .icon { width: 20px; height: 20px; stroke-width: 2.2; }
 .film__knopf[hidden] { display: none; }   /* ohne JS und nach dem einen Durchlauf weg */
+.start [hidden] { display: none; }   /* je Bereich eigenes Bild und eigener Text (13.12.2026); sonst überstimmt display:flex/grid das hidden */
 .start__bild { position: absolute; inset: 0; z-index: -1; }
 .start__bild picture { display: contents; }
 .start__bild img { width: 100%; height: 100%; object-fit: cover; }
@@ -223,6 +224,21 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
 .start__marke { color: var(--accent); }
 .start__sub { margin-top: 2.8cqw; max-width: max(230px, 40cqw); font-size: max(12px, 2.05cqw); line-height: 1.45; color: var(--hell-d); }
 .start__cta { margin-top: 3.4cqw; min-height: max(36px, 5.6cqw); padding: 0 max(14px, 2.7cqw); font-size: max(13px, 1.65cqw); font-weight: 600; gap: max(6px, 0.9cqw); }
+/* Einstieg je Bereich (13.12.2026): Maße an den vier Entwürfen des Inhabers abgemessen (Breite 1086 px = 100cqw).
+   Zeilenumbrüche im Untertitel wie im Entwurf; der Knopf deckt die Stelle, an der im Bild der alte Knopf stand. */
+.start__text--bereich .start__kicker { font-size: max(9px, var(--k-gr, 1.62cqw)); }
+.start__text--bereich .start__titel { margin-top: var(--t-ab); font-size: var(--t-gr); line-height: var(--t-lh); }
+.start__text--bereich .start__sub { margin-top: var(--s-ab); max-width: none; font-size: max(12px, var(--s-gr, 2.45cqw)); line-height: 1.3; }
+.start__text--bereich .start__cta { margin-top: var(--c-ab); min-width: var(--c-br); min-height: max(36px, 6.2cqw); padding: 0 max(14px, 2.4cqw); font-size: max(13px, 2.05cqw);
+  margin-left: -0.18cqw; box-shadow: 0 0 0 0.28cqw var(--accent); }   /* deckt die Stelle des alten Knopfs ganz; sein Schatten bleibt im Bild */
+/* 14.12.2026: Text steht im Bild (so gewollt). Der Text hier ist unsichtbar (für Vorlesehilfen), der Knopf liegt
+   unsichtbar und klickbar genau auf dem Knopf im Bild. */
+.start__text--bereich, .start__text--bereich * { color: transparent !important; text-shadow: none !important; }
+.start__text--bereich .start__cta, .start__text--bereich .start__cta:hover { background: transparent !important; box-shadow: none !important; }
+.start__text--planen      { --k-gr: 1.64cqw; --t-ab: 2.11cqw; --t-gr: 9.17cqw; --t-lh: 0.86;  --s-ab: 1.6cqw;  --c-ab: 2.3cqw;  --c-br: 28.2cqw; }
+.start__text--stoerung    { --k-gr: 1.48cqw; --t-ab: 2.15cqw; --t-gr: 8.5cqw;  --t-lh: 0.845; --s-ab: 2.71cqw; --c-ab: 2.57cqw; --c-br: 28.6cqw; }
+.start__text--informieren { --k-gr: 1.53cqw; --t-ab: 1.35cqw; --t-gr: 8.1cqw;  --t-lh: 0.85;  --s-ab: 2.8cqw;  --c-ab: 2.76cqw; --c-br: 26.8cqw; }
+.start__text--nachruesten { --k-gr: 1.42cqw; --t-ab: 1.78cqw; --t-gr: 7.31cqw; --t-lh: 0.9;   --s-ab: 1.7cqw;  --c-ab: 1.84cqw; --c-br: 24.6cqw; }
 .start__vorteile {
   list-style: none; margin: 0 -5cqw 0 -6.3cqw; padding: 0 0 8.6cqw;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center;

@@ -268,7 +268,8 @@
   }
 
   function fokus(el) {
-    var h = el.querySelector('h2, h3');
+    // erste sichtbare Überschrift (ein Abschnitt kann je Weg eigene Überschriften haben, die übrigen sind versteckt)
+    var h = Array.prototype.filter.call(el.querySelectorAll('h2, h3'), function (x) { return !x.closest('[hidden]'); })[0];
     if (!h) return;
     if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
     h.focus({ preventScroll: true });

@@ -281,4 +281,22 @@
     window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(zeilen.join('\n'));
     status.classList.add('an');
   });
+
+  // NEU 13.12.2026: Einstieg je Bereich (eigenes Bild und eigener Text, data-nur-weg). Der Abschnitt trägt den Namen der
+  // sichtbaren Überschrift; das Bild eines Bereichs lädt schon, wenn die Maus auf seine Karte zeigt oder sie den Fokus hat.
+  var startB = document.querySelector('[data-start-bereiche]');
+  if (startB) {
+    var benenne = function () {
+      var h = Array.prototype.filter.call(startB.querySelectorAll('.start__titel'), function (t) { return !t.closest('[hidden]'); })[0];
+      if (h) startB.setAttribute('aria-labelledby', h.id);
+    };
+    document.addEventListener('adaptiv:weg', benenne);
+    var vorladen = function (e) {
+      var karte = e.target.closest && e.target.closest('[data-weg-wahl]');
+      if (!karte) return;
+      var img = startB.querySelector('[data-nur-weg="' + karte.getAttribute('data-weg-wahl') + '"] img[loading="lazy"]');
+      if (img) img.loading = 'eager';
+    };
+    ['pointerover', 'focusin', 'touchstart'].forEach(function (art) { document.addEventListener(art, vorladen, { passive: true }); });
+  }
 })();

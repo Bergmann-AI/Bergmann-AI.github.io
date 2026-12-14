@@ -1,0 +1,14 @@
+{
+ "name": "bereich-stoerung",
+ "slot": "hero",
+ "widths": [
+  640,
+  1086
+ ],
+ "width": 1086,
+ "height": 1448,
+ "color": "#524d51",
+ "sizes": "(min-width: 1086px) 1086px, 100vw",
+ "source": "Entwurf des Inhabers 13.12.2026, unverändert mit Text",
+ "profile": null
+}

@@ -47,6 +47,8 @@
   <symbol id="i-zu" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
   <symbol id="i-akku" viewBox="0 0 24 24"><path d="m11 7-3 5h4l-3 5"/><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"/><path d="M22 14v-4"/><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></symbol>
+  <symbol id="i-akku-hoch" viewBox="0 0 24 24"><path d="M10 2h4"/><rect x="6" y="4" width="12" height="18" rx="2"/><path d="m13 8-3 5h4l-3 5"/></symbol>
+  <symbol id="i-stecker-hoch" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/><path d="m12.6 9.6-1.8 2.9h2.4l-1.8 2.9"/></symbol>
   <symbol id="i-stecker" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></symbol>
   <symbol id="i-luefter" viewBox="0 0 24 24"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"/><path d="M12 12v.01"/></symbol>
   <symbol id="i-rechnen" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
@@ -173,21 +175,67 @@
   </section>
 
   <!-- Einstieg mit dem Abendfoto (12.12.2026 vom Nutzer gewünscht): steht erst nach der Wahl, als Anfang des Bereichs, der sich öffnet,
-       vor den Informationen (data-adaptiv-kopf: die Bausteine kommen darunter, nach der Wahl springt die Seite hierher). -->
-  <section class="start" aria-labelledby="t-start" data-adaptiv-nach-tor data-adaptiv-kopf>
-    <div class="start__bild"><picture data-motiv="hero">
+       vor den Informationen (data-adaptiv-kopf: die Bausteine kommen darunter, nach der Wahl springt die Seite hierher).
+       14.12.2026: je Bereich ein eigenes Bild des Inhabers, MIT dem Text im Bild (so gewollt). Der Text steht unsichtbar
+       noch einmal darüber (für Vorlesehilfen), der unsichtbare Knopf liegt genau auf dem Knopf im Bild und ist klickbar. Ohne Wahl („Ganze Seite“, ohne JavaScript) steht das Abendfoto (data-nur-weg="standard"). -->
+  <section class="start" aria-labelledby="t-start" data-adaptiv-nach-tor data-adaptiv-kopf data-start-bereiche>
+    <div class="start__bild" data-nur-weg="standard"><picture data-motiv="hero">
   <source type="image/avif" srcset="assets/img/haus-abend-640.avif 640w, assets/img/haus-abend-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
   <source type="image/webp" srcset="assets/img/haus-abend-640.webp 640w, assets/img/haus-abend-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
   <img src="assets/img/haus-abend-1086.webp" width="1086" height="1448" alt="Modernes Einfamilienhaus am Abend mit Solarmodulen auf dem Dach, warm beleuchteten Fenstern und Terrasse" decoding="async">
 </picture></div>
+    <div class="start__bild" data-nur-weg="planen" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-planen-640.avif 640w, assets/img/bereich-planen-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-planen-640.webp 640w, assets/img/bereich-planen-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-planen-1086.webp" width="1086" height="1448" alt="Einfamilienhaus mit Solarmodulen auf dem Dach bei Sonnenuntergang, Terrasse und Garten im warmen Abendlicht" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__bild" data-nur-weg="stoerung" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-stoerung-640.avif 640w, assets/img/bereich-stoerung-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-stoerung-640.webp 640w, assets/img/bereich-stoerung-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-stoerung-1086.webp" width="1086" height="1448" alt="Haus mit Solaranlage unter dunklen Regenwolken, nasse Einfahrt und Wärmepumpe an der Hauswand" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__bild" data-nur-weg="informieren" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-informieren-640.avif 640w, assets/img/bereich-informieren-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-informieren-640.webp 640w, assets/img/bereich-informieren-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-informieren-1086.webp" width="1086" height="1448" alt="Helles Einfamilienhaus mit Solardach unter blauem Himmel, Terrasse mit Gartenmöbeln und Rasen" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__bild" data-nur-weg="nachruesten" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-nachruesten-640.avif 640w, assets/img/bereich-nachruesten-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-nachruesten-640.webp 640w, assets/img/bereich-nachruesten-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-nachruesten-1086.webp" width="1086" height="1448" alt="Haus mit Solardach in der Dämmerung, an der Holzwand ein Stromspeicher, eine Wallbox und eine Wärmepumpe" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
     <div class="start__in">
-      <div class="start__text">
+      <div class="start__text" data-nur-weg="standard">
         <p class="start__kicker">Saubere Energie. Eine starke Zukunft.</p>
         <h2 class="start__titel" id="t-start"><span>Deine</span> <span class="start__marke">Solaranlage.</span> <span>Deine Zukunft.</span></h2>
         <p class="start__sub">Strom selbst erzeugen, unabhängig sein und langfristig Kosten sparen.</p>
         <a class="btn btn--fill start__cta" href="#anfrage" data-tor-weg="planen">Jetzt unverbindlich anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
-      <ul class="start__vorteile" aria-label="Deine Vorteile">
+      <div class="start__text start__text--bereich start__text--planen" data-nur-weg="planen" hidden>
+        <p class="start__kicker">Ihr Weg zur eigenen Solaranlage.</p>
+        <h2 class="start__titel" id="t-start-planen"><span>Anlage</span> <span class="start__marke">planen.</span></h2>
+        <p class="start__sub">Dach-Check, passende Pakete<br> und ein individuelles Angebot<br> mit Festpreis.</p>
+        <a class="btn btn--fill start__cta" href="#dach-check">Jetzt Planung starten<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--stoerung" data-nur-weg="stoerung" hidden>
+        <p class="start__kicker">Schnell. Zuverlässig. Persönlich.</p>
+        <h2 class="start__titel" id="t-start-stoerung"><span>Störung oder</span> <span class="start__marke">Service?</span></h2>
+        <p class="start__sub">Fehler melden, Wartung vereinbaren<br> und die volle Leistung Ihrer<br> Anlage sichern.</p>
+        <a class="btn btn--fill start__cta" href="#stoerung">Jetzt Service anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--informieren" data-nur-weg="informieren" hidden>
+        <p class="start__kicker">Wissen. Verstehen. Entscheiden.</p>
+        <h2 class="start__titel" id="t-start-informieren"><span>Erst</span> <span class="start__marke">informieren.</span></h2>
+        <p class="start__sub">Lohnt sich eine Solaranlage für Sie?<br> So funktioniert sie, das bringt sie<br> und das ist zu beachten.</p>
+        <a class="btn btn--fill start__cta" href="#highlights">Jetzt informieren<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--nachruesten" data-nur-weg="nachruesten" hidden>
+        <p class="start__kicker">Mehr aus Ihrer Anlage. Jetzt nachrüsten.</p>
+        <h2 class="start__titel" id="t-start-nachruesten"><span>Nachrüsten</span> <span>und mehr</span> <span class="start__marke">erreichen.</span></h2>
+        <p class="start__sub">Speicher, Wallbox oder<br> Wärmepumpe – flexibel ergänzen<br> und Ihre Solarenergie noch<br> besser nutzen.</p>
+        <a class="btn btn--fill start__cta" href="#nachruesten">Jetzt nachrüsten<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <ul class="start__vorteile" aria-label="Deine Vorteile" data-nur-weg="standard">
         <li><svg class="icon" aria-hidden="true"><use href="#i-blatt"/></svg><p><strong>Nachhaltig</strong><span>Für eine grünere Zukunft</span></p></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg><p><strong>Sparen</strong><span>Deine Stromkosten senken</span></p></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><p><strong>Unabhängig</strong><span>Deine Energie, deine Freiheit</span></p></li>
