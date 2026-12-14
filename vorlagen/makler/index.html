@@ -108,18 +108,19 @@
 
 <main id="inhalt" data-empfaenger="anfrage@example.com">
 
-  <!-- BÜHNE (13.12.2026 vom Nutzer gewünscht): Hier kommt später die Animation hin, die der Nutzer selbst macht.
+  <!-- BÜHNE: 14.12.2026 Animation des Nutzers eingebaut (unverändert, nur Datei verkleinert). Läuft einmal stumm.
+       (13.12.2026 vom Nutzer gewünscht): Hier kommt später die Animation hin, die der Nutzer selbst macht.
        Bis dahin steht ein echtes Foto aus Halle (Westf.) da (Wikimedia Commons, Nachweis in der Fußzeile).
        Steht immer ganz oben, auch nach der Auswahl. Animation einbauen: das <picture> durch ein <video class="film__video">
        ersetzen (Muster: vorlagen/solar, Abschnitt .film) und den Ton-Knopf dazu; main.js spielt den Film dann einmal ab
        und blendet den Ton-Knopf danach aus. Format 16:9. -->
-  <section class="buehne" aria-label="Halle (Westf.)">
+  <section class="buehne" aria-label="Film zum Einstieg">
     <div class="buehne__rahmen">
-      <picture>
-        <source type="image/avif" srcset="assets/img/buehne-640.avif 640w, assets/img/buehne-960.avif 960w, assets/img/buehne-1280.avif 1280w, assets/img/buehne-1600.avif 1600w, assets/img/buehne-1920.avif 1920w" sizes="(min-width: 1310px) 1180px, (min-width: 700px) 90vw, 100vw">
-        <source type="image/webp" srcset="assets/img/buehne-640.webp 640w, assets/img/buehne-960.webp 960w, assets/img/buehne-1280.webp 1280w, assets/img/buehne-1600.webp 1600w, assets/img/buehne-1920.webp 1920w" sizes="(min-width: 1310px) 1180px, (min-width: 700px) 90vw, 100vw">
-        <img src="assets/img/buehne-1280.webp" width="1920" height="1080" alt="Weißes Fachwerkhaus mit rotem Ziegeldach hinter einem schmiedeeisernen Tor, daneben eine Fachwerkscheune, an einem Sommertag in Halle (Westf.)" fetchpriority="high" decoding="async">
-      </picture>
+      <video class="film__video" muted playsinline preload="auto" width="1920" height="1080" poster="assets/img/buehne-film-poster.webp" aria-label="Kurzer Film: Rundgang durch ein modernes Haus mit Garten, durch die Tür ins Wohnzimmer bis zum Pool">
+        <source src="assets/img/buehne-film-480.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="assets/img/buehne-film-1080.mp4" type="video/mp4">
+      </video>
+      <button class="film__knopf" type="button" aria-label="Ton an oder aus" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-ton-aus"/></svg></button>
     </div>
   </section>
 
@@ -905,7 +906,6 @@
     </div>
     <div class="foot__klein">
       <p>Vorlage: Firmenname, Adresse, Objekte und alle Beispielangaben sind erfunden. Rechtliche Hinweise sind allgemein und ersetzen keine Beratung im Einzelfall.</p>
-      <p>Foto oben: „Halle (Westf.) - Bergkamp 1“ von DeFra290185, Wikimedia Commons, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten.</p>
     </div>
     <div class="foot__unten">
       <a class="brand" href="#inhalt"><svg aria-hidden="true"><use href="#zeichen"/></svg><span class="brand__text"><span class="brand__zeile">Immobilien</span> Mustermann</span></a>

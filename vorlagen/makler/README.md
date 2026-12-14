@@ -72,7 +72,8 @@ Die Bühne ist 16:9 und höchstens 1180 px breit. Die Animation sollte mindesten
 
 | Datei | Quelle | Lizenz |
 |---|---|---|
-| `assets/img/buehne-*.avif/.webp` | „Halle (Westf.) - Bergkamp 1“ von DeFra290185, Wikimedia Commons | CC BY-SA 4.0, zugeschnitten |
+| `assets/img/buehne-film-*` | Animation des Betreibers (seit 14.12.2026 oben auf der Seite) | eigene |
+| `assets/img/buehne-*.avif/.webp` (zurzeit nicht genutzt) | „Halle (Westf.) - Bergkamp 1“ von DeFra290185, Wikimedia Commons | CC BY-SA 4.0, zugeschnitten |
 
 Der Bildnachweis steht in der Fußzeile und im Impressum. Er muss bleiben, solange das Foto auf der Seite ist.
 
