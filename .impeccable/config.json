@@ -152,6 +152,18 @@
         ],
         "createdAt": "2026-11-25T22:17:39.343Z",
         "reason": "Agent: Fehlalarm des Datei-Scans beim Lead-Satz im Einstieg (clamp() im font-Kurzwert, Zeilenhöhe 1,45 auch als eigene Eigenschaft gesetzt); die Scans der gerenderten Seite bei 1440 und 390 melden keine enge Zeilenhöhe"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "big shoulders display",
+        "createdAt": "2026-12-16T22:36:16.811Z",
+        "reason": "Vorlage vorlagen/burger hat eine eigene Welt wie parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "createdAt": "2026-12-16T22:36:16.826Z",
+        "reason": "Vorlage vorlagen/burger hat eine eigene Welt wie parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   }

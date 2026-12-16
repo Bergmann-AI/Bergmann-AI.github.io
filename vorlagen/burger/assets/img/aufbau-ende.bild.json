@@ -1,0 +1,17 @@
+{
+ "name": "aufbau-ende",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#5f3d26",
+ "sizes": "100vw",
+ "source": "aufbau-ende.png",
+ "profile": null
+}

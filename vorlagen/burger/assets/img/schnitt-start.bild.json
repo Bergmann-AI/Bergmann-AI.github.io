@@ -1,0 +1,15 @@
+{
+ "name": "schnitt-start",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280
+ ],
+ "width": 1280,
+ "height": 720,
+ "color": "#472f1d",
+ "sizes": "(min-width: 1280px) 1200px, calc(100vw - 32px)",
+ "source": "schnitt-start.png",
+ "profile": null
+}

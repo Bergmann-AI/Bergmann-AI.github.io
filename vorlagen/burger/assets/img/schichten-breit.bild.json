@@ -1,0 +1,16 @@
+{
+ "name": "schichten-breit",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600
+ ],
+ "width": 1620,
+ "height": 1080,
+ "color": "#674122",
+ "sizes": "(min-width: 1280px) 1200px, calc(100vw - 32px)",
+ "source": "schichten-breit.png",
+ "profile": null
+}
