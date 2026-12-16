@@ -121,32 +121,136 @@
 
   // ---------------------------------------------------------------- Anfragen: prüfen, dann E-Mail mit allen Angaben öffnen
   // Gilt für jedes Formular mit data-mail-form (Rückruf und Suchauftrag). Betreff aus data-betreff und Anliegen.
+  // Hausregel H5: geprüft beim Verlassen des Felds, nach einem Fehler live beim Tippen. Richtig: Haken im Feld.
+  // Falsch: ein Satz, wie es richtig geht. E-Mail: Vorschlag bei Tippfehlern im Anbieter (gmial.com → gmail.com).
   var NAMEN = { name: 'Name', telefon: 'Telefon', email: 'E-Mail', ort: 'Ort der Immobilie', anliegen: 'Anliegen',
     zeit: 'Erreichbar', suche: 'Suche', objektart: 'Objektart', orte: 'Orte', zimmer: 'Zimmer mindestens', preis_bis: 'Preis bis' };
-  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  function pruefe(feld) {
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var ANBIETER = ['gmail.com', 'googlemail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'outlook.de', 'outlook.com',
+    'hotmail.com', 'hotmail.de', 'yahoo.de', 'yahoo.com', 'icloud.com', 'freenet.de', 'aol.com', 'posteo.de', 'mail.de'];
+  function abstand(a, b) {   // Tippfehler-Abstand (Levenshtein), klein gehalten
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function vorschlagFuer(v) {
+    var at = v.lastIndexOf('@');
+    if (at < 1) return '';
+    var dom = v.slice(at + 1).toLowerCase();
+    if (!dom || ANBIETER.indexOf(dom) >= 0) return '';
+    var best = '', bestD = 3;
+    ANBIETER.forEach(function (a) { var x = abstand(dom, a); if (x < bestD) { bestD = x; best = a; } });
+    return best && bestD <= 2 ? v.slice(0, at + 1) + best : '';
+  }
+  function meldungFuer(input, v, grund) {
+    if (v === '') return grund;
+    if (input.type === 'email') {
+      if (v.indexOf('@') < 0) return 'Bitte prüfen Sie die E-Mail-Adresse: Es fehlt das @.';
+      if (!/@[^@]+\.[^.@]{2,}$/.test(v)) return 'Bitte prüfen Sie die E-Mail-Adresse: Nach dem @ fehlt die Endung, zum Beispiel .de.';
+      return 'Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@anbieter.de.';
+    }
+    if (input.type === 'tel') {
+      if (/[^0-9+()\/\-\s]/.test(v)) return 'Bitte nur Ziffern eingeben. Leerzeichen und +49 sind erlaubt.';
+      return 'Die Nummer ist zu kurz. Bitte mit Vorwahl eingeben, zum Beispiel 05201 …';
+    }
+    if (input.name === 'name') return 'Bitte geben Sie Ihren vollen Namen an.';
+    return grund;
+  }
+  function istOk(input, v, pflicht) {
+    if (v === '') return !pflicht;
+    if (input.type === 'email') return MAIL.test(v);
+    if (input.type === 'tel') return !/[^0-9+()\/\-\s]/.test(v) && v.replace(/\D/g, '').length >= 6;
+    if (input.name === 'name') return v.length >= 2;
+    return true;
+  }
+  function vorbereiten(feld) {
+    var input = feld.querySelector('input');
+    if (feld.querySelector('.feld__eingabe')) return;
+    var huelle = document.createElement('span');
+    huelle.className = 'feld__eingabe';
+    input.parentNode.insertBefore(huelle, input);
+    huelle.appendChild(input);
+    huelle.insertAdjacentHTML('beforeend', '<svg class="icon feld__ok" aria-hidden="true"><use href="#i-haken"/></svg>');
+    var fehler = feld.querySelector('.fehler');
+    if (!fehler) {
+      fehler = document.createElement('span');
+      fehler.className = 'fehler';
+      fehler.id = (input.id || 'f') + '-meldung';
+      feld.appendChild(fehler);
+      input.setAttribute('aria-describedby', fehler.id);
+    }
+    feld._grund = fehler.textContent.trim() || 'Bitte füllen Sie dieses Feld aus.';
+    fehler.textContent = '';
+    fehler.setAttribute('aria-live', 'polite');
+    if (input.type === 'email') {
+      var vs = document.createElement('span');
+      vs.className = 'feld__vorschlag';
+      vs.setAttribute('aria-live', 'polite');
+      feld.appendChild(vs);
+      vs.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        input.value = b.getAttribute('data-wert');
+        vs.textContent = '';
+        pruefe(feld, true);
+        input.focus();
+      });
+    }
+  }
+  // zeigen: true = Fehler anzeigen (Verlassen, Absenden, Tippen nach Fehler); false = nur Haken nachführen
+  function pruefe(feld, zeigen) {
     var input = feld.querySelector('input');
     var v = input.value.trim();
-    var pflicht = feld.hasAttribute('data-pflicht');
-    var ok = (v !== '' || !pflicht) && (input.type !== 'email' || v === '' || MAIL.test(v));
-    feld.classList.toggle('ungueltig', !ok);
-    input.setAttribute('aria-invalid', String(!ok));
+    var ok = istOk(input, v, feld.hasAttribute('data-pflicht'));
+    var fehler = feld.querySelector('.fehler');
+    var vs = feld.querySelector('.feld__vorschlag');
+    if (ok) {
+      feld.classList.remove('ungueltig');
+      feld.classList.toggle('gueltig', v !== '');
+      input.removeAttribute('aria-invalid');
+      if (fehler.textContent) fehler.textContent = '';
+      if (vs) {
+        var neu = v ? vorschlagFuer(v) : '';
+        if (neu && zeigen) {
+          vs.innerHTML = '<span></span><button type="button"></button>';
+          vs.firstChild.textContent = 'Meinten Sie ' + neu + '?';
+          vs.lastChild.textContent = 'Übernehmen';
+          vs.lastChild.setAttribute('data-wert', neu);
+        } else if (!neu) vs.textContent = '';
+      }
+    } else if (zeigen) {
+      feld.classList.remove('gueltig');
+      feld.classList.add('ungueltig');
+      input.setAttribute('aria-invalid', 'true');
+      var text = meldungFuer(input, v, feld._grund);
+      if (fehler.textContent !== text) {
+        fehler.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg><span></span>';
+        fehler.lastChild.textContent = text;
+      }
+      if (vs) vs.textContent = '';
+    } else {
+      feld.classList.remove('gueltig');
+    }
     return ok;
   }
   Array.prototype.forEach.call(document.querySelectorAll('form[data-mail-form]'), function (f) {
     var status = f.querySelector('.form__status');
     var zuPruefen = Array.prototype.filter.call(f.querySelectorAll('.feld'), function (feld) {
       var i = feld.querySelector('input');
-      return i && (feld.hasAttribute('data-pflicht') || i.type === 'email');
+      return i && !feld.matches('fieldset') && (feld.hasAttribute('data-pflicht') || i.type === 'email' || i.type === 'tel');
     });
     zuPruefen.forEach(function (feld) {
+      vorbereiten(feld);
       var input = feld.querySelector('input');
-      input.addEventListener('blur', function () { if (input.value) pruefe(feld); });
-      input.addEventListener('input', function () { if (feld.classList.contains('ungueltig')) pruefe(feld); });
+      input.addEventListener('input', function () { feld._beruehrt = true; pruefe(feld, feld.classList.contains('ungueltig')); });
+      input.addEventListener('blur', function () { if (feld._beruehrt || input.value) pruefe(feld, true); });
     });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var falsch = zuPruefen.filter(function (feld) { return !pruefe(feld); });
+      var falsch = zuPruefen.filter(function (feld) { return !pruefe(feld, true); });
       if (falsch.length) { falsch[0].querySelector('input').focus(); return; }
       var d = new FormData(f);
       var zeilen = [], gesehen = {};
@@ -165,7 +269,98 @@
       var themen = d.getAll('anliegen').concat(d.getAll('suche'));
       var betreff = (f.getAttribute('data-betreff') || 'Anfrage') + (themen.length ? ': ' + themen.join(', ') : '');
       window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(zeilen.join('\n'));
-      if (status) status.classList.add('an');
+      if (status) { status.classList.remove('an'); void status.offsetWidth; status.classList.add('an'); }
     });
   });
+  // ---------------------------------------------------------------- Telefon (Hausregeln H9, H10)
+  // Eine Nummer in <main data-telefon="05201 123456"> schaltet „Anrufen“ in der Handy-Leiste und die Nummer im Kopf frei.
+  var tel = mainEl ? (mainEl.getAttribute('data-telefon') || '').trim() : '';
+  if (tel) {
+    var ziffern = tel.replace(/[^\d+]/g, '');
+    if (ziffern.indexOf('+') !== 0) ziffern = ziffern.indexOf('00') === 0 ? '+' + ziffern.slice(2) : '+49' + ziffern.replace(/^0/, '');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-telefon-link]'), function (a) {
+      a.setAttribute('href', 'tel:' + ziffern);
+      a.hidden = false;
+      var t = a.querySelector('[data-telefon-text]');
+      if (t) t.textContent = tel;
+    });
+  }
+
+  // ---------------------------------------------------------------- Handy-Leiste (H10)
+  // Gleitet einmal sanft herein und bleibt dann stehen. Solange ein Eingabefeld den Fokus hat, gleitet sie weg.
+  var leiste = document.querySelector('[data-leiste-handy]');
+  if (leiste) {
+    setTimeout(function () { leiste.classList.remove('vor'); }, 500);
+    var TIPPEN = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, select';
+    document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(TIPPEN)) leiste.classList.add('tastatur'); });
+    document.addEventListener('focusout', function () {
+      setTimeout(function () { var a = document.activeElement; if (!(a && a.matches && a.matches(TIPPEN))) leiste.classList.remove('tastatur'); }, 60);
+    });
+  }
+
+  // ---------------------------------------------------------------- Umschalter Kaufen / Mieten (H3)
+  // Die Pille gleitet unter die gewählte Möglichkeit. Pfeiltasten gehen wie bei Radioknöpfen.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-umschalter]'), function (u) {
+    var pille = document.createElement('span');
+    pille.className = 'umschalter__pille';
+    pille.setAttribute('aria-hidden', 'true');
+    u.insertBefore(pille, u.firstChild);
+    function setzen() {
+      var an = u.querySelector('input:checked');
+      if (!an) { pille.style.setProperty('--w', '0px'); return; }
+      var r = an.nextElementSibling.getBoundingClientRect(), ru = u.getBoundingClientRect();
+      pille.style.setProperty('--x', Math.round(r.left - ru.left - u.clientLeft) + 'px');
+      pille.style.setProperty('--w', Math.round(r.width) + 'px');
+    }
+    u.addEventListener('change', setzen);
+    if (window.ResizeObserver) new ResizeObserver(setzen).observe(u); else window.addEventListener('resize', setzen);
+    document.addEventListener('adaptiv:weg', function () { requestAnimationFrame(setzen); });
+    setzen();
+  });
+
+  // ---------------------------------------------------------------- Menü: aktueller Abschnitt markiert (H9)
+  // Die Links baut die adaptive Seite je Anliegen neu, deshalb wird bei jeder Änderung frisch gesucht.
+  var aktuell = '';
+  function markieren() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-adaptiv-nav] a'), function (a) {
+      if (aktuell && a.getAttribute('href') === '#' + aktuell) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window && mainEl) {
+    var spy = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) { if (e.isIntersecting) aktuell = e.target.id; });
+      markieren();
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Array.prototype.forEach.call(mainEl.querySelectorAll(':scope > section[id]'), function (sec) { spy.observe(sec); });
+    document.addEventListener('adaptiv:weg', function () { requestAnimationFrame(markieren); });
+  }
+
+  // ---------------------------------------------------------------- Inhalte kommen nacheinander (H4)
+  // Teile des ersten Bildschirms gestaffelt, weiter unten beim Hineinscrollen, jedes Teil nur einmal.
+  // Die Hauptüberschrift und der Film stehen sofort. Ohne JavaScript, bei „weniger Bewegung“, in Prüf-Browsern
+  // (navigator.webdriver) und mit ?statisch in der Adresse steht alles sofort da.
+  var statisch = reduziert || navigator.webdriver || /[?&]statisch\b/.test(location.search) || !('IntersectionObserver' in window);
+  if (!statisch) {
+    var TEILE = '.wegwahl__kopf > .t-lead, .wege__raster > *, .wegwahl__fuss, .bereich__in > *, .section__kopf,' +
+      ' .leistungen__liste > *, .ablauf > *, .kosten__raster > *, .lagen > *, .objekte__raster > *, .leiste > *, .platz__raster > *,' +
+      ' .fragen > *, .anfrage > *, .wertcheck__in > *, .unterlagen__in > *, .zwei > *, .rechner__karte, .objekte__fuss,' +
+      ' .anlage__links, .vermieten__fuss, .kosten__fuss';
+    var teile = Array.prototype.slice.call(mainEl.querySelectorAll(TEILE));
+    teile = teile.filter(function (el) { return !teile.some(function (o) { return o !== el && o.contains(el); }); });
+    teile.forEach(function (el) { el.setAttribute('data-kommt', ''); });
+    document.documentElement.classList.add('kommt-an');
+    var kommt = new IntersectionObserver(function (eintraege) {
+      var neu = eintraege.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      neu.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      neu.forEach(function (el, i) {
+        kommt.unobserve(el);
+        var v = Math.min(i, 10) * 70;
+        el.style.setProperty('--kommt-v', v + 'ms');
+        el.setAttribute('data-kommt', 'da');
+        setTimeout(function () { el.removeAttribute('data-kommt'); el.style.removeProperty('--kommt-v'); }, v + 480);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    teile.forEach(function (el) { kommt.observe(el); });
+  }
 })();

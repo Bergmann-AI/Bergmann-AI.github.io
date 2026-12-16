@@ -40,6 +40,7 @@ Dazu der Chat (feste Antworten, keine KI ohne `endpoint`).
 Ohne diese Angaben bleibt die Vorlage eine Vorlage. Nichts davon wird erfunden.
 
 - **Firmenname, Adresse mit Hausnummer, Telefon, E-Mail.** E-Mail in `<main data-empfaenger="…">`, Telefon in Kontakt, Fußzeile und Impressum.
+- **Telefon für Kopf und Handy-Leiste:** in `<main data-telefon="05201 123456">` (so, wie die Nummer angezeigt werden soll). Dann erscheinen die Nummer im Kopf (Computer) und „Anrufen“ in der Leiste unten (Handy). Ohne Nummer bleiben beide weg. Auf `impressum.html` und `datenschutz.html` den Anrufen-Knopf aus dem Kommentar über der Leiste einsetzen. Nie eine erfundene Nummer eintragen.
 - **Logo** (am besten SVG). Bis dahin steht das Haus-Zeichen der Vorlage in `assets/img/zeichen.svg`.
 - **Provision:** Satz für Verkäufer und Käufer. Im Rechner als `"provision": 3.57` in `data-nebenkosten` eintragen, sonst bleibt das Feld leer.
 - **Ist das erste Gespräch kostenlos?** Und die Wertermittlung? Die Vorlage sagt „Das erste Gespräch kostet Sie nichts“. Nur so stehen lassen, wenn der Kunde das bestätigt.
@@ -103,3 +104,15 @@ Hinweise aus der Praxis, keine Rechtsberatung.
 - `assets/js/main.js`: Menü, Bühne, Anliegen vormerken, Formulare.
 - `assets/js/bausteine.js`: Wert-Check, Unterlagen-Liste, Nebenkosten- und Rendite-Rechner.
 - Keine Cookies, nichts von fremden Servern. Ansicht und Haken bleiben nur für den Besuch im Browser (sessionStorage).
+
+## Hausregeln (16.12.2026)
+
+Die Seite folgt den Hausregeln H1 bis H10 aus website-regie:
+- **Klick (H1):** Knöpfe, Karten, Auswahl-Chips, Menü- und Ton-Knopf geben beim Drücken nach und federn zurück (`--t-druck`, `--t-los`, `--feder` im `:root`).
+- **Knöpfe (H2):** in Ruhe blass in der eigenen Farbe, bei Hover und Tastatur-Fokus voll. Am Handy steht der Haupt-Knopf gleich voll. Deaktiviert: grau.
+- **Gleiten (H3):** Umschalter „Kaufen oder mieten?“ mit gleitender Pille, Fragen klappen weich auf, Sprünge im Menü scrollen weich.
+- **Nacheinander (H4):** Teile kommen beim Laden und Scrollen einmal gestaffelt. Überschrift und Film stehen sofort. Mit `?statisch` in der Adresse (und in Prüf-Browsern) steht alles sofort da.
+- **Formulare (H5):** Haken bei richtiger Eingabe, freundlicher Satz bei Fehlern, Vorschlag bei Tippfehlern in der E-Mail (gmial.com → gmail.com).
+- **Ende (H6):** Die Seite endet mit „Rückruf anfordern“. Nach dem Absenden steht eine Bestätigung mit dem nächsten Schritt.
+- **Menü (H9):** höchstens fünf Punkte, der aktuelle Abschnitt ist markiert.
+- **Handy-Leiste (H10):** bis 768 px unten fest, mit „Anrufen“ (nur mit echter Nummer) und dem Knopf des Anliegens. Chat-Knopf und Hinweise sitzen darüber, beim Tippen in ein Feld gleitet die Leiste weg.

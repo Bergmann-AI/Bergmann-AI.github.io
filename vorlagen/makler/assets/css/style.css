@@ -47,6 +47,14 @@
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-press: 120ms;
   --dur-menu: 220ms;
+  /* Hausregeln H1 bis H4 (16.12.2026): Druck kurz, Loslassen federt einmal nach, Buttons in Ruhe blass */
+  --feder: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-los: 260ms var(--feder);         /* Zurückfedern nach dem Klick */
+  --t-druck: 100ms ease-out;           /* Eindrücken */
+  --accent-blass: color-mix(in oklab, var(--accent) 12%, transparent);   /* Ruhezustand Haupt-Button, auf Grund ≈ #f0e5e1 */
+  --accent-tief: #8a3523;              /* Schrift im blassen Haupt-Button (6,5 : 1 auf der blassen Fläche) */
+  --ink-blass: color-mix(in oklab, var(--ink) 5%, transparent);          /* Ruhezustand Neben-Button */
+  --leiste-h: 0px;                     /* Höhe der Handy-Leiste (H10), unter 769px gesetzt */
 }
 @media (min-width: 1060px) { :root { --nav-h: 72px; } }
 
@@ -55,12 +63,15 @@ html, body { margin: 0; }
 html {
   background: var(--bg);
   scroll-padding-top: calc(var(--nav-h) + 8px);
+  scroll-padding-bottom: calc(var(--leiste-h) + 8px);
+  interpolate-size: allow-keywords;    /* Fragen klappen weich auf (H3), wo der Browser es kann */
   -webkit-text-size-adjust: 100%;
   caret-color: var(--accent);
   accent-color: var(--accent);
   scrollbar-color: var(--field) var(--bg);
 }
 main > section { scroll-margin-top: -8px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 main, .foot { overflow-x: clip; }
 body {
   font-family: var(--font);
@@ -95,25 +106,36 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 .t-lead { font-size: clamp(18px, 0.4vw + 15px, 21px); line-height: 1.45; color: var(--muted); }
 .t-lead strong { color: var(--ink); font-weight: 650; }
 
-/* ---------------------------------------------------------------- Knöpfe und Links */
+/* ---------------------------------------------------------------- Knöpfe und Links
+   H1: Beim Drücken gibt jeder Knopf kurz nach (0,97, Karten 0,98) und federt beim Loslassen einmal zurück.
+   H2: In Ruhe blass in der eigenen Farbe, bei Hover und Tastatur-Fokus volle Farbe. Ohne Hover (Handy, Tablet)
+   steht der Haupt-Knopf gleich voll. Deaktiviert ist grau, ohne Hover und ohne Druck. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 46px; padding: 0 22px; border-radius: var(--r-ctl);
   font: 600 16px/1 var(--font); text-decoration: none; white-space: nowrap;
-  border: 1.5px solid transparent; cursor: pointer;
-  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform var(--dur-press) var(--ease);
+  border: 1.5px solid transparent; cursor: pointer; touch-action: manipulation;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform var(--t-los);
 }
-.btn:active { transform: scale(0.97); }
-.btn--fill { background: var(--accent); color: var(--accent-ink); }
-.btn--line { background: transparent; color: var(--ink); border-color: var(--field); }
+.btn:active { transform: scale(0.97); transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform var(--t-druck); }
+.btn--fill { background: var(--accent-blass); color: var(--accent-tief); border-color: var(--accent); }
+.btn--line { background: var(--ink-blass); color: var(--ink); border-color: var(--field); }
+.btn--fill:focus-visible { background: var(--accent); color: var(--accent-ink); }
+.btn--line:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn .icon { width: 1.1em; height: 1.1em; stroke-width: 2.2; transition: transform 180ms var(--ease); }
 .btn--gross { min-height: 54px; padding: 0 26px; font-size: 17px; }
 .btn--sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
 @media (hover: hover) and (pointer: fine) {
-  .btn--fill:hover { background: var(--accent-hover); }
-  .btn--line:hover { border-color: var(--ink); background: rgb(35 39 43 / 0.04); }
+  .btn--fill:hover { background: var(--accent); color: var(--accent-ink); }
+  .btn--line:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn:hover .icon { transform: translateX(3px); }
 }
+@media (hover: none) { .btn--fill { background: var(--accent); color: var(--accent-ink); } }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--surface-2) !important; color: var(--muted) !important; border-color: var(--line) !important;
+  cursor: not-allowed; transform: none !important;
+}
+.btn:disabled .icon, .btn[aria-disabled="true"] .icon { transform: none !important; }
 .link { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .link .icon { width: 0.95em; height: 0.95em; stroke-width: 2.4; transition: transform 180ms var(--ease); }
 @media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-thickness: 2px; } .link:hover .icon { transform: translateX(2px); } }
@@ -127,9 +149,16 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 .brand__zeile { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--link); font-stretch: 100%; }
 .nav__links { display: none; margin: 0 auto; gap: 2px; }
 .nav__links a { padding: 8px 12px; border-radius: 8px; font-size: 15px; font-weight: 550; white-space: nowrap; color: var(--muted); text-decoration: none; transition: color 160ms var(--ease), background-color 160ms var(--ease); }
-.nav__links a:hover { color: var(--ink); background: var(--surface); }
+.nav__links a:hover, .nav__links a[aria-current] { color: var(--ink); background: var(--surface); }
+.nav__links a[aria-current] { box-shadow: inset 0 -2px 0 var(--accent); }
+.menu li a[aria-current] { color: var(--link); }
+/* Telefon im Kopf (H9): erscheint, sobald in <main data-telefon="…"> eine Nummer steht */
+.nav__tel { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: var(--ink); font-weight: 650; font-size: 15px; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nav__tel .icon { width: 18px; height: 18px; color: var(--link); }
+.nav__tel:hover { color: var(--link); }
 .nav__cta { margin-left: auto; }
-.nav__menu { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; color: var(--ink); border-radius: 10px; cursor: pointer; font-size: 22px; }
+.nav__menu { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; color: var(--ink); border-radius: 10px; cursor: pointer; font-size: 22px; touch-action: manipulation; transition: transform var(--t-los); }
+.nav__menu:active { transform: scale(0.92); transition: transform var(--t-druck); }
 .nav__menu .zu { display: none; }
 .nav__menu[aria-expanded="true"] .auf { display: none; }
 .nav__menu[aria-expanded="true"] .zu { display: block; }
@@ -148,6 +177,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   .brand { font-size: 21px; }
   .brand svg { width: 40px; height: 40px; }
   .nav__menu, .menu { display: none; }
+  .nav__tel:not([hidden]) { display: inline-flex; }
 }
 @media (max-width: 1059px) { .nav__in { gap: 12px; } }
 @media (max-width: 440px) { .nav__cta { display: none; } .nav__menu { margin-left: auto; } }
@@ -162,7 +192,9 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 /* 14.12.2026 vom Nutzer gewünscht: Film über die ganze Breite, ohne Ränder links, rechts und oben, auf jedem Gerät. */
 /* Für die spätere Animation (gleiches Muster wie Solar): Ton-Knopf unten rechts */
 .film__knopf { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; background: rgb(20 22 25 / 0.6); color: var(--bg); cursor: pointer; }
+  border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; background: rgb(20 22 25 / 0.6); color: var(--bg); cursor: pointer;
+  touch-action: manipulation; transition: transform var(--t-los); }
+.film__knopf:active { transform: scale(0.92); transition: transform var(--t-druck); }
 .film__knopf .icon { width: 20px; height: 20px; }
 .film__knopf[hidden] { display: none; }
 
@@ -177,7 +209,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 132px; padding: 22px 54px 22px 22px;
   border: 1px solid var(--line); border-radius: var(--r-mittel); background: var(--bg); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer;
-  transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform 200ms var(--ease), box-shadow 200ms var(--ease);
+  touch-action: manipulation;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform var(--t-los), box-shadow 200ms var(--ease);
 }
 .weg__titel { display: flex; align-items: flex-start; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; font-stretch: 94%; }
 .weg__titel .icon { width: 22px; height: 22px; margin-top: -1px; color: var(--link); stroke-width: 1.9; }
@@ -187,7 +220,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   .weg:hover { transform: translateY(-2px); border-color: var(--field); box-shadow: 0 10px 24px -16px rgb(35 39 43 / 0.35); }
   .weg:hover .weg__pfeil { transform: translateX(3px); }
 }
-.weg:active { transform: scale(0.98); }
+.weg:active { transform: scale(0.98); transition: border-color 200ms var(--ease), background-color 200ms var(--ease), transform var(--t-druck), box-shadow 200ms var(--ease); }
 .weg[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-zart); box-shadow: inset 0 0 0 1px var(--accent); }
 .weg:focus-visible { outline-offset: 3px; border-radius: var(--r-mittel); }
 .wegwahl__fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 24px; }
@@ -244,8 +277,9 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 .option span {
   display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: var(--r-ctl);
   background: var(--bg); border: 1px solid var(--field); font-size: 16px; font-weight: 550;
-  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform var(--t-los);
 }
+.option:active span { transform: scale(0.97); transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform var(--t-druck); }
 @media (hover: hover) { .option:hover span { border-color: var(--ink); } }
 .option input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .option input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -389,26 +423,52 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 .feld--zwei { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-bottom: 18px; }
 @media (min-width: 560px) { .feld--zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .feld--zwei .feld { margin-bottom: 0; }
-.feld .fehler { display: none; align-items: center; gap: 6px; font-size: 14px; color: var(--error); }
+/* H5: geprüft beim Verlassen des Felds, nach einem Fehler live. Richtig: Haken und Rand in Erfolgsfarbe.
+   Falsch: Rand in Fehlerfarbe und ein Satz, wie es richtig geht. Meldungen stehen in aria-live (main.js). */
+.feld__eingabe { position: relative; display: block; }
+.feld__eingabe input { padding-right: 44px; }
+.feld__ok { position: absolute; right: 14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--success); stroke-width: 2.6;
+  opacity: 0; transform: scale(0.6); pointer-events: none; transition: opacity 180ms var(--ease), transform 260ms var(--feder); }
+.feld.gueltig .feld__ok { opacity: 1; transform: none; }
+.feld.gueltig input { border-color: var(--success); }
+.feld .fehler { display: flex; align-items: flex-start; gap: 6px; font-size: 14px; line-height: 1.4; color: var(--error); }
+.feld .fehler .icon { width: 16px; height: 16px; margin-top: 1px; }
+.feld .fehler:not(:empty) { animation: meldung 180ms var(--ease); }
 .feld.ungueltig input { border-color: var(--error); }
-.feld.ungueltig .fehler { display: flex; }
+.feld__vorschlag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--muted); }
+.feld__vorschlag button { min-height: 32px; padding: 0 10px; border: 1px solid var(--field); border-radius: 8px; background: var(--bg); color: var(--link); font: 600 14px/1 var(--font); cursor: pointer; touch-action: manipulation; transition: transform var(--t-los); }
+.feld__vorschlag button:active { transform: scale(0.97); transition: transform var(--t-druck); }
+@keyframes meldung { from { opacity: 0; transform: translateY(-3px); } }
 fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 fieldset.feld legend { padding: 0; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .chip { position: relative; cursor: pointer; }
 .chip input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
-.chip span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--field); background: var(--bg); font-size: 15px; transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+.chip span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--field); background: var(--bg); font-size: 15px; touch-action: manipulation; transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform var(--t-los); }
+.chip:active span { transform: scale(0.97); transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform var(--t-druck); }
 .chip span .icon { width: 15px; height: 15px; display: none; stroke-width: 2.8; }
 .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .chip input:checked + span .icon { display: block; }
 .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* H3: Umschalter mit zwei Möglichkeiten. Die dunkle Pille gleitet zur gewählten Seite (main.js setzt Lage und Breite). */
+.umschalter { position: relative; display: inline-flex; justify-self: start; width: max-content; gap: 0; padding: 4px; border-radius: 999px; background: var(--bg); border: 1px solid var(--field); }
+.umschalter .chip span { border-color: transparent; background: transparent; position: relative; z-index: 1; min-width: 96px; justify-content: center; }
+.umschalter .chip span .icon { display: none !important; }
+.umschalter .chip input:checked + span { background: transparent; border-color: transparent; color: var(--bg); }
+.umschalter__pille { position: absolute; left: 0; top: 4px; bottom: 4px; width: var(--w, 0); border-radius: 999px; background: var(--ink);
+  transform: translateX(var(--x, 0)); transition: transform 240ms var(--ease), width 240ms var(--ease); }
+html:not(.js) .umschalter__pille { display: none; }
+html:not(.js) .umschalter .chip input:checked + span { background: var(--ink); }
 .form .btn { margin-top: 6px; }
 .form__hinweis { margin-top: 14px; font-size: 14px; color: var(--muted); }
 .form__pflicht { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
 .form__hinweis a { color: var(--link); }
-.form__status { margin-top: 14px; font-size: 15px; display: none; align-items: center; gap: 8px; }
-.form__status.an { display: flex; }
-.form__status .icon { width: 18px; height: 18px; color: var(--success); }
+.form__status { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-mittel); background: color-mix(in oklab, var(--success) 8%, transparent); font-size: 15px; display: none; align-items: flex-start; gap: 10px; }
+.form__status.an { display: flex; animation: meldung 260ms var(--ease); }
+.form__status .icon { width: 22px; height: 22px; flex: none; color: var(--success); stroke-width: 2.4; }
+.form__status.an .icon { animation: haken 420ms var(--feder) 80ms both; }
+.form__status strong { display: block; color: var(--ink); }
+@keyframes haken { from { opacity: 0; transform: scale(0.5); } }
 
 /* Rechner (Nebenkosten, Rendite) */
 .rechner__karte { display: grid; gap: 28px 48px; grid-template-columns: minmax(0, 1fr); border-radius: var(--r-gross); background: var(--karte); border: 1px solid var(--karte-rand); padding: clamp(22px, 3.2vw, 40px); }
@@ -489,6 +549,10 @@ fieldset.feld legend { padding: 0; margin-bottom: 8px; }
 .frage[open] summary .icon { transform: rotate(45deg); }
 @media (hover: hover) and (pointer: fine) { .frage summary:hover { color: var(--link); } }
 .frage p { margin: -4px 0 22px; max-width: 42em; color: var(--muted); }
+@supports selector(::details-content) {
+  .frage::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 240ms var(--ease), opacity 200ms var(--ease), content-visibility 240ms allow-discrete; }
+  .frage[open]::details-content { block-size: auto; opacity: 1; }
+}
 
 /* Fußzeile */
 .foot { background: var(--dunkel); color: var(--dunkel-muted); font-size: 14px; line-height: 1.5; padding: 40px var(--pad) 28px; --focus: var(--dunkel-akzent); }
@@ -518,10 +582,46 @@ fieldset.feld legend { padding: 0; margin-bottom: 8px; }
 .legal a { color: var(--link); }
 .legal__note { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-mittel); background: var(--surface); }
 
+/* ---------------------------------------------------------------- H4: Inhalte kommen nacheinander
+   main.js setzt html.kommt-an nur mit JavaScript, ohne „weniger Bewegung“, nicht in Prüf-Browsern und nicht bei ?statisch.
+   Jedes Teil kommt einmal: 12 px nach oben und sichtbar, gestaffelt um 70 ms. Danach fällt data-kommt weg. */
+html.kommt-an [data-kommt] { opacity: 0; transform: translateY(12px); }
+html.kommt-an [data-kommt="da"] { opacity: 1; transform: none; transition: opacity 420ms var(--ease), transform 420ms var(--ease); transition-delay: var(--kommt-v, 0ms); }
+
+/* ---------------------------------------------------------------- H10: Handy-Leiste unten mit Anrufen und Rückruf
+   Bis 768px immer sichtbar. „Anrufen“ erscheint, sobald in <main data-telefon="…"> eine Nummer steht.
+   Solange ein Eingabefeld den Fokus hat (Tastatur offen), gleitet sie weg. Chat-Knopf und Hinweise sitzen darüber. */
+.leiste-handy { display: none; }
+@media (max-width: 768px) {
+  html:root { --leiste-h: calc(68px + env(safe-area-inset-bottom)); --berater-y: calc(var(--leiste-h) + 12px); --adaptiv-bau-unten: calc(var(--leiste-h) + 12px); }   /* html:root schlägt die Chat-Werte weiter unten */
+  body { padding-bottom: var(--leiste-h); }
+  .leiste-handy {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; display: flex; gap: 10px;
+    padding: 10px max(12px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right));
+    background: var(--bg); border-top: 1px solid var(--line);
+    transition: transform 320ms var(--ease);
+  }
+  .leiste-handy > .btn { flex: 1 1 0; min-height: 48px; min-width: 0; padding: 0 12px; }
+  .leiste-handy > [hidden] { display: none; }
+  .leiste-handy .btn--fill { background: var(--accent); color: var(--accent-ink); }
+  html.kommt-an .leiste-handy.vor, .leiste-handy.tastatur { transform: translateY(105%); }
+  .nav__cta { display: none !important; }
+  html .adaptiv-toast { bottom: calc(var(--leiste-h) + 12px); }
+  .menu { padding-bottom: calc(var(--leiste-h) + 24px); }
+}
+
+/* H1 auch für Chat-Knopf und Bedienteile der adaptiven Seite (deren CSS teilen sich alle Vorlagen, daher hier) */
+html .berater-btn, html .adaptiv-chip, html .adaptiv-toast button, html .adaptiv-mehr__chip, html .adaptiv-mehr__alles { touch-action: manipulation; }
+html .berater-btn { transition: transform var(--t-los), filter .2s; }
+html .berater-btn:active { transition: transform var(--t-druck), filter .2s; }
+html .adaptiv-chip, html .adaptiv-mehr__chip, html .adaptiv-mehr__alles { transition: background-color 160ms var(--ease), transform var(--t-los); }
+html .adaptiv-chip:active, html .adaptiv-mehr__chip:active, html .adaptiv-mehr__alles:active { transition: background-color 160ms var(--ease), transform var(--t-druck); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .btn:active, .weg:active { transform: none; }
+  .btn:active, .weg:active, .chip:active span, .option:active span, .nav__menu:active, .film__knopf:active { transform: none; }
 }
+@media print { [data-kommt] { opacity: 1 !important; transform: none !important; } .leiste-handy { display: none !important; } }
 
 /* Drucken: nur die Unterlagen-Liste, wenn „Liste drucken“ gedrückt wurde (main.js setzt html.druck-liste) */
 @media print {

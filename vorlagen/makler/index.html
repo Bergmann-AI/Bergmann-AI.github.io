@@ -86,6 +86,7 @@
       <a href="#kosten">Kosten</a>
       <a href="#fragen">Fragen</a>
     </nav>
+    <a class="nav__tel" href="tel:" data-telefon-link hidden><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span data-telefon-text></span></a>
     <a class="btn btn--fill btn--sm nav__cta" href="#kontakt" data-adaptiv-cta><span data-cta-text>Rückruf anfordern</span></a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
       <svg class="icon auf" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -97,16 +98,16 @@
   <ul data-adaptiv-nav>
     <li><a href="#leistungen">Leistungen</a></li>
     <li><a href="#wert-check">Wert-Check</a></li>
-    <li><a href="#verkauf-ablauf">Verkaufen</a></li>
     <li><a href="#objekte">Angebote</a></li>
-    <li><a href="#vermieten">Vermieten</a></li>
     <li><a href="#kosten">Kosten</a></li>
     <li><a href="#fragen">Fragen</a></li>
   </ul>
   <a class="btn btn--fill" href="#kontakt" data-adaptiv-cta><span data-cta-text>Rückruf anfordern</span></a>
 </div>
 
-<main id="inhalt" data-empfaenger="anfrage@example.com">
+<!-- Für den Kunden: E-Mail in data-empfaenger, Telefonnummer in data-telefon (so, wie sie angezeigt werden soll, z. B. "05201 123456").
+     Mit Nummer erscheinen „Anrufen“ in der Handy-Leiste und die Nummer im Kopf. Ohne Nummer bleiben beide weg: nie eine erfundene eintragen. -->
+<main id="inhalt" data-empfaenger="anfrage@example.com" data-telefon="">
 
   <!-- BÜHNE: 14.12.2026 Animation des Nutzers eingebaut (unverändert, nur Datei verkleinert). Läuft einmal stumm.
        (13.12.2026 vom Nutzer gewünscht): Hier kommt später die Animation hin, die der Nutzer selbst macht.
@@ -189,7 +190,8 @@
         <h2 class="t-h2" id="t-bereich" data-weg-text='{"verkaufen": "Ihre Immobilie verkaufen, Schritt für Schritt.", "wert": "Was ist Ihre Immobilie wert?", "kaufen": "Ein Zuhause in Halle (Westf.) und Umgebung finden.", "mieten": "Eine Wohnung oder ein Haus mieten.", "vermieten": "Mieter finden für Ihre Wohnung oder Ihr Haus.", "lebenslage": "Wenn sich das Leben ändert.", "anlage": "Immobilien als Kapitalanlage.", "informieren": "Erst einmal informieren."}'>Alles auf einen Blick.</h2>
         <p class="t-lead" data-weg-text='{"verkaufen": "Erst der Wert, dann der Plan. Nach dem ersten Gespräch entscheiden Sie, ob wir zusammenarbeiten.", "wert": "Geben Sie ein paar Eckdaten ein. Die Einschätzung bekommen Sie von einem Menschen, der den Ort kennt.", "kaufen": "Angebote, ein Suchauftrag für neue Objekte und alle Kosten, die zum Kaufpreis dazukommen.", "mieten": "Angebote, die Unterlagen für Ihre Bewerbung und die Antwort, wann Sie als Mieter Provision zahlen.", "vermieten": "Wir kümmern uns um Anzeige, Besichtigungen und die Prüfung der Unterlagen. Sie entscheiden, wer einzieht.", "lebenslage": "Erbe, Trennung oder Umzug ins Alter: Wir erklären jeden Schritt, bevor Sie etwas entscheiden.", "anlage": "Rendite überschlagen, Nebenkosten rechnen und Mietverhältnisse prüfen, bevor Sie kaufen.", "informieren": "Wie ein Verkauf abläuft, was er kostet und was Käufer zahlen. Fragen stellen Sie jederzeit im Chat."}'>Verkaufen, bewerten, kaufen, mieten und vermieten in Halle (Westf.) und den Orten ringsum.</p>
       </div>
-      <a class="btn btn--fill btn--gross" href="#kontakt">Rückruf anfordern<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      <!-- 16.12.2026 entrümpelt (Hausregel H8): Knopf „Rückruf anfordern“ entfernt. Derselbe Knopf steht direkt darüber im Kopf
+           und am Handy in der Leiste unten. Zurückholen: <a class="btn btn--fill btn--gross" href="#kontakt">Rückruf anfordern</a> -->
     </div>
   </section>
 
@@ -527,9 +529,10 @@
         </ul>
       </div>
       <form class="form" id="such-form" data-mail-form data-betreff="Suchauftrag" novalidate>
+        <p class="form__pflicht">Nötig sind nur Name und E-Mail. Alles andere ist freiwillig.</p>
         <fieldset class="feld">
           <legend>Kaufen oder mieten?</legend>
-          <div class="chips">
+          <div class="chips umschalter" data-umschalter>
             <label class="chip"><input type="radio" name="suche" value="Kaufen" checked><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Kaufen</span></label>
             <label class="chip"><input type="radio" name="suche" value="Mieten"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mieten</span></label>
           </div>
@@ -577,12 +580,12 @@
           </div>
         </div>
         <div class="feld">
-          <label for="s-text">Was ist Ihnen noch wichtig? <span class="muted">(optional)</span></label>
+          <label for="s-text">Was ist Ihnen noch wichtig?</label>
           <textarea id="s-text" name="nachricht" rows="3"></textarea>
         </div>
         <button class="btn btn--fill" type="submit">Suchauftrag senden</button>
         <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diesen Suchauftrag (<a href="datenschutz.html">Datenschutz</a>).</p>
-        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span><strong>Ihr Suchauftrag ist fertig.</strong> Bitte senden Sie die E-Mail in Ihrem E-Mail-Programm ab. Danach schicken wir Ihnen passende Angebote an diese Adresse.</span></p>
       </form>
     </div>
   </section>
@@ -660,7 +663,7 @@
           <h3>Wie hoch darf die Kaution sein?</h3>
           <p>Höchstens drei Monatsmieten ohne Nebenkosten. Sie dürfen sie in drei Raten zahlen.</p>
         </div>
-        <a class="btn btn--fill" href="#suchauftrag">Suchauftrag für Mietobjekte<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+        <a class="btn btn--line" href="#suchauftrag">Suchauftrag für Mietobjekte<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
     </div>
   </section>
@@ -882,7 +885,7 @@
         <input type="hidden" name="unterlagen" data-zeile="Unterlagen">
         <button class="btn btn--fill btn--gross" type="submit" data-weg-text='{"informieren": "Frage senden"}'>Rückruf anfordern</button>
         <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diese Anfrage (<a href="datenschutz.html">Datenschutz</a>).</p>
-        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span><strong>Ihre Anfrage ist fertig.</strong> Bitte senden Sie die E-Mail in Ihrem E-Mail-Programm ab. Danach rufen wir Sie an.</span></p>
       </form>
     </div>
   </section>
@@ -914,6 +917,13 @@
     </div>
   </div>
 </footer>
+
+<!-- Handy-Leiste (Hausregel H10): bis 768px immer unten. „Anrufen“ nur mit echter Nummer (data-telefon an <main>).
+     Der rechte Knopf folgt dem Anliegen wie der Knopf im Kopf (data-adaptiv-cta). -->
+<div class="leiste-handy vor" data-leiste-handy>
+  <a class="btn btn--line" href="tel:" data-telefon-link hidden><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="btn btn--fill" href="#kontakt" data-adaptiv-cta><span data-cta-text>Rückruf anfordern</span></a>
+</div>
 
 <!-- Chat "Assistent von Immobilien Mustermann": Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten, keine KI.
      Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. Anleitung: README.md -->
