@@ -115,4 +115,4 @@ Die Seite folgt den Hausregeln H1 bis H10 aus website-regie:
 - **Formulare (H5):** Haken bei richtiger Eingabe, freundlicher Satz bei Fehlern, Vorschlag bei Tippfehlern in der E-Mail (gmial.com → gmail.com).
 - **Ende (H6):** Die Seite endet mit „Rückruf anfordern“. Nach dem Absenden steht eine Bestätigung mit dem nächsten Schritt.
 - **Menü (H9):** höchstens fünf Punkte, der aktuelle Abschnitt ist markiert.
-- **Handy-Leiste (H10):** bis 768 px unten fest, mit „Anrufen“ (nur mit echter Nummer) und dem Knopf des Anliegens. Chat-Knopf und Hinweise sitzen darüber, beim Tippen in ein Feld gleitet die Leiste weg.
+- **Handy-Leiste (H10):** bis 768 px unten fest, mit „Anrufen“ (nur mit echter Nummer) und „Termin vereinbaren“ (führt zum Formular). Chat-Knopf und Hinweise sitzen darüber, beim Tippen in ein Feld gleitet die Leiste weg.
