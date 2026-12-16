@@ -1,0 +1,17 @@
+{
+ "name": "smash-start",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#48241b",
+ "sizes": "100vw",
+ "source": "smash-start.png",
+ "profile": null
+}

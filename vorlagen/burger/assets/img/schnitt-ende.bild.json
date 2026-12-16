@@ -1,0 +1,15 @@
+{
+ "name": "schnitt-ende",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280
+ ],
+ "width": 1280,
+ "height": 720,
+ "color": "#644a32",
+ "sizes": "(min-width: 1280px) 1200px, calc(100vw - 32px)",
+ "source": "schnitt-ende.png",
+ "profile": null
+}

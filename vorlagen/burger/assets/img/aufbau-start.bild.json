@@ -1,0 +1,17 @@
+{
+ "name": "aufbau-start",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#7f5a41",
+ "sizes": "100vw",
+ "source": "aufbau-start.png",
+ "profile": null
+}
