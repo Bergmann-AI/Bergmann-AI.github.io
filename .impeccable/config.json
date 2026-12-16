@@ -395,6 +395,14 @@
         ],
         "createdAt": "2026-12-13T13:33:13.000Z",
         "reason": "Agent: Vorlage vorlagen/makler hat eigene Radien (Look „klar und modern“, vom Nutzer am 13.12.2026 gewählt); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "vorlagen/makler/index.html"
+        ],
+        "createdAt": "2026-12-16T23:44:56.327Z"
       }
     ]
   },
