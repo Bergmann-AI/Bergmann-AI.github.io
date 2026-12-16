@@ -2,11 +2,13 @@
 
 Website für ein Immobilienbüro, Beispiel „Immobilien Mustermann“ in Halle (Westf.) und Umgebung. Der Name ist erfunden, der Ort ist echt. Gebaut am 13.12.2026 nach dem Konzept aus `STRATEGIE.md` (adaptive Seite wie bei Solar) und nach dem Textvergleich mit echten Makler-Websites in `TEXTVERGLEICH.md`.
 
-Look: klar und modern. Weiß und Anthrazit, ein Akzent in Klinkerrot (`#a1412b`) wie die Ziegel in Ostwestfalen. Schrift Archivo, selbst gehostet. Kein Glow, kein Glas.
+Look (seit 16.12.2026 „Dunkel zu Hell“): Die Seite beginnt dunkel und edel und wird beim Scrollen hell. Oben Nachtblau `#101820` und `#26343d`, Akzent Gold `#c5a46d`, Schrift Creme `#f5f3ef`. Die Mitte ist cremefarben (`#f5f3ef`, Flächen `#e8e4dc`), Text `#18252a`. Die Fußzeile ist wieder dunkel. Überschriften in Cormorant Garamond, Fließtext in Archivo, beide selbst gehostet. Kein Glow, kein Glas.
+
+So entsteht der Übergang ohne Sprung: weiche Farbverläufe zwischen den Abschnitten (Nachtblau → `#26343d` → `#e5e1d8` → Creme), die Navigation wechselt beim Scrollen zwischen dunkel und hell, und das Startbild blendet beim Wegscrollen sanft ab (reines CSS, nur in Browsern, die das können, und nicht bei „Bewegung reduzieren“).
 
 ## Aufbau der Seite
 
-1. **Bühne:** Platz für die Animation, ganz oben, bleibt immer stehen. Bis die Animation fertig ist, steht dort ein echtes Foto aus Halle (Westf.).
+1. **Startbild:** das Bild mit Schrift des Betreibers, über die ganze Breite (am Desktop ganzer Bildschirm), Logo und Navigation liegen darauf. Am Handy zeigt es den linken Ausschnitt mit der Schrift, damit sie lesbar bleibt.
 2. **Was führt Sie zu uns?** Acht Karten: Verkaufen, Wert erfahren, Kaufen, Mieten, Vermieten, Erbe/Trennung/Umzug, Kapitalanlage, Erst informieren. Dazu „Ganze Seite ansehen“.
 3. **Geöffneter Bereich:** Überschrift und Text passen sich dem Anliegen an, dann folgen nur die passenden Abschnitte. Der Rest steht unter „Weitere Themen“.
 
@@ -49,7 +51,7 @@ Ohne diese Angaben bleibt die Vorlage eine Vorlage. Nichts davon wird erfunden.
 - **Bewertungen:** nur echte, mit Quelle (z. B. Google-Profil). Bis dahin ein ehrlicher Platzhalter.
 - **Ortsteile:** zu jedem Ort zwei Sätze aus eigener Erfahrung.
 - **Erlaubnis nach § 34c GewO** und die Behörde, die sie erteilt hat (Impressum).
-- **Animation** für die Bühne (siehe unten).
+- **Objekte:** echte Fotos und Angaben zu den Angeboten. Die Häuser auf der Vorlage sind Beispiele.
 
 ## Für einen Kunden anpassen
 
@@ -60,25 +62,23 @@ Ohne diese Angaben bleibt die Vorlage eine Vorlage. Nichts davon wird erfunden.
 - **Formulare:** öffnen vorerst das E-Mail-Programm mit fertiger Nachricht. Später an einen eigenen Dienst (n8n) senden.
 - **Rechner:** Sätze in `data-nebenkosten` am Abschnitt `#nebenkosten`. Grunderwerbsteuer NRW 6,5 % (Stand 2026); in anderen Bundesländern anpassen.
 
-## Bühne: Animation einbauen
+## Film
 
-Die Bühne ist 16:9 und höchstens 1180 px breit. Die Animation sollte mindestens 1920 × 1080 haben.
-
-1. In `index.html` das `<picture>` in `.buehne__rahmen` ersetzen durch
-   `<video class="film__video" muted playsinline preload="auto" poster="…"><source src="…mp4" type="video/mp4"></video>`
-   und einen Ton-Knopf `<button class="film__knopf" type="button" aria-label="Ton an oder aus" hidden><svg class="icon" aria-hidden="true"><use href="#i-ton-aus"/></svg></button>`.
-2. `main.js` erkennt den Film selbst: Er läuft einmal stumm und bleibt auf dem letzten Bild stehen, der Ton-Knopf verschwindet danach. Bei „Bewegung reduzieren“ startet er nicht von selbst.
+Der Film steht jetzt im Abschnitt „Verfügbare Immobilien“ als Rundgang über den Angeboten. Er lädt erst, wenn der Abschnitt in Sicht kommt, läuft einmal stumm und bleibt auf dem letzten Bild stehen. Bei „Bewegung reduzieren“ startet er nicht von selbst. Den Film tauschen: die Dateien `buehne-film-1080.mp4`, `buehne-film-480.mp4` und `buehne-film-poster.webp` ersetzen.
 
 ## Bilder
 
 | Datei | Quelle | Lizenz |
 |---|---|---|
-| `assets/img/buehne-film-*` | Animation des Betreibers (seit 14.12.2026 oben auf der Seite) | eigene |
+| `assets/img/buehne-film-*` | Animation des Betreibers (seit 16.12.2026 bei „Verfügbare Immobilien“) | eigene |
+| `assets/img/start-*` | Startbild mit Schrift, vom Betreiber geliefert (Original 1671 px breit) | eigene |
+| `assets/img/haus-*`, `wohnhaus-*`, `reihenendhaus-*`, `mehrfamilienhaus-*` | Hausfotos des Betreibers | eigene |
+| `assets/img/innen-*`, `blick-stadt-*`, `himmel-*` | „Einblicke“, aus einem Bildschirmfoto des Betreibers ausgeschnitten (nur rund 410 px breit) | eigene |
 | `assets/img/buehne-*.avif/.webp` (zurzeit nicht genutzt) | „Halle (Westf.) - Bergkamp 1“ von DeFra290185, Wikimedia Commons | CC BY-SA 4.0, zugeschnitten |
 
-Der Bildnachweis steht in der Fußzeile und im Impressum. Er muss bleiben, solange das Foto auf der Seite ist.
+Das Wikimedia-Foto steht nicht mehr auf der Seite. Kommt es zurück, muss der Bildnachweis in Fußzeile und Impressum dazu.
 
-Mehr echte Fotos waren beim Bau nicht möglich: Die freien Bildquellen haben automatische Abrufe gedrosselt. Darum tragen Objekte, Team und Stimmen gestaltete Platzhalter statt KI-Bildern. Für einen Kunden: eigene Fotos von Objekten, Büro und Team.
+Team und Stimmen tragen noch gestaltete Platzhalter. Für einen Kunden: eigene Fotos von Objekten, Büro und Team. Die „Einblicke“ bitte als Originaldateien nachliefern, dann werden sie schärfer.
 
 ## Rechtliche Grundlagen der Texte
 
@@ -101,7 +101,7 @@ Hinweise aus der Praxis, keine Rechtsberatung.
 - Statische Seite ohne Build. Läuft auf jedem Webserver.
 - `assets/js/adaptiv.js` und `assets/css/adaptiv.css`: adaptive Seite (gleich wie Solar).
 - `assets/js/berater.js` und `assets/css/berater.css`: Chat (gleich wie Solar).
-- `assets/js/main.js`: Menü, Bühne, Anliegen vormerken, Formulare.
+- `assets/js/main.js`: Menü, Navigation hell/dunkel, Film, Anliegen vormerken, Formulare.
 - `assets/js/bausteine.js`: Wert-Check, Unterlagen-Liste, Nebenkosten- und Rendite-Rechner.
 - Keine Cookies, nichts von fremden Servern. Ansicht und Haken bleiben nur für den Besuch im Browser (sessionStorage).
 

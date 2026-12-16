@@ -48,8 +48,14 @@
       if (film.paused && !film.muted) spielen();
       tonZeig();
     });
-    if (!reduziert) spielen();
     tonZeig();
+    // 16.12.2026: Der Film steht jetzt bei „Verfügbare Immobilien“ und startet einmal, sobald er gut zu sehen ist.
+    if (!reduziert && 'IntersectionObserver' in window) {
+      var filmBeob = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { filmBeob.disconnect(); film.preload = 'auto'; spielen(); }
+      }, { threshold: 0.45 });
+      filmBeob.observe(film);
+    }
   }
 
   // ---------------------------------------------------------------- Abschnitte abwechselnd hell und Fläche
@@ -58,10 +64,9 @@
   var tonGeplant = false;
   function toene() {
     tonGeplant = false;
-    var flaeche = true;
+    var flaeche = false;   // nach dem Übergang in Creme beginnt der erste Baustein ebenfalls in Creme
     Array.prototype.forEach.call(document.querySelectorAll('main > .section[data-baustein]'), function (s) {
       if (s.hidden) return;
-      if (s.classList.contains('kosten')) { flaeche = false; return; }
       s.classList.toggle('ton-flaeche', flaeche);
       flaeche = !flaeche;
     });
@@ -362,5 +367,35 @@
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
     teile.forEach(function (el) { kommt.observe(el); });
+  }
+
+  // ---------------------------------------------------------------- Kopfzeile: durchsichtig auf dem Startbild, sonst dunkel oder hell
+  // Je nach Fläche direkt unter der Kopfzeile (.dunkel oder hell). Nur bei Bedarf und höchstens einmal pro Bild (requestAnimationFrame).
+  var navEl = document.querySelector('.nav');
+  var startEl = document.querySelector('.start');
+  if (navEl) {
+    var navGeplant = false;
+    var navStand = function () {
+      navGeplant = false;
+      var h = navEl.offsetHeight;
+      var klar = !!startEl && !startEl.hidden && startEl.getBoundingClientRect().bottom > h + 1 && !document.querySelector('.menu.offen');
+      var dunkel = true;
+      if (!klar) {
+        var y = h + 2;
+        var el = document.elementFromPoint(Math.round(window.innerWidth / 2), y);
+        var fl = el && el.closest ? el.closest('.dunkel, main > section, footer, .adaptiv-mehr') : null;
+        while (fl && fl.closest('.nav')) fl = null;
+        dunkel = !fl || fl.classList.contains('dunkel');
+        if (fl && fl.classList.contains('bereich')) dunkel = fl.getBoundingClientRect().bottom - y > fl.offsetHeight * 0.35;
+      }
+      navEl.classList.toggle('nav--klar', klar);
+      navEl.classList.toggle('dunkel', dunkel);
+    };
+    var navPlan = function () { if (!navGeplant) { navGeplant = true; requestAnimationFrame(navStand); } };
+    window.addEventListener('scroll', navPlan, { passive: true });
+    window.addEventListener('resize', navPlan);
+    document.addEventListener('adaptiv:weg', function () { setTimeout(navPlan, 60); });
+    if (knopf) knopf.addEventListener('click', function () { setTimeout(navPlan, 30); });
+    navStand();
   }
 })();

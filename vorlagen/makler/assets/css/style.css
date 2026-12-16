@@ -11,31 +11,43 @@
   font-style: normal;
   font-display: swap;
 }
+/* Serifenschrift für Überschriften: Cormorant Garamond (OFL, selbst gehostet) */
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
 
 :root {
   color-scheme: light;
-  --bg: #fbfbfa;           /* Grund: Weiß mit einem Hauch Wärme */
-  --surface: #f3f2f0;      /* Flächen, Karten auf dem Grund (ΔL ≈ 0,03) */
-  --surface-2: #e9e7e3;    /* Flächen in Flächen, Platzhalter */
-  --line: #dedbd6;         /* Haarlinien */
-  --field: #87837d;        /* Rand von Eingabefeldern und Bedienelementen (3,6 : 1) */
-  --ink: #23272b;          /* Text: Anthrazit (15 : 1) */
-  --muted: #5b5f64;        /* Nebentext (6,3 : 1) */
-  --link: #a1412b;         /* Textlinks: Klinkerrot (6 : 1) */
-  --accent: #a1412b;       /* Knopf-Fläche: Klinkerrot, weiße Schrift (6,3 : 1) */
-  --accent-hover: #8a3523;
-  --accent-ink: #fbfbfa;   /* gleich dem Grund */
-  --accent-zart: #f8e4dd;  /* zarte Klinker-Fläche für Markierungen */
-  --focus: #a1412b;
+  /* 16.12.2026 „Dark to Light“ (Wunsch des Nutzers): oben Nacht mit Gold, nach unten Creme. Farben vom Nutzer:
+     #101820, #26343D, #C5A46D, #F5F3EF, #E5E1D8, #E8E4DC, #18252A. Schriftfarben für Gold auf Hell abgedunkelt (Kontrast). */
+  --nacht: #101820;
+  --nacht-2: #26343d;
+  --gold: #c5a46d;
+  --beige: #e5e1d8;
+  --creme: #f5f3ef;
+  --sand: #e8e4dc; /* helle Fläche, auch in dunklen Bereichen fest */
+  --bg: #f5f3ef;           /* Grund: Cremeweiß */
+  --surface: #e8e4dc;      /* Sekundärflächen */
+  --surface-2: #ddd7cb;    /* Flächen in Flächen, Platzhalter */
+  --line: #d6d0c4;         /* Haarlinien */
+  --field: #7f796e;        /* Rand von Eingabefeldern (3,4 : 1) */
+  --ink: #18252a;          /* Text */
+  --muted: #55605f;        /* Nebentext (5,1 : 1 auch auf der Fläche) */
+  --link: #6e552a;         /* Gold, abgedunkelt für Schrift (5,5 : 1) */
+  --accent: #c5a46d;       /* Gold: Knopf-Fläche, dunkle Schrift darauf (7,6 : 1) */
+  --accent-hover: #b8955c;
+  --accent-ink: #101820;
+  --accent-zart: color-mix(in oklab, var(--gold) 18%, transparent);
+  --focus: #6e552a;
   --success: #0e7c39;
   --error: #9a1e1d;
-  /* Anthrazit-Band (Kosten): eigene dunkle Leiter, nicht die helle umgedreht */
-  --dunkel: #23272b;       /* gleich der Schrift */
-  --dunkel-2: #30343a;
-  --dunkel-linie: #464b52;
-  --dunkel-ink: #f3f2f0;   /* gleich der Fläche */
-  --dunkel-muted: #c2c4c7;
-  --dunkel-akzent: #e4917b;   /* Klinkerrot hell für Symbole, Fokus und Unterstreichung auf Anthrazit (6 : 1); Linktext bleibt hell */
+  /* Dunkle Leiter (Kopf, Einstieg, Fußzeile) */
+  --dunkel: #101820;
+  --dunkel-2: #1c2731;
+  --dunkel-linie: #2e3c46;
+  --dunkel-ink: #f5f3ef;
+  --dunkel-muted: #aeb4b6;
+  --dunkel-akzent: #c5a46d;
 
   --font: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --nav-h: 60px;
@@ -51,8 +63,9 @@
   --feder: cubic-bezier(0.34, 1.56, 0.64, 1);
   --t-los: 260ms var(--feder);         /* Zurückfedern nach dem Klick */
   --t-druck: 100ms ease-out;           /* Eindrücken */
-  --accent-blass: color-mix(in oklab, var(--accent) 12%, transparent);   /* Ruhezustand Haupt-Button, auf Grund ≈ #f0e5e1 */
-  --accent-tief: #8a3523;              /* Schrift im blassen Haupt-Button (6,5 : 1 auf der blassen Fläche) */
+  --accent-blass: color-mix(in oklab, var(--gold) 18%, transparent);   /* Ruhezustand Haupt-Button, auf Creme ≈ #ebe2cf */
+  --accent-tief: #6e552a;              /* Schrift im blassen Haupt-Button (5,4 : 1) */
+  --accent-rand: #8f7340;              /* Rand des blassen Haupt-Buttons (3,5 : 1) */
   --ink-blass: color-mix(in oklab, var(--ink) 5%, transparent);          /* Ruhezustand Neben-Button */
   --leiste-h: 0px;                     /* Höhe der Handy-Leiste (H10), unter 769px gesetzt */
 }
@@ -118,7 +131,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform var(--t-los);
 }
 .btn:active { transform: scale(0.97); transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform var(--t-druck); }
-.btn--fill { background: var(--accent-blass); color: var(--accent-tief); border-color: var(--accent); }
+.btn--fill { background: var(--accent-blass); color: var(--accent-tief); border-color: var(--accent-rand); }
 .btn--line { background: var(--ink-blass); color: var(--ink); border-color: var(--field); }
 .btn--fill:focus-visible { background: var(--accent); color: var(--accent-ink); }
 .btn--line:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -182,15 +195,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 @media (max-width: 1059px) { .nav__in { gap: 12px; } }
 @media (max-width: 440px) { .nav__cta { display: none; } .nav__menu { margin-left: auto; } }
 
-/* ---------------------------------------------------------------- Bühne: Platz für die Animation (16:9), bis dahin ein Foto.
-   Steht immer ganz oben. Am Handy randlos, ab 700px als Rahmen in der Inhaltsbreite. Das Foto ist 1920 px breit,
-   darum wird die Bühne nie breiter als 1180 px (1,6-fache Dichte); die spätere Animation sollte mindestens 1920 × 1080 haben. */
-.buehne { padding: 0; }
-.buehne__rahmen { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--muted); }
-.buehne__rahmen picture { display: contents; }
-.buehne__rahmen img, .buehne__rahmen video { width: 100%; height: 100%; object-fit: cover; }
-/* 14.12.2026 vom Nutzer gewünscht: Film über die ganze Breite, ohne Ränder links, rechts und oben, auf jedem Gerät. */
-/* Für die spätere Animation (gleiches Muster wie Solar): Ton-Knopf unten rechts */
+/* ---------------------------------------------------------------- Film (Rundgang bei „Verfügbare Immobilien“): Ton-Knopf */
 .film__knopf { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
   border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; background: rgb(20 22 25 / 0.6); color: var(--bg); cursor: pointer;
   touch-action: manipulation; transition: transform var(--t-los); }
@@ -698,3 +703,103 @@ html .adaptiv-chip:active, html .adaptiv-mehr__chip:active, html .adaptiv-mehr__
   html[data-weg] .nav__cta { display: none; }
   .nav__ansicht:not(:empty) ~ .nav__menu { margin-left: 0; }
 }
+
+
+/* ==========================================================================
+   DARK TO LIGHT (16.12.2026, Wunsch des Nutzers)
+   Oben Nacht (#101820) mit Gold, im Übergang Blau-Grau und Beige, unten Creme. Fußzeile wieder dunkel.
+   Jede Fläche mit .dunkel bekommt die dunkle Leiter; alle Bausteine darunter bleiben hell.
+   ========================================================================== */
+:root { --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif; --ueber: clamp(170px, 18vw, 280px); }
+html { background: var(--nacht); }
+.dunkel {
+  --bg: var(--nacht); --surface: #1c2731; --surface-2: var(--nacht-2); --line: #2e3c46; --field: #6f7c85;
+  --ink: #f5f3ef; --muted: #aeb4b6; --link: var(--gold); --accent-tief: var(--gold); --accent-rand: var(--gold);
+  --accent-zart: color-mix(in oklab, var(--gold) 16%, transparent); --focus: var(--gold); --ink-blass: rgb(245 243 239 / 0.06);
+  --adaptiv-bg: var(--bg); --adaptiv-ink: var(--ink); --adaptiv-ink-2: var(--muted); --adaptiv-line: var(--line);
+  --adaptiv-chip-bg: var(--surface); --adaptiv-chip-ink: var(--ink); --adaptiv-focus: var(--gold);
+  color: var(--ink);
+}
+::selection { background: color-mix(in oklab, var(--gold) 35%, transparent); }
+
+/* Schrift: Überschriften in Serifen, ruhig und groß */
+.t-hero, .t-h2, .legal h1, .einblicke__titel { font-family: var(--serif); font-weight: 500; font-stretch: normal; letter-spacing: -0.01em; }
+.t-hero { font-size: clamp(44px, 3.6vw + 22px, 82px); line-height: 1.02; }
+.t-h2 { font-size: clamp(38px, 2.2vw + 24px, 60px); line-height: 1.04; }
+.bereich .t-h2 { font-size: clamp(42px, 3vw + 22px, 72px); }
+.brand { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: 0; font-stretch: normal; }
+@media (min-width: 1060px) { .brand { font-size: 25px; } }
+.brand__zeile { font-family: var(--font); color: var(--link); }
+
+/* Kopfzeile: liegt auf dem Startbild (durchsichtig), danach dunkel oder hell je nach Fläche darunter (main.js) */
+.nav { background: color-mix(in oklab, var(--bg) 94%, transparent); border-bottom-color: var(--line); color: var(--ink);
+  transition: background-color 360ms var(--ease), border-color 360ms var(--ease), color 360ms var(--ease); }
+.nav.nav--klar { background: transparent; border-bottom-color: transparent; }
+.nav__links a { color: var(--muted); }
+.nav.nav--klar .nav__links a, .nav.nav--klar .nav__menu { color: var(--ink); }
+.nav__links a:hover, .nav__links a[aria-current] { background: var(--ink-blass); color: var(--ink); }
+.nav__links a[aria-current] { box-shadow: inset 0 -2px 0 var(--gold); }
+
+/* Einstieg: Bild des Nutzers über die ganze Fläche, Kopfzeile darauf */
+.start { position: relative; margin-top: calc(-1 * var(--nav-h)); background: var(--nacht); overflow: hidden; }
+.start picture { display: block; height: 100%; }
+.start__bild { display: block; width: 100%; height: auto; }
+.start::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--nav-h) + 70px); z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(16 24 32 / 0.6), rgb(16 24 32 / 0)); }
+.start::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgb(16 24 32 / 0) 80%, var(--nacht) 100%); }
+@media (min-width: 900px) and (min-aspect-ratio: 13/10) {
+  .start { height: 100vh; height: 100svh; min-height: 560px; }
+  .start__bild { height: 100%; object-fit: cover; object-position: 8% 50%; }   /* links bleibt die Schrift im Bild sichtbar */
+}
+/* Handy: Ausschnitt von links, damit die Schrift im Bild größer und lesbar bleibt (rechts ein Teil des Hauses) */
+@media (max-width: 600px) {
+  .start { height: calc(100vw * 941 / 1150); }
+  .start__bild { height: 100%; object-fit: cover; object-position: 0 50%; }
+  .start::before { height: calc(var(--nav-h) + 16px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .start__bild { animation: start-an 1600ms var(--ease) both; }
+  @keyframes start-an { from { scale: 1.04; } }
+  @supports (animation-timeline: view()) {
+    .start picture { animation: start-weg linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes start-weg { to { opacity: 0.35; } }   /* beim Hinausscrollen dunkelt das Bild sanft ab */
+  }
+}
+
+/* Auswahl: dunkel, Karten mit feinem Rand und Gold */
+.wegwahl { background: var(--nacht); }
+.weg { background: var(--surface); border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) { .dunkel .weg:hover { border-color: var(--gold); box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.7); } }
+
+/* Übergang: Kopf des geöffneten Bereichs läuft von Nacht über Blau-Grau und Beige in Creme */
+.bereich { border-top: 0; padding-bottom: var(--ueber);
+  background: linear-gradient(to bottom, var(--nacht) 0, var(--nacht-2) calc(100% - var(--ueber)), var(--beige) calc(100% - var(--ueber) * 0.3), var(--creme) 100%); }
+
+/* Kosten: jetzt hell wie die anderen Bausteine */
+.section.kosten { background: var(--bg); color: var(--ink); --dunkel-2: var(--karte); --dunkel-linie: var(--line); --dunkel-ink: var(--ink);
+  --dunkel-muted: var(--muted); --dunkel-akzent: var(--link); --focus: #6e552a; --link: var(--ink); }
+.section.kosten.ton-flaeche { background: var(--surface); }
+.kosten__spalte { border: 1px solid var(--karte-rand); }
+
+/* Verfügbare Immobilien: Film, Karten mit Foto, Einblicke */
+.rundgang { position: relative; margin: 0 0 clamp(36px, 4vw, 64px); aspect-ratio: 16 / 9; border-radius: var(--r-gross); overflow: hidden; background: var(--nacht); }
+.rundgang video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1240px) { .objekte__raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.objekt { border: 0; background: var(--karte); transition: transform 260ms var(--ease), box-shadow 260ms var(--ease); }
+.objekt__bild { display: block; padding: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-2); }
+.objekt__bild picture { display: block; height: 100%; }
+.objekt__bild img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .objekt:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -24px rgb(16 24 32 / 0.45); }
+  .objekt:hover .objekt__bild img { transform: scale(1.02); }
+}
+.objekt--kurz .objekt__ort { font-size: 15px; }
+.einblicke__titel { margin: clamp(44px, 5vw, 72px) 0 18px; font-size: clamp(30px, 1.4vw + 22px, 40px); line-height: 1.1; }
+.einblicke { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1100px) { .einblicke { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1099px) { .einblicke { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.einblicke img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-mittel); }
+
+/* Fußzeile: wieder dunkel, mit weichem Übergang aus Creme */
+.foot { background: linear-gradient(to bottom, var(--sand) 0, var(--nacht) 160px, var(--nacht) 100%); padding-top: 200px; }
+.foot .brand__zeile { color: var(--gold); }

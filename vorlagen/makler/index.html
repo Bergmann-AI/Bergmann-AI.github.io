@@ -8,9 +8,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="service">
-  <meta name="theme-color" content="#fbfbfa">
+  <meta name="theme-color" content="#101820">
   <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/start-960.avif 960w, assets/img/start-1280.avif 1280w, assets/img/start-1671.avif 1671w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/berater.css">
   <link rel="stylesheet" href="assets/css/adaptiv.css">
@@ -29,7 +31,7 @@
 <body>
 <!--
   VORLAGE "Makler" (13.12.2026) – Website für ein inhabergeführtes Maklerbüro in Halle (Westf.) und Umgebung.
-  Adaptive Seite wie "Solar": Oben die Bühne (Platz für die Animation), darunter „Was führt Sie zu uns?“ mit acht Wegen.
+  Adaptive Seite wie "Solar": Oben das Startbild (dunkel, Seite wird beim Scrollen hell), darunter „Was führt Sie zu uns?“ mit acht Wegen.
   Texte nach dem Vergleich echter Makler-Seiten (TEXTVERGLEICH.md). Für einen Kunden: Name, Adresse, Bilder und alle
   Beispielangaben ersetzen, Farben und Schrift im :root von assets/css/style.css. Anleitung: README.md
 -->
@@ -75,14 +77,14 @@
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="nav">
+<header class="nav dunkel nav--klar">
   <div class="nav__in">
     <a class="brand" href="#inhalt" aria-label="Immobilien Mustermann – zum Seitenanfang"><svg aria-hidden="true"><use href="#zeichen"/></svg><span class="brand__text"><span class="brand__zeile">Immobilien</span> Mustermann</span></a>
     <span class="nav__ansicht" data-adaptiv-anzeige></span>
     <nav class="nav__links" aria-label="Hauptnavigation" data-adaptiv-nav>
       <a href="#leistungen">Leistungen</a>
       <a href="#wert-check">Wert-Check</a>
-      <a href="#objekte">Angebote</a>
+      <a href="#objekte">Immobilien</a>
       <a href="#kosten">Kosten</a>
       <a href="#fragen">Fragen</a>
     </nav>
@@ -94,11 +96,11 @@
     </button>
   </div>
 </header>
-<div class="menu" id="menu" hidden>
+<div class="menu dunkel" id="menu" hidden>
   <ul data-adaptiv-nav>
     <li><a href="#leistungen">Leistungen</a></li>
     <li><a href="#wert-check">Wert-Check</a></li>
-    <li><a href="#objekte">Angebote</a></li>
+    <li><a href="#objekte">Immobilien</a></li>
     <li><a href="#kosten">Kosten</a></li>
     <li><a href="#fragen">Fragen</a></li>
   </ul>
@@ -109,25 +111,20 @@
      Mit Nummer erscheinen „Anrufen“ in der Handy-Leiste und die Nummer im Kopf. Ohne Nummer bleiben beide weg: nie eine erfundene eintragen. -->
 <main id="inhalt" data-empfaenger="anfrage@example.com" data-telefon="">
 
-  <!-- BÜHNE: 14.12.2026 Animation des Nutzers eingebaut (unverändert, nur Datei verkleinert). Läuft einmal stumm.
-       (13.12.2026 vom Nutzer gewünscht): Hier kommt später die Animation hin, die der Nutzer selbst macht.
-       Bis dahin steht ein echtes Foto aus Halle (Westf.) da (Wikimedia Commons, Nachweis in der Fußzeile).
-       Steht immer ganz oben, auch nach der Auswahl. Animation einbauen: das <picture> durch ein <video class="film__video">
-       ersetzen (Muster: vorlagen/solar, Abschnitt .film) und den Ton-Knopf dazu; main.js spielt den Film dann einmal ab
-       und blendet den Ton-Knopf danach aus. Format 16:9. -->
-  <section class="buehne" aria-label="Film zum Einstieg">
-    <div class="buehne__rahmen">
-      <video class="film__video" muted playsinline preload="auto" width="1920" height="1080" poster="assets/img/buehne-film-poster.webp" aria-label="Kurzer Film: Rundgang durch ein modernes Haus mit Garten, durch die Tür ins Wohnzimmer bis zum Pool">
-        <source src="assets/img/buehne-film-480.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="assets/img/buehne-film-1080.mp4" type="video/mp4">
-      </video>
-      <button class="film__knopf" type="button" aria-label="Ton an oder aus" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-ton-aus"/></svg></button>
-    </div>
+  <!-- START (16.12.2026, Wunsch des Nutzers): Bild des Nutzers mit Schrift im Bild, über die ganze Fläche. Kopfzeile liegt darauf.
+       Die Schrift gehört zum Bild und bleibt unverändert. Der Film steht jetzt bei „Verfügbare Immobilien“. -->
+  <section class="start dunkel" aria-label="Einstieg">
+    <picture>
+      <source type="image/avif" srcset="assets/img/start-960.avif 960w, assets/img/start-1280.avif 1280w, assets/img/start-1671.avif 1671w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/start-960.webp 960w, assets/img/start-1280.webp 1280w, assets/img/start-1671.webp 1671w" sizes="100vw">
+      <img class="start__bild" src="assets/img/start-1671.webp" width="1671" height="941" fetchpriority="high" decoding="async"
+        alt="Exklusive Immobilien. Mehr als eine Immobilie – ein Lebensgefühl. Entdecken Sie ausgewählte Immobilien, die Werte schaffen und Zukunft sichern. Im Bild: modernes Haus mit Pool am Abend, warm beleuchtet.">
+    </picture>
   </section>
 
   <!-- Auswahl „Was führt Sie zu uns?“: acht Wege. Bis zur Wahl endet die Seite hier (Sperre, html.adaptiv-tor).
        Jede Karte baut die Seite für ihren Weg auf. Ohne JavaScript ausgeblendet, dann steht die ganze Seite da. -->
-  <section class="wegwahl" id="wegwahl" aria-labelledby="t-start" data-adaptiv-start>
+  <section class="wegwahl dunkel" id="wegwahl" aria-labelledby="t-start" data-adaptiv-start>
     <div class="wrap">
       <div class="wegwahl__kopf">
         <h1 class="t-hero" id="t-start">Immobilienmakler für Halle (Westf.) und Umgebung</h1>
@@ -184,7 +181,7 @@
 
   <!-- Anfang des Bereichs, der sich nach der Wahl öffnet (data-adaptiv-kopf): Überschrift und Satz passen sich dem Weg an.
        Die Bausteine kommen darunter, nach der Wahl springt die Seite hierher. -->
-  <section class="bereich" aria-labelledby="t-bereich" data-adaptiv-nach-tor data-adaptiv-kopf>
+  <section class="bereich dunkel" aria-labelledby="t-bereich" data-adaptiv-nach-tor data-adaptiv-kopf>
     <div class="wrap bereich__in">
       <div>
         <h2 class="t-h2" id="t-bereich" data-weg-text='{"verkaufen": "Ihre Immobilie verkaufen, Schritt für Schritt.", "wert": "Was ist Ihre Immobilie wert?", "kaufen": "Ein Zuhause in Halle (Westf.) und Umgebung finden.", "mieten": "Eine Wohnung oder ein Haus mieten.", "vermieten": "Mieter finden für Ihre Wohnung oder Ihr Haus.", "lebenslage": "Wenn sich das Leben ändert.", "anlage": "Immobilien als Kapitalanlage.", "informieren": "Erst einmal informieren."}'>Alles auf einen Blick.</h2>
@@ -469,15 +466,23 @@
   <!-- Angebote. ACHTUNG: Die drei Objekte sind Beispiele mit erfundenen Werten (sichtbar markiert). Für einen Kunden: echte Objekte,
        echte Fotos und die Pflichtangaben aus dem Energieausweis nach § 87 GEG (Art des Ausweises, Endenergie, Energieträger,
        Baujahr, Effizienzklasse). Später möglich: automatisch aus dem Makler-Programm (z. B. per Schnittstelle). -->
-  <section class="section objekte ton-flaeche" id="objekte" data-baustein="objekte" data-baustein-name="Angebote" aria-labelledby="t-objekte">
+  <section class="section objekte ton-flaeche" id="objekte" data-baustein="objekte" data-baustein-name="Verfügbare Immobilien" aria-labelledby="t-objekte">
     <div class="wrap">
       <div class="section__kopf">
-        <h2 class="t-h2" id="t-objekte">Aktuelle Angebote.</h2>
-        <p class="t-lead">So stehen Ihre Angebote hier. Die drei Objekte sind Beispiele für die Vorlage, ihre Werte sind erfunden.</p>
+        <h2 class="t-h2" id="t-objekte">Verfügbare Immobilien.</h2>
+        <p class="t-lead">So stehen Ihre Angebote hier. Fotos und Angaben sind Beispiele für die Vorlage, die Werte sind erfunden.</p>
       </div>
+      <!-- Film des Nutzers (vorher ganz oben): läuft einmal stumm, sobald er ins Bild kommt. -->
+      <figure class="rundgang">
+        <video class="film__video" muted playsinline preload="metadata" width="1920" height="1080" poster="assets/img/buehne-film-poster.webp" aria-label="Kurzer Film: Rundgang durch ein modernes Haus mit Garten, durch die Tür ins Wohnzimmer bis zum Pool">
+          <source src="assets/img/buehne-film-480.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="assets/img/buehne-film-1080.mp4" type="video/mp4">
+        </video>
+        <button class="film__knopf" type="button" aria-label="Ton an oder aus" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-ton-aus"/></svg></button>
+      </figure>
       <ul class="objekte__raster">
         <li class="objekt">
-          <div class="objekt__bild"><svg class="icon" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto vom Objekt</span></div>
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/haus-terrasse-640.avif 640w, assets/img/haus-terrasse-1024.avif 1024w, assets/img/haus-terrasse-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/haus-terrasse-640.webp 640w, assets/img/haus-terrasse-1024.webp 1024w, assets/img/haus-terrasse-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/haus-terrasse-1024.webp" alt="Einfamilienhaus mit Terrasse und Garten am Abend" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
           <div class="objekt__text">
             <p class="objekt__marken"><span class="marke marke--art">Kauf</span><span class="marke marke--beispiel">Beispiel</span></p>
             <h3>Einfamilienhaus mit Garten</h3>
@@ -489,7 +494,7 @@
           </div>
         </li>
         <li class="objekt">
-          <div class="objekt__bild"><svg class="icon" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto vom Objekt</span></div>
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/wohnhaus-balkone-640.avif 640w, assets/img/wohnhaus-balkone-1024.avif 1024w, assets/img/wohnhaus-balkone-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/wohnhaus-balkone-640.webp 640w, assets/img/wohnhaus-balkone-1024.webp 1024w, assets/img/wohnhaus-balkone-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/wohnhaus-balkone-1024.webp" alt="Modernes Wohnhaus mit Balkonen und Garten am Abend" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
           <div class="objekt__text">
             <p class="objekt__marken"><span class="marke marke--art">Kauf</span><span class="marke marke--beispiel">Beispiel</span></p>
             <h3>Eigentumswohnung mit Balkon</h3>
@@ -501,7 +506,7 @@
           </div>
         </li>
         <li class="objekt">
-          <div class="objekt__bild"><svg class="icon" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto vom Objekt</span></div>
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/reihenendhaus-640.avif 640w, assets/img/reihenendhaus-1024.avif 1024w, assets/img/reihenendhaus-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/reihenendhaus-640.webp 640w, assets/img/reihenendhaus-1024.webp 1024w, assets/img/reihenendhaus-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/reihenendhaus-1024.webp" alt="Weißes Haus mit dunkler Haustür, Vorgarten und Garage" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
           <div class="objekt__text">
             <p class="objekt__marken"><span class="marke marke--art">Miete</span><span class="marke marke--beispiel">Beispiel</span></p>
             <h3>Doppelhaushälfte zur Miete</h3>
@@ -512,6 +517,61 @@
             <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Doppelhaushälfte zur Miete, Steinhagen" data-anliegen="Mieten">Exposé anfordern</a>
           </div>
         </li>
+        <li class="objekt objekt--kurz">
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/haus-abendlicht-640.avif 640w, assets/img/haus-abendlicht-1024.avif 1024w, assets/img/haus-abendlicht-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/haus-abendlicht-640.webp 640w, assets/img/haus-abendlicht-1024.webp 1024w, assets/img/haus-abendlicht-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/haus-abendlicht-1024.webp" alt="Weißes Einfamilienhaus mit Garage im Abendlicht" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Einfamilienhaus mit Garage</h3>
+            <p class="objekt__ort">Angaben und Preis im Exposé</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Einfamilienhaus mit Garage" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+        <li class="objekt objekt--kurz">
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/haus-klinker-640.avif 640w, assets/img/haus-klinker-1024.avif 1024w, assets/img/haus-klinker-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/haus-klinker-640.webp 640w, assets/img/haus-klinker-1024.webp 1024w, assets/img/haus-klinker-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/haus-klinker-1024.webp" alt="Rotes Klinkerhaus mit Gaube, Vorgarten und Garage" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Klinkerhaus mit Garage</h3>
+            <p class="objekt__ort">Angaben und Preis im Exposé</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Klinkerhaus mit Garage" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+        <li class="objekt objekt--kurz">
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/haus-balkon-640.avif 640w, assets/img/haus-balkon-1024.avif 1024w, assets/img/haus-balkon-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/haus-balkon-640.webp 640w, assets/img/haus-balkon-1024.webp 1024w, assets/img/haus-balkon-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/haus-balkon-1024.webp" alt="Weißes Einfamilienhaus mit Balkon, Terrasse und Garage am Abend" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Einfamilienhaus mit Balkon</h3>
+            <p class="objekt__ort">Angaben und Preis im Exposé</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Einfamilienhaus mit Balkon" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+        <li class="objekt objekt--kurz">
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/haus-saeulen-640.avif 640w, assets/img/haus-saeulen-1024.avif 1024w, assets/img/haus-saeulen-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/haus-saeulen-640.webp 640w, assets/img/haus-saeulen-1024.webp 1024w, assets/img/haus-saeulen-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/haus-saeulen-1024.webp" alt="Weißes Einfamilienhaus mit Säulen am Eingang und Garage" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Einfamilienhaus mit Säuleneingang</h3>
+            <p class="objekt__ort">Angaben und Preis im Exposé</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Einfamilienhaus mit Säuleneingang" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+        <li class="objekt objekt--kurz">
+          <div class="objekt__bild"><picture><source type="image/avif" srcset="assets/img/mehrfamilienhaus-640.avif 640w, assets/img/mehrfamilienhaus-1024.avif 1024w, assets/img/mehrfamilienhaus-1536.avif 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><source type="image/webp" srcset="assets/img/mehrfamilienhaus-640.webp 640w, assets/img/mehrfamilienhaus-1024.webp 1024w, assets/img/mehrfamilienhaus-1536.webp 1536w" sizes="(min-width: 1240px) 280px, (min-width: 760px) 45vw, 92vw"><img src="assets/img/mehrfamilienhaus-1024.webp" alt="Helles Mehrfamilienhaus mit Balkonen und Rasen" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+          <div class="objekt__text">
+            <p class="objekt__marken"><span class="marke marke--beispiel">Beispiel</span></p>
+            <h3>Mehrfamilienhaus mit Balkonen</h3>
+            <p class="objekt__ort">Angaben und Preis im Exposé</p>
+            <a class="btn btn--line btn--sm" href="#kontakt" data-objekt="Mehrfamilienhaus mit Balkonen" data-anliegen="Kaufen">Exposé anfordern</a>
+          </div>
+        </li>
+      </ul>
+      <!-- Einblicke: sechs Bilder aus dem Handy-Screenshot des Nutzers (nur ausgeschnitten, Größe des Originals). -->
+      <h3 class="einblicke__titel">Einblicke</h3>
+      <ul class="einblicke">
+        <li><picture><source type="image/avif" srcset="assets/img/innen-wohnen-412.avif"><img src="assets/img/innen-wohnen-412.webp" width="412" height="229" alt="Wohnzimmer mit hellem Sofa und großer Fensterfront zum Garten" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/avif" srcset="assets/img/innen-balkon-408.avif"><img src="assets/img/innen-balkon-408.webp" width="408" height="229" alt="Balkon mit Esstisch und Blick in den Sonnenuntergang" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/avif" srcset="assets/img/innen-schlafen-412.avif"><img src="assets/img/innen-schlafen-412.webp" width="412" height="225" alt="Schlafzimmer mit Holzwand und Fenster zum Garten" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/avif" srcset="assets/img/innen-bad-408.avif"><img src="assets/img/innen-bad-408.webp" width="408" height="225" alt="Bad mit bodengleicher Dusche und beleuchtetem Waschtisch" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/avif" srcset="assets/img/blick-stadt-412.avif"><img src="assets/img/blick-stadt-412.webp" width="412" height="235" alt="Blick über die Dächer einer Stadt in der Abenddämmerung" loading="lazy" decoding="async"></picture></li>
+        <li><picture><source type="image/avif" srcset="assets/img/himmel-408.avif"><img src="assets/img/himmel-408.webp" width="408" height="235" alt="Abendhimmel mit rosa Wolken" loading="lazy" decoding="async"></picture></li>
       </ul>
       <p class="objekte__fuss">Nichts Passendes dabei? <a class="link" href="#suchauftrag">Suchauftrag anlegen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></p>
     </div>
@@ -891,7 +951,7 @@
   </section>
 </main>
 
-<footer class="foot" data-adaptiv-nach-tor>
+<footer class="foot dunkel" data-adaptiv-nach-tor>
   <div class="wrap">
     <div class="foot__spalten">
       <div>
@@ -920,7 +980,7 @@
 
 <!-- Handy-Leiste (Hausregel H10): bis 768px immer unten. „Anrufen“ nur mit echter Nummer (data-telefon an <main>).
      Der rechte Knopf heißt immer „Termin vereinbaren“ (Wunsch des Nutzers, 16.12.2026) und führt zum Formular. -->
-<div class="leiste-handy vor" data-leiste-handy>
+<div class="leiste-handy dunkel vor" data-leiste-handy>
   <a class="btn btn--line" href="tel:" data-telefon-link hidden><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
   <a class="btn btn--fill" href="#kontakt">Termin vereinbaren</a>
 </div>
@@ -1206,7 +1266,7 @@
       "kurz": "Kaufen",
       "bausteine": ["objekte", "suchauftrag", "nebenkosten", "kauf-ablauf", "gebiet", "kosten", "fragen", "kontakt"],
       "nav": [
-        {"text": "Angebote", "ziel": "#objekte"}, {"text": "Suchauftrag", "ziel": "#suchauftrag"}, {"text": "Nebenkosten", "ziel": "#nebenkosten"},
+        {"text": "Immobilien", "ziel": "#objekte"}, {"text": "Suchauftrag", "ziel": "#suchauftrag"}, {"text": "Nebenkosten", "ziel": "#nebenkosten"},
         {"text": "Ablauf", "ziel": "#kauf-ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
       ],
       "cta": {"text": "Suchauftrag anlegen", "ziel": "#suchauftrag"},
@@ -1223,7 +1283,7 @@
       "kurz": "Mieten",
       "bausteine": ["objekte", "mieten", "suchauftrag", "gebiet", "fragen", "kontakt"],
       "nav": [
-        {"text": "Angebote", "ziel": "#objekte"}, {"text": "Unterlagen", "ziel": "#mieten"}, {"text": "Suchauftrag", "ziel": "#suchauftrag"},
+        {"text": "Immobilien", "ziel": "#objekte"}, {"text": "Unterlagen", "ziel": "#mieten"}, {"text": "Suchauftrag", "ziel": "#suchauftrag"},
         {"text": "Fragen", "ziel": "#fragen"}
       ],
       "cta": {"text": "Suchauftrag anlegen", "ziel": "#suchauftrag"},
@@ -1270,7 +1330,7 @@
       "kurz": "Anlage",
       "bausteine": ["kapitalanlage", "objekte", "nebenkosten", "suchauftrag", "kauf-ablauf", "fragen", "kontakt"],
       "nav": [
-        {"text": "Rendite", "ziel": "#kapitalanlage"}, {"text": "Angebote", "ziel": "#objekte"}, {"text": "Nebenkosten", "ziel": "#nebenkosten"},
+        {"text": "Rendite", "ziel": "#kapitalanlage"}, {"text": "Immobilien", "ziel": "#objekte"}, {"text": "Nebenkosten", "ziel": "#nebenkosten"},
         {"text": "Suchauftrag", "ziel": "#suchauftrag"}
       ],
       "cta": {"text": "Suchauftrag anlegen", "ziel": "#suchauftrag"},
