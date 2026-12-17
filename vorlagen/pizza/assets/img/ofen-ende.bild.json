@@ -1,0 +1,17 @@
+{
+ "name": "ofen-ende",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#624633",
+ "sizes": "100vw",
+ "source": "ofen-ende.png",
+ "profile": null
+}

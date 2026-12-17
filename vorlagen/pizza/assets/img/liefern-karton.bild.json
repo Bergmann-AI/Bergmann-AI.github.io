@@ -1,0 +1,17 @@
+{
+ "name": "liefern-karton",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960,
+  1200,
+  1440
+ ],
+ "width": 1440,
+ "height": 960,
+ "color": "#773f1c",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "liefern-karton.png",
+ "profile": null
+}

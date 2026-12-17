@@ -1,0 +1,17 @@
+{
+ "name": "held-start",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#72513c",
+ "sizes": "100vw",
+ "source": "held-start.png",
+ "profile": null
+}
