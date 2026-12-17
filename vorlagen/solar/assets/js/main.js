@@ -1,6 +1,10 @@
 /* Vorlage „Solar“: Menü, Highlights zum Blättern, Tag-Szene beim Scrollen, Speicher-Wähler, Anfrage als fertige E-Mail. */
 (function () {
   'use strict';
+
+  /* Vollbild-Bilder (17.12.2026): Breite der Bildlaufleiste, damit 100vw-Bilder nicht seitlich abgeschnitten werden */
+  function leiste() { document.documentElement.style.setProperty('--sbw', Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px'); }
+  leiste(); window.addEventListener('resize', leiste);
   // Für den Kunden: echte Adresse in <main data-empfaenger="…"> eintragen (oder Formular an den eigenen Dienst senden)
   var mainEl = document.querySelector('main');
   var EMPFAENGER = (mainEl && mainEl.getAttribute('data-empfaenger')) || 'anfrage@example.com';
