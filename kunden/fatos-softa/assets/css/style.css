@@ -1,6 +1,6 @@
 /* Fatos Softa – Hair & Beauty Salon, Steinhagen
-   Welt: die Salonwand aus Kalkputz (hell, warm), schwarze Umhänge und Champagner-Gold
-   aus der eigenen Preisliste. Farben nur als Rollen-Tokens (website-farben). */
+   Welt: weiße Salonwände und Betongrau wie auf den Salonfotos, schwarze Umhänge und
+   Champagner-Gold aus der eigenen Preisliste. Farben nur als Rollen-Tokens (website-farben). */
 
 @font-face {
   font-family: "Playfair Display";
@@ -30,19 +30,19 @@
 /* ---------- Farben (Rollen) ---------- */
 :root {
   color-scheme: light;
-  --bg: #f4ede4;          /* Grund: Kalkputz hell */
-  --surface: #ebe2d6;     /* Fläche: Kalkputz dunkler */
-  --line: #d6cabb;        /* Trennlinie */
-  --ink: #211a13;         /* Text */
-  --muted: #62584c;       /* Nebentext, Beschriftungen */
-  --ink-2: #4d4439;       /* Fließtext neben der Überschrift (7:1) */
+  --bg: #f3f2ef;          /* Grund: Salonwand, fast neutral */
+  --surface: #e8e6e2;     /* Fläche: heller Beton */
+  --line: #d3d0ca;        /* Trennlinie */
+  --ink: #1e1c19;         /* Text */
+  --muted: #5c5851;       /* Nebentext, Beschriftungen */
+  --ink-2: #48443e;       /* Fließtext neben der Überschrift (7:1) */
   --link: #6f522c;        /* Textlink, Bronze dunkel */
   --accent: #8a6a42;      /* Button-Fläche, Bronze */
-  --accent-ink: #ffffff;  /* Schrift auf dem Button */
+  --accent-ink: var(--on-media); /* Schrift auf dem Button */
   --focus: #6f522c;       /* Fokusring */
   --marke: #e1cba8;       /* Champagner aus der Preisliste, nur auf Dunkel */
-  --scrim: #15110c;       /* Schleier über dem Video (Handy) */
-  --on-media: #fbf7f1;    /* Schrift über dem Video */
+  --scrim: #141311;       /* Schleier über dem Video (Handy) */
+  --on-media: #fbfaf8;    /* Schrift über dem Video */
 
   --font-display: "Playfair Display", "Times New Roman", serif;
   --font-text: "Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -59,15 +59,15 @@
 
 /* Dunkle Abschnitte (Headspa, Laser-Preise, Fußzeile): eigene Leiter, nicht umgedreht */
 .dunkel {
-  --bg: #15110c;
-  --surface: #1f1a13;
-  --line: #3a3229;
-  --ink: #efe8df;
-  --muted: #c2b8ab;
-  --ink-2: #d3cabe;
+  --bg: #141311;
+  --surface: #1d1b18;
+  --line: #37342f;
+  --ink: #eeece8;
+  --muted: #bdb8b0;
+  --ink-2: #d0ccc5;
   --link: #e1cba8;
   --accent: #e1cba8;
-  --accent-ink: #15110c;
+  --accent-ink: #141311;
   --focus: #e1cba8;
   color-scheme: dark;
   background: var(--bg);
@@ -182,7 +182,7 @@ p { margin: 0; text-wrap: pretty; }
 .kopf__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .marke { display: inline-flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; line-height: 1; }
 .marke__wort { font: 500 1.05rem/1 var(--font-text); letter-spacing: 0.34em; text-transform: uppercase; margin-right: -0.34em; }
-.marke__zusatz { font: 500 0.56rem/1 var(--font-text); letter-spacing: 0.36em; text-transform: uppercase; opacity: 0.8; }
+.marke__zusatz { font: 500 0.6875rem/1 var(--font-text); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
 .nav { display: none; }
 .kopf__aktionen { display: flex; align-items: center; gap: 20px; }
 .kopf__tel { display: none; color: inherit; text-decoration: none; font-weight: 500; font-size: 0.92rem; letter-spacing: 0.02em; }
