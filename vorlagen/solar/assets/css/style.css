@@ -863,3 +863,35 @@ fieldset.feld.ungueltig .fehler { display: flex; }
 .nach__hinweis.fehlt { color: var(--orange-text); font-weight: 500; }
 /* Orange als Schrift im Aufbau-Hinweis: auf Creme die dunklere Stufe (Kontrast) */
 .adaptiv-bau.an .adaptiv-bau__teil svg, .adaptiv-bau.fertig .adaptiv-bau__kopf, .adaptiv-vorhang--fertig .adaptiv-vorhang__kopf { color: var(--orange-text); }
+
+/* ---------------------------------------------------------------- Vollbild-Bilder (17.12.2026, Wunsch des Nutzers)
+   Jedes große Bild so groß wie der Bildschirm, aber immer ganz sichtbar, ohne zu scrollen: Breite = Bildschirmbreite,
+   außer das Bild würde höher als der Platz unter der Kopfzeile; dann bestimmt die Höhe. Nichts wird abgeschnitten.
+   --r = Seitenverhältnis des Bildes (Breite / Höhe). --sbw setzt main.js (Breite der Bildlaufleiste). Kleine Bilder in
+   Auswahl-Karten, Paketen und Nachrüst-Optionen bleiben klein. */
+:root { --vb-h: calc(100svh - var(--nav-h)); --vw: calc(100vw - var(--sbw, 0px)); }
+.film { width: min(var(--vw), calc(100svh * 16 / 9)); }   /* Kopfzeile liegt durchsichtig über dem Film */
+.start { width: min(var(--vw), calc(var(--vb-h) * 1086 / 1448)); }
+.produktbilder, .split, .split--gedreht, .anfrage:has(.anfrage__bild) { grid-template-columns: minmax(0, 1fr); }
+.produktbilder { gap: clamp(20px, 3vw, 40px); }
+.produktbild:not(.produktbild--frage) { --r: 1.5; }
+.funktion__bild { --r: 1.5; }
+#photovoltaik .produkt__bild { --r: 1.7784; }
+#waermepumpe .produkt__bild { --r: 1.4406; }
+.speicherbild { --r: 0.4896; }
+.split__bild--produkt { --r: 0.7082; }
+.anfrage__bild { --r: 1.5; }
+html .produktbild:not(.produktbild--frage), html .funktion__bild, html .produkt__bild.produkt__bild, html .split__bild, html .anfrage__bild {
+  --vb-b: min(var(--vw), calc(var(--vb-h) * var(--r)));
+  width: var(--vb-b); max-width: none; aspect-ratio: var(--r); margin-inline: calc((100% - var(--vb-b)) / 2);
+}
+html .produktbild--frage { width: min(100%, 760px); aspect-ratio: auto; margin-inline: auto; }
+html .produktbild img, html .funktion__bild img, html .produkt__bild img, html .split__bild img, html .anfrage__bild img,
+html .speicherbild picture img { width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: center; }
+.speicherbild picture { height: 100%; }
+.split--gedreht .split__bild { order: 2; }
+.split__text { max-width: 680px; }
+.anfrage:has(.anfrage__bild) > .form { width: 100%; max-width: 760px; }
+/* Tag mit der Anlage: das Foto ganz zeigen (dunkle Ränder statt Abschneiden) */
+.tag__fenster img { object-fit: contain; object-position: center; }
+@media (max-width: 899px) { .tag__buehne { aspect-ratio: 3 / 2; max-height: none; } }
