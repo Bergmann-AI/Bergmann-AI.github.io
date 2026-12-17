@@ -138,6 +138,17 @@
     rein.forEach(function (el) { beob.observe(el); });
   }
 
+  /* Team-Band am Handy: Bilder rechts außerhalb des Bildschirms laden sonst erst beim Wischen */
+  var team = document.querySelector('.team__raster');
+  if (team && 'IntersectionObserver' in window) {
+    var teamBeob = new IntersectionObserver(function (eintraege) {
+      if (!eintraege[0].isIntersecting) return;
+      team.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+      teamBeob.disconnect();
+    }, { rootMargin: '600px 0px' });
+    teamBeob.observe(team);
+  }
+
   /* ---------- Videos ---------- */
   function knopfSetzen(knopf, laeuft) {
     if (!knopf) return;

@@ -1,14 +1,14 @@
 {
  "name": "poster-headspa",
- "slot": "portrait",
+ "slot": "halb",
  "widths": [
-  300,
-  450
+  400,
+  635
  ],
- "width": 540,
- "height": 1064,
- "color": "#5f4f48",
- "sizes": "(min-width: 820px) 380px, 80vw",
- "source": "headspa.png",
+ "width": 635,
+ "height": 794,
+ "color": "#40332e",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "hs2-1.0.png",
  "profile": null
 }
