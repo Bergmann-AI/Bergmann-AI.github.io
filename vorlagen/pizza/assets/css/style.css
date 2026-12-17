@@ -1,0 +1,662 @@
+/* =====================================================================
+   Vorlage "Pizza" – dunkel und edel, Feuer als Akzent.
+   Farben nur als Rollen (website-farben), Marke aus dem Licht im Steinofen.
+   Für einen Kunden: nur den :root-Block anpassen.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Grund und Flächen (warm getönt, Licht des Ofens) */
+  --stage: #080605;      /* Bühne hinter den Videos, so dunkel wie ihr Schwarz */
+  --bg: #16120c;         /* oklch(0.185 0.014 75) Grund */
+  --surface: #201b13;    /* oklch(0.225 0.016 75) Fläche */
+  --line: #38322a;       /* oklch(0.320 0.016 75) Linie */
+  --ink: #efeae4;        /* oklch(0.940 0.010 75) Text */
+  --muted: #c0b8ad;      /* oklch(0.785 0.018 75) Nebentext */
+  --link: #ff9a83;       /* oklch(0.785 0.126 33) Textlink, Preise */
+  --accent: #d43e1f;     /* oklch(0.581 0.192 33) Feuer, Button-Fläche */
+  --accent-ink: #ffffff; /* Schrift auf dem Button */
+  --focus: #ff9a83;      /* Fokusring, hell genug auf Grund und Button */
+  --success: #96e5a7;
+  /* Kein Formular auf der Seite: Fehlerfarbe erst mit einem Formular ergänzen (website-farben). */
+
+  /* Blasser Ruhezustand der Buttons (H2): gleiche Farbe, wenig Deckkraft */
+  --accent-blass: color-mix(in oklab, var(--accent) 18%, var(--bg));
+  --accent-rand: color-mix(in oklab, var(--accent) 70%, var(--bg));
+
+  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-text: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --wrap: 1280px;
+  --rand: clamp(20px, 5vw, 64px);
+  --kopf-h: 76px;
+  --leiste-h: 0px;
+  --radius: 4px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-feder: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-druck: 100ms;
+  --dur-feder: 260ms;
+  --dur-farbe: 180ms;
+}
+
+/* ---------- Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--kopf-h) + 8px);
+  scroll-padding-bottom: calc(var(--leiste-h) + 8px);
+  background: var(--stage);
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  scrollbar-color: var(--line) var(--stage);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: var(--leiste-h);
+}
+img, video, svg { display: block; max-width: 100%; }
+picture { display: block; }
+a { color: inherit; }
+p { margin: 0; }
+p, dd, li { text-wrap: pretty; }
+h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
+ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; }
+::selection { background: color-mix(in oklab, var(--accent) 38%, transparent); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.i {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.wrap {
+  width: min(var(--wrap), 100% - 2 * var(--rand));
+  margin-inline: auto;
+}
+
+/* Ein Raster für alle Text-Bild-Paare: Text links (6 Spalten), Bild rechts (6 Spalten) */
+.teilung {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px; align-items: stretch;
+}
+.teilung > :first-child { grid-column: 1 / 7; padding-right: clamp(0px, 3vw, 48px); }
+.teilung > :last-child { grid-column: 7 / -1; }
+
+.skip {
+  position: fixed; left: 12px; top: 12px; z-index: 100;
+  padding: 10px 16px; background: var(--accent); color: var(--accent-ink);
+  border-radius: var(--radius); font-weight: 600; text-decoration: none;
+  transform: translateY(-160%); transition: transform var(--dur-farbe) var(--ease-out);
+}
+.skip:focus { transform: none; }
+
+/* ---------- Schrift ---------- */
+.titel {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---------- Buttons (H1 Druck mit Feder, H2 blass in Ruhe, voll bei Hover) ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-rand);
+  background: var(--accent-blass);
+  color: var(--link);
+  font-family: var(--font-text);
+  font-weight: 600; font-size: 16px; letter-spacing: 0.01em;
+  text-decoration: none; white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--dur-feder) var(--ease-feder),
+    background-color var(--dur-farbe) var(--ease-out),
+    color var(--dur-farbe) var(--ease-out),
+    border-color var(--dur-farbe) var(--ease-out);
+}
+.knopf .i { width: 18px; height: 18px; }
+.knopf:active {
+  transform: scale(0.97);
+  transition: transform var(--dur-druck) var(--ease-out), background-color var(--dur-farbe), color var(--dur-farbe), border-color var(--dur-farbe);
+}
+.knopf:focus-visible { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .knopf:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+}
+/* Neben-Button: dieselbe Farbfamilie, ohne Fläche */
+.knopf:not(.knopf--haupt) { background: transparent; border-color: var(--line); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .knopf:not(.knopf--haupt):hover { background: var(--accent-blass); border-color: var(--accent-rand); color: var(--link); }
+}
+.knopf:not(.knopf--haupt):focus-visible { background: var(--accent-blass); border-color: var(--accent-rand); color: var(--link); }
+/* Touch hat kein Hover: Haupt-Button gleich in voller Farbe */
+@media (hover: none) {
+  .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+}
+.knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.textlink {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--link); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 5px; text-decoration-thickness: 1px;
+  min-height: 44px;
+  transition: text-decoration-color var(--dur-farbe);
+}
+.textlink .i { width: 18px; height: 18px; }
+@media (hover: hover) { .textlink:hover { text-decoration-thickness: 2px; } }
+
+/* ---------- Kopf ---------- */
+.kopf {
+  position: fixed; inset: 0 0 auto 0; z-index: 40;
+  height: var(--kopf-h);
+  display: flex; align-items: center;
+  transition: background-color 240ms var(--ease-out), border-color 240ms var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.kopf::before {
+  /* leichter Schatten oben über den Videos, damit das Menü lesbar bleibt */
+  content: ""; position: absolute; inset: 0 0 -40px 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(8 6 5 / 0.72), rgb(8 6 5 / 0));
+  transition: opacity 240ms var(--ease-out);
+}
+.kopf.ist-fest { background: var(--bg); border-bottom-color: var(--line); }
+.kopf.ist-fest::before { opacity: 0; }
+.kopf__in { display: flex; align-items: center; gap: 32px; }
+
+.marke {
+  display: inline-flex; align-items: baseline; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  min-height: 44px; padding-top: 6px;
+}
+.marke__wort {
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 700;
+  font-size: 32px; line-height: 1; letter-spacing: -0.01em;
+}
+.marke__zusatz {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--link);
+}
+
+.nav { margin-left: auto; }
+.nav ul { display: flex; gap: 4px; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink);
+  position: relative;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 9px; height: 1px;
+  background: var(--link); transform: scaleX(0); transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+}
+@media (hover: hover) { .nav a:hover::after { transform: scaleX(1); } }
+.nav a[aria-current="true"]::after { transform: scaleX(1); }
+
+.kopf__aktionen { display: flex; align-items: center; gap: 12px; }
+.kopf__tel {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px;
+}
+.kopf__tel .i { width: 18px; height: 18px; color: var(--link); }
+@media (hover: hover) { .kopf__tel:hover span { text-decoration: underline; text-underline-offset: 4px; } }
+.kopf .knopf { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+.menue-knopf {
+  display: none;
+  width: 48px; height: 48px; margin-right: -10px;
+  align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder);
+}
+.menue-knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.menue-knopf .i { width: 26px; height: 26px; }
+
+/* Handy-Menü als Dialog (Fokusfalle und Escape eingebaut) */
+.menue {
+  width: 100%; max-width: none; height: 100%; max-height: none; margin: 0;
+  padding: 0 var(--rand) calc(32px + env(safe-area-inset-bottom));
+  border: 0; background: var(--stage); color: var(--ink);
+  opacity: 0; transform: translateY(-8px);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), display 220ms allow-discrete, overlay 220ms allow-discrete;
+}
+.menue[open] { opacity: 1; transform: none; }
+@starting-style { .menue[open] { opacity: 0; transform: translateY(-8px); } }
+.menue::backdrop { background: rgb(0 0 0 / 0.5); }
+.menue__kopf { display: flex; align-items: center; justify-content: space-between; height: var(--kopf-h); }
+.menue__liste { margin-top: 32px; display: grid; gap: 4px; }
+.menue__liste a {
+  display: flex; align-items: center; min-height: 68px;
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600;
+  font-size: 36px; line-height: 1.05; text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+/* =====================================================================
+   1 · Einstieg mit Video im Vollbild
+   ===================================================================== */
+.held {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  background: var(--stage);
+}
+.held__buehne { position: absolute; inset: 0 0 0 20vw; z-index: -1; }
+.held__bild, .held__bild img, .held__video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.held__bild img { background: var(--stage); }
+.held__bild--ende { display: none; }
+.held__video { opacity: 0; transition: opacity 500ms var(--ease-out); }
+.held__video.laeuft { opacity: 1; }
+.held__vorhang {
+  position: absolute; inset: 0; background: var(--stage);
+  opacity: 0; transition: opacity 520ms var(--ease-out);
+}
+.held__vorhang.zu { opacity: 1; }
+.held__blende {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--stage) 0%, rgb(8 6 5 / 0.84) 12%, rgb(8 6 5 / 0.38) 30%, rgb(8 6 5 / 0) 48%),
+    linear-gradient(0deg, var(--stage) 0%, rgb(8 6 5 / 0.55) 16%, rgb(8 6 5 / 0) 38%);
+}
+.held__text {
+  position: relative;
+  padding-top: calc(var(--kopf-h) + 40px);
+  padding-bottom: clamp(56px, 10vh, 112px);
+}
+.held__titel {
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600;
+  font-size: clamp(2.9rem, 5vw, 5rem);
+  line-height: 0.98; letter-spacing: -0.02em;
+  max-width: 11ch;
+  text-wrap: balance;
+}
+.held__lead {
+  margin-top: 28px; max-width: 36ch;
+  font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; color: var(--ink);
+}
+.held__fakt {
+  margin-top: 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  font-size: 15px; font-weight: 500; color: var(--muted);
+}
+.held__fakt [data-heute] { color: var(--ink); }
+.held__fakt [data-heute].ist-offen::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%;
+  background: var(--success); vertical-align: 1px;
+}
+.held__trenner { width: 1px; height: 14px; background: var(--line); }
+.held .knoepfe { margin-top: 32px; }
+
+.video-knopf {
+  position: absolute; right: max(var(--rand), calc((100% - var(--wrap)) / 2)); bottom: clamp(56px, 10vh, 112px); z-index: 2;
+  width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; border: 1px solid rgb(239 234 228 / 0.3); background: rgb(8 6 5 / 0.55);
+  color: var(--ink); cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), border-color var(--dur-farbe);
+}
+.video-knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+@media (hover: hover) { .video-knopf:hover { border-color: var(--link); } }
+.video-knopf .i { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.video-knopf .i--play { display: none; margin-left: 2px; }
+.video-knopf.ist-pause .i--play { display: block; }
+.video-knopf.ist-pause .i--pause { display: none; }
+
+/* Weniger Bewegung: das Schlussbild statt Video */
+.rm .held__bild--start { display: none; }
+.rm .held__bild--ende { display: block; }
+.rm .held__video:not(.laeuft) { display: none; }
+
+/* Erster Bildschirm: Teile kommen nacheinander (H4), nur beim Laden, nie beim Scrollen */
+.js:not(.statisch):not(.rm) .held [data-zeigen] {
+  animation: rein 520ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 80ms);
+}
+@keyframes rein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   2 · Frisch aus dem Steinofen
+   ===================================================================== */
+.ofen {
+  background: var(--stage);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-block: calc(var(--kopf-h) + 32px) 64px;
+  overflow: hidden;
+}
+/* Der Film ist so hoch wie die Textspalte daneben */
+.ofen__film {
+  position: relative; min-height: 420px;
+  border-radius: var(--radius); overflow: hidden;
+  background: var(--stage);
+}
+.ofen__bild, .ofen__bild img, .ofen__video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.ofen__bild img { background: var(--stage); }
+.ofen__bild--ende { display: none; }
+.ofen__video { opacity: 0; transition: opacity 300ms var(--ease-out); }
+.ofen__video.laeuft { opacity: 1; }
+.rm .ofen__bild--start { display: none; }
+.rm .ofen__bild--ende { display: block; }
+.ofen__knopf { right: 16px; bottom: 16px; }
+
+.ofen__lead { margin-top: 24px; max-width: 34ch; font-size: 19px; }
+.punkte { margin-top: 32px; border-top: 1px solid var(--line); }
+.punkte > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.punkte dt {
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600;
+  font-size: 24px; line-height: 1.15; color: var(--ink);
+}
+.punkte dd { margin-top: 4px; color: var(--muted); max-width: 40ch; }
+.ofen__weiter { margin-top: 16px; }
+
+/* =====================================================================
+   3 · Speisekarte
+   ===================================================================== */
+.karte {
+  background: var(--bg);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-block: calc(var(--kopf-h) + 20px) 72px;
+}
+.karte__lead { margin-top: 12px; max-width: 60ch; color: var(--muted); font-size: 18px; }
+.karte__raster { align-items: start; }
+.karte__liste .reiter { margin-top: 24px; }
+.karte__foto picture, .karte__foto img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius);
+}
+.karte__foto img { background: #a76a40; }
+
+.reiter {
+  position: relative; display: none; width: max-content;
+  padding: 4px; gap: 4px;
+  border: 1px solid var(--line); border-radius: 999px;
+}
+.js .reiter { display: inline-flex; }
+.reiter__knopf {
+  position: relative; z-index: 1;
+  min-height: 44px; min-width: 120px; padding: 0 24px;
+  border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font-weight: 600; font-size: 16px; color: var(--muted);
+  touch-action: manipulation;
+  transition: color 220ms var(--ease-out), transform var(--dur-feder) var(--ease-feder);
+}
+.reiter__knopf:active { transform: scale(0.97); transition-duration: var(--dur-druck); }
+.reiter__knopf[aria-selected="true"] { color: var(--accent-ink); }
+@media (hover: hover) { .reiter__knopf[aria-selected="false"]:hover { color: var(--ink); } }
+.reiter__knopf:focus-visible { outline-offset: -2px; }
+.reiter__marke {
+  position: absolute; top: 4px; bottom: 4px; left: 0;
+  width: var(--w, 120px); transform: translateX(var(--x, 4px));
+  border-radius: 999px; background: var(--accent);
+  transition: transform 260ms var(--ease-out), width 260ms var(--ease-out);
+}
+
+.tafeln { margin-top: 4px; }
+.tafel + .tafel { margin-top: 48px; }
+.tafel__titel {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 28px; line-height: 1.1; margin-bottom: 8px;
+}
+/* Mit JS: Tafeln liegen übereinander, die Höhe gleitet (H3) */
+.js .tafeln { display: grid; transition: height 280ms var(--ease-out); }
+.js .tafeln.wechselt { overflow: clip; overflow-clip-margin: 12px; }
+.js .tafel.ist-weg { display: none; }
+.js .tafel { grid-area: 1 / 1; margin: 0; align-self: start; }
+.js .tafel__titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.js .tafel:not(.ist-aktiv) { visibility: hidden; opacity: 0; transform: translateX(6px); pointer-events: none; }
+.js .tafel {
+  transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 0s;
+}
+.js .tafel:not(.ist-aktiv) { transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s linear 160ms; }
+.js .tafel.geht-links:not(.ist-aktiv) { transform: translateX(-6px); }
+.tafel:focus-visible { outline-offset: 8px; }
+
+.gericht {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.gericht__kopf { flex: 1 1 100%; }
+.gericht__kopf { display: flex; align-items: baseline; gap: 14px; }
+.gericht__name {
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600;
+  font-size: 24px; line-height: 1.15; letter-spacing: -0.005em;
+}
+.gericht__linie { flex: 1; min-width: 24px; border-bottom: 1px dotted color-mix(in oklab, var(--muted) 55%, transparent); transform: translateY(-6px); }
+.gericht__preis {
+  font-weight: 600; font-size: 18px; color: var(--link);
+  font-variant-numeric: lining-nums; white-space: nowrap;
+}
+.gericht__info { margin-top: 2px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.etikett {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 2px;
+  font-size: 14px; font-weight: 600; color: var(--success);
+}
+.etikett .i { width: 16px; height: 16px; }
+.karte__hinweis { margin-top: 14px; max-width: 70ch; font-size: 14px; color: var(--muted); }
+.vorlage-hinweis { color: var(--link); }
+
+/* =====================================================================
+   4 · Abholen und liefern
+   ===================================================================== */
+.liefern {
+  background: var(--stage);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-block: calc(var(--kopf-h) + 32px) 64px;
+}
+/* Das Foto ist so hoch wie die Textspalte daneben */
+.liefern__foto { position: relative; min-height: 380px; border-radius: var(--radius); overflow: hidden; }
+.liefern__foto picture, .liefern__foto img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%;
+}
+.liefern__foto img { background: #773f1c; }
+.liefern__lead { margin-top: 24px; max-width: 34ch; font-size: 19px; }
+.angaben {
+  margin-top: 32px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px;
+  border-top: 1px solid var(--line);
+}
+.angaben > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.angaben dt {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--link);
+}
+.angaben dd { margin-top: 6px; }
+.liefern__hinweis { margin-top: 16px; font-size: 14px; }
+.liefern .knoepfe { margin-top: 28px; }
+
+/* =====================================================================
+   5 · Abschluss: Tisch reservieren, Adresse groß, Öffnungszeiten
+   ===================================================================== */
+.besuch {
+  background: var(--bg);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-block: clamp(96px, 12vh, 140px);
+  overflow: hidden;
+}
+.besuch > .wrap { width: min(var(--wrap), 100% - 2 * var(--rand)); }
+.besuch__raster { margin-top: clamp(40px, 6vh, 64px); align-items: start; }
+.ort { display: flex; flex-direction: column; }
+.ort__strasse {
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600;
+  font-size: clamp(3.4rem, 7.4vw, 6rem); line-height: 0.95; letter-spacing: -0.025em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ort__viertel {
+  margin-top: 14px;
+  font-family: var(--font-display); font-optical-sizing: auto; font-weight: 500;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--link);
+}
+.besuch__ort .textlink { margin-top: 20px; }
+.besuch__lead { max-width: 34ch; font-size: 19px; }
+.besuch .knoepfe { margin-top: 24px; }
+.besuch__titel {
+  margin-top: 40px; margin-bottom: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--link);
+}
+.zeiten { display: grid; gap: 6px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); padding-top: 14px; }
+.zeiten div { display: flex; justify-content: space-between; gap: 16px; }
+.zeiten dt { color: var(--muted); }
+.zeiten dd { white-space: nowrap; }
+.zeiten .ist-heute dt, .zeiten .ist-heute dd { color: var(--ink); font-weight: 600; }
+
+/* ---------- Fußzeile ---------- */
+.fuss { background: var(--stage); border-top: 1px solid var(--line); padding: 40px 0 48px; }
+.fuss__in {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px 40px;
+}
+.fuss__zeile { color: var(--muted); font-size: 15px; }
+.fuss__nav { display: flex; gap: 8px; }
+.fuss__nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  color: var(--ink); font-size: 15px; text-underline-offset: 4px;
+}
+.fuss__klein { grid-column: 1 / -1; font-size: 13px; }
+
+/* ---------- Handy-Leiste (H10) ---------- */
+.handyleiste { display: none; }
+
+/* =====================================================================
+   Tablet und Handy
+   ===================================================================== */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .kopf__aktionen { margin-left: auto; }
+}
+
+@media (max-width: 820px) {
+  .teilung { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .teilung > :first-child, .teilung > :last-child { grid-column: 1 / -1; padding-right: 0; }
+  .ofen__film { min-height: 0; aspect-ratio: 1; }
+  .liefern__foto { min-height: 0; aspect-ratio: 3 / 2; }
+  .karte__foto picture, .karte__foto img { aspect-ratio: 3 / 2; }
+
+  .held__buehne { inset: 0 0 32% 0; }
+  .held__blende {
+    background:
+      linear-gradient(0deg, var(--stage) 0%, rgb(8 6 5 / 0.6) 14%, rgb(8 6 5 / 0) 36%);
+  }
+  .held__text { padding-bottom: 48px; }
+  .video-knopf { top: calc(var(--kopf-h) + 8px); bottom: auto; }
+  .ofen__knopf { top: auto; bottom: 16px; right: 16px; }
+}
+
+@media (max-width: 760px) {
+  :root { --kopf-h: 64px; --leiste-h: calc(68px + env(safe-area-inset-bottom)); }
+  body { font-size: 16px; }
+  .kopf__aktionen { display: none; }
+  .menue-knopf { display: inline-flex; margin-left: auto; }
+  .marke__wort { font-size: 28px; }
+
+  .held__buehne { inset: 0 0 auto 0; height: max(58svh, 125vw); max-height: 70svh; }
+  .held__text { padding-bottom: calc(var(--leiste-h) + 28px); }
+  .held__titel { font-size: clamp(2.7rem, 12vw, 3.8rem); }
+  .held__lead { margin-top: 16px; }
+  .held__fakt { margin-top: 14px; }
+  .held__trenner { display: none; }
+  .held .knoepfe { margin-top: 22px; }
+  .held .knoepfe .knopf { flex: 1 1 100%; }
+  /* "Pizza bestellen" steht am Handy schon in der Leiste unten */
+  .held .knoepfe .knopf--haupt { display: none; }
+
+  .ofen, .liefern, .besuch { padding-block: calc(var(--kopf-h) + 28px) calc(var(--leiste-h) + 32px); }
+  .ofen__lead, .liefern__lead, .besuch__lead { font-size: 17px; }
+  .punkte dt { font-size: 22px; }
+
+  .karte { padding-block: calc(var(--kopf-h) + 32px) calc(var(--leiste-h) + 40px); }
+  .karte__raster { row-gap: 32px; }
+  .karte__foto picture, .karte__foto img { aspect-ratio: 3 / 2; }
+  .reiter { width: 100%; }
+  .reiter__knopf { flex: 1; min-width: 0; padding: 0 12px; }
+  .gericht__name { font-size: 22px; }
+  .gericht__preis { font-size: 17px; }
+  .gericht__info { font-size: 15px; }
+
+  .angaben { grid-template-columns: minmax(0, 1fr); }
+  .liefern .knoepfe .knopf, .besuch .knoepfe .knopf { flex: 1 1 100%; }
+
+  .ort__strasse { font-size: clamp(2.9rem, 14vw, 4rem); }
+
+  .fuss__in { grid-template-columns: minmax(0, 1fr); }
+
+  .handyleiste {
+    position: fixed; inset: auto 0 0 0; z-index: 45;
+    display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px;
+    padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line);
+    transition: transform 280ms var(--ease-out), opacity 280ms var(--ease-out);
+  }
+  .js:not(.statisch):not(.rm) .handyleiste { animation: leiste-rein 420ms var(--ease-out) 700ms both; }
+  .handyleiste .knopf { min-height: 48px; padding: 0 12px; }
+  .handyleiste.ist-weg { transform: translateY(110%); opacity: 0; pointer-events: none; }
+}
+@keyframes leiste-rein { from { transform: translateY(110%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+  .knopf, .reiter__knopf, .menue-knopf, .video-knopf { transition-property: background-color, color, border-color; }
+  .knopf:active, .reiter__knopf:active { transform: none; }
+  .reiter__marke, .js .tafel { transition: opacity 150ms linear, visibility 0s linear 150ms; transform: none !important; }
+  .js .tafeln { transition: none; }
+  .menue { transform: none; }
+}
+
+/* ---------- Impressum und Datenschutz ---------- */
+.kopf--statisch { position: sticky; top: 0; }
+.kopf--statisch .kopf__in { justify-content: space-between; }
+.recht { background: var(--bg); padding: 72px 0 120px; min-height: 70vh; }
+.recht__wrap { width: min(760px, 100% - 2 * var(--rand)); }
+.recht h2 {
+  margin: 40px 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--link);
+}
+.recht p { max-width: 65ch; }
+.recht__hinweis { margin-top: 20px; font-size: 15px; }
+.recht-seite { padding-bottom: 0; }
+
+/* Zeitspannen nicht trennen (17–22 Uhr) */
+.am-stueck { white-space: nowrap; }
