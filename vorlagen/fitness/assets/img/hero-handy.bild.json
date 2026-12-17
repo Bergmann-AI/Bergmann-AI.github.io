@@ -1,0 +1,17 @@
+{
+ "name": "hero-handy",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960,
+  1200,
+  1440
+ ],
+ "width": 1440,
+ "height": 1440,
+ "color": "#ababa7",
+ "sizes": "100vw",
+ "source": "hero.jpg (Wikimedia Commons, CC BY 2.0, siehe bildnachweis.html)",
+ "profile": null
+}

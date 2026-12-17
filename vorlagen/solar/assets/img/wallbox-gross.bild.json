@@ -1,0 +1,14 @@
+{
+ "name": "wallbox-gross",
+ "slot": "halb",
+ "widths": [
+  400,
+  640
+ ],
+ "width": 736,
+ "height": 552,
+ "color": "#b4aea4",
+ "sizes": "(min-width: 900px) 46vw, 90vw",
+ "source": "tmpyhok2725.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": null
+}

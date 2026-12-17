@@ -1,0 +1,15 @@
+{
+ "name": "waermepumpe",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  810
+ ],
+ "width": 810,
+ "height": 780,
+ "color": "#939081",
+ "sizes": "(min-width: 860px) 780px, 90vw",
+ "source": "tmp56nipl2o.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": "Display P3"
+}

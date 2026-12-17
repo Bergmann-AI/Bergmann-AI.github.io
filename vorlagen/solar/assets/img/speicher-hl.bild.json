@@ -1,0 +1,14 @@
+{
+ "name": "speicher-hl",
+ "slot": "halb",
+ "widths": [
+  400,
+  640
+ ],
+ "width": 743,
+ "height": 1260,
+ "color": "#d1d1d0",
+ "sizes": "(min-width: 980px) 760px, 84vw",
+ "source": "tmplf7kpfef.png (Blender-Render, _werkzeuge/blender/produkte.py)",
+ "profile": null
+}

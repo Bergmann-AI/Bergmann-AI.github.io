@@ -1,0 +1,17 @@
+{
+ "name": "band",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960,
+  1200,
+  1440
+ ],
+ "width": 1440,
+ "height": 1800,
+ "color": "#b8bab7",
+ "sizes": "(min-width: 760px) 50vw, 100vw",
+ "source": "band.jpg (Wikimedia Commons, CC BY 2.0, siehe bildnachweis.html)",
+ "profile": null
+}

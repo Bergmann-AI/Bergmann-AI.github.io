@@ -1,0 +1,15 @@
+{
+ "name": "module",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1220
+ ],
+ "width": 1220,
+ "height": 686,
+ "color": "#7e8ba3",
+ "sizes": "(min-width: 1110px) 1000px, 90vw",
+ "source": "tmpqzo5a3ah.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": null
+}

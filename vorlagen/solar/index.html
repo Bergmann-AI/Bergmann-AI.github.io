@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="de" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solaranlage und Wärmepumpe in Musterstadt | SolarPro</title>
+  <meta name="description" content="Photovoltaik, Speicher, Wallbox und Wärmepumpe für Ihr Haus in Musterstadt. Beratung vor Ort, Festpreis im Angebot, Montage und Anmeldung.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#f8f3ea">
+  <link rel="icon" href="assets/img/zeichen.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
+  <link rel="stylesheet" href="assets/css/adaptiv.css">
+  <script>
+    document.documentElement.classList.add('js');
+    /* Adaptive Seite: Kommt der Besucher mit einem Weg (?weg=… oder Reload), bleibt die Mitte bis zum Umbau verborgen.
+       Ohne Weg (erster Besuch, kein #Ziel im Link) gilt die Sperre: Unter dem Einstieg steht nur die Auswahl
+       „Was führt Sie zu uns?“, der Rest erscheint erst nach dem Klick (adaptiv-tor, NEU 11.12.2026).
+       Lädt adaptiv.js nicht, zeigt die Seite nach 3 Sekunden trotzdem alles. */
+    try {
+      var d = document.documentElement, w = new URLSearchParams(location.search).get('weg') || sessionStorage.getItem('solar-weg');
+      if (w) { d.setAttribute('data-weg-start', w); setTimeout(function () { d.classList.add('adaptiv-bereit'); }, 3000); }
+      else if (location.hash.length < 2) { d.classList.add('adaptiv-tor'); setTimeout(function () { if (!window.adaptiv) d.classList.remove('adaptiv-tor'); }, 3000); }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Solar" – Website für einen Elektro- und Heizungsbetrieb (Photovoltaik, Speicher, Wallbox, Wärmepumpe),
+  gestaltet nach dem Vorbild der Produktseiten von Apple: dunkle Bühne, riesige Produktbilder, große Kennzahlen,
+  Highlights zum Wischen, eine Szene, die beim Scrollen einen Tag am Haus zeigt (Bildfolge), Speicher-Wähler.
+  Für einen Kunden: "SolarPro" und "Musterstadt" ersetzen, Farben und Schrift im :root von assets/css/style.css,
+  Produktbilder in assets/img (eigene 3D-Renders, _werkzeuge/blender). Alle Angaben sind Beispiele. Anleitung: README.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Symbole: Lucide (ISC-Lizenz), Strichstärke einheitlich -->
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-links" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-strich" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-kreis-haken" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="i-kreis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-zu" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-akku" viewBox="0 0 24 24"><path d="m11 7-3 5h4l-3 5"/><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"/><path d="M22 14v-4"/><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></symbol>
+  <symbol id="i-akku-hoch" viewBox="0 0 24 24"><path d="M10 2h4"/><rect x="6" y="4" width="12" height="18" rx="2"/><path d="m13 8-3 5h4l-3 5"/></symbol>
+  <symbol id="i-stecker-hoch" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/><path d="m12.6 9.6-1.8 2.9h2.4l-1.8 2.9"/></symbol>
+  <symbol id="i-stecker" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></symbol>
+  <symbol id="i-luefter" viewBox="0 0 24 24"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z"/><path d="M12 12v.01"/></symbol>
+  <symbol id="i-rechnen" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+  <symbol id="i-haus" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-dokument" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-fehler" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
+  <symbol id="i-blatt" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-auf" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-ton-aus" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+  <symbol id="i-ton-an" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-sparschwein" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></symbol>
+  <!-- Zeichen von SolarPro (nach dem Entwurf des Inhabers): Sonne in Orange über einem Solarmodul; das Modul nimmt die Schriftfarbe an -->
+  <symbol id="zeichen" viewBox="0 0 40 32"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#f7951d" stroke-width="2.2"><path d="M12.5 15a7.5 7.5 0 0 1 15 0"/><path d="M20 3.5V1.5M11.9 6.9 10.5 5.5M28.1 6.9l1.4-1.4M8.5 15h-2M33.5 15h-2M9.6 10.4 7.8 9.6M30.4 10.4l1.8-.8M15.6 4.6l-.8-1.8M24.4 4.6l.8-1.8"/></g><g stroke="currentColor" stroke-width="2"><path d="M11 18h24l-5.5 12h-24Z"/><path d="M19 18l-5.5 12M27 18l-5.5 12M8.2 24h24"/></g></g></symbol>
+  </svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="nav nav--klar">
+  <div class="nav__in">
+    <a class="brand" href="#inhalt" aria-label="SolarPro – zum Seitenanfang"><svg aria-hidden="true"><use href="#zeichen"/></svg><span>Solar<span class="brand__pro">Pro</span></span></a>
+    <span class="nav__ansicht" data-adaptiv-anzeige></span>
+    <nav class="nav__links" aria-label="Hauptnavigation" data-adaptiv-nav>
+      <a href="#vorteile">Vorteile</a>
+      <a href="#aussage">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#fragen">FAQ</a>
+    </nav>
+    <a class="btn btn--rand btn--sm nav__cta" href="#anfrage" data-adaptiv-cta data-tor-weg="planen"><span data-cta-text>Jetzt beraten lassen</span><svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
+      <svg class="icon auf" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon zu" aria-hidden="true"><use href="#i-zu"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <ul data-adaptiv-nav>
+    <li><a href="#vorteile">Vorteile</a></li>
+    <li><a href="#aussage">Leistungen</a></li>
+    <li><a href="#photovoltaik">Photovoltaik</a></li>
+    <li><a href="#speicher">Speicher</a></li>
+    <li><a href="#wallbox">Wallbox</a></li>
+    <li><a href="#waermepumpe">Wärmepumpe</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#fragen">FAQ</a></li>
+  </ul>
+  <a class="btn btn--fill" href="#anfrage" data-adaptiv-cta data-tor-weg="planen">Beratung anfragen</a>
+</div>
+
+<main id="inhalt" data-empfaenger="anfrage@example.com">
+
+  <!-- Film am Anfang (12.12.2026 vom Nutzer gewünscht): 8 Sekunden, wie der Strom vom Dach ins Haus kommt. Steht immer ganz oben,
+       auch nach der Auswahl. Läuft einmal und bleibt dann stehen, ohne Pause-Knopf (Wunsch des Nutzers). Mit Ton: Browser erlauben
+       Ton erst nach einem Klick, darum startet er stumm und der Lautsprecher-Knopf schaltet den Ton ein. Nach dem Durchlauf verschwindet der Knopf. Bei „Bewegung reduzieren“
+       startet er nicht von selbst. Quelle 1280 × 720, darum höchstens 1086 px breit. -->
+  <section class="film" aria-labelledby="t-film">
+    <h1 class="sr" id="t-film">Deine Solaranlage. Deine Zukunft.</h1>
+    <video class="film__video" muted playsinline preload="metadata" width="1280" height="720" poster="assets/img/start-film-poster-1280.webp" aria-describedby="film-text">
+      <source src="assets/img/start-film-480.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="assets/img/start-film-720.webm" type="video/webm">
+      <source src="assets/img/start-film-720.mp4" type="video/mp4">
+    </video>
+    <p class="sr" id="film-text">Kurzer Film, läuft einmal: Die Kamera fliegt zu einem Haus mit Solarmodulen auf dem Dach. Leuchtende Linien zeigen, wie der Strom vom Dach zum Wechselrichter und in den Speicher fließt und am Abend das ganze Haus versorgt.</p>
+    <button class="film__knopf" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-ton-aus"/></svg><span class="sr">Ton</span></button>
+  </section>
+
+  <!-- NEU 11.12.2026: Auswahl „Was führt Sie zu uns?“. Bis zur Wahl endet die Seite hier (Sperre, html.adaptiv-tor).
+       Jede Karte baut die Seite für ihren Weg vor den Augen des Besuchers auf. Ohne JavaScript ausgeblendet. -->
+  <section class="wegwahl" id="wegwahl" aria-labelledby="t-wege" data-adaptiv-start data-braucht-js>
+    <div class="wrap">
+      <div class="wegwahl__kopf">
+        <h2 class="t-h2" id="t-wege">Was führt Sie zu uns?</h2>
+        <p class="t-text">Wählen Sie Ihr Anliegen. Danach baut sich die Seite passend für Sie auf.</p>
+      </div>
+      <div class="wege__raster">
+        <button class="weg" type="button" data-weg-wahl="planen" aria-pressed="false">
+          <span class="weg__bild"><picture>
+            <source type="image/avif" srcset="assets/img/module-640.avif 640w, assets/img/module-960.avif 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/module-640.webp 640w, assets/img/module-960.webp 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/module-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg>Anlage planen</span><span class="weg__text">Dach-Check, Pakete, Angebot mit Festpreis</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="stoerung" aria-pressed="false">
+          <span class="weg__bild weg__bild--produkt"><picture>
+            <source type="image/avif" srcset="assets/img/weg-waermepumpe-400.avif 400w, assets/img/weg-waermepumpe-640.avif 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/weg-waermepumpe-400.webp 400w, assets/img/weg-waermepumpe-640.webp 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/weg-waermepumpe-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Störung oder Service</span><span class="weg__text">Fehler melden, Wartung vereinbaren</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="informieren" aria-pressed="false">
+          <span class="weg__bild"><picture>
+            <source type="image/avif" srcset="assets/img/hero-640.avif 640w, assets/img/hero-960.avif 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/hero-640.webp 640w, assets/img/hero-960.webp 960w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/hero-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-buch"/></svg>Erst informieren</span><span class="weg__text">Lohnt sich das? Wie läuft es ab?</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+        <button class="weg" type="button" data-weg-wahl="nachruesten" aria-pressed="false">
+          <span class="weg__bild weg__bild--produkt"><picture>
+            <source type="image/avif" srcset="assets/img/weg-wallbox-400.avif 400w, assets/img/weg-wallbox-640.avif 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <source type="image/webp" srcset="assets/img/weg-wallbox-400.webp 400w, assets/img/weg-wallbox-640.webp 640w" sizes="(max-width: 699px) 88px, (max-width: 1099px) 46vw, 290px">
+            <img src="assets/img/weg-wallbox-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+          </picture></span>
+          <span class="weg__koerper"><span class="weg__titel"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nachrüsten</span><span class="weg__text">Speicher, Wallbox oder Wärmepumpe dazu</span></span>
+          <svg class="icon weg__pfeil" aria-hidden="true"><use href="#i-weiter"/></svg>
+        </button>
+      </div>
+      <div class="wegwahl__fuss">
+        <button class="btn btn--line" type="button" data-weg-alles>Ganze Seite ansehen</button>
+        <nav class="wegwahl__recht" aria-label="Rechtliches" data-adaptiv-nur-tor><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Einstieg mit dem Abendfoto (12.12.2026 vom Nutzer gewünscht): steht erst nach der Wahl, als Anfang des Bereichs, der sich öffnet,
+       vor den Informationen (data-adaptiv-kopf: die Bausteine kommen darunter, nach der Wahl springt die Seite hierher).
+       14.12.2026: je Bereich ein eigenes Bild des Inhabers, MIT dem Text im Bild (so gewollt). Der Text steht unsichtbar
+       noch einmal darüber (für Vorlesehilfen), der unsichtbare Knopf liegt genau auf dem Knopf im Bild und ist klickbar. Ohne Wahl („Ganze Seite“, ohne JavaScript) steht das Abendfoto (data-nur-weg="standard"). -->
+  <section class="start" aria-labelledby="t-start" data-adaptiv-nach-tor data-adaptiv-kopf data-start-bereiche>
+    <div class="start__bild" data-nur-weg="standard"><picture data-motiv="hero">
+  <source type="image/avif" srcset="assets/img/haus-abend-640.avif 640w, assets/img/haus-abend-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/haus-abend-640.webp 640w, assets/img/haus-abend-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/haus-abend-1086.webp" width="1086" height="1448" alt="Modernes Einfamilienhaus am Abend mit Solarmodulen auf dem Dach, warm beleuchteten Fenstern und Terrasse" decoding="async">
+</picture></div>
+    <div class="start__bild" data-nur-weg="planen" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-planen-640.avif 640w, assets/img/bereich-planen-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-planen-640.webp 640w, assets/img/bereich-planen-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-planen-1086.webp" width="1086" height="1448" alt="Einfamilienhaus mit Solarmodulen auf dem Dach bei Sonnenuntergang, Terrasse und Garten im warmen Abendlicht" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__bild" data-nur-weg="stoerung" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-stoerung-640.avif 640w, assets/img/bereich-stoerung-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-stoerung-640.webp 640w, assets/img/bereich-stoerung-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-stoerung-1086.webp" width="1086" height="1448" alt="Haus mit Solaranlage unter dunklen Regenwolken, nasse Einfahrt und Wärmepumpe an der Hauswand" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__bild" data-nur-weg="informieren" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-informieren-640.avif 640w, assets/img/bereich-informieren-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-informieren-640.webp 640w, assets/img/bereich-informieren-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-informieren-1086.webp" width="1086" height="1448" alt="Helles Einfamilienhaus mit Solardach unter blauem Himmel, Terrasse mit Gartenmöbeln und Rasen" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__bild" data-nur-weg="nachruesten" hidden><picture>
+  <source type="image/avif" srcset="assets/img/bereich-nachruesten-640.avif 640w, assets/img/bereich-nachruesten-1086.avif 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <source type="image/webp" srcset="assets/img/bereich-nachruesten-640.webp 640w, assets/img/bereich-nachruesten-1086.webp 1086w" sizes="(min-width: 1086px) 1086px, 100vw">
+  <img src="assets/img/bereich-nachruesten-1086.webp" width="1086" height="1448" alt="Haus mit Solardach in der Dämmerung, an der Holzwand ein Stromspeicher, eine Wallbox und eine Wärmepumpe" loading="lazy" decoding="async" data-bereich-bild>
+</picture></div>
+    <div class="start__in">
+      <div class="start__text" data-nur-weg="standard">
+        <p class="start__kicker">Saubere Energie. Eine starke Zukunft.</p>
+        <h2 class="start__titel" id="t-start"><span>Deine</span> <span class="start__marke">Solaranlage.</span> <span>Deine Zukunft.</span></h2>
+        <p class="start__sub">Strom selbst erzeugen, unabhängig sein und langfristig Kosten sparen.</p>
+        <a class="btn btn--fill start__cta" href="#anfrage" data-tor-weg="planen">Jetzt unverbindlich anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--planen" data-nur-weg="planen" hidden>
+        <p class="start__kicker">Ihr Weg zur eigenen Solaranlage.</p>
+        <h2 class="start__titel" id="t-start-planen"><span>Anlage</span> <span class="start__marke">planen.</span></h2>
+        <p class="start__sub">Dach-Check, passende Pakete<br> und ein individuelles Angebot<br> mit Festpreis.</p>
+        <a class="btn btn--fill start__cta" href="#dach-check">Jetzt Planung starten<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--stoerung" data-nur-weg="stoerung" hidden>
+        <p class="start__kicker">Schnell. Zuverlässig. Persönlich.</p>
+        <h2 class="start__titel" id="t-start-stoerung"><span>Störung oder</span> <span class="start__marke">Service?</span></h2>
+        <p class="start__sub">Fehler melden, Wartung vereinbaren<br> und die volle Leistung Ihrer<br> Anlage sichern.</p>
+        <a class="btn btn--fill start__cta" href="#stoerung">Jetzt Service anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--informieren" data-nur-weg="informieren" hidden>
+        <p class="start__kicker">Wissen. Verstehen. Entscheiden.</p>
+        <h2 class="start__titel" id="t-start-informieren"><span>Erst</span> <span class="start__marke">informieren.</span></h2>
+        <p class="start__sub">Lohnt sich eine Solaranlage für Sie?<br> So funktioniert sie, das bringt sie<br> und das ist zu beachten.</p>
+        <a class="btn btn--fill start__cta" href="#highlights">Jetzt informieren<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <div class="start__text start__text--bereich start__text--nachruesten" data-nur-weg="nachruesten" hidden>
+        <p class="start__kicker">Mehr aus Ihrer Anlage. Jetzt nachrüsten.</p>
+        <h2 class="start__titel" id="t-start-nachruesten"><span>Nachrüsten</span> <span>und mehr</span> <span class="start__marke">erreichen.</span></h2>
+        <p class="start__sub">Speicher, Wallbox oder<br> Wärmepumpe – flexibel ergänzen<br> und Ihre Solarenergie noch<br> besser nutzen.</p>
+        <a class="btn btn--fill start__cta" href="#nachruesten">Jetzt nachrüsten<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+      <ul class="start__vorteile" aria-label="Deine Vorteile" data-nur-weg="standard">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-blatt"/></svg><p><strong>Nachhaltig</strong><span>Für eine grünere Zukunft</span></p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg><p><strong>Sparen</strong><span>Deine Stromkosten senken</span></p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><p><strong>Unabhängig</strong><span>Deine Energie, deine Freiheit</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEU 11.12.2026: Störungs-Assistent. Gehört nur zum Weg „Störung oder Service“. -->
+  <section class="section hell stoerung" id="stoerung" data-baustein="stoerung" data-baustein-name="Störungs-Assistent" data-nur-weg="stoerung" data-braucht-js aria-labelledby="t-stoerung">
+    <div class="wrap anfrage">
+      <div class="anfrage__info">
+        <h2 class="t-h2" id="t-stoerung">Störung melden.</h2>
+        <p class="t-lead">Sagen Sie uns kurz, was los ist. Wir melden uns bei Ihnen. Auch eine Wartung können Sie hier vereinbaren.</p>
+        <div class="warnung" role="note">
+          <svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>
+          <p><strong>Brandgeruch, Rauch oder Funken?</strong> Halten Sie Abstand und rufen Sie die Feuerwehr unter 112.</p>
+        </div>
+        <ul class="anfrage__fakten">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ein fester Ansprechpartner, der Ihre Anlage kennt</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-dokument"/></svg><span>Ein Foto der Anzeige hilft. Hängen Sie es in Ihrem E-Mail-Programm an.</span></li>
+        </ul>
+      </div>
+      <form class="form" id="stoerung-form" novalidate>
+        <fieldset class="feld" data-gruppe-pflicht>
+          <legend>Worum geht es?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="problem" value="Die Anzeige meldet einen Fehler"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Anzeige meldet einen Fehler</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Die Anlage liefert keinen Strom"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Anlage liefert keinen Strom</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Der Speicher lädt nicht"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Der Speicher lädt nicht</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Die Wallbox lädt nicht"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Wallbox lädt nicht</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Die Wärmepumpe heizt nicht"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Die Wärmepumpe heizt nicht</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Ein ungewohntes Geräusch"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Ein ungewohntes Geräusch</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Wartung vereinbaren"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wartung vereinbaren</span></label>
+            <label class="chip"><input type="radio" name="problem" value="Etwas anderes"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Etwas anderes</span></label>
+          </div>
+          <span class="fehler" id="e-problem"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Wählen Sie aus, worum es geht.</span>
+        </fieldset>
+        <fieldset class="feld" data-nur-problem="stoerung">
+          <legend>Seit wann?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="seit" value="Seit heute"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Seit heute</span></label>
+            <label class="chip"><input type="radio" name="seit" value="Seit ein paar Tagen"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Seit ein paar Tagen</span></label>
+            <label class="chip"><input type="radio" name="seit" value="Seit mehr als einer Woche"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Seit mehr als einer Woche</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="feld" data-nur-problem="wartung" hidden>
+          <legend>Wann passt Ihnen ein Termin? <span class="muted">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="tag" value="Montag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Montag</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Dienstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Dienstag</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Mittwoch"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mittwoch</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Donnerstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Donnerstag</span></label>
+            <label class="chip"><input type="checkbox" name="tag" value="Freitag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Freitag</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="vormittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>vormittags</span></label>
+            <label class="chip"><input type="checkbox" name="zeit" value="nachmittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>nachmittags</span></label>
+          </div>
+        </fieldset>
+        <div class="feld" data-nur-problem="stoerung">
+          <label for="s-meldung">Was zeigt die Anzeige? <span class="muted">(optional)</span></label>
+          <input id="s-meldung" name="meldung" type="text" autocomplete="off">
+        </div>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="s-name">Name</label>
+            <input id="s-name" name="name" type="text" autocomplete="name" required aria-describedby="e-s-name">
+            <span class="fehler" id="e-s-name"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie Ihren Namen an.</span>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="s-tel">Telefon für den Rückruf</label>
+            <input id="s-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-s-tel">
+            <span class="fehler" id="e-s-tel"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie eine Telefonnummer an.</span>
+          </div>
+        </div>
+        <div class="feld--zwei">
+          <div class="feld">
+            <label for="s-ort">Ort der Anlage</label>
+            <input id="s-ort" name="ort" type="text" autocomplete="address-level2">
+          </div>
+          <div class="feld">
+            <label for="s-mail">E-Mail <span class="muted">(optional)</span></label>
+            <input id="s-mail" name="email" type="email" autocomplete="email" inputmode="email">
+          </div>
+        </div>
+        <div class="feld">
+          <label for="s-text">Was sollten wir noch wissen? <span class="muted">(optional)</span></label>
+          <textarea id="s-text" name="nachricht" rows="3"></textarea>
+        </div>
+        <button class="btn btn--fill" type="submit" data-stoerung-knopf>Rückruf anfordern</button>
+        <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diese Anfrage (<a href="datenschutz.html">Datenschutz</a>).</p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- NEU 11.12.2026: Nachrüst-Auswahl. Gehört nur zum Weg „Nachrüsten“; „Passendes zeigen“ baut die Ansicht noch einmal um. -->
+  <section class="section nachruesten" id="nachruesten" data-baustein="nachruesten" data-baustein-name="Nachrüst-Auswahl" data-nur-weg="nachruesten" data-braucht-js aria-labelledby="t-nach">
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-nach">Was soll dazukommen?</h2>
+      <p class="t-text">Sie haben schon eine Solaranlage. Wählen Sie, was Sie ergänzen möchten. Danach zeigt Ihnen die Seite nur das Passende.</p>
+    </div>
+    <form class="wrap nach" data-nachruesten>
+      <fieldset class="nach__wahl">
+        <legend class="sr">Was soll dazukommen?</legend>
+        <label class="nach__karte">
+          <input type="checkbox" name="dazu" value="Speicher" data-ziel="speicher">
+          <span class="nach__bild"><img src="assets/img/nach-speicher-400.webp" width="400" height="570" alt="" loading="lazy" decoding="async"></span>
+          <span class="nach__titel">Speicher</span>
+          <span class="nach__text">Strom vom Tag für den Abend.</span>
+          <span class="nach__haken" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span>
+        </label>
+        <label class="nach__karte">
+          <input type="checkbox" name="dazu" value="Wallbox" data-ziel="wallbox">
+          <span class="nach__bild"><img src="assets/img/nach-wallbox-400.webp" width="400" height="564" alt="" loading="lazy" decoding="async"></span>
+          <span class="nach__titel">Wallbox</span>
+          <span class="nach__text">Das Auto mit Strom vom Dach laden.</span>
+          <span class="nach__haken" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span>
+        </label>
+        <label class="nach__karte">
+          <input type="checkbox" name="dazu" value="Wärmepumpe" data-ziel="waermepumpe">
+          <span class="nach__bild"><img src="assets/img/nach-waermepumpe-400.webp" width="400" height="278" alt="" loading="lazy" decoding="async"></span>
+          <span class="nach__titel">Wärmepumpe</span>
+          <span class="nach__text">Heizen mit Wärme aus der Außenluft.</span>
+          <span class="nach__haken" aria-hidden="true"><svg class="icon"><use href="#i-haken"/></svg></span>
+        </label>
+      </fieldset>
+      <div class="nach__fragen">
+        <fieldset class="gruppe gruppe--klein">
+          <legend>Wer hat Ihre Anlage gebaut?</legend>
+          <div class="optionen">
+            <label class="option"><input type="radio" name="erbauer" value="gebaut von SolarPro"><span>SolarPro</span></label>
+            <label class="option"><input type="radio" name="erbauer" value="gebaut von einem anderen Betrieb"><span>Ein anderer Betrieb</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gruppe gruppe--klein">
+          <legend>Wie alt ist sie?</legend>
+          <div class="optionen">
+            <label class="option"><input type="radio" name="alter" value="unter 5 Jahre alt"><span>Unter 5 Jahre</span></label>
+            <label class="option"><input type="radio" name="alter" value="5 bis 10 Jahre alt"><span>5 bis 10 Jahre</span></label>
+            <label class="option"><input type="radio" name="alter" value="älter als 10 Jahre"><span>Älter</span></label>
+            <label class="option"><input type="radio" name="alter" value="Alter unbekannt"><span>Weiß ich nicht</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="nach__fuss">
+        <button class="btn btn--fill" type="submit" data-nach-zeigen>Passendes zeigen</button>
+        <p class="nach__hinweis" data-nach-hinweis aria-live="polite">Wählen Sie mindestens einen Baustein.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2 Bestandteile (NEU 11.12.2026, statt der Highlights zum Wischen; 12.12.2026 neun fertige Produktkarten als Bild), ohne Preise.
+       Raster mit 12 Feldern (zwei große Karten über zwei Spalten), passt bei 4, 3 und 2 Spalten ohne Lücke.
+       Für einen echten Kunden nur zeigen, was er wirklich anbietet. -->
+  <section class="section produkte" id="highlights" data-baustein="highlights" data-baustein-name="Bestandteile" aria-labelledby="t-highlights">
+    <div class="wrap">
+      <div class="kopfzeile kopfzeile--produkte">
+        <h2 class="t-h2" id="t-highlights">Diese Bestandteile bietet SolarPro an.</h2>
+        <a class="link" href="#technik">Technik im Detail<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div>
+      <p class="produkte__lead">Alles für Ihre Anlage aus einer Hand. Was zu Ihrem Dach passt, klären wir in der Beratung.</p>
+      <!-- Produktkarten als fertige Bilder (12.12.2026, vom Nutzer so gewünscht). ACHTUNG: Namen, Zahlen und Garantien in den Bildern
+           hat ChatGPT erfunden. Nur als Muster für die Vorlage. Für einen echten Kunden: nur seine geprüften Angaben, am besten als Text. -->
+      <ul class="produktbilder">
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-modul-pro-768.avif 768w, assets/img/karte-modul-pro-1152.avif 1152w, assets/img/karte-modul-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-modul-pro-768.webp 768w, assets/img/karte-modul-pro-1152.webp 1152w, assets/img/karte-modul-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-modul-pro-1152.webp" width="1536" height="1024" alt="Solarmodul Pro: hocheffizientes Solarmodul mit maximalem Ertrag und langer Lebensdauer. Bis 450 W, bis 25 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-modul-classic-768.avif 768w, assets/img/karte-modul-classic-1152.avif 1152w, assets/img/karte-modul-classic-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-modul-classic-768.webp 768w, assets/img/karte-modul-classic-1152.webp 1152w, assets/img/karte-modul-classic-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-modul-classic-1152.webp" width="1536" height="1024" alt="Solarmodul Classic: zuverlässiges Solarmodul mit hoher Effizienz und langlebiger Leistung. Bis 440 W, bis 20 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-batteriespeicher-768.avif 768w, assets/img/karte-batteriespeicher-1152.avif 1152w, assets/img/karte-batteriespeicher-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-batteriespeicher-768.webp 768w, assets/img/karte-batteriespeicher-1152.webp 1152w, assets/img/karte-batteriespeicher-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-batteriespeicher-1152.webp" width="1536" height="1024" alt="Batteriespeicher: modularer Stromspeicher für maximale Unabhängigkeit und effiziente Energienutzung. Bis 15 kWh Speicherkapazität, modular erweiterbar, bis 10 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-wechselrichter-pro-768.avif 768w, assets/img/karte-wechselrichter-pro-1152.avif 1152w, assets/img/karte-wechselrichter-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-wechselrichter-pro-768.webp 768w, assets/img/karte-wechselrichter-pro-1152.webp 1152w, assets/img/karte-wechselrichter-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-wechselrichter-pro-1152.webp" width="1536" height="1024" alt="Wechselrichter Pro: effiziente Umwandlung von Solarstrom für maximale Eigenversorgung. Bis 98,6 % Wirkungsgrad, Smart-Monitoring per App, bis 10 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-wallbox-pro-768.avif 768w, assets/img/karte-wallbox-pro-1152.avif 1152w, assets/img/karte-wallbox-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-wallbox-pro-768.webp 768w, assets/img/karte-wallbox-pro-1152.webp 1152w, assets/img/karte-wallbox-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-wallbox-pro-1152.webp" width="1536" height="1024" alt="Wallbox Pro: intelligente Ladelösung für Ihr Elektrofahrzeug, sicher, schnell und zuverlässig. Bis 22 kW Ladeleistung, Steuerung per App, bis 5 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-waermepumpe-pro-768.avif 768w, assets/img/karte-waermepumpe-pro-1152.avif 1152w, assets/img/karte-waermepumpe-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-waermepumpe-pro-768.webp 768w, assets/img/karte-waermepumpe-pro-1152.webp 1152w, assets/img/karte-waermepumpe-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-waermepumpe-pro-1152.webp" width="1536" height="1024" alt="Wärmepumpe Pro: effiziente Heizlösung für Ihr Zuhause, nachhaltig, leistungsstark und leise. Bis zu 75 % weniger Heizkosten, Heizen, Kühlen und Warmwasser, bis 15 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-balkonkraftwerk-pro-768.avif 768w, assets/img/karte-balkonkraftwerk-pro-1152.avif 1152w, assets/img/karte-balkonkraftwerk-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-balkonkraftwerk-pro-768.webp 768w, assets/img/karte-balkonkraftwerk-pro-1152.webp 1152w, assets/img/karte-balkonkraftwerk-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-balkonkraftwerk-pro-1152.webp" width="1536" height="1024" alt="Balkonkraftwerk Pro: platzsparende Solarlösung für eigenen, sauberen Strom, einfach und schnell installiert. Bis zu 800 W Leistung, Plug and Play, komplettes Set inklusive, bis 10 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-energiemanager-pro-768.avif 768w, assets/img/karte-energiemanager-pro-1152.avif 1152w, assets/img/karte-energiemanager-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-energiemanager-pro-768.webp 768w, assets/img/karte-energiemanager-pro-1152.webp 1152w, assets/img/karte-energiemanager-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-energiemanager-pro-1152.webp" width="1536" height="1024" alt="Energiemanager Pro: intelligente Steuerung und Überwachung Ihres Solarstroms für maximale Effizienz und niedrigere Stromkosten. Verbrauchsanalyse in Echtzeit, Steuerung per App, kompatibel mit PV, Speicher und Wallbox, bis 5 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild"><picture>
+          <source type="image/avif" srcset="assets/img/karte-montagesystem-pro-768.avif 768w, assets/img/karte-montagesystem-pro-1152.avif 1152w, assets/img/karte-montagesystem-pro-1536.avif 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/karte-montagesystem-pro-768.webp 768w, assets/img/karte-montagesystem-pro-1152.webp 1152w, assets/img/karte-montagesystem-pro-1536.webp 1536w" sizes="(min-width: 1240px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)">
+          <img src="assets/img/karte-montagesystem-pro-1152.webp" width="1536" height="1024" alt="Montagesystem Pro: sichere und langlebige Befestigung Ihrer Solarmodule für Dach, Fassade oder Flachdach. Aluminium und Edelstahl, witterungsbeständig und korrosionsfrei, einfache und schnelle Montage, bis 25 Jahre Garantie." loading="lazy" decoding="async">
+        </picture></li>
+        <li class="produktbild produktbild--frage">
+          <h3>Nicht sicher, was Sie brauchen?</h3>
+          <p>Wir stellen die Teile passend zu Ihrem Dach und Ihrem Verbrauch zusammen.</p>
+          <a class="btn btn--fill" href="#anfrage" data-tor-weg="planen">Beratung anfragen<svg class="icon" aria-hidden="true"><use href="#i-weiter"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2a So funktioniert es (NEU 11.12.2026): Schnittbild mit Nummern, darunter die Schritte als Liste.
+       Die Nummern im Bild sind nur Zierde (aria-hidden), der Inhalt steht in der Liste. Bild: KI-Illustration, für echte Kunden ersetzen oder abstimmen. -->
+  <section class="section funktion" id="funktion" data-baustein="funktion" data-baustein-name="So funktioniert es" aria-labelledby="t-funktion">
+    <div class="wrap">
+      <h2 class="t-h2" id="t-funktion">So funktioniert eine Anlage von SolarPro.</h2>
+      <p class="produkte__lead">Vom Dach bis zur Steckdose in sechs Schritten.</p>
+      <figure class="funktion__bild">
+        <picture>
+          <source type="image/avif" srcset="assets/img/funktion-768.avif 768w, assets/img/funktion-1152.avif 1152w, assets/img/funktion-1536.avif 1536w" sizes="(min-width: 1240px) 1180px, calc(100vw - 40px)">
+          <source type="image/webp" srcset="assets/img/funktion-768.webp 768w, assets/img/funktion-1152.webp 1152w, assets/img/funktion-1536.webp 1536w" sizes="(min-width: 1240px) 1180px, calc(100vw - 40px)">
+          <img src="assets/img/funktion-1152.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Schnittbild eines Hauses mit Solaranlage: Strom fließt von den Modulen auf dem Dach zum Wechselrichter im Keller, weiter zu Speicher, Wohnräumen, Wärmepumpe, Wallbox mit E-Auto und über den Zählerschrank zum Stromnetz.">
+        </picture>
+        <div class="funktion__punkte" aria-hidden="true">
+          <span class="funktion__punkt" style="left: 41.7%; top: 17%">1</span>
+          <span class="funktion__punkt" style="left: 31.6%; top: 70%">2</span>
+          <span class="funktion__punkt" style="left: 47.9%; top: 41%">3</span>
+          <span class="funktion__punkt" style="left: 43.6%; top: 68.5%">4</span>
+          <span class="funktion__punkt" style="left: 15.5%; top: 60%">5</span>
+          <span class="funktion__punkt" style="left: 72.3%; top: 54%">5</span>
+          <span class="funktion__punkt" style="left: 55.3%; top: 67%">6</span>
+          <span class="funktion__punkt" style="left: 92.4%; top: 27%">6</span>
+        </div>
+      </figure>
+      <ol class="fschritte">
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">1</span><div><h3>Die Module erzeugen Strom</h3><p>Sonnenlicht trifft auf die Module auf dem Dach. Sie machen daraus Gleichstrom.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">2</span><div><h3>Der Wechselrichter macht ihn nutzbar</h3><p>Er wandelt den Gleichstrom in Wechselstrom um, wie er aus der Steckdose kommt.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">3</span><div><h3>Das Haus nutzt ihn zuerst</h3><p>Licht, Küche und Fernseher laufen mit dem Strom vom eigenen Dach.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">4</span><div><h3>Der Speicher hebt den Rest auf</h3><p>Was mittags übrig bleibt, steht abends und nachts bereit.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">5</span><div><h3>Wärmepumpe und Wallbox nehmen den Überschuss</h3><p>Heizung, Warmwasser und E-Auto laufen mit Sonnenstrom, wenn genug da ist.</p></div></li>
+        <li class="fschritt"><span class="fschritt__nr" aria-hidden="true">6</span><div><h3>Das Stromnetz gleicht aus</h3><p>Der Zähler misst in beide Richtungen. Überschuss geht ins Netz. Fehlt Strom, kommt er von dort.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2b Vorteile (NEU 11.12.2026): sechs Vorteile, abgeleitet aus den Bestandteilen. Keine Zahlen, keine Zusagen.
+       Für einen echten Kunden nur Vorteile nennen, die zu seinem Angebot passen. -->
+  <section class="section vorteile" id="vorteile" data-baustein="vorteile" data-baustein-name="Vorteile" aria-labelledby="t-vorteile">
+    <div class="wrap">
+      <h2 class="t-h2" id="t-vorteile">Deine Vorteile mit unseren Anlagen.</h2>
+      <ul class="vorteile__liste">
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-sparschwein"/></svg>Weniger Stromkosten</h3>
+          <p>Strom vom eigenen Dach musst du nicht beim Versorger kaufen. Je mehr du davon selbst nutzt, desto kleiner wird deine Rechnung.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-akku"/></svg>Sonnenstrom auch am Abend</h3>
+          <p>Der Speicher hebt den Strom vom Tag auf. So laufen Licht, Herd und Fernseher abends noch mit deinem eigenen Strom.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Ein Ansprechpartner für alles</h3>
+          <p>Module, Speicher, Wallbox und Wärmepumpe plant SolarPro als ein System. Du sprichst mit einer Person statt mit vier Firmen.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>Passend zu deinem Dach</h3>
+          <p>Schwarze, silberne oder ziegelrote Module. Die Montage passt auf Ziegel-, Blech- und Flachdach.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-handy"/></svg>Alles im Blick</h3>
+          <p>Die App zeigt dir, was dein Dach gerade erzeugt, was im Speicher ist und was dein Haus verbraucht.</p>
+        </li>
+        <li class="vorteil">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Fahren und heizen mit Sonne</h3>
+          <p>Wallbox und Wärmepumpe nehmen zuerst den Strom vom eigenen Dach. Das Netz springt nur ein, wenn er nicht reicht.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 Aussage mit Kennzahlen -->
+  <section class="section aussage" id="aussage" data-baustein="aussage" data-baustein-name="Ein Betrieb für alles" aria-labelledby="t-aussage">
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-aussage">Ein Dach. Vier Bausteine. Ein Betrieb.</h2>
+      <p class="t-text">SolarPro plant Photovoltaik, Speicher, Wallbox und Wärmepumpe <strong>als ein System</strong>. Sie haben vom ersten Termin bis zur Übergabe <strong>einen Ansprechpartner</strong> und bekommen <strong>einen festen Preis</strong>, bevor wir anfangen.</p>
+    </div>
+    <div class="wrap zahlen">
+      <div class="zahl"><span class="zahl__gross">4</span><span class="zahl__text">Bausteine aus einer Planung</span></div>
+      <div class="zahl"><span class="zahl__gross">1</span><span class="zahl__text">Ansprechpartner von der Beratung bis zum Service</span></div>
+      <div class="zahl"><span class="zahl__gross">1</span><span class="zahl__text">Festpreis im Angebot, mit allen Teilen</span></div>
+    </div>
+  </section>
+
+  <!-- 4 Ein Tag am Haus: das Bild füllt die Breite und bleibt stehen, die Texte laufen darüber, die Uhr läuft mit -->
+  <section class="tag" id="tag" data-baustein="tag" data-baustein-name="Ein Tag mit der Anlage" aria-labelledby="t-tag">
+    <div class="section tag__kopf">
+      <div class="wrap wrap--schmal mitte">
+        <h2 class="t-statement" id="t-tag">Ein Tag mit Ihrer Anlage.</h2>
+        <p class="t-text">So arbeiten Module, Speicher und Wärmepumpe zusammen, von morgens bis in die Nacht.</p>
+      </div>
+    </div>
+    <div class="tag__szene">
+      <div class="tag__buehne">
+        <div class="tag__fenster" data-tag role="img" aria-label="Einfamilienhaus mit Solaranlage, Speicher, Wallbox und Wärmepumpe im Lauf eines Tages, von morgens bis nachts">
+          <noscript><picture data-motiv="tag">
+  <source type="image/avif" srcset="assets/img/tag/tag-01-960.avif 960w, assets/img/tag/tag-01-1536.avif 1536w" sizes="(min-width: 900px) 100vw, 113vw">
+  <source type="image/webp" srcset="assets/img/tag/tag-01-960.webp 960w, assets/img/tag/tag-01-1536.webp 1536w" sizes="(min-width: 900px) 100vw, 113vw">
+  <img src="assets/img/tag/tag-01-1536.webp" width="1536" height="1024" alt="Einfamilienhaus mit Solaranlage mittags in der Sonne; beim Scrollen zeigt das Bild den Tag von morgens bis nachts" loading="lazy" decoding="async">
+</picture></noscript>
+        </div>
+        <p class="tag__uhr" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg><span data-uhr>13:00</span> Uhr</p>
+      </div>
+      <ol class="tag__schritte">
+        <li data-stunde="6.5"><div class="tag__karte"><h3><span class="tag__zeit">6:30 Uhr</span> Die Module wachen auf.</h3><p>Mit dem ersten Licht erzeugt das Dach Strom. Er geht zuerst in die Geräte, die im Haus gerade laufen.</p></div></li>
+        <li data-stunde="12"><div class="tag__karte"><h3><span class="tag__zeit">12 Uhr</span> Mittags bleibt Strom übrig.</h3><p>Was das Haus nicht braucht, lädt den Speicher und das Auto im Carport.</p></div></li>
+        <li data-stunde="17"><div class="tag__karte"><h3><span class="tag__zeit">17 Uhr</span> Der Speicher ist voll.</h3><p>Weiterer Überschuss geht ins öffentliche Netz. In der App sehen Sie, wie viel.</p></div></li>
+        <li data-stunde="19.5"><div class="tag__karte"><h3><span class="tag__zeit">19:30 Uhr</span> Der Speicher übernimmt.</h3><p>Die Sonne ist weg. Jetzt versorgt der Speicher das Haus mit dem Strom vom Tag.</p></div></li>
+        <li data-stunde="21.5"><div class="tag__karte"><h3><span class="tag__zeit">21:30 Uhr</span> Die Wärmepumpe heizt weiter.</h3><p>Sie nimmt erst Strom aus dem Speicher, danach aus dem Netz. Morgen früh beginnt alles von vorn.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NEU 11.12.2026: Lohnt-sich-Rechner. Die Anteile in data-rechner liefert der Betrieb.
+       Solange "beispiel": true gilt, steht über der Rechnung sichtbar „Beispielwerte“. -->
+  <section class="section rechner" id="rechner" data-baustein="rechner" data-baustein-name="Lohnt-sich-Rechner" data-braucht-js aria-labelledby="t-rechner"
+    data-rechner='{"anteil_ohne": 0.3, "anteil_mit": 0.6, "beispiel": true}'>
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-rechner">Was Strom vom Dach spart.</h2>
+      <p class="t-text">Tragen Sie Verbrauch und Strompreis ein. Beides steht auf Ihrer letzten Stromrechnung.</p>
+    </div>
+    <div class="wrap rechner__karte">
+      <form class="rechner__eingaben" data-rechner-form>
+        <div class="rfeld">
+          <label for="r-verbrauch">Stromverbrauch im Jahr</label>
+          <div class="rfeld__zeile"><input id="r-verbrauch" type="number" inputmode="numeric" min="0" max="100000" step="100" value="4000"><span>kWh</span></div>
+        </div>
+        <div class="rfeld">
+          <label for="r-preis">Strompreis</label>
+          <div class="rfeld__zeile"><input id="r-preis" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="35"><span>Cent je kWh</span></div>
+        </div>
+        <div class="umschalter" role="radiogroup" aria-label="Mit oder ohne Speicher">
+          <button type="button" role="radio" aria-checked="true" data-speicher="ohne">Ohne Speicher</button>
+          <button type="button" role="radio" aria-checked="false" data-speicher="mit" tabindex="-1">Mit Speicher</button>
+        </div>
+      </form>
+      <div class="rechner__ergebnis" aria-live="polite">
+        <div class="zahl"><span class="zahl__klein">heute</span><span class="zahl__gross" data-r-heute>1.400 €</span><span class="zahl__text">zahlen Sie im Jahr für Strom aus dem Netz.</span></div>
+        <div class="zahl zahl--akzent"><span class="zahl__klein" data-r-art>Beispielrechnung</span><span class="zahl__gross" data-r-spar>rund 420 €</span><span class="zahl__text" data-r-spar-text>weniger im Jahr, wenn das Dach 30 % Ihres Stroms liefert.</span></div>
+        <div class="rbalken" aria-hidden="true"><i data-r-balken></i></div>
+        <div class="rbalken__legende" aria-hidden="true"><span><i class="dach"></i>Vom Dach <b data-r-anteil>30 %</b></span><span><i class="netz"></i>Aus dem Netz <b data-r-netz>70 %</b></span></div>
+      </div>
+      <p class="rechner__hinweis" data-r-hinweis><strong>Beispielwerte.</strong> Gerechnet mit 30 % Strom vom Dach ohne Speicher und 60 % mit Speicher. Nicht eingerechnet sind der Preis der Anlage, die Einspeisung ins Netz und Förderung. Wie viel es bei Ihrem Haus ist, rechnen wir bei der Beratung aus.</p>
+      <a class="btn btn--fill rechner__knopf" href="#anfrage">Beratung anfragen</a>
+    </div>
+  </section>
+
+  <!-- 5 Photovoltaik -->
+  <section class="section produkt" id="photovoltaik" data-baustein="photovoltaik" data-baustein-name="Module" aria-labelledby="t-pv">
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-pv">Module, die zum Dach passen.</h2>
+      <p class="t-text">Vollschwarze Glas-Glas-Module, für Ziegel-, Blech- und Flachdach geplant. Wie viele Module es werden, rechnen wir mit Ihrem Verbrauch aus.</p>
+    </div>
+    <div class="produkt__bild produkt__bild--breit produkt__bild--foto"><picture data-motiv="module">
+  <source type="image/avif" srcset="assets/img/module-640.avif 640w, assets/img/module-960.avif 960w, assets/img/module-1220.avif 1220w" sizes="(min-width: 1110px) 1000px, 90vw">
+  <source type="image/webp" srcset="assets/img/module-640.webp 640w, assets/img/module-960.webp 960w, assets/img/module-1220.webp 1220w" sizes="(min-width: 1110px) 1000px, 90vw">
+  <img src="assets/img/module-1220.webp" width="1220" height="686" alt="Satteldach eines weißen Hauses mit 18 vollschwarzen Solarmodulen in drei Reihen" loading="lazy" decoding="async">
+</picture></div>
+    <div class="wrap zahlen zahlen--spec" id="technik">
+      <div class="zahl"><span class="zahl__klein">typisch</span><span class="zahl__gross">um 430 W</span><span class="zahl__text">Leistung je Modul</span></div>
+      <div class="zahl"><span class="zahl__klein">Bauart</span><span class="zahl__gross">Glas-Glas</span><span class="zahl__text">vorn und hinten Glas, schwarzer Rahmen</span></div>
+      <div class="zahl"><span class="zahl__klein">typisch</span><span class="zahl__gross">6–15 kWp</span><span class="zahl__text">Anlagengröße für ein Einfamilienhaus</span></div>
+    </div>
+  </section>
+
+  <!-- 6 Speicher mit Größenwahl -->
+  <section class="section produkt" id="speicher" data-baustein="speicher" data-baustein-name="Speicher" aria-labelledby="t-speicher">
+    <div class="wrap split">
+      <div class="split__text">
+        <h2 class="t-statement t-statement--links" id="t-speicher">Ein Speicher, der mitwächst.</h2>
+        <p class="t-text">Er besteht aus gleichen Modulen. Sie fangen mit der Größe an, die heute passt. Kommt später ein E-Auto oder eine Wärmepumpe dazu, setzen wir Module dazu.</p>
+        <div class="wahl" role="radiogroup" aria-label="Größe des Speichers">
+          <button type="button" role="radio" aria-checked="false" data-module="2">5 kWh<span>2 Module</span></button>
+          <button type="button" role="radio" aria-checked="true" data-module="3">7,5 kWh<span>3 Module</span></button>
+          <button type="button" role="radio" aria-checked="false" data-module="4">10 kWh<span>4 Module</span></button>
+        </div>
+        <p class="wahl__hinweis">Beispielgrößen mit 2,5 kWh je Modul. Welche Größe zu Ihnen passt, steht im Angebot.</p>
+        <div class="karte-info">
+          <svg class="icon" aria-hidden="true"><use href="#i-akku"/></svg>
+          <div><h3>Notstrom auf Wunsch.</h3><p>Fällt das Netz aus, versorgt der Speicher wichtige Stromkreise weiter.</p></div>
+        </div>
+      </div>
+      <div class="split__bild speicherbild" aria-live="polite"><picture data-motiv="speicher-2">
+  <source type="image/avif" srcset="assets/img/speicher-neu-2-400.avif 400w, assets/img/speicher-neu-2-590.avif 590w" sizes="(min-width: 900px) 52vw, 90vw">
+  <source type="image/webp" srcset="assets/img/speicher-neu-2-400.webp 400w, assets/img/speicher-neu-2-590.webp 590w" sizes="(min-width: 900px) 52vw, 90vw">
+  <img src="assets/img/speicher-neu-2-590.webp" width="590" height="1205" alt="Stromspeicher mit zwei Akkumodulen, etwa 5 kWh" loading="lazy" decoding="async">
+</picture><picture data-motiv="speicher-3">
+  <source type="image/avif" srcset="assets/img/speicher-neu-3-400.avif 400w, assets/img/speicher-neu-3-590.avif 590w" sizes="(min-width: 900px) 52vw, 90vw">
+  <source type="image/webp" srcset="assets/img/speicher-neu-3-400.webp 400w, assets/img/speicher-neu-3-590.webp 590w" sizes="(min-width: 900px) 52vw, 90vw">
+  <img src="assets/img/speicher-neu-3-590.webp" width="590" height="1205" alt="Stromspeicher mit drei Akkumodulen, etwa 7,5 kWh" loading="lazy" decoding="async">
+</picture><picture data-motiv="speicher-4">
+  <source type="image/avif" srcset="assets/img/speicher-neu-4-400.avif 400w, assets/img/speicher-neu-4-590.avif 590w" sizes="(min-width: 900px) 52vw, 90vw">
+  <source type="image/webp" srcset="assets/img/speicher-neu-4-400.webp 400w, assets/img/speicher-neu-4-590.webp 590w" sizes="(min-width: 900px) 52vw, 90vw">
+  <img src="assets/img/speicher-neu-4-590.webp" width="590" height="1205" alt="Stromspeicher mit vier Akkumodulen, etwa 10 kWh" loading="lazy" decoding="async">
+</picture></div>
+    </div>
+  </section>
+
+  <!-- 7 Wallbox -->
+  <section class="section produkt" id="wallbox" data-baustein="wallbox" data-baustein-name="Wallbox" aria-labelledby="t-wallbox">
+    <div class="wrap split split--gedreht">
+      <div class="split__bild split__bild--produkt"><picture data-motiv="wallbox-gross">
+  <source type="image/avif" srcset="assets/img/wallbox-neu-400.avif 400w, assets/img/wallbox-neu-745.avif 745w" sizes="(min-width: 900px) 46vw, 90vw">
+  <source type="image/webp" srcset="assets/img/wallbox-neu-400.webp 400w, assets/img/wallbox-neu-745.webp 745w" sizes="(min-width: 900px) 46vw, 90vw">
+  <img src="assets/img/wallbox-neu-745.webp" width="745" height="1052" alt="Schwarze Wallbox an der Wand mit aufgewickeltem Ladekabel und Typ-2-Stecker" loading="lazy" decoding="async">
+</picture></div>
+      <div class="split__text">
+        <h2 class="t-statement t-statement--links" id="t-wallbox">Laden, wo Sie parken.</h2>
+        <p class="t-text">Die Wallbox hängt in der Einfahrt oder im Carport. Scheint die Sonne, lädt sie bevorzugt mit dem Strom vom eigenen Dach.</p>
+        <div class="zahlen zahlen--zwei">
+          <div class="zahl"><span class="zahl__klein">bis</span><span class="zahl__gross">11 kW</span><span class="zahl__text">Ladeleistung</span></div>
+          <div class="zahl"><span class="zahl__klein">Stecker</span><span class="zahl__gross">Typ 2</span><span class="zahl__text">für fast alle E-Autos in Europa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Wärmepumpe -->
+  <section class="section produkt" id="waermepumpe" data-baustein="waermepumpe" data-baustein-name="Wärmepumpe" aria-labelledby="t-wp">
+    <div class="wrap wrap--schmal mitte">
+      <h2 class="t-statement" id="t-wp">Wärme aus der Außenluft.</h2>
+      <p class="t-text">Die Luft-Wasser-Wärmepumpe steht draußen und heizt das Wasser für Heizung und Dusche. Ob sie zu Ihrem Haus passt, rechnen wir vor dem Angebot aus.</p>
+    </div>
+    <div class="produkt__bild produkt__bild--mittel produkt__bild--produkt"><picture data-motiv="waermepumpe">
+  <source type="image/avif" srcset="assets/img/waermepumpe-neu-400.avif 400w, assets/img/waermepumpe-neu-800.avif 800w, assets/img/waermepumpe-neu-1200.avif 1200w" sizes="(min-width: 860px) 780px, 90vw">
+  <source type="image/webp" srcset="assets/img/waermepumpe-neu-400.webp 400w, assets/img/waermepumpe-neu-800.webp 800w, assets/img/waermepumpe-neu-1200.webp 1200w" sizes="(min-width: 860px) 780px, 90vw">
+  <img src="assets/img/waermepumpe-neu-800.webp" width="1200" height="833" alt="Luft-Wasser-Wärmepumpe für außen: hellgraues Gehäuse mit schwarzem Lüftergitter auf vier Füßen" loading="lazy" decoding="async">
+</picture></div>
+    <div class="wrap drei">
+      <div><svg class="icon" aria-hidden="true"><use href="#i-rechnen"/></svg><h3>Heizlast berechnet</h3><p>Raum für Raum, bevor Sie sich entscheiden.</p></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><h3>Neubau und Bestand</h3><p>Auch mit Heizkörpern, wenn die Vorlauftemperatur passt.</p></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-dokument"/></svg><h3>Förderantrag</h3><p>Wir gehen die Unterlagen mit Ihnen durch.</p></div>
+    </div>
+  </section>
+
+  <!-- 9 Anmeldung und App als zwei große Karten -->
+  <section class="section karten2" id="service" data-baustein="service" data-baustein-name="Service nach der Montage" aria-labelledby="t-service">
+    <div class="wrap">
+      <h2 class="t-h2" id="t-service">Nach der Montage geht es weiter.</h2>
+      <div class="karten2__raster">
+        <article class="karte-gross">
+          <h3>Anmeldung inklusive.</h3>
+          <p>Wir melden die Anlage an und helfen beim Förderantrag.</p>
+          <div class="ui-card" role="group" aria-label="Beispiel: Stand der Anmeldungen einer Anlage">
+            <div class="ui-card__kopf"><strong>Ihre Anmeldungen</strong><span>Beispiel</span></div>
+            <ul class="ui-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg>Anmeldung beim Netzbetreiber<em>erledigt</em></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg>Marktstammdatenregister<em>erledigt</em></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg>Meldung der Wallbox<em>erledigt</em></li>
+              <li class="offen"><svg class="icon" aria-hidden="true"><use href="#i-kreis"/></svg>Förderantrag Wärmepumpe<em>in Arbeit</em></li>
+            </ul>
+          </div>
+        </article>
+        <article class="karte-gross">
+          <h3>Ein Ansprechpartner, auch später.</h3>
+          <p>Wartung, Fragen zur App oder eine Störung: Sie rufen bei uns an, nicht bei einer Hotline.</p>
+          <ul class="haken-liste">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Übergabe mit Erklärung vor Ort</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wartung der Wärmepumpe nach Plan</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Speicher und Wallbox später nachrüsten</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEU 11.12.2026: Dach-Check. Drei Fragen, dann ein Paket-Vorschlag aus den Paketen unten. -->
+  <section class="section check" id="dach-check" data-baustein="dach-check" data-baustein-name="Dach-Check" data-braucht-js aria-labelledby="t-check">
+    <div class="wrap check__in">
+      <div>
+        <h2 class="t-statement t-statement--links" id="t-check">Welches Paket passt zu Ihrem Haus?</h2>
+        <p class="t-text">Drei Fragen, dann sehen Sie einen Vorschlag. Ihr Dach sehen wir uns bei der Beratung trotzdem genau an.</p>
+        <form class="check__fragen" data-dach-check>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">1</span>Welche Form hat Ihr Dach?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="dach" value="Satteldach"><span>Satteldach</span></label>
+              <label class="option"><input type="radio" name="dach" value="Flachdach"><span>Flachdach</span></label>
+              <label class="option"><input type="radio" name="dach" value="Pultdach"><span>Pultdach</span></label>
+              <label class="option"><input type="radio" name="dach" value="unklar"><span>Weiß ich nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">2</span>In welche Richtung zeigt Ihr Dach?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="richtung" value="sued"><span>Süden</span></label>
+              <label class="option"><input type="radio" name="richtung" value="ostwest"><span>Osten und Westen</span></label>
+              <label class="option"><input type="radio" name="richtung" value="nord"><span>Norden</span></label>
+              <label class="option"><input type="radio" name="richtung" value="unklar"><span>Weiß ich nicht</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gruppe">
+            <legend><span class="gruppe__nr" aria-hidden="true">3</span>Wofür soll der Strom reichen?</legend>
+            <div class="optionen">
+              <label class="option"><input type="radio" name="nutzung" value="tag"><span>Für das Haus am Tag</span></label>
+              <label class="option"><input type="radio" name="nutzung" value="abend"><span>Auch am Abend</span></label>
+              <label class="option"><input type="radio" name="nutzung" value="auto"><span>Auch fürs E-Auto</span></label>
+              <label class="option"><input type="radio" name="nutzung" value="komplett"><span>Auch für Auto und Heizung</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="check__ergebnis" aria-live="polite">
+        <p class="check__label">Ihr Vorschlag</p>
+        <p class="check__offen" data-check-offen>Noch drei Fragen.</p>
+        <div class="check__fertig" data-check-fertig hidden>
+          <h3 class="check__paket" data-check-paket></h3>
+          <p class="check__warum" data-check-warum></p>
+          <ul class="check__hinweise" data-check-hinweise></ul>
+          <div class="check__knoepfe">
+            <a class="btn btn--fill" href="#anfrage" data-check-anfrage>Vorschlag anfragen</a>
+            <a class="link" href="#vergleich">Alle Pakete vergleichen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Vergleich der Ausstattungen -->
+  <section class="section vergleich" id="vergleich" data-baustein="vergleich" data-baustein-name="Pakete" aria-labelledby="t-vergleich">
+    <div class="wrap">
+      <h2 class="t-h2" id="t-vergleich">Welche Ausstattung passt zu Ihnen?</h2>
+      <div class="vergleich__raster">
+        <article class="paket">
+          <div class="paket__bild" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/modul-neu-160.avif 160w, assets/img/modul-neu-320.avif 320w" sizes="126px"><source type="image/webp" srcset="assets/img/modul-neu-160.webp 160w, assets/img/modul-neu-320.webp 320w" sizes="126px"><img src="assets/img/modul-neu-320.webp" width="320" height="387" alt="" loading="lazy" decoding="async"></picture></div>
+          <h3>Solar</h3>
+          <p class="paket__fuer">Für den Einstieg: eigener Strom tagsüber.</p>
+          <ul>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg>Photovoltaik</li>
+            <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-akku"/></svg>Speicher <span class="sr">nicht enthalten</span></li>
+            <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Wallbox <span class="sr">nicht enthalten</span></li>
+            <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-luefter"/></svg>Wärmepumpe <span class="sr">nicht enthalten</span></li>
+          </ul>
+          <a class="btn btn--fill" href="#anfrage" data-interesse="Photovoltaik">Beratung anfragen</a>
+        </article>
+        <article class="paket">
+          <div class="paket__bild paket__bild--zwei" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/modul-neu-160.avif 160w, assets/img/modul-neu-320.avif 320w" sizes="96px"><source type="image/webp" srcset="assets/img/modul-neu-160.webp 160w, assets/img/modul-neu-320.webp 320w" sizes="96px"><img class="hinten" src="assets/img/modul-neu-320.webp" width="320" height="387" alt="" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/speicher-paket-200.avif 200w, assets/img/speicher-paket-400.avif 400w" sizes="86px"><source type="image/webp" srcset="assets/img/speicher-paket-200.webp 200w, assets/img/speicher-paket-400.webp 400w" sizes="86px"><img class="vorn" src="assets/img/speicher-paket-200.webp" width="400" height="700" alt="" loading="lazy" decoding="async"></picture></div>
+          <h3>Solar und Speicher</h3>
+          <p class="paket__fuer">Für den Strom vom Tag am Abend.</p>
+          <ul>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg>Photovoltaik</li>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-akku"/></svg>Speicher</li>
+            <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Wallbox <span class="sr">nicht enthalten</span></li>
+            <li class="nein"><svg class="icon" aria-hidden="true"><use href="#i-luefter"/></svg>Wärmepumpe <span class="sr">nicht enthalten</span></li>
+          </ul>
+          <a class="btn btn--fill" href="#anfrage" data-interesse="Photovoltaik,Speicher">Beratung anfragen</a>
+        </article>
+        <article class="paket paket--voll">
+          <div class="paket__bild" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/haus-400.avif 400w, assets/img/haus-640.avif 640w" sizes="260px"><source type="image/webp" srcset="assets/img/haus-400.webp 400w, assets/img/haus-640.webp 640w" sizes="260px"><img class="foto" src="assets/img/haus-400.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture></div>
+          <h3>Komplett</h3>
+          <p class="paket__fuer">Strom, Auto und Heizung aus einer Planung.</p>
+          <ul>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-sonne"/></svg>Photovoltaik</li>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-akku"/></svg>Speicher</li>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-stecker"/></svg>Wallbox</li>
+            <li class="ja"><svg class="icon" aria-hidden="true"><use href="#i-luefter"/></svg>Wärmepumpe</li>
+          </ul>
+          <a class="btn btn--fill" href="#anfrage" data-interesse="Photovoltaik,Speicher,Wallbox,Wärmepumpe">Beratung anfragen</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Heller Schluss: Ablauf, Fragen, Anfrage -->
+  <section class="section hell" id="ablauf" data-baustein="ablauf" data-baustein-name="Ablauf" aria-labelledby="t-ablauf">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-ablauf">Ablauf in vier Schritten.</h2>
+        <p class="t-lead">Vom ersten Gespräch bis zur fertigen Anlage haben Sie einen Ansprechpartner.</p>
+      </div>
+      <ol class="schritte">
+        <li><span class="nr" aria-hidden="true">1</span><h3 class="t-h3">Beratung bei Ihnen</h3><p>Wir sehen uns Dach, Zählerschrank und Heizung an und fragen nach Ihrem Verbrauch.</p></li>
+        <li><span class="nr" aria-hidden="true">2</span><h3 class="t-h3">Angebot mit Festpreis</h3><p>Sie bekommen einen Plan mit allen Teilen und einen festen Preis. Dann entscheiden Sie.</p></li>
+        <li><span class="nr" aria-hidden="true">3</span><h3 class="t-h3">Montage</h3><p>Wir bauen Module, Speicher, Wallbox und Wärmepumpe ein und räumen danach auf.</p></li>
+        <li><span class="nr" aria-hidden="true">4</span><h3 class="t-h3">Übergabe</h3><p>Wir nehmen alles in Betrieb, zeigen Ihnen die App und bleiben Ihr Ansprechpartner.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section hell hell--grau" id="fragen" data-baustein="fragen" data-baustein-name="Fragen und Antworten" aria-labelledby="t-fragen">
+    <div class="wrap">
+      <div class="section__kopf">
+        <h2 class="t-h2" id="t-fragen">Fragen und Antworten.</h2>
+      </div>
+      <!-- Fragen zum Aufklappen (11.12.2026 auf 20 erweitert). Für einen echten Kunden: Antworten mit ihm abstimmen,
+           v. a. Vertrag, Unternehmen als Kunden und was in der Beratung gerechnet wird. -->
+      <div class="fragen">
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Planung und Kosten</h3>
+          <details class="frage"><summary>Lohnt sich eine Solaranlage auf meinem Dach?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. In der Beratung rechnen wir es für Ihr Haus durch, bevor Sie sich entscheiden.</p></details>
+          <details class="frage"><summary>Wann ist eine PV-Anlage mit Speicher sinnvoll?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Wenn Sie viel Strom am Abend oder in der Nacht brauchen, zum Beispiel weil tagsüber niemand zu Hause ist. Dann hebt der Speicher den Strom vom Mittag für später auf. In der Beratung vergleichen wir für Ihren Verbrauch beide Varianten: mit und ohne Speicher.</p></details>
+          <details class="frage"><summary>Brauche ich einen Stromspeicher?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Nicht unbedingt. Ein Speicher lohnt sich vor allem, wenn Sie abends viel Strom brauchen. Er lässt sich auch später nachrüsten.</p></details>
+          <details class="frage"><summary>Wie groß sollte meine Solaranlage sein?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Das richtet sich nach Ihrem Stromverbrauch und der freien Dachfläche. Wichtig ist auch, was noch dazukommen soll, etwa ein E-Auto oder eine Wärmepumpe. Ihren Verbrauch finden Sie auf der Jahresabrechnung. Mit ihm und ein paar Fotos vom Dach machen wir einen ersten Vorschlag.</p></details>
+          <details class="frage"><summary>Wann amortisiert sich die Anschaffung einer Komplettanlage?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Also: Wann haben die gesparten Stromkosten die Anlage bezahlt? Das hängt vom Preis der Anlage, Ihrem Strompreis und davon ab, wie viel Sonnenstrom Sie selbst nutzen. Eine erste Schätzung gibt der Lohnt-sich-Rechner auf dieser Seite. Die genaue Rechnung steht im Angebot.</p></details>
+          <details class="frage"><summary>Welche Himmelsrichtung ist für eine Solaranlage am besten?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Ein Süddach bringt über den Tag den meisten Strom. Ost- und Westdächer funktionieren aber auch gut: Sie verteilen den Strom auf Morgen und Abend, wenn viele Haushalte ihn brauchen. Schwierig sind meist nur reine Norddächer.</p></details>
+          <details class="frage"><summary>Sind Verschattungen auf dem Dach ein Problem?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Schatten von Gauben, Kaminen oder Bäumen kostet Ertrag. Wie viel, hängt davon ab, wann und wo er fällt. Wir planen die Module um den Schatten herum. Wo das nicht reicht, helfen kleine Zusatzgeräte an einzelnen Modulen (Optimierer).</p></details>
+          <details class="frage"><summary>Kann ich mit einer PV-Anlage unabhängig vom Stromnetz werden?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Zu einem großen Teil, aber nicht ganz. Im Sommer deckt eine Anlage mit Speicher viel vom Bedarf. Im Winter liefert die Sonne zu wenig, dann kommt Strom aus dem Netz. Darum bleibt Ihr Haus am Netz angeschlossen.</p></details>
+          <details class="frage"><summary>Wie viel CO₂ kann ich durch eine PV-Anlage mit Speicher einsparen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Jede Kilowattstunde vom eigenen Dach ersetzt Strom aus dem Netz, der zum Teil noch aus Kohle und Gas kommt. Wie viel CO₂ das bei Ihnen ausmacht, hängt von der Größe der Anlage und Ihrem Verbrauch ab. In der Beratung schätzen wir es für Ihr Haus.</p></details>
+          <details class="frage"><summary>Lohnt sich eine PV-Anlage eher für Privathaushalte oder für Unternehmen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Für beide kann sie sich lohnen. Am meisten bringt sie, wenn der Strom dann verbraucht wird, wenn die Sonne scheint. In Betrieben ist das oft tagsüber der Fall. Im Haushalt hilft ein Speicher, den Strom in den Abend zu bringen.</p></details>
+          <details class="frage"><summary>Kann ich als Mieterin oder Mieter von Solarstrom profitieren?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Über eine Anlage auf dem Dach entscheidet der Eigentümer. Sie können aber ein Balkonkraftwerk nutzen: zwei Module und ein kleiner Wechselrichter für Balkon oder Garten. Sprechen Sie vorher mit Ihrem Vermieter.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Vertrag, Montage und Service</h3>
+          <details class="frage"><summary>Mit wem schließe ich den Vertrag ab?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Mit SolarPro. Planung, Lieferung und Montage stehen in einem Angebot, und Sie haben einen Ansprechpartner.</p></details>
+          <details class="frage"><summary>Wie lange dauert die Montage?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Den Zeitplan finden Sie im Angebot. Er richtet sich danach, was wir einbauen und ob ein Gerüst nötig ist.</p></details>
+          <details class="frage"><summary>Wer kümmert sich um die Anmeldung?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Wir melden die Anlage beim Netzbetreiber und im Marktstammdatenregister an. Beim Förderantrag gehen wir die Formulare mit Ihnen durch.</p></details>
+          <details class="frage"><summary>An wen wende ich mich bei einer Störung?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>An uns. Sie haben auch nach der Montage einen festen Ansprechpartner, der Ihre Anlage kennt.</p></details>
+        </div>
+        <div class="fragen__gruppe">
+          <h3 class="fragen__titel">Zusammenspiel mit Wärmepumpe und Wallbox</h3>
+          <details class="frage"><summary>Kann eine PV-Anlage eine Wärmepumpe und ein E-Auto vollständig versorgen?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Einen guten Teil, vollständig meist nicht. Die Wärmepumpe braucht den meisten Strom im Winter, wenn die Sonne wenig liefert. Das E-Auto lässt sich dagegen gut mittags mit Sonnenstrom laden. Wie viel Sie selbst decken, zeigt die Planung für Ihr Haus.</p></details>
+          <details class="frage"><summary>Kann ich die PV-Anlage mit meiner vorhandenen Wärmepumpe kombinieren?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>In der Regel ja. Wir prüfen, ob Ihre Wärmepumpe ein Signal vom Energiemanager annehmen kann, zum Beispiel über die Schnittstelle „SG Ready“. Dann läuft sie bevorzugt, wenn das Dach Strom liefert.</p></details>
+          <details class="frage"><summary>Wie werden PV-Anlage und Wallbox miteinander gekoppelt?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Über den Energiemanager. Er misst, wie viel Strom das Dach gerade übrig hat, und gibt der Wallbox Bescheid. Die Wallbox lädt dann mit diesem Überschuss. Dafür müssen beide Geräte miteinander sprechen können. Das prüfen wir vor dem Kauf.</p></details>
+          <details class="frage"><summary>Worauf muss ich achten, wenn ich eine Wallbox kaufe?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Sie sollte mit Ihrem Energiemanager zusammenarbeiten, damit sie mit Sonnenstrom laden kann. Ihre Leistung muss zum Hausanschluss passen. Und jede Wallbox muss beim Netzbetreiber gemeldet werden. Wallboxen mit 22 kW brauchen zusätzlich seine Zustimmung.</p></details>
+          <details class="frage"><summary>Passt eine Wärmepumpe in ein älteres Haus?<svg class="icon" aria-hidden="true"><use href="#i-auf"/></svg></summary><p>Oft ja. Ob sie passt, zeigt die Heizlastberechnung: Wir prüfen Heizkörper, Dämmung und Vorlauftemperatur vor dem Angebot.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hell" id="anfrage" data-baustein="anfrage" data-baustein-name="Anfrage" aria-labelledby="t-anfrage">
+    <div class="wrap anfrage">
+      <div class="anfrage__info">
+        <h2 class="t-h2" id="t-anfrage" data-weg-text='{"informieren": "Frage stellen.", "nachruesten": "Nachrüsten anfragen."}'>Beratung anfragen.</h2>
+        <p class="t-lead" data-weg-text='{"informieren": "Sie möchten erst etwas wissen? Schreiben Sie uns Ihre Frage. Eine Beratung können Sie danach immer noch vereinbaren.", "nachruesten": "Sagen Sie uns, was dazukommen soll. Wir melden uns mit einem Terminvorschlag."}'>Sagen Sie uns kurz, worum es geht. Wir melden uns mit einem Terminvorschlag.</p>
+        <div class="anfrage__bild"><picture data-motiv="haus">
+  <source type="image/avif" srcset="assets/img/haus-400.avif 400w, assets/img/haus-640.avif 640w, assets/img/haus-960.avif 960w, assets/img/haus-1200.avif 1200w, assets/img/haus-1440.avif 1440w" sizes="(min-width: 960px) 40vw, 90vw">
+  <source type="image/webp" srcset="assets/img/haus-400.webp 400w, assets/img/haus-640.webp 640w, assets/img/haus-960.webp 960w, assets/img/haus-1200.webp 1200w, assets/img/haus-1440.webp 1440w" sizes="(min-width: 960px) 40vw, 90vw">
+  <img src="assets/img/haus-640.webp" width="1440" height="960" alt="Weißes Einfamilienhaus mittags mit Solardach, Speicher, Wärmepumpe und Wallbox im Carport" loading="lazy" decoding="async">
+</picture></div>
+        <ul class="anfrage__fakten">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-kalender"/></svg><span>Beratung bei Ihnen zu Hause, in Musterstadt und Umgebung</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-dokument"/></svg><span>Angebot mit Festpreis und allen Teilen</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-ort"/></svg><span>SolarPro, Musterstraße, Musterstadt</span></li>
+        </ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="fehler" id="e-name"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie Ihren Namen an.</span>
+          </div>
+          <div class="feld">
+            <label for="f-ort">Ort</label>
+            <input id="f-ort" name="ort" type="text" autocomplete="address-level2">
+          </div>
+        </div>
+        <div class="feld--zwei">
+          <div class="feld" data-pflicht>
+            <label for="f-mail">E-Mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-mail">
+            <span class="fehler" id="e-mail"><svg class="icon" aria-hidden="true"><use href="#i-fehler"/></svg>Bitte geben Sie eine gültige E-Mail-Adresse an.</span>
+          </div>
+          <div class="feld">
+            <label for="f-tel">Telefon <span class="muted">(für einen Rückruf)</span></label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+        </div>
+        <fieldset class="feld">
+          <legend>Worum geht es?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="interesse" value="Photovoltaik"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Photovoltaik</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Speicher"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Speicher</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Wallbox"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wallbox</span></label>
+            <label class="chip"><input type="checkbox" name="interesse" value="Wärmepumpe"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Wärmepumpe</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="feld">
+          <legend>Wann passt Ihnen ein Termin? <span class="muted">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Montag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Montag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Dienstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Dienstag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Mittwoch"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Mittwoch</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Donnerstag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Donnerstag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_tag" value="Freitag"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>Freitag</span></label>
+            <label class="chip"><input type="checkbox" name="termin_zeit" value="vormittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>vormittags</span></label>
+            <label class="chip"><input type="checkbox" name="termin_zeit" value="nachmittags"><span><svg class="icon" aria-hidden="true"><use href="#i-haken"/></svg>nachmittags</span></label>
+          </div>
+        </fieldset>
+        <div class="feld">
+          <label for="f-text">Nachricht <span class="muted">(optional)</span></label>
+          <textarea id="f-text" name="nachricht" rows="4"></textarea>
+        </div>
+        <!-- Zusatzzeilen für die E-Mail: füllen die Bausteine (Ansicht, Dach-Check, Rechner, Nachrüsten) -->
+        <input type="hidden" name="ansicht" data-zeile="Ansicht">
+        <input type="hidden" name="dach_check" data-zeile="Dach-Check">
+        <input type="hidden" name="rechner" data-zeile="Rechner">
+        <input type="hidden" name="nachruesten" data-zeile="Nachrüsten">
+        <button class="btn btn--fill" type="submit" data-weg-text='{"informieren": "Frage senden", "nachruesten": "Nachrüsten anfragen"}'>Beratung anfragen</button>
+        <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Wir nutzen Ihre Angaben nur für diese Anfrage (<a href="datenschutz.html">Datenschutz</a>).</p>
+        <p class="form__status" role="status"><svg class="icon" aria-hidden="true"><use href="#i-kreis-haken"/></svg><span>Ihre Nachricht ist fertig. Bitte senden Sie sie in Ihrem E-Mail-Programm ab.</span></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-adaptiv-nach-tor>
+  <div class="wrap">
+    <div class="foot__klein">
+      <p>Vorlage: Firmenname, Adresse und alle Angaben auf dieser Seite sind Beispiele. Die Produktbilder sind eigene 3D-Darstellungen und zeigen keine bestimmten Hersteller. Kennzahlen mit „typisch“ sind übliche Werte, keine Zusage.</p>
+      <p>Förderprogramme und ihre Bedingungen ändern sich. Den aktuellen Stand prüfen wir für Ihr Angebot.</p>
+    </div>
+    <div class="foot__spalten">
+      <div>
+        <h2>Leistungen</h2>
+        <ul><li><a href="#photovoltaik">Photovoltaik</a></li><li><a href="#speicher">Stromspeicher</a></li><li><a href="#wallbox">Wallbox</a></li><li><a href="#waermepumpe">Wärmepumpe</a></li></ul>
+      </div>
+      <div>
+        <h2>Service</h2>
+        <ul><li><a href="#ablauf">Ablauf</a></li><li><a href="#vergleich">Vergleich</a></li><li><a href="#fragen">Fragen und Antworten</a></li><li><a href="#anfrage">Beratung anfragen</a></li></ul>
+      </div>
+      <div>
+        <h2>SolarPro</h2>
+        <ul><li><a href="#anfrage">Musterstraße, Musterstadt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
+      </div>
+    </div>
+    <div class="foot__unten">
+      <a class="brand" href="#inhalt"><svg aria-hidden="true"><use href="#zeichen"/></svg><span>Solar<span class="brand__pro">Pro</span></span></a>
+      <p>© 2026 SolarPro</p>
+      <nav class="foot__recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Chat "SolarPro-Assistent" (NEU 11.12.2026): Was er sagt, steht nur hier. Ohne "endpoint" feste Antworten, keine KI.
+     Mit "endpoint" (n8n-Webhook oder Cloudflare Worker) fragt er eine KI. Anleitung: README.md -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "SolarPro-Assistent",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich helfe Ihnen, die passende Ausstattung zu finden, und antworte mit den Angaben von dieser Seite. Was hier nicht steht, gebe ich an SolarPro weiter.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich helfe Ihnen, die passende Ausstattung zu finden, und beantworte Fragen zu Solar, Speicher, Wallbox und Wärmepumpe. Was ich nicht sicher weiß, gebe ich an SolarPro weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#f-text",
+  "start": ["ausstattung", "stoerung", "kosten", "ablauf"],
+  "themen": {
+    "ausstattung": {
+      "frage": "Was brauche ich?",
+      "stichworte": ["was brauche", "welche ausstattung", "welches paket", "empfehl", "passt zu mir", "womit anfangen", "paket"],
+      "antwort": "Was möchten Sie mit Ihrem Haus vorhaben? Ich kreuze es Ihnen in der Anfrage an. Oder Sie beantworten im Dach-Check drei Fragen und bekommen einen Vorschlag.",
+      "aktionen": [{"text": "Dach-Check starten", "ereignis": "weg", "wert": "planen", "springen": "#dach-check"}],
+      "weiter": ["nur_solar", "mit_speicher", "komplett", "nur_wp", "eauto", "nachruesten"]
+    },
+    "nur_solar": {
+      "frage": "Erst einmal Solar",
+      "stichworte": ["nur solar", "erst einmal solar", "einstieg", "nur photovoltaik"],
+      "ereignis": "interesse",
+      "wert": "Photovoltaik",
+      "antwort": "Dann passt „Solar“: eigener Strom tagsüber. Einen Speicher können wir später nachrüsten.\nIn der Anfrage ist Photovoltaik angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Module ansehen", "springen": "#photovoltaik"}],
+      "weiter": ["eauto", "kosten", "dach"]
+    },
+    "mit_speicher": {
+      "frage": "Strom auch am Abend",
+      "stichworte": ["abend", "nachts", "solar und speicher", "mit speicher"],
+      "ereignis": "interesse",
+      "wert": "Photovoltaik,Speicher",
+      "antwort": "Dann passt „Solar und Speicher“: Der Speicher hebt den Überschuss vom Tag für den Abend auf.\nIn der Anfrage sind Photovoltaik und Speicher angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Speichergrößen ansehen", "springen": "#speicher"}],
+      "weiter": ["speicher", "eauto", "kosten"]
+    },
+    "komplett": {
+      "frage": "Strom, Auto und Heizung",
+      "stichworte": ["komplett", "alle vier", "strom auto und heizung"],
+      "ereignis": "interesse",
+      "wert": "Photovoltaik,Speicher,Wallbox,Wärmepumpe",
+      "antwort": "Dann passt „Komplett“: Strom, Auto und Heizung aus einer Planung.\nIn der Anfrage sind alle vier Bausteine angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Einen Tag mit der Anlage ansehen", "springen": "#tag"}],
+      "weiter": ["altbau", "foerderung", "kosten"]
+    },
+    "nur_wp": {
+      "frage": "Nur eine neue Heizung",
+      "stichworte": ["neue heizung", "heizung tauschen", "nur waermepumpe", "gasheizung", "oelheizung", "heizung ersetzen"],
+      "ereignis": "interesse",
+      "wert": "Wärmepumpe",
+      "antwort": "Dann geht es um die Wärmepumpe. Ob sie zu Ihrem Haus passt, rechnen wir vor dem Angebot aus, Raum für Raum.\nIn der Anfrage ist die Wärmepumpe angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Wärmepumpe ansehen", "springen": "#waermepumpe"}],
+      "weiter": ["altbau", "foerderung", "ablauf"]
+    },
+    "eauto": {
+      "frage": "Ich habe ein E-Auto",
+      "stichworte": ["e auto", "elektroauto", "auto laden", "wallbox", "laden", "ladestation", "typ 2"],
+      "ereignis": "interesse_plus",
+      "wert": "Wallbox",
+      "antwort": "Dann gehört die Wallbox dazu. Sie lädt mit bis zu 11 kW und bevorzugt mit dem Strom vom eigenen Dach. Der Stecker ist Typ 2, passend für fast alle E-Autos in Europa.\nIn der Anfrage ist die Wallbox jetzt zusätzlich angekreuzt.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}, {"text": "Wallbox ansehen", "springen": "#wallbox"}],
+      "weiter": ["ausstattung", "kosten"]
+    },
+    "kosten": {
+      "frage": "Was kostet das?",
+      "stichworte": ["kost", "preis", "teuer", "euro", "budget", "festpreis", "angebot"],
+      "antwort": "Feste Preise stehen nicht auf der Seite, weil jedes Dach und jedes Haus anders ist. Nach der Beratung bei Ihnen bekommen Sie ein Angebot mit Festpreis und allen Teilen. Dann entscheiden Sie.",
+      "aktionen": [{"text": "Beratung anfragen", "springen": "#anfrage", "fokus": "#f-name"}],
+      "weiter": ["lohnt", "foerderung", "ablauf"]
+    },
+    "lohnt": {
+      "frage": "Lohnt sich das für mich?",
+      "stichworte": ["lohnt", "rentabel", "rechnet sich", "sparen", "ersparnis", "amortis"],
+      "antwort": "Das hängt von Dachfläche, Ausrichtung und Ihrem Verbrauch ab. Eine erste Beispielrechnung macht der Rechner auf dieser Seite. Genau für Ihr Haus rechnen wir es in der Beratung durch, bevor Sie sich entscheiden.",
+      "aktionen": [{"text": "Rechner öffnen", "springen": "#rechner"}, {"text": "Beratung anfragen", "springen": "#anfrage", "fokus": "#f-name"}],
+      "weiter": ["ausstattung", "kosten"]
+    },
+    "groesse": {
+      "frage": "Wie groß wird die Anlage?",
+      "stichworte": ["wie gross", "kwp", "wie viele module", "anzahl module", "leistung", "watt"],
+      "antwort": "Typisch für ein Einfamilienhaus sind 6 bis 15 kWp. Ein Modul leistet um 430 Watt. Wie viele Module es bei Ihnen werden, rechnen wir mit Ihrem Verbrauch aus.",
+      "aktionen": [{"text": "Module ansehen", "springen": "#photovoltaik"}],
+      "weiter": ["dach", "speicher", "kosten"]
+    },
+    "dach": {
+      "frage": "Passt mein Dach?",
+      "stichworte": ["dach", "ziegel", "blech", "flachdach", "module", "glas glas", "schwarz"],
+      "antwort": "Die Module sind vollschwarz in Glas-Glas-Bauart und werden für Ziegel-, Blech- und Flachdach geplant. Ihr Dach sehen wir uns bei der Beratung vor Ort an.",
+      "aktionen": [{"text": "Module ansehen", "springen": "#photovoltaik"}],
+      "weiter": ["groesse", "lohnt"]
+    },
+    "speicher": {
+      "frage": "Brauche ich einen Speicher?",
+      "stichworte": ["speicher", "akku", "batterie", "kwh"],
+      "antwort": "Nicht unbedingt. Ein Speicher lohnt sich vor allem, wenn Sie abends viel Strom brauchen. Er besteht aus gleichen Modulen mit je 2,5 kWh und lässt sich später erweitern. Welche Größe passt, steht im Angebot.",
+      "aktionen": [{"text": "Speichergrößen ansehen", "springen": "#speicher"}],
+      "weiter": ["mit_speicher", "notstrom"]
+    },
+    "notstrom": {
+      "frage": "Gibt es Notstrom?",
+      "stichworte": ["notstrom", "stromausfall", "netz ausfall", "ersatzstrom", "blackout"],
+      "antwort": "Auf Wunsch ja. Fällt das Netz aus, versorgt der Speicher wichtige Stromkreise weiter.",
+      "weiter": ["speicher", "ausstattung"]
+    },
+    "altbau": {
+      "frage": "Geht eine Wärmepumpe im Altbau?",
+      "stichworte": ["altbau", "aelteres haus", "bestand", "heizkoerper", "vorlauf", "daemmung", "waermepumpe", "heizlast"],
+      "antwort": "Oft ja, auch mit Heizkörpern, wenn die Vorlauftemperatur passt. Das zeigt die Heizlastberechnung: Wir prüfen Heizkörper, Dämmung und Vorlauftemperatur vor dem Angebot.",
+      "aktionen": [{"text": "Wärmepumpe ansehen", "springen": "#waermepumpe"}],
+      "weiter": ["nur_wp", "foerderung"]
+    },
+    "foerderung": {
+      "frage": "Hilft SolarPro bei der Förderung?",
+      "stichworte": ["foerder", "zuschuss", "kfw", "bafa", "antrag"],
+      "antwort": "Ja. Beim Förderantrag gehen wir die Unterlagen mit Ihnen durch. Wie viel Förderung es für Ihr Haus gibt, klären wir dabei.",
+      "weiter": ["anmeldung", "kosten"]
+    },
+    "anmeldung": {
+      "frage": "Wer meldet die Anlage an?",
+      "stichworte": ["anmeld", "netzbetreiber", "marktstammdaten", "melden", "papierkram", "formular"],
+      "antwort": "Das machen wir. Wir melden die Anlage beim Netzbetreiber und im Marktstammdatenregister an. Die Anmeldung ist inklusive.",
+      "weiter": ["foerderung", "ablauf"]
+    },
+    "ablauf": {
+      "frage": "Wie läuft das ab?",
+      "stichworte": ["ablauf", "wie laeuft", "schritte", "vorgehen", "termin", "beratung vor ort"],
+      "antwort": "In vier Schritten: Beratung bei Ihnen, Angebot mit Festpreis, Montage und Übergabe. Bei der Übergabe zeigen wir Ihnen die App und bleiben Ihr Ansprechpartner.",
+      "aktionen": [{"text": "Ablauf ansehen", "springen": "#ablauf"}],
+      "weiter": ["dauer", "kosten", "mensch"]
+    },
+    "dauer": {
+      "frage": "Wie lange dauert die Montage?",
+      "stichworte": ["wie lange", "dauer", "montage", "wann fertig", "geruest", "zeitplan"],
+      "antwort": "Den Zeitplan finden Sie im Angebot. Er richtet sich danach, was wir einbauen und ob ein Gerüst nötig ist.",
+      "weiter": ["ablauf", "mensch"]
+    },
+    "service": {
+      "frage": "Und nach der Montage?",
+      "stichworte": ["service", "hotline", "app", "ansprechpartner", "nach der montage"],
+      "antwort": "Sie haben einen festen Ansprechpartner, der Ihre Anlage kennt. Bei Wartung, Fragen zur App oder einer Störung rufen Sie bei uns an, nicht bei einer Hotline.",
+      "weiter": ["stoerung", "wartung", "mensch"]
+    },
+    "stoerung": {
+      "frage": "Meine Anlage hat eine Störung",
+      "stichworte": ["stoerung", "fehler", "fehlermeldung", "kaputt", "defekt", "ausgefallen", "geht nicht", "funktioniert nicht", "kein strom", "wechselrichter", "laedt nicht", "heizt nicht"],
+      "ereignis": "weg",
+      "wert": "stoerung",
+      "antwort": "Ich habe die Seite auf „Störung oder Service“ umgestellt. Im Störungs-Assistenten sagen Sie uns kurz, was los ist. Wir melden uns bei Ihnen.\nBei Brandgeruch, Rauch oder Funken: Abstand halten und die Feuerwehr unter 112 rufen.",
+      "aktionen": [{"text": "Störung melden", "springen": "#stoerung", "fokus": "#stoerung-form input"}],
+      "weiter": ["wartung", "mensch"]
+    },
+    "wartung": {
+      "frage": "Wartung vereinbaren",
+      "stichworte": ["wartung", "inspektion", "pruefung", "durchsicht", "reinigung"],
+      "ereignis": "weg",
+      "wert": "stoerung",
+      "antwort": "Gern. Im Störungs-Assistenten wählen Sie „Wartung vereinbaren“ und nennen Ihren Wunschtermin. Wir melden uns zur Bestätigung.",
+      "aktionen": [{"text": "Wartung vereinbaren", "ereignis": "problem", "wert": "Wartung vereinbaren", "springen": "#stoerung"}],
+      "weiter": ["service", "mensch"]
+    },
+    "nachruesten": {
+      "frage": "Ich habe schon eine Anlage",
+      "stichworte": ["nachruesten", "nachruestung", "erweitern", "ergaenzen", "schon eine anlage", "habe schon", "bestehende anlage", "speicher nachruesten"],
+      "ereignis": "weg",
+      "wert": "nachruesten",
+      "antwort": "Dann zeigt Ihnen die Seite jetzt die Ansicht „Nachrüsten“. Wählen Sie dort, was dazukommen soll: Speicher, Wallbox oder Wärmepumpe. Ob Ihre Anlage dafür passt, klären wir bei der Beratung.",
+      "aktionen": [{"text": "Auswahl öffnen", "springen": "#nachruesten"}],
+      "weiter": ["speicher", "eauto", "nur_wp"]
+    },
+    "gebiet": {
+      "frage": "Kommen Sie auch zu mir?",
+      "stichworte": ["wo", "gebiet", "umgebung", "region", "kommen sie", "anfahrt", "ort"],
+      "antwort": "Die Beratung findet bei Ihnen zu Hause statt, in Musterstadt und Umgebung. Schreiben Sie Ihren Ort in die Anfrage, dann sagen wir Ihnen Bescheid.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-ort"}],
+      "weiter": ["ablauf", "mensch"]
+    },
+    "mensch": {
+      "frage": "Mit einem Menschen sprechen",
+      "stichworte": ["mensch", "mitarbeiter", "anrufen", "rueckruf", "telefon", "kontakt", "sprechen"],
+      "antwort": "Gern. Schicken Sie uns die Anfrage und tragen Sie Ihre Telefonnummer ein. Wir melden uns mit einem Terminvorschlag.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#f-name"}],
+      "weiter": ["ausstattung", "kosten"]
+    },
+    "daten": {
+      "frage": "Was passiert mit meinen Daten?",
+      "stichworte": ["daten", "datenschutz", "gespeichert", "speichern sie", "dsgvo"],
+      "antwort": "Dieser Assistent speichert nichts. Was Sie tippen, bleibt in Ihrem Browser. Ihre Angaben aus der Anfrage nutzen wir nur für diese Anfrage.",
+      "aktionen": [{"text": "Datenschutz lesen", "link": "datenschutz.html"}]
+    },
+    "ki": {
+      "frage": "Sind Sie eine KI?",
+      "stichworte": ["ki", "bot", "roboter", "chatgpt", "kuenstliche", "mensch oder"],
+      "antwort": "Nein. Ich bin ein automatischer Assistent mit festen Antworten aus dieser Seite, keine KI. Bei Fragen, die ich nicht beantworten kann, helfe ich Ihnen, sie an SolarPro zu schicken.",
+      "antwort_ki": "Ja, ich bin ein KI-Assistent. Was ich nicht sicher weiß, gebe ich an SolarPro weiter.",
+      "weiter": ["ausstattung", "mensch"]
+    },
+    "hallo": {
+      "frage": "Hallo",
+      "stichworte": ["hallo", "hi", "guten tag", "moin", "servus", "hey"],
+      "antwort": "Guten Tag. Womit kann ich helfen?"
+    },
+    "danke": {
+      "frage": "Danke",
+      "stichworte": ["danke", "vielen dank", "super", "prima", "toll"],
+      "antwort": "Gern. Wenn Sie noch etwas wissen möchten, fragen Sie einfach."
+    }
+  },
+  "unbekannt": {
+    "antwort": "Dazu steht nichts auf dieser Seite. Ich kann Ihre Frage in die Anfrage übernehmen, dann antwortet SolarPro Ihnen direkt.",
+    "aktionen": [{"text": "Frage in die Anfrage übernehmen", "frage": true, "springen": "#anfrage", "fokus": "#f-text"}],
+    "weiter": ["ausstattung", "kosten", "mensch"]
+  }
+}
+</script>
+<!-- NEU 11.12.2026: Baupläne der adaptiven Seite. Nur Bausteine, die oben im HTML stehen.
+     wege[].bausteine: Reihenfolge der Mitte · nav: Navigation · cta: Knopf in der Kopfzeile
+     signale.worte: Wörter in ?utm_campaign, utm_term, utm_content · verweilen: Punkte für Lesezeit (ab 6 Sekunden)
+     signale.klicks: Punkte für Klicks (CSS-Selektor) · ab "schwelle" Punkten schlägt die Seite den Weg einmal vor -->
+<script type="application/json" id="adaptiv-daten">
+{
+  "speicher": "solar-weg",
+  "tor": true,
+  "schwelle": 3,
+  "verweilen_sekunden": 6,
+  "wege": [
+    {
+      "id": "planen",
+      "titel": "Anlage planen",
+      "kurz": "Planen",
+      "bausteine": ["dach-check", "vorteile", "vergleich", "rechner", "photovoltaik", "speicher", "ablauf", "fragen", "anfrage"],
+      "nav": [
+        {"text": "Dach-Check", "ziel": "#dach-check"}, {"text": "Pakete", "ziel": "#vergleich"}, {"text": "Rechner", "ziel": "#rechner"},
+        {"text": "Module", "ziel": "#photovoltaik"}, {"text": "Speicher", "ziel": "#speicher"}, {"text": "Ablauf", "ziel": "#ablauf"}
+      ],
+      "cta": {"text": "Beratung anfragen", "ziel": "#anfrage"},
+      "vorschlag": "Sie planen eine Anlage? Die Seite kann sich auf Planung einstellen: Dach-Check, Pakete und Rechner zuerst.",
+      "signale": {
+        "worte": ["planen", "neubau", "photovoltaik", "pv anlage", "solaranlage", "angebot", "kaufen"],
+        "verweilen": {"vergleich": 2, "photovoltaik": 1, "speicher": 1},
+        "klicks": {"[data-interesse]": 2, ".wahl": 1}
+      }
+    },
+    {
+      "id": "stoerung",
+      "titel": "Störung oder Service",
+      "kurz": "Service",
+      "bausteine": ["stoerung", "service", "fragen"],
+      "nav": [
+        {"text": "Störung melden", "ziel": "#stoerung"}, {"text": "Service", "ziel": "#service"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Störung melden", "ziel": "#stoerung"},
+      "vorschlag": "Geht es um eine bestehende Anlage? Die Seite kann Ihnen direkt den Störungs-Assistenten und den Service zeigen.",
+      "signale": {
+        "worte": ["stoerung", "service", "wartung", "fehler", "kundendienst", "reparatur"],
+        "verweilen": {"service": 3}
+      }
+    },
+    {
+      "id": "informieren",
+      "titel": "Erst informieren",
+      "kurz": "Informieren",
+      "bausteine": ["highlights", "funktion", "vorteile", "tag", "rechner", "aussage", "service", "ablauf", "fragen", "anfrage"],
+      "nav": [
+        {"text": "Bestandteile", "ziel": "#highlights"}, {"text": "Ein Tag", "ziel": "#tag"}, {"text": "Rechner", "ziel": "#rechner"},
+        {"text": "Ablauf", "ziel": "#ablauf"}, {"text": "Fragen", "ziel": "#fragen"}
+      ],
+      "cta": {"text": "Frage stellen", "ziel": "#anfrage"},
+      "vorschlag": "Sie möchten sich erst einmal umsehen? Die Seite kann Ihnen zuerst zeigen, wie die Anlage arbeitet und was sie spart.",
+      "signale": {
+        "worte": ["ratgeber", "informieren", "lohnt", "kosten", "foerderung", "wie funktioniert"],
+        "verweilen": {"tag": 2, "fragen": 2, "highlights": 1},
+        "klicks": {"#fragen summary": 1}
+      }
+    },
+    {
+      "id": "nachruesten",
+      "titel": "Nachrüsten",
+      "kurz": "Nachrüsten",
+      "bausteine": ["nachruesten", "speicher", "wallbox", "waermepumpe", "ablauf", "fragen", "anfrage"],
+      "nav": [
+        {"text": "Auswahl", "ziel": "#nachruesten"}, {"text": "Speicher", "ziel": "#speicher"}, {"text": "Wallbox", "ziel": "#wallbox"},
+        {"text": "Wärmepumpe", "ziel": "#waermepumpe"}, {"text": "Ablauf", "ziel": "#ablauf"}
+      ],
+      "cta": {"text": "Nachrüsten anfragen", "ziel": "#anfrage"},
+      "vorschlag": "Haben Sie schon eine Solaranlage? Die Seite kann Ihnen nur zeigen, was sich nachrüsten lässt.",
+      "signale": {
+        "worte": ["nachruesten", "nachruestung", "speicher nachruesten", "wallbox", "erweitern"],
+        "verweilen": {"wallbox": 2, "waermepumpe": 1, "speicher": 1}
+      }
+    }
+  ]
+}
+</script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/bausteine.js" defer></script>
+<script src="assets/js/adaptiv.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
+</body>
+</html>

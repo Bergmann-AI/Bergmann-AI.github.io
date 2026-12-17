@@ -16,7 +16,7 @@ Reines HTML, CSS und JavaScript. Keine Bibliothek, kein Build-Schritt.
 | 4 | „Leben an Bord“ | Akkordeon, jedes Thema zeigt ein eigenes Bild |
 | 5 | „Ihre Welt“ | Punkt-Globus mit Flugrouten, Städte-Laufband, Bordkarte |
 | 6 | „Stimmen unserer Gäste“ | drei laufende Spalten mit Kundenstimmen (am Handy zum Wischen) |
-| 7 | „Machen Sie sie außergewöhnlich.“ | Abschluss mit Anfrage-Link |
+| 7 | „Machen Sie sie außergewöhnlich.“ | Abschluss mit Flugplaner: Bordkarte und Kabinenplan füllen sich beim Ausfüllen (neu, siehe unten) |
 
 Unten in der Mitte schwebt immer der Button „Flug planen“. Unten links sitzt ein kleiner Schalter, der alle Bewegungen anhält.
 
@@ -37,11 +37,62 @@ Unten in der Mitte schwebt immer der Button „Flug planen“. Unten links sitzt
    - `jet-1250/2000/3000/4000.webp`: der Jet in Draufsicht mit transparentem Hintergrund (4K = 3200 x 4000), dazu `jet-schatten.webp`.
    - `sitzplan.svg`: der passende Sitzplan. Er nutzt dieselben Koordinaten wie das Jet-Bild und muss deckungsgleich bleiben.
 5. **Kundenstimmen:** Abschnitt `#stimmen`. Dort stehen nur Platzhalter. Nur echte Stimmen mit Erlaubnis eintragen, Initialen oder echtes Foto in `voice__avatar`. Die Zeile „Beispielplätze …“ danach löschen.
-6. **Kontakt:** Der Link „Flug planen“ im Abschluss zeigt auf `anfrage@example.com`. Echte Adresse oder Formular-Seite eintragen.
+6. **Kontakt:** Im Flugplaner (`<form data-planer>` im Abschnitt `#anfrage`) `data-mail="anfrage@example.com"` durch die echte Adresse ersetzen. Sobald es einen Webhook gibt (z. B. n8n), seine Adresse in `data-endpoint` eintragen: Dann gehen die Angaben direkt dorthin, ohne E-Mail-Programm.
 7. **Impressum und Datenschutz:** Links in der Fußzeile auf die echten Seiten setzen.
 8. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live gehen soll.
 9. **Globus-Routen:** oben in `assets/js/globe.js` (Städte und Verbindungen).
 10. **Scroll-Längen und Zoom:** in `assets/css/style.css` bei `.sky__spacer` (Fenster-Zoom bis zum Hellbraun) und `.flight` (Jet und Sitzplan). Wie stark ins Fenster gezoomt wird, steht oben in `assets/js/main.js` als `ZOOM` (1 = bis die Scheibe den ganzen Bildschirm füllt, jetzt 0,7), die Strecke dafür als `ZOOM_LEN`.
+
+## Neu: Seite richtet sich nach dem Reiseanlass, Flugplaner (10.12.2026)
+
+Erster Schritt der neuen Ausrichtung „Next Generation Websites“ (`STRATEGIE.md` im Hauptordner). Alles läuft im Browser,
+ohne Server, ohne KI-Konto und ohne Cookies. Code: `assets/js/planer.js`, Gestaltung: Abschnitt 8 am Ende von `assets/css/style.css`.
+
+**Wofür reisen Sie?** (am Ende von „Das Erlebnis“): vier Knöpfe, Geschäftlich, Urlaub, Mit Familie oder Freunden, Ein besonderer Anlass.
+Die Wahl
+- öffnet unter „Leben an Bord“ das passende Thema (Geschäftlich: „Ganz nach Ihrem Zeitplan“, Urlaub: „Eine Welt ohne Eile“,
+  Familie: „Ein Raum nur für Sie“, Anlass: „Bis ins Detail durchdacht“),
+- ändert die Zeile über „Machen Sie sie außergewöhnlich.“ (z. B. „Wohin geht der nächste Termin?“),
+- bereitet den Flugplaner vor (Anlass, Zahl der Gäste, „Was ist Ihnen wichtig?“), solange der Besucher diese Felder noch nicht selbst geändert hat.
+Ein Satz unter den Knöpfen sagt dem Besucher, was sich geändert hat. Die Wahl gilt nur in diesem Browser-Tab (`sessionStorage`),
+nichts geht an einen Server. Auch per Link möglich, z. B. für Werbung oder Mails: `?anlass=geschaeft`, `urlaub`, `familie` oder `feier`.
+Texte und Zuordnung stehen oben in `planer.js` (`ANLASS`).
+
+**Flugplaner** (Abschnitt `#anfrage`): Anlass, Von/Nach (Vorschläge aus dem Städte-Laufband), Nur Hinflug oder Hin und zurück,
+Daten, Gäste (1 bis 12, wie im Datenblatt), was wichtig ist, Name, E-Mail, Telefon und Nachricht. Rechts (am Handy darunter)
+füllt sich eine Bordkarte live, und im Kabinenplan werden so viele Sessel besetzt, wie Gäste gewählt sind.
+- Senden ohne `data-endpoint`: Das E-Mail-Programm öffnet sich mit allen Angaben, gesendet wird erst dort. Der Satz unter dem Knopf sagt das.
+- Senden mit `data-endpoint`: Die Angaben gehen als JSON per POST an diese Adresse (Felder: anlass, von, nach, weg, abflug, rueckflug,
+  gaeste, wichtig, name, email, telefon, nachricht, quelle). Dann steht unter dem Knopf ein Hinweis mit Link zum Datenschutz.
+- Name und E-Mail sind Pflicht, Fehler stehen am Feld, nachdem man es verlassen hat.
+- Solange der Planer zu sehen ist, treten der schwebende Button „Flug planen“ und der Anruf-Knopf zurück.
+- Die Antwortmöglichkeiten unter „Was ist Ihnen wichtig?“ und die Texte der Anlässe sind Beispieltexte wie der Rest der Vorlage. Für Kunden anpassen.
+
+**Kabinenplan:** `_werkzeuge/kabine_svg.py` zeichnet den Sitzplan quer und setzt ihn zwischen `KABINE START` und `KABINE ENDE`
+in `index.html` ein (die zwölf Gästesessel tragen `data-seat="1"` bis `"12"`). Nach Änderungen an `sitzplan_svg.py` einfach neu ausführen.
+
+## Neu: Chat „Concierge“ (11.12.2026)
+
+Unten rechts sitzt in jeder Ansicht ein Chat-Knopf (vorher nur in der Handy-Ansicht). Er öffnet den Berater, einen kleinen
+Chat-Assistenten. Code: `assets/js/berater.js` und `assets/css/berater.css`. Beide Dateien sind in allen Vorlagen gleich, die Farben
+kommen aus den Variablen `--berater-*` im `:root` von `style.css`.
+
+- **Was er sagt, steht nur in `index.html`** im Block `<script type="application/json" id="berater-daten">`. Jedes Thema hat
+  `frage` (Knopf im Chat), `stichworte` (Wortanfänge, klein, Umlaute als ae, oe, ue, ss), `antwort` und optional `aktionen`
+  (Knöpfe: zu einem Abschnitt springen, ein Feld fokussieren, einen Link öffnen) und `weiter` (die nächsten Knöpfe).
+  Die Antworten nehmen nur Angaben, die auf der Seite stehen. Keine Preise, Zusagen oder Zeiten, die der Kunde nicht geliefert hat.
+- **Ohne KI (jetzt):** `"endpoint": ""`. Er findet die Antwort über Stichworte und sagt in der Begrüßung, dass er keine KI ist.
+  Nichts verlässt den Browser. Was er nicht weiß, beantwortet er nicht: Er bietet an, die Frage ins Nachrichtenfeld des Flugplaners
+  zu übernehmen (`frage_feld`), damit das Team antwortet.
+- **Er arbeitet mit der Seite:** Die Knöpfe Geschäftlich, Urlaub, Familie und Anlass im Chat stellen die Seite genauso ein wie
+  „Wofür reisen Sie?“ (Ereignis `berater:aktion`, in `planer.js` empfangen).
+- **Mit KI (später):** In `"endpoint"` die Adresse einer Zwischenstelle eintragen (n8n-Webhook oder Cloudflare Worker). Freie Fragen gehen
+  dann als JSON per POST dorthin: `frage`, `verlauf` (die letzten Nachrichten), `wissen` (alle Fragen und Antworten aus dem Block),
+  `seite`, `titel`. Die Zwischenstelle fragt die KI (Schlüssel nur dort, nie im Browser) und antwortet mit `{"antwort": "…"}`,
+  optional `"weitergeben": true` (dann zeigt der Chat den Knopf „Frage in die Anfrage übernehmen“). Die Begrüßung sagt dann, dass es
+  eine KI ist (Pflicht seit 2. August 2026), und unten steht ein Hinweis mit Link zum Datenschutz. In die Datenschutzerklärung
+  gehört dann der KI-Dienst. Ist die Zwischenstelle nicht erreichbar, antworten die festen Texte.
+- Öffnen per Link: `#berater` oder `?berater`. Escape schließt, der Fokus geht zurück zum Knopf.
 
 ## Handy-Ansicht für die Seite /websites/ (`?handy=1`)
 

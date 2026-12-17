@@ -1,0 +1,16 @@
+{
+ "name": "hero",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1536
+ ],
+ "width": 1536,
+ "height": 1024,
+ "color": "#796659",
+ "sizes": "100vw",
+ "source": "tmp7urd2pvl.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": null
+}

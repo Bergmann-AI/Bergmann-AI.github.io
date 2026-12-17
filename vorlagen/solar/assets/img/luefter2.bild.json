@@ -1,0 +1,15 @@
+{
+ "name": "luefter2",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  810
+ ],
+ "width": 810,
+ "height": 630,
+ "color": "#969386",
+ "sizes": "(min-width: 980px) 620px, 74vw",
+ "source": "tmpyzgunljq.png (ChatGPT-Bild, zugeschnitten mit _werkzeuge/fotos_vorbereiten.py)",
+ "profile": "Display P3"
+}

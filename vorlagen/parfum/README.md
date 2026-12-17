@@ -51,3 +51,31 @@ Oben schwebt die Navigation als Pille mit Warenkorb-Knopf. Am Handy klappt dort 
 - Ohne WebGL2 (oder mit `?no3d`) steht ein Standbild hinter der Seite (`assets/img/standbild-*.webp`). Die Seite bleibt vollständig nutzbar.
 - Wer im Betriebssystem „Bewegung reduzieren“ eingestellt hat, sieht die Szene ohne Eigenbewegung; sie ändert sich nur beim Scrollen.
 - Prüfen: `?fps` zeigt Bilder pro Sekunde und S, `?gov=0` schaltet den Regler aus, in der Konsole setzt `window.__szene.set(4.6)` die Szene auf eine Stelle, `window.__szene.free()` gibt sie wieder frei.
+
+## Neu: Duftfinder, Reservierung mit Live-Vorschau, Chat (11.12.2026)
+
+Das Konzept der Privatjet-Vorlage (siehe `STRATEGIE.md` im Hauptordner), übertragen auf diese Seite. Alles läuft im Browser,
+ohne Server, ohne KI-Konto und ohne Cookies. Code: `assets/js/reservieren.js`, `assets/js/berater.js`; Gestaltung: Abschnitt
+„NEU (11.12.2026)“ am Ende von `assets/css/style.css` und `assets/css/berater.css`.
+
+**Duftfinder „Was mögen Sie?“** (unter der Überschrift der Kollektion): sechs Knöpfe, Frisch und hell (Lumière), Blumig (Rose),
+Warm und süß (Ambre), Golden und würzig (Or), Rauchig (Fumée), Dunkel und ledrig (Noir). Die Zuordnung folgt nur den Noten auf den
+Karten. Die Wahl hebt den Flakon in der Kollektion hervor („Ihre Richtung“), nennt ihn mit seinen Noten und legt ihn in der Reservierung
+bereit. Gilt nur in diesem Tab (`sessionStorage`). Per Link: `?duft=or`, `noir`, `ambre`, `rose`, `fumee`, `lumiere`.
+
+**Reservierung** (neuer Abschnitt `#reservieren` nach „Bestellen“; der Knopf „Flakon reservieren“ dort führt hierher statt in eine leere
+Mail): Duft (sechs Flakons zur Wahl), Für mich oder Als Geschenk (auch `?fuer=geschenk`), Anzahl (1 bis 10), „Vorher beraten werden“,
+Name, E-Mail, Telefon, Nachricht. Rechts (am Handy oben) zeigt eine Vorschau den gewählten Flakon mit Noten, Menge, Preis, Grundpreis
+und Summe. Diese Angaben liest sie aus der Karte des Dufts in der Kollektion: **Preise, Noten und Bilder nur dort ändern**, in der
+Reservierung stehen nur die Namen der Auswahl. „In den Warenkorb“ legt den Duft auch in der Reservierung bereit.
+- Senden ohne `data-endpoint`: Das E-Mail-Programm öffnet sich mit allen Angaben, gesendet wird erst dort.
+- Senden mit `data-endpoint`: JSON per POST (Felder: duft, noten, anzahl, menge, preis, summe, fuer, beratung, name, email, telefon,
+  nachricht, quelle), danach ein Hinweis mit Link zum Datenschutz.
+- Vom Kunden noch zu klären: Versandkosten und Lieferzeit (Preisangabenverordnung: bei Preisen für Verbraucher nennen) und ob eine
+  Gravur mit Namen möglich ist. Bis dahin sagen Seite und Chat dazu nichts.
+
+**Chat „Duftberatung“** (Knopf „Frage stellen“ unten rechts): gleicher Baustein wie in der Privatjet-Vorlage, Antworten im Block
+`berater-daten` in `index.html`. Er führt durch den Duftfinder (die Wahl im Chat hebt den Flakon ebenso hervor), beantwortet Preis,
+Noten, Gravur, Versand, Atelier und Beratung mit den Angaben der Seite und sagt in der Begrüßung, dass er keine KI ist. Was nicht auf
+der Seite steht (z. B. Proben), beantwortet er nicht, sondern bietet an, die Frage in die Reservierung zu übernehmen. Mit KI später:
+wie in `vorlagen/luxus-scroll/README.md`, Abschnitt „Chat“, beschrieben (`"endpoint"` eintragen).
