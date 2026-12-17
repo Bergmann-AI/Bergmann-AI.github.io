@@ -41,10 +41,10 @@ Abschnitte der Startseite: Einstieg (PC: Foto vom Empfang, Handy: Video „Buch 
 - **Dezember-Zeiten:** gelten sie bis 31.12.? Wie sind 24., 25., 26. und 31.12. geregelt?
 - **Gentlemen Headspa:** Preis und Dauer fehlen. Sind Headspa und Laser bei Planity buchbar? Die Termin-Buttons dort führen zu Planity.
 - **Gutscheine:** stimmt „im Salon oder telefonisch“?
-- **Team:** Die Steckbrief-Bilder enthalten Text und Alter. Sind alle einverstanden, dass sie öffentlich stehen? Ohne Text wären Porträts schöner (es gibt erst vier: Kathi, Giota, Despina, Yildiz). „Gilntiz“ auf Planity ist als Yildiz angenommen, Rojin ist nicht auf der Seite.
+- **Team:** Die Steckbrief-Bilder enthalten Text und Alter. Sind alle einverstanden, dass sie öffentlich stehen? Ohne Text wären Porträts schöner (es gibt erst drei: Kathi, Giota, Despina; das von Yildiz steht beim Laser). „Gilntiz“ auf Planity ist als Yildiz angenommen, Rojin ist nicht auf der Seite.
 - **Fotos:** Alle Bilder sind Handy-Kopien (etwa 830 px breit). Auf großen Bildschirmen wirken sie etwas weich. Bitte Originale schicken (per Mail „Originalgröße“ oder Cloud-Link, nicht per WhatsApp).
 - **Logo als SVG:** gibt es eines? Bis dahin steht der Name als Schriftzug.
 
 ## Bilder und Videos
 
-Alle Fotos und Videos stammen vom Kunden (Chat vom 17.12.2026). Aus dem Gruppenfoto ist oben der Fernseher abgeschnitten (dort stand privater Text). Die Videos sind Ausschnitte aus Bildschirmaufnahmen, ohne Ton und ohne die schwarzen Ränder.
+Alle Fotos und Videos stammen vom Kunden (Chat vom 17.12.2026). Aus dem Gruppenfoto ist oben der Fernseher abgeschnitten (dort stand privater Text). Das Foto von Yildiz im Laser-Abschnitt ist aus einem Instagram-Screenshot des Salons ausgeschnitten. Die Videos sind Ausschnitte aus Bildschirmaufnahmen, ohne Ton und ohne die schwarzen Ränder.
