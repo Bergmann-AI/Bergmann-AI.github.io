@@ -1,0 +1,15 @@
+{
+ "name": "aufbau-hoch-ende",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  864
+ ],
+ "width": 864,
+ "height": 1080,
+ "color": "#835536",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "aufbau-hoch-ende.png",
+ "profile": null
+}

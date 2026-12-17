@@ -1,0 +1,15 @@
+{
+ "name": "karte-pizzen",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  960
+ ],
+ "width": 1024,
+ "height": 1024,
+ "color": "#a76a40",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "karte-pizzen.png",
+ "profile": null
+}

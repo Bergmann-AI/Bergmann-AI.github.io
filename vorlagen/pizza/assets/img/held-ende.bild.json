@@ -1,0 +1,17 @@
+{
+ "name": "held-ende",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920
+ ],
+ "width": 1920,
+ "height": 1080,
+ "color": "#6a4834",
+ "sizes": "100vw",
+ "source": "held-ende.png",
+ "profile": null
+}

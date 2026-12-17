@@ -403,6 +403,24 @@
           "vorlagen/makler/index.html"
         ],
         "createdAt": "2026-12-16T23:44:56.327Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "big shoulders display",
+        "createdAt": "2026-12-16T22:36:16.811Z",
+        "reason": "Vorlage vorlagen/burger hat eine eigene Welt wie parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bodoni moda",
+        "createdAt": "2026-12-17T16:16:41.979Z",
+        "reason": "Vorlage vorlagen/pizza hat eine eigene Welt wie burger/parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "schibsted grotesk",
+        "createdAt": "2026-12-17T16:16:41.994Z",
+        "reason": "Vorlage vorlagen/pizza hat eine eigene Welt wie burger/parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   },

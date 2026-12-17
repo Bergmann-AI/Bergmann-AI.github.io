@@ -3,7 +3,8 @@ name: Bergmann AI
 description: KI-Chatbots, Automatisierung und Websites für kleine Betriebe, als ruhiger Text auf der Nacht über der Erde gesetzt.
 colors:
   ivory: "#f3eee2"
-  champagne: "#d9c9a3"
+  bergmann-blue: "#3b92f7"
+  bergmann-blue-light: "#0faefc"
   warm-grey: "#bcb8ae"
   night: "#06070a"
   deep-night: "#02040b"
@@ -109,7 +110,7 @@ components:
     height: "44px"
     padding: "0 24px"
   action-link:
-    textColor: "{colors.champagne}"
+    textColor: "{colors.bergmann-blue}"
     typography: "{typography.label}"
     height: "44px"
     padding: "0"
@@ -135,7 +136,7 @@ components:
     rounded: "{rounded.button}"
     padding: "11px 15px"
   line-code:
-    textColor: "{colors.champagne}"
+    textColor: "{colors.bergmann-blue}"
     typography: "{typography.code}"
   sheet:
     backgroundColor: "{colors.sheet}"
@@ -150,25 +151,26 @@ components:
 
 **Creative North Star: "Schrift auf der Nacht"**
 
-The page is set like an evening edition printed onto the night sky: the turning earth stays behind everything, and the content stands on it as plain text, without a single box. Headings speak in a narrow, upright serif with an italic second half; the reading text is a quiet sans in warm grey. Light comes from ivory type and a few champagne marks, never from glow.
+The page is set like an evening edition printed onto the night sky: the turning earth stays behind everything, and the content stands on it as plain text, without a single box. Headings speak in a narrow, upright serif with an italic second half; the reading text is a quiet sans in warm grey. Light comes from ivory type and a few marks in the Bergmann AI blue, never from glow.
 
 The owner chose this world on 17.11.2026 from example pictures (look D, "nur Text, keine Umrandung") and retired the earlier light-blue glow and glass look. Density stays calm: each section holds one two-part heading and one group of content, kept together by space (40 to 56px gaps) instead of frames.
 
 **Key Characteristics:**
 - No cards, boards, panels, glass, halos or coloured borders around content; grouping is space and alignment.
 - Instrument Serif 400 for every heading, name and price; Work Sans for everything people read or press.
-- Ivory for type and the one filled button, champagne for links, line icons, diagram lines and highlights.
+- Ivory for type and the one filled button, the Bergmann AI blue as a gradient from left to right for links, line icons, marks and highlights.
 - A dark veil behind every section after the hero calms the earth so text keeps its contrast.
 
 ## Colors
 
-Ivory and champagne on near-black, with the photographic earth as the only other colour.
+Ivory and the Bergmann AI blue on near-black, with the photographic earth as the only other colour. Blue replaced champagne on the owner's wish of 12.12.2026 ("ein Blau wie das Bergmann-AI-Blau, aber immer mit einem cleanen Farbverlauf von links nach rechts").
 
 ### Primary
 - **Ivory** (#f3eee2): headings, emphasis, the one filled button per action group, the visitor's speech bubbles, the diagram's station rings, focus outline.
 
 ### Secondary
-- **Champagne** (#d9c9a3): the highlighted word in the hero (italic), every secondary action as a text link with an arrow, thin line icons, the route diagram's lines, list rings, price dots, line codes (C1, M2, B3), selection background.
+- **Less blue (owner, 12.12.2026, same day):** blue now marks only the hero word, every arrow, chosen states (choice row, template switch, view menu) and progress marks. Text links are ivory with a blue arrow; facts, "Paket", list rings and price dots are warm grey; line icons are ivory. The veil behind sections and the dark patch behind the hero are gone so the earth shows fully; text holds with a tight 2px shadow (wide blurred shadows showed as boxes). Where the list below says otherwise, this line wins.
+- **Bergmann Blue** (gradient #3b92f7 to #0faefc, left to right): the logo's blue (#077cf2 lifted a little so 13px type holds 6.4:1 on night) running into the logo's light blue. Always the gradient, never a flat fill: the highlighted word in the hero (italic), every secondary action as a text link (its arrow in the end blue), the facts and chosen row of the choice, the italic "Paket", thin line icons, list rings, price dots, line codes, the intro's progress line, the curtain's ticks and progress line, the chosen view in the view menu. Flat #3b92f7 only where a browser cannot draw a gradient: selection background, checkbox tick.
 
 ### Tertiary
 - **Intro Ice** (#8cccff): only the glass rim and slow light sweep of the intro word, set in assets/3d/film.js; the owner kept it blue on 17.11.2026. Never on the page itself.
@@ -180,14 +182,14 @@ Ivory and champagne on near-black, with the photographic earth as the only other
 - **Veil** (rgba(2, 4, 11, 0.72)): laid over the earth behind every section after the hero; the trust section fades into it from transparent over its first 220px.
 - **Sheet** (#121419): the only floating surfaces, the request dialog and the chatbot consent note.
 - **Ink Dark** (#0b0d12): text on ivory.
-- **Hairline / Hairline Strong** (ivory at 16% / 30%): the navigation's bottom rule, input borders, the thin outline of the laptop and phone pictures. Price rows and questions have no rules; air parts them.
+- **Hairline / Hairline Strong** (ivory at 16% / 30%): the navigation's bottom rule, input borders. Price rows and questions have no rules; air parts them.
 - **Tint** (white at 8%): the chatbot's speech bubbles and avatar.
 - **Error Rose** (#ffb8ab): only form error text.
 
 ### Named Rules
-**The No Light Blue Rule.** Hellblau (#8fe3ff) and the old line colours (#6ea8ff, #b9c9ff) are retired. Line codes keep their letters but not their colours. The one exception is the intro word, whose glass letters keep their ice-blue rim (Intro Ice).
+**The No Light Blue Rule.** Hellblau (#8fe3ff) and the old line colours (#6ea8ff, #b9c9ff) are retired. The Bergmann Blue gradient is not light blue: it starts at the logo's blue and stays as deep as small type allows. Line codes keep their letters but not their colours. The one exception is the intro word, whose glass letters keep their ice-blue rim (Intro Ice).
 
-**The One Fill Rule.** Ivory fill marks exactly one action per group; everything else is a champagne text link.
+**The One Fill Rule.** Ivory fill marks exactly one action per group; everything else is a blue gradient text link.
 
 ## Typography
 
@@ -198,7 +200,7 @@ Ivory and champagne on near-black, with the photographic earth as the only other
 **Character:** A tall, narrow editorial serif carries every name and heading; the plain sans keeps the reading text and the controls practical.
 
 ### Hierarchy
-- **Display** (400, clamp(40px, 3.81vw + 23.2px, 72px), 1.02): the hero heading only, centred, the first word italic in champagne. Capped at 72px so the long, owner-chosen headline does not crowd the buttons.
+- **Display** (400, clamp(40px, 3.81vw + 23.2px, 72px), 1.02): the hero heading only, centred, the first word italic in the blue gradient. Capped at 72px so the long, owner-chosen headline does not crowd the buttons.
 - **Headline** (400, clamp(38px, 2.476vw + 28.34px, 64px), 1.04): section headings, a statement in ivory and an italic continuation in warm grey.
 - **Title Large** (400, 34px, 1.1): trust promises, the three service names, the chosen trade, "Auf Wunsch erweiterbar".
 - **Title** (400, 26px, 1.15): the six problems, FAQ questions, offer names; the turn sentence of the problem section is italic at 27px.
@@ -233,33 +235,45 @@ Flat. Depth is the earth itself behind a dark veil; content never lifts off the 
 
 ## Shapes
 
-Nearly square: 2px corners on buttons, speech bubbles and inputs, 4px on the dialog, the consent note and the laptop screen, 14px only on the phone picture (8px on its screen and on the logo tile, 3px on the placeholder text bars inside the example websites). Circles for station rings, list rings, price dots, avatars and the status dot. Lines are 1px hairlines; diagram lines 1.2 to 1.4px in champagne at 40 to 55% opacity.
+Nearly square: 2px corners on buttons, speech bubbles and inputs, 4px on the dialog and the consent note, 3px on the template pictures in the sky stage. Circles for station rings, list rings, price dots, avatars and the status dot. Lines are 1px hairlines; diagram lines 1.2 to 1.4px in the blue gradient.
 
 ## Components
 
 ### Buttons
 - **Shape:** 2px corners, 44px tall.
 - **Primary:** ivory fill, ink-dark text, 0 24px padding, an arrow whose stem grows on hover.
-- **Secondary:** a champagne text link without fill or border, with a drawn arrow after links; underlined on hover, 32px from the primary.
+- **Secondary:** a blue gradient text link without fill or border, with a drawn arrow after links; underlined on hover, 32px from the primary.
 
 ### Choice Words (industries, website examples)
 - **Style:** plain Work Sans words in warm grey, 44px tap height.
-- **Selected:** ivory with a 1px champagne underline 8px below.
+- **Selected:** ivory with a 1px blue gradient line below.
 
 ### Items (problems, office automation, extras)
-A thin champagne line icon (28px, 1.3 stroke) beside a serif title and a short warm-grey text; no tile behind the icon.
+A thin line icon in the blue gradient (28px, 1.3 stroke) beside a serif title and a short warm-grey text; no tile behind the icon.
 
 ### Route Diagram (signature component)
-Inputs, the AI flow and results as words beside ivory station rings, joined by thin champagne curves into one station left and one right of the four numbered steps; the error alarm hangs below on a dashed line. Light points ride the lines; reduced motion removes them.
+Inputs, the AI flow and results as words beside ivory station rings, joined by thin blue curves into one station left and one right of the four numbered steps; the error alarm hangs below on a dashed line. Light points ride the lines; reduced motion removes them.
 
 ### Chat Preview
 A short conversation beside the chatbot card's words (desktop: words left, preview right): name and status, visitor bubbles in ivory on the right, the bot's in tint on the left. No window around it.
 
 ### Offer Rows
-Rows without rules, 32px apart: champagne ring, serif name (the package marked by an italic champagne "Paket"), warm-grey description, serif prices, a champagne text link on the text edge.
+Rows without rules, 32px apart: blue gradient ring (the Premium rows a golden crown), serif name (the package marked by an italic blue "Paket"), warm-grey description, serif prices, a blue text link on the text edge.
 
 ### Navigation
-Fixed 72px bar on night with an ivory hairline below, logo plus serif wordmark, Work Sans links, one ivory button; below 480px the button hides behind the menu toggle.
+Fixed 72px bar on night with an ivory hairline below, logo plus serif wordmark, Work Sans links, one ivory button; below 480px the button hides behind the menu toggle. With a chosen view, the links and the button follow the view, and the view chip sits beside the wordmark; below 640px the chip takes the button's place in the bar.
+
+### Choice of Concern (adaptive page, 12.12.2026)
+Right after the hero: "Was führt Sie zu mir?" as a serif heading with the italic second half, then six choice rows on ivory hairlines in three columns (two on a tablet, one on a phone). Each row: serif title with a blue arrow on the right, a warm-grey line of what the visitor gets, one fact in blue gradient mono (no prices here: prices stay in the second half of the page). The chosen row turns its hairline and title into the blue gradient. Below: "Ganze Seite ansehen" as a blue text button, and while the page is still closed, Impressum and Datenschutz in warm grey.
+
+After a choice a curtain in night opens from the tap: mono kicker "Ihre Seite wird gebaut", the concern as a big serif title, the plan of sections on hairlines with blue ticks, a one-pixel blue progress line. It lifts after about a second and a half (any tap or key skips it), and the parts in view fly into place. In the bar, next to the logo, a quiet hairline chip names the view ("Ansicht: Büro") and opens a menu to switch. At the end of a view, "Weitere Themen" lists the left-out sections as blue text buttons. With reduced motion there is no curtain and no flight: the page simply switches. Engine and its colours: `assets/adaptiv/` (copied from the Solar template), the page sets the `--adaptiv-*` tokens.
+
+### Sky Stage (websites, owner, 12.12.2026)
+Where the website preview starts, one full screen of sky takes over (the earth behind the page steps back while it shows). First the owner's own flight from space down to the clouds plays once by itself (a 4 s video; on phones a portrait version that starts from the owner's portrait earth). Then the three templates, each as a laptop and a phone picture, stand as one curved band above a sea of clouds, like the owner's reference reel: the middle stands flat, the sides come nearer and grow, the eye sits a little above the band. The pictures touch, with 3px corners, a fine warm rim (rgb(255 238 220 / .26)) and a soft drop shadow; the front clouds pass over their feet. The band drops in from above when the flight ends; at the end of the run it rises a little and the clouds go dark into the page.
+- Desktop with a mouse: the stage stays, the band follows the scroll (one template pair per stop), and dragging with the mouse scrolls too. Phones and tablets: swipe, the band snaps per picture. Arrows and the counter "01 / 03" bottom right, everywhere.
+- Words: heading top left in serif with the italic second half; bottom left a 13.5px meta line ("Vorlage · Getränkemarke"), the sentence about the template in serif, and "Ähnliche Website anfragen" as a text button. The band is fitted between heading and caption on every screen; on very low screens (phone landscape) heading and sentence stay for screen readers only.
+- Light: a soft full-width gradient darkens the top a little and the foot from just under the band down to 76% black, deep enough for 8:1 behind the caption. No box behind any text.
+- Video: only the pictures in view load and play; "Anhalten" stops them. With reduced motion there is no flight, the band stands, the arrows switch, the videos start on "Abspielen". Without JavaScript a row of stills scrolls sideways.
 
 ### Request Dialog and Consent Note
 Sheet surface, 4px corners, hairline border, serif heading, square inputs with ivory focus outline.
@@ -290,14 +304,14 @@ The owner's sales page for websites (decisions of 18, 20, 22, 23, 24, 25 and 27.
 - Hero heading (owner, 25.11.2026): "Websites, die Ihren Betrieb voranbringen", "Websites," in italic Bronze. From 900px its size follows the text column (min(--t-h1, column width / 7.2); the longer line "Betrieb voranbringen" measures 6.95 times the font size), so it always sits on two lines and the hero stays within one screen down to 1366 x 768 (about 87px at 1440, 82px at 1366, 61px at 1024). Below 900px it keeps --t-h1 (46px at 390, also two lines). A fifth word delay (.28s) joins the load sequence.
 - Hero and scene: content in the left six of twelve columns, the phone in the right six; every split starts its right column on grid line 7 (24px column gap).
 - One phone only (owner, 25.11.2026): it stands still where the hero shows it, from the first pixel to the end of the scene's content, and only the template in it moves; then it scrolls away with the scene. Beside it each step of the scene stays at the phone's height (sticky, 30svh under the navigation) until the next one takes its place, so there is always text beside the phone and no empty stretch.
-- After the scene there is no phone, and the text uses the full width (owner, 25.11.2026). The sections are as tall as their content (no minimum of one screen), so no screen is empty: "Im Preis enthalten" has its heading in columns 1 to 6 and its sentence in 7 to 12, top-aligned, and the seven items below in two halves (from 1024px; each item keeps 64px free on its right so the tag stays clear of the next one); the process shows its four steps side by side (from 1024px); the prices show four offers as 2 × 2 (owner, 25.11.2026; see "Prices" below); the questions run in two columns; the closing keeps its text in eight columns and sets the wordmark "Bergmann AI" across the whole content width (font size = container width / 4.66, measured from the typeface; indented .04em so the ink of the italic B starts on the left line).
+- After the scene there is no phone, and the text uses the full width (owner, 25.11.2026). The sections are as tall as their content (no minimum of one screen), so no screen is empty: "Im Preis enthalten" has its heading in columns 1 to 6 and its sentence in 7 to 12, top-aligned, and the seven items below in two halves (from 1024px; each item keeps 64px free on its right so the tag stays clear of the next one); the process shows its four steps side by side (from 1024px); the prices show six offers as three rows of two (owner, 06.12.2026; see "Prices" below); the questions run in two columns; the closing keeps its text in eight columns and sets the wordmark "Bergmann AI" across the whole content width (font size = container width / 4.66, measured from the typeface; indented .04em so the ink of the italic B starts on the left line).
 - Below 900px everything stacks and there is one small phone only (owner, 23.11.2026): it stands under the hero text, runs the template live, scrolls up with the hero and then stays docked 16px under the navigation through the scene while the template scrolls in it; the scene's heading, step titles, step texts and button fade out over 64px before they reach its lower edge. It leaves with the end of the scene while the button still stands fully below it. The scene opens with an area without text (owner, 25.11.2026; 720svh above its heading, only with JavaScript): as soon as the phone has docked, it grows as you scroll, over 45svh, to nearly the height of the screen (at most its 776px base size, between the page margins, centred under the navigation); the page stands still while the whole template runs in it from top to bottom; then it shrinks back over 45svh and the heading comes in from below. With reduced motion the phone stays small and docked while the template runs. Its height is 36svh (240 to 400px) on tablets and 34svh (220 to 320px) on phones, so a little more than half of the screen stays free for reading. On short screens (below 560px high, a phone held sideways) it does not dock and scrolls away with the hero. The scene's large phone stage is gone there and stays only as the screen-reader description.
 
 ### Prices (owner, 25.11.2026)
-- Four offers in the owner's order, highest price first: Website mit Chatbot, Website für lokale Betriebe, KI-Website mit Chatbot, KI-Website. Each row is one kind of website ("Website", "KI-Website", in italic Bronze at h3 size, with one honest sentence on what it is); beside it the two offers, first with, then without chatbot. From 1024px the row is 4 + 4 + 4 columns; from 768px name, sentence, prices and link of the two offers sit on shared rows (subgrid), so the prices line up even when a name wraps; below 768px everything stacks in the owner's order.
+- Six offers in the owner's order, highest price first (owner, 06.12.2026): Premium-Website mit Chatbot, Premium-Website, Website mit Chatbot, Website für lokale Betriebe, KI-Website mit Chatbot, KI-Website. The Premium row carries a golden crown before its name (Lucide crown, gold gradient #f3dc9a to #9c7230 with a dark edge #6f5226 so it holds on cream); on the home page the crown replaces the dot of both Premium rows. Each row is one kind of website ("Premium-Website", "Website", "KI-Website", in italic Bronze at h3 size, with one honest sentence on what it is); beside it the two offers, first with, then without chatbot. From 1024px the row is 4 + 4 + 4 columns; from 768px name, sentence, prices and link of the two offers sit on shared rows (subgrid), so the prices line up even when a name wraps; below 768px everything stacks in the owner's order.
 - Each offer: name (h3, "Paket" in italic Bronze), one line, the set-up price large, "Pflege pro Monat, freiwillig" with the monthly price, a text link to the request. No boxes, no badges beyond "Paket"; the rows are parted by air.
 - Below: the new-customer discount as its own block ("10 %" in italic Bronze in an h3, one sentence, the filled button "Website mit Rabatt anfragen", which opens the request dialog with the discount ticked), then the three conditions in three columns under the offer columns, the legal line and the link to all offers.
-- The request dialog lists the four offers and has a checkbox "Neukunden-Rabatt nutzen" (20px, accent Bronze Cream, the whole line is the target). The home page has the same four offers as rows in its price list, the same checkbox and a text link to the discount.
+- The request dialog lists the six offers and has a checkbox "Neukunden-Rabatt nutzen" (20px, accent Bronze Cream, the whole line is the target). The home page has the same six offers as rows in its price list, the same checkbox and a text link to the discount.
 
 ### The phone
 - The one rounded object: 9 : 19.4, 52px corners at its 360 x 776 base size, a 2.6px metal ring (145° gradient, highlights on two corners) around black glass, 43.2px corners on the screen, a camera island, side keys. Drawn in CSS, so it stays sharp at every size.
@@ -324,13 +338,14 @@ The owner's sales page for websites (decisions of 18, 20, 22, 23, 24, 25 and 27.
 ### Do:
 - **Do** let text stand on the veiled night ground and group it with 40 to 56px of space; part rows of prices and questions by air, not rules.
 - **Do** set every heading, name and price in Instrument Serif 400, the second half of a section heading in italic warm grey.
-- **Do** keep one ivory button per action group and make every other action a champagne text link with an arrow.
-- **Do** draw icons as thin champagne lines beside the text.
+- **Do** keep one ivory button per action group and make every other action a blue gradient text link with an arrow.
+- **Do** draw icons as thin blue gradient lines beside the text.
 - **Do** keep the veil behind every section after the hero.
 
 ### Don't:
 - **Don't** put cards, boards, panels, glass, glow, halos or coloured borders around content (the owner's choice of 17.11.2026).
-- **Don't** bring back light blue or the old line colours; line codes stay champagne mono letters. Only the intro's glass word stays blue.
+- **Don't** bring back light blue or the old line colours; line codes stay mono letters in the Bergmann Blue gradient. The intro's glass word keeps its own ice-blue rim.
+- **Do** run every blue from left to right as the one gradient; **Don't** set the blue flat where a gradient can be drawn, or bring back champagne on this page (it stays only in the template pictures and on the subpage `websites/`).
 - **Don't** use Bricolage Grotesque or a bold serif.
 - **Don't** round corners beyond 4px, except the phone picture and circles.
 - **Don't** set reading text in the serif or in Geist Mono.

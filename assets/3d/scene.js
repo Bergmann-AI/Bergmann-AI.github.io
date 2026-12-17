@@ -386,10 +386,13 @@ function start() {
     };
   })() : null;
 
-  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0;
+  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) last = performance.now(); });
   function frame(now) {
     if (!visible) return;
+    // the sky stage of the websites (assets/himmel) fills the whole screen: nothing of the globe shows, nothing is drawn
+    if (root.classList.contains('sky-cover') || root.classList.contains('lila-on')) { covered = true; return; }
+    if (covered) { covered = false; last = now; }
     const ms = now - last;
     const dt = Math.min(0.05, ms / 1000); last = now;
     if (meter) meter(now);

@@ -1,0 +1,187 @@
+/* =====================================================================
+   Adaptive Seite (NEU 11.12.2026, Kopie aus der Vorlage Solar, 12.12.2026): Anzeige „Ansicht“, Aufbau-Leiste, Vorschlag, „Weitere Themen“.
+   Gehört zu assets/js/adaptiv.js. Farben und Maße setzt die Vorlage über die --adaptiv-* Variablen
+   in ihrer style.css. Die Werte hier sind nur Rückfall (ohne Gewicht, damit die Vorlage gewinnt).
+   ===================================================================== */
+:where(:root) {
+  --adaptiv-bg: #1d1c1a;
+  --adaptiv-ink: #f5f5f3;
+  --adaptiv-ink-2: #b6b5af;
+  --adaptiv-line: #343432;
+  --adaptiv-accent: #ffd21f;
+  --adaptiv-accent-ink: #1d1c1a;
+  --adaptiv-focus: #ffd21f;
+  --adaptiv-chip-bg: #2a2a28;
+  --adaptiv-chip-ink: #f5f5f3;
+  --adaptiv-mehr-bg: #f5f5f3;
+  --adaptiv-mehr-ink: #1d1c1a;
+  --adaptiv-mehr-ink-2: #696862;
+  --adaptiv-mehr-line: #8d8c86;
+  --adaptiv-mehr-focus: #715c00;
+  --adaptiv-font: inherit;
+  --adaptiv-radius: 20px;
+  --adaptiv-top: 72px;
+  --adaptiv-z: 47;
+  --adaptiv-toast-rechts: 96px;
+  --adaptiv-bau-unten: 16px;
+  --adaptiv-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --adaptiv-vorhang-bg: #1d1c1a;
+  --adaptiv-vorhang-stein: #2a2a28;
+}
+
+/* Ausgeblendete Bausteine und Teile, die nur zu einem Weg gehören */
+main > [data-baustein][hidden], [data-nur-weg][hidden] { display: none !important; }
+html:not(.adaptiv-bereit) [data-nur-weg]:not([data-nur-weg~="standard"]) { display: none !important; }
+/* Kommt der Besucher mit einem Weg (Link oder Reload), bleibt die Mitte bis zum Umbau unsichtbar: kein Springen */
+html[data-weg-start]:not(.adaptiv-bereit) main > [data-baustein] { visibility: hidden; }
+html:not(.js) [data-braucht-js], html:not(.js) [data-weg-wahl] { display: none !important; }
+/* Sperre bis zur Wahl ("tor": true): unter Einstieg und Auswahl steht noch nichts, auch keine Fußzeile.
+   Solange stehen Impressum und Datenschutz an der Auswahl (data-adaptiv-nur-tor). */
+html.adaptiv-tor main > [data-baustein], html.adaptiv-tor .adaptiv-mehr, html.adaptiv-tor [data-adaptiv-nach-tor] { display: none !important; }
+html:not(.adaptiv-tor) [data-adaptiv-nur-tor] { display: none !important; }
+
+.adaptiv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* ---------------------------------------------------------------- Anzeige in der Kopfzeile */
+[data-adaptiv-anzeige] { position: relative; display: flex; align-items: center; min-width: 0; }
+.adaptiv-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; max-width: 100%; padding: 0 10px 0 14px;
+  border: 0; border-radius: 999px; background: var(--adaptiv-chip-bg); color: var(--adaptiv-chip-ink);
+  font: 400 14px/1 var(--adaptiv-font); white-space: nowrap; cursor: pointer;
+  transition: background-color 160ms var(--adaptiv-ease), transform 120ms var(--adaptiv-ease);
+}
+.adaptiv-chip strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (max-width: 420px) { .adaptiv-chip__vor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.adaptiv-chip__pfeil { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--adaptiv-ease); }
+.adaptiv-chip[aria-expanded="true"] .adaptiv-chip__pfeil { transform: rotate(180deg); }
+.adaptiv-chip:active { transform: scale(0.97); }
+.adaptiv-chip:focus-visible, .adaptiv-menue__punkt:focus-visible { outline: 2px solid var(--adaptiv-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .adaptiv-chip:hover { background: color-mix(in oklab, var(--adaptiv-chip-bg) 82%, var(--adaptiv-chip-ink)); } }
+.adaptiv-chip[hidden] { display: none; }
+
+.adaptiv-menue {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: calc(var(--adaptiv-z) + 4); min-width: 240px;
+  display: grid; gap: 2px; padding: 6px; border-radius: 16px; background: var(--adaptiv-bg); color: var(--adaptiv-ink);
+  box-shadow: 0 0 0 1px var(--adaptiv-line), 0 18px 44px -16px rgba(0, 0, 0, 0.6);
+  transform-origin: top left; animation: adaptiv-auf 180ms var(--adaptiv-ease);
+}
+.adaptiv-menue[hidden] { display: none; }
+.adaptiv-menue__punkt {
+  display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px;
+  background: transparent; color: inherit; font: 500 15px/1.2 var(--adaptiv-font); text-align: left; cursor: pointer;
+}
+.adaptiv-menue__punkt:hover { background: color-mix(in oklab, var(--adaptiv-bg) 88%, var(--adaptiv-ink)); }
+.adaptiv-menue__punkt[aria-pressed="true"] { background: var(--adaptiv-accent); color: var(--adaptiv-accent-ink); }
+.adaptiv-menue__punkt:last-child { margin-top: 4px; border-top: 1px solid var(--adaptiv-line); border-radius: 0 0 10px 10px; color: var(--adaptiv-ink-2); }
+@keyframes adaptiv-auf { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+@media (max-width: 640px) {
+  [data-adaptiv-anzeige] { position: static; }
+  .adaptiv-menue { position: fixed; top: var(--adaptiv-top); left: 12px; right: 12px; min-width: 0; }
+}
+
+/* ---------------------------------------------------------------- Sichtbarer Aufbau (unten, damit die Überschrift frei bleibt) */
+.adaptiv-bau {
+  position: fixed; bottom: var(--adaptiv-bau-unten); left: 50%; z-index: calc(var(--adaptiv-z) + 2);
+  width: min(560px, calc(100vw - 24px)); padding: 16px 18px 18px; border-radius: var(--adaptiv-radius);
+  background: var(--adaptiv-bg); color: var(--adaptiv-ink); box-shadow: 0 0 0 1px var(--adaptiv-line), 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 12px);
+  transition: opacity 260ms var(--adaptiv-ease), transform 260ms var(--adaptiv-ease), visibility 0s linear 260ms;
+  pointer-events: none;
+}
+.adaptiv-bau.an { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.adaptiv-bau__kopf { margin: 0 0 12px; font: 600 15px/1.3 var(--adaptiv-font); }
+.adaptiv-bau__reihe { display: flex; flex-wrap: wrap; gap: 6px; }
+.adaptiv-bau__teil {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px 0 8px; border-radius: 999px;
+  border: 1px solid var(--adaptiv-line); font: 500 13px/1 var(--adaptiv-font); color: var(--adaptiv-ink-2);
+  opacity: 0.35; transform: translateY(4px);
+}
+.adaptiv-bau__teil svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.adaptiv-bau.an .adaptiv-bau__teil {
+  opacity: 1; transform: none; color: var(--adaptiv-ink); border-color: transparent; background: color-mix(in oklab, var(--adaptiv-bg) 86%, var(--adaptiv-ink));
+  transition: opacity 240ms var(--adaptiv-ease), transform 240ms var(--adaptiv-ease), background-color 240ms var(--adaptiv-ease), color 240ms var(--adaptiv-ease);
+  transition-delay: calc(var(--i) * 90ms + 100ms);
+}
+.adaptiv-bau.an .adaptiv-bau__teil svg { opacity: 1; color: var(--adaptiv-accent); transition: opacity 200ms var(--adaptiv-ease); transition-delay: calc(var(--i) * 90ms + 180ms); }
+.adaptiv-bau.fertig .adaptiv-bau__kopf { color: var(--adaptiv-accent); }
+
+/* ---------------------------------------------------------------- Vorhang: die Seite baut sich vor den Augen auf
+   Öffnet sich als Kreis vom Klick aus, zeigt den Bauplan Stein für Stein und hebt sich dann nach oben weg. */
+.adaptiv-vorhang {
+  position: fixed; inset: 0; z-index: calc(var(--adaptiv-z) + 12);
+  display: grid; place-items: center; padding: 24px; overflow: hidden;
+  background: var(--adaptiv-vorhang-bg); color: var(--adaptiv-ink); cursor: pointer;
+  clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+}
+.adaptiv-vorhang[hidden] { display: none; }
+.adaptiv-vorhang--auf { clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%)); transition: clip-path 440ms cubic-bezier(0.65, 0, 0.35, 1); }
+.adaptiv-vorhang--hoch { transform: translateY(-100%); transition: clip-path 440ms cubic-bezier(0.65, 0, 0.35, 1), transform 560ms cubic-bezier(0.7, 0, 0.3, 1); }
+.adaptiv-vorhang__in { width: min(540px, 100%); }
+.adaptiv-vorhang__kopf { margin: 0; font: 600 13px/1.4 var(--adaptiv-font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--adaptiv-ink-2); transition: color 200ms var(--adaptiv-ease); }
+.adaptiv-vorhang--fertig .adaptiv-vorhang__kopf { color: var(--adaptiv-accent); }
+.adaptiv-vorhang__titel { margin: 8px 0 24px; font: 700 clamp(30px, 2.2vw + 20px, 46px)/1.05 var(--adaptiv-font); letter-spacing: -0.03em; }
+.adaptiv-vorhang__plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.adaptiv-vorhang__plan li {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 16px; border-radius: 12px;
+  background: var(--adaptiv-vorhang-stein); box-shadow: inset 0 0 0 1px var(--adaptiv-line); font: 500 15px/1.2 var(--adaptiv-font);
+  opacity: 0; transform: translateY(-36px) scale(0.96);
+}
+.adaptiv-vorhang__plan svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--adaptiv-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.4); }
+.adaptiv-vorhang__plan span { flex: none; }
+.adaptiv-vorhang__plan i { flex: 1; max-width: var(--w, 50%); height: 8px; margin-left: auto; border-radius: 4px; background: var(--adaptiv-line); }
+.adaptiv-vorhang__rest { color: var(--adaptiv-ink-2); }
+.adaptiv-vorhang--bauen .adaptiv-vorhang__plan li {
+  opacity: 1; transform: none;
+  transition: opacity 200ms ease-out, transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--i) * 70ms);
+}
+.adaptiv-vorhang--bauen .adaptiv-vorhang__plan svg {
+  opacity: 1; transform: none;
+  transition: opacity 160ms ease-out, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--i) * 70ms + 240ms);
+}
+.adaptiv-vorhang__balken { height: 4px; margin-top: 22px; border-radius: 2px; background: var(--adaptiv-line); overflow: hidden; }
+.adaptiv-vorhang__balken i { display: block; height: 100%; background: var(--adaptiv-accent); transform: scaleX(0); transform-origin: left; }
+.adaptiv-vorhang--bauen .adaptiv-vorhang__balken i { transform: scaleX(1); transition: transform calc(var(--n, 6) * 70ms + 380ms) cubic-bezier(0.4, 0, 0.2, 1); }
+.adaptiv-vorhang__tipp { margin: 16px 0 0; font: 400 13px/1.4 var(--adaptiv-font); color: var(--adaptiv-ink-2); }
+@media (max-height: 640px) { .adaptiv-vorhang__plan li { min-height: 36px; } .adaptiv-vorhang__titel { margin-bottom: 14px; } }
+
+/* ---------------------------------------------------------------- Hinweis und Vorschlag */
+.adaptiv-toast {
+  position: fixed; left: 16px; bottom: 16px; z-index: calc(var(--adaptiv-z) + 1);
+  width: min(440px, calc(100vw - 16px - var(--adaptiv-toast-rechts))); padding: 16px 16px 14px; border-radius: var(--adaptiv-radius);
+  background: var(--adaptiv-bg); color: var(--adaptiv-ink); box-shadow: 0 0 0 1px var(--adaptiv-line), 0 18px 44px -16px rgba(0, 0, 0, 0.6);
+  font: 400 15px/1.45 var(--adaptiv-font);
+  opacity: 0; transform: translateY(12px); transition: opacity 240ms var(--adaptiv-ease), transform 240ms var(--adaptiv-ease);
+}
+.adaptiv-toast.an { opacity: 1; transform: none; }
+.adaptiv-toast[hidden] { display: none; }
+.adaptiv-toast p { margin: 0; }
+.adaptiv-toast__knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.adaptiv-toast button {
+  min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--adaptiv-line); background: transparent;
+  color: var(--adaptiv-ink); font: 500 15px/1 var(--adaptiv-font); cursor: pointer; transition: transform 120ms var(--adaptiv-ease);
+}
+.adaptiv-toast button:active { transform: scale(0.97); }
+.adaptiv-toast .adaptiv-toast__ja { background: var(--adaptiv-accent); color: var(--adaptiv-accent-ink); border-color: transparent; }
+.adaptiv-toast button:focus-visible { outline: 2px solid var(--adaptiv-focus); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- Weitere Themen (Ende der Ansicht) */
+.adaptiv-mehr { background: var(--adaptiv-mehr-bg); color: var(--adaptiv-mehr-ink); padding: clamp(48px, 6vw, 80px) max(5vw, 20px); }
+.adaptiv-mehr[hidden] { display: none; }
+.adaptiv-mehr__in { max-width: 1180px; margin: 0 auto; }
+.adaptiv-mehr h2 { margin: 0; font: 600 clamp(24px, 1vw + 18px, 30px)/1.15 var(--adaptiv-font); letter-spacing: -0.015em; }
+.adaptiv-mehr p { margin: 8px 0 0; color: var(--adaptiv-mehr-ink-2); max-width: 60ch; }
+.adaptiv-mehr__reihe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.adaptiv-mehr__chip, .adaptiv-mehr__alles {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--adaptiv-mehr-line); background: transparent;
+  color: var(--adaptiv-mehr-ink); font: 500 16px/1 var(--adaptiv-font); cursor: pointer;
+  transition: background-color 160ms var(--adaptiv-ease), transform 120ms var(--adaptiv-ease);
+}
+.adaptiv-mehr__alles { background: var(--adaptiv-mehr-ink); color: var(--adaptiv-mehr-bg); border-color: var(--adaptiv-mehr-ink); }
+.adaptiv-mehr__chip:active, .adaptiv-mehr__alles:active { transform: scale(0.97); }
+.adaptiv-mehr__chip:focus-visible, .adaptiv-mehr__alles:focus-visible { outline: 2px solid var(--adaptiv-mehr-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .adaptiv-mehr__chip:hover { background: color-mix(in oklab, var(--adaptiv-mehr-bg) 90%, var(--adaptiv-mehr-ink)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .adaptiv-bau, .adaptiv-toast, .adaptiv-menue { transition: none; animation: none; }
+  .adaptiv-vorhang { display: none !important; }
+}
