@@ -258,7 +258,6 @@ p { margin: 0; text-wrap: pretty; }
   .held__status { color: var(--on-media); }
   .held .btn--haupt { background: var(--marke); color: var(--scrim); border-color: var(--marke); }
   .held .btn--neben { display: none; }
-  .held .film-knopf--held { position: absolute; right: var(--gut); top: calc(var(--kopf-h) + 8px); z-index: 2; }
 }
 @media (min-width: 820px) {
   .held {
@@ -276,7 +275,6 @@ p { margin: 0; text-wrap: pretty; }
   .held h1 { text-box: trim-start cap alphabetic; }
   .held__text { gap: 28px; }
   .held .lead { max-width: 38ch; }
-  .held .film-knopf--held { display: none; }
 }
 
 /* ---------- Video-Knopf (Pause/Abspielen) ---------- */

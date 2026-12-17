@@ -172,17 +172,21 @@
     });
   }
 
-  /* Einstieg: das Video nur am Handy laden (Wunsch: Handy Video, PC Foto) */
+  /* Einstieg: das Video nur am Handy laden (Wunsch: Handy Video, PC Foto).
+     Es läuft dauerhaft ohne Knopf (Wunsch des Nutzers); wer am Handy Bewegung
+     reduziert hat, sieht das Standbild. */
   var heldVideo = document.querySelector('.held__film video');
-  var heldKnopf = document.querySelector('[data-film-knopf="held"]');
   if (heldVideo) {
-    filmVerbinden(heldVideo, heldKnopf);
+    heldVideo.addEventListener('playing', function () { heldVideo.classList.add('laeuft'); });
     var heldStart = function () {
-      if (handy.matches && !wenigBewegung && heldVideo.dataset.angehalten !== '1') abspielen(heldVideo, heldKnopf);
+      if (handy.matches && !wenigBewegung) abspielen(heldVideo, null);
       else if (!handy.matches) heldVideo.pause();
     };
     heldStart();
     if (handy.addEventListener) handy.addEventListener('change', heldStart);
+    /* Stromsparmodus blockt Autoplay: beim ersten Tippen starten; nach Tab-Wechsel weiter */
+    document.addEventListener('touchstart', function () { if (heldVideo.paused) heldStart(); }, { once: true, passive: true });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && heldVideo.paused) heldStart(); });
   }
 
   /* Videos in den Abschnitten: laufen, solange sie zu sehen sind */
