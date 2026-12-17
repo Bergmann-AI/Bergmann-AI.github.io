@@ -1,0 +1,16 @@
+{
+ "name": "look-asch-lang",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  826
+ ],
+ "width": 826,
+ "height": 1102,
+ "color": "#928b8c",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-asch-lang.jpg",
+ "profile": "Display P3"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "poster-balayage",
+ "slot": "halb",
+ "widths": [
+  400,
+  612
+ ],
+ "width": 612,
+ "height": 765,
+ "color": "#68635e",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "bal2-1.0.png",
+ "profile": null
+}

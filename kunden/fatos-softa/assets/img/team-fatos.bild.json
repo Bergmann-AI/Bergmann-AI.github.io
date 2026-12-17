@@ -1,0 +1,15 @@
+{
+ "name": "team-fatos",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  828
+ ],
+ "width": 828,
+ "height": 828,
+ "color": "#8f8479",
+ "sizes": "(min-width: 1280px) 590px, (min-width: 820px) 46vw, 100vw",
+ "source": "team-fatos.jpg",
+ "profile": "Display P3"
+}

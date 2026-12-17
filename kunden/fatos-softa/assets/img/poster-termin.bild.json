@@ -1,0 +1,14 @@
+{
+ "name": "poster-termin",
+ "slot": "halb",
+ "widths": [
+  400,
+  640
+ ],
+ "width": 720,
+ "height": 1440,
+ "color": "#796b61",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "termin.png",
+ "profile": null
+}

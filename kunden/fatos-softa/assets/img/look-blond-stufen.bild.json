@@ -1,0 +1,15 @@
+{
+ "name": "look-blond-stufen",
+ "slot": "halb",
+ "widths": [
+  400,
+  640,
+  812
+ ],
+ "width": 812,
+ "height": 1015,
+ "color": "#b2a393",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "look-blond-stufen.jpg",
+ "profile": "Display P3"
+}
