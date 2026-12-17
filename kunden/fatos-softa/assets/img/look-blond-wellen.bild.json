@@ -1,0 +1,16 @@
+{
+ "name": "look-blond-wellen",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  824
+ ],
+ "width": 824,
+ "height": 1099,
+ "color": "#9e9083",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-blond-wellen.jpg",
+ "profile": "Display P3"
+}
