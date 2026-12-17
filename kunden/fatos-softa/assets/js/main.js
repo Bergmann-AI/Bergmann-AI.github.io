@@ -142,7 +142,7 @@
   function knopfSetzen(knopf, laeuft) {
     if (!knopf) return;
     knopf.setAttribute('data-zustand', laeuft ? 'laeuft' : 'steht');
-    knopf.setAttribute('aria-label', laeuft ? 'Video anhalten' : 'Video abspielen');
+    knopf.setAttribute('aria-label', laeuft ? 'Video: Pause' : 'Video abspielen');
   }
   function laden(video) {
     if (!video.getAttribute('src')) { video.src = video.getAttribute('data-src'); }
