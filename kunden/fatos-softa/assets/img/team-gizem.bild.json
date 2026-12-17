@@ -1,0 +1,16 @@
+{
+ "name": "team-gizem",
+ "slot": "portrait",
+ "widths": [
+  300,
+  450,
+  600,
+  800
+ ],
+ "width": 800,
+ "height": 800,
+ "color": "#867f79",
+ "sizes": "(min-width: 1280px) 290px, (min-width: 820px) 22vw, 50vw",
+ "source": "team-gizem.jpg",
+ "profile": "Display P3"
+}

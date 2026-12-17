@@ -1,0 +1,16 @@
+{
+ "name": "look-braun-wellen",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  813
+ ],
+ "width": 813,
+ "height": 1084,
+ "color": "#938a86",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-braun-wellen.jpg",
+ "profile": "Display P3"
+}

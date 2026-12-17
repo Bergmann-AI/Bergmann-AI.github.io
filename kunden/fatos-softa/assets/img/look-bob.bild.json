@@ -1,0 +1,14 @@
+{
+ "name": "look-bob",
+ "slot": "karte",
+ "widths": [
+  320,
+  480
+ ],
+ "width": 623,
+ "height": 831,
+ "color": "#9a9489",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-bob.jpg",
+ "profile": "Display P3"
+}

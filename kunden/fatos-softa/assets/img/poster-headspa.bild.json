@@ -1,0 +1,14 @@
+{
+ "name": "poster-headspa",
+ "slot": "portrait",
+ "widths": [
+  300,
+  450
+ ],
+ "width": 540,
+ "height": 1064,
+ "color": "#5f4f48",
+ "sizes": "(min-width: 820px) 380px, 80vw",
+ "source": "headspa.png",
+ "profile": null
+}

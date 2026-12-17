@@ -1,0 +1,16 @@
+{
+ "name": "look-asch-blond",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  810
+ ],
+ "width": 810,
+ "height": 1080,
+ "color": "#8c8889",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-asch-blond.jpg",
+ "profile": "Display P3"
+}

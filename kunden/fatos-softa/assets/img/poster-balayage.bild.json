@@ -1,0 +1,14 @@
+{
+ "name": "poster-balayage",
+ "slot": "portrait",
+ "widths": [
+  300,
+  450
+ ],
+ "width": 540,
+ "height": 918,
+ "color": "#7f7974",
+ "sizes": "(min-width: 820px) 380px, 80vw",
+ "source": "balayage.png",
+ "profile": null
+}

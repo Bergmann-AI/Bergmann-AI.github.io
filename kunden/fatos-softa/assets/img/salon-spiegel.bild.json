@@ -1,0 +1,14 @@
+{
+ "name": "salon-spiegel",
+ "slot": "halb",
+ "widths": [
+  400,
+  640
+ ],
+ "width": 778,
+ "height": 1037,
+ "color": "#92877b",
+ "sizes": "(min-width: 1280px) 600px, (min-width: 820px) 50vw, calc(100vw - 32px)",
+ "source": "salon-spiegel.jpg",
+ "profile": "Display P3"
+}

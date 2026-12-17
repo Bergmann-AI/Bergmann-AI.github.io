@@ -1,0 +1,15 @@
+{
+ "name": "look-babylights",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640
+ ],
+ "width": 720,
+ "height": 960,
+ "color": "#857970",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-babylights.png",
+ "profile": null
+}

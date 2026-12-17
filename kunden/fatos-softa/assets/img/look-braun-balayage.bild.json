@@ -1,0 +1,16 @@
+{
+ "name": "look-braun-balayage",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  828
+ ],
+ "width": 828,
+ "height": 1104,
+ "color": "#8a8785",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "look-braun-balayage.jpg",
+ "profile": "Display P3"
+}
