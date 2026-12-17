@@ -60,7 +60,7 @@
 /* Dunkle Abschnitte (Headspa, Laser-Preise, Fußzeile): eigene Leiter, nicht umgedreht */
 .dunkel {
   --bg: #141311;
-  --surface: #1d1b18;
+  --surface: #1e1c19;
   --line: #37342f;
   --ink: #eeece8;
   --muted: #bdb8b0;
@@ -250,12 +250,9 @@ p { margin: 0; text-wrap: pretty; }
   .held__film video.laeuft { opacity: 1; }
   .held__film::after {
     content: ""; position: absolute; inset: 0 0 auto; height: 74%; pointer-events: none;
-    background: linear-gradient(to bottom, rgb(21 17 12 / 0.82) 0%, rgb(21 17 12 / 0.68) 55%, rgb(21 17 12 / 0) 100%);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--scrim) 82%, transparent) 0%, color-mix(in srgb, var(--scrim) 68%, transparent) 55%, transparent 100%);
   }
-  .held__text {
-    position: relative; z-index: 1; padding-top: calc(var(--kopf-h) + 20px); gap: 16px;
-    width: min(var(--max), 100% - 2 * var(--gut)); margin-inline: auto;
-  }
+  .held__text { position: relative; z-index: 1; padding-top: calc(var(--kopf-h) + 20px); gap: 16px; }
   .held h1 { color: var(--on-media); font-size: clamp(2.3rem, 1.6rem + 3.4vw, 3.2rem); }
   .held .lead { color: var(--on-media); opacity: 0.92; font-size: 1rem; max-width: 34ch; }
   .held__status { color: var(--on-media); }
@@ -264,13 +261,19 @@ p { margin: 0; text-wrap: pretty; }
   .held .film-knopf--held { position: absolute; right: var(--gut); top: calc(var(--kopf-h) + 8px); z-index: 2; }
 }
 @media (min-width: 820px) {
-  .held { padding-top: calc(var(--kopf-h) + clamp(24px, 3vw, 48px)); padding-bottom: clamp(40px, 5vw, 72px); }
+  .held {
+    --held-oben: calc(var(--kopf-h) + clamp(24px, 3vw, 48px)); --held-unten: clamp(40px, 5vw, 72px);
+    padding-top: var(--held-oben); padding-bottom: var(--held-unten);
+  }
   .held__in {
     display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(40px, 5vw, 88px);
-    align-items: center; min-height: calc(100svh - var(--kopf-h) - clamp(64px, 8vw, 120px));
+    align-items: center; min-height: calc(100svh - var(--held-oben) - var(--held-unten));
   }
   .held__film { display: none; }
-  .held__bild { height: calc(100svh - var(--kopf-h) - clamp(64px, 8vw, 120px)); min-height: 520px; max-height: 860px; }
+  .held__bild { height: calc(100svh - var(--held-oben) - var(--held-unten)); min-height: 520px; max-height: 860px; }
+  .held__bild picture { height: 100%; }
+  /* Oberkante der Großbuchstaben bündig mit der Bildkante */
+  .held h1 { text-box: trim-start cap alphabetic; }
   .held__text { gap: 28px; }
   .held .lead { max-width: 38ch; }
   .held .film-knopf--held { display: none; }
@@ -279,11 +282,11 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Video-Knopf (Pause/Abspielen) ---------- */
 .film-knopf {
   width: 48px; height: 48px; border-radius: 50%; display: inline-grid; place-items: center;
-  border: 1px solid rgb(251 247 241 / 0.55); background: rgb(21 17 12 / 0.45); color: var(--on-media); cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--on-media) 55%, transparent); background: color-mix(in srgb, var(--scrim) 45%, transparent); color: var(--on-media); cursor: pointer;
   touch-action: manipulation; transition: transform 260ms var(--ease-feder), background-color 180ms ease-out;
 }
 .film-knopf:active { transform: scale(0.94); transition-duration: 100ms; }
-@media (hover: hover) { .film-knopf:hover { background: rgb(21 17 12 / 0.7); } }
+@media (hover: hover) { .film-knopf:hover { background: color-mix(in srgb, var(--scrim) 70%, transparent); } }
 .film-knopf svg { width: 20px; height: 20px; }
 .film-knopf .ic-play { display: none; }
 .film-knopf[data-zustand="steht"] .ic-pause { display: none; }
@@ -500,7 +503,7 @@ p { margin: 0; text-wrap: pretty; }
   .leiste {
     position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px;
     padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom));
-    background: color-mix(in oklab, var(--bg) 96%, transparent); box-shadow: 0 -1px 0 var(--line), 0 -8px 24px rgb(33 26 19 / 0.08);
+    background: color-mix(in oklab, var(--bg) 96%, transparent); box-shadow: 0 -1px 0 var(--line), 0 -8px 24px color-mix(in srgb, var(--ink) 8%, transparent);
     transform: translateY(110%); transition: transform 420ms var(--ease-out);
   }
   .leiste.ist-da { transform: none; }
@@ -536,7 +539,7 @@ html:not(.js) .preise [role="tabpanel"][hidden] { display: grid; margin-top: 48p
 
 @media (min-width: 820px) {
   .held__in, .team__kopf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
-  .held { padding-bottom: clamp(56px, 6vw, 96px); }
+  .held { --held-unten: clamp(56px, 6vw, 96px); }
 }
 /* ---------- Ein Spaltenraster für alle Splits ----------
    Text links, Bild rechts; die rechte Spalte beginnt überall auf derselben Linie (Mitte + 12px). */
