@@ -1,0 +1,14 @@
+{
+ "name": "fussabdruecke-platzhalter",
+ "slot": "karte",
+ "widths": [
+  320,
+  480
+ ],
+ "width": 500,
+ "height": 395,
+ "color": "#d2d5ce",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "fuesse_gs.jpg",
+ "profile": null
+}

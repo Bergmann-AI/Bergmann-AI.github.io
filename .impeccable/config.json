@@ -457,6 +457,78 @@
         "value": "montserrat",
         "createdAt": "2026-12-17T21:03:31.482Z",
         "reason": "Kundenseite kunden/fatos-softa: Montserrat wie der Wandschriftzug im Salon (Kundenmaterial)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "atkinson hyperlegible next",
+        "files": [
+          "kunden/heike-bieder/assets/css/style.css"
+        ],
+        "createdAt": "2026-12-17T23:12:50.847Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Welt; DESIGN.md beschreibt nur die Agentur-Seite (Claude, Brief des Nutzers: große, gut lesbare Schrift für Senioren)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata",
+        "files": [
+          "kunden/heike-bieder/assets/css/style.css"
+        ],
+        "createdAt": "2026-12-17T23:12:50.868Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Welt; DESIGN.md beschreibt nur die Agentur-Seite (Claude, Brief des Nutzers: große, gut lesbare Schrift für Senioren)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "atkinson hyperlegible next",
+        "files": [
+          "kunden/heike-bieder/index.html"
+        ],
+        "createdAt": "2026-12-17T23:13:49.644Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata",
+        "files": [
+          "kunden/heike-bieder/index.html"
+        ],
+        "createdAt": "2026-12-17T23:13:49.661Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "atkinson hyperlegible next",
+        "files": [
+          "kunden/heike-bieder/impressum.html"
+        ],
+        "createdAt": "2026-12-17T23:13:49.679Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata",
+        "files": [
+          "kunden/heike-bieder/impressum.html"
+        ],
+        "createdAt": "2026-12-17T23:13:49.697Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "atkinson hyperlegible next",
+        "files": [
+          "kunden/heike-bieder/datenschutz.html"
+        ],
+        "createdAt": "2026-12-17T23:13:49.714Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "literata",
+        "files": [
+          "kunden/heike-bieder/datenschutz.html"
+        ],
+        "createdAt": "2026-12-17T23:13:49.730Z",
+        "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
       }
     ]
   },
