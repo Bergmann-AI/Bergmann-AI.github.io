@@ -529,6 +529,15 @@
         ],
         "createdAt": "2026-12-17T23:13:49.730Z",
         "reason": "Kundenseite Heike Bieder hat eigene Schriftwelt; DESIGN.md gilt nur für die Agentur-Seite"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "kunden/heike-bieder/index.html"
+        ],
+        "createdAt": "2026-12-18T01:04:10.154Z",
+        "reason": "Agent: Datei-Scan meldet 1.26x ohne echte Schriftgroessen; Browser-Scan bei 1440 und 390 ohne Fund (h3 und Buttons auf 1.3 angehoben)"
       }
     ]
   },
