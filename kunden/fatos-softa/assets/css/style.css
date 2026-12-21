@@ -389,7 +389,6 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Team ---------- */
 .team__kopf { display: grid; gap: clamp(32px, 4vw, 72px); margin-bottom: clamp(48px, 5vw, 72px); align-items: center; }
 .team__kopf .lead { max-width: 44ch; }
-.team__gruppe img { width: 100%; aspect-ratio: 828 / 654; object-fit: cover; border-radius: var(--r); }
 .team__raster img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 600ms var(--ease-out); }
 @media (hover: hover) { .team__raster figure:hover img { transform: scale(1.02); } }
 @media (max-width: 819px) {
@@ -405,7 +404,6 @@ p { margin: 0; text-wrap: pretty; }
   .team__wisch svg { width: 18px; height: 18px; }
 }
 @media (min-width: 820px) {
-  .team__kopf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .team__raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .team__raster .team__chefin { grid-column: span 2; grid-row: span 2; }
   .team__wisch { display: none; }
@@ -536,16 +534,16 @@ html:not(.js) .reiter button[aria-selected="true"] { background: var(--accent); 
 html:not(.js) .preise [role="tabpanel"][hidden] { display: grid; margin-top: 48px; }
 
 @media (min-width: 820px) {
-  .held__in, .team__kopf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .held__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
   .held { --held-unten: clamp(56px, 6vw, 96px); }
 }
 /* ---------- Ein Spaltenraster für alle Splits ----------
    Text links, Bild rechts; die rechte Spalte beginnt überall auf derselben Linie (Mitte + 12px). */
 @media (min-width: 960px) {
-  .held__in, .besuch__in, .leistungen__in, .headspa__in, .team__kopf, .laser__kopf, .gutschein__in, .ende__in {
+  .held__in, .besuch__in, .leistungen__in, .headspa__in, .laser__kopf, .gutschein__in, .ende__in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start;
   }
   .leistungen__in > .leistungen__bild, .headspa__in > .headspa__film { order: 2; }
-  .held__text, .besuch__in > :first-child, .leistungen__text, .headspa__text, .team__kopf > :first-child,
+  .held__text, .besuch__in > :first-child, .leistungen__text, .headspa__text,
   .laser__text, .gutschein__text, .ende__text { padding-right: clamp(24px, 4vw, 72px); }
 }

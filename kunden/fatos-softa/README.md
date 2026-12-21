@@ -47,4 +47,4 @@ Abschnitte der Startseite: Einstieg (PC: Foto vom Empfang, Handy: Video „Buch 
 
 ## Bilder und Videos
 
-Alle Fotos und Videos stammen vom Kunden (Chat vom 17.12.2026). Aus dem Gruppenfoto ist oben der Fernseher abgeschnitten (dort stand privater Text). Das Foto von Yildiz im Laser-Abschnitt ist aus einem Instagram-Screenshot des Salons ausgeschnitten. Die Videos sind Ausschnitte aus Bildschirmaufnahmen, ohne Ton und ohne die schwarzen Ränder.
+Alle Fotos und Videos stammen vom Kunden (Chat vom 17.12.2026). Das Gruppenfoto ist auf Wunsch des Nutzers raus (21.12.2026). Das Foto von Yildiz im Laser-Abschnitt ist aus einem Instagram-Screenshot des Salons ausgeschnitten. Die Videos sind Ausschnitte aus Bildschirmaufnahmen, ohne Ton und ohne die schwarzen Ränder.
