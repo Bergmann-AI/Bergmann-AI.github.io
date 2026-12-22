@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ausgesuchte Automobile in Halle (Westf.) – Solitär</title>
+  <meta name="description" content="Sechs ausgesuchte Automobile in Halle (Westf.), mit Preis und Kilometerstand. Besichtigung und Probefahrt nach Termin, Suchauftrag, Werkstatt und Einlagerung.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/belleza-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(prefers-reduced-motion: no-preference)" imagesrcset="assets/img/aufbau-start-720.avif 720w, assets/img/aufbau-start-1080.avif 1080w" imagesizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(44vw, 62vh), 100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(prefers-reduced-motion: reduce)" imagesrcset="assets/img/aufbau-ende-720.avif 720w, assets/img/aufbau-ende-1080.avif 1080w" imagesizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(44vw, 62vh), 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Autohaus hell" (Bergmann AI): weiße, sehr ruhige Seite für einen Händler mit wenigen, teuren Autos.
+  Fantasie-Marke "Solitär". Idee: Alles steht auf einer Mittelachse, das Auto auf seiner Scheibe ist der eine Stein im Ring.
+  Für einen Kunden: siehe README.md. Name, Fahrzeuge, Preise, Zeiten, Adresse und Zusagen sind Beispielwerte.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-hinweis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#autos">Autos</a></li>
+        <li><a href="#probefahrt">Probefahrt</a></li>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#kaufen">Kaufen und verkaufen</a></li>
+      </ul>
+    </nav>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf>
+      <svg class="i" aria-hidden="true"><use href="#i-menue"/></svg>
+    </button>
+    <a class="marke" href="#top" aria-label="Solitär, zum Anfang der Seite">Solitär</a>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf" href="#termin" data-anliegen="Besichtigung">Termin vereinbaren</a>
+    </div>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf">
+    <button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu>
+      <svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg>
+    </button>
+    <span class="marke" aria-hidden="true">Solitär</span>
+  </div>
+  <nav aria-label="Menü">
+    <ul class="menue__liste">
+      <li><a href="#autos">Autos</a></li>
+      <li><a href="#probefahrt">Probefahrt</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#kaufen">Kaufen und verkaufen</a></li>
+      <li><a href="#termin">Termin und Adresse</a></li>
+    </ul>
+  </nav>
+</dialog>
+
+<main id="inhalt" data-empfaenger="kontakt@solitaer.example">
+
+  <!-- 1 · Einstieg: Das Auto baut sich auf seiner Scheibe auf (assets/video/aufbau.mp4, weißer Grund) -->
+  <section class="held" id="top" aria-labelledby="held-titel">
+    <div class="wrap held__raster">
+      <h1 class="held__titel" id="held-titel"><span data-zeigen style="--i:0">Ausgesuchte Automobile</span> <span data-zeigen style="--i:1">in Halle (Westf.)</span></h1>
+      <div class="held__film" aria-hidden="true">
+        <picture class="held__start">
+          <source type="image/avif" srcset="assets/img/aufbau-start-720.avif 720w, assets/img/aufbau-start-1080.avif 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(44vw, 62vh), 100vw">
+          <img src="assets/img/aufbau-start-1080.webp" srcset="assets/img/aufbau-start-720.webp 720w, assets/img/aufbau-start-1080.webp 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(44vw, 62vh), 100vw" width="1080" height="1560" alt="" fetchpriority="high" decoding="async" style="background:#fff">
+        </picture>
+        <picture class="held__ende">
+          <source type="image/avif" srcset="assets/img/aufbau-ende-720.avif 720w, assets/img/aufbau-ende-1080.avif 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(44vw, 62vh), 100vw">
+          <img src="assets/img/aufbau-ende-1080.webp" srcset="assets/img/aufbau-ende-720.webp 720w, assets/img/aufbau-ende-1080.webp 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(44vw, 62vh), 100vw" width="1080" height="1560" alt="" loading="lazy" decoding="async" style="background:#fff">
+        </picture>
+        <script>
+          /* Bei weniger Bewegung ist das fertige Auto das Hauptbild: sofort laden */
+          (function (f) {
+            if (!document.documentElement.classList.contains('rm')) return;
+            var a = f.querySelector('.held__start img'), e = f.querySelector('.held__ende img');
+            e.loading = 'eager'; e.fetchPriority = 'high'; a.loading = 'lazy'; a.fetchPriority = 'auto';
+          })(document.currentScript.parentNode);
+        </script>
+        <video class="held__video" muted playsinline preload="auto" disablepictureinpicture width="1080" height="1560" data-held-video data-film="assets/video/aufbau.mp4"></video>
+      </div>
+      <p class="held__lead" data-zeigen style="--i:2">Sechs Autos stehen zurzeit bei uns. Sie sehen jedes bei Tageslicht und nach Termin.</p>
+      <div class="held__tun" data-zeigen style="--i:3">
+        <a class="knopf knopf--haupt" href="#autos">Autos ansehen</a>
+        <a class="textlink" href="#termin" data-anliegen="Suchauftrag">Suchauftrag geben</a>
+      </div>
+      <button class="film-knopf" type="button" aria-label="Film anhalten" data-video-knopf hidden>
+        <svg class="i film-knopf__pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i film-knopf__play" aria-hidden="true"><use href="#i-play"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2 · Kabinett: sechs Autos, Namen links und rechts der Bühne -->
+  <section class="kabinett" id="autos" aria-labelledby="autos-titel">
+    <div class="wrap">
+      <h2 class="titel titel--mitte" id="autos-titel" data-zeigen>Sechs Autos in Weiß</h2>
+      <div class="kabinett__raster" data-kabinett>
+        <div class="namen" role="tablist" aria-label="Auto wählen" data-namen>
+        <button class="name" type="button" role="tab" id="n-bugatti-chiron" aria-controls="a-bugatti-chiron" aria-selected="true"><span class="name__marke">Bugatti</span><span class="name__modell">Chiron</span></button>
+        <button class="name" type="button" role="tab" id="n-rolls-royce-wraith" aria-controls="a-rolls-royce-wraith" aria-selected="false"><span class="name__marke">Rolls-Royce</span><span class="name__modell">Wraith</span></button>
+        <button class="name" type="button" role="tab" id="n-mclaren-720s" aria-controls="a-mclaren-720s" aria-selected="false"><span class="name__marke">McLaren</span><span class="name__modell">720S</span></button>
+        <button class="name" type="button" role="tab" id="n-aston-martin-vanquish-volante" aria-controls="a-aston-martin-vanquish-volante" aria-selected="false"><span class="name__marke">Aston Martin</span><span class="name__modell">Vanquish Volante</span></button>
+        <button class="name" type="button" role="tab" id="n-lamborghini-huracan" aria-controls="a-lamborghini-huracan" aria-selected="false"><span class="name__marke">Lamborghini</span><span class="name__modell">Huracán Spyder</span></button>
+        <button class="name" type="button" role="tab" id="n-bmw-m5" aria-controls="a-bmw-m5" aria-selected="false"><span class="name__marke">BMW</span><span class="name__modell">M5</span></button>
+        </div>
+        <div class="buehne">
+        <article class="auto ist-aktiv" id="a-bugatti-chiron">
+          <div class="auto__bild"><picture>
+          <source type="image/avif" srcset="assets/img/bugatti-chiron-640.avif 640w, assets/img/bugatti-chiron-960.avif 960w, assets/img/bugatti-chiron-1280.avif 1280w, assets/img/bugatti-chiron-1600.avif 1600w, assets/img/bugatti-chiron-1920.avif 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)">
+          <img src="assets/img/bugatti-chiron-1280.webp" srcset="assets/img/bugatti-chiron-640.webp 640w, assets/img/bugatti-chiron-960.webp 960w, assets/img/bugatti-chiron-1280.webp 1280w, assets/img/bugatti-chiron-1600.webp 1600w, assets/img/bugatti-chiron-1920.webp 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)" width="1920" height="1280" alt="Weißer Bugatti Chiron von vorn auf einer Straße" loading="lazy" decoding="async" style="background:#74736d">
+        </picture></div>
+          <div class="auto__daten">
+            <h3 class="auto__name">Bugatti Chiron</h3>
+            <dl class="fakten">
+              <div><dt>Erstzulassung</dt><dd>05/2019</dd></div>
+              <div><dt>Kilometerstand</dt><dd>3.200 km</dd></div>
+              <div><dt>Leistung</dt><dd>1.103 kW (1.500 PS)</dd></div>
+              <div><dt>Preis</dt><dd>3.290.000 €</dd></div>
+            </dl>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung" data-fahrzeug="Bugatti Chiron">Besichtigung anfragen</a>
+          </div>
+        </article>
+        <article class="auto" id="a-rolls-royce-wraith">
+          <div class="auto__bild"><picture>
+          <source type="image/avif" srcset="assets/img/rolls-royce-wraith-640.avif 640w, assets/img/rolls-royce-wraith-960.avif 960w, assets/img/rolls-royce-wraith-1280.avif 1280w, assets/img/rolls-royce-wraith-1600.avif 1600w, assets/img/rolls-royce-wraith-1920.avif 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)">
+          <img src="assets/img/rolls-royce-wraith-1280.webp" srcset="assets/img/rolls-royce-wraith-640.webp 640w, assets/img/rolls-royce-wraith-960.webp 960w, assets/img/rolls-royce-wraith-1280.webp 1280w, assets/img/rolls-royce-wraith-1600.webp 1600w, assets/img/rolls-royce-wraith-1920.webp 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)" width="1920" height="1280" alt="Weißer Rolls-Royce Wraith mit schwarzer Motorhaube unter Palmen" loading="lazy" decoding="async" style="background:#756d65">
+        </picture></div>
+          <div class="auto__daten">
+            <h3 class="auto__name">Rolls-Royce Wraith</h3>
+            <dl class="fakten">
+              <div><dt>Erstzulassung</dt><dd>09/2016</dd></div>
+              <div><dt>Kilometerstand</dt><dd>28.400 km</dd></div>
+              <div><dt>Leistung</dt><dd>465 kW (632 PS)</dd></div>
+              <div><dt>Preis</dt><dd>174.900 €</dd></div>
+            </dl>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung" data-fahrzeug="Rolls-Royce Wraith">Besichtigung anfragen</a>
+          </div>
+        </article>
+        <article class="auto" id="a-mclaren-720s">
+          <div class="auto__bild"><picture>
+          <source type="image/avif" srcset="assets/img/mclaren-720s-640.avif 640w, assets/img/mclaren-720s-960.avif 960w, assets/img/mclaren-720s-1280.avif 1280w, assets/img/mclaren-720s-1600.avif 1600w, assets/img/mclaren-720s-1920.avif 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)">
+          <img src="assets/img/mclaren-720s-1280.webp" srcset="assets/img/mclaren-720s-640.webp 640w, assets/img/mclaren-720s-960.webp 960w, assets/img/mclaren-720s-1280.webp 1280w, assets/img/mclaren-720s-1600.webp 1600w, assets/img/mclaren-720s-1920.webp 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)" width="1920" height="1280" alt="Weißer McLaren 720S schräg von vorn vor Holzhäusern" loading="lazy" decoding="async" style="background:#796c58">
+        </picture></div>
+          <div class="auto__daten">
+            <h3 class="auto__name">McLaren 720S</h3>
+            <dl class="fakten">
+              <div><dt>Erstzulassung</dt><dd>04/2018</dd></div>
+              <div><dt>Kilometerstand</dt><dd>14.900 km</dd></div>
+              <div><dt>Leistung</dt><dd>530 kW (720 PS)</dd></div>
+              <div><dt>Preis</dt><dd>209.900 €</dd></div>
+            </dl>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung" data-fahrzeug="McLaren 720S">Besichtigung anfragen</a>
+          </div>
+        </article>
+        <article class="auto" id="a-aston-martin-vanquish-volante">
+          <div class="auto__bild"><picture>
+          <source type="image/avif" srcset="assets/img/aston-martin-vanquish-volante-640.avif 640w, assets/img/aston-martin-vanquish-volante-960.avif 960w, assets/img/aston-martin-vanquish-volante-1280.avif 1280w, assets/img/aston-martin-vanquish-volante-1600.avif 1600w, assets/img/aston-martin-vanquish-volante-1920.avif 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)">
+          <img src="assets/img/aston-martin-vanquish-volante-1280.webp" srcset="assets/img/aston-martin-vanquish-volante-640.webp 640w, assets/img/aston-martin-vanquish-volante-960.webp 960w, assets/img/aston-martin-vanquish-volante-1280.webp 1280w, assets/img/aston-martin-vanquish-volante-1600.webp 1600w, assets/img/aston-martin-vanquish-volante-1920.webp 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)" width="1920" height="1280" alt="Weißes Cabrio Aston Martin Vanquish von der Seite, offen geparkt" loading="lazy" decoding="async" style="background:#515448">
+        </picture></div>
+          <div class="auto__daten">
+            <h3 class="auto__name">Aston Martin Vanquish Volante</h3>
+            <dl class="fakten">
+              <div><dt>Erstzulassung</dt><dd>06/2014</dd></div>
+              <div><dt>Kilometerstand</dt><dd>31.200 km</dd></div>
+              <div><dt>Leistung</dt><dd>421 kW (573 PS)</dd></div>
+              <div><dt>Preis</dt><dd>139.900 €</dd></div>
+            </dl>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung" data-fahrzeug="Aston Martin Vanquish Volante">Besichtigung anfragen</a>
+          </div>
+        </article>
+        <article class="auto" id="a-lamborghini-huracan">
+          <div class="auto__bild"><picture>
+          <source type="image/avif" srcset="assets/img/lamborghini-huracan-640.avif 640w, assets/img/lamborghini-huracan-960.avif 960w, assets/img/lamborghini-huracan-1280.avif 1280w, assets/img/lamborghini-huracan-1600.avif 1600w, assets/img/lamborghini-huracan-1920.avif 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)">
+          <img src="assets/img/lamborghini-huracan-1280.webp" srcset="assets/img/lamborghini-huracan-640.webp 640w, assets/img/lamborghini-huracan-960.webp 960w, assets/img/lamborghini-huracan-1280.webp 1280w, assets/img/lamborghini-huracan-1600.webp 1600w, assets/img/lamborghini-huracan-1920.webp 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)" width="1920" height="1280" alt="Weißer Lamborghini Huracán fährt durch einen herbstlichen Wald" loading="lazy" decoding="async" style="background:#3c3830">
+        </picture></div>
+          <div class="auto__daten">
+            <h3 class="auto__name">Lamborghini Huracán Performante Spyder</h3>
+            <dl class="fakten">
+              <div><dt>Erstzulassung</dt><dd>08/2019</dd></div>
+              <div><dt>Kilometerstand</dt><dd>11.600 km</dd></div>
+              <div><dt>Leistung</dt><dd>470 kW (640 PS)</dd></div>
+              <div><dt>Preis</dt><dd>274.900 €</dd></div>
+            </dl>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung" data-fahrzeug="Lamborghini Huracán Performante Spyder">Besichtigung anfragen</a>
+          </div>
+        </article>
+        <article class="auto" id="a-bmw-m5">
+          <div class="auto__bild"><picture>
+          <source type="image/avif" srcset="assets/img/bmw-m5-640.avif 640w, assets/img/bmw-m5-960.avif 960w, assets/img/bmw-m5-1280.avif 1280w, assets/img/bmw-m5-1600.avif 1600w, assets/img/bmw-m5-1920.avif 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)">
+          <img src="assets/img/bmw-m5-1280.webp" srcset="assets/img/bmw-m5-640.webp 640w, assets/img/bmw-m5-960.webp 960w, assets/img/bmw-m5-1280.webp 1280w, assets/img/bmw-m5-1600.webp 1600w, assets/img/bmw-m5-1920.webp 1920w" sizes="(min-width: 1000px) min(56vw, 860px), calc(100vw - 40px)" width="1920" height="1280" alt="Weißer BMW M5 schräg von vorn auf der Landstraße" loading="lazy" decoding="async" style="background:#949088">
+        </picture></div>
+          <div class="auto__daten">
+            <h3 class="auto__name">BMW M5</h3>
+            <dl class="fakten">
+              <div><dt>Erstzulassung</dt><dd>10/2018</dd></div>
+              <div><dt>Kilometerstand</dt><dd>46.800 km</dd></div>
+              <div><dt>Leistung</dt><dd>441 kW (600 PS)</dd></div>
+              <div><dt>Preis</dt><dd>74.900 €</dd></div>
+            </dl>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung" data-fahrzeug="BMW M5">Besichtigung anfragen</a>
+          </div>
+        </article>
+        </div>
+      </div>
+      <p class="kabinett__hinweis">Endpreise in Euro. Fehlt Ihr Wunschauto oder Ihre Farbe? <a href="#termin" data-anliegen="Suchauftrag">Suchauftrag geben</a> <span class="vorlage-hinweis">Vorlage: Autos, Preise und Daten sind Beispielwerte.</span></p>
+    </div>
+  </section>
+
+  <!-- 3 · Haus -->
+  <section class="haus" id="haus" aria-labelledby="haus-titel">
+    <div class="haus__bild" data-vorhang><picture>
+          <source type="image/avif" srcset="assets/img/haus-640.avif 640w, assets/img/haus-960.avif 960w, assets/img/haus-1280.avif 1280w, assets/img/haus-1600.avif 1600w, assets/img/haus-2000.avif 2000w, assets/img/haus-2400.avif 2400w, assets/img/haus-2880.avif 2880w" sizes="(min-aspect-ratio: 5/4) 100vw, 150vw">
+          <img src="assets/img/haus-1600.webp" srcset="assets/img/haus-640.webp 640w, assets/img/haus-960.webp 960w, assets/img/haus-1280.webp 1280w, assets/img/haus-1600.webp 1600w, assets/img/haus-2000.webp 2000w, assets/img/haus-2400.webp 2400w, assets/img/haus-2880.webp 2880w" sizes="(min-aspect-ratio: 5/4) 100vw, 150vw" width="2880" height="1440" alt="Roter Sportwagen im hellen Ausstellungsraum, Tageslicht fällt durch das Fenster" loading="lazy" decoding="async" style="background:#83625d">
+        </picture></div>
+    <div class="wrap haus__text">
+      <h2 class="titel" id="haus-titel" data-zeigen>Ansehen bei Tageslicht</h2>
+      <div class="haus__absatz" data-zeigen style="--i:1">
+        <p>Kunstlicht versteckt Kratzer und neu lackierte Stellen. Am Fenster sehen Sie den Lack, wie er ist.</p>
+        <p>Serviceheft und Rechnungen legen wir vor der Probefahrt auf den Tisch. Sie fragen, wir blättern nach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Probefahrt: runder Film folgt dem Scrollen (assets/video/rundgang.mp4) -->
+  <section class="fahrt" id="probefahrt" aria-labelledby="fahrt-titel">
+    <div class="fahrt__bahn" data-bahn>
+      <div class="fahrt__halt">
+        <div class="wrap fahrt__raster">
+          <h2 class="fahrt__titel" id="fahrt-titel">Nehmen Sie Platz zur Probefahrt</h2>
+          <div class="rund" aria-hidden="true">
+            <div class="rund__glas">
+              <picture class="rund__start">
+          <source type="image/avif" srcset="assets/img/rundgang-start-720.avif 720w, assets/img/rundgang-start-1080.avif 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(46vw, 78vh), min(56vh, calc(100vw - 40px))">
+          <img src="assets/img/rundgang-start-1080.webp" srcset="assets/img/rundgang-start-720.webp 720w, assets/img/rundgang-start-1080.webp 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(46vw, 78vh), min(56vh, calc(100vw - 40px))" width="1080" height="1080" alt="" loading="lazy" decoding="async" style="background:#604038">
+        </picture>
+              <picture class="rund__ende">
+          <source type="image/avif" srcset="assets/img/rundgang-ende-720.avif 720w, assets/img/rundgang-ende-1080.avif 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(46vw, 78vh), min(56vh, calc(100vw - 40px))">
+          <img src="assets/img/rundgang-ende-1080.webp" srcset="assets/img/rundgang-ende-720.webp 720w, assets/img/rundgang-ende-1080.webp 1080w" sizes="(min-width: 1000px) and (min-aspect-ratio: 11/10) min(46vw, 78vh), min(56vh, calc(100vw - 40px))" width="1080" height="1080" alt="" loading="lazy" decoding="async" style="background:#4d4540">
+        </picture>
+              <video class="rund__video" muted playsinline preload="none" disablepictureinpicture width="1080" height="1080" data-scrub-video data-film="assets/video/rundgang.mp4"></video>
+            </div>
+            <svg class="rund__reif" viewBox="0 0 200 200"><circle class="rund__spur" cx="100" cy="100" r="99"/><circle class="rund__bogen" cx="100" cy="100" r="99" pathLength="1" data-reif/></svg>
+          </div>
+          <div class="fahrt__text">
+            <p>Erst steigen Sie in Ruhe ein, dann fahren Sie selbst. Bringen Sie Führerschein und Ausweis mit.</p>
+            <a class="knopf knopf--haupt" href="#termin" data-anliegen="Probefahrt">Probefahrt anfragen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Service: drei Fotos, das mittlere größer -->
+  <section class="service" id="service" aria-labelledby="service-titel">
+    <div class="wrap">
+      <h2 class="titel titel--mitte" id="service-titel" data-zeigen>Service für Ihr Auto</h2>
+      <div class="triptychon">
+        <article class="fluegel">
+          <div class="fluegel__bild" data-vorhang style="--i:1"><picture>
+          <source type="image/avif" srcset="assets/img/werkstatt-320.avif 320w, assets/img/werkstatt-480.avif 480w, assets/img/werkstatt-640.avif 640w, assets/img/werkstatt-960.avif 960w" sizes="(min-width: 1460px) 385px, (min-width: 760px) 28vw, calc(100vw - 40px)">
+          <img src="assets/img/werkstatt-640.webp" srcset="assets/img/werkstatt-320.webp 320w, assets/img/werkstatt-480.webp 480w, assets/img/werkstatt-640.webp 640w, assets/img/werkstatt-960.webp 960w" sizes="(min-width: 1460px) 385px, (min-width: 760px) 28vw, calc(100vw - 40px)" width="960" height="1280" alt="Offener Motor mit Kurbelwelle und Zahnrad auf weißem Grund" loading="lazy" decoding="async" style="background:#616260">
+        </picture></div>
+          <h3 class="untertitel">Werkstatt</h3>
+          <p>Inspektion, Bremsen, Fahrwerk und Hauptuntersuchung. Auch wenn Sie Ihr Auto woanders gekauft haben.</p>
+        </article>
+        <article class="fluegel fluegel--mitte">
+          <div class="fluegel__bild" data-vorhang><picture>
+          <source type="image/avif" srcset="assets/img/einlagerung-400.avif 400w, assets/img/einlagerung-640.avif 640w, assets/img/einlagerung-960.avif 960w, assets/img/einlagerung-1200.avif 1200w, assets/img/einlagerung-1440.avif 1440w" sizes="(min-width: 1460px) 520px, (min-width: 760px) 37vw, calc(100vw - 40px)">
+          <img src="assets/img/einlagerung-960.webp" srcset="assets/img/einlagerung-400.webp 400w, assets/img/einlagerung-640.webp 640w, assets/img/einlagerung-960.webp 960w, assets/img/einlagerung-1200.webp 1200w, assets/img/einlagerung-1440.webp 1440w" sizes="(min-width: 1460px) 520px, (min-width: 760px) 37vw, calc(100vw - 40px)" width="1440" height="1800" alt="Klassiker stehen in einer weißen Halle in einer Reihe" loading="lazy" decoding="async" style="background:#848181">
+        </picture></div>
+          <h3 class="untertitel">Einlagerung</h3>
+          <p>Ihr Auto überwintert trocken in unserer Halle. Wir laden die Batterie und prüfen den Reifendruck, bis Sie es wieder abholen.</p>
+        </article>
+        <article class="fluegel">
+          <div class="fluegel__bild" data-vorhang style="--i:1"><picture>
+          <source type="image/avif" srcset="assets/img/aufbereitung-320.avif 320w, assets/img/aufbereitung-480.avif 480w, assets/img/aufbereitung-640.avif 640w, assets/img/aufbereitung-960.avif 960w" sizes="(min-width: 1460px) 385px, (min-width: 760px) 28vw, calc(100vw - 40px)">
+          <img src="assets/img/aufbereitung-640.webp" srcset="assets/img/aufbereitung-320.webp 320w, assets/img/aufbereitung-480.webp 480w, assets/img/aufbereitung-640.webp 640w, assets/img/aufbereitung-960.webp 960w" sizes="(min-width: 1460px) 385px, (min-width: 760px) 28vw, calc(100vw - 40px)" width="960" height="1280" alt="Schwarzer Sportwagen bei der Handwäsche, Wasser perlt vom Lack" loading="lazy" decoding="async" style="background:#6f6060">
+        </picture></div>
+          <h3 class="untertitel">Aufbereitung</h3>
+          <p>Handwäsche, Politur und Lederpflege, vor der ersten Ausfahrt im Frühjahr oder vor dem Verkauf.</p>
+        </article>
+      </div>
+      <div class="service__tun"><a class="knopf" href="#termin" data-anliegen="Service">Service anfragen</a></div>
+    </div>
+  </section>
+
+  <!-- 6 · Kaufen und verkaufen -->
+  <section class="kaufen" id="kaufen" aria-labelledby="kaufen-titel">
+    <div class="wrap">
+      <h2 class="titel titel--mitte" id="kaufen-titel" data-zeigen>Kaufen und verkaufen</h2>
+      <div class="fragen" data-zeigen style="--i:1">
+        <details open>
+          <summary>Suchauftrag geben<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Nennen Sie uns Modell, Baujahr, Farbe und Ihren Preisrahmen. Wir suchen und melden uns, sobald ein passendes Auto gefunden ist. Ob Sie es nehmen, entscheiden Sie nach der Besichtigung.</p>
+        </details>
+        <details>
+          <summary>Auto verkaufen oder in Zahlung geben<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Schicken Sie uns Marke, Modell, Erstzulassung und Kilometerstand. Danach sehen wir uns Ihr Auto gemeinsam an und nennen Ihnen einen Preis. Nehmen Sie ein Auto von uns, ziehen wir ihn vom Kaufpreis ab.</p>
+        </details>
+        <details>
+          <summary>Finanzieren<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Wir vermitteln an eine Bank und rechnen Anzahlung, Laufzeit und Rate mit Ihnen durch. Ob sie zusagt, entscheidet die Bank.</p>
+        </details>
+        <details>
+          <summary>Vor dem Kauf prüfen lassen<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Bringen Sie einen Gutachter mit, oder lassen Sie das Auto bei TÜV oder DEKRA ansehen. Sagen Sie uns vorher kurz Bescheid, dann steht es bereit.</p>
+        </details>
+        <details>
+          <summary>Zulassung und Lieferung<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Auf Wunsch melden wir das Auto an und bringen es im geschlossenen Anhänger zu Ihnen. Für die Zulassung brauchen wir Ihren Ausweis, die eVB-Nummer Ihrer Versicherung und das SEPA-Mandat für die Kfz-Steuer.</p>
+        </details>
+        <details>
+          <summary>Rechte bei Mängeln<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Kaufen Sie als Privatperson beim Händler, haben Sie gesetzliche Rechte bei Mängeln. Bei Gebrauchtwagen lässt sich die Frist auf ein Jahr verkürzen, das steht dann ausdrücklich im Vertrag. Eine Garantie ist etwas anderes: eine freiwillige Zusage mit eigenen Bedingungen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Abschluss: Termin, Zeiten, Adresse -->
+  <section class="termin" id="termin" aria-labelledby="termin-titel">
+    <div class="wrap termin__raster">
+      <div class="termin__haupt">
+        <h2 class="titel" id="termin-titel" data-zeigen>Termin vereinbaren</h2>
+        <form class="form" data-form novalidate>
+          <fieldset class="feld feld--wahl">
+            <legend>Worum geht es?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="anliegen" value="Besichtigung" checked><span>Besichtigung</span></label>
+              <label class="chip"><input type="radio" name="anliegen" value="Probefahrt"><span>Probefahrt</span></label>
+              <label class="chip"><input type="radio" name="anliegen" value="Suchauftrag"><span>Suchauftrag</span></label>
+              <label class="chip"><input type="radio" name="anliegen" value="Verkauf"><span>Auto verkaufen</span></label>
+              <label class="chip"><input type="radio" name="anliegen" value="Service"><span>Service</span></label>
+            </div>
+          </fieldset>
+          <div class="feld">
+            <label for="f-auto" data-auto-label>Welches Auto möchten Sie sehen?</label>
+            <input id="f-auto" name="auto" type="text" autocomplete="off">
+          </div>
+          <div class="feld">
+            <label for="f-wann">Wann passt es Ihnen?</label>
+            <input id="f-wann" name="wann" type="text" autocomplete="off" aria-describedby="h-wann">
+            <p class="feld__hilfe" id="h-wann">Zum Beispiel: Donnerstag ab 16 Uhr</p>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="f-name">Name <span class="pflicht">(nötig)</span></label>
+            <div class="feld__zeile"><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div>
+            <p class="fehler" id="e-name" aria-live="polite"></p>
+          </div>
+          <div class="feld" data-pflicht>
+            <label for="f-mail">E-Mail <span class="pflicht">(nötig)</span></label>
+            <div class="feld__zeile"><input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div>
+            <p class="fehler" id="e-mail" aria-live="polite"></p>
+          </div>
+          <div class="feld">
+            <label for="f-tel">Telefon</label>
+            <div class="feld__zeile"><input id="f-tel" name="telefon" type="tel" autocomplete="tel" aria-describedby="e-tel"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div>
+            <p class="fehler" id="e-tel" aria-live="polite"></p>
+          </div>
+          <div class="feld">
+            <label for="f-text">Nachricht</label>
+            <textarea id="f-text" name="nachricht" rows="1"></textarea>
+          </div>
+          <div class="form__ende">
+            <button class="knopf knopf--haupt" type="submit">Termin anfragen</button>
+            <p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+          </div>
+          <div class="form__danke" role="status" data-danke></div>
+        </form>
+      </div>
+
+      <div class="besuch">
+        <div>
+          <h3 class="untertitel">Zeiten für Termine</h3>
+          <dl class="zeiten">
+            <div><dt>Montag–Freitag</dt><dd>10–18 Uhr</dd></div>
+            <div><dt>Samstag</dt><dd>10–14 Uhr</dd></div>
+            <div><dt>Sonntag</dt><dd>geschlossen</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="untertitel">Adresse</h3>
+          <p>Solitär Automobile<br>Kreisstraße, Künsebeck<br>Halle (Westf.)</p>
+          <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Kreisstra%C3%9Fe%20Halle%20(Westf.)"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <p class="fuss__zeile">Kreisstraße, Künsebeck, Halle (Westf.)</p>
+    <a class="marke" href="#top" aria-label="Solitär, zum Anfang der Seite">Solitär</a>
+    <nav class="fuss__nav" aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+    <p class="fuss__klein">Fotos: Unsplash. Filme: mit KI erzeugt. <span class="vorlage-hinweis">Vorlage von Bergmann AI: Name, Autos, Preise, Zeiten und Adresse sind Beispielwerte.</span></p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin" data-anliegen="Besichtigung">Termin</a>
+</div>
+
+<!-- Chat-Assistent: feste Antworten, keine KI. Texte je Kunde nur hier ändern (assets/js/berater.js bleibt gleich). -->
+<script type="application/json" id="berater-daten">
+{
+  "name": "Solitär-Assistent",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent · keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich antworte mit den Angaben von dieser Seite und zeige Ihnen den passenden Abschnitt.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich beantworte Fragen zu Autos, Terminen, Ankauf und Service. Was ich nicht sicher weiß, gebe ich an das Autohaus weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#f-text",
+  "start": ["besichtigung", "suche", "verkauf", "zeiten"],
+  "unbekannt": {
+    "antwort": "Das steht nicht auf dieser Seite. Schreiben Sie es ins Formular, dann antwortet Ihnen das Autohaus.",
+    "aktionen": [{"text": "Frage ins Formular übernehmen", "frage": true, "springen": "#termin", "fokus": "#f-name"}],
+    "weiter": ["besichtigung", "suche", "service", "zeiten"]
+  },
+  "themen": {
+    "besichtigung": {
+      "frage": "Wie kann ich ein Auto ansehen?",
+      "stichworte": ["besichtig", "ansehen", "anschauen", "termin", "vorbeikommen", "besuch"],
+      "antwort": "Schicken Sie uns Ihr Wunschauto und eine Zeit. Der Termin gilt, sobald wir ihn bestätigt haben.",
+      "aktionen": [{"text": "Besichtigung anfragen", "ereignis": "anliegen", "wert": "Besichtigung", "springen": "#termin", "fokus": "#f-auto"}],
+      "weiter": ["autos", "probefahrt", "zeiten"]
+    },
+    "probefahrt": {
+      "frage": "Kann ich Probe fahren?",
+      "stichworte": ["probefahrt", "probe fahren", "testfahrt", "fahren", "fuehrerschein"],
+      "antwort": "Ja, nach Termin. Bringen Sie Führerschein und Ausweis mit.",
+      "aktionen": [{"text": "Probefahrt anfragen", "ereignis": "anliegen", "wert": "Probefahrt", "springen": "#termin", "fokus": "#f-auto"}],
+      "weiter": ["autos", "pruefung"]
+    },
+    "autos": {
+      "frage": "Welche Autos haben Sie da?",
+      "stichworte": ["auto", "fahrzeug", "bestand", "angebot", "preis", "sportwagen", "cabrio", "bugatti", "chiron", "rolls", "wraith", "mclaren", "aston", "lamborghini", "huracan", "bmw", "m5"],
+      "antwort": "Zurzeit sechs, alle in Weiß: Bugatti Chiron, Rolls-Royce Wraith, McLaren 720S, Aston Martin Vanquish Volante, Lamborghini Huracán und BMW M5. Preis und Kilometerstand stehen beim Auto.",
+      "aktionen": [{"text": "Autos ansehen", "springen": "#autos"}],
+      "weiter": ["besichtigung", "suche", "finanzierung"]
+    },
+    "suche": {
+      "frage": "Suchen Sie auch ein Auto für mich?",
+      "stichworte": ["such", "wunschauto", "finden", "beschaff", "import"],
+      "antwort": "Ja. Nennen Sie uns Modell, Baujahr, Farbe und Ihren Preisrahmen. Wir melden uns, sobald ein passendes Auto gefunden ist.",
+      "aktionen": [{"text": "Suchauftrag geben", "ereignis": "anliegen", "wert": "Suchauftrag", "springen": "#termin", "fokus": "#f-auto"}],
+      "weiter": ["autos", "finanzierung"]
+    },
+    "verkauf": {
+      "frage": "Kaufen Sie mein Auto?",
+      "stichworte": ["ankauf", "verkauf", "mein auto", "inzahlung", "in zahlung", "loswerden", "abgeben"],
+      "antwort": "Ja, auch in Zahlung. Schicken Sie Marke, Modell, Erstzulassung und Kilometerstand. Danach sehen wir uns das Auto gemeinsam an und nennen Ihnen einen Preis.",
+      "aktionen": [{"text": "Auto anbieten", "ereignis": "anliegen", "wert": "Verkauf", "springen": "#termin", "fokus": "#f-auto"}],
+      "weiter": ["autos", "zeiten"]
+    },
+    "finanzierung": {
+      "frage": "Kann ich finanzieren?",
+      "stichworte": ["finanz", "rate", "kredit", "leasing", "anzahlung", "monatlich", "bank"],
+      "antwort": "Ja. Wir vermitteln an eine Bank und rechnen Anzahlung, Laufzeit und Rate mit Ihnen durch. Ob sie zusagt, entscheidet die Bank.",
+      "aktionen": [{"text": "Mehr zum Kauf", "springen": "#kaufen"}],
+      "weiter": ["lieferung", "pruefung"]
+    },
+    "pruefung": {
+      "frage": "Darf ich einen Gutachter mitbringen?",
+      "stichworte": ["gutachter", "pruef", "tuev", "dekra", "mangel", "maengel", "garantie", "gewaehrleistung", "unfall"],
+      "antwort": "Ja. Sie können das Auto auch bei TÜV oder DEKRA ansehen lassen. Sagen Sie uns vorher kurz Bescheid.",
+      "aktionen": [{"text": "Mehr zum Kauf", "springen": "#kaufen"}],
+      "weiter": ["besichtigung", "lieferung"]
+    },
+    "lieferung": {
+      "frage": "Liefern Sie das Auto zu mir?",
+      "stichworte": ["liefer", "transport", "zulass", "anmeld", "kennzeichen", "evb", "bringen"],
+      "antwort": "Auf Wunsch ja, im geschlossenen Anhänger. Auch die Zulassung übernehmen wir.",
+      "aktionen": [{"text": "Mehr zum Kauf", "springen": "#kaufen"}],
+      "weiter": ["finanzierung", "besichtigung"]
+    },
+    "service": {
+      "frage": "Kann mein Auto bei Ihnen überwintern?",
+      "stichworte": ["winter", "einlager", "stellplatz", "werkstatt", "inspektion", "reparat", "service", "politur", "aufbereit", "waesche", "leder"],
+      "antwort": "Ja, trocken in unserer Halle. Wir laden die Batterie und prüfen den Reifendruck. Werkstatt und Aufbereitung gibt es auch.",
+      "aktionen": [{"text": "Service anfragen", "ereignis": "anliegen", "wert": "Service", "springen": "#termin", "fokus": "#f-auto"}],
+      "weiter": ["zeiten", "verkauf"]
+    },
+    "zeiten": {
+      "frage": "Wann und wo kann ich kommen?",
+      "stichworte": ["oeffnung", "geoeffnet", "offen", "uhr", "samstag", "sonntag", "adresse", "wo sind", "anfahrt", "parken"],
+      "antwort": "Nach Termin: Montag bis Freitag 10–18 Uhr, Samstag 10–14 Uhr. Sie finden uns in der Kreisstraße in Künsebeck.",
+      "aktionen": [{"text": "Zeiten und Adresse", "springen": "#termin"}],
+      "weiter": ["besichtigung", "service"]
+    }
+  }
+}
+</script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
+</body>
+</html>
