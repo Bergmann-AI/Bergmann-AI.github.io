@@ -463,6 +463,18 @@
         "value": "archivo",
         "createdAt": "2026-12-22T19:00:00.000Z",
         "reason": "Vorlage vorlagen/autohaus hat eine eigene Welt wie burger/parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "belleza",
+        "createdAt": "2026-12-22T23:00:00.000Z",
+        "reason": "Vorlage vorlagen/autohaus-hell hat eine eigene helle Welt (Wunsch des Nutzers vom 22.12.2026); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-22T23:00:00.000Z",
+        "reason": "Vorlage vorlagen/autohaus-hell hat eine eigene helle Welt (Wunsch des Nutzers vom 22.12.2026); DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   },
