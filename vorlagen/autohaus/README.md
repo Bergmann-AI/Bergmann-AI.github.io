@@ -39,7 +39,7 @@ Bei „Bewegung reduzieren“ (Systemeinstellung) laufen keine Filme von selbst,
 ## Vor dem Start klären (keine Rechtsberatung)
 
 - **Neuwagen:** Die Pflichtangaben zu Verbrauch, CO₂ und Energieklasse (Pkw-EnVKV) gelten für neue Pkw. Alle Beispiele hier sind Gebrauchte. Kommen Neuwagen dazu, fehlen diese Angaben.
-- **Finanzierung:** Wer Kredite vermittelt, braucht in der Regel eine Erlaubnis nach § 34c GewO. Ohne sie die Frage zur Finanzierung, den  im Formular und die Chat-Antwort löschen. Mit Raten oder Zinsen werben löst weitere Pflichtangaben aus.
+- **Finanzierung:** Wer Kredite vermittelt, braucht in der Regel eine Erlaubnis nach § 34c GewO. Ohne sie die Frage zur Finanzierung, den Punkt im Formular und die Chat-Antwort löschen. Mit Raten oder Zinsen werben löst weitere Pflichtangaben aus.
 - **Preise:** Endpreise mit Mehrwertsteuer. Bei Differenzbesteuerung (§ 25a UStG) darf keine Mehrwertsteuer ausgewiesen werden.
 - **Automarken:** Namen und Fotos nur für Autos zeigen, die der Betrieb wirklich verkauft. Nicht wie ein Vertragshändler auftreten, wenn er keiner ist.
 
