@@ -7,6 +7,19 @@
   var weniger = html.classList.contains('rm');
   var statisch = html.classList.contains('statisch');
 
+  /* Film für das Scrollen ganz vorladen und aus dem Speicher abspielen: Das Spulen klappt dann
+     auf jedem Server, auch ohne Teil-Auslieferung (Range). Klappt das Laden nicht: direkter Weg. */
+  function ganzLaden(adresse, fertig) {
+    function direkt() { fertig(adresse); }
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return direkt();
+    fetch(adresse).then(function (a) {
+      if (!a.ok) throw new Error(a.status);
+      return a.blob();
+    }).then(function (b) {
+      fertig(URL.createObjectURL(b.type.indexOf('video') === 0 ? b : new Blob([b], { type: 'video/mp4' })));
+    }).catch(direkt);
+  }
+
   /* ------------------------------------------------------------------
      1 · Einstieg: Der Film läuft einmal und bleibt kurz auf dem fertigen
      Auto stehen. Dann blendet er weich in die leere Scheibe (Startbild)
@@ -145,17 +158,16 @@
     function laden() {
       if (geladen) return;
       geladen = true;
-      v.preload = 'auto';
-      v.src = v.dataset.film;
-      v.addEventListener('loadeddata', function () {
-        /* iOS zeigt Bilder beim Spulen erst nach einem ersten Abspielen */
-        var p = v.play();
-        if (p && p.then) p.then(function () { v.pause(); setzen(); }).catch(setzen);
-        else setzen();
-        v.classList.add('bereit');
-      }, { once: true });
+      v.addEventListener('loadeddata', function () { v.classList.add('bereit'); setzen(); }, { once: true });
       v.addEventListener('seeked', function () {
         if (offen !== null) { var t = offen; offen = null; v.currentTime = t; }
+      });
+      ganzLaden(v.dataset.film, function (quelle) {
+        v.preload = 'auto';
+        v.src = quelle;
+        /* iOS lädt und zeigt Bilder beim Spulen erst nach einem ersten Abspielen */
+        var p = v.play();
+        if (p && p.then) p.then(function () { v.pause(); setzen(); }).catch(setzen);
       });
     }
     function fortschritt() {

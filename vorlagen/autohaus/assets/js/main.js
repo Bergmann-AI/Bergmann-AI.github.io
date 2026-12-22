@@ -56,6 +56,19 @@
     video.load();
   }
 
+  /* Film für das Scrollen ganz vorladen und aus dem Speicher abspielen: Das Spulen klappt dann
+     auf jedem Server, auch ohne Teil-Auslieferung (Range). Klappt das Laden nicht: direkter Weg. */
+  function ganzLaden(adresse, fertig) {
+    function direkt() { fertig(adresse); }
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return direkt();
+    fetch(adresse).then(function (a) {
+      if (!a.ok) throw new Error(a.status);
+      return a.blob();
+    }).then(function (b) {
+      fertig(URL.createObjectURL(b.type.indexOf('video') === 0 ? b : new Blob([b], { type: 'video/mp4' })));
+    }).catch(direkt);
+  }
+
   /* ------------------------------------------------------------------
      1 · Einstieg: Video läuft einmal, bleibt kurz auf dem fertigen Auto
      stehen, blendet weich in den leeren Raum über und beginnt von vorn.
@@ -158,17 +171,26 @@
     function laden() {
       if (geladen) return;
       geladen = true;
-      v.preload = 'auto';
-      quelleSetzen(v);
-      v.addEventListener('loadeddata', function () {
-        /* iOS zeigt Bilder beim Spulen erst nach einem ersten Abspielen */
-        var p = v.play();
-        if (p && p.then) p.then(function () { v.pause(); setzen(); }).catch(setzen);
-        else setzen();
-        v.classList.add('bereit');
-      }, { once: true });
+      v.addEventListener('loadeddata', function () { v.classList.add('bereit'); setzen(); });
       v.addEventListener('seeked', function () {
         if (offen !== null) { var t = offen; offen = null; v.currentTime = t; }
+      });
+      filmHolen();
+    }
+
+    /* Hochkant und quer haben eigene Filme; beim Drehen des Geräts kommt der andere */
+    function filmHolen() {
+      var adresse = klein.matches ? v.dataset.klein : v.dataset.gross;
+      if (v.dataset.aktuell === adresse) return;
+      v.dataset.aktuell = adresse;
+      ganzLaden(adresse, function (quelle) {
+        if (v.dataset.aktuell !== adresse) return;
+        offen = null;
+        v.preload = 'auto';
+        v.src = quelle;
+        /* iOS lädt und zeigt Bilder beim Spulen erst nach einem ersten Abspielen */
+        var p = v.play();
+        if (p && p.then) p.then(function () { v.pause(); setzen(); }).catch(setzen);
       });
     }
 
@@ -227,7 +249,7 @@
     }
     window.addEventListener('scroll', beiScroll, { passive: true });
     window.addEventListener('resize', beiScroll);
-    klein.addEventListener('change', function () { if (geladen) quelleSetzen(v); });
+    klein.addEventListener('change', function () { if (geladen) filmHolen(); });
     ist = ziel = fortschritt();
     takteZeigen();
   }

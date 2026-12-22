@@ -6,8 +6,7 @@ Fantasie-Marke „Solitär Automobile“. Reines HTML, CSS und JavaScript, keine
 **Idee:** Ein Solitär ist der einzelne Stein im Ring. Hier ist es das Auto auf seiner Scheibe. Alles steht auf einer Mittelachse, Fotos öffnen sich von der Mitte aus.
 Zurückhaltung nach dem Vorbild großer Luxusmarken: viel Weiß, wenige Farben, große Fotos, wenig Text.
 
-**Ansehen:** über einen Server mit Range-Anfragen öffnen (GitHub Pages und Cloudflare Pages können das). Der einfache
-`python3 -m http.server` kann es nicht: Dann bleibt der Film zum Scrollen auf dem ersten Bild stehen.
+**Ansehen:** über einen Server öffnen, zum Beispiel `python3 -m http.server`. Der Film zum Scrollen wird ganz vorgeladen und läuft dadurch auf jedem Server.
 
 ## Aufbau der Seite
 

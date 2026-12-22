@@ -4,8 +4,7 @@ Dunkle, edle Seite für einen Händler von Sportwagen und jungen Premium-Autos. 
 Fantasie-Marke „Taktwerk Automobile“. Reines HTML, CSS und JavaScript, keine Bibliothek, kein Build-Schritt, nichts lädt von fremden Servern.
 Aufbau und Look folgen der Vorlage „Burger“, die Inhalte dem, was echte Autohäuser zeigen: Bestand, Probefahrt, Werkstatt, Ankauf, Termin.
 
-**Ansehen:** über einen Server mit Range-Anfragen öffnen (GitHub Pages kann das). Der einfache
-`python3 -m http.server` kann es nicht: Dann bleibt der Film zum Scrollen auf dem ersten Bild stehen.
+**Ansehen:** über einen Server öffnen, zum Beispiel `python3 -m http.server`. Der Film zum Scrollen wird ganz vorgeladen und läuft dadurch auf jedem Server.
 
 ## Aufbau der Seite
 
@@ -48,7 +47,7 @@ Bei „Bewegung reduzieren“ (Systemeinstellung) laufen keine Filme von selbst,
 | Datei | Herkunft | Wo |
 |---|---|---|
 | `aufbau-1920.mp4` | Film 1 „Aufbau“, 1920 × 1080, 5,4 Sekunden | Einstieg, Querformat |
-| `aufbau-handy-1080.mp4` | Seedance-Film des Inhabers, Sekunde 0 bis 21, 1080 × 1170, 60 Bilder pro Sekunde, 8,7 Sekunden: zweieinhalbfaches Tempo ohne verschmolzene Bilder, am Ende ausrollend | Einstieg, Handy und Tablet hochkant |
+| `aufbau-handy-1080.mp4` | Seedance-Film des Inhabers, Sekunde 0 bis 21, 1080 × 1920 (ganzes Bild), 60 Bilder pro Sekunde, 8,7 Sekunden: zweieinhalbfaches Tempo ohne verschmolzene Bilder, am Ende ausrollend | Einstieg, Handy und Tablet hochkant |
 | `rundgang-1920.mp4` | Film 2 „Rundgang“, jedes 4. Bild ein Schlüsselbild | Film zum Scrollen, Querformat |
 | `rundgang-handy-1080.mp4` | derselbe Film, Sekunde 21 bis 29, vom Heck ins Cockpit, 1080 × 1380, mit Zwischenbildern fürs Scrollen | Film zum Scrollen, Handy und Tablet hochkant |
 
@@ -61,7 +60,7 @@ In den Handy-Filmen sind Ferrari-Zeichen zu sehen (Heck, Lenkrad). Vor einem Ein
 ```bash
 # Einstieg, quer und hochkant
 ffmpeg -i neu.mp4 -an -vf scale=1920:1080 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart aufbau-1920.mp4
-ffmpeg -i neu.mp4 -an -vf "crop=iw:iw*1.0833,scale=1080:1170" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -movflags +faststart aufbau-handy-1080.mp4
+ffmpeg -i neu.mp4 -an -vf "crop=ih*9/16:ih,scale=1080:1920" -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -movflags +faststart aufbau-handy-1080.mp4
 # Film zum Scrollen: viele Schlüsselbilder, sonst ruckelt es beim Zurückscrollen
 ffmpeg -i neu2.mp4 -an -vf scale=1920:1080 -c:v libx264 -crf 30 -preset slow -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart rundgang-1920.mp4
 ffmpeg -i neu2.mp4 -an -vf "crop=iw:iw*1.2778,scale=1080:1380" -c:v libx264 -crf 27 -preset slow -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart rundgang-handy-1080.mp4
