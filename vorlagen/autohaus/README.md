@@ -48,25 +48,25 @@ Bei „Bewegung reduzieren“ (Systemeinstellung) laufen keine Filme von selbst,
 | Datei | Herkunft | Wo |
 |---|---|---|
 | `aufbau-1920.mp4` | Film 1 „Aufbau“, 1920 × 1080, 5,4 Sekunden | Einstieg, Querformat |
-| `aufbau-quadrat-1080.mp4` | Film 1, quadratisch geschnitten | Einstieg, Handy und Tablet hochkant |
+| `aufbau-handy-800.mp4` | Seedance-Film des Inhabers, Sekunde 0 bis 21, dreifaches Tempo, Ränder weich ausgeblendet | Einstieg, Handy und Tablet hochkant |
 | `rundgang-1920.mp4` | Film 2 „Rundgang“, jedes 4. Bild ein Schlüsselbild | Film zum Scrollen, Querformat |
-| `rundgang-quadrat-800.mp4` | Film 2, quadratisch, der Ausschnitt folgt Tür und Lenkrad | Film zum Scrollen, Handy und Tablet hochkant |
+| `rundgang-handy-720.mp4` | derselbe Film, Sekunde 21 bis 29, vom Heck ins Cockpit | Film zum Scrollen, Handy und Tablet hochkant |
 
-Beide Filme sind mit KI erzeugt (Cloudinary, Ordner `autohaus-film`), nach dem Raum und dem Auto, die der Inhaber vorgegeben hat.
-Die Markenzeichen am Auto sind entfernt. Die Form erinnert trotzdem an ein echtes Modell: Für einen echten Händler besser sein eigenes Auto zeigen.
+Alle Filme sind mit KI erzeugt: die Handy-Filme mit Seedance (vom Inhaber), die Querformat-Filme mit Cloudinary (Ordner `autohaus-film`).
+In den Handy-Filmen sind Ferrari-Zeichen zu sehen (Heck, Lenkrad). Vor einem Einsatz beim Kunden klären oder ein eigenes Auto des Händlers zeigen.
 
 **Filme tauschen:** dieselben Dateinamen, ohne Ton. Beispiel:
 
 ```bash
 # Einstieg, quer und quadratisch
 ffmpeg -i neu.mp4 -an -vf scale=1920:1080 -c:v libx264 -crf 23 -preset slow -pix_fmt yuv420p -movflags +faststart aufbau-1920.mp4
-ffmpeg -i neu.mp4 -an -vf "scale=1920:1080,crop=1080:1080" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart aufbau-quadrat-1080.mp4
+ffmpeg -i neu.mp4 -an -vf "scale=1920:1080,crop=1080:1080,scale=800:800" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart aufbau-handy-800.mp4
 # Film zum Scrollen: viele Schlüsselbilder, sonst ruckelt es beim Zurückscrollen
 ffmpeg -i neu2.mp4 -an -vf scale=1920:1080 -c:v libx264 -crf 30 -preset slow -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart rundgang-1920.mp4
-ffmpeg -i neu2.mp4 -an -vf "scale=1422:800,crop=800:800" -c:v libx264 -crf 29 -preset slow -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart rundgang-quadrat-800.mp4
+ffmpeg -i neu2.mp4 -an -vf "scale=1280:720,crop=720:720" -c:v libx264 -crf 29 -preset slow -g 4 -bf 0 -pix_fmt yuv420p -movflags +faststart rundgang-handy-720.mp4
 ```
 
-Danach die Standbilder ersetzen (`aufbau-start`, `aufbau-ende`, `aufbau-quadrat-start`, `aufbau-quadrat-ende`, `rundgang-start`, `rundgang-quadrat-start`): erstes und letztes Bild des Films.
+Danach die Standbilder ersetzen (`aufbau-start`, `aufbau-ende`, `aufbau-handy-start`, `aufbau-handy-ende`, `rundgang-start`, `rundgang-handy-start`): erstes und letztes Bild des Films.
 Die Stellen, an denen die drei Takte wechseln, stehen in `assets/js/main.js` in `GRENZEN`.
 
 ## Fotos
