@@ -39,7 +39,7 @@ Bei „Bewegung reduzieren“ (Systemeinstellung) laufen keine Filme von selbst,
 ## Vor dem Start klären (keine Rechtsberatung)
 
 - **Neuwagen:** Die Pflichtangaben zu Verbrauch, CO₂ und Energieklasse (Pkw-EnVKV) gelten für neue Pkw. Alle Beispiele hier sind Gebrauchte. Kommen Neuwagen dazu, fehlen diese Angaben.
-- **Finanzierung:** Wer Kredite vermittelt, braucht in der Regel eine Erlaubnis nach § 34c GewO. Ohne sie die Frage zur Finanzierung, den Punkt im Formular und die Chat-Antwort löschen. Mit Raten oder Zinsen werben löst weitere Pflichtangaben aus.
+- **Finanzierung:** Wer Kredite vermittelt, braucht in der Regel eine Erlaubnis nach § 34c GewO. Ohne sie die Frage zur Finanzierung, den  im Formular und die Chat-Antwort löschen. Mit Raten oder Zinsen werben löst weitere Pflichtangaben aus.
 - **Preise:** Endpreise mit Mehrwertsteuer. Bei Differenzbesteuerung (§ 25a UStG) darf keine Mehrwertsteuer ausgewiesen werden.
 - **Automarken:** Namen und Fotos nur für Autos zeigen, die der Betrieb wirklich verkauft. Nicht wie ein Vertragshändler auftreten, wenn er keiner ist.
 
@@ -48,7 +48,7 @@ Bei „Bewegung reduzieren“ (Systemeinstellung) laufen keine Filme von selbst,
 | Datei | Herkunft | Wo |
 |---|---|---|
 | `aufbau-1920.mp4` | Film 1 „Aufbau“, 1920 × 1080, 5,4 Sekunden | Einstieg, Querformat |
-| `aufbau-handy-1080.mp4` | Seedance-Film des Inhabers, Sekunde 0 bis 21, 1080 × 1170, 60 Bilder pro Sekunde: zweieinhalbfaches Tempo ohne verschmolzene Bilder, am Ende ausrollend | Einstieg, Handy und Tablet hochkant |
+| `aufbau-handy-1080.mp4` | Seedance-Film des Inhabers, Sekunde 0 bis 21, 1080 × 1170, 60 Bilder pro Sekunde, 8,7 Sekunden: zweieinhalbfaches Tempo ohne verschmolzene Bilder, am Ende ausrollend | Einstieg, Handy und Tablet hochkant |
 | `rundgang-1920.mp4` | Film 2 „Rundgang“, jedes 4. Bild ein Schlüsselbild | Film zum Scrollen, Querformat |
 | `rundgang-handy-1080.mp4` | derselbe Film, Sekunde 21 bis 29, vom Heck ins Cockpit, 1080 × 1380, mit Zwischenbildern fürs Scrollen | Film zum Scrollen, Handy und Tablet hochkant |
 
