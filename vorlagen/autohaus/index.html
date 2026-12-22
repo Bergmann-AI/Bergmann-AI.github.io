@@ -14,13 +14,13 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)"
-        imagesrcset="assets/img/aufbau-handy-start-800.avif 800w"
+        imagesrcset="assets/img/aufbau-handy-start-720.avif 720w, assets/img/aufbau-handy-start-1080.avif 1080w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference)"
         imagesrcset="assets/img/aufbau-start-1280.avif 1280w, assets/img/aufbau-start-1920.avif 1920w"
         imagesizes="max(100vw, 178vh)" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 4/5) and (prefers-reduced-motion: reduce)"
-        imagesrcset="assets/img/aufbau-handy-ende-800.avif 800w"
+        imagesrcset="assets/img/aufbau-handy-ende-720.avif 720w, assets/img/aufbau-handy-ende-1080.avif 1080w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 4/5) and (prefers-reduced-motion: reduce)"
         imagesrcset="assets/img/aufbau-ende-1280.avif 1280w, assets/img/aufbau-ende-1920.avif 1920w"
@@ -108,14 +108,14 @@
   <section class="held" id="top" aria-labelledby="held-titel">
     <div class="held__buehne" aria-hidden="true">
       <picture class="held__bild held__bild--start">
-        <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/aufbau-handy-start-800.avif 800w" sizes="100vw">
-        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/aufbau-handy-start-800.webp 800w" sizes="100vw">
+        <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/aufbau-handy-start-720.avif 720w, assets/img/aufbau-handy-start-1080.avif 1080w" sizes="100vw">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/aufbau-handy-start-720.webp 720w, assets/img/aufbau-handy-start-1080.webp 1080w" sizes="100vw">
         <source type="image/avif" srcset="assets/img/aufbau-start-1280.avif 1280w, assets/img/aufbau-start-1920.avif 1920w" sizes="max(100vw, 178vh)">
         <img src="assets/img/aufbau-start-1920.webp" srcset="assets/img/aufbau-start-1280.webp 1280w, assets/img/aufbau-start-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" style="background:#5e4638">
       </picture>
       <picture class="held__bild held__bild--ende">
-        <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/aufbau-handy-ende-800.avif 800w" sizes="100vw">
-        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/aufbau-handy-ende-800.webp 800w" sizes="100vw">
+        <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/aufbau-handy-ende-720.avif 720w, assets/img/aufbau-handy-ende-1080.avif 1080w" sizes="100vw">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/aufbau-handy-ende-720.webp 720w, assets/img/aufbau-handy-ende-1080.webp 1080w" sizes="100vw">
         <source type="image/avif" srcset="assets/img/aufbau-ende-1280.avif 1280w, assets/img/aufbau-ende-1920.avif 1920w" sizes="max(100vw, 178vh)">
         <img src="assets/img/aufbau-ende-1920.webp" srcset="assets/img/aufbau-ende-1280.webp 1280w, assets/img/aufbau-ende-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" style="background:#594034">
       </picture>
@@ -131,16 +131,15 @@
       <video class="held__video" muted playsinline preload="auto" disablepictureinpicture
              data-held-video
              data-gross="assets/video/aufbau-1920.mp4"
-             data-klein="assets/video/aufbau-handy-800.mp4"></video>
-      <div class="held__vorhang" data-vorhang></div>
+             data-klein="assets/video/aufbau-handy-1080.mp4"></video>
       <div class="held__blende"></div>
     </div>
 
     <div class="wrap held__text">
       <h1 class="held__titel" id="held-titel" data-zeigen style="--i:0">Gebrauchte Sportwagen in Halle (Westf.)</h1>
       <div class="held__seite">
-        <p class="held__lead" data-zeigen style="--i:1">Dazu Limousinen und Geländewagen. Jedes Auto steht in unserem Ausstellungsraum, und Sie können es nach Termin fahren.</p>
-        <p class="held__fakt" data-zeigen style="--i:2"><span data-heute>Montag bis Samstag geöffnet</span><span class="held__trenner" aria-hidden="true"></span><span>Kreisstraße, Künsebeck</span></p>
+        <p class="held__lead" data-zeigen style="--i:1">Dazu Limousinen und Geländewagen.<span class="held__zusatz"> Jedes Auto steht in unserem Ausstellungsraum, und Sie können es nach Termin fahren.</span></p>
+        <p class="held__fakt" data-zeigen style="--i:2"><span data-heute>Montag bis Samstag geöffnet</span><span class="held__trenner" aria-hidden="true"></span><span class="held__ort">Kreisstraße, Künsebeck</span></p>
         <div class="knoepfe" data-zeigen style="--i:3">
           <a class="knopf knopf--haupt" href="#fahrzeuge">Fahrzeuge ansehen</a>
           <a class="knopf" href="#ankauf">Auto verkaufen</a>
@@ -344,15 +343,15 @@
       <div class="fahrt__buehne">
         <div class="fahrt__film" aria-hidden="true">
           <picture class="fahrt__bild">
-            <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/rundgang-handy-start-720.avif 720w" sizes="100vw">
-            <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/rundgang-handy-start-720.webp 720w" sizes="100vw">
+            <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/rundgang-handy-start-720.avif 720w, assets/img/rundgang-handy-start-1080.avif 1080w" sizes="100vw">
+            <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/rundgang-handy-start-720.webp 720w, assets/img/rundgang-handy-start-1080.webp 1080w" sizes="100vw">
             <source type="image/avif" srcset="assets/img/rundgang-start-1280.avif 1280w, assets/img/rundgang-start-1920.avif 1920w" sizes="max(100vw, 178vh)">
             <img src="assets/img/rundgang-start-1920.webp" srcset="assets/img/rundgang-start-1280.webp 1280w, assets/img/rundgang-start-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" alt="" loading="lazy" decoding="async" style="background:#683a2e">
           </picture>
           <video class="fahrt__video" muted playsinline preload="none" disablepictureinpicture
                  data-scrub-video
                  data-gross="assets/video/rundgang-1920.mp4"
-                 data-klein="assets/video/rundgang-handy-720.mp4"></video>
+                 data-klein="assets/video/rundgang-handy-1080.mp4"></video>
           <div class="fahrt__blende"></div>
         </div>
 

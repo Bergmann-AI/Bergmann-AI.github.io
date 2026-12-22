@@ -287,10 +287,8 @@ main > section[id] { scroll-margin-top: calc(-1 * var(--kopf-h)); }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
 .held__bild--ende { display: none; }
-.held__video { opacity: 0; transition: opacity 500ms var(--ease-out); }
+.held__video { opacity: 0; transition: opacity 700ms ease-in-out; }
 .held__video.laeuft { opacity: 1; }
-.held__vorhang { position: absolute; inset: 0; background: var(--stage); opacity: 0; transition: opacity 420ms var(--ease-out); }
-.held__vorhang.zu { opacity: 1; }
 .held__blende {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(0deg, rgb(var(--schleier) / 1) 0%, rgb(var(--schleier) / 0.86) 14%, rgb(var(--schleier) / 0.36) 27%, rgb(var(--schleier) / 0) 40%);
@@ -647,18 +645,22 @@ html .berater-btn:active { transition: transform var(--dur-druck) var(--ease-out
 /* =====================================================================
    Tablet und Handy
    ===================================================================== */
-/* Hochkant (Tablet und Handy): quadratischer Film oben, Text darunter */
+/* Hochkant (Tablet und Handy): Film oben über die volle Breite, Text darunter */
 @media (max-aspect-ratio: 4/5) {
-  .held__buehne { inset: 0 0 auto 0; height: min(100vw, 66svh); }
+  .held__buehne { inset: 0 0 auto 0; height: min(108.34vw, 66svh); }
   .held__bild img, .held__video { object-position: 50% 50%; }
-  .held__blende { background: linear-gradient(0deg, rgb(var(--schleier) / 1) 0%, rgb(var(--schleier) / 0.5) 12%, rgb(var(--schleier) / 0) 26%); }
-  .fahrt__film { inset: calc(var(--kopf-h) + 72px) 0 auto 0; height: min(100vw, 54svh); }
+  .held__blende {
+    background:
+      linear-gradient(0deg, rgb(var(--schleier) / 1) 0%, rgb(var(--schleier) / 0.5) 12%, rgb(var(--schleier) / 0) 26%),
+      linear-gradient(180deg, rgb(var(--schleier) / 0.6) 0%, rgb(var(--schleier) / 0) 22%);
+  }
+  .fahrt__film { inset: var(--kopf-h) 0 auto 0; height: min(127.8vw, 100svh - var(--kopf-h) - var(--leiste-h, 0px) - 190px); }
   .fahrt__blende {
     background:
       linear-gradient(0deg, rgb(var(--schleier) / 1) 0%, rgb(var(--schleier) / 0) 22%),
-      linear-gradient(180deg, rgb(var(--schleier) / 1) 0%, rgb(var(--schleier) / 0) 14%);
+      linear-gradient(180deg, rgb(var(--schleier) / 0.9) 0%, rgb(var(--schleier) / 0.62) 14%, rgb(var(--schleier) / 0) 32%);
   }
-  .rm .takte, .statisch .takte, html:not(.js) .takte { margin-top: calc(min(100vw, 54svh) + 48px); }
+  .rm .takte, .statisch .takte, html:not(.js) .takte { margin-top: calc(min(127.8vw, 100svh - var(--kopf-h) - var(--leiste-h, 0px) - 190px) - 20px); }
 }
 /* Tablet: Foto links, Daten rechts, drei gleiche Zeilen */
 @media (min-width: 621px) and (max-width: 960px) {
@@ -781,19 +783,17 @@ html .berater-btn:active { transition: transform var(--dur-druck) var(--ease-out
 }
 /* Handy mit wenig Höhe (auch, wenn die Browserleisten sichtbar sind) */
 @media (max-width: 760px) and (max-height: 760px) and (max-aspect-ratio: 4/5) {
-  .held__buehne { height: min(100vw, 45svh); }
-  .fahrt__film { height: min(100vw, 47svh); }
-  .held__bild img, .held__video { object-position: 50% 55%; }
+  .held__buehne { height: min(108.34vw, 55svh); }
   .held__titel { font-size: clamp(1.75rem, 8.4vw, 2.15rem); }
-  .held__text { gap: 14px; padding-top: calc(min(100vw * 0.8, 45svh - 20vw) + 10px); }
+  .held__text { gap: 14px; padding-top: calc(var(--kopf-h) + 24px); }
+  .held__zusatz, .held__ort { display: none; } /* Platz fürs Auto; beides steht weiter unten noch einmal */
   .held__lead { font-size: 16px; line-height: 1.45; }
   .held__fakt { margin-top: 10px; gap: 2px; }
   .held .knoepfe { margin-top: 16px; gap: 8px; flex-wrap: nowrap; }
   .held .knoepfe .knopf { padding: 0 8px; font-size: 15px; white-space: nowrap; }
 }
 @media (max-width: 340px) {
-  .held__buehne { height: 41svh; }
-  .held__text { padding-top: calc(41svh - 20vw + 6px); gap: 10px; }
+  .held__text { gap: 10px; }
   .held__titel { font-size: 1.6rem; }
   .held__lead { font-size: 15px; }
   .held .knoepfe { margin-top: 12px; }

@@ -47,7 +47,7 @@
     if (zeilen[gruppe]) zeilen[gruppe].classList.add('ist-heute');
   }
 
-  /* Passende Datei setzen: quer für breite, quadratisch für hochkante Bildschirme */
+  /* Passende Datei setzen: Querformat für breite, Hochformat für hochkante Bildschirme */
   function quelleSetzen(video) {
     var src = klein.matches ? video.dataset.klein : video.dataset.gross;
     if (video.dataset.aktuell === src) return;
@@ -58,12 +58,12 @@
 
   /* ------------------------------------------------------------------
      1 · Einstieg: Video läuft einmal, bleibt kurz auf dem fertigen Auto
-     stehen, blendet über Schwarz und beginnt von vorn. Pause-Knopf (WCAG 2.2.2).
+     stehen, blendet weich in den leeren Raum über und beginnt von vorn.
+     Pause-Knopf (WCAG 2.2.2).
      ------------------------------------------------------------------ */
   function heldVideo() {
     var v = document.querySelector('[data-held-video]');
     var knopf = document.querySelector('[data-video-knopf]');
-    var vorhang = document.querySelector('[data-vorhang]');
     if (!v || !knopf) return;
 
     var vomNutzerAngehalten = weniger; // bei weniger Bewegung startet nichts von selbst
@@ -84,14 +84,14 @@
     v.addEventListener('ended', function () {
       if (vomNutzerAngehalten || statisch) return;
       clearTimeout(warte);
-      /* Das fertige Auto bleibt stehen, dann Schwarzblende und von vorn */
+      /* Das fertige Auto bleibt stehen. Dann blendet der Film aus, darunter liegt das
+         Startbild (gleiches Bild wie Filmanfang): kein Schwarz, kein Sprung. */
       warte = setTimeout(function () {
-        vorhang.classList.add('zu');
+        v.classList.remove('laeuft');
         warte = setTimeout(function () {
           v.currentTime = 0;
           abspielen();
-          vorhang.classList.remove('zu');
-        }, 460);
+        }, 760);
       }, 5000);
     });
 
@@ -108,7 +108,6 @@
       } else {
         vomNutzerAngehalten = true;
         clearTimeout(warte);
-        vorhang.classList.remove('zu');
         v.pause();
         knopfZeigen(true);
       }
@@ -137,8 +136,8 @@
   }
 
   /* ------------------------------------------------------------------
-     3 · Probefahrt: Der Film folgt dem Scrollen (jedes vierte Bild ein
-     Schlüsselbild, darum ruckelfrei). Drei Takte: Ansehen, Einsteigen, Losfahren.
+     3 · Probefahrt: Der Film folgt dem Scrollen (dichte Schlüsselbilder,
+     darum ruckelfrei). Drei Takte: Ansehen, Einsteigen, Losfahren.
      ------------------------------------------------------------------ */
   function scrubVideo() {
     var sektion = document.querySelector('[data-fahrt]');
@@ -152,7 +151,7 @@
       return;
     }
 
-    var ziel = 0, ist = 0, laeuft = false, geladen = false, offen = null, aktiv = -1;
+    var ziel = 0, ist = 0, laeuft = false, zuletzt = 0, geladen = false, offen = null, aktiv = -1;
     /* Schwellen passend zum Film: Heck bis 0,26 (die Tür geht auf), Einsteigen bis 0,72, danach am Lenkrad */
     var GRENZEN = [0.26, 0.72];
 
@@ -185,7 +184,7 @@
       /* kurzer Halt am Anfang und am Ende der Bahn */
       var p = Math.min(1, Math.max(0, (ist - 0.04) / 0.88));
       var t = p * (v.duration - 0.05);
-      if (Math.abs(v.currentTime - t) < 1 / 60) return;
+      if (Math.abs(v.currentTime - t) < 1 / 120) return;
       if (v.seeking) { offen = t; return; }
       v.currentTime = t;
     }
@@ -203,8 +202,11 @@
       });
     }
 
-    function tick() {
-      ist += (ziel - ist) * 0.22;
+    /* Nachlauf nach Zeit statt nach Bildern: gleich weich bei 60 und 120 Hz */
+    function tick(jetzt) {
+      var dt = Math.min(50, Math.max(0, jetzt - zuletzt));
+      zuletzt = jetzt;
+      ist += (ziel - ist) * (1 - Math.exp(-dt / 90));
       if (Math.abs(ziel - ist) < 0.0005) ist = ziel;
       setzen();
       takteZeigen();
@@ -213,7 +215,7 @@
 
     function beiScroll() {
       ziel = fortschritt();
-      if (!laeuft) { laeuft = true; requestAnimationFrame(tick); }
+      if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(tick); }
     }
 
     if ('IntersectionObserver' in window) {
