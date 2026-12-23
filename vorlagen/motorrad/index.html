@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motorradwerkstatt in Lengerich: Inspektion und Reparatur – Kaltstart</title>
+  <meta name="description" content="Motorradwerkstatt in Lengerich für alle Marken. Fehler nach Drehzahl finden, Inspektion nach Kilometerstand ausrechnen, Termin anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08110e">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fugaz-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/chivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Motorradwerkstatt" (Bergmann AI). Fantasie-Marke "Motorradwerkstatt Kaltstart".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M5 25A13 13 0 1 1 27 25" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/><path d="M16 19 23 10" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/><circle cx="16" cy="19" r="2.600" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Motorradwerkstatt Kaltstart, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kaltstart</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#gas">Fehlersuche</a></li><li><a href="#km">Inspektion</a></li><li><a href="#halle">Preise</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kaltstart</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#gas">Fehlersuche</a></li><li><a href="#km">Inspektion</a></li><li><a href="#halle">Preise</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schrauben-hoch-560.avif 560w, assets/img/schrauben-hoch-840.avif 840w, assets/img/schrauben-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schrauben-hoch-840.webp"><source type="image/avif" srcset="assets/img/schrauben-1280.avif 1280w, assets/img/schrauben-1920.avif 1920w, assets/img/schrauben-2560.avif 2560w" sizes="100vw"><img src="assets/img/schrauben-1920.webp" width="2560" height="1439" alt="Person kniet nachts neben einem Motorrad und schraubt" style="background:#0e1511" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Motorrad&shy;werkstatt <br>in Lengerich</h1>
+    <div class="held__unten"><p class="held__lead">Alle Marken, auch die, für die es keinen Händler mehr gibt. Inspektion ab 149 €, der Preis steht vorher fest.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#gas">Fehler suchen</a></div></div>
+  </div>
+</section>
+
+<section class="gas" id="gas" aria-labelledby="gas-t" data-gas data-fehler='{"leerlauf": 1100, "anfahren": 3200, "landstrasse": 5800, "oben": 8900}'>
+  <picture class="gas__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/dunkel-hoch-560.avif 560w, assets/img/dunkel-hoch-840.avif 840w, assets/img/dunkel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/dunkel-hoch-840.webp"><source type="image/avif" srcset="assets/img/dunkel-1280.avif 1280w, assets/img/dunkel-1920.avif 1920w, assets/img/dunkel-2560.avif 2560w" sizes="100vw"><img src="assets/img/dunkel-1920.webp" width="2560" height="1439" alt="Altes Motorrad in einer dunklen Werkstatt" style="background:#14161b" loading="lazy" decoding="async"></picture>
+  <div class="gas__blende" aria-hidden="true"></div>
+  <div class="wrap gas__in">
+    <canvas class="gas__uhr" aria-hidden="true"></canvas>
+    <div class="gas__text">
+      <h2 class="titel" id="gas-t">Wann macht es Ärger?</h2>
+      <div class="wahl" role="group" aria-label="Drehzahlbereich wählen" data-wahl="fehler"><button type="button" aria-pressed="true" data-wert="leerlauf">Im Leerlauf</button><button type="button" aria-pressed="false" data-wert="anfahren">Beim Anfahren</button><button type="button" aria-pressed="false" data-wert="landstrasse">Auf der Landstraße</button><button type="button" aria-pressed="false" data-wert="oben">Ganz oben</button></div>
+      <div class="gas__rat" aria-live="polite"><div data-rat="leerlauf"><h3>Geht an der Ampel aus</h3><p>Oft sind es Vergaser oder Drosselklappen. Reinigen und abgleichen.</p><p class="gas__preis">ab 120 €</p></div><div data-rat="anfahren" hidden><h3>Ruckelt und stottert</h3><p>Zündkerzen, Kupplung oder zu wenig Spannung. Das messen wir zuerst.</p><p class="gas__preis">ab 60 €</p></div><div data-rat="landstrasse" hidden><h3>Vibriert in den Füßen</h3><p>Meist Kette, Radlager oder ein Reifen mit Standplatte vom Winter.</p><p class="gas__preis">ab 90 €</p></div><div data-rat="oben" hidden><h3>Zieht nicht mehr durch</h3><p>Luftfilter, Ventilspiel, Einspritzung. In dieser Reihenfolge.</p><p class="gas__preis">ab 180 €</p></div></div>
+      <div class="gas__knoepfe"><button type="button" class="knopf gas__griff" data-griff>Gas geben, gedrückt halten</button><button type="button" class="knopf knopf--neben" data-ton aria-pressed="false">Ton an</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="km" id="km" aria-labelledby="km-t" data-km data-teile='[ ["Ölwechsel mit Filter", 10000, 119], ["Reifen hinten", 8000, 189], ["Bremsbeläge vorn", 15000, 99], ["Zündkerzen", 20000, 79], ["Kettensatz", 20000, 229], ["Ventilspiel", 24000, 289], ["Gabelöl", 30000, 149] ]'>
+  <div class="wrap km__in">
+    <h2 class="km__titel" id="km-t">Was ist bei Ihrem Kilometerstand dran?</h2>
+    <div class="zaehler" aria-hidden="true" data-zaehler><span class="walze"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="walze"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="walze"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="walze"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><span class="walze"><i><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></i></span><em>km</em></div>
+    <div class="km__regler"><label class="nur-vorlesen" for="km-w">Kilometerstand</label><input class="regler" id="km-w" type="range" min="1000" max="60000" step="1000" value="24000"></div>
+    <div class="km__unten"><ul class="teile"><li data-teil="0"><b>Ölwechsel mit Filter</b><span data-wann></span></li><li data-teil="1"><b>Reifen hinten</b><span data-wann></span></li><li data-teil="2"><b>Bremsbeläge vorn</b><span data-wann></span></li><li data-teil="3"><b>Zündkerzen</b><span data-wann></span></li><li data-teil="4"><b>Kettensatz</b><span data-wann></span></li><li data-teil="5"><b>Ventilspiel</b><span data-wann></span></li><li data-teil="6"><b>Gabelöl</b><span data-wann></span></li></ul><div class="km__summe" aria-live="polite"><p>Jetzt fällig, mit Teilen</p><strong data-summe></strong><a class="knopf" href="#termin" data-setze="Worum geht es=Inspektion" data-km-weiter>Damit anfragen</a></div></div>
+  </div>
+</section>
+
+<section class="voll" id="halle" aria-labelledby="halle-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1440" alt="Mechaniker arbeitet in der Werkstatt an einem gelben Geländemotorrad" style="background:#574f44" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="halle-t" data-zeigen>Im März wollen alle. <br>Kommen Sie im Januar.</h2>
+    <dl class="preisliste"><div data-zeigen><dt>Inspektion klein</dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Reifenwechsel, Räder ausgebaut</dt><dd>25 €</dd></div><div data-zeigen style="--i:2"><dt>HU mit Vorabcheck, dienstags</dt><dd>98 €</dd></div><div data-zeigen style="--i:3"><dt>Winterlager je Monat</dt><dd>35 €</dd></div><div data-zeigen style="--i:4"><dt>Abholen im Umkreis von 30 km</dt><dd>45 €</dd></div><div data-zeigen style="--i:5"><dt>Fehler suchen, je halbe Stunde</dt><dd>44 €</dd></div></dl></div>
+</section>
+
+<section class="teil" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Termin anfragen</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie dazu, was es für eine Maschine ist und seit wann es klappert.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/zylinder-800.avif 800w, assets/img/zylinder-1200.avif 1200w, assets/img/zylinder-1800.avif 1800w, assets/img/zylinder-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/zylinder-1200.webp" width="2400" height="1500" alt="Hände schrauben an einem kleinen Motor" style="background:#8e8d86" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>8–14 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>9–12 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Industriestraße,+Lengerich" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="halle@kaltstart.example" data-betreff="Werkstatttermin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit Termin und Preis." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Worum geht es" value="Inspektion" checked><span>Inspektion</span></label><label class="chip"><input type="radio" name="Worum geht es" value="Reparatur"><span>Reparatur</span></label><label class="chip"><input type="radio" name="Worum geht es" value="Reifen"><span>Reifen</span></label><label class="chip"><input type="radio" name="Worum geht es" value="HU"><span>HU</span></label><label class="chip"><input type="radio" name="Worum geht es" value="Winterlager"><span>Winterlager</span></label></div></fieldset>
+      <div class="feld"><label for="f-motorrad">Marke, Modell, Baujahr <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-motorrad" name="Motorrad" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-motorrad"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-motorrad" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-kilometerstand">Kilometerstand</label><div class="feld__zeile"><input id="f-kilometerstand" name="Kilometerstand" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-fehler">Was macht es?</label><div class="feld__zeile"><input id="f-fehler" name="Fehler" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-wunschtag">Welcher Tag passt?</label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir noch wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Motorradwerkstatt Kaltstart, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kaltstart</span></a>
+    <p class="fuss__zeile">Motorradwerkstatt Kaltstart, Industriestraße, Lengerich</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Intervalle, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
