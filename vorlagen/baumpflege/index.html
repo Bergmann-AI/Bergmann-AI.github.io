@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Baumpflege in Bad Lippspringe: Schnitt, Pflege, Fällung – Kronenwerk</title>
+  <meta name="description" content="Baumpflege in Bad Lippspringe. Kronenschnitt mit Seil statt Hebebühne, Totholz, Baumkontrolle und Fällung. Lichten Sie hier selbst eine Krone aus.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/domine-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/niramit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/niramit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Baumpflege" (Bergmann AI). Fantasie-Marke "Baumpflege Kronenwerk".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 30V14M16 21l-6-5M16 18l6-5" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/><path d="M16 2c7 0 12 4 12 10 0 3-2 5-4 6M16 2C9 2 4 6 4 12c0 3 2 5 4 6" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Baumpflege Kronenwerk, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kronenwerk</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#krone">Krone schneiden</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Baum anschauen lassen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kronenwerk</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#krone">Krone schneiden</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Baum anschauen lassen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kiefer-hoch-560.avif 560w, assets/img/kiefer-hoch-840.avif 840w, assets/img/kiefer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kiefer-hoch-840.webp"><source type="image/avif" srcset="assets/img/kiefer-1280.avif 1280w, assets/img/kiefer-1920.avif 1920w, assets/img/kiefer-2560.avif 2560w" sizes="100vw"><img src="assets/img/kiefer-1920.webp" width="2560" height="1440" alt="Baumpfleger hängt am Seil in einer hohen Kiefer vor blauem Himmel" style="background:#7887a5" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Baumpflege in Bad Lippspringe</h1>
+    <div class="held__unten"><p class="held__lead">Wir klettern am Seil. Ihr Rasen bleibt heil, und es muss keine Hebebühne durch den Garten.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Baum anschauen lassen</a><a class="knopf knopf--neben" href="#krone">Krone schneiden</a></div></div>
+  </div>
+</section>
+
+<section class="krone" id="krone" aria-labelledby="krone-t" data-krone>
+  <canvas role="img" aria-label="Laubbaum in 3D, ein Kletterer hängt in der Krone"></canvas>
+  <div class="wrap krone__in"><div class="krone__pult">
+    <h2 class="titel" id="krone-t">Wie viel darf weg?</h2>
+    <div class="krone__reg"><label for="schnitt">Krone auslichten</label><output data-pro>12 %</output></div>
+    <input class="regler" id="schnitt" type="range" min="0" max="30" value="12">
+    <p class="krone__satz" aria-live="polite" data-satz></p>
+    <div class="krone__reg"><label for="monat">Monat</label><output data-mon>Oktober</output></div>
+    <input class="regler" id="monat" type="range" min="1" max="12" value="10">
+    <p class="krone__satz" aria-live="polite" data-recht></p>
+    <div class="krone__fuss"><p><b data-preis></b><span>bei 12 Metern Höhe, mit Abfuhr</span></p><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-kweiter>So anfragen</a></div>
+  </div></div>
+</section>
+
+<section class="leist teil" id="leistungen" aria-labelledby="leist-t">
+  <div class="wrap leist__in">
+    <div><h2 class="titel" id="leist-t" data-zeigen>Leistungen</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Baumkontrolle<small>mit Protokoll für Versicherung und Stadt</small></dt><dd>ab 95 €</dd></div><div data-zeigen style="--i:1"><dt>Totholz entfernen<small>bevor es von allein kommt</small></dt><dd>ab 280 €</dd></div><div data-zeigen style="--i:2"><dt>Kronenschnitt<small>auslichten, einkürzen, vom Dach weg</small></dt><dd>ab 390 €</dd></div><div data-zeigen style="--i:3"><dt>Fällung<small>Stück für Stück, auch neben dem Haus</small></dt><dd>ab 650 €</dd></div><div data-zeigen style="--i:0"><dt>Stubben fräsen<small>bis 30 Zentimeter unter den Rasen</small></dt><dd>ab 120 €</dd></div></dl></div>
+    <div class="leist__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/schnitt-800.avif 800w, assets/img/schnitt-1200.avif 1200w, assets/img/schnitt-1800.avif 1800w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/schnitt-1200.webp" width="1800" height="1351" alt="Kletterer schneidet Äste in einer kahlen Baumkrone" style="background:#7f7872" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/krone-hoch-560.avif 560w, assets/img/krone-hoch-840.avif 840w, assets/img/krone-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/krone-hoch-840.webp"><source type="image/avif" srcset="assets/img/krone-1280.avif 1280w, assets/img/krone-1920.avif 1920w, assets/img/krone-2560.avif 2560w" sizes="100vw"><img src="assets/img/krone-1920.webp" width="2560" height="1440" alt="Zwei Kletterer in der kahlen Krone eines großen Baums vor grauem Himmel" style="background:#908c8c" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So läuft es ab</h2>
+    <ol class="weg"><li data-zeigen><h3>Anschauen</h3><p>Wir kommen vorbei, sehen uns Stamm, Wurzeln und Krone an und nennen einen Festpreis.</p></li><li data-zeigen style="--i:1"><h3>Nachfragen</h3><p>Manche Bäume stehen unter Schutz. Den Antrag bei der Stadt machen wir mit Ihnen zusammen.</p></li><li data-zeigen style="--i:2"><h3>Schneiden</h3><p>Am Abend ist geharkt. Holz und Hackschnitzel dürfen Sie behalten.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Baum anschauen lassen</h2><p class="lead" data-zeigen style="--i:1">Der erste Termin kostet nichts. Ein Foto vom Baum in der E-Mail hilft uns sehr.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–17 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>7–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>bei Sturmschaden</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Am+Arminiuspark,+Bad+Lippspringe" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hallo@kronenwerk.example" data-betreff="Baumpflege" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden und ein Foto anhängen." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was ist zu tun?</legend><div class="chips"><label class="chip"><input type="radio" name="Arbeit" value="Kronenschnitt" checked><span>Kronenschnitt</span></label><label class="chip"><input type="radio" name="Arbeit" value="Totholz"><span>Totholz</span></label><label class="chip"><input type="radio" name="Arbeit" value="Fällung"><span>Fällung</span></label><label class="chip"><input type="radio" name="Arbeit" value="Kontrolle"><span>Kontrolle</span></label><label class="chip"><input type="radio" name="Arbeit" value="Sturmschaden"><span>Sturmschaden</span></label></div></fieldset>
+      <div class="feld"><label for="f-baum">Welcher Baum, wie hoch?</label><div class="feld__zeile"><input id="f-baum" name="Baum" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-schnitt">Umfang und Zeit</label><div class="feld__zeile"><input id="f-schnitt" name="Schnitt" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-ort">Ort und Straße <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Baumpflege Kronenwerk, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kronenwerk</span></a>
+    <p class="fuss__zeile">Baumpflege Kronenwerk, am Arminiuspark, Bad Lippspringe</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Baum anschauen lassen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
