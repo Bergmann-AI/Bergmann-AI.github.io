@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Musikschule in Harsewinkel: Klavier, Gitarre, Schlagzeug – Auftakt</title>
+  <meta name="description" content="Musikschule in Harsewinkel. Auf der Startseite das erste Lied spielen, Instrument nach Alter finden, Preise pro Monat. Probestunde 15 €.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/darker-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Musikschule" (Bergmann AI). Fantasie-Marke "Musikschule Auftakt".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M12 24V6l16-4v18" fill="none" stroke="currentColor" stroke-width="3.500"/><ellipse cx="8" cy="25" rx="5.500" ry="4.500" fill="currentColor"/><ellipse cx="24" cy="21" rx="5.500" ry="4.500" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Musikschule Auftakt, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Auftakt</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#instrument">Instrument finden</a></li><li><a href="#preise">Preise</a></li><li><a href="#erwachsene">Für Erwachsene</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Probestunde anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Auftakt</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#instrument">Instrument finden</a></li><li><a href="#preise">Preise</a></li><li><a href="#erwachsene">Für Erwachsene</a></li><li><a href="#anfrage">Probestunde anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-klavier>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Musikschule in Harsewinkel</h1>
+    <div class="held__reihe"><p class="held__lead" aria-live="polite" data-hinweis>Drücken Sie die bunte Taste. Nach elf Tönen haben Sie Ihr erstes Lied gespielt.</p><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Probestunde anfragen</a><button class="knopf knopf--neben" type="button" data-vor>Lied vorspielen</button></div></div>
+  </div>
+  <div class="klavier"><div class="klavier__breit"><picture class="klavier__bild"><source type="image/avif" srcset="assets/img/tasten-1280.avif 1280w, assets/img/tasten-1920.avif 1920w, assets/img/tasten-2560.avif 2560w" sizes="(max-width: 760px) 145vw, 100vw"><img src="assets/img/tasten-1920.webp" width="2560" height="1481" alt="Klaviertasten von vorn, bildfüllend" style="background:#898883" fetchpriority="high" decoding="async"></picture><button type="button" class="taste" data-ton="C4" aria-label="C" style="left:3.000%;width:8.083%;--f:#e5392f"><span>C</span></button><button type="button" class="taste" data-ton="D4" aria-label="D" style="left:11.667%;width:8.083%;--f:#f0792b"><span>D</span></button><button type="button" class="taste" data-ton="E4" aria-label="E" style="left:20.417%;width:8.167%;--f:#f2bd16"><span>E</span></button><button type="button" class="taste" data-ton="F4" aria-label="F" style="left:29.250%;width:8.083%;--f:#79b93c"><span>F</span></button><button type="button" class="taste" data-ton="G4" aria-label="G" style="left:38.000%;width:8.083%;--f:#138f5a"><span>G</span></button><button type="button" class="taste" data-ton="A4" aria-label="A" style="left:46.750%;width:8.000%;--f:#1b84c6"><span>A</span></button><button type="button" class="taste" data-ton="B4" aria-label="H" style="left:55.500%;width:8.083%;--f:#d6408a"><span>H</span></button><button type="button" class="taste" data-ton="C5" aria-label="hohes C" style="left:64.250%;width:8.083%;--f:#e5392f"></button><button type="button" class="taste" data-ton="D5" aria-label="hohes D" style="left:73.000%;width:8.083%;--f:#f0792b"></button><button type="button" class="taste" data-ton="E5" aria-label="hohes E" style="left:81.750%;width:8.083%;--f:#f2bd16"></button><button type="button" class="taste" data-ton="F5" aria-label="hohes F" style="left:90.667%;width:8.083%;--f:#79b93c"></button><button type="button" class="taste taste--schwarz" data-ton="C#4" aria-label="Cis" style="left:6.917%;width:6.000%;--f:#8fb4ff"></button><button type="button" class="taste taste--schwarz" data-ton="D#4" aria-label="Dis" style="left:18.417%;width:5.750%;--f:#8fb4ff"></button><button type="button" class="taste taste--schwarz" data-ton="F#4" aria-label="Fis" style="left:33.750%;width:5.417%;--f:#8fb4ff"></button><button type="button" class="taste taste--schwarz" data-ton="G#4" aria-label="Gis" style="left:43.750%;width:5.417%;--f:#8fb4ff"></button><button type="button" class="taste taste--schwarz" data-ton="A#4" aria-label="B" style="left:53.750%;width:5.417%;--f:#8fb4ff"></button><button type="button" class="taste taste--schwarz" data-ton="C#5" aria-label="hohes Cis" style="left:68.750%;width:5.583%;--f:#8fb4ff"></button><button type="button" class="taste taste--schwarz" data-ton="D#5" aria-label="hohes Dis" style="left:79.750%;width:5.833%;--f:#8fb4ff"></button></div></div>
+</section>
+
+<section class="teil" id="instrument" aria-labelledby="instrument-t" data-alter>
+  <div class="wrap instrument">
+    <div><h2 class="titel" id="instrument-t" data-zeigen>Ab wann geht was?</h2><p class="lead" data-zeigen style="--i:1">Stellen Sie das Alter ein. Nach oben gibt es keine Grenze.</p>
+    <div class="alter" data-zeigen style="--i:2"><label for="alter">Alter</label><output for="alter" data-jahre>7</output><input id="alter" type="range" min="2" max="16" value="7"></div>
+    <div class="foto instrument__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/gitarre-800.avif 800w, assets/img/gitarre-1200.avif 1200w, assets/img/gitarre-1800.avif 1800w, assets/img/gitarre-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 45vw"><img src="assets/img/gitarre-1200.webp" width="2400" height="1800" alt="Kind übt Gitarre, eine ältere Person hilft beim Greifen" style="background:#7e7368" loading="lazy" decoding="async"></picture></div></div>
+    <ul class="liste" data-zeigen style="--i:1"><li data-von="2" data-bis="5"><b>Musikgarten</b><span>2 bis 5, mit einem Elternteil</span></li><li data-von="5" data-bis="99"><b>Blockflöte</b><span>ab 5</span></li><li data-von="5" data-bis="99"><b>Geige</b><span>ab 5, Leihgeigen in jeder Größe</span></li><li data-von="6" data-bis="99"><b>Klavier</b><span>ab 6</span></li><li data-von="7" data-bis="99"><b>Gitarre</b><span>ab 7</span></li><li data-von="7" data-bis="99"><b>Schlagzeug</b><span>ab 7, üben mit E-Drums</span></li><li data-von="8" data-bis="99"><b>Trompete</b><span>ab 8, wenn die Schneidezähne fest sind</span></li><li data-von="9" data-bis="99"><b>Klarinette</b><span>ab 9</span></li><li data-von="10" data-bis="99"><b>Saxofon</b><span>ab 10</span></li><li data-von="12" data-bis="99"><b>Gesang</b><span>ab 12</span></li><li data-von="12" data-bis="99"><b>Band</b><span>ab 12, nach etwa einem Jahr Unterricht</span></li></ul>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise"><div><h2 class="titel" id="preise-t" data-zeigen>Preise im Monat</h2><p class="lead" data-zeigen style="--i:1">Einmal pro Woche, außer in den Ferien. Der Preis bleibt trotzdem jeden Monat gleich. Kündigen können Sie zum Halbjahr.</p></div>
+  <dl data-zeigen style="--i:1"><div><dt>Allein<span>30 Minuten</span></dt><dd>84 €</dd></div><div><dt>Allein<span>45 Minuten</span></dt><dd>119 €</dd></div><div><dt>Zu zweit<span>45 Minuten, je Person</span></dt><dd>64 €</dd></div><div><dt>Musikgarten<span>45 Minuten, bis acht Kinder</span></dt><dd>32 €</dd></div><div><dt>Band<span>60 Minuten</span></dt><dd>38 €</dd></div><div><dt>Leihinstrument<span>Geige, Trompete, Saxofon</span></dt><dd>ab 14 €</dd></div></dl></div>
+</section>
+
+<section class="erw" id="erwachsene" aria-labelledby="erw-t">
+  <picture class="erw__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/erwachsen-hoch-560.avif 560w, assets/img/erwachsen-hoch-840.avif 840w, assets/img/erwachsen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/erwachsen-hoch-840.webp"><source type="image/avif" srcset="assets/img/erwachsen-1280.avif 1280w, assets/img/erwachsen-1920.avif 1920w, assets/img/erwachsen-2560.avif 2560w" sizes="100vw"><img src="assets/img/erwachsen-1920.webp" width="2560" height="1440" alt="Zwei Erwachsene beim Gitarrenunterricht am Fenster" style="background:#8e898f" loading="lazy" decoding="async"></picture>
+  <div class="erw__blende" aria-hidden="true"></div>
+  <div class="wrap erw__in"><h2 class="titel" id="erw-t" data-zeigen>Mit 40 anfangen? Klar.</h2>
+  <div class="erw__spalten"><p data-zeigen style="--i:1"><b>Zehnerkarte statt Vertrag</b>Zehnmal 45 Minuten für 390 €, ein Jahr gültig. Termine machen Sie von Mal zu Mal aus.</p><p data-zeigen style="--i:2"><b>Ihre Musik, nicht unsere</b>Sie bringen das Lied mit, wir machen es spielbar. Noten lernen Sie nebenbei.</p><p data-zeigen style="--i:3"><b>Kein Vorspielen</b>Zweimal im Jahr ist Konzert. Auf die Bühne geht nur, wer will.</p></div></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Einmal ausprobieren</h2><p class="lead" data-zeigen style="--i:1">30 Minuten für 15 €. Das Instrument stellen wir. Wenn Sie danach bleiben, ziehen wir den Betrag ab.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>13–20 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>13–18 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Clarholzer+Straße,+Harsewinkel" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="buero@musikschule-auftakt.example" data-betreff="Probestunde Musikschule" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schlagen Ihnen zwei Termine vor." novalidate>
+      <div class="feld"><label for="f-instrument">Instrument <span class=pflicht>(nötig)</span></label><select id="f-instrument" name="Instrument" aria-describedby="e-f-instrument"><option>Klavier</option><option>Gitarre</option><option>Geige</option><option>Schlagzeug</option><option>Trompete</option><option>Klarinette</option><option>Saxofon</option><option>Blockflöte</option><option>Gesang</option><option>Musikgarten</option><option>Band</option><option>Weiß ich noch nicht</option></select></div>
+      <div class="feld"><label for="f-alter">Alter der Person, die lernt</label><div class="feld__zeile"><input id="f-alter" name="Alter" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-zeit">Wann passt es?</label><div class="feld__zeile"><input id="f-zeit" name="Zeit" type="text" autocomplete="off" aria-describedby="h-f-zeit"></div><p class="feld__hilfe" id="h-f-zeit">Zum Beispiel dienstags ab 16 Uhr.</p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Schon Vorkenntnisse?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Probestunde anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Musikschule Auftakt, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Auftakt</span></a>
+    <p class="fuss__zeile">Musikschule Auftakt, Clarholzer Straße, Harsewinkel</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Probestunde anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
