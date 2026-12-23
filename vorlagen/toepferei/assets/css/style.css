@@ -1,5 +1,5 @@
 /* =====================================================================
-   Vorlage "Töpferei" – Drehscheibe zum Selberdrehen, Glasur läuft herunter
+   Vorlage "Töpferei" – Vier Gefäßformen mit Foto zum Umschalten
    Farben nur als Rollen. Für einen Kunden: nur den :root-Block anpassen.
    ===================================================================== */
 @font-face {
@@ -445,3 +445,11 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 1100px) { .kurse { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .held__titel { font-size: 17.400vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--haupt { display: none; } .held .knopf--neben { flex: 1; } .dreh { min-height: max(100svh, 760px); } .dreh__in { padding-block: 82px calc(var(--leiste-h) + 14px); } .dreh__oben { flex-direction: column; gap: 10px; } .dreh .titel { max-width: none; font-size: 40px; } .dreh__hilfe { max-width: none; font-size: 17px; } .dreh__unten { grid-template-columns: minmax(0, 1fr); gap: 10px; } .dreh .wahl { gap: 6px; max-width: none; } .dreh .wahl button { padding: 0 11px; font-size: 16px; min-height: 44px; } .dreh__unten p { margin-bottom: 5px; } .dreh__unten .knopf { display: none; } .dreh__mass { position: absolute; right: var(--rand); top: 190px; flex-direction: column; gap: 8px; text-align: right; } .dreh__mass b { font-size: 26px; } }
 @media (max-width: 560px) { .kurse { grid-template-columns: minmax(0, 1fr); } .kurse a { padding-block: 12px; } .kurse p { margin: 5px 0 6px; } }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+
+.szene { scroll-margin-top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); min-height: 100vh; min-height: 100svh; background: var(--szene, var(--bg)); } .szene .fotos { grid-column: 2; grid-row: 1; align-self: stretch; } .szene__in { grid-column: 1; grid-row: 1; align-self: center; width: 100%; max-width: none; margin: 0; padding: calc(var(--kopf-h) + 24px) clamp(28px, 5vw, 88px) 56px max(var(--rand), calc((100vw - var(--wrap)) / 2)); }
+@media (max-width: 900px) { .szene { display: block; min-height: 0; } .szene .fotos { height: 58vh; min-height: 340px; } .szene__in { padding: 30px var(--rand) 56px; } }
+
+.form { --szene: #312a24; color: #fff; } .form .wahl { margin-top: 26px; } .form .wahl button { background: #312a24; border-color: #a39a90; color: #fff; } .form .wahl button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #1d2b27; } .form__satz { margin-top: 22px; min-height: 4.5em; font-size: 20px; line-height: 1.5; } .form__mass { display: flex; gap: 44px; margin: 18px 0 30px; } .form__mass b { display: block; font: 400 44px/1 var(--font-display); }
