@@ -230,52 +230,28 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Probewurf: von oben gerechnet (Kugel und Pins als Kreise), schraeg von hinten gezeichnet */
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
+  /* Probewurf: drei Fotos hintereinander, vom Anlauf bis zum Strike */
   function wurf() {
     var box = document.querySelector('[data-wurf]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), w = 0, h = 0, H = 0, f = 0, cx = 0, sicht = false, laeuft = false, vor = 0, T = 0, zustand = 'zielen', kugel = null, pins = [], wuerfe = 0, warten = 0, gesamt = 0;
-    var B = 0.53, L = 5.7, PR = 0.06, KR = 0.108, stand = box.querySelector('[data-stand]'), spruch = box.querySelector('[data-spruch]'), los = box.querySelector('[data-los]');
-    function aufstellen() { pins = []; for (var z = 0; z < 4; z++) for (var i = 0; i <= z; i++) pins.push({ x: (i - z / 2) * 0.305, z: L + z * 0.264, vx: 0, vz: 0, um: 0, ri: 0, lag: false }); wuerfe = 0; }
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); cx = w / 2; H = h * (w < 760 ? 0.3 : 0.24); f = Math.max(h * 1.4, w * 0.62); }
-    function P(px, y, z) { var t = z + 1.9, k = f / t; return [cx + px * k * 1.18, H + (0.95 - y) * k, k]; }
-    function poly(a, farbe) { x.fillStyle = farbe; x.beginPath(); a.forEach(function (p, i) { x[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); x.closePath(); x.fill(); }
-    function boden() {
-      x.fillStyle = '#0b1d1e'; x.fillRect(0, 0, w, h); var E = L + 1.5, g, i, a, b;
-      poly([P(-7, 0, -1.2), P(7, 0, -1.2), P(7, 0, E), P(-7, 0, E)], '#0f2c2d');
-      [-2, 2].forEach(function (s) { var m = s * 0.9; g = x.createLinearGradient(0, P(0, 0, E)[1], 0, h); g.addColorStop(0, '#3a2513'); g.addColorStop(1, '#7a4d24'); poly([P(m - B, 0, -1.2), P(m + B, 0, -1.2), P(m + B, 0, E), P(m - B, 0, E)], g); });
-      poly([P(-B - 0.26, -0.04, -1.2), P(B + 0.26, -0.04, -1.2), P(B + 0.26, -0.04, E), P(-B - 0.26, -0.04, E)], '#071415');
-      for (i = 0; i < 20; i++) { a = -B + i * B / 10; b = a + B / 10; g = x.createLinearGradient(0, P(0, 0, E)[1], 0, h); var n = (i * 37 % 11) / 11; g.addColorStop(0, 'rgb(' + [150 + n * 26, 96 + n * 20, 46 + n * 12].map(Math.round) + ')'); g.addColorStop(0.35, 'rgb(' + [206 + n * 24, 142 + n * 22, 78 + n * 16].map(Math.round) + ')'); g.addColorStop(1, 'rgb(' + [176 + n * 26, 112 + n * 20, 56 + n * 14].map(Math.round) + ')'); poly([P(a, 0, -1.2), P(b + 0.002, 0, -1.2), P(b + 0.002, 0, E), P(a, 0, E)], g); }
-      for (i = -3; i <= 3; i++) { var q = P(i * 0.14, 0, 2.7 - Math.abs(i) * 0.24), r = q[2] * 0.03; poly([[q[0], q[1] - r * 1.7], [q[0] - r, q[1] + r], [q[0] + r, q[1] + r]], '#7c1512'); }
-      var u = P(0, 0, E)[1], o = P(0, 0.62, E)[1]; x.fillStyle = '#040a0b'; x.fillRect(0, o, w, u - o); g = x.createLinearGradient(0, 0, 0, o); g.addColorStop(0, '#0b6a6c'); g.addColorStop(1, '#0f7f80'); x.fillStyle = g; x.fillRect(0, 0, w, o);
-    }
-    function pin(p, spiegel) {
-      var q = P(p.x, 0, p.z), s = q[2] * 0.4; if (p.weg) return; x.save(); x.translate(q[0], q[1]); if (spiegel) { x.globalAlpha = 0.2 * (1 - p.um); x.scale(1, -0.8); } x.rotate(p.ri * p.um * 1.5); x.scale(s, s * (1 - 0.25 * p.um * Math.abs(Math.cos(p.ri))));
-      var g = x.createLinearGradient(-0.16, 0, 0.16, 0); g.addColorStop(0, '#9fb0b2'); g.addColorStop(0.3, '#ffffff'); g.addColorStop(0.62, '#e9eeee'); g.addColorStop(1, '#7f9294'); x.fillStyle = g; x.beginPath(); x.moveTo(-0.07, 0); x.bezierCurveTo(-0.15, -0.16, -0.17, -0.34, -0.11, -0.52); x.bezierCurveTo(-0.07, -0.64, -0.06, -0.68, -0.07, -0.78); x.bezierCurveTo(-0.11, -0.94, -0.06, -1, 0, -1); x.bezierCurveTo(0.06, -1, 0.11, -0.94, 0.07, -0.78); x.bezierCurveTo(0.06, -0.68, 0.07, -0.64, 0.11, -0.52); x.bezierCurveTo(0.17, -0.34, 0.15, -0.16, 0.07, 0); x.closePath(); x.fill(); x.fillStyle = '#d8271f'; x.fillRect(-0.064, -0.735, 0.128, 0.03); x.fillRect(-0.066, -0.685, 0.132, 0.03); x.restore();
-    }
-    function ball(k) { var q = P(k.x, 0, k.z), r = q[2] * KR * 1.05, y = q[1] - r + (k.rinne ? r * 0.5 : 0), g; x.fillStyle = 'rgba(20,8,0,.35)'; x.beginPath(); x.ellipse(q[0], q[1], r, r * 0.26, 0, 0, 6.2832); x.fill(); g = x.createRadialGradient(q[0] - r * 0.36, y - r * 0.42, r * 0.06, q[0], y, r); g.addColorStop(0, '#fff'); g.addColorStop(0.14, '#f2736d'); g.addColorStop(0.5, '#d42a24'); g.addColorStop(1, '#5e0906'); x.fillStyle = g; x.beginPath(); x.arc(q[0], y, r, 0, 6.2832); x.fill(); x.fillStyle = '#2a0302'; [0, 0.55, 2.4].forEach(function (d) { var a = -k.roll + d, s = Math.sin(a), co = Math.cos(a); if (co > 0.1) { x.beginPath(); x.ellipse(q[0] + (d === 0.55 ? 0.26 : d ? 0.1 : -0.06) * r, y - s * r * 0.8, r * 0.1, r * 0.1 * co, 0, 0, 6.2832); x.fill(); } }); }
-    function pfeil() { var a = winkel(), i; x.strokeStyle = '#fff'; x.lineCap = 'round'; for (i = 0; i < 8; i++) { var z = 1 + i * 0.42, z2 = z + 0.26, p = P(Math.tan(a) * z, 0.01, z), q = P(Math.tan(a) * z2, 0.01, z2); x.globalAlpha = 0.95 - i * 0.09; x.lineWidth = Math.max(2, p[2] * 0.018); x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); x.stroke(); } x.globalAlpha = 1; }
-    function Z0() { return w < 760 ? 0.85 : 0.35; }
-    function winkel() { return Math.sin(T * 1.7) * 0.085; }
-    function malen() { boden(); var a = pins.slice().sort(function (p, q) { return q.z - p.z; }), k = kugel || { x: 0, z: Z0(), roll: 0 }, da = false; a.forEach(function (p) { pin(p, true); }); if (zustand === 'zielen') pfeil(); a.forEach(function (p) { if (!da && k.z > p.z) { da = true; if (k.z < L + 1.4) ball(k); } pin(p, false); }); if (!da) ball(k); }
-    function stoss(a, b, ma, mb, R) { var dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d >= R || d === 0) return false; dx /= d; dz /= d; var rel = (a.vx - b.vx) * dx + (a.vz - b.vz) * dz; if (rel <= 0) return false; var i = 1.72 * rel / (1 / ma + 1 / mb); a.vx -= i / ma * dx; a.vz -= i / ma * dz; b.vx += i / mb * dx; b.vz += i / mb * dz; return true; }
-    function rechnen(dt) {
-      var n = 4, s; for (s = 0; s < n; s++) { var t = dt / n, k = kugel; if (k) { k.x += k.vx * t; k.z += k.vz * t; k.roll += k.vz * t / KR * 0.35; if (!k.rinne && Math.abs(k.x) > B && k.z < L - 0.3) { k.rinne = true; k.x = (k.x > 0 ? 1 : -1) * (B + 0.13); k.vx = 0; } if (!k.rinne) pins.forEach(function (p) { if (!p.weg && !p.lag && stoss(k, p, 6.5, 1.5, PR + KR)) fallen(p); }); }
-        pins.forEach(function (p, i) { if (p.weg) return; p.x += p.vx * t; p.z += p.vz * t; p.vx *= 1 - 1.5 * t; p.vz *= 1 - 1.5 * t; if (p.lag) p.um = Math.min(1, p.um + t * 3.4); if (Math.abs(p.vx) + Math.abs(p.vz) > 0.25) pins.forEach(function (q, j) { if (i !== j && !q.weg && !q.lag && stoss(p, q, 1.5, 1.5, PR * 2 + (p.lag ? 0.07 : 0))) fallen(q); }); }); }
-    }
-    function fallen(p) { p.lag = true; p.ri = p.vx >= 0 ? 1 : -1; }
-    function schluss() {
-      var n = pins.filter(function (p) { return p.lag; }).length, voll = n === 10; wuerfe++; stand.textContent = n; spruch.textContent = voll ? (wuerfe === 1 ? 'Strike! Alle zehn im ersten Wurf.' : 'Spare! Der zweite Wurf hat aufgeräumt.') : kugel.rinne ? 'Rinne. Passiert auch Profis.' : wuerfe === 1 ? (10 - n === 1 ? 'Einer steht noch.' : (10 - n) + ' stehen noch. Zweiter Wurf.') : n + ' von zehn. Noch eine Runde?'; kugel = null;
-      if (voll || wuerfe === 2) { aufstellen(); if (voll) box.classList.add('strike'); } else pins.forEach(function (p) { if (p.lag) p.weg = true; }); zustand = 'zielen'; los.disabled = false;
-    }
-    function werfen() { if (zustand !== 'zielen') return; if (wuerfe === 0) stand.textContent = '0'; box.classList.remove('strike'); var a = winkel(); kugel = { x: 0, z: Z0(), vx: Math.sin(a) * 6.4, vz: Math.cos(a) * 6.4, roll: 0 }; zustand = 'rollt'; warten = 0; spruch.textContent = 'Sie rollt.'; los.disabled = true; if (RUHIG) { for (var i = 0; i < 180; i++) rechnen(1 / 60); schluss(); malen(); } }
-    function schritt(t) { if (!sicht) { laeuft = false; return; } var dt = Math.min(0.034, (t - vor) / 1000); vor = t; if (zustand === 'zielen') T += dt; else { rechnen(dt); if (kugel.z > L + 1.4) { warten += dt; if (warten > 1.5) schluss(); } } malen(); requestAnimationFrame(schritt); }
-    los.addEventListener('click', werfen); c.addEventListener('click', werfen); aufstellen(); mass(); T = 0.09; malen(); if (document.fonts) document.fonts.ready.then(malen); window.addEventListener('resize', function () { mass(); malen(); }); if (RUHIG) return;
-    new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !laeuft) { laeuft = true; vor = performance.now(); requestAnimationFrame(schritt); } }).observe(box);
+    var foto = fotos(box);
+    var los = box.querySelector('[data-los]'), stand = box.querySelector('[data-stand]'), spruch = box.querySelector('[data-spruch]');
+    function bild(i, n, t) { foto(i, 'inset(0 0 0 0)'); stand.textContent = n; spruch.textContent = t; box.classList.toggle('strike', n === 10); }
+    function ende() { bild(2, 10, 'Strike! Da fliegen alle zehn.'); los.textContent = 'Noch ein Wurf'; los.disabled = false; }
+    los.addEventListener('click', function () { if (RUHIG) { ende(); return; } los.disabled = true; bild(0, 0, 'Sie rollt.'); setTimeout(function () { bild(1, 0, 'Sieht gut aus …'); }, 1100); setTimeout(ende, 1900); });
   }
-
-  /* Preise je Bahn und Stunde stehen an den Knoepfen (data-wert), Leihschuhe hier */
   var SCHUHE = 2.5, JE_BAHN = 8;
   function preise() {
     var box = document.querySelector('[data-preise]');
