@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Running Sushi in Dortmund: Band, Karte, Tisch – Tellerrand</title>
+  <meta name="description" content="Running Sushi in Dortmund. Teller vom Band ab 3,50 €, Nigiri, Maki und warme Küche. Tisch reservieren oder zum Mitnehmen bestellen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0f0e">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Sushi-Restaurant" (Bergmann AI). Fantasie-Marke "Tellerrand Sushi".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 19c4-6 12-8 17-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Tellerrand Sushi, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Tellerrand</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#band">Vom Band</a></li><li><a href="#karte">Karte</a></li><li><a href="#kueche">Küche</a></li><li><a href="#zeiten">Zeiten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Tellerrand</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#band">Vom Band</a></li><li><a href="#karte">Karte</a></li><li><a href="#kueche">Küche</a></li><li><a href="#zeiten">Zeiten</a></li><li><a href="#tisch">Tisch reservieren</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Hände schneiden ein Stück Lachs auf einem Holzbrett" style="background:#542d14" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Running Sushi in&nbsp;Dortmund</h1>
+    <div class="held__reihe"><p class="held__lead">Platz nehmen, zugreifen, Teller stapeln. Vom Band ab 3,50 €, oder alles auch zum Mitnehmen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a><a class="knopf knopf--neben" href="#band">Ans Band</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="band" aria-labelledby="band-t" data-band>
+  <div class="wrap band__kopf">
+    <h2 class="titel" id="band-t" data-zeigen>Die Farbe am Rand ist der Preis</h2>
+    <button class="knopf band__los" type="button" data-los aria-pressed="false">Band starten</button>
+  </div>
+  <div class="band__bahn" data-bahn tabindex="0" role="region" aria-label="Teller auf dem Band, seitlich scrollen">
+    <ul>
+      <li><button class="teller teller--orange" type="button" data-teller="Nigiri Lachs|orange|4.8"><span class="teller__rund"><picture><source type="image/avif" srcset="assets/img/nigiri-400.avif 400w, assets/img/nigiri-640.avif 640w, assets/img/nigiri-960.avif 960w" sizes="(max-width: 760px) 66vw, 340px"><img src="assets/img/nigiri-640.webp" width="960" height="960" alt="Lachs-Nigiri mit Sesam, daneben Sojasoße" style="background:#6c6058" loading="lazy" decoding="async"></picture></span><span class="teller__zeile"><b>Nigiri Lachs</b><span>4,80 €</span></span></button></li><li><button class="teller teller--weiss" type="button" data-teller="Maki Lachs|weiss|3.5"><span class="teller__rund"><picture><source type="image/avif" srcset="assets/img/maki-400.avif 400w, assets/img/maki-640.avif 640w, assets/img/maki-960.avif 960w" sizes="(max-width: 760px) 66vw, 340px"><img src="assets/img/maki-640.webp" width="960" height="960" alt="Sechs Maki mit Lachs, Wasabi und Ingwer" style="background:#392922" loading="lazy" decoding="async"></picture></span><span class="teller__zeile"><b>Maki Lachs</b><span>3,50 €</span></span></button></li><li><button class="teller teller--rot" type="button" data-teller="Geflämmte Rolle|rot|6.2"><span class="teller__rund"><picture><source type="image/avif" srcset="assets/img/flamme-400.avif 400w, assets/img/flamme-640.avif 640w, assets/img/flamme-960.avif 960w" sizes="(max-width: 760px) 66vw, 340px"><img src="assets/img/flamme-640.webp" width="960" height="960" alt="Rollen mit Sesam und geflämmter Creme, eine zwischen Stäbchen" style="background:#33251c" loading="lazy" decoding="async"></picture></span><span class="teller__zeile"><b>Geflämmte Rolle</b><span>6,20 €</span></span></button></li><li><button class="teller teller--orange" type="button" data-teller="California Rolle|orange|4.8"><span class="teller__rund"><picture><source type="image/avif" srcset="assets/img/sake-400.avif 400w, assets/img/sake-640.avif 640w, assets/img/sake-960.avif 960w" sizes="(max-width: 760px) 66vw, 340px"><img src="assets/img/sake-640.webp" width="960" height="960" alt="Einzelne California Rolle zwischen zwei Stäbchen" style="background:#25201e" loading="lazy" decoding="async"></picture></span><span class="teller__zeile"><b>California Rolle</b><span>4,80 €</span></span></button></li><li><button class="teller teller--rot" type="button" data-teller="Mango Lachs|rot|6.2"><span class="teller__rund"><picture><source type="image/avif" srcset="assets/img/mango-400.avif 400w, assets/img/mango-640.avif 640w, assets/img/mango-960.avif 960w" sizes="(max-width: 760px) 66vw, 340px"><img src="assets/img/mango-640.webp" width="960" height="960" alt="Rollen mit Lachs und Mango auf schwarzer Platte" style="background:#2f1e16" loading="lazy" decoding="async"></picture></span><span class="teller__zeile"><b>Mango Lachs</b><span>6,20 €</span></span></button></li><li><button class="teller teller--schwarz" type="button" data-teller="Crunchy Aal|schwarz|7.9"><span class="teller__rund"><picture><source type="image/avif" srcset="assets/img/crunchy-400.avif 400w, assets/img/crunchy-640.avif 640w, assets/img/crunchy-960.avif 960w" sizes="(max-width: 760px) 66vw, 340px"><img src="assets/img/crunchy-640.webp" width="960" height="960" alt="Drei knusprige Rollen, eine wird mit Stäbchen genommen" style="background:#2b1f17" loading="lazy" decoding="async"></picture></span><span class="teller__zeile"><b>Crunchy Aal</b><span>7,90 €</span></span></button></li>
+    </ul>
+  </div>
+  <div class="wrap stapel">
+    <div class="stapel__turm" data-turm aria-hidden="true"></div>
+    <div class="stapel__text">
+      <p class="stapel__summe" aria-live="polite" data-summe>Noch kein Teller. Tippen Sie oben auf einen.</p>
+      <div class="knoepfe"><a class="knopf" href="#tisch" data-setze="Anliegen=Mitnehmen" data-s-link hidden>Teller zum Mitnehmen bestellen</a><button class="textlink" type="button" data-weg hidden>Letzten Teller zurückstellen</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="karte" aria-labelledby="karte-t">
+  <div class="wrap karte">
+    <div class="karte__links"><h2 class="titel" id="karte-t" data-zeigen>Lieber von der Karte?</h2><div class="foto" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/brett-800.avif 800w, assets/img/brett-1200.avif 1200w, assets/img/brett-1800.avif 1800w, assets/img/brett-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/brett-1200.webp" width="2400" height="1800" alt="Holzbrett mit zwölf Rollen, Ingwer und Wasabi" style="background:#4e3b2d" loading="lazy" decoding="async"></picture></div></div>
+    <div class="karte__liste">
+      <section data-zeigen style="--i:0"><h3>Nigiri</h3><p>je 2 Stück</p><ul><li><span>Lachs</span><span>4,80 €</span></li><li><span>Thunfisch</span><span>6,20 €</span></li><li><span>Garnele, gekocht</span><span>4,80 €</span></li><li><span>Tamago, süßes Ei</span><span>3,50 €</span></li></ul></section><section data-zeigen style="--i:1"><h3>Maki und Rollen</h3><p>je 6 oder 8 Stück</p><ul><li><span>Gurke oder Avocado</span><span>3,50 €</span></li><li><span>Lachs</span><span>4,50 €</span></li><li><span>California</span><span>8,90 €</span></li><li><span>Crunchy Aal</span><span>11,90 €</span></li></ul></section><section data-zeigen style="--i:0"><h3>Warm</h3><p>aus der Küche</p><ul><li><span>Misosuppe</span><span>3,90 €</span></li><li><span>Gyoza, 5 Stück</span><span>6,50 €</span></li><li><span>Ramen mit Huhn</span><span>13,50 €</span></li><li><span>Udon mit Gemüse</span><span>11,90 €</span></li></ul></section><section data-zeigen style="--i:1"><h3>Zum Schluss</h3><p>und zu trinken</p><ul><li><span>Mochi-Eis, 2 Stück</span><span>5,50 €</span></li><li><span>Sencha, Kanne</span><span>4,90 €</span></li><li><span>Yuzu-Limonade</span><span>4,50 €</span></li><li><span>Sake, warm oder kalt</span><span>6,90 €</span></li></ul></section>
+      <p class="karte__hinweis">Allergene stehen auf der Karte im Lokal. Sagen Sie uns bitte beim Reservieren, was Sie nicht vertragen. Rohen Fisch gibt es bei allen Rollen auch gegart oder vegetarisch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="kueche" id="kueche" aria-labelledby="kueche-t">
+  <picture class="kueche__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hand-hoch-560.avif 560w, assets/img/hand-hoch-840.avif 840w, assets/img/hand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hand-hoch-840.webp"><source type="image/avif" srcset="assets/img/hand-1280.avif 1280w, assets/img/hand-1920.avif 1920w, assets/img/hand-2560.avif 2560w" sizes="100vw"><img src="assets/img/hand-1920.webp" width="2560" height="1440" alt="Hände formen ein Nigiri mit Thunfisch" style="background:#896958" loading="lazy" decoding="async"></picture>
+  <div class="kueche__blende" aria-hidden="true"></div>
+  <div class="wrap kueche__in">
+    <h2 class="titel" id="kueche-t" data-zeigen>Der Reis muss noch warm sein</h2>
+    <p data-zeigen style="--i:1">Deshalb formen wir Nigiri erst, wenn auf dem Band Platz ist. Der Fisch kommt kalt, der Reis handwarm. Mehr Geheimnis ist es nicht.</p>
+  </div>
+</section>
+
+<section class="teil" id="zeiten" aria-labelledby="zeiten-t">
+  <div class="wrap zeit">
+    <div class="foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 56vw"><img src="assets/img/theke-1200.webp" width="2400" height="1600" alt="Zwei Köche in Weiß arbeiten hinter der Theke" style="background:#5a4b43" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="zeiten-t" data-zeigen>Wann das Band läuft</h2>
+      <dl class="zeit__preise" data-zeigen style="--i:1"><div><dt>Mittags, Di bis Fr 12–14:30 Uhr</dt><dd>So viel Sie mögen für 18,90 €</dd></div><div><dt>Abends und am Wochenende</dt><dd>So viel Sie mögen für 28,90 €</dd></div><div><dt>Kinder bis 10 Jahre</dt><dd>1,50 € je Lebensjahr</dd></div></dl>
+      <div data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>12–22 Uhr</dd></div><div data-tage="5 6"><dt>Fr und Sa</dt><dd>12–23 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>12–22 Uhr</dd></div><div data-tage="1"><dt>Mo</dt><dd>Ruhetag</dd></div></dl></div>
+      <p class="zeit__links" data-zeigen style="--i:3"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Kreuzviertel,+Dortmund" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="teil tisch" id="tisch" aria-labelledby="tisch-t">
+  <div class="wrap tisch__in">
+    <div>
+      <h2 class="titel" id="tisch-t" data-zeigen>Platz am Band sichern</h2>
+      <p class="lead" data-zeigen style="--i:1">Wir bestätigen per Telefon oder E-Mail. Ab acht Personen bekommen Sie die Ecke am Bandanfang, da ist die Auswahl am größten.</p>
+    </div>
+    <form class="form" data-form data-empfaenger="tisch@tellerrand-sushi.example" data-betreff="Anfrage Tellerrand" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Der Tisch gilt, sobald wir ihn bestätigt haben." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was möchten Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Tisch am Band" checked><span>Tisch am Band</span></label><label class="chip"><input type="radio" name="Anliegen" value="Tisch ohne Band"><span>Tisch ohne Band</span></label><label class="chip"><input type="radio" name="Anliegen" value="Mitnehmen"><span>Mitnehmen</span></label></div></fieldset>
+      <div class="feld"><label for="f-datum">Datum <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select></div>
+      <div class="feld"><label for="f-personen">Personen</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Bestellung, Allergien oder Kinderstuhl</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Tellerrand Sushi, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Tellerrand</span></a>
+    <p class="fuss__zeile">Tellerrand Sushi, Kreuzviertel, Dortmund</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Speisen, Preise, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
