@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Personal Training in Ibbenbüren: Kraft von Grund auf – Anpacken</title>
-  <meta name="description" content="Personal Training in Ibbenbüren. Einzeln oder zu zweit, mit Plan für 12 Wochen. Sehen Sie, wie die Hantel Woche für Woche schwerer wird.">
+  <meta name="description" content="Personal Training in Ibbenbüren. Einzeln oder zu zweit, mit Plan für 12 Wochen. Sehen Sie, wie das Gewicht Woche für Woche steigt.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
@@ -68,12 +68,13 @@
 </section>
 
 <section class="plan" id="plan" aria-labelledby="plan-t" data-plan>
-  <canvas role="img" aria-label="Langhantel mit bunten Gewichtsscheiben, an der Wand steht das Gewicht"></canvas>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="knie"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/u_knie-hoch-560.avif 560w, assets/img/u_knie-hoch-840.avif 840w, assets/img/u_knie-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/u_knie-hoch-840.webp"><source type="image/avif" srcset="assets/img/u_knie-1280.avif 1280w, assets/img/u_knie-1920.avif 1920w, assets/img/u_knie-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/u_knie-1920.webp" width="2560" height="1440" alt="Trainer beobachtet eine Frau bei der Kniebeuge im Gestell" style="background:#7c8184" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="bank" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/u_bank-hoch-560.avif 560w, assets/img/u_bank-hoch-840.avif 840w, assets/img/u_bank-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/u_bank-hoch-840.webp"><source type="image/avif" srcset="assets/img/u_bank-1280.avif 1280w, assets/img/u_bank-1920.avif 1920w, assets/img/u_bank-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/u_bank-1920.webp" width="2560" height="1439" alt="Mann beim Bankdrücken, eine Trainerin sichert die Stange" style="background:#514b48" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="heben" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/u_heben-hoch-560.avif 560w, assets/img/u_heben-hoch-840.avif 840w, assets/img/u_heben-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/u_heben-hoch-840.webp"><source type="image/avif" srcset="assets/img/u_heben-1280.avif 1280w, assets/img/u_heben-1920.avif 1920w, assets/img/u_heben-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/u_heben-1920.webp" width="2560" height="1439" alt="Kreuzheben, Hände greifen die Langhantel am Boden" style="background:#354a4e" loading="lazy" decoding="async"></picture></div></div>
   <div class="wrap plan__oben"><h2 class="titel" id="plan-t">Zwölf Wochen, eine Stange</h2><div class="wahl" role="group" aria-label="Übung wählen" data-wahl="uebung"><button type="button" aria-pressed="true" data-wert="knie">Kniebeuge</button><button type="button" aria-pressed="false" data-wert="bank">Bankdrücken</button><button type="button" aria-pressed="false" data-wert="heben">Kreuzheben</button></div></div>
   <div class="wrap plan__unten">
     <div class="plan__zeit"><div class="plan__reg"><label for="woche">Woche</label><output data-woche>1</output></div><input class="regler" id="woche" type="range" min="1" max="12" value="6"></div>
+    <p class="plan__kg" aria-hidden="true"><b data-kg></b></p>
     <p class="plan__satz" aria-live="polite" data-satz></p>
-    <div class="plan__knoepfe"><button class="knopf knopf--neben" type="button" data-fall>Fallen lassen</button><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-pweiter>So anfangen</a></div>
+    <div class="plan__knoepfe"><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-pweiter>So anfangen</a></div>
   </div>
 </section>
 
