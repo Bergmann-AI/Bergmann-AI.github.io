@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Theater in Rheine: Spielplan und Karten ab 14 € – Flüsterkasten</title>
+  <meta name="description" content="Theater in Rheine. Spielplan mit Kleist, Büchner, Shakespeare und Molière, Karten ab 14 € reservieren, bezahlt wird an der Abendkasse.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#170a08">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/martel-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/martel-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Theater" (Bergmann AI). Fantasie-Marke "Theater Flüsterkasten".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 6h24M6 6c0 9-1 14-2 20h8c1-7-1-13-1-20M26 6c0 9 1 14 2 20h-8c-1-7 1-13 1-20" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Theater Flüsterkasten, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Flüsterkasten</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#buehne">Spielplan</a></li><li><a href="#abend">Ihr Abend</a></li><li><a href="#preise">Preise</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#karten">Karten reservieren</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Flüsterkasten</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#buehne">Spielplan</a></li><li><a href="#abend">Ihr Abend</a></li><li><a href="#preise">Preise</a></li><li><a href="#karten">Karten reservieren</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/saal-hoch-560.avif 560w, assets/img/saal-hoch-840.avif 840w, assets/img/saal-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/saal-hoch-840.webp"><source type="image/avif" srcset="assets/img/saal-1280.avif 1280w, assets/img/saal-1920.avif 1920w, assets/img/saal-2560.avif 2560w" sizes="100vw"><img src="assets/img/saal-1920.webp" width="2560" height="1440" alt="Alter Theatersaal mit geschlossenem goldenem Vorhang" style="background:#44271e" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Theater in Rheine</h1>
+    <div class="held__unten"><p class="held__lead">Vier Stücke, 98 Plätze, Karten ab 14 €. Von jedem Platz sehen Sie, wenn vorn jemand schwindelt.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#karten">Karten reservieren</a><a class="knopf knopf--neben" href="#buehne">Vorhang auf</a></div></div>
+  </div>
+</section>
+
+<section class="buehne" id="buehne" aria-labelledby="buehne-t" data-buehne>
+  <picture class="buehne__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/vorhang-hoch-560.avif 560w, assets/img/vorhang-hoch-840.avif 840w, assets/img/vorhang-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/vorhang-hoch-840.webp"><source type="image/avif" srcset="assets/img/vorhang-1280.avif 1280w, assets/img/vorhang-1920.avif 1920w, assets/img/vorhang-2560.avif 2560w" sizes="100vw"><img src="assets/img/vorhang-1920.webp" width="2560" height="1440" alt="" style="background:#5e010a" loading="lazy" decoding="async"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap buehne__in">
+    <h2 class="nur-vorlesen" id="buehne-t">Spielplan</h2>
+    <div class="wahl" role="group" aria-label="Stück wählen" data-wahl="stueck"><button type="button" aria-pressed="true" data-wert="krug">Krug</button><button type="button" aria-pressed="false" data-wert="woyzeck">Woyzeck</button><button type="button" aria-pressed="false" data-wert="traum">Sommernachtstraum</button><button type="button" aria-pressed="false" data-wert="geiz">Der Geizige</button></div>
+    <div class="buehne__unten"><div class="stuecke" aria-live="polite"><div class="stueck" data-stueck="krug" data-buehnentitel="Der zerbrochne|Krug"><h3 class="nur-vorlesen">Der zerbrochne Krug</h3><p class="stueck__von">Heinrich von Kleist</p><p class="stueck__satz">Ein Richter soll herausfinden, wer nachts den Krug zerschlagen hat. Er weiß es längst.</p><p class="stueck__zeit"><b>freitags 20 Uhr</b> 1 h 40, ohne Pause</p></div><div class="stueck" data-stueck="woyzeck" data-buehnentitel="Woyzeck" hidden><h3 class="nur-vorlesen">Woyzeck</h3><p class="stueck__von">Georg Büchner</p><p class="stueck__satz">Ein Soldat isst für Geld nur noch Erbsen, hört Stimmen und verliert die eine, für die er es tut.</p><p class="stueck__zeit"><b>samstags 20 Uhr</b> 1 h 20, ohne Pause</p></div><div class="stueck" data-stueck="traum" data-buehnentitel="Sommer|nachtstraum" hidden><h3 class="nur-vorlesen">Ein Sommernachtstraum</h3><p class="stueck__von">William Shakespeare</p><p class="stueck__satz">Vier Verliebte, ein Wald und ein Kobold, der die Tropfen verwechselt.</p><p class="stueck__zeit"><b>sonntags 17 Uhr</b> 2 h 30 mit Pause</p></div><div class="stueck" data-stueck="geiz" data-buehnentitel="Der Geizige" hidden><h3 class="nur-vorlesen">Der Geizige</h3><p class="stueck__von">Molière</p><p class="stueck__satz">Die Geldkassette ist weg. Dass auch die Kinder gehen wollen, fällt dem Vater später auf.</p><p class="stueck__zeit"><b>donnerstags 20 Uhr</b> 2 h mit Pause</p></div></div><a class="knopf knopf--haupt" href="#karten" data-setze="Stück=Der zerbrochne Krug" data-karte>Dafür reservieren</a></div>
+  </div>
+</section>
+
+<section class="voll" id="abend" aria-labelledby="abend-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/reihen-hoch-560.avif 560w, assets/img/reihen-hoch-840.avif 840w, assets/img/reihen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/reihen-hoch-840.webp"><source type="image/avif" srcset="assets/img/reihen-1280.avif 1280w, assets/img/reihen-1920.avif 1920w, assets/img/reihen-2560.avif 2560w" sizes="100vw"><img src="assets/img/reihen-1920.webp" width="2560" height="1440" alt="Leere Sitzreihen eines alten Saals mit Blick zur Bühne" style="background:#313136" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="abend-t" data-zeigen>Zum ersten Mal hier?</h2>
+    <ol class="weg"><li data-zeigen><h3>Anziehen</h3><p>Was Sie mögen. Zwischen Anzug und Wollpulli war hier schon alles da.</p></li><li data-zeigen style="--i:1"><h3>Ankommen</h3><p>Eine halbe Stunde vorher reicht. Die Bar ist offen, Gläser dürfen mit hinein.</p></li><li data-zeigen style="--i:2"><h3>Zu spät</h3><p>Kommt vor. Wir setzen Sie beim nächsten Umbau leise nach hinten.</p></li><li data-zeigen style="--i:3"><h3>Danach</h3><p>Die Schauspieler kommen an die Bar. Fragen Sie ruhig, warum das so enden musste.</p></li></ol></div>
+</section>
+
+<section class="preise teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise__in">
+    <h2 class="titel" id="preise-t" data-zeigen>Freie Platzwahl, vier Preise</h2>
+    <dl class="tarif"><div data-zeigen><dt>24 €</dt><dd>Normal</dd></div><div data-zeigen style="--i:1"><dt>14 €</dt><dd>Schule, Studium, Ausbildung</dd></div><div data-zeigen style="--i:2"><dt>80 €</dt><dd>Vier Abende, übertragbar</dd></div><div data-zeigen style="--i:3"><dt>0 €</dt><dd>Begleitung bei Merkzeichen B</dd></div></dl>
+  </div>
+</section>
+
+<section class="teil" id="karten" aria-labelledby="karten-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="karten-t" data-zeigen>Karten reservieren</h2><p class="lead" data-zeigen style="--i:1">Wir legen die Karten zurück, bezahlt wird an der Abendkasse. Abholen bitte bis 15 Minuten vor Beginn.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/sessel-800.avif 800w, assets/img/sessel-1200.avif 1200w, assets/img/sessel-1800.avif 1800w, assets/img/sessel-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/sessel-1200.webp" width="2400" height="1500" alt="Rote Sessel vor einem gerafften roten Vorhang" style="background:#7d0503" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2"><dt>Dienstag</dt><dd>16–18 Uhr</dd></div><div data-tage="5 6"><dt>Fr und Sa</dt><dd>18–20 Uhr</dd></div><div data-tage="0 1 3 4"><dt>sonst</dt><dd>per Formular</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Emsstraße,+Rheine" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="kasse@fluesterkasten.example" data-betreff="Kartenreservierung" data-danke="Ihre Reservierung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Sie bekommen eine kurze Antwort von der Kasse." novalidate>
+      <div class="feld feld--breit"><label for="f-stueck">Welches Stück?</label><select id="f-stueck" name="Stück"><option>Der zerbrochne Krug</option><option>Woyzeck</option><option>Ein Sommernachtstraum</option><option>Der Geizige</option></select></div>
+      <div class="feld"><label for="f-tag">An welchem Tag? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-karten">Wie viele Karten?</label><div class="feld__zeile"><input id="f-karten" name="Karten" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <fieldset class="feld feld--breit"><legend>Brauchen Sie etwas?</legend><div class="chips"><label class="chip"><input type="radio" name="Besonderes" value="Nein" checked><span>Nein</span></label><label class="chip"><input type="radio" name="Besonderes" value="Rollstuhlplatz"><span>Rollstuhlplatz</span></label><label class="chip"><input type="radio" name="Besonderes" value="Hörschleife"><span>Hörschleife</span></label><label class="chip"><input type="radio" name="Besonderes" value="Platz am Rand"><span>Platz am Rand</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Karten reservieren</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Theater Flüsterkasten, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Flüsterkasten</span></a>
+    <p class="fuss__zeile">Theater Flüsterkasten, Emsstraße, Rheine</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Spielplan, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#karten">Karten reservieren</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
