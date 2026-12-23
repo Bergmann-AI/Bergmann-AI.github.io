@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Café in Bad Iburg: Frühstück, Kuchen und guter Kaffee – Untertasse</title>
-  <meta name="description" content="Café in Bad Iburg mit Frühstück bis 14 Uhr und jeden Tag einem anderen Kuchen. Karte ansehen, Milchschaum selbst gießen, Tisch reservieren.">
+  <meta name="description" content="Café in Bad Iburg mit Frühstück bis 14 Uhr und jeden Tag einem anderen Kuchen. Karte ansehen, Kuchenplan lesen, Tisch reservieren.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#24130c">
   <meta name="color-scheme" content="light">
@@ -42,7 +42,7 @@
 <header class="kopf" data-kopf>
   <div class="wrap kopf__in">
     <a class="marke" href="#top" aria-label="Café Untertasse, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Untertasse</span></a>
-    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#tasse">Milch gießen</a></li><li><a href="#kuchen">Kuchen</a></li><li><a href="#fruehstueck">Frühstück</a></li></ul></nav>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#tasse">Milchkunst</a></li><li><a href="#kuchen">Kuchen</a></li><li><a href="#fruehstueck">Frühstück</a></li></ul></nav>
     <div class="kopf__aktionen">
       <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
       <a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a>
@@ -53,7 +53,7 @@
 
 <dialog class="menue" id="menue" aria-label="Menü" data-menue>
   <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Untertasse</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
-  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#tasse">Milch gießen</a></li><li><a href="#kuchen">Kuchen</a></li><li><a href="#fruehstueck">Frühstück</a></li><li><a href="#tisch">Tisch reservieren</a></li></ul></nav>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#tasse">Milchkunst</a></li><li><a href="#kuchen">Kuchen</a></li><li><a href="#fruehstueck">Frühstück</a></li><li><a href="#tisch">Tisch reservieren</a></li></ul></nav>
 </dialog>
 
 <main id="inhalt">
@@ -68,10 +68,10 @@
 </section>
 
 <section class="tasse" id="tasse" aria-labelledby="tasse-t" data-tasse>
-  <canvas aria-hidden="true"></canvas>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="herz"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/herz-hoch-560.avif 560w, assets/img/herz-hoch-840.avif 840w, assets/img/herz-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/herz-hoch-840.webp"><source type="image/avif" srcset="assets/img/herz-1280.avif 1280w, assets/img/herz-1920.avif 1920w, assets/img/herz-2560.avif 2560w" sizes="(max-width: 900px) 140vw, 100vw"><img src="assets/img/herz-1920.webp" width="2560" height="1440" alt="Cappuccino mit weißem Milchherz auf dunkler Untertasse" style="background:#4e4941" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="tulpe" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tulpe-hoch-560.avif 560w, assets/img/tulpe-hoch-840.avif 840w, assets/img/tulpe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tulpe-hoch-840.webp"><source type="image/avif" srcset="assets/img/tulpe-1280.avif 1280w, assets/img/tulpe-1920.avif 1920w, assets/img/tulpe-2560.avif 2560w" sizes="(max-width: 900px) 140vw, 100vw"><img src="assets/img/tulpe-1920.webp" width="2560" height="1440" alt="Cappuccino von oben mit Tulpe im Milchschaum auf dunklem Holz" style="background:#9a8172" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="blatt" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/blatt-hoch-560.avif 560w, assets/img/blatt-hoch-840.avif 840w, assets/img/blatt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/blatt-hoch-840.webp"><source type="image/avif" srcset="assets/img/blatt-1280.avif 1280w, assets/img/blatt-1920.avif 1920w, assets/img/blatt-2560.avif 2560w" sizes="(max-width: 900px) 140vw, 100vw"><img src="assets/img/blatt-1920.webp" width="2560" height="1439" alt="Cappuccino mit fein gezeichnetem Blatt im Milchschaum" style="background:#a99283" loading="lazy" decoding="async"></picture></div></div>
   <div class="wrap tasse__in">
-    <h2 class="titel" id="tasse-t">Gießen Sie <br>selbst</h2>
-    <div class="tasse__unten"><p class="tasse__satz" data-satz aria-live="polite">Finger auf die Tasse, langsam wackeln, dann einmal durchziehen.</p><div class="wahl" role="group" aria-label="Muster gießen lassen" data-wahl="muster"><button type="button" aria-pressed="true" data-wert="herz">Herz</button><button type="button" aria-pressed="false" data-wert="tulpe">Tulpe</button><button type="button" aria-pressed="false" data-wert="blatt">Blatt</button><button type="button" aria-pressed="false" data-wert="frei">Neue Tasse</button></div></div>
+    <h2 class="titel" id="tasse-t">Herz, Tulpe <br>oder Blatt?</h2>
+    <div class="tasse__unten"><p class="tasse__satz" data-satz aria-live="polite">Ein dicker Klecks, dann einmal quer durch. Fertig ist das Herz.</p><div class="wahl" role="group" aria-label="Muster wählen" data-wahl="muster"><button type="button" aria-pressed="true" data-wert="herz">Herz</button><button type="button" aria-pressed="false" data-wert="tulpe">Tulpe</button><button type="button" aria-pressed="false" data-wert="blatt">Blatt</button></div></div>
   </div>
 </section>
 
