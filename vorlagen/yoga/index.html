@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yogastudio in Beckum: Kurse von ruhig bis kräftig – Trikona</title>
+  <meta name="description" content="Yoga in Beckum an sechs Tagen. Kursplan nach Tag und Tempo filtern, Probestunde 12 €, Zehnerkarte, Kurse mit Zuschuss der Krankenkasse.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/parkinsans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Yogastudio" (Bergmann AI). Fantasie-Marke "Trikona Yoga".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 27 16 5l12 22z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 5v22" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Trikona Yoga, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Trikona</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#kursplan">Kursplan</a></li><li><a href="#preise">Preise</a></li><li><a href="#erstes-mal">Zum ersten Mal</a></li><li><a href="#anmelden">Anfahrt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anmelden">Probestunde buchen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Trikona</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#kursplan">Kursplan</a></li><li><a href="#preise">Preise</a></li><li><a href="#erstes-mal">Zum ersten Mal</a></li><li><a href="#anmelden">Anfahrt</a></li><li><a href="#anmelden">Probestunde buchen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Fünf Menschen strecken die Arme nach hinten, hinter ihnen eine Wand aus bunten Dreiecken" style="background:#9b9587" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Yogastudio in&nbsp;Beckum</h1>
+    <div class="held__reihe"><p class="held__lead">15 Kurse in der Woche, höchstens zwölf Matten im Raum. Probestunde 12 €, Matte liegt bereit.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anmelden">Probestunde buchen</a><a class="knopf knopf--neben" href="#kursplan">Kursplan ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="teil" id="kursplan" aria-labelledby="kursplan-t" data-plan>
+  <div class="wrap">
+    <div class="plan__kopf"><h2 class="titel" id="kursplan-t" data-zeigen>Wie viel Kraft haben Sie noch?</h2>
+    <div class="tempo" role="group" aria-label="Kurse nach Tempo" data-zeigen style="--i:1">
+      <button type="button" class="tempo__knopf" aria-pressed="true" data-wahl="alle"><i></i>Alle Kurse</button>
+      <button type="button" class="tempo__knopf tempo--ruhig" aria-pressed="false" data-wahl="ruhig"><i></i>Kaum noch</button>
+      <button type="button" class="tempo__knopf tempo--mittel" aria-pressed="false" data-wahl="mittel"><i></i>Geht so</button>
+      <button type="button" class="tempo__knopf tempo--stark" aria-pressed="false" data-wahl="stark"><i></i>Richtig viel</button>
+    </div></div>
+    <p class="nur-vorlesen" aria-live="polite" data-stand></p>
+    <div class="plan"><section aria-labelledby="tag-0" data-zeigen style="--i:0"><h3 id="tag-0">Montag</h3><ul><li data-tempo="mittel"><a href="#anmelden" data-setze="Nachricht=Probestunde: Hatha Grundlagen, Montag 17:30 Uhr"><time>17:30</time><b>Hatha Grundlagen</b><span>60 Min., mittel</span></a></li><li data-tempo="stark"><a href="#anmelden" data-setze="Nachricht=Probestunde: Vinyasa, Montag 19:00 Uhr"><time>19:00</time><b>Vinyasa</b><span>75 Min., kräftig</span></a></li><li data-tempo="ruhig"><a href="#anmelden" data-setze="Nachricht=Probestunde: Yin, Montag 20:30 Uhr"><time>20:30</time><b>Yin</b><span>60 Min., ruhig</span></a></li></ul></section><section aria-labelledby="tag-1" data-zeigen style="--i:1"><h3 id="tag-1">Dienstag</h3><ul><li data-tempo="mittel"><a href="#anmelden" data-setze="Nachricht=Probestunde: Rücken am Morgen, Dienstag 9:15 Uhr"><time>9:15</time><b>Rücken am Morgen</b><span>75 Min., mittel</span></a></li><li data-tempo="ruhig"><a href="#anmelden" data-setze="Nachricht=Probestunde: Schwangere, Dienstag 18:00 Uhr"><time>18:00</time><b>Schwangere</b><span>60 Min., ruhig</span></a></li><li data-tempo="stark"><a href="#anmelden" data-setze="Nachricht=Probestunde: Ashtanga, Dienstag 19:15 Uhr"><time>19:15</time><b>Ashtanga</b><span>90 Min., kräftig</span></a></li></ul></section><section aria-labelledby="tag-2" data-zeigen style="--i:2"><h3 id="tag-2">Mittwoch</h3><ul><li data-tempo="ruhig"><a href="#anmelden" data-setze="Nachricht=Probestunde: Feierabend, Mittwoch 17:30 Uhr"><time>17:30</time><b>Feierabend</b><span>60 Min., ruhig</span></a></li><li data-tempo="mittel"><a href="#anmelden" data-setze="Nachricht=Probestunde: Hatha, Mittwoch 19:00 Uhr"><time>19:00</time><b>Hatha</b><span>75 Min., mittel</span></a></li><li data-tempo="stark"><a href="#anmelden" data-setze="Nachricht=Probestunde: Vinyasa, Mittwoch 20:30 Uhr"><time>20:30</time><b>Vinyasa</b><span>60 Min., kräftig</span></a></li></ul></section><section aria-labelledby="tag-3" data-zeigen style="--i:3"><h3 id="tag-3">Donnerstag</h3><ul><li data-tempo="ruhig"><a href="#anmelden" data-setze="Nachricht=Probestunde: Sanft ab 60, Donnerstag 9:15 Uhr"><time>9:15</time><b>Sanft ab 60</b><span>60 Min., ruhig</span></a></li><li data-tempo="stark"><a href="#anmelden" data-setze="Nachricht=Probestunde: Vinyasa, Donnerstag 18:00 Uhr"><time>18:00</time><b>Vinyasa</b><span>75 Min., kräftig</span></a></li><li data-tempo="mittel"><a href="#anmelden" data-setze="Nachricht=Probestunde: Hatha, Donnerstag 19:30 Uhr"><time>19:30</time><b>Hatha</b><span>75 Min., mittel</span></a></li></ul></section><section aria-labelledby="tag-4" data-zeigen style="--i:4"><h3 id="tag-4">Freitag</h3><ul><li data-tempo="mittel"><a href="#anmelden" data-setze="Nachricht=Probestunde: Rücken, Freitag 17:15 Uhr"><time>17:15</time><b>Rücken</b><span>60 Min., mittel</span></a></li><li data-tempo="ruhig"><a href="#anmelden" data-setze="Nachricht=Probestunde: Yin und Atem, Freitag 18:30 Uhr"><time>18:30</time><b>Yin und Atem</b><span>75 Min., ruhig</span></a></li></ul></section><section aria-labelledby="tag-5" data-zeigen style="--i:5"><h3 id="tag-5">Sonntag</h3><ul><li data-tempo="mittel"><a href="#anmelden" data-setze="Nachricht=Probestunde: Sonntag lang, Sonntag 10:00 Uhr"><time>10:00</time><b>Sonntag lang</b><span>90 Min., mittel</span></a></li></ul></section></div>
+    <p class="plan__satz" data-zeigen>Ein Klick auf den Kurs trägt ihn unten ein. In den Schulferien fällt nur der Dienstagmorgen aus.</p>
+  </div>
+</section>
+
+<section class="gruppe" id="erstes-mal" aria-labelledby="erstes-mal-t">
+  <picture class="gruppe__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/adler-hoch-560.avif 560w, assets/img/adler-hoch-840.avif 840w, assets/img/adler-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/adler-hoch-840.webp"><source type="image/avif" srcset="assets/img/adler-1280.avif 1280w, assets/img/adler-1920.avif 1920w, assets/img/adler-2560.avif 2560w" sizes="100vw"><img src="assets/img/adler-1920.webp" width="2560" height="1440" alt="Kursgruppe übt die Adler-Haltung und lacht dabei" style="background:#918f87" loading="lazy" decoding="async"></picture>
+  <div class="gruppe__karte">
+    <h2 class="titel" id="erstes-mal-t">Wackeln ist erlaubt</h2>
+    <dl>
+      <div><dt>Anziehen</dt><dd>Etwas Bequemes. Schuhe und Socken bleiben draußen.</dd></div>
+      <div><dt>Mitbringen</dt><dd>Wasser und ein Handtuch. Matten, Klötze und Decken haben wir.</dd></div>
+      <div><dt>Ankommen</dt><dd>Zehn Minuten vorher. Zum Kursbeginn schließen wir die Tür.</dd></div>
+      <div><dt>Bescheid sagen</dt><dd>Bei Schwangerschaft, frischer Operation oder Bandscheibe bitte vorher.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise">
+    <div>
+      <h2 class="titel" id="preise-t" data-zeigen>Einmal, zehnmal oder jeden Tag</h2>
+      <ul data-zeigen style="--i:1"><li><span><b>Probestunde</b>einmal, in jedem Kurs</span><strong>12 €</strong></li><li><span><b>Einzelne Stunde</b>ohne Anmeldung, wenn Platz ist</span><strong>18 €</strong></li><li><span><b>Zehnerkarte</b>6 Monate gültig</span><strong>150 €</strong></li><li><span><b>Monat</b>so oft Sie wollen, monatlich kündbar</span><strong>74 €</strong></li><li><span><b>Grundkurs</b>zehn Abende, Zuschuss der Krankenkasse möglich</span><strong>145 €</strong></li></ul>
+      <p class="preise__satz" data-zeigen>Den Grundkurs bezuschussen viele gesetzliche Kassen, wenn Sie an mindestens acht der zehn Abende da waren. Fragen Sie vorher nach der Höhe, die Bescheinigung kommt von uns.</p>
+    </div>
+    <div class="preise__fotos"><div class="foto dreieck" data-zeigen><picture><source type="image/avif" srcset="assets/img/arme-800.avif 800w, assets/img/arme-1200.avif 1200w" sizes="(max-width: 900px) 100vw, 42vw"><img src="assets/img/arme-1200.webp" width="1200" height="1500" alt="Kursteilnehmer streckt beide Arme nach oben, hinter ihm die bemalte Wand" style="background:#949992" loading="lazy" decoding="async"></picture></div></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="anmelden" aria-labelledby="anmelden-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anmelden-t" data-zeigen>Welche Matte halten wir frei?</h2>
+    <p class="lead" data-zeigen style="--i:1">Sie bekommen eine kurze Antwort, ob der Kurs noch Platz hat. Bezahlt wird vor Ort, bar oder mit Karte.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 3"><dt>Mo und Mi</dt><dd>17–21:30 Uhr</dd></div><div data-tage="2 4"><dt>Di und Do</dt><dd>9–21 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>17–20 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>10–12 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Nordstraße,+Beckum" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hallo@trikona-yoga.example" data-betreff="Probestunde Yoga" data-danke="Ihre Anmeldung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schreiben zurück, ob noch eine Matte frei ist." novalidate>
+      <fieldset class="feld feld--breit"><legend>Schon Yoga gemacht?</legend><div class="chips"><label class="chip"><input type="radio" name="Erfahrung" value="Noch nie" checked><span>Noch nie</span></label><label class="chip"><input type="radio" name="Erfahrung" value="Ein paar Mal"><span>Ein paar Mal</span></label><label class="chip"><input type="radio" name="Erfahrung" value="Regelmäßig"><span>Regelmäßig</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-nachricht">Welcher Kurs? <span class=pflicht>(nötig)</span></label><textarea id="f-nachricht" name="Nachricht" rows="3" aria-describedby="e-f-nachricht"></textarea></div>
+      <div class="feld"><label for="f-datum">Wann?</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Probestunde buchen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Trikona Yoga, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Trikona</span></a>
+    <p class="fuss__zeile">Trikona Yoga, Nordstraße, Beckum</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Kursplan, Preise und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anmelden">Probestunde buchen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
