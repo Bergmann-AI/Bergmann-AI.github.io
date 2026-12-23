@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fahrradwerkstatt in Warendorf: Reparatur mit Festpreis – Speiche 32</title>
+  <meta name="description" content="Fahrradladen und Werkstatt in Warendorf. Inspektion ab 69 €, kleine Reparaturen am selben Tag, Räder und E-Bikes zum Probefahren.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eef0ef">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/commissioner-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Fahrradladen und Werkstatt" (Bergmann AI). Fantasie-Marke "Speiche 32".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 4v24M4 16h24M7.500 7.500l17 17M24.500 7.500l-17 17" stroke="currentColor" stroke-width="1.500"/><circle cx="16" cy="16" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Speiche 32, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Speiche 32</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#werkstatt">Werkstatt</a></li><li><a href="#pruefen">Selbst prüfen</a></li><li><a href="#raeder">Räder</a></li><li><a href="#laden">Laden</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Werkstatt-Termin</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Speiche 32</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#werkstatt">Werkstatt</a></li><li><a href="#pruefen">Selbst prüfen</a></li><li><a href="#raeder">Räder</a></li><li><a href="#laden">Laden</a></li><li><a href="#termin">Werkstatt-Termin</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Mechaniker schraubt an einer türkisen Federgabel in der Werkstatt" style="background:#806f64" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Fahrrad&shy;werkstatt Warendorf</h1>
+    <p class="held__lead">Rad morgens bringen, abends wieder fahren. Den Preis kennen Sie, bevor wir anfangen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Werkstatt-Termin anfragen</a><a class="knopf knopf--neben" href="#werkstatt">Preise ansehen</a></div>
+  </div>
+</section>
+
+<section class="teil" id="werkstatt" aria-labelledby="werkstatt-t">
+  <div class="wrap werkstatt">
+    <div class="werkstatt__links"><h2 class="titel" id="werkstatt-t" data-zeigen>Was es kostet und wie lange es dauert</h2><div class="foto" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/griff-800.avif 800w, assets/img/griff-1200.avif 1200w, assets/img/griff-1800.avif 1800w, assets/img/griff-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/griff-1200.webp" width="2400" height="1800" alt="Mechaniker spannt eine Federgabel in den Montageständer" style="background:#6b5d56" loading="lazy" decoding="async"></picture></div></div>
+    <ul class="preise">
+      <li data-zeigen style="--i:0"><h3>Platter Reifen</h3><p>Schlauch neu, Mantel geprüft</p><b>29 €</b><span>am selben Tag</span></li><li data-zeigen style="--i:1"><h3>Bremsen einstellen</h3><p>Beläge kommen dazu, wenn nötig</p><b>19 €</b><span>am selben Tag</span></li><li data-zeigen style="--i:2"><h3>Inspektion</h3><p>32 Prüfpunkte, Kette gepflegt, Schrauben nachgezogen</p><b>69 €</b><span>1 bis 2 Tage</span></li><li data-zeigen style="--i:0"><h3>Inspektion E-Bike</h3><p>Dazu Akku-Test und Software</p><b>99 €</b><span>2 bis 3 Tage</span></li><li data-zeigen style="--i:1"><h3>Kette und Ritzel tauschen</h3><p>plus Teile, vorher mit Preis</p><b>45 €</b><span>1 bis 2 Tage</span></li><li data-zeigen style="--i:2"><h3>Laufrad zentrieren</h3><p>Eine Speiche oder alle 32</p><b>25 €</b><span>1 bis 2 Tage</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pruefen" id="pruefen" aria-labelledby="pruefen-t" data-pruefen>
+  <div class="wrap pruefen__in">
+    <div>
+      <h2 class="titel" id="pruefen-t" data-zeigen>Muss Ihr Rad zu uns?</h2>
+      <p class="lead" data-zeigen style="--i:1">Vier Handgriffe, zwei Minuten. Haken setzen, wo die Antwort Ja ist.</p>
+      <ul class="handgriffe" data-zeigen style="--i:2">
+        <li><label><input type="checkbox" value="Bremsen einstellen" data-punkt="bremse"><span class="haken"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span><b>Bremse</b>Ziehen Sie den Hebel. Berührt er fast den Lenker?</span></label></li><li><label><input type="checkbox" value="Platter Reifen" data-punkt="reifen"><span class="haken"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span><b>Reifen</b>Drücken Sie mit dem Daumen. Gibt er deutlich nach, oder sehen Sie Risse?</span></label></li><li><label><input type="checkbox" value="Kette und Ritzel tauschen" data-punkt="kette"><span class="haken"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span><b>Kette</b>Heben Sie sie vorn am Kettenblatt an. Sehen Sie Luft zwischen Kette und Zähnen?</span></label></li><li><label><input type="checkbox" value="Laufrad zentrieren" data-punkt="rad"><span class="haken"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span><b>Laufrad</b>Drehen Sie es. Schlägt es seitlich aus?</span></label></li>
+      </ul>
+      <p class="pruefen__urteil" aria-live="polite" data-urteil>Alles gut? Dann reicht einmal im Jahr eine Inspektion.</p>
+      <a class="knopf" href="#termin" data-setze="Reparatur=Inspektion" data-p-link>Termin dafür anfragen</a>
+    </div>
+    <svg class="rad" viewBox="0 0 640 420" role="img" aria-label="Zeichnung eines Fahrrads mit vier markierten Stellen" data-zeigen>
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <g id="t-rad"><circle cx="140" cy="280" r="112"/><circle cx="140" cy="280" r="12"/><path stroke-width="1.500" d="M140 168v224M28 280h224M61 201l158 158M219 201L61 359M97 177l86 206M37 237l206 86M37 323l206-86M97 383l86-206"/></g>
+        <g id="t-reifen"><circle cx="500" cy="280" r="112"/><circle cx="500" cy="280" r="96" stroke-width="2"/></g><path stroke-width="1.500" d="M500 184v192M404 280h192M432 212l136 136M568 212L432 348"/><circle cx="500" cy="280" r="8"/>
+        <path stroke-width="9" d="M140 280L236 126 428 118 280 280ZM236 126L280 280M224 86L236 126M428 118L500 280M428 118L418 74"/><path stroke-width="11" d="M196 82h58"/>
+        <path stroke-width="7" d="M418 74q30-16 56-2 10 14-8 24"/>
+        <g id="t-kette"><circle cx="280" cy="280" r="34"/><path d="M280 246L140 262M280 314L140 298"/></g><path stroke-width="7" d="M280 280l26 58M290 340h34"/>
+        <g id="t-bremse"><path d="M424 84q26 6 40 28M476 178l22-10M482 192l22-10"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="teil" id="raeder" aria-labelledby="raeder-t">
+  <div class="wrap">
+    <div class="raeder__kopf"><h2 class="titel" id="raeder-t" data-zeigen>Erst fahren, dann kaufen</h2><p class="lead" data-zeigen style="--i:1">Jedes Rad im Laden dürfen Sie eine Stunde mitnehmen, an die Ems und zurück. Ausweis dalassen, Helm leihen wir.</p></div>
+    <div class="raeder">
+      <article data-zeigen><div class="foto"><picture><source type="image/avif" srcset="assets/img/kette-800.avif 800w, assets/img/kette-1200.avif 1200w, assets/img/kette-1800.avif 1800w, assets/img/kette-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/kette-1200.webp" width="2400" height="1800" alt="Hinterrad mit Schaltung eines schwarzen Fahrrads" style="background:#928e8c" loading="lazy" decoding="async"></picture></div><h3>Alltag und Tour</h3><p>Nabe oder Kette, mit Licht und Schutzblech</p><b>ab 749 €</b></article>
+      <article data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/schaltung-800.avif 800w, assets/img/schaltung-1200.avif 1200w, assets/img/schaltung-1800.avif 1800w, assets/img/schaltung-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/schaltung-1200.webp" width="2400" height="1800" alt="Schaltwerk mit orangem Zug an einem grünen Rahmen" style="background:#363437" loading="lazy" decoding="async"></picture></div><h3>Gravel und Rennrad</h3><p>Sitzhöhe messen wir beim Kauf mit</p><b>ab 1.390 €</b></article>
+      <article data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/rot-800.avif 800w, assets/img/rot-1200.avif 1200w, assets/img/rot-1800.avif 1800w, assets/img/rot-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/rot-1200.webp" width="2400" height="1800" alt="Kassette und Schaltwerk an einem roten Rad" style="background:#7f7b88" loading="lazy" decoding="async"></picture></div><h3>Gebraucht</h3><p>Durchgesehen, mit 12 Monaten Gewährleistung</p><b>ab 220 €</b></article>
+    </div>
+  </div>
+</section>
+
+<section class="wand" id="laden" aria-labelledby="laden-t">
+  <picture class="wand__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wand-hoch-560.avif 560w, assets/img/wand-hoch-840.avif 840w, assets/img/wand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wand-hoch-840.webp"><source type="image/avif" srcset="assets/img/wand-1280.avif 1280w, assets/img/wand-1920.avif 1920w, assets/img/wand-2560.avif 2560w" sizes="100vw"><img src="assets/img/wand-1920.webp" width="2560" height="1439" alt="Werkzeugwand über einer Werkbank, warmes Licht" style="background:#765c48" loading="lazy" decoding="async"></picture>
+  <div class="wand__blende" aria-hidden="true"></div>
+  <div class="wrap wand__in">
+    <h2 class="titel" id="laden-t" data-zeigen>Emsstraße, Warendorf</h2>
+    <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–14 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p class="wand__links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Emsstraße,+Warendorf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
+    <p data-zeigen style="--i:2">Pumpe und Werkzeug hängen draußen an der Säule. Rund um die Uhr, kostet nichts.</p>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Termin für Ihr Rad</h2><p class="lead" data-zeigen style="--i:1">Wir schreiben zurück, wann Sie es bringen können. Wird es teurer als besprochen, rufen wir vorher an.</p></div>
+    <form class="form" data-form data-empfaenger="werkstatt@speiche32.example" data-betreff="Werkstatt-Termin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto vom Rad können Sie gleich anhängen." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was ist zu tun?</legend><div class="chips"><label class="chip"><input type="checkbox" name="Reparatur" value="Platter Reifen"><span>Platter Reifen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Bremsen einstellen"><span>Bremsen einstellen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Inspektion"><span>Inspektion</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Inspektion E-Bike"><span>Inspektion E-Bike</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Kette und Ritzel tauschen"><span>Kette und Ritzel tauschen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Laufrad zentrieren"><span>Laufrad zentrieren</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Probefahrt"><span>Probefahrt</span></label></div></fieldset>
+      <div class="feld"><label for="f-rad">Welches Rad?</label><select id="f-rad" name="Rad"><option>Alltagsrad</option><option>E-Bike</option><option>Rennrad oder Gravel</option><option>Mountainbike</option><option>Kinderrad</option><option>Lastenrad</option></select></div>
+      <div class="feld"><label for="f-wunschtag">Wunschtag</label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was klappert?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Speiche 32, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Speiche 32</span></a>
+    <p class="fuss__zeile">Speiche 32, Emsstraße, Warendorf</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Räder, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Werkstatt-Termin</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
