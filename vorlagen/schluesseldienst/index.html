@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schlüsseldienst in Bünde: Tür öffnen zum Festpreis – Türauf</title>
+  <meta name="description" content="Schlüsseldienst in Bünde. Festpreis vor der Abfahrt, nach Uhrzeit und Lage der Tür. Dazu Zylinder, Einbruchschutz und Schließanlagen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14100c">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/khand-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/khand-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mukta-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mukta-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Schlüsseldienst" (Bergmann AI). Fantasie-Marke "Schlüsseldienst Türauf".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="10" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="3.600"/><path d="M17 16h13M24 16v6M29 16v5" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Schlüsseldienst Türauf, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Türauf</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#preis">Festpreis</a></li><li><a href="#schloss">So öffnet es</a></li><li><a href="#warten">Bis wir da sind</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#preis">Festpreis ansehen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Türauf</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#preis">Festpreis</a></li><li><a href="#schloss">So öffnet es</a></li><li><a href="#warten">Bis wir da sind</a></li><li><a href="#preis">Festpreis ansehen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/bund-hoch-560.avif 560w, assets/img/bund-hoch-840.avif 840w, assets/img/bund-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/bund-hoch-840.webp"><source type="image/avif" srcset="assets/img/bund-1280.avif 1280w, assets/img/bund-1920.avif 1920w, assets/img/bund-2560.avif 2560w" sizes="100vw"><img src="assets/img/bund-1920.webp" width="2560" height="1441" alt="Schlüsselbund auf einem dunklen Holztisch" style="background:#716251" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Schlüsseldienst <br>in Bünde</h1>
+    <div class="held__unten"><p class="held__lead">Zugefallene Tür ab 89 €, mit Anfahrt und Mehrwertsteuer. Den Preis hören Sie, bevor wir losfahren.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Jetzt anrufen</a><a class="knopf knopf--neben" href="#preis">Festpreis ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="preis" id="preis" aria-labelledby="preis-t" data-preis data-zeit="tag">
+  <div class="wrap preis__in">
+    <div class="preis__kopf"><h2 class="titel" id="preis-t" data-zeigen>Der Preis steht vorher fest</h2><p class="betrag" aria-live="polite"><b data-betrag></b><span data-dazu></span></p></div>
+    <div class="preis__wahl">
+      <div><p>Was ist mit der Tür?</p><div class="wahl" role="group" aria-label="Zustand der Tür" data-wahl="tuer"><button type="button" aria-pressed="true" data-wert="89">Zugefallen</button><button type="button" aria-pressed="false" data-wert="149">Abgeschlossen</button><button type="button" aria-pressed="false" data-wert="119">Schlüssel abgebrochen</button><button type="button" aria-pressed="false" data-wert="99">Schloss klemmt</button></div></div>
+      <div><p>Welcher Tag?</p><div class="wahl" role="group" aria-label="Tag" data-wahl="tag"><button type="button" aria-pressed="true" data-wert="w">Montag bis Samstag</button><button type="button" aria-pressed="false" data-wert="s">Sonntag oder Feiertag</button></div></div>
+    </div>
+    <div class="uhr"><label for="uhr">Uhrzeit <output data-uhr></output></label><input class="regler" id="uhr" type="range" min="0" max="23" value="14"><p class="uhr__skala"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>23 Uhr</span></p></div>
+    <div class="preis__fuss"><p>Inklusive 25 km Anfahrt und Mehrwertsteuer. Bezahlen nach der Arbeit, bar oder mit Karte, immer mit Rechnung.</p><a class="knopf knopf--haupt" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Zu diesem Preis anrufen</a></div>
+  </div>
+</section>
+
+<section class="schloss" id="schloss" aria-labelledby="schloss-t" data-schloss>
+  <div class="wrap schloss__in">
+    <div class="schloss__text"><h2 class="titel" id="schloss-t">So geht ein <br>Schloss auf</h2><p>Fünf Stifte sperren den Kern. Der richtige Schlüssel schiebt sie auf eine Linie. Bei einer zugefallenen Tür fassen wir den Zylinder gar nicht an, der bleibt heil.</p></div>
+    <div class="schnitt"><svg class="schnitt__lage" viewBox="0 0 1400 720" aria-hidden="true"><defs><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7434"/><stop offset=".12" stop-color="#e3c884"/><stop offset=".5" stop-color="#b8964c"/><stop offset="1" stop-color="#6d5524"/></linearGradient><linearGradient id="kern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d858c"/><stop offset=".2" stop-color="#dfe3e6"/><stop offset=".6" stop-color="#a9b0b6"/><stop offset="1" stop-color="#737b82"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5c1e"/><stop offset=".4" stop-color="#f3dc9d"/><stop offset="1" stop-color="#8a6a28"/></linearGradient><linearGradient id="st2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d666e"/><stop offset=".4" stop-color="#f2f5f7"/><stop offset="1" stop-color="#6b747c"/></linearGradient></defs><path d="M640 130h690v550H640z" fill="url(#ms)"/><path d="M640 130h690v6H640zM640 674h690v6H640z" fill="#fff" opacity=".25"/><g class="kern"><path d="M626 196h664v304H626z" fill="url(#kern)"/><path d="M626 244h650v206H626z" fill="#000"/></g><path d="M681 440h48v214h-48z" fill="#0b0907"/><path d="M776 440h48v214h-48z" fill="#0b0907"/><path d="M871 440h48v214h-48z" fill="#0b0907"/><path d="M966 440h48v214h-48z" fill="#0b0907"/><path d="M1061 440h48v214h-48z" fill="#0b0907"/></svg><div class="schnitt__key"><picture class="bart"><source type="image/avif" srcset="assets/img/bart-800.avif 800w, assets/img/bart-1200.avif 1200w" sizes="(max-width: 900px) 150vw, 92vw"><img src="assets/img/bart-1200.webp" width="1200" height="544" alt="Ein Zylinderschlüssel, der in ein aufgeschnittenes Schloss geschoben wird" style="background:#1f1f1f" loading="lazy" decoding="async"></picture><span class="kappe" aria-hidden="true"></span></div><svg class="schnitt__lage" viewBox="0 0 1400 720" aria-hidden="true"><g data-stift="0"><path data-feder d="" fill="none" stroke="#d6dbe0" stroke-width="4"/><rect data-unten x="685" width="40" height="60" fill="url(#st2)"/><path data-oben d="" fill="url(#st)"/></g><g data-stift="1"><path data-feder d="" fill="none" stroke="#d6dbe0" stroke-width="4"/><rect data-unten x="780" width="40" height="60" fill="url(#st2)"/><path data-oben d="" fill="url(#st)"/></g><g data-stift="2"><path data-feder d="" fill="none" stroke="#d6dbe0" stroke-width="4"/><rect data-unten x="875" width="40" height="60" fill="url(#st2)"/><path data-oben d="" fill="url(#st)"/></g><g data-stift="3"><path data-feder d="" fill="none" stroke="#d6dbe0" stroke-width="4"/><rect data-unten x="970" width="40" height="60" fill="url(#st2)"/><path data-oben d="" fill="url(#st)"/></g><g data-stift="4"><path data-feder d="" fill="none" stroke="#d6dbe0" stroke-width="4"/><rect data-unten x="1065" width="40" height="60" fill="url(#st2)"/><path data-oben d="" fill="url(#st)"/></g><path class="scher" d="M640 500h650" stroke="#fff" stroke-width="3" stroke-dasharray="10 9"/></svg></div>
+    <div class="schloss__regler"><label for="schub">Schlüssel einschieben</label><input class="regler" id="schub" type="range" min="0" max="100" value="100"><b data-lage aria-live="polite">Zu</b></div>
+  </div>
+</section>
+
+<section class="voll" id="warten" aria-labelledby="warten-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tuer-hoch-560.avif 560w, assets/img/tuer-hoch-840.avif 840w, assets/img/tuer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tuer-hoch-840.webp"><source type="image/avif" srcset="assets/img/tuer-1280.avif 1280w, assets/img/tuer-1920.avif 1920w, assets/img/tuer-2560.avif 2560w" sizes="100vw"><img src="assets/img/tuer-1920.webp" width="2560" height="1440" alt="Eine Hand hält einen Schlüssel vor einer offenen Tür" style="background:#c3b39b" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="warten-t" data-zeigen>Bis wir da sind</h2>
+    <ul class="tipps"><li data-zeigen><h3>Herd oder Kind allein drin?</h3><p>Dann die 112 rufen, nicht uns.</p></li><li data-zeigen style="--i:1"><h3>Ersatzschlüssel</h3><p>Nachbarn, Vermieter, Eltern. Ein Anruf dort ist günstiger als wir.</p></li><li data-zeigen style="--i:2"><h3>Finger weg vom Zylinder</h3><p>Kein Schraubendreher, kein Draht. Sonst wird aus zugefallen kaputt.</p></li><li data-zeigen style="--i:3"><h3>Ausweis</h3><p>Wir öffnen nur, wenn klar ist, dass Sie dort wohnen. Liegt er drinnen, zeigen Sie ihn danach.</p></li></ul></div>
+</section>
+
+<section class="teil" id="anfragen" aria-labelledby="anfragen-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfragen-t" data-zeigen>Damit es nicht wieder passiert</h2><p class="lead" data-zeigen style="--i:1">Neuer Zylinder, Sicherheitsbeschlag oder eine Schließanlage: Dafür gibt es einen Termin und ein schriftliches Angebot. Für eine offene Tür bitte anrufen.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/haufen-800.avif 800w, assets/img/haufen-1200.avif 1200w, assets/img/haufen-1800.avif 1800w, assets/img/haufen-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/haufen-1200.webp" width="2400" height="1350" alt="Schlüsselbund mit mehreren Schlüsseln auf hellem Grund" style="background:#9ea2a4" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="0 1 2 3 4 5 6"><dt>Türöffnung</dt><dd>jeden Tag, rund um die Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Eschstraße,+Bünde" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="tuer@tuerauf.example" data-betreff="Anfrage Schloss und Einbruchschutz" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit einem Termin. Stehen Sie vor der Tür, rufen Sie bitte an." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Thema" value="Neuer Zylinder" checked><span>Neuer Zylinder</span></label><label class="chip"><input type="radio" name="Thema" value="Einbruchschutz"><span>Einbruchschutz</span></label><label class="chip"><input type="radio" name="Thema" value="Schließanlage"><span>Schließanlage</span></label><label class="chip"><input type="radio" name="Thema" value="Schlüssel nachmachen"><span>Schlüssel nachmachen</span></label></div></fieldset>
+      <div class="feld"><label for="f-tueren">Wie viele Türen?</label><div class="feld__zeile"><input id="f-tueren" name="Türen" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-ort">Straße und Ort</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Angebot anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Schlüsseldienst Türauf, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Türauf</span></a>
+    <p class="fuss__zeile">Schlüsseldienst Türauf, Eschstraße, Bünde</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Umkreis, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#preis">Festpreis ansehen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
