@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sauna in Bad Sassendorf: Aufguss, Ruhe, kaltes Wasser – Birkenkelle</title>
+  <meta name="description" content="Sauna in Bad Sassendorf. Beschlagene Scheibe freiwischen, Saunagang Minute für Minute ansehen, nächsten Aufguss finden, Platz reservieren.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1d1310">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/kalnia-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cabin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Sauna" (Bergmann AI). Fantasie-Marke "Saunahaus Birkenkelle".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M5 15h22l-2.200 14H7.200z" fill="currentColor"/><path d="M10 11c-2.500-3 2.500-4.500 0-8M16 11c-2.500-3 2.500-4.500 0-8M22 11c-2.500-3 2.500-4.500 0-8" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Saunahaus Birkenkelle, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Birkenkelle</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#gang">Saunagang</a></li><li><a href="#aufguss">Aufgüsse</a></li><li><a href="#eintritt">Eintritt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#reservieren">Platz reservieren</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Birkenkelle</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#gang">Saunagang</a></li><li><a href="#aufguss">Aufgüsse</a></li><li><a href="#eintritt">Eintritt</a></li><li><a href="#reservieren">Platz reservieren</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-scheibe>
+  <picture class="held__bild"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="max(100vw, 150vh)"><img src="assets/img/sauna-1920.webp" width="2560" height="1707" alt="Leere Holzsauna mit zwei Bänken, über der unteren hängt ein Handtuch" style="background:#a3673b" fetchpriority="high" decoding="async"></picture>
+  <picture class="scheibe__dampf"><source type="image/avif" srcset="assets/img/dampf-800.avif 800w, assets/img/dampf-1200.avif 1200w, assets/img/dampf-1800.avif 1800w, assets/img/dampf-2400.avif 2400w" sizes="max(100vw, 150vh)"><img src="assets/img/dampf-1200.webp" width="2400" height="1600" alt="" style="background:#d1bcaa" loading="lazy" decoding="async"></picture>
+  <canvas class="scheibe" aria-hidden="true"></canvas>
+  <div class="scheibe__stoss" aria-hidden="true" data-stoss></div>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <div><h1 class="held__titel">Sauna in Bad Sassendorf</h1><p class="held__lead">Wischen Sie die Scheibe frei. Drinnen sind es 90 Grad.</p></div>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#reservieren">Platz reservieren</a><button type="button" class="knopf knopf--neben" data-aufguss>Aufguss machen</button></div>
+  </div>
+</section>
+
+<section class="gang" id="gang" aria-labelledby="gang-t" data-gang>
+  <div class="wrap gang__in">
+    <div class="gang__kopf"><h2 class="titel" id="gang-t" data-zeigen>Minute für Minute</h2><div class="wahl" role="group" aria-label="Zahl der Saunagänge" data-wahl="gaenge"><button type="button" aria-pressed="false" data-wert="1">Ein Gang</button><button type="button" aria-pressed="true" data-wert="2">Zwei</button><button type="button" aria-pressed="false" data-wert="3">Drei</button></div></div>
+    <div class="gang__mitte"><p class="gang__grad"><b data-grad>90</b><span>°C</span></p><div class="gang__satz" aria-live="polite"><h3 data-phase></h3><p data-tun></p></div></div>
+    <div class="gang__kurve"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="kurve__flaeche"/><path class="kurve__linie" vector-effect="non-scaling-stroke"/></svg><span class="kurve__punkt" aria-hidden="true"></span></div>
+    <label class="nur-vorlesen" for="minute">Minute</label><input class="regler" id="minute" type="range" min="0" max="79" value="12">
+    <p class="gang__fuss"><span data-minute></span><span data-karte></span></p>
+  </div>
+</section>
+
+<section class="teil" id="aufguss" aria-labelledby="aufguss-t" data-plan>
+  <div class="wrap plan"><div class="foto plan__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/kelle-480.avif 480w, assets/img/kelle-800.avif 800w, assets/img/kelle-1200.avif 1200w, assets/img/kelle-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 38vw"><img src="assets/img/kelle-800.webp" width="1600" height="2000" alt="Schwarzer Kübel mit Holzkelle auf der Saunabank" style="background:#b28364" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="aufguss-t" data-zeigen>Jede Stunde ein Aufguss</h2><p class="lead" data-zeigen style="--i:1" data-naechster>Die Tür schließt pünktlich. Wer später kommt, wartet auf den nächsten.</p>
+    <ul class="plan__liste"><li data-stunde="14" data-duft="Birke"><b>14</b><span><strong>Birke</strong>mit Birkenzweigen zum Fächeln</span><em>mild</em></li><li data-stunde="15" data-duft="Zitrone"><b>15</b><span><strong>Zitrone</strong>für alle, die zum ersten Mal da sind</span><em>mild</em></li><li data-stunde="16" data-duft="Fichte"><b>16</b><span><strong>Fichte</strong>mit Honig zum Einreiben</span><em>mittel</em></li><li data-stunde="17" data-duft="Eukalyptus"><b>17</b><span><strong>Eukalyptus</strong>drei Runden Handtuch</span><em>stark</em></li><li data-stunde="18" data-duft="Birke"><b>18</b><span><strong>Birke</strong>mit Birkenzweigen zum Fächeln</span><em>mittel</em></li><li data-stunde="19" data-duft="Salz"><b>19</b><span><strong>Salz</strong>Salz zum Abreiben liegt bereit</span><em>mild</em></li><li data-stunde="20" data-duft="Minze"><b>20</b><span><strong>Minze</strong>Eis auf die Steine</span><em>stark</em></li><li data-stunde="21" data-duft="Stille"><b>21</b><span><strong>Stille</strong>ohne Musik, ohne Reden</span><em>mittel</em></li><li data-stunde="22" data-duft="Holzrauch"><b>22</b><span><strong>Holzrauch</strong>der letzte des Abends</span><em>stark</em></li></ul></div>
+  </div>
+</section>
+
+<section class="voll" id="haus" aria-labelledby="haus-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/fenster-hoch-560.avif 560w, assets/img/fenster-hoch-840.avif 840w, assets/img/fenster-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/fenster-hoch-840.webp"><source type="image/avif" srcset="assets/img/fenster-1280.avif 1280w, assets/img/fenster-1920.avif 1920w, assets/img/fenster-2560.avif 2560w" sizes="100vw"><img src="assets/img/fenster-1920.webp" width="2560" height="1440" alt="Holzsauna mit Kübel und Blick durch ein Fenster ins Grüne" style="background:#814626" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="haus-t" data-zeigen>Drei Saunen, ein kaltes Becken</h2>
+    <div class="haus"><div data-zeigen><h3>Finnische Sauna <span>90 °C</span></h3><p>Oben ist es am heißesten. Unten anfangen ist erlaubt.</p></div><div data-zeigen style="--i:1"><h3>Bio-Sauna <span>60 °C</span></h3><p>Mild und feucht. Hier hält man es länger aus.</p></div><div data-zeigen style="--i:2"><h3>Dampfbad <span>45 °C</span></h3><p>Warmer Nebel, Kacheln, Schlauch mit kaltem Wasser.</p></div><div data-zeigen style="--i:3"><h3>Tauchbecken <span>12 °C</span></h3><p>Drei Stufen hinein. Erst abduschen, dann tauchen.</p></div></div></div>
+</section>
+
+<section class="teil" id="eintritt" aria-labelledby="eintritt-t">
+  <div class="wrap eintritt"><div><h2 class="titel" id="eintritt-t" data-zeigen>Eintritt</h2>
+    <dl class="preise" data-zeigen style="--i:1"><div><dt>2 Stunden</dt><dd>18 €</dd></div><div><dt>4 Stunden</dt><dd>24 €</dd></div><div><dt>Tageskarte</dt><dd>29 €</dd></div><div><dt>Leih-Handtuch</dt><dd>4 €</dd></div></dl></div>
+    <div class="regeln" data-zeigen style="--i:2"><h3>Zum ersten Mal da?</h3><p>Zwei Handtücher, Bademantel, Badeschuhe. Gesaunt wird ohne Badekleidung, das Handtuch liegt unter Ihnen. Eine Armlänge Abstand reicht.</p><p>Mittwochs ist Frauentag. Mit Kreislaufproblemen fragen Sie bitte vorher Ihre Arztpraxis.</p><div class="foto regeln__foto"><picture><source type="image/avif" srcset="assets/img/liege-800.avif 800w, assets/img/liege-1200.avif 1200w, assets/img/liege-1800.avif 1800w, assets/img/liege-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/liege-1200.webp" width="2400" height="1500" alt="Saunaraum mit geschwungener Holzliege hinter Glas" style="background:#675244" loading="lazy" decoding="async"></picture></div></div>
+  </div>
+</section>
+
+<section class="teil" id="reservieren" aria-labelledby="reservieren-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="reservieren-t" data-zeigen>Heute noch ein Platz auf der Bank</h2><p class="lead" data-zeigen style="--i:1">Am Wochenende sind wir oft voll. Mit Reservierung ist Ihr Platz sicher, bezahlt wird vor Ort.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>14–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>14–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>10–21 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bismarckstraße,+Bad+Sassendorf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hallo@birkenkelle.example" data-betreff="Reservierung Sauna" data-danke="Ihre Reservierung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen Ihnen den Platz. Bis bald in der Wärme." novalidate>
+      <div class="feld"><label for="f-karte">Karte</label><select id="f-karte" name="Karte"><option>2 Stunden</option><option>4 Stunden</option><option>Tageskarte</option><option>Gutschein zum Verschenken</option></select></div>
+      <div class="feld"><label for="f-tag">Tag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
+      <fieldset class="feld feld--breit"><legend>Personen</legend><div class="chips"><label class="chip"><input type="radio" name="Personen" value="1" checked><span>1</span></label><label class="chip"><input type="radio" name="Personen" value="2"><span>2</span></label><label class="chip"><input type="radio" name="Personen" value="3"><span>3</span></label><label class="chip"><input type="radio" name="Personen" value="4"><span>4</span></label><label class="chip"><input type="radio" name="Personen" value="Mehr"><span>Mehr</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Ihre Nachricht</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Platz reservieren</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Saunahaus Birkenkelle, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Birkenkelle</span></a>
+    <p class="fuss__zeile">Saunahaus Birkenkelle, Bismarckstraße, Bad Sassendorf</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Saunen, Aufgüsse, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#reservieren">Platz reservieren</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
