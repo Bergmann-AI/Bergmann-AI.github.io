@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Personal Training in Ibbenbüren: Kraft von Grund auf – Anpacken</title>
+  <meta name="description" content="Personal Training in Ibbenbüren. Einzeln oder zu zweit, mit Plan für 12 Wochen. Sehen Sie, wie die Hantel Woche für Woche schwerer wird.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/teko-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sintony-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sintony-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Personal Training" (Bergmann AI). Fantasie-Marke "Anpacken Personal Training".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M2 16h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 7v18M24 7v18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M4 11v10M28 11v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Anpacken Personal Training, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">ANPACKEN</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#plan">Der Plan</a></li><li><a href="#preise">Preise</a></li><li><a href="#start">Erstes Training</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Probetraining buchen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">ANPACKEN</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#plan">Der Plan</a></li><li><a href="#preise">Preise</a></li><li><a href="#start">Erstes Training</a></li><li><a href="#anfrage">Probetraining buchen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1440" alt="Trainer begleitet eine Person beim Krafttraining in der Halle" style="background:#7d8582" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Personal Training in Ibben&shy;büren</h1>
+    <div class="held__unten"><p class="held__lead">Zweimal die Woche 60 Minuten. Nur Sie, ein Trainer und eine Halle ohne Spiegelwand.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Probetraining buchen</a><a class="knopf knopf--neben" href="#plan">Den Plan ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="plan-t" data-plan>
+  <canvas role="img" aria-label="Langhantel mit bunten Gewichtsscheiben, an der Wand steht das Gewicht"></canvas>
+  <div class="wrap plan__oben"><h2 class="titel" id="plan-t">Zwölf Wochen, eine Stange</h2><div class="wahl" role="group" aria-label="Übung wählen" data-wahl="uebung"><button type="button" aria-pressed="true" data-wert="knie">Kniebeuge</button><button type="button" aria-pressed="false" data-wert="bank">Bankdrücken</button><button type="button" aria-pressed="false" data-wert="heben">Kreuzheben</button></div></div>
+  <div class="wrap plan__unten">
+    <div class="plan__zeit"><div class="plan__reg"><label for="woche">Woche</label><output data-woche>1</output></div><input class="regler" id="woche" type="range" min="1" max="12" value="6"></div>
+    <p class="plan__satz" aria-live="polite" data-satz></p>
+    <div class="plan__knoepfe"><button class="knopf knopf--neben" type="button" data-fall>Fallen lassen</button><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-pweiter>So anfangen</a></div>
+  </div>
+</section>
+
+<section class="preise teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise__in">
+    <div><h2 class="titel" id="preise-t" data-zeigen>Preise</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Probetraining<small>45 Minuten, danach entscheiden Sie</small></dt><dd>39 €</dd></div><div data-zeigen style="--i:1"><dt>Einzelstunde<small>60 Minuten, allein</small></dt><dd>85 €</dd></div><div data-zeigen style="--i:2"><dt>10er-Karte<small>6 Monate gültig</small></dt><dd>790 €</dd></div><div data-zeigen style="--i:3"><dt>Zu zweit<small>Preis für beide zusammen</small></dt><dd>110 €</dd></div><div data-zeigen style="--i:0"><dt>12 Wochen mit Plan<small>24 Stunden, dazu Hausaufgaben</small></dt><dd>1.850 €</dd></div></dl></div>
+    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/zwei-800.avif 800w, assets/img/zwei-1200.avif 1200w, assets/img/zwei-1800.avif 1800w, assets/img/zwei-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/zwei-1200.webp" width="2400" height="1800" alt="Trainer erklärt eine Übung an der Hantel" style="background:#9ca39d" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="start" aria-labelledby="start-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/scheiben-hoch-560.avif 560w, assets/img/scheiben-hoch-840.avif 840w, assets/img/scheiben-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/scheiben-hoch-840.webp"><source type="image/avif" srcset="assets/img/scheiben-1280.avif 1280w, assets/img/scheiben-1920.avif 1920w, assets/img/scheiben-2560.avif 2560w" sizes="100vw"><img src="assets/img/scheiben-1920.webp" width="2560" height="1439" alt="Gewichtsscheiben und Hanteln in einer dunklen Trainingshalle" style="background:#282724" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="start-t" data-zeigen>Das erste Training</h2>
+    <ol class="weg"><li data-zeigen><h3>Reden</h3><p>Was wollen Sie können? Was tut weh? Bei Beschwerden bitte vorher zum Arzt.</p></li><li data-zeigen style="--i:1"><h3>Bewegen</h3><p>Hocken, ziehen, drücken, tragen. Ohne Gewicht, aber mit Kamera.</p></li><li data-zeigen style="--i:2"><h3>Aufschreiben</h3><p>Sie bekommen den Plan auf eine Seite. Auch dann, wenn Sie nicht wiederkommen.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Probetraining buchen</h2><p class="lead" data-zeigen style="--i:1">Wir rufen innerhalb von zwei Werktagen zurück. Mitbringen müssen Sie nur feste Schuhe und Wasser.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>6–21 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>6–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>8–13 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>Pause</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Aasee,+Ibbenbüren" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="training@anpacken.example" data-betreff="Probetraining" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Wer kommt?</legend><div class="chips"><label class="chip"><input type="radio" name="Wer" value="Allein" checked><span>Allein</span></label><label class="chip"><input type="radio" name="Wer" value="Zu zweit"><span>Zu zweit</span></label></div></fieldset>
+      <div class="feld"><label for="f-ziel">Was ist Ihr Ziel?</label><select id="f-ziel" name="Ziel"><option>Kräftiger werden</option><option>Rücken stärken</option><option>Wieder anfangen</option><option>Für einen Wettkampf</option></select></div>
+      <div class="feld"><label for="f-plan">Übung und Gewicht</label><div class="feld__zeile"><input id="f-plan" name="Plan" type="text" autocomplete="off"></div></div>
+      <fieldset class="feld feld--breit"><legend>Wann passt es?</legend><div class="chips"><label class="chip"><input type="radio" name="Zeit" value="Früh" checked><span>Früh</span></label><label class="chip"><input type="radio" name="Zeit" value="Mittags"><span>Mittags</span></label><label class="chip"><input type="radio" name="Zeit" value="Abends"><span>Abends</span></label><label class="chip"><input type="radio" name="Zeit" value="Samstag"><span>Samstag</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3" aria-describedby="h-f-nachricht"></textarea><p class="feld__hilfe" id="h-f-nachricht">Krankheiten bitte erst im Gespräch nennen.</p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Probetraining anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Anpacken Personal Training, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">ANPACKEN</span></a>
+    <p class="fuss__zeile">Anpacken Personal Training, am Aasee, Ibbenbüren</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Trainingsplan, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Probetraining buchen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
