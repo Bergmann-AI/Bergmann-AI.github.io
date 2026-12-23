@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kaffeerösterei in Beckum: frisch geröstet, Röstkurs, Café – Erster Knack</title>
+  <meta name="description" content="Kaffeerösterei in Beckum. Röstgrad am Regler ansehen, Bohnen vorbestellen, Kaffeemenge ausrechnen. Donnerstags beim Rösten zusehen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/stardos-stencil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/andada-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Kaffeerösterei und Café" (Bergmann AI). Fantasie-Marke "Erster Knack Kaffeerösterei".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M22 3c7 4 7 15 1 21S8 31 5 27C1 21 4 12 10 7c4-3.500 9-5.500 12-4z" fill="currentColor"/><path d="M23 5c-3 3-8 4-9 9s1 6-1 9-5 3-7 5" fill="none" stroke="var(--loch, #1f1511)" stroke-width="2.400"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Erster Knack Kaffeerösterei, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Erster Knack</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#bohnen">Bohnen</a></li><li><a href="#zubereitung">Zubereitung</a></li><li><a href="#kurs">Röstkurs</a></li><li><a href="#laden">Laden</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#bohnen">Bohnen vorbestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Erster Knack</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#bohnen">Bohnen</a></li><li><a href="#zubereitung">Zubereitung</a></li><li><a href="#kurs">Röstkurs</a></li><li><a href="#laden">Laden</a></li><li><a href="#bohnen">Bohnen vorbestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-roesten>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/roh-hoch-560.avif 560w, assets/img/roh-hoch-840.avif 840w, assets/img/roh-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/roh-hoch-840.webp"><source type="image/avif" srcset="assets/img/roh-1280.avif 1280w, assets/img/roh-1920.avif 1920w, assets/img/roh-2560.avif 2560w" sizes="100vw"><img src="assets/img/roh-1920.webp" width="2560" height="1439" alt="Kaffeebohnen aus der Nähe, bildfüllend" style="background:#8f9570" fetchpriority="high" decoding="async"></picture><picture class="grad"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/gelb-hoch-560.avif 560w, assets/img/gelb-hoch-840.avif 840w, assets/img/gelb-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/gelb-hoch-840.webp"><source type="image/avif" srcset="assets/img/gelb-1280.avif 1280w, assets/img/gelb-1920.avif 1920w, assets/img/gelb-2560.avif 2560w" sizes="100vw"><img src="assets/img/gelb-1920.webp" width="2560" height="1439" alt="" style="background:#af884b" fetchpriority="high" decoding="async"></picture><picture class="grad"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hell-hoch-560.avif 560w, assets/img/hell-hoch-840.avif 840w, assets/img/hell-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hell-hoch-840.webp"><source type="image/avif" srcset="assets/img/hell-1280.avif 1280w, assets/img/hell-1920.avif 1920w, assets/img/hell-2560.avif 2560w" sizes="100vw"><img src="assets/img/hell-1920.webp" width="2560" height="1439" alt="" style="background:#965f37" fetchpriority="high" decoding="async"></picture><picture class="grad"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/mittel-hoch-560.avif 560w, assets/img/mittel-hoch-840.avif 840w, assets/img/mittel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/mittel-hoch-840.webp"><source type="image/avif" srcset="assets/img/mittel-1280.avif 1280w, assets/img/mittel-1920.avif 1920w, assets/img/mittel-2560.avif 2560w" sizes="100vw"><img src="assets/img/mittel-1920.webp" width="2560" height="1439" alt="" style="background:#714227" fetchpriority="high" decoding="async"></picture><picture class="grad"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/dunkel-hoch-560.avif 560w, assets/img/dunkel-hoch-840.avif 840w, assets/img/dunkel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/dunkel-hoch-840.webp"><source type="image/avif" srcset="assets/img/dunkel-1280.avif 1280w, assets/img/dunkel-1920.avif 1920w, assets/img/dunkel-2560.avif 2560w" sizes="100vw"><img src="assets/img/dunkel-1920.webp" width="2560" height="1439" alt="" style="background:#645247" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Kaffeerösterei in Beckum</h1>
+    <div class="ofen"><div class="ofen__zahl"><output for="grad" data-temp>20 °C</output><span data-minute>Minute 0</span></div><p aria-live="polite" data-phase>Rohkaffee: grün, hart, riecht nach Heu.</p><label for="grad">Röstgrad</label><input id="grad" type="range" min="0" max="100" value="0"></div>
+  </div>
+</section>
+
+<section class="teil" id="bohnen" aria-labelledby="bohnen-t">
+  <div class="wrap bohnen">
+    <div class="bohnen__kopf"><h2 class="titel" id="bohnen-t" data-zeigen>Diese Woche in der Tüte</h2><p class="lead" data-zeigen style="--i:1">Wir rösten donnerstags. Bis Mittwochabend vorbestellt, ab Freitag im Laden. Auf jeder Tüte steht das Röstdatum.</p></div>
+    <div class="sorten"><article class="sorte" data-zeigen style="--i:0"><div><h3>Hofkaffee</h3><p class="sorte__land">Brasilien und Honduras, mittel</p></div><p>Nuss, Schokolade, kaum Säure. Der für jeden Tag.</p><p class="sorte__preis"><b>8,50 €</b>250 g, 34,00 €/kg</p><div class="menge" data-menge data-name="Hofkaffee 250 g" data-preis="8.50"><button type="button" data-weniger aria-label="Hofkaffee 250 g: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">1</output><button type="button" data-mehr aria-label="Hofkaffee 250 g: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article><article class="sorte" data-zeigen style="--i:1"><div><h3>Yirgacheffe</h3><p class="sorte__land">Äthiopien, hell</p></div><p>Zitrone, Schwarztee, Blüten. Nur für Filter.</p><p class="sorte__preis"><b>10,90 €</b>250 g, 43,60 €/kg</p><div class="menge" data-menge data-name="Yirgacheffe 250 g" data-preis="10.90"><button type="button" data-weniger aria-label="Yirgacheffe 250 g: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-mehr aria-label="Yirgacheffe 250 g: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article><article class="sorte" data-zeigen style="--i:2"><div><h3>Nachtschicht</h3><p class="sorte__land">Brasilien und Indien, dunkel</p></div><p>Kakao, Karamell, dicke Crema. Für Vollautomat und Siebträger.</p><p class="sorte__preis"><b>8,90 €</b>250 g, 35,60 €/kg</p><div class="menge" data-menge data-name="Nachtschicht 250 g" data-preis="8.90"><button type="button" data-weniger aria-label="Nachtschicht 250 g: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-mehr aria-label="Nachtschicht 250 g: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article><article class="sorte" data-zeigen style="--i:3"><div><h3>Ohne</h3><p class="sorte__land">Kolumbien, entkoffeiniert, mittel</p></div><p>Malz und Kirsche. Entkoffeiniert mit Wasser, ohne Lösungsmittel.</p><p class="sorte__preis"><b>9,90 €</b>250 g, 39,60 €/kg</p><div class="menge" data-menge data-name="Ohne 250 g" data-preis="9.90"><button type="button" data-weniger aria-label="Ohne 250 g: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-mehr aria-label="Ohne 250 g: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></article></div>
+    <div class="bohnen__summe" data-zeigen><p><b data-korb-summe>0,00 €</b><span data-korb-zahl>0 Teile</span></p><a class="knopf knopf--haupt" href="#laden">Zur Abholung vormerken</a></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="zubereitung" aria-labelledby="zub-t" data-bruehen>
+  <div class="wrap bruehen">
+    <div><h2 class="titel" id="zub-t" data-zeigen>Wie viel Kaffee auf wie viel Wasser?</h2>
+    <div class="methode" role="group" aria-label="Zubereitung" data-zeigen style="--i:1"><button type="button" aria-pressed="true" data-ml="200" data-g="60" data-zeit="3 Minuten" data-mahl="mittel, wie feiner Sand">Handfilter</button><button type="button" aria-pressed="false" data-ml="200" data-g="65" data-zeit="4 Minuten" data-mahl="grob, wie Meersalz">French Press</button><button type="button" aria-pressed="false" data-ml="60" data-g="100" data-zeit="bis es gurgelt" data-mahl="mittelfein, nicht andrücken">Espressokanne</button><button type="button" aria-pressed="false" data-ml="36" data-g="500" data-zeit="25 bis 30 Sekunden" data-mahl="fein, wie Puderzucker">Siebträger</button></div>
+    <div class="tassen" data-zeigen style="--i:2"><label for="tassen">Tassen</label><output for="tassen" data-tassen>4</output><input id="tassen" type="range" min="1" max="8" value="4"></div></div>
+    <dl class="rezept" aria-live="polite" data-zeigen style="--i:1"><div><dt>Kaffee</dt><dd data-gramm>48 g</dd></div><div><dt>Wasser</dt><dd data-wasser>800 ml</dd></div><div><dt>Zeit</dt><dd data-zeit-text>3 Minuten</dd></div><div><dt>Mahlgrad</dt><dd data-mahl-text>mittel</dd></div></dl>
+  </div>
+</section>
+
+<section class="kurs" id="kurs" aria-labelledby="kurs-t">
+  <picture class="kurs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/trommel-hoch-560.avif 560w, assets/img/trommel-hoch-840.avif 840w, assets/img/trommel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/trommel-hoch-840.webp"><source type="image/avif" srcset="assets/img/trommel-1280.avif 1280w, assets/img/trommel-1920.avif 1920w, assets/img/trommel-2560.avif 2560w" sizes="100vw"><img src="assets/img/trommel-1920.webp" width="2560" height="1440" alt="Frisch geröstete Bohnen fallen aus der Trommel in das runde Kühlsieb" style="background:#615149" loading="lazy" decoding="async"></picture>
+  <div class="kurs__blende" aria-hidden="true"></div>
+  <div class="wrap kurs__in"><h2 class="titel" id="kurs-t" data-zeigen>Donnerstags dürfen Sie zusehen</h2>
+  <div class="kurs__spalten"><p data-zeigen style="--i:1"><b>Zwischen 14 und 17 Uhr läuft die Trommel.</b> Kommen Sie einfach rein. Es knackt, es raucht, und Sie probieren den Kaffee vom letzten Mal.</p><p data-zeigen style="--i:2"><b>Röstkurs, 69 €</b> Jeden ersten Samstag, 16 Uhr, zweieinhalb Stunden, sechs Leute. Sie rösten selbst und nehmen 500 g mit.</p><a class="knopf knopf--haupt" href="#laden" data-setze="Anliegen=Röstkurs" data-zeigen style="--i:3">Kursplatz anfragen</a></div></div>
+</section>
+
+<section class="teil" id="laden" aria-labelledby="laden-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="laden-t" data-zeigen>Abholen, sitzen bleiben</h2><p class="lead" data-zeigen style="--i:1">Acht Tische, Filterkaffee 2,80 €, Kuchen aus der Nachbarschaft. Wir mahlen auf Wunsch für Ihre Maschine.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/cafe-800.avif 800w, assets/img/cafe-1200.avif 1200w, assets/img/cafe-1800.avif 1800w, assets/img/cafe-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/cafe-1200.webp" width="2400" height="1800" alt="Helles Café mit Holztischen, Stühlen und Regal an der Wand" style="background:#987c65" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–15 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Nordstraße,+Beckum" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="laden@erster-knack.example" data-betreff="Vorbestellung Kaffeerösterei" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns, sobald die Tüten bereitstehen. Bezahlt wird im Laden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Bohnen abholen" checked><span>Bohnen abholen</span></label><label class="chip"><input type="radio" name="Anliegen" value="Röstkurs"><span>Röstkurs</span></label><label class="chip"><input type="radio" name="Anliegen" value="Büro oder Gastronomie"><span>Büro oder Gastronomie</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-bestellung">Ihre Bestellung</label><textarea id="f-bestellung" name="Bestellung" rows="3"></textarea></div>
+      <div class="feld"><label for="f-mahlgrad">Mahlgrad</label><select id="f-mahlgrad" name="Mahlgrad"><option>Ganze Bohne</option><option>Handfilter</option><option>French Press</option><option>Espressokanne</option><option>Siebträger</option></select></div>
+      <div class="feld"><label for="f-abholung">Abholung am</label><div class="feld__zeile"><input id="f-abholung" name="Abholung" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Bohnen vorbestellen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Erster Knack Kaffeerösterei, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Erster Knack</span></a>
+    <p class="fuss__zeile">Erster Knack Kaffeerösterei, Nordstraße, Beckum</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Sorten, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#bohnen">Bohnen vorbestellen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
