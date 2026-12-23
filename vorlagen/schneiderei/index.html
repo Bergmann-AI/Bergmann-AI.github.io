@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Änderungsschneiderei in Versmold: kürzen, enger, Reißverschluss</title>
+  <meta name="description" content="Änderungsschneiderei in Versmold. Name sticken lassen, Hose kürzen, Reißverschluss tauschen. Preise und Dauer sofort ansehen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Änderungsschneiderei" (Bergmann AI). Fantasie-Marke "Schneiderei Saum & Söhne".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M27 3c-5 1-9 5-12 10L4 29l15-12c5-4 8-8 8-14zM21.500 7.500a1.600 1.600 0 1 1 1.500 2.800 1.600 1.600 0 0 1-1.500-2.800z" fill="currentColor"/><path d="M4 29c6-3 10 1 15-1s5-6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Schneiderei Saum &amp; Söhne, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Saum &amp; Söhne</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#kuerzen">Hose kürzen</a></li><li><a href="#preise">Preise</a></li><li><a href="#werkstatt">Werkstatt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Änderung anmelden</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Saum &amp; Söhne</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#kuerzen">Hose kürzen</a></li><li><a href="#preise">Preise</a></li><li><a href="#werkstatt">Werkstatt</a></li><li><a href="#anfrage">Änderung anmelden</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-sticken>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tuch-hoch-560.avif 560w, assets/img/tuch-hoch-840.avif 840w, assets/img/tuch-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tuch-hoch-840.webp"><source type="image/avif" srcset="assets/img/tuch-1280.avif 1280w, assets/img/tuch-1920.avif 1920w, assets/img/tuch-2560.avif 2560w" sizes="100vw"><img src="assets/img/tuch-1920.webp" width="2560" height="1440" alt="Nähfuß einer Nähmaschine auf schwarzem Wollstoff" style="background:#141618" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <canvas class="garn" aria-hidden="true"></canvas>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Änderungsschneiderei in Versmold</h1>
+    <div class="held__unten"><p class="held__lead">Hose kürzen 14 €, meist in drei Tagen fertig. Und Ihr Name passt auch aufs Tuch.</p>
+    <div class="stick"><label for="name-garn">Name zum Sticken</label><input id="name-garn" type="text" maxlength="12" value="Passt!" autocomplete="off" spellcheck="false"><div class="rollen" role="group" aria-label="Garnfarbe"><button type="button" aria-label="Kreideblau" aria-pressed="true" data-garn="#a9cdf5" style="--g:#a9cdf5"></button><button type="button" aria-label="Wollweiß" aria-pressed="false" data-garn="#f4f1ea" style="--g:#f4f1ea"></button><button type="button" aria-label="Rot" aria-pressed="false" data-garn="#e23b2e" style="--g:#e23b2e"></button><button type="button" aria-label="Gelb" aria-pressed="false" data-garn="#f3c321" style="--g:#f3c321"></button><button type="button" aria-label="Grün" aria-pressed="false" data-garn="#3fa564" style="--g:#3fa564"></button></div></div></div>
+  </div>
+</section>
+
+<section class="teil" id="kuerzen" aria-labelledby="kuerzen-t" data-band>
+  <div class="wrap"><div class="kuerzen__kopf"><h2 class="titel" id="kuerzen-t" data-zeigen>Wie viel muss ab?</h2><p class="lead" data-zeigen style="--i:1">Schuhe anziehen, die Sie zur Hose tragen. Dann umschlagen und messen.</p></div>
+    <div class="band" data-zeigen style="--i:1"><label for="cm">Zentimeter kürzer</label><input id="cm" type="range" min="1" max="20" step="0.5" value="6"><div class="band__skala" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i></div></div>
+    <div class="kuerzen__fuss" data-zeigen style="--i:2"><p class="band__zahl" aria-live="polite"><b data-cm>6 cm</b></p><div><p data-rat></p><div class="stoff" role="group" aria-label="Art der Hose"><button type="button" aria-pressed="true" data-preis="14">Stoffhose</button><button type="button" aria-pressed="false" data-preis="16">Jeans</button><button type="button" aria-pressed="false" data-preis="26">Hose mit Futter</button></div></div><div class="band__preis"><b data-preis-zahl>14 €</b><a class="knopf knopf--haupt" href="#anfrage" data-weiter data-setze="Nachricht=">Hose anmelden</a></div></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="preise" aria-labelledby="preise-t" data-korb-box>
+  <div class="wrap"><h2 class="titel" id="preise-t" data-zeigen>Ankreuzen, zusammenrechnen, bringen</h2>
+    <div class="stuecke"><fieldset data-zeigen style="--i:0"><legend>Hose</legend><label><input type="checkbox" value="18" data-tage="3" data-name="Hose: Bund enger oder weiter"><span>Bund enger oder weiter</span><b>18 €</b></label><label><input type="checkbox" value="17" data-tage="3" data-name="Hose: Reißverschluss neu"><span>Reißverschluss neu</span><b>17 €</b></label><label><input type="checkbox" value="9" data-tage="2" data-name="Hose: Loch stopfen"><span>Loch stopfen</span><b>9 €</b></label></fieldset><fieldset data-zeigen style="--i:1"><legend>Kleid und Rock</legend><label><input type="checkbox" value="28" data-tage="5" data-name="Kleid und Rock: Seiten enger"><span>Seiten enger</span><b>28 €</b></label><label><input type="checkbox" value="22" data-tage="4" data-name="Kleid und Rock: Saum kürzen, einlagig"><span>Saum kürzen, einlagig</span><b>22 €</b></label><label><input type="checkbox" value="34" data-tage="5" data-name="Kleid und Rock: Saum kürzen, mit Futter"><span>Saum kürzen, mit Futter</span><b>34 €</b></label></fieldset><fieldset data-zeigen style="--i:2"><legend>Jacke und Mantel</legend><label><input type="checkbox" value="29" data-tage="5" data-name="Jacke und Mantel: Ärmel kürzen"><span>Ärmel kürzen</span><b>29 €</b></label><label><input type="checkbox" value="36" data-tage="5" data-name="Jacke und Mantel: Reißverschluss neu"><span>Reißverschluss neu</span><b>36 €</b></label><label><input type="checkbox" value="95" data-tage="10" data-name="Jacke und Mantel: Futter ersetzen"><span>Futter ersetzen</span><b>95 €</b></label></fieldset><fieldset data-zeigen style="--i:3"><legend>Zuhause</legend><label><input type="checkbox" value="16" data-tage="4" data-name="Zuhause: Vorhang kürzen, je Bahn"><span>Vorhang kürzen, je Bahn</span><b>16 €</b></label><label><input type="checkbox" value="24" data-tage="5" data-name="Zuhause: Kissenbezug nach Maß"><span>Kissenbezug nach Maß</span><b>24 €</b></label><label><input type="checkbox" value="12" data-tage="2" data-name="Zuhause: Name einsticken"><span>Name einsticken</span><b>12 €</b></label></fieldset></div>
+    <div class="stuecke__summe" data-zeigen><p aria-live="polite"><b data-summe>0 €</b><span data-dauer>Noch nichts angekreuzt</span></p><a class="knopf knopf--haupt" href="#anfrage" data-liste data-setze="Nachricht=">Liste mitschicken</a></div>
+  </div>
+</section>
+
+<section class="werk" id="werkstatt" aria-labelledby="werk-t">
+  <picture class="werk__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/naht-hoch-560.avif 560w, assets/img/naht-hoch-840.avif 840w, assets/img/naht-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/naht-hoch-840.webp"><source type="image/avif" srcset="assets/img/naht-1280.avif 1280w, assets/img/naht-1920.avif 1920w, assets/img/naht-2560.avif 2560w" sizes="100vw"><img src="assets/img/naht-1920.webp" width="2560" height="1440" alt="Eine Hand führt grauen Wollstoff unter die Nadel einer Nähmaschine" style="background:#353e41" loading="lazy" decoding="async"></picture>
+  <div class="werk__blende" aria-hidden="true"></div>
+  <div class="wrap werk__in"><h2 class="titel" id="werk-t" data-zeigen>Erst anprobieren, dann schneiden</h2>
+  <div class="werk__spalten"><p data-zeigen style="--i:1"><b>Abstecken</b>Sie ziehen es an, wir stecken ab. Fünf Minuten, ohne Termin.</p><p data-zeigen style="--i:2"><b>Nahtzugabe bleibt</b>Wo es geht, lassen wir Stoff in der Naht. Dann kann man es später wieder weiter machen.</p><p data-zeigen style="--i:3"><b>Lohnt es sich?</b>Wenn die Änderung teurer ist als das Stück, sagen wir es vorher.</p></div></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Bringen Sie es vorbei</h2><p class="lead" data-zeigen style="--i:1">Für Brautkleid und Anzug nehmen wir uns eine Stunde. Dafür bitte einen Termin machen.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/finger-800.avif 800w, assets/img/finger-1200.avif 1200w, assets/img/finger-1800.avif 1800w, assets/img/finger-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/finger-1200.webp" width="2400" height="1800" alt="Zwei Hände führen hellen Stoff durch eine Nähmaschine" style="background:#9a897a" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 4 5"><dt>Mo, Di, Do, Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="3 6"><dt>Mi und Sa</dt><dd>9–13 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Münsterstraße,+Versmold" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="werkstatt@saumundsoehne.example" data-betreff="Änderung anmelden" data-danke="Ihre Nachricht ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir sagen Ihnen, wann es fertig sein kann." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was bringen Sie mit?</legend><div class="chips"><label class="chip"><input type="radio" name="Stück" value="Hose" checked><span>Hose</span></label><label class="chip"><input type="radio" name="Stück" value="Kleid oder Rock"><span>Kleid oder Rock</span></label><label class="chip"><input type="radio" name="Stück" value="Jacke oder Mantel"><span>Jacke oder Mantel</span></label><label class="chip"><input type="radio" name="Stück" value="Brautkleid oder Anzug"><span>Brautkleid oder Anzug</span></label><label class="chip"><input type="radio" name="Stück" value="Vorhang"><span>Vorhang</span></label></div></fieldset>
+      <div class="feld"><label for="f-fertig-bis">Gebraucht wird es am</label><div class="feld__zeile"><input id="f-fertig-bis" name="Fertig bis" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was soll geändert werden?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Änderung anmelden</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Schneiderei Saum &amp; Söhne, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Saum &amp; Söhne</span></a>
+    <p class="fuss__zeile">Schneiderei Saum & Söhne, Münsterstraße, Versmold</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Änderung anmelden</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
