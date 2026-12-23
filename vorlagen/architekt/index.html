@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Architekturbüro in Steinhagen: Neubau, Umbau, Anbau – Südseite</title>
+  <meta name="description" content="Architekturbüro in Steinhagen für Neubau, Umbau und Anbau. Sonnenstand am Modell ausprobieren und das Honorar für neun Phasen ansehen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#d9d9d9">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/hedvig-letters-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Architekturbüro" (Bergmann AI). Fantasie-Marke "Südseite Architektur".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 27V14L16 5v22z" fill="currentColor"/><path d="M16 5l12 9v13H16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Südseite Architektur, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Südseite</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#sonne">Sonnenstand</a></li><li><a href="#honorar">Honorar</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#gespraech">Gespräch vereinbaren</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Südseite</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#sonne">Sonnenstand</a></li><li><a href="#honorar">Honorar</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#gespraech">Gespräch vereinbaren</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/stadt-hoch-560.avif 560w, assets/img/stadt-hoch-840.avif 840w, assets/img/stadt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/stadt-hoch-840.webp"><source type="image/avif" srcset="assets/img/stadt-1280.avif 1280w, assets/img/stadt-1920.avif 1920w, assets/img/stadt-2560.avif 2560w" sizes="100vw"><img src="assets/img/stadt-1920.webp" width="2560" height="1440" alt="Weißes Architekturmodell einer kleinen Siedlung" style="background:#babdbd" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Architektur in Steinhagen</h1>
+    <div class="held__unten"><p class="held__lead">Neubau, Umbau und Anbau für private Bauherren. Zuerst fragen wir, wann bei Ihnen die Sonne in der Küche stehen soll.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#gespraech">Gespräch vereinbaren</a><a class="knopf knopf--neben" href="#sonne">Sonne ausprobieren</a></div></div>
+  </div>
+</section>
+
+<section class="sonne" id="sonne" aria-labelledby="sonne-t" data-sonne>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap sonne__in">
+    <div class="sonne__oben"><h2 class="titel" id="sonne-t">Wann scheint die Sonne ins Wohnzimmer?</h2>
+      <p class="sonne__ergebnis" aria-live="polite"><b data-dauer></b><span data-von></span></p></div>
+    <div class="sonne__pult">
+      <div class="sonne__zeit"><label for="s-zeit"><output data-uhr></output> <span>Uhrzeit</span></label><input class="regler" id="s-zeit" type="range" min="5" max="21" step="0.05" value="15.5" data-zeit></div>
+      <div><label for="s-dreh"><span>Wohnzimmer nach</span> <output data-richtung></output></label><input class="regler" id="s-dreh" type="range" min="-135" max="135" step="5" value="15" data-dreh></div>
+      <div class="wahl" role="group" aria-label="Tag im Jahr" data-wahl="tag"><button type="button" aria-pressed="false" data-wert="23.44">21. Juni</button><button type="button" aria-pressed="true" data-wert="0">21. März</button><button type="button" aria-pressed="false" data-wert="-23.44">21. Dezember</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="honorar" id="honorar" aria-labelledby="honorar-t" data-honorar>
+  <div class="wrap honorar__in">
+    <div class="honorar__kopf"><h2 class="titel" id="honorar-t" data-zeigen>Neun Phasen, <br>ein Honorar</h2><div class="honorar__summe" aria-live="polite"><b data-euro></b><p data-satz></p></div></div>
+    <ol class="phasen" aria-label="Leistungsphasen und ihr Anteil am Honorar"><li style="--p:2" data-phase="1"><i></i><b>2 %</b><span>Grundlagen</span></li><li style="--p:7" data-phase="2"><i></i><b>7 %</b><span>Vorplanung</span></li><li style="--p:15" data-phase="3"><i></i><b>15 %</b><span>Entwurf</span></li><li style="--p:3" data-phase="4"><i></i><b>3 %</b><span>Bauantrag</span></li><li style="--p:25" data-phase="5"><i></i><b>25 %</b><span>Ausführung</span></li><li style="--p:10" data-phase="6"><i></i><b>10 %</b><span>Ausschreibung</span></li><li style="--p:4" data-phase="7"><i></i><b>4 %</b><span>Vergabe</span></li><li style="--p:32" data-phase="8"><i></i><b>32 %</b><span>Bauleitung</span></li><li style="--p:2" data-phase="9"><i></i><b>2 %</b><span>Betreuung</span></li></ol>
+    <div class="honorar__fuss"><div class="honorar__regler"><label for="h-kosten">Baukosten netto, ohne Grundstück <output data-kosten></output></label><input class="regler" id="h-kosten" type="range" min="100" max="900" step="10" value="350"></div><div class="wahl" role="group" aria-label="Umfang" data-wahl="bis"><button type="button" aria-pressed="false" data-wert="4">Bis zum Bauantrag</button><button type="button" aria-pressed="false" data-wert="5">Bis zur Ausführung</button><button type="button" aria-pressed="true" data-wert="9">Alles</button></div><a class="knopf knopf--haupt" href="#gespraech">Angebot besprechen</a></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kuppel-hoch-560.avif 560w, assets/img/kuppel-hoch-840.avif 840w, assets/img/kuppel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kuppel-hoch-840.webp"><source type="image/avif" srcset="assets/img/kuppel-1280.avif 1280w, assets/img/kuppel-1920.avif 1920w, assets/img/kuppel-2560.avif 2560w" sizes="100vw"><img src="assets/img/kuppel-1920.webp" width="2560" height="1439" alt="Holzmodell eines Kuppelbaus mit kleinen weißen Figuren" style="background:#7a5632" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Erst Pappe, <br>dann Beton</h2>
+    <ol class="weg"><li data-zeigen><h3>Grundstück</h3><p>Wir treffen uns dort, am besten nachmittags. Zwei Stunden, 180 €, bei Auftrag angerechnet.</p></li><li data-zeigen style="--i:1"><h3>Modell</h3><p>Drei Entwürfe aus Pappe. Sie dürfen Wände abreißen und wieder ankleben.</p></li><li data-zeigen style="--i:2"><h3>Bauantrag</h3><p>Pläne, Statik, Energieberechnung. Wir reichen ein und beantworten die Rückfragen vom Amt.</p></li><li data-zeigen style="--i:3"><h3>Baustelle</h3><p>Einmal in der Woche sind wir dort. Jede Rechnung geht zuerst über unseren Tisch.</p></li></ol></div>
+</section>
+
+<section class="teil" id="gespraech" aria-labelledby="gespraech-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="gespraech-t" data-zeigen>Gespräch vereinbaren</h2><p class="lead" data-zeigen style="--i:1">Bringen Sie mit, was da ist: ein Grundstück, ein altes Haus oder nur eine Skizze auf einem Briefumschlag.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/block-800.avif 800w, assets/img/block-1200.avif 1200w, assets/img/block-1800.avif 1800w, assets/img/block-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/block-1200.webp" width="2400" height="1500" alt="Weißes Hausmodell mit kleinen Figuren in hartem Seitenlicht" style="background:#7d7b7b" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>9–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>9–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa, So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bahnhofstraße,+Steinhagen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="modell@suedseite.example" data-betreff="Anfrage Architektur" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schlagen Ihnen danach zwei Termine vor." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was möchten Sie bauen?</legend><div class="chips"><label class="chip"><input type="radio" name="Vorhaben" value="Neubau" checked><span>Neubau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Umbau"><span>Umbau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Anbau"><span>Anbau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Dachausbau"><span>Dachausbau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Weiß noch nicht"><span>Weiß noch nicht</span></label></div></fieldset>
+      <div class="feld"><label for="f-grundstueck">Wo liegt das Grundstück?</label><div class="feld__zeile"><input id="f-grundstueck" name="Grundstück" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-stand">Wie weit sind Sie?</label><select id="f-stand" name="Stand"><option>Erste Idee</option><option>Grundstück ist da</option><option>Haus ist gekauft</option><option>Pläne gibt es schon</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-termin">Wann passt es Ihnen?</label><div class="feld__zeile"><input id="f-termin" name="Termin" type="date"></div></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Gespräch vereinbaren</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Südseite Architektur, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Südseite</span></a>
+    <p class="fuss__zeile">Südseite Architektur, Bahnhofstraße, Steinhagen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Honorarsätze, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#gespraech">Gespräch vereinbaren</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
