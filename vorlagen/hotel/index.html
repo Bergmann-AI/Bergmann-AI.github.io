@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hotel in Winterberg am Wald mit Sauna – Hotel Waldkante</title>
+  <meta name="description" content="Kleines Hotel am Waldrand in Winterberg. Zimmer mit Frühstück ab 119 €, Sauna, Wanderwege ab der Haustür. Direkt anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Hotel" (Bergmann AI). Fantasie-Marke "Hotel Waldkante".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 3 8 14h4L5 24h22L20 14h4L16 3ZM16 24v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Hotel Waldkante, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Waldkante</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#zimmer">Zimmer</a></li><li><a href="#fruehstueck">Frühstück</a></li><li><a href="#sauna">Sauna</a></li><li><a href="#umgebung">Umgebung</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#aufenthalt">Zimmer anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Waldkante</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#zimmer">Zimmer</a></li><li><a href="#fruehstueck">Frühstück</a></li><li><a href="#sauna">Sauna</a></li><li><a href="#umgebung">Umgebung</a></li><li><a href="#aufenthalt">Zimmer anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Verschneite Bäume unter rosa Morgenhimmel" style="background:#93838c" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Hotel am Waldrand in&nbsp;Winterberg</h1>
+    <p class="held__lead">Zimmer mit Frühstück ab 119 € pro Nacht. Sauna im Haus, Wanderweg vor der Tür.</p>
+    <form class="leiste" data-leiste aria-label="Aufenthalt wählen">
+      <label>Anreise<input type="date" name="an" required></label>
+      <label>Abreise<input type="date" name="ab" required></label>
+      <label>Personen<select name="p"><option>2</option><option>1</option><option>3</option><option>4</option></select></label>
+      <button class="knopf knopf--haupt" type="submit">Zimmer anfragen</button>
+    </form>
+  </div>
+</section>
+
+<section class="teil" id="zimmer" aria-labelledby="zimmer-t">
+  <div class="wrap">
+    <h2 class="titel" id="zimmer-t" data-zeigen>Drei Zimmer mit Waldblick</h2>
+    <article class="zimmer" data-zeigen>
+      <div class="foto"><picture><source type="image/avif" srcset="assets/img/fichte-800.avif 800w, assets/img/fichte-1200.avif 1200w, assets/img/fichte-1800.avif 1800w, assets/img/fichte-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 60vw"><img src="assets/img/fichte-1200.webp" width="2400" height="1600" alt="Bett vor einem breiten Fenster mit Blick in den Wald" style="background:#3a4949" loading="lazy" decoding="async"></picture></div>
+      <div class="zimmer__text"><h3>Fichte</h3><p>Das Bett steht direkt am Fenster zum Wald.</p><p class="zimmer__masse">18 m², Doppelbett, Dusche</p><p class="zimmer__preis"><b>119 €</b> pro Nacht für zwei, mit Frühstück</p><a class="knopf" href="#aufenthalt" data-setze="Zimmer=Fichte">Zimmer Fichte anfragen</a></div>
+    </article><article class="zimmer zimmer--um" data-zeigen>
+      <div class="foto"><picture><source type="image/avif" srcset="assets/img/lichtung-800.avif 800w, assets/img/lichtung-1200.avif 1200w, assets/img/lichtung-1800.avif 1800w, assets/img/lichtung-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 60vw"><img src="assets/img/lichtung-1200.webp" width="2400" height="1600" alt="Helles Hotelzimmer mit Holz und Doppelbett" style="background:#624234" loading="lazy" decoding="async"></picture></div>
+      <div class="zimmer__text"><h3>Lichtung</h3><p>Morgensonne, Sitzecke und Platz für ein Kinderbett.</p><p class="zimmer__masse">26 m², Doppelbett, Bad mit Wanne</p><p class="zimmer__preis"><b>149 €</b> pro Nacht für zwei, mit Frühstück</p><a class="knopf" href="#aufenthalt" data-setze="Zimmer=Lichtung">Zimmer Lichtung anfragen</a></div>
+    </article><article class="zimmer" data-zeigen>
+      <div class="foto"><picture><source type="image/avif" srcset="assets/img/hochsitz-800.avif 800w, assets/img/hochsitz-1200.avif 1200w, assets/img/hochsitz-1800.avif 1800w, assets/img/hochsitz-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 60vw"><img src="assets/img/hochsitz-1200.webp" width="2400" height="1600" alt="Zimmer unter dem Dach mit Holzbalken" style="background:#785f49" loading="lazy" decoding="async"></picture></div>
+      <div class="zimmer__text"><h3>Hochsitz</h3><p>Ganz oben unter dem Dach, mit eigenem Balkon.</p><p class="zimmer__masse">34 m², Doppelbett, Schlafsofa, Balkon</p><p class="zimmer__preis"><b>189 €</b> pro Nacht für zwei, mit Frühstück</p><a class="knopf" href="#aufenthalt" data-setze="Zimmer=Hochsitz">Zimmer Hochsitz anfragen</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="fruehstueck" id="fruehstueck" aria-labelledby="fruehstueck-t">
+  <div class="fruehstueck__hoch" data-zeigen><picture><source type="image/avif" srcset="assets/img/fruehstueck-800.avif 800w, assets/img/fruehstueck-1200.avif 1200w, assets/img/fruehstueck-1800.avif 1800w" sizes="(max-width: 760px) 100vw, 42vw"><img src="assets/img/fruehstueck-1200.webp" width="1800" height="2250" alt="Frühstück mit Kaffee am Tisch" style="background:#5c6968" loading="lazy" decoding="async"></picture></div>
+  <div class="fruehstueck__text">
+    <h2 class="titel" id="fruehstueck-t" data-zeigen>Frühstück bis halb elf</h2>
+    <p class="lead" data-zeigen style="--i:1">Brot und Brötchen vom Bäcker im Ort, Eier nach Wunsch, Marmelade aus der eigenen Küche. Wer früh auf den Berg will, bekommt am Abend vorher eine Brotdose.</p>
+    <dl class="karte-klein" data-zeigen style="--i:2"><div><dt>Mo bis Fr</dt><dd>7–10 Uhr</dd></div><div><dt>Sa und So</dt><dd>7:30–10:30 Uhr</dd></div><div><dt>Für Tagesgäste</dt><dd>17 €</dd></div></dl>
+    <div class="foto" data-zeigen style="--i:3"><picture><source type="image/avif" srcset="assets/img/tisch-800.avif 800w, assets/img/tisch-1200.avif 1200w, assets/img/tisch-1800.avif 1800w, assets/img/tisch-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 44vw"><img src="assets/img/tisch-1200.webp" width="2400" height="1600" alt="Gedeckter Tisch mit Waffeln, Eiern und Saft" style="background:#b29981" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="sauna" aria-labelledby="sauna-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/sauna-hoch-560.avif 560w, assets/img/sauna-hoch-840.avif 840w, assets/img/sauna-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/sauna-hoch-840.webp"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="100vw"><img src="assets/img/sauna-1920.webp" width="2560" height="1439" alt="Sauna aus hellem Holz mit Ofen" style="background:#583b30" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in">
+    <h2 class="titel" id="sauna-t" data-zeigen>Sauna, täglich ab 15 Uhr</h2>
+    <p data-zeigen style="--i:1">Für Hausgäste kostenlos, Handtücher liegen bereit. Danach zum Abkühlen einfach vor die Tür.</p>
+  </div>
+</section>
+
+<section class="teil" id="umgebung" aria-labelledby="umgebung-t">
+  <div class="wrap umgebung">
+    <div>
+      <h2 class="titel" id="umgebung-t" data-zeigen>Loslaufen ohne Auto</h2>
+      <p class="lead" data-zeigen style="--i:1">Karten und Wanderstöcke leihen Sie an der Rezeption aus. Sie nennt Ihnen auch, wo es nach Regen rutschig ist.</p>
+    </div>
+    <ul class="wege">
+      <li data-zeigen><b>Runde am Bach</b><span>4 km, eben, auch mit Kinderwagen</span></li>
+      <li data-zeigen style="--i:1"><b>Zum Aussichtsturm</b><span>7 km, 210 Höhenmeter</span></li>
+      <li data-zeigen style="--i:2"><b>Hochheide</b><span>12 km, am schönsten im August</span></li>
+      <li data-zeigen style="--i:3"><b>Skilift und Loipe</b><span>1,5 km, Skiraum im Haus</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="aufenthalt" id="aufenthalt" aria-labelledby="aufenthalt-t">
+  <div class="aufenthalt__foto"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wald-hoch-560.avif 560w, assets/img/wald-hoch-840.avif 840w, assets/img/wald-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wald-hoch-840.webp"><source type="image/avif" srcset="assets/img/wald-1280.avif 1280w, assets/img/wald-1920.avif 1920w, assets/img/wald-2560.avif 2560w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/wald-1920.webp" width="2560" height="1439" alt="Person mit roter Jacke auf einem Waldweg im Morgenlicht" style="background:#4c4632" loading="lazy" decoding="async"></picture></div>
+  <div class="aufenthalt__form">
+    <h2 class="titel" id="aufenthalt-t" data-zeigen>Aufenthalt anfragen</h2>
+    <p class="aufenthalt__summe" aria-live="polite" data-aufenthalt>Wählen Sie An- und Abreise, dann steht hier der Preis.</p>
+    <form class="form" data-form data-empfaenger="zimmer@hotel-waldkante.example" data-betreff="Anfrage Aufenthalt" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Sie bekommen eine Antwort, ob das Zimmer frei ist. Erst mit unserer Bestätigung ist gebucht." novalidate>
+      <div class="feld"><label for="f-anreise">Anreise <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-anreise" name="Anreise" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-anreise"></div><p class="fehler" id="e-f-anreise" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-abreise">Abreise <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-abreise" name="Abreise" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abreise"></div><p class="fehler" id="e-f-abreise" aria-live="polite"></p></div>
+      <fieldset class="feld feld--breit"><legend>Zimmer</legend><div class="chips"><label class="chip"><input type="radio" name="Zimmer" value="Fichte" checked><span>Fichte</span></label><label class="chip"><input type="radio" name="Zimmer" value="Lichtung"><span>Lichtung</span></label><label class="chip"><input type="radio" name="Zimmer" value="Hochsitz"><span>Hochsitz</span></label></div></fieldset>
+      <div class="feld"><label for="f-personen">Personen</label><select id="f-personen" name="Personen"><option>2</option><option>1</option><option>3</option><option>4</option></select></div>
+      <div class="feld"><label for="f-hund">Kommt ein Hund mit?</label><select id="f-hund" name="Hund"><option>Nein</option><option>Ja</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Wünsche oder Fragen</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Aufenthalt anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+    <div class="aufenthalt__zeiten"><dl class="zeiten"><div data-tage="0 1 2 3 4 5 6"><dt>Rezeption täglich</dt><dd>7–21 Uhr</dd></div><div data-tage=""><dt>Anreise</dt><dd>ab 15 Uhr</dd></div><div data-tage=""><dt>Abreise</dt><dd>bis 11 Uhr</dd></div></dl><p><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Winterberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a> <a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Rezeption anrufen</a></p></div>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Hotel Waldkante, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Waldkante</span></a>
+    <p class="fuss__zeile">Hotel Waldkante, Winterberg im Sauerland</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zimmer, Zeiten, Wege und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#aufenthalt">Zimmer anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
