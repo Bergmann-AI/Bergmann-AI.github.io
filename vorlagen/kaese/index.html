@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Käseladen in Bad Laer: 90 Sorten, Platten, Verkostung – Laib und Lab</title>
+  <meta name="description" content="Käseladen in Bad Laer mit eigenem Reifekeller. 90 Sorten an der Theke, Käseplatten und Verkostung. Schauen Sie einem Laib beim Reifen zu.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/patua-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/carlito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/carlito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Käseladen" (Bergmann AI). Fantasie-Marke "Laib und Lab".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M3 20L23 7c4 2 6 6 6 10v3z" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round"/><path d="M3 20h26v7H3z" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round"/><circle cx="20" cy="15" r="2.200" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Laib und Lab, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Laib und Lab</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#reife">Reifezeit</a></li><li><a href="#theke">Theke</a></li><li><a href="#abend">Verkostung</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Platte bestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Laib und Lab</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#reife">Reifezeit</a></li><li><a href="#theke">Theke</a></li><li><a href="#abend">Verkostung</a></li><li><a href="#anfrage">Platte bestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/laibe-hoch-560.avif 560w, assets/img/laibe-hoch-840.avif 840w, assets/img/laibe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/laibe-hoch-840.webp"><source type="image/avif" srcset="assets/img/laibe-1280.avif 1280w, assets/img/laibe-1920.avif 1920w, assets/img/laibe-2560.avif 2560w" sizes="100vw"><img src="assets/img/laibe-1920.webp" width="2560" height="1439" alt="Große gelbe und grüne Käselaibe gestapelt" style="background:#8a6e47" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Käseladen in Bad Laer</h1>
+    <div class="held__unten"><p class="held__lead">90 Sorten an der Theke, die besten reifen unten im Keller weiter. Probieren kostet nichts.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Platte bestellen</a><a class="knopf knopf--neben" href="#reife">In den Keller schauen</a></div></div>
+  </div>
+</section>
+
+<section class="reife" id="reife" aria-labelledby="reife-t" data-reife>
+  <canvas role="img" aria-label="Angeschnittener Käselaib auf einem Holzbrett im Reifekeller"></canvas>
+  <div class="wrap reife__in"><div class="reife__pult">
+    <h2 class="titel" id="reife-t">Wie alt darf er sein?</h2>
+    <div class="reife__reg"><label for="monate">Im Keller seit</label><output data-mon></output></div>
+    <input class="regler" id="monate" type="range" min="2" max="36" value="8">
+    <h3 class="reife__name" data-name></h3>
+    <p class="reife__satz" aria-live="polite" data-satz></p>
+    <dl class="reife__werte"><div><dt>100 Gramm</dt><dd data-preis></dd></div><div><dt>Passt zu</dt><dd data-dazu></dd></div></dl>
+    <a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-rweiter>Ein Stück zurücklegen</a>
+  </div></div>
+</section>
+
+<section class="theke teil" id="theke" aria-labelledby="theke-t">
+  <div class="wrap theke__in">
+    <div class="theke__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1800" alt="Käsetheke mit vielen Sorten und kleinen Schildern" style="background:#6c665a" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="theke-t" data-zeigen>Diese Woche an der Theke</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Bergkäse<small>Kuh, Rohmilch, 14 Monate</small></dt><dd>3,40 €</dd></div><div data-zeigen style="--i:1"><dt>Ziegenrolle in Asche<small>jung, zitronig</small></dt><dd>3,20 €</dd></div><div data-zeigen style="--i:2"><dt>Blauschimmel<small>Schaf, salzig und cremig</small></dt><dd>3,60 €</dd></div><div data-zeigen style="--i:3"><dt>Weichkäse aus der Region<small>läuft ab dem dritten Tag</small></dt><dd>2,60 €</dd></div><div data-zeigen style="--i:0"><dt>Käseplatte<small>mit Brot und Senf, für jeden Gast</small></dt><dd>14 €</dd></div></dl><p class="theke__satz" data-zeigen>Preise für 100 Gramm. Rohmilchkäse kennzeichnen wir am Schild.</p></div>
+  </div>
+</section>
+
+<section class="voll" id="abend" aria-labelledby="abend-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/regal-hoch-560.avif 560w, assets/img/regal-hoch-840.avif 840w, assets/img/regal-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/regal-hoch-840.webp"><source type="image/avif" srcset="assets/img/regal-1280.avif 1280w, assets/img/regal-1920.avif 1920w, assets/img/regal-2560.avif 2560w" sizes="100vw"><img src="assets/img/regal-1920.webp" width="2560" height="1439" alt="Regale voller eingewickelter Käselaibe" style="background:#745547" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="abend-t" data-zeigen>Verkostung im Keller</h2>
+    <ol class="weg"><li data-zeigen><h3>Acht Käse</h3><p>Von mild bis laut. Dazu Brot, Birnensenf und drei Weine oder Säfte.</p></li><li data-zeigen style="--i:1"><h3>Donnerstags</h3><p>Um 19 Uhr, zwei Stunden lang. Im Keller sind es 13 Grad, bitte Jacke mitbringen.</p></li><li data-zeigen style="--i:2"><h3>36 € für jeden</h3><p>Höchstens zwölf Gäste. Ab acht Personen öffnen wir auch an anderen Tagen.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Platte, Stück oder Abend</h2><p class="lead" data-zeigen style="--i:1">Platten brauchen zwei Tage Vorlauf. Wir rufen kurz an, bevor wir anfangen zu schneiden.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>9–18 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>8–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>8–14 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Thieplatz,+Bad+Laer" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="theke@laibundlab.example" data-betreff="Käse" data-danke="Ihre Nachricht ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was darf es sein?</legend><div class="chips"><label class="chip"><input type="radio" name="Wunsch" value="Käseplatte" checked><span>Käseplatte</span></label><label class="chip"><input type="radio" name="Wunsch" value="Stück zurücklegen"><span>Stück zurücklegen</span></label><label class="chip"><input type="radio" name="Wunsch" value="Verkostung"><span>Verkostung</span></label></div></fieldset>
+      <div class="feld"><label for="f-kaese">Welcher Käse?</label><div class="feld__zeile"><input id="f-kaese" name="Käse" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-datum">Abholen am <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-personen">Für wie viele?</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Schwangere am Tisch, Allergien, Vorlieben?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Nachricht senden</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Laib und Lab, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Laib und Lab</span></a>
+    <p class="fuss__zeile">Laib und Lab, am Thieplatz, Bad Laer</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Sorten, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Platte bestellen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
