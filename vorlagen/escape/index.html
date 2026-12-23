@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Escape Room in Porta Westfalica: 60 Minuten, 2 bis 6 Leute – Letzte Minute</title>
+  <meta name="description" content="Escape Room in Porta Westfalica. Zwei Räume, 60 Minuten, ab 25 € pro Person. Auf der Seite wartet schon das erste Schloss.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d151c">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/stick-no-bills-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/titillium-web-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/titillium-web-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Escape Room" (Bergmann AI). Fantasie-Marke "Escape Room Letzte Minute".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M9 14v-4a7 7 0 0 1 14 0v4M6 14h20v13H6z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M16 18.500v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Escape Room Letzte Minute, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Letzte Minute</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#schloss">Das Schloss</a></li><li><a href="#raeume">Räume</a></li><li><a href="#preise">Preise</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#buchen">Raum buchen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Letzte Minute</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#schloss">Das Schloss</a></li><li><a href="#raeume">Räume</a></li><li><a href="#preise">Preise</a></li><li><a href="#buchen">Raum buchen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/raum-hoch-560.avif 560w, assets/img/raum-hoch-840.avif 840w, assets/img/raum-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/raum-hoch-840.webp"><source type="image/avif" srcset="assets/img/raum-1280.avif 1280w, assets/img/raum-1920.avif 1920w, assets/img/raum-2560.avif 2560w" sizes="100vw"><img src="assets/img/raum-1920.webp" width="2560" height="1440" alt="Dunkler Raum mit rundem Tisch, Kerzen und alten Bildschirmen" style="background:#303d44" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Escape Room Porta Westfalica</h1>
+    <div class="held__unten"><p class="held__lead">60 Minuten, zwei Räume, zwei bis sechs Leute. Ab 25 € pro Person, für Anfänger und für die, die immer alles wissen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#buchen">Raum buchen</a><a class="knopf knopf--neben" href="#schloss">Schloss knacken</a></div></div>
+  </div>
+</section>
+
+<section class="schloss" id="schloss" aria-labelledby="schloss-t" data-schloss>
+  <picture class="schloss__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schluessel-hoch-560.avif 560w, assets/img/schluessel-hoch-840.avif 840w, assets/img/schluessel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schluessel-hoch-840.webp"><source type="image/avif" srcset="assets/img/schluessel-1280.avif 1280w, assets/img/schluessel-1920.avif 1920w, assets/img/schluessel-2560.avif 2560w" sizes="100vw"><img src="assets/img/schluessel-1920.webp" width="2560" height="1439" alt="Viele alte Schlüssel übereinander" style="background:#685f56" loading="lazy" decoding="async"></picture>
+  <canvas class="schloss__nacht" aria-hidden="true"></canvas><canvas class="schloss__leucht" aria-hidden="true"></canvas>
+  <div class="wrap schloss__in">
+    <div class="schloss__text"><h2 class="titel" id="schloss-t">Vier Zahlen, ein Schloss</h2><p data-hinweis aria-live="polite">Jemand hat den Code zwischen die Schlüssel geschrieben. Mit unsichtbarer Tinte. Die Punkte daneben verraten die Reihenfolge.</p><p class="nur-vorlesen">Ohne Bild lösen: Der Code lautet 7, 2, 9, 4.</p></div>
+    <div class="burg" data-burg><svg class="burg__buegel" viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="stahl" x1="0" x2="1"><stop offset="0" stop-color="#5d6a73"/><stop offset=".3" stop-color="#eef3f5"/><stop offset=".6" stop-color="#8b98a1"/><stop offset="1" stop-color="#3f4a52"/></linearGradient></defs><path d="M38 150V74a62 62 0 0 1 124 0v76" fill="none" stroke="url(#stahl)" stroke-width="24"/><path d="M33 150V74a67 67 0 0 1 128-28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg><div class="burg__koerper"><div class="raeder" data-raeder><div class="rad" role="spinbutton" tabindex="0" aria-label="Rad 1" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-rad><div class="rad__band"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div><div class="rad" role="spinbutton" tabindex="0" aria-label="Rad 2" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-rad><div class="rad__band"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div><div class="rad" role="spinbutton" tabindex="0" aria-label="Rad 3" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-rad><div class="rad__band"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div><div class="rad" role="spinbutton" tabindex="0" aria-label="Rad 4" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-rad><div class="rad__band"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></div></div></div><button class="burg__zieh" type="button" data-zieh>Ziehen</button></div></div>
+  </div>
+</section>
+
+<section class="raeume" id="raeume" aria-labelledby="raeume-t">
+  <h2 class="nur-vorlesen" id="raeume-t">Unsere Räume</h2>
+  <article class="zimmer"><picture><source type="image/avif" srcset="assets/img/rechner-480.avif 480w, assets/img/rechner-800.avif 800w, assets/img/rechner-1200.avif 1200w, assets/img/rechner-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/rechner-800.webp" width="1600" height="1600" alt="Alte Röhrenbildschirme und Kerzen in einem dunklen Raum" style="background:#363f41" loading="lazy" decoding="async"></picture><div class="zimmer__text" data-zeigen><h3>Netzwerk 1987</h3><p>Der Strom ist weg, ein Rechner läuft trotzdem. Er stellt Ihnen eine Frage, die nur einer beantworten konnte.</p><p class="zimmer__fakt">2 bis 6 Leute, ab 12 Jahren, schwer</p><a class="knopf knopf--neben" href="#buchen" data-setze="Raum=Netzwerk 1987">Diesen Raum buchen</a></div></article><article class="zimmer"><picture><source type="image/avif" srcset="assets/img/brief-480.avif 480w, assets/img/brief-800.avif 800w, assets/img/brief-1200.avif 1200w, assets/img/brief-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/brief-800.webp" width="1600" height="1600" alt="Kerze neben einem handgeschriebenen Notizbuch" style="background:#715837" loading="lazy" decoding="async"></picture><div class="zimmer__text" data-zeigen><h3>Der letzte Brief</h3><p>Ein Schreibtisch, eine Kerze, ein Satz, der mitten im Wort aufhört. Gut für den ersten Versuch.</p><p class="zimmer__fakt">2 bis 5 Leute, ab 10 Jahren, mittel</p><a class="knopf knopf--neben" href="#buchen" data-setze="Raum=Der letzte Brief">Diesen Raum buchen</a></div></article>
+</section>
+
+<section class="preis teil" id="preise" aria-labelledby="preise-t" data-preis>
+  <div class="wrap preis__in">
+    <div><h2 class="titel" id="preise-t" data-zeigen>Zu wievielt kommen Sie?</h2><div class="koepfe" role="radiogroup" aria-label="Anzahl wählen" data-koepfe><button type="button" role="radio" aria-checked="false" data-n="1" aria-label="1 Personen"><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 64V46a17 17 0 0 1 34 0v18z"/></svg></button><button type="button" role="radio" aria-checked="false" data-n="2" aria-label="2 Personen"><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 64V46a17 17 0 0 1 34 0v18z"/></svg></button><button type="button" role="radio" aria-checked="false" data-n="3" aria-label="3 Personen"><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 64V46a17 17 0 0 1 34 0v18z"/></svg></button><button type="button" role="radio" aria-checked="false" data-n="4" aria-label="4 Personen"><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 64V46a17 17 0 0 1 34 0v18z"/></svg></button><button type="button" role="radio" aria-checked="false" data-n="5" aria-label="5 Personen"><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 64V46a17 17 0 0 1 34 0v18z"/></svg></button><button type="button" role="radio" aria-checked="false" data-n="6" aria-label="6 Personen"><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="13" r="10"/><path d="M3 64V46a17 17 0 0 1 34 0v18z"/></svg></button></div>
+      <p class="preis__summe" aria-live="polite"><strong data-p></strong><span data-x></span></p></div>
+    <ol class="weg"><li data-zeigen><h3>10 Minuten vorher da sein</h3><p>Taschen ins Schließfach, Handys auch.</p></li><li data-zeigen style="--i:1"><h3>60 Minuten spielen</h3><p>Die Tür ist nie wirklich abgeschlossen. Wer festhängt, bekommt einen Hinweis.</p></li><li data-zeigen style="--i:2"><h3>Auflösung</h3><p>Danach zeigen wir, was Sie übersehen haben. Ein Foto gibt es dazu.</p></li></ol>
+  </div>
+</section>
+
+<section class="teil" id="buchen" aria-labelledby="buchen-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="buchen-t" data-zeigen>Raum buchen</h2><p class="lead" data-zeigen style="--i:1">Wir bestätigen am selben Tag. Verschieben geht bis 24 Stunden vorher kostenlos.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="3 4"><dt>Mi und Do</dt><dd>15–22 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>14–23 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>11–23 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>11–20 Uhr</dd></div><div data-tage="1 2"><dt>Mo und Di</dt><dd>nur Gruppen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Hauptstraße,+Porta+Westfalica" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="tuer@letzteminute.example" data-betreff="Raum buchen" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Welcher Raum?</legend><div class="chips"><label class="chip"><input type="radio" name="Raum" value="Netzwerk 1987" checked><span>Netzwerk 1987</span></label><label class="chip"><input type="radio" name="Raum" value="Der letzte Brief"><span>Der letzte Brief</span></label><label class="chip"><input type="radio" name="Raum" value="Überraschen Sie uns"><span>Überraschen Sie uns</span></label></div></fieldset>
+      <div class="feld"><label for="f-tag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-leute">Wie viele?</label><select id="f-leute" name="Leute"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Mehr als 6</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Geburtstag, Firma, Platzangst?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Raum anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Escape Room Letzte Minute, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Letzte Minute</span></a>
+    <p class="fuss__zeile">Escape Room Letzte Minute, Hauptstraße, Porta Westfalica</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Räume, Preise, Altersangaben, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#buchen">Raum buchen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
