@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Konditorei in Leopoldshöhe: Torten nach Wunsch – Zuckerbäcker Lind</title>
+  <meta name="description" content="Konditorei in Leopoldshöhe. Torten für Geburtstag und Hochzeit, Kuchen für heute. Stellen Sie Ihre Torte zusammen und schneiden Sie sie an.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/josefin-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Konditorei" (Bergmann AI). Fantasie-Marke "Konditorei Zuckerbäcker Lind".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 17h24v9H4zM8 11h16v6H8z" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round"/><circle cx="16" cy="6" r="3.200" fill="currentColor"/><path d="M4 21c3 3 5-2 8 0s5 2 8 0 5-2 8 0" fill="none" stroke="currentColor" stroke-width="2.400"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Konditorei Zuckerbäcker Lind, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zuckerbäcker Lind</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#torte">Torte bauen</a></li><li><a href="#theke">Aus der Theke</a></li><li><a href="#ablauf">Bestellen</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#bestellung">Torte bestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zuckerbäcker Lind</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#torte">Torte bauen</a></li><li><a href="#theke">Aus der Theke</a></li><li><a href="#ablauf">Bestellen</a></li><li><a href="#bestellung">Torte bestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/stueck-hoch-560.avif 560w, assets/img/stueck-hoch-840.avif 840w, assets/img/stueck-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/stueck-hoch-840.webp"><source type="image/avif" srcset="assets/img/stueck-1280.avif 1280w, assets/img/stueck-1920.avif 1920w, assets/img/stueck-2560.avif 2560w" sizes="100vw"><img src="assets/img/stueck-1920.webp" width="2560" height="1439" alt="Hohes Stück Schokoladentorte mit Cremeschichten auf einem weißen Teller" style="background:#937e71" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Konditorei in Leopolds&shy;höhe</h1>
+    <div class="held__unten"><p class="held__lead">Torten für Geburtstag und Hochzeit, ab 12 Stück. Kuchen für heute steht ab 8 Uhr in der Theke.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#bestellung">Torte bestellen</a><a class="knopf knopf--neben" href="#torte">Torte bauen</a></div></div>
+  </div>
+</section>
+
+<section class="torte" id="torte" aria-labelledby="torte-t" data-torte>
+  <canvas role="img" aria-label="Torte zum Drehen und Anschneiden"></canvas>
+  <div class="wrap torte__in"><div class="torte__pult">
+    <h2 class="titel" id="torte-t">Schneiden Sie an</h2>
+    <div class="torte__sorten"><div class="wahl" role="group" aria-label="Sorte wählen" data-wahl="sorte"><button type="button" aria-pressed="true" data-wert="kirsch">Schwarzwälder</button><button type="button" aria-pressed="false" data-wert="himbeer">Himbeer-Vanille</button><button type="button" aria-pressed="false" data-wert="nuss">Nuss-Nougat</button><button type="button" aria-pressed="false" data-wert="zitrone">Zitrone-Mohn</button></div></div>
+    <div class="torte__etagen"><div class="wahl" role="group" aria-label="Etagen wählen" data-wahl="etagen"><button type="button" aria-pressed="false" data-wert="1">Eine Etage</button><button type="button" aria-pressed="true" data-wert="2">Zwei</button><button type="button" aria-pressed="false" data-wert="3">Drei</button></div></div>
+    <label class="torte__label" for="messer">Anschneiden</label><input class="regler" id="messer" type="range" min="0" max="100" value="62">
+    <p class="torte__satz" aria-live="polite" data-satz></p>
+    <p class="torte__preis"><b data-preis></b><span data-stueck></span></p>
+    <a class="knopf knopf--haupt" href="#bestellung" data-setze="" data-tweiter>Diese Torte bestellen</a>
+  </div></div>
+</section>
+
+<section class="theke teil" id="theke" aria-labelledby="theke-t">
+  <div class="wrap theke__in">
+    <div class="theke__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1801" alt="Kuchenstücke mit heller Creme und Pistazien auf einem Holzbrett" style="background:#866b53" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="theke-t" data-zeigen>Heute in der Theke</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Käsekuchen<small>ohne Boden, mit Zitrone</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:1"><dt>Möhre und Pistazie<small>mit Frischkäse</small></dt><dd>4,20 €</dd></div><div data-zeigen style="--i:2"><dt>Schwarzwälder<small>mit Kirschwasser</small></dt><dd>4,80 €</dd></div><div data-zeigen style="--i:3"><dt>Apfelkuchen<small>warm, mit Sahne</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:0"><dt>Baiser<small>gefüllt mit Himbeere</small></dt><dd>2,80 €</dd></div></dl><p class="theke__hin">Ab 14 Uhr ist manches weg. Rufen Sie an, wir legen Ihnen etwas zurück.</p></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kaese-hoch-560.avif 560w, assets/img/kaese-hoch-840.avif 840w, assets/img/kaese-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kaese-hoch-840.webp"><source type="image/avif" srcset="assets/img/kaese-1280.avif 1280w, assets/img/kaese-1920.avif 1920w, assets/img/kaese-2560.avif 2560w" sizes="100vw"><img src="assets/img/kaese-1920.webp" width="2560" height="1440" alt="Käsekuchen und eine Tasse Tee auf einem Holztisch, von oben" style="background:#8d6b41" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So kommt die Torte zu Ihnen</h2>
+    <ol class="weg"><li data-zeigen><h3>Bestellen</h3><p>Geburtstagstorten eine Woche vorher, Hochzeitstorten acht Wochen vorher.</p></li><li data-zeigen style="--i:1"><h3>Probieren</h3><p>Zur Hochzeit bekommen Sie drei Sorten zum Probieren, für 25 €.</p></li><li data-zeigen style="--i:2"><h3>Abholen oder liefern</h3><p>Im Umkreis von 20 Kilometern bringen wir sie und setzen die Etagen vor Ort.</p></li></ol></div>
+</section>
+
+<section class="teil" id="bestellung" aria-labelledby="bestellung-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="bestellung-t" data-zeigen>Torte bestellen</h2><p class="lead" data-zeigen style="--i:1">Wir schreiben Ihnen zurück, ob der Tag noch frei ist. Erst dann gilt die Bestellung.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>8–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>8–17 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>13–17 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Am+Marktplatz,+Leopoldshöhe" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="torte@zuckerbaecker-lind.example" data-betreff="Tortenbestellung" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <div class="feld"><label for="f-datum">Für welchen Tag? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <fieldset class="feld feld--breit"><legend>Anlass</legend><div class="chips"><label class="chip"><input type="radio" name="Anlass" value="Geburtstag" checked><span>Geburtstag</span></label><label class="chip"><input type="radio" name="Anlass" value="Hochzeit"><span>Hochzeit</span></label><label class="chip"><input type="radio" name="Anlass" value="Taufe"><span>Taufe</span></label><label class="chip"><input type="radio" name="Anlass" value="Einfach so"><span>Einfach so</span></label></div></fieldset>
+      <div class="feld"><label for="f-torte">Welche Torte? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-torte" name="Torte" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-torte"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-torte" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-unvertraeglich">Was darf nicht rein?</label><div class="feld__zeile"><input id="f-unvertraeglich" name="Unverträglich" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was soll draufstehen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Torte bestellen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Konditorei Zuckerbäcker Lind, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zuckerbäcker Lind</span></a>
+    <p class="fuss__zeile">Konditorei Zuckerbäcker Lind, am Marktplatz, Leopoldshöhe</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Torten, Stückzahlen, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#bestellung">Torte bestellen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
