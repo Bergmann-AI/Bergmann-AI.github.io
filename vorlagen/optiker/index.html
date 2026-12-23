@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Optiker in Rheda: Sehtest, Brillen, Kontaktlinsen – Nahpunkt</title>
+  <meta name="description" content="Augenoptiker in Rheda mit eigener Werkstatt. Sehtest mit Termin, Brillen mit Einstärken- und Gleitsichtgläsern, Kontaktlinsen, Reparatur.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Augenoptiker" (Bergmann AI). Fantasie-Marke "Nahpunkt Optik".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="9" cy="17" r="6.500" fill="none" stroke="currentColor" stroke-width="2.600"/><circle cx="23" cy="17" r="6.500" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M15.300 15.500h1.400" stroke="currentColor" stroke-width="2.600"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Nahpunkt Optik, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Nahpunkt</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#sehprobe">Sehprobe</a></li><li><a href="#glaeser">Gläser und Preise</a></li><li><a href="#sehtest">Sehtest</a></li><li><a href="#werkstatt">Werkstatt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Sehtest buchen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Nahpunkt</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#sehprobe">Sehprobe</a></li><li><a href="#glaeser">Gläser und Preise</a></li><li><a href="#sehtest">Sehtest</a></li><li><a href="#werkstatt">Werkstatt</a></li><li><a href="#termin">Sehtest buchen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Augenoptikerin reicht eine schwarze Brille, hinter ihr hängt eine Sehtafel" style="background:#d1d3ce" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Optiker in&nbsp;Rheda</h1>
+    <div class="held__reihe"><p class="held__lead">Sehtest in 30 Minuten, Schleiferei hinter dem Verkaufsraum. Brillengläser ab 79 € das Paar.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Sehtest buchen</a><a class="knopf knopf--neben" href="#sehprobe">Kurz testen</a></div></div>
+  </div>
+</section>
+
+<section class="probe" id="sehprobe" aria-labelledby="sehprobe-t" data-probe>
+  <div class="probe__tafel" data-tafel>
+    <p class="probe__text probe__text--weich" data-weich aria-hidden="true"><span class="z1">Bis</span><span class="z2">hier</span><span class="z3">lesen</span><span class="z4">Sie ohne</span><span class="z5">Ihre Brille.</span><span class="z6">Mit einer von uns auch noch</span><span class="z7">das Kleingedruckte auf der Milchtüte.</span></p>
+    <p class="probe__text probe__text--scharf" data-scharf><span class="z1">Bis</span><span class="z2">hier</span><span class="z3">lesen</span><span class="z4">Sie ohne</span><span class="z5">Ihre Brille.</span><span class="z6">Mit einer von uns auch noch</span><span class="z7">das Kleingedruckte auf der Milchtüte.</span></p>
+    <i class="ring ring--1" aria-hidden="true"></i><i class="ring ring--2" aria-hidden="true"></i><i class="steg" aria-hidden="true"></i>
+  </div>
+  <div class="wrap probe__in">
+    <h2 class="titel" id="sehprobe-t">So sieht das ohne Brille aus</h2>
+    <label class="probe__regler" for="dpt"><span>Kurzsichtig mit</span><b data-dpt>−2,00 Dioptrien</b></label>
+    <input id="dpt" type="range" min="0.5" max="8" step="0.25" value="2">
+    <p class="probe__satz" aria-live="polite" data-satz>Ohne Brille scharf bis etwa 50 cm.</p>
+    <p class="probe__klein">Schieben Sie die Brille über die Tafel. Der Test zeigt nur, wie es sich anfühlt. Er ersetzt keinen Sehtest.</p>
+  </div>
+</section>
+
+<section class="teil" id="glaeser" aria-labelledby="glaeser-t">
+  <div class="wrap">
+    <h2 class="titel" id="glaeser-t" data-zeigen>Was ein Paar Gläser kostet</h2>
+    <div class="glaeser"><article data-zeigen style="--i:0"><h3>Lesen oder Ferne</h3><p class="glaeser__preis"><small>ab</small> 79 €</p><p>Ein Glas, eine Stärke. Für alle, die nur weit oder nur nah Hilfe brauchen.</p><ul><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Entspiegelt und gehärtet</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Fertig in 5 Werktagen</li></ul></article><article data-zeigen style="--i:1"><h3>Bildschirm</h3><p class="glaeser__preis"><small>ab</small> 189 €</p><p>Scharf von der Tastatur bis zur Wand. Zum Autofahren nicht geeignet.</p><ul><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Entspiegelt und gehärtet</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Ausgemessen an Ihrem Sitzabstand</li></ul></article><article data-zeigen style="--i:2"><h3>Gleitsicht</h3><p class="glaeser__preis"><small>ab</small> 349 €</p><p>Nah, mittel, fern in einem Glas. Die Umstellung dauert meist ein bis zwei Wochen.</p><ul><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Entspiegelt und gehärtet</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>30 Tage Verträglichkeit: sonst neue Gläser</li></ul></article></div>
+    <p class="glaeser__satz" data-zeigen>Dazu kommt die Fassung, bei uns zwischen 49 € und 420 €. Sie dürfen drei Fassungen übers Wochenende mitnehmen.</p>
+  </div>
+</section>
+
+<section class="reihen" aria-label="Auswahl an Brillenfassungen"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/reihen-hoch-560.avif 560w, assets/img/reihen-hoch-840.avif 840w, assets/img/reihen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/reihen-hoch-840.webp"><source type="image/avif" srcset="assets/img/reihen-1280.avif 1280w, assets/img/reihen-1920.avif 1920w, assets/img/reihen-2560.avif 2560w" sizes="100vw"><img src="assets/img/reihen-1920.webp" width="2560" height="1440" alt="Viele Reihen schwarzer, brauner und blauer Brillenfassungen" style="background:#777978" loading="lazy" decoding="async"></picture></section>
+
+<section class="teil" id="sehtest" aria-labelledby="sehtest-t">
+  <div class="wrap sehtest">
+    <div class="foto sehtest__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/jacke-800.avif 800w, assets/img/jacke-1200.avif 1200w, assets/img/jacke-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/jacke-1200.webp" width="1800" height="2249" alt="Frau in Jeansjacke probiert eine durchsichtige Brille vor der Brillenwand" style="background:#b1acac" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="sehtest-t" data-zeigen>Besser so? Oder so?</h2>
+      <div class="rotgruen" aria-hidden="true" data-zeigen><span>9&nbsp;6</span><span>9&nbsp;6</span></div>
+      <ol data-zeigen style="--i:1">
+        <li><h3>10 Minuten reden</h3><p>Was fällt schwer: Schilder, Bildschirm, Speisekarte?</p></li>
+        <li><h3>15 Minuten messen</h3><p>Erst das Gerät, dann Sie. Stehen die Ziffern auf Rot und Grün gleich scharf da, stimmt die Stärke.</p></li>
+        <li><h3>5 Minuten draußen</h3><p>Mit der Messbrille vor die Tür. Dort merken Sie, ob es passt.</p></li>
+      </ol>
+      <p class="sehtest__satz" data-zeigen style="--i:2">Der Sehtest kostet 25 €. Beim Brillenkauf ziehen wir ihn ab. Bei Schmerzen, Blitzen oder plötzlichem Sehverlust bitte sofort in eine Augenarztpraxis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="werkstatt" aria-labelledby="werkstatt-t">
+  <div class="wrap werkstatt">
+    <div>
+      <h2 class="titel" id="werkstatt-t" data-zeigen>Draufgesetzt? Bringen Sie sie vorbei.</h2>
+      <dl data-zeigen style="--i:1">
+        <div><dt>Schraube, Nasenpads, richten</dt><dd>kostenlos, sofort</dd></div>
+        <div><dt>Bügel ersetzen</dt><dd>ab 19 €, 1 bis 3 Tage</dd></div>
+        <div><dt>Metallrahmen löten</dt><dd>ab 29 €, 2 Tage</dd></div>
+        <div><dt>Neue Gläser in Ihre alte Fassung</dt><dd>ab 79 € das Paar</dd></div>
+      </dl>
+    </div>
+    <div class="foto werkstatt__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/halter-800.avif 800w, assets/img/halter-1200.avif 1200w, assets/img/halter-1800.avif 1800w, assets/img/halter-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/halter-1200.webp" width="2400" height="1800" alt="Brillenfassungen hängen übereinander in einem Halter aus Glas" style="background:#adabac" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="teil" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Wann haben Sie eine halbe Stunde?</h2>
+    <p class="lead" data-zeigen style="--i:1">Kontaktlinsen bitte einen Tag vorher nicht tragen und die alte Brille mitbringen.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2"><dt>Mo und Di</dt><dd>9–18:30 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>9–13 Uhr</dd></div><div data-tage="4 5"><dt>Do und Fr</dt><dd>9–18:30 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–14 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Berliner+Straße,+Rheda-Wiedenbrück" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="termin@nahpunkt-optik.example" data-betreff="Termin beim Optiker" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen den Termin am selben oder nächsten Öffnungstag." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Sehtest" checked><span>Sehtest</span></label><label class="chip"><input type="radio" name="Anliegen" value="Kontaktlinsen"><span>Kontaktlinsen</span></label><label class="chip"><input type="radio" name="Anliegen" value="Gleitsicht"><span>Gleitsicht</span></label><label class="chip"><input type="radio" name="Anliegen" value="Kinderbrille"><span>Kinderbrille</span></label><label class="chip"><input type="radio" name="Anliegen" value="Reparatur"><span>Reparatur</span></label></div></fieldset>
+      <div class="feld"><label for="f-wunschtag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>Egal</option><option>Vormittag</option><option>Mittag</option><option>Nachmittag</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was fällt Ihnen beim Sehen auf?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Sehtest buchen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Nahpunkt Optik, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Nahpunkt</span></a>
+    <p class="fuss__zeile">Nahpunkt Optik, Berliner Straße, Rheda</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Dauer, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Sehtest buchen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
