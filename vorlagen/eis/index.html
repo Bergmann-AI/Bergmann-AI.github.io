@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eisdiele in Wiedenbrück mit eigener Herstellung – Zwei Kugeln</title>
+  <meta name="description" content="Eisdiele in Wiedenbrück. Eis aus eigener Herstellung, Kugel 1,70 €, vegane Sorten, Becher und ein Eiswagen für Feste.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/urbanist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Eisdiele" (Bergmann AI). Fantasie-Marke "Eisdiele Zwei Kugeln".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="11" cy="12" r="7" fill="currentColor"/><circle cx="21" cy="12" r="7" fill="currentColor" opacity=".62"/><path d="M7 19h18l-9 12Z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Eisdiele Zwei Kugeln, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zwei Kugeln</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#sorten">Sorten</a></li><li><a href="#becher">Becher</a></li><li><a href="#zeiten">Zeiten</a></li><li><a href="#eiswagen">Eiswagen</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#eiswagen">Eiswagen anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zwei Kugeln</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#sorten">Sorten</a></li><li><a href="#becher">Becher</a></li><li><a href="#zeiten">Zeiten</a></li><li><a href="#eiswagen">Eiswagen</a></li><li><a href="#eiswagen">Eiswagen anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Eistheke mit Mango, Erdbeere und Minzeis" style="background:#a88967" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Eisdiele in Wiedenbrück</h1>
+    <div class="held__reihe"><p class="held__lead">Morgens gerührt, mittags verkauft, abends weg. Die Kugel kostet 1,70 €.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#sorten">Sorten ansehen</a><a class="knopf knopf--neben" href="https://www.google.com/maps/dir/?api=1&destination=Marktplatz,+Rheda-Wiedenbrück" target="_blank" rel="noopener">Route planen</a></div></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="sorten" aria-labelledby="sorten-t" data-tuete>
+  <div class="wrap sorten">
+    <div>
+      <h2 class="titel" id="sorten-t" data-zeigen>Welche zuerst?</h2>
+      <p class="lead" data-zeigen style="--i:1">Zehn der Sorten, die fast immer da sind. Tippen Sie, dann stapelt sich die Tüte.</p>
+      <ul class="sorten__liste">
+        <li><button type="button" data-sorte="Vanille" data-farbe="#f7e3a6" style="--f:#f7e3a6"><i aria-hidden="true"></i><b>Vanille</b></button></li><li><button type="button" data-sorte="Schokolade" data-farbe="#5a3223" style="--f:#5a3223"><i aria-hidden="true"></i><b>Schokolade</b><small>vegan</small></button></li><li><button type="button" data-sorte="Erdbeere" data-farbe="#ef7c8a" style="--f:#ef7c8a"><i aria-hidden="true"></i><b>Erdbeere</b><small>vegan</small></button></li><li><button type="button" data-sorte="Pistazie" data-farbe="#a9bd6a" style="--f:#a9bd6a"><i aria-hidden="true"></i><b>Pistazie</b><small>Nüsse</small></button></li><li><button type="button" data-sorte="Minze" data-farbe="#8ed9c4" style="--f:#8ed9c4"><i aria-hidden="true"></i><b>Minze</b></button></li><li><button type="button" data-sorte="Mango" data-farbe="#ffae3d" style="--f:#ffae3d"><i aria-hidden="true"></i><b>Mango</b><small>vegan</small></button></li><li><button type="button" data-sorte="Haselnuss" data-farbe="#b98a5e" style="--f:#b98a5e"><i aria-hidden="true"></i><b>Haselnuss</b><small>Nüsse</small></button></li><li><button type="button" data-sorte="Zitrone" data-farbe="#fbf08c" style="--f:#fbf08c"><i aria-hidden="true"></i><b>Zitrone</b><small>vegan</small></button></li><li><button type="button" data-sorte="Heidelbeere" data-farbe="#5c5480" style="--f:#5c5480"><i aria-hidden="true"></i><b>Heidelbeere</b><small>vegan</small></button></li><li><button type="button" data-sorte="Stracciatella" data-farbe="#f6f0e6" style="--f:#f6f0e6"><i aria-hidden="true"></i><b>Stracciatella</b></button></li>
+      </ul>
+      <p class="sorten__hinweis">Nüsse, Milch und Gluten: Die Liste mit allen Zutaten hängt an der Theke.</p>
+    </div>
+    <div class="tuete">
+      <svg viewBox="0 0 360 620" role="img" aria-label="Eistüte mit den gewählten Kugeln" data-bild>
+        <defs><pattern id="waffel" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="26" height="26" fill="#dba05b"/><path d="M0 0H26M0 0V26" stroke="#a9692c" stroke-width="4"/></pattern></defs>
+        <g data-kugeln></g>
+        <path d="M112 400h136l-62 204q-6 14-12 0Z" fill="url(#waffel)"/><path d="M104 388h152q8 0 6 10l-3 16q-2 8-10 8H111q-8 0-10-8l-3-16q-2-10 6-10Z" fill="#c98a45"/>
+      </svg>
+      <p class="tuete__text" aria-live="polite" data-text>Noch leer. Bis zu fünf Kugeln passen drauf.</p>
+      <button class="textlink" type="button" data-leer hidden>Von vorn anfangen</button>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="becher" aria-labelledby="becher-t">
+  <div class="wrap">
+    <h2 class="titel" id="becher-t" data-zeigen>Zum Hinsetzen</h2>
+    <ul class="becher">
+      <li data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/coupe-800.avif 800w, assets/img/coupe-1200.avif 1200w, assets/img/coupe-1800.avif 1800w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/coupe-1200.webp" width="1800" height="2251" alt="Eisbecher mit bunten Kugeln und Schokolinsen" style="background:#dbd1c6" loading="lazy" decoding="async"></picture></div><h3>Kindertraum</h3><p>Drei Kugeln nach Wahl, bunte Linsen, Waffelröllchen</p><b>6,90 €</b></li><li data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/schoko-800.avif 800w, assets/img/schoko-1200.avif 1200w, assets/img/schoko-1800.avif 1800w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/schoko-1200.webp" width="1800" height="2251" alt="Schüssel mit drei Kugeln Schokoladeneis auf gelbem Grund" style="background:#daad5a" loading="lazy" decoding="async"></picture></div><h3>Dreimal Schokolade</h3><p>Schokolade, Schokolade und Schokolade</p><b>6,50 €</b></li><li data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/waffel-800.avif 800w, assets/img/waffel-1200.avif 1200w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/waffel-1200.webp" width="1200" height="1500" alt="Minzeis in einer knusprigen Waffel" style="background:#a6957a" loading="lazy" decoding="async"></picture></div><h3>Waffelkorb</h3><p>Minze in der warmen Waffel, mit Sahne</p><b>7,50 €</b></li>
+    </ul>
+    <p class="becher__mehr" data-zeigen>Dazu Espresso 2,40 €, Cappuccino 3,50 €, Affogato 4,20 € und Leitungswasser umsonst.</p>
+  </div>
+</section>
+
+<section class="himmel" id="zeiten" aria-labelledby="zeiten-t">
+  <picture class="himmel__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/himmel-hoch-560.avif 560w, assets/img/himmel-hoch-840.avif 840w, assets/img/himmel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/himmel-hoch-840.webp"><source type="image/avif" srcset="assets/img/himmel-1280.avif 1280w, assets/img/himmel-1920.avif 1920w, assets/img/himmel-2560.avif 2560w" sizes="100vw"><img src="assets/img/himmel-1920.webp" width="2560" height="1439" alt="Hand hält eine Eiswaffel in den blauen Himmel" style="background:#bfcbdc" loading="lazy" decoding="async"></picture>
+  <div class="wrap himmel__in">
+    <div class="himmel__karte" data-zeigen>
+      <h2 class="titel" id="zeiten-t">Heute offen?</h2>
+      <dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>11–20 Uhr</dd></div><div data-tage="5 6"><dt>Fr und Sa</dt><dd>11–21 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>11–20 Uhr</dd></div></dl>
+      <p>März bis Oktober, am Marktplatz neben der Kirche. Im Winter schlafen die Maschinen.</p>
+      <p><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Marktplatz,+Rheda-Wiedenbrück" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="teil wagen" id="eiswagen" aria-labelledby="eiswagen-t">
+  <div class="wrap wagen__in">
+    <div>
+      <h2 class="titel" id="eiswagen-t" data-zeigen>Der Eiswagen kommt auch zu Ihnen</h2>
+      <p class="lead" data-zeigen style="--i:1">Hochzeit, Schulfest, Firmenhof. Ab 50 Gästen, sechs Sorten, wir bringen Strom und Servietten mit.</p>
+      <div class="foto wagen__foto" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/huetchen-800.avif 800w, assets/img/huetchen-1200.avif 1200w, assets/img/huetchen-1800.avif 1800w, assets/img/huetchen-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 520px"><img src="assets/img/huetchen-1200.webp" width="2400" height="1800" alt="Sechs kleine Eistüten in verschiedenen Farben" style="background:#b3a694" loading="lazy" decoding="async"></picture></div>
+    </div>
+    <form class="form" data-form data-empfaenger="eiswagen@zwei-kugeln.example" data-betreff="Eiswagen anfragen" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schauen in den Kalender und melden uns mit einem Preis." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was feiern Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Anlass" value="Hochzeit" checked><span>Hochzeit</span></label><label class="chip"><input type="radio" name="Anlass" value="Geburtstag"><span>Geburtstag</span></label><label class="chip"><input type="radio" name="Anlass" value="Schule oder Kita"><span>Schule oder Kita</span></label><label class="chip"><input type="radio" name="Anlass" value="Firma"><span>Firma</span></label><label class="chip"><input type="radio" name="Anlass" value="Etwas anderes"><span>Etwas anderes</span></label></div></fieldset>
+      <div class="feld"><label for="f-datum">Datum <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-gaeste">Wie viele Gäste?</label><select id="f-gaeste" name="Gäste"><option>50 bis 100</option><option>100 bis 200</option><option>über 200</option></select></div>
+      <div class="feld"><label for="f-ort">Wo?</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Lieblingssorten, Uhrzeit, Zufahrt</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Eiswagen anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Eisdiele Zwei Kugeln, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zwei Kugeln</span></a>
+    <p class="fuss__zeile">Eisdiele Zwei Kugeln, Marktplatz, Wiedenbrück</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Sorten, Preise, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#eiswagen">Eiswagen anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
