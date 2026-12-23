@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flugschule in Hille: Schnupperflug und Pilotenschein – Platzrunde</title>
+  <meta name="description" content="Flugschule in Hille. Schnupperflug mit Fluglehrer, Ausbildung zu LAPL und PPL. Fliegen Sie auf der Seite schon mal eine Runde.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bai-jamjuree-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pt-serif-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Flugschule" (Bergmann AI). Fantasie-Marke "Flugschule Platzrunde".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M2 13h28v4H2z" fill="currentColor"/><path d="M13 7c0-3 6-3 6 0v14l-2 6h-2l-2-6z" fill="currentColor"/><path d="M9 25h14v3H9z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Flugschule Platzrunde, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Platzrunde</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#flug">Probefliegen</a></li><li><a href="#preise">Preise</a></li><li><a href="#weg">Der Weg</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Schnupperflug buchen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Platzrunde</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#flug">Probefliegen</a></li><li><a href="#preise">Preise</a></li><li><a href="#weg">Der Weg</a></li><li><a href="#anfrage">Schnupperflug buchen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/himmel-hoch-560.avif 560w, assets/img/himmel-hoch-840.avif 840w, assets/img/himmel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/himmel-hoch-840.webp"><source type="image/avif" srcset="assets/img/himmel-1280.avif 1280w, assets/img/himmel-1920.avif 1920w, assets/img/himmel-2560.avif 2560w" sizes="100vw"><img src="assets/img/himmel-1920.webp" width="2560" height="1440" alt="Weiß-rotes Sportflugzeug vor blauem Himmel mit Wolkenfetzen" style="background:#7e99b3" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Flugschule in Hille</h1>
+    <div class="held__unten"><p class="held__lead">Beim Schnupperflug sitzen Sie links und steuern selbst. 30 Minuten in der Luft, der Fluglehrer sitzt daneben.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Schnupperflug buchen</a><a class="knopf knopf--neben" href="#flug">Hier probefliegen</a></div></div>
+  </div>
+</section>
+
+<section class="flug" id="flug" aria-labelledby="flug-t" data-flug>
+  <div class="flug__luft"><canvas role="img" aria-label="Sportflugzeug von hinten über Feldern, Wäldern und Dörfern"></canvas>
+  <div class="wrap flug__kopf"><h2 class="titel" id="flug-t">Sie haben das Steuer</h2><p>Maus oder Finger bewegen: links, rechts, hoch, runter.</p></div>
+  <div class="uhren" aria-hidden="true"><div class="uhr uhr--lage"><i data-lage></i><b></b></div><div class="uhr"><strong data-hoehe></strong><span>Meter</span></div><div class="uhr"><strong data-fahrt></strong><span>km/h</span></div><div class="uhr"><strong data-kurs></strong><span>Grad</span></div></div></div>
+  <div class="flug__leiste"><div class="wrap flug__in">
+    <div><div class="wahl" role="group" aria-label="Ziel wählen" data-wahl="ziel"><button type="button" aria-pressed="true" data-wert="schnupper">Schnupperflug</button><button type="button" aria-pressed="false" data-wert="lapl">LAPL</button><button type="button" aria-pressed="false" data-wert="ppl">PPL</button></div></div>
+    <p class="flug__satz" aria-live="polite" data-satz></p>
+    <p class="flug__preis"><b data-preis></b><span data-stunden></span></p>
+    <a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-fweiter>Das will ich</a>
+  </div></div>
+</section>
+
+<section class="preise teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise__in">
+    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/bahn-800.avif 800w, assets/img/bahn-1200.avif 1200w, assets/img/bahn-1800.avif 1800w, assets/img/bahn-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/bahn-1200.webp" width="2400" height="1800" alt="Einmotoriges Schulflugzeug steht auf der Startbahn" style="background:#a6a397" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Schnupperflug<small>30 Minuten, Sie steuern mit</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Flugstunde<small>zweisitzig, mit Lehrer</small></dt><dd>219 €</dd></div><div data-zeigen style="--i:2"><dt>Flugstunde allein<small>ab der ersten Solorunde</small></dt><dd>174 €</dd></div><div data-zeigen style="--i:3"><dt>Theorie<small>Abendkurs, ein Winter lang</small></dt><dd>690 €</dd></div><div data-zeigen style="--i:0"><dt>Landung<small>auf dem eigenen Platz</small></dt><dd>6 €</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="voll" id="weg" aria-labelledby="weg-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/start-hoch-560.avif 560w, assets/img/start-hoch-840.avif 840w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/start-hoch-840.webp"><source type="image/avif" srcset="assets/img/start-1280.avif 1280w, assets/img/start-1920.avif 1920w, assets/img/start-2560.avif 2560w" sizes="100vw"><img src="assets/img/start-1920.webp" width="2560" height="1440" alt="Kleines Flugzeug steigt über einem Nadelwald in den Abendhimmel" style="background:#a3a8ac" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="weg-t" data-zeigen>Bis zum ersten Flug allein</h2>
+    <ol class="weg"><li data-zeigen><h3>Fliegerarzt</h3><p>Eine Untersuchung zeigt, ob Sie fliegen dürfen. Machen Sie die zuerst, dann erst den Vertrag.</p></li><li data-zeigen style="--i:1"><h3>Mit Lehrer</h3><p>Starten, landen, kreisen. Und üben, was man tut, wenn der Motor steht.</p></li><li data-zeigen style="--i:2"><h3>Allein</h3><p>Ihr Lehrer steigt aus und bleibt am Funk. Das geht ab 16 Jahren.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Schnupperflug buchen</h2><p class="lead" data-zeigen style="--i:1">Wir rufen Sie an und suchen einen Tag mit gutem Wetter. Bei schlechtem verschieben wir kostenlos.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>14–19 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>13–19 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>9–19 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Am+Flugplatz,+Hille" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hallo@platzrunde.example" data-betreff="Schnupperflug" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was möchten Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Ziel" value="Schnupperflug" checked><span>Schnupperflug</span></label><label class="chip"><input type="radio" name="Ziel" value="LAPL"><span>LAPL</span></label><label class="chip"><input type="radio" name="Ziel" value="PPL"><span>PPL</span></label><label class="chip"><input type="radio" name="Ziel" value="Gutschein"><span>Gutschein</span></label></div></fieldset>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-gewicht">Gewicht in kg</label><div class="feld__zeile"><input id="f-gewicht" name="Gewicht" type="number" inputmode="numeric" aria-describedby="h-f-gewicht"></div><p class="feld__hilfe" id="h-f-gewicht">Brauchen wir für die Beladung des Flugzeugs.</p></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was möchten Sie wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Schnupperflug anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Flugschule Platzrunde, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Platzrunde</span></a>
+    <p class="fuss__zeile">Flugschule Platzrunde, am Flugplatz, Hille</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Flugplatz, Flugzeuge, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Schnupperflug buchen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

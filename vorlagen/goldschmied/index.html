@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Goldschmiede in Werther: Trauringe, Gravur, Umarbeitung – Punze</title>
+  <meta name="description" content="Goldschmiede in Werther. Trauring mit eigener Gravur drehen, Ringgröße am Bildschirm messen und den Termin in der Werkstatt anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17181b">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sarabun-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sarabun-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Goldschmied" (Bergmann AI). Fantasie-Marke "Goldschmiede Punze".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="19" r="9.500" fill="none" stroke="currentColor" stroke-width="3.400"/><path d="M11 5h10l2.500 3.500L16 14 8.500 8.500z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Goldschmiede Punze, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Punze</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#ring">Trauringe</a></li><li><a href="#groesse">Ringgröße</a></li><li><a href="#altgold">Altes Gold</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Punze</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#ring">Trauringe</a></li><li><a href="#groesse">Ringgröße</a></li><li><a href="#altgold">Altes Gold</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/bank-hoch-560.avif 560w, assets/img/bank-hoch-840.avif 840w, assets/img/bank-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/bank-hoch-840.webp"><source type="image/avif" srcset="assets/img/bank-1280.avif 1280w, assets/img/bank-1920.avif 1920w, assets/img/bank-2560.avif 2560w" sizes="100vw"><img src="assets/img/bank-1920.webp" width="2560" height="1439" alt="Hände eines Goldschmieds feilen am Werkbrett, daneben Zangen und Hammer" style="background:#5d4b3c" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Goldschmiede in Werther</h1>
+    <div class="held__unten"><p class="held__lead">Trauringe, Anfertigung, Umarbeitung. Zwei Trauringe brauchen bei uns rund vier Wochen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#ring">Ring gravieren</a></div></div>
+  </div>
+</section>
+
+<section class="ring" id="ring" aria-labelledby="ring-t" data-ring>
+  <canvas class="ring__bild" role="img" aria-label="Ein Trauring dreht sich, innen steht die eingegebene Gravur"></canvas>
+  <div class="wrap ring__in">
+    <div class="ring__oben"><div><h2 class="titel" id="ring-t">Was soll <br>innen stehen?</h2><p class="gravur"><label for="gravur">Ihre Gravur</label><input id="gravur" type="text" maxlength="34" value="Ein Leben lang 21. 8. 2027" autocomplete="off" spellcheck="false"></p></div><p class="ring__preis" aria-live="polite"><b data-preis></b><span>das Paar, mit Gravur</span></p></div>
+    <div class="ring__unten">
+      <div><p>Metall</p><div class="wahl" role="group" aria-label="Metall" data-wahl="metall"><button type="button" aria-pressed="true" data-wert="gelb">Gelbgold</button><button type="button" aria-pressed="false" data-wert="rose">Roségold</button><button type="button" aria-pressed="false" data-wert="weiss">Weißgold</button><button type="button" aria-pressed="false" data-wert="platin">Platin</button><button type="button" aria-pressed="false" data-wert="silber">Silber</button></div></div>
+      <div><p>Oberfläche</p><div class="wahl" role="group" aria-label="Oberfläche" data-wahl="flaeche"><button type="button" aria-pressed="true" data-wert="glanz">Poliert</button><button type="button" aria-pressed="false" data-wert="matt">Matt</button><button type="button" aria-pressed="false" data-wert="hammer">Gehämmert</button></div></div>
+      <div><p>Breite</p><div class="wahl" role="group" aria-label="Breite" data-wahl="breite"><button type="button" aria-pressed="false" data-wert="3">3 mm</button><button type="button" aria-pressed="true" data-wert="5">5 mm</button><button type="button" aria-pressed="false" data-wert="7">7 mm</button></div></div>
+      <a class="knopf knopf--haupt" href="#termin" data-weiter>Diese Ringe anfragen</a>
+    </div>
+  </div>
+</section>
+
+<section class="mass" id="groesse" aria-labelledby="groesse-t" data-mass>
+  <div class="wrap mass__in">
+    <div><h2 class="titel" id="groesse-t" data-zeigen>Ringgröße messen</h2>
+      <ol class="schritte"><li><h3>Münze auflegen</h3><p>Legen Sie ein 1-Euro-Stück auf den linken Kreis und schieben Sie, bis beide gleich groß sind.</p><label class="nur-vorlesen" for="muenze">Größe der Münze</label><input class="regler" id="muenze" type="range" min="56" max="180" value="88"></li>
+      <li><h3>Ring auflegen</h3><p>Legen Sie einen Ring, der passt, auf den rechten Kreis. Der Kreis soll die Öffnung innen genau füllen.</p><label class="nur-vorlesen" for="weite">Ringweite</label><input class="regler" id="weite" type="range" min="44" max="72" value="54"></li></ol>
+      <a class="knopf knopf--haupt" href="#termin" data-weiter>Größe übernehmen</a>
+    </div>
+    <div class="mass__feld"><div class="mass__kreise" aria-hidden="true"><div class="muenze"></div><div class="kreis"></div></div><p class="groesse" aria-live="polite"><b data-gr>54</b><span data-mm></span></p></div>
+  </div>
+</section>
+
+<section class="voll" id="altgold" aria-labelledby="altgold-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/meister-hoch-560.avif 560w, assets/img/meister-hoch-840.avif 840w, assets/img/meister-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/meister-hoch-840.webp"><source type="image/avif" srcset="assets/img/meister-1280.avif 1280w, assets/img/meister-1920.avif 1920w, assets/img/meister-2560.avif 2560w" sizes="100vw"><img src="assets/img/meister-1920.webp" width="2560" height="1440" alt="Ein Goldschmied mit Lupenbrille und Lederschürze in seiner Werkstatt" style="background:#717171" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="altgold-t" data-zeigen>Omas Kette <br>wird Ihr Ring</h2>
+    <ol class="weg"><li data-zeigen><h3>Wiegen</h3><p>Wir prüfen und wiegen das Gold vor Ihren Augen. Steine fassen wir vorher aus.</p></li><li data-zeigen style="--i:1"><h3>Zeichnen</h3><p>Zwei Entwürfe auf Papier, dazu der Preis. Danach entscheiden Sie.</p></li><li data-zeigen style="--i:2"><h3>Schmelzen</h3><p>Sie dürfen dabei sein. Es bleibt Ihr Gold, wir mischen nichts Fremdes hinein.</p></li><li data-zeigen style="--i:3"><h3>Tragen</h3><p>Reinigen und Nachpolieren ist im ersten Jahr dabei.</p></li></ol></div>
+</section>
+
+<section class="teil" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Setzen Sie sich ans Werkbrett</h2><p class="lead" data-zeigen style="--i:1">Für Trauringe nehmen wir uns eine Stunde Zeit, auch montags. Bringen Sie mit, was Ihnen gefällt.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/saege-800.avif 800w, assets/img/saege-1200.avif 1200w, assets/img/saege-1800.avif 1800w, assets/img/saege-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/saege-1200.webp" width="2400" height="1500" alt="Ein junger Goldschmied prüft mit der Säge ein kleines Werkstück" style="background:#5d554c" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–14 Uhr</dd></div><div data-tage="0 1"><dt>So, Mo</dt><dd>nach Absprache</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Ravensberger+Straße,+Werther" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="werkbrett@punze.example" data-betreff="Anfrage Goldschmiede" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit einem Termin. Wir freuen uns auf Sie." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anlass" value="Trauringe" checked><span>Trauringe</span></label><label class="chip"><input type="radio" name="Anlass" value="Anfertigung"><span>Anfertigung</span></label><label class="chip"><input type="radio" name="Anlass" value="Altes Gold"><span>Altes Gold</span></label><label class="chip"><input type="radio" name="Anlass" value="Reparatur"><span>Reparatur</span></label></div></fieldset>
+      <div class="feld"><label for="f-ring">Ring</label><div class="feld__zeile"><input id="f-ring" name="Ring" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-gravur">Gravur</label><div class="feld__zeile"><input id="f-gravur" name="Gravur" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-groesse">Ringgröße</label><div class="feld__zeile"><input id="f-groesse" name="Größe" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Goldschmiede Punze, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Punze</span></a>
+    <p class="fuss__zeile">Goldschmiede Punze, Ravensberger Straße, Werther</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spedition in Salzkotten: Paletten bis Sattelzug – Kehrwieder</title>
+  <meta name="description" content="Spedition in Salzkotten für Paletten, Teilladung und ganze Züge. Paletten und Strecke einstellen, Fahrzeug, Lademeter und Preis sehen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/prompt-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/k2d-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/k2d-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Spedition" (Bergmann AI). Fantasie-Marke "Spedition Kehrwieder".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M2 7h18v14H2zM20 12h6l4 5v4H20z" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round"/><circle cx="9" cy="24" r="3.200" fill="currentColor"/><circle cx="24" cy="24" r="3.200" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Spedition Kehrwieder, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kehrwieder</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#laden">Laden</a></li><li><a href="#preise">Preise</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Fahrt anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kehrwieder</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#laden">Laden</a></li><li><a href="#preise">Preise</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Fahrt anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/strasse-hoch-560.avif 560w, assets/img/strasse-hoch-840.avif 840w, assets/img/strasse-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/strasse-hoch-840.webp"><source type="image/avif" srcset="assets/img/strasse-1280.avif 1280w, assets/img/strasse-1920.avif 1920w, assets/img/strasse-2560.avif 2560w" sizes="100vw"><img src="assets/img/strasse-1920.webp" width="2560" height="1440" alt="Lastwagen auf einer leeren Autobahn in der Dämmerung" style="background:#617871" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Spedition in Salz&shy;kotten</h1>
+    <div class="held__unten"><p class="held__lead">Von einer Palette bis zum ganzen Zug. Wer bis 11 Uhr anruft, dessen Ware ist oft noch heute unterwegs.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Fahrt anfragen</a><a class="knopf knopf--neben" href="#laden">Preis ausrechnen</a></div></div>
+  </div>
+</section>
+
+<section class="laden" id="laden" aria-labelledby="laden-t" data-laden>
+  <div class="wrap laden__in">
+    <div><h2 class="titel" id="laden-t">Was laden wir?</h2><p class="laden__satz" aria-live="polite" data-satz></p></div>
+    <div class="laden__regler"><div class="laden__reg"><label for="paletten">Europaletten</label><output data-pal>9</output></div><input class="regler" id="paletten" type="range" min="1" max="33" value="9"><div class="laden__reg"><label for="strecke">Strecke</label><output data-km>280 km</output></div><input class="regler" id="strecke" type="range" min="20" max="900" step="20" value="280"></div>
+    <div class="laden__preis"><b data-preis></b><span data-zeit></span><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-lweiter>So anfragen</a></div>
+  </div>
+  <canvas role="img" aria-label="Lastwagen in 3D, der mit Paletten beladen wird"></canvas>
+</section>
+
+<section class="preise teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise__in">
+    <div><h2 class="titel" id="preise-t" data-zeigen>Unsere Wagen</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Transporter<small>bis 5 Paletten, 1,2 Tonnen</small></dt><dd>1,05 € je km</dd></div><div data-zeigen style="--i:1"><dt>Lastwagen 7,5 Tonnen<small>bis 15 Paletten, 2,8 Tonnen, mit Hebebühne</small></dt><dd>1,45 € je km</dd></div><div data-zeigen style="--i:2"><dt>Sattelzug<small>bis 33 Paletten, 24 Tonnen</small></dt><dd>1,95 € je km</dd></div><div data-zeigen style="--i:3"><dt>Wartezeit<small>die erste Stunde ist frei</small></dt><dd>45 € je Stunde</dd></div><div data-zeigen style="--i:0"><dt>Lagerplatz<small>trocken, je Palette</small></dt><dd>6 € je Woche</dd></div></dl></div>
+    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/kurve-800.avif 800w, assets/img/kurve-1200.avif 1200w, assets/img/kurve-1800.avif 1800w, assets/img/kurve-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/kurve-1200.webp" width="2400" height="1800" alt="Grüner Lastwagen von hinten in einer Autobahnkurve" style="background:#63768a" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/felder-hoch-560.avif 560w, assets/img/felder-hoch-840.avif 840w, assets/img/felder-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/felder-hoch-840.webp"><source type="image/avif" srcset="assets/img/felder-1280.avif 1280w, assets/img/felder-1920.avif 1920w, assets/img/felder-2560.avif 2560w" sizes="100vw"><img src="assets/img/felder-1920.webp" width="2560" height="1440" alt="Weißer Lastwagen von oben auf einer Landstraße zwischen Feldern" style="background:#838266" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Vom Hof bis zum Empfänger</h2>
+    <ol class="weg"><li data-zeigen><h3>Anfragen</h3><p>Was, wie viel, woher, wohin. Den Preis bekommen Sie am selben Tag.</p></li><li data-zeigen style="--i:1"><h3>Abholen</h3><p>Unser Fahrer lädt mit, sichert die Ware und macht ein Foto davon.</p></li><li data-zeigen style="--i:2"><h3>Wissen, wo sie ist</h3><p>Eine Stunde vor der Ankunft rufen wir beim Empfänger an.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Fahrt anfragen</h2><p class="lead" data-zeigen style="--i:1">Am schnellsten geht es am Telefon. Schriftlich antworten wir am selben Werktag.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>6–18 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>6–16 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>nach Absprache</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Gewerbegebiet+Berglar,+Salzkotten" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="disposition@kehrwieder.example" data-betreff="Transportanfrage" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <div class="feld"><label for="f-von">Abholen in <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-von" name="Von" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-von"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-von" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-nach">Liefern nach <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-nach" name="Nach" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-nach"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-nach" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-paletten">Paletten <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-paletten" name="Paletten" type="number" inputmode="numeric" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-paletten"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-paletten" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-wagen">Wagen</label><div class="feld__zeile"><input id="f-wagen" name="Wagen" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-datum">Wann abholen?</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Gewicht, Gefahrgut, Hebebühne?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Fahrt anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Spedition Kehrwieder, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kehrwieder</span></a>
+    <p class="fuss__zeile">Spedition Kehrwieder, Gewerbegebiet Berglar, Salzkotten</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Fahrzeuge, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Fahrt anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

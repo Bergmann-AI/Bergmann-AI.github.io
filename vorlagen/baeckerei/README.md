@@ -9,10 +9,11 @@ Fantasie-Marke „Bäckerei Krume“. Reines HTML, CSS und JavaScript, keine Bib
 |---|---|---|
 | 1 | Einstieg | Foto im Vollbild, „Heute geöffnet“, Altstadt |
 | 2 | Aus dem Ofen | Uhrzeiten mit Gebäck. Während der Öffnungszeit steht am passenden Punkt „Jetzt frisch“ |
-| 3 | Brote | vier Sorten mit Plus und Minus, die Summe rechnet mit |
-| 4 | Frühstück | kleine Karte mit Preisen |
-| 5 | Besuch | Foto im Vollbild, blaues Schild mit Zeiten und Route |
-| 6 | Vorbestellen | Formular, die Bestellung steht schon darin |
+| 3 | Kruste | Brot aus Formeln: Regler von 10 bis 65 Minuten, Teig geht auf, reißt auf und wird dunkel, die Scheibe zeigt die Poren. Der Wunsch steht danach im Formular |
+| 4 | Brote | vier Sorten mit Plus und Minus, die Summe rechnet mit |
+| 5 | Frühstück | kleine Karte mit Preisen |
+| 6 | Besuch | Foto im Vollbild, blaues Schild mit Zeiten und Route |
+| 7 | Vorbestellen | Formular, die Bestellung steht schon darin |
 
 Am Handy steht unten immer die Leiste „Anrufen“ und „Brot vorbestellen“.
 Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots). „Bewegung reduzieren“ (Systemeinstellung) wird beachtet.
@@ -25,7 +26,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Backzeiten, Brotsorten, Gewichte und Preise (Text und `data-preis`), Frühstückskarte, Zahl der Plätze, Bestellschluss, Aussagen wie „nur Butter“ und „vegan“, Hinweis zu Allergenen. Grundpreis je Kilogramm nach Preisangabenverordnung prüfen.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Krustenregler (Minuten und Namen in `ST`, das Brot ist gerechnet, kein Foto; geht der Krustenwunsch wirklich?), Backzeiten, Brotsorten, Gewichte und Preise (Text und `data-preis`), Frühstückskarte, Zahl der Plätze, Bestellschluss, Aussagen wie „nur Butter“ und „vegan“, Hinweis zu Allergenen. Grundpreis je Kilogramm nach Preisangabenverordnung prüfen.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.

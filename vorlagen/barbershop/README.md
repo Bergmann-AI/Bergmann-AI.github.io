@@ -8,7 +8,7 @@ Fantasie-Marke „Kontur“. Reines HTML, CSS und JavaScript, keine Bibliothek, 
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Foto im Vollbild, Name groß, „Heute geöffnet“, Ort und Preis für den Haarschnitt |
-| 2 | Preise | Leistungen zum Anhaken, Summe und Dauer rechnen live mit und stehen danach im Formular |
+| 2 | Preise | Barber-Säule aus Formeln: dreht sich und leuchtet nur während der Öffnungszeit. Leistungen zum Anhaken, Summe und Dauer rechnen live mit und stehen danach im Formular |
 | 3 | Rasur | großes Foto neben vier Schritten |
 | 4 | Schnitte | fünf Fotos ohne Text |
 | 5 | Laden | Foto im Vollbild mit Öffnungszeiten, Route und Anruf |

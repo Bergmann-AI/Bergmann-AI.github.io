@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Segelschule am Dümmer: Schnuppertag, Kurse, Segelschein – Halbwind</title>
+  <meta name="description" content="Segelschule in Lembruch am Dümmer. Schnuppertag, Wochenendkurs und Segelschein. Auf der Seite steuern Sie ein Boot und lernen, wie man ein Segel stellt.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10262c">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/el-messiri-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/questrial-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Segelschule" (Bergmann AI). Fantasie-Marke "Segelschule Halbwind".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M17 3v20H6z" fill="currentColor"/><path d="M20 9l7 14h-7z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><path d="M3 26h26" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Segelschule Halbwind, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Halbwind</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#segeln">Selbst segeln</a></li><li><a href="#kurse">Kurse</a></li><li><a href="#tag">So läuft ein Tag</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#platz">Platz sichern</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Halbwind</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#segeln">Selbst segeln</a></li><li><a href="#kurse">Kurse</a></li><li><a href="#tag">So läuft ein Tag</a></li><li><a href="#platz">Platz sichern</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/boot-hoch-560.avif 560w, assets/img/boot-hoch-840.avif 840w, assets/img/boot-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/boot-hoch-840.webp"><source type="image/avif" srcset="assets/img/boot-1280.avif 1280w, assets/img/boot-1920.avif 1920w, assets/img/boot-2560.avif 2560w" sizes="100vw"><img src="assets/img/boot-1920.webp" width="2560" height="1440" alt="Segelboot mit einem Segel auf bewegtem Wasser unter grauem Himmel" style="background:#9eadaa" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Segelschule am Dümmer</h1>
+    <div class="held__unten"><p class="held__lead">Nach einem Wochenende segeln Sie das erste Mal allein. Boot, Weste und Ölzeug bekommen Sie von uns.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#platz">Platz sichern</a><a class="knopf knopf--neben" href="#segeln">Gleich lossegeln</a></div></div>
+  </div>
+</section>
+
+<section class="see" id="segeln" aria-labelledby="see-t" data-see>
+  <canvas role="img" aria-label="Segelboot in 3D auf dem See, Kurs und Segel lassen sich einstellen"></canvas>
+  <div class="wrap see__in">
+    <div class="see__kopf"><h2 class="titel" id="see-t">Sie haben das Steuer</h2><p>Der Wind kommt von links. Suchen Sie den schnellsten Kurs.</p></div>
+    <div class="pult">
+      <div class="pult__regler">
+        <div class="pult__reg"><label for="kurs">Kurs</label><output data-kurs>Halbwind</output><input class="regler" id="kurs" type="range" min="0" max="180" value="82"></div>
+        <div class="pult__reg"><label for="schot">Schot</label><output data-schot>halb offen</output><input class="regler" id="schot" type="range" min="0" max="100" value="44"></div>
+      </div>
+      <p class="pult__kn"><b data-kn>0,0</b><span>Knoten</span></p>
+      <div class="pult__ende"><p aria-live="polite" data-satz></p><div class="pult__kn2"><button class="knopf knopf--neben" type="button" data-trimm>Segel für mich stellen</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="kurse teil" id="kurse" aria-labelledby="kurse-t">
+  <div class="wrap kurse__in">
+    <div class="kurse__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/schoner-800.avif 800w, assets/img/schoner-1200.avif 1200w, assets/img/schoner-1800.avif 1800w, assets/img/schoner-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 42vw"><img src="assets/img/schoner-1200.webp" width="2400" height="1800" alt="Weißes Segelschiff mit zwei Masten auf ruhigem Wasser" style="background:#5e7899" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="kurse-t" data-zeigen>Kurse</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Schnuppertag<small>fünf Stunden, drei Leute je Boot</small></dt><dd>79 €</dd></div><div data-zeigen style="--i:1"><dt>Wochenendkurs<small>zwei Tage, danach segeln Sie allein</small></dt><dd>249 €</dd></div><div data-zeigen style="--i:2"><dt>Segelschein<small>fünf Tage Praxis, Theorie abends, ohne Prüfungsgebühr</small></dt><dd>449 €</dd></div><div data-zeigen style="--i:3"><dt>Kinderkurs<small>fünf Vormittage in den Ferien, ab acht Jahren</small></dt><dd>219 €</dd></div><div data-zeigen style="--i:0"><dt>Boot leihen<small>zwei Stunden, mit Schein oder nach unserem Kurs</small></dt><dd>38 €</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="voll" id="tag" aria-labelledby="tag-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/deck-hoch-560.avif 560w, assets/img/deck-hoch-840.avif 840w, assets/img/deck-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/deck-hoch-840.webp"><source type="image/avif" srcset="assets/img/deck-1280.avif 1280w, assets/img/deck-1920.avif 1920w, assets/img/deck-2560.avif 2560w" sizes="100vw"><img src="assets/img/deck-1920.webp" width="2560" height="1439" alt="Deck eines Segelboots bei Sonnenuntergang auf dem Wasser" style="background:#8d6952" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="tag-t" data-zeigen>So läuft ein Schnuppertag</h2>
+    <ol class="weg"><li data-zeigen><h3>9 Uhr</h3><p>Kaffee am Steg, Weste anpassen, Wetter ansehen.</p></li><li data-zeigen style="--i:1"><h3>10 Uhr</h3><p>Segel setzen und raus. Jeder ist nach zwanzig Minuten am Steuer.</p></li><li data-zeigen style="--i:2"><h3>12 Uhr</h3><p>Wenden, bis es klappt. Dann Halbwind, das macht am meisten Spaß.</p></li><li data-zeigen style="--i:3"><h3>14 Uhr</h3><p>Anlegen, Segel einpacken, Pommes. Bei Flaute bekommen Sie einen neuen Tag.</p></li></ol></div>
+</section>
+
+<section class="teil" id="platz" aria-labelledby="platz-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="platz-t" data-zeigen>Platz sichern</h2><p class="lead" data-zeigen style="--i:1">Wir melden uns am selben Abend und sagen, an welchen Tagen noch Plätze frei sind.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>13–18 Uhr</dd></div><div data-tage="6 0"><dt>Wochenende</dt><dd>9–18 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Seestraße,+Lembruch+am+Dümmer" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="steg@halbwind.example" data-betreff="Kursplatz" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Welcher Kurs?</legend><div class="chips"><label class="chip"><input type="radio" name="Kurs" value="Schnuppertag" checked><span>Schnuppertag</span></label><label class="chip"><input type="radio" name="Kurs" value="Wochenendkurs"><span>Wochenendkurs</span></label><label class="chip"><input type="radio" name="Kurs" value="Segelschein"><span>Segelschein</span></label><label class="chip"><input type="radio" name="Kurs" value="Kinderkurs"><span>Kinderkurs</span></label><label class="chip"><input type="radio" name="Kurs" value="Gutschein"><span>Gutschein</span></label></div></fieldset>
+      <div class="feld"><label for="f-wunschtag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-personen">Personen <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-personen"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-personen" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Können alle schwimmen? Schon mal gesegelt?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Platz anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Segelschule Halbwind, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Halbwind</span></a>
+    <p class="fuss__zeile">Segelschule Halbwind, Seestraße, Lembruch am Dümmer. Kurse von April bis Oktober.</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Kurse, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#platz">Platz sichern</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

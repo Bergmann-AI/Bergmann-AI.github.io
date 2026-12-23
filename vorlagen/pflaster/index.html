@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pflasterbau in Rödinghausen: Hof, Einfahrt, Terrasse – Gummihammer</title>
+  <meta name="description" content="Pflasterbau in Rödinghausen. Muster und Stein aussuchen, Quadratmeter einstellen und den ungefähren Preis sehen, mit Unterbau und allen Arbeiten.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b1d20">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/arvo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/merriweather-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Pflasterbau und Außenanlagen" (Bergmann AI). Fantasie-Marke "Pflasterbau Gummihammer".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 6h11v7H4zM17 6h11v7H17zM4 24h5v-7H4zM11 17h11v7H11zM24 17h4v7h-4z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Pflasterbau Gummihammer, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Gummihammer</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#legen">Muster legen</a></li><li><a href="#klein">Kleine Arbeiten</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Gummihammer</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#legen">Muster legen</a></li><li><a href="#klein">Kleine Arbeiten</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Aufmaß anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/granit-hoch-560.avif 560w, assets/img/granit-hoch-840.avif 840w, assets/img/granit-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/granit-hoch-840.webp"><source type="image/avif" srcset="assets/img/granit-1280.avif 1280w, assets/img/granit-1920.avif 1920w, assets/img/granit-2560.avif 2560w" sizes="100vw"><img src="assets/img/granit-1920.webp" width="2560" height="1439" alt="Graues Granitpflaster im schrägen Licht, bis zum Bildrand" style="background:#7c7a7c" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Pflasterbau in Rödinghausen</h1>
+    <div class="held__unten"><p class="held__lead">Höfe, Einfahrten und Terrassen mit einem Unterbau, der auch nach dem zehnten Winter noch gerade liegt.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a><a class="knopf knopf--neben" href="#legen">Muster legen</a></div></div>
+  </div>
+</section>
+
+<section class="legen" id="legen" aria-labelledby="legen-t" data-legen>
+  <div class="legen__hof"><canvas role="img" aria-label="Gerechneter Hof, in dem sich die Steine zum gewählten Muster legen"></canvas></div>
+  <div class="legen__pult">
+    <h2 class="titel" id="legen-t">Wie soll Ihr Hof liegen?</h2>
+    <h3>Muster</h3><div class="wahl" role="group" aria-label="Muster wählen" data-wahl="muster"><button type="button" aria-pressed="true" data-wert="fisch">Fischgrät</button><button type="button" aria-pressed="false" data-wert="reihe">Reihe</button><button type="button" aria-pressed="false" data-wert="parkett">Parkett</button><button type="button" aria-pressed="false" data-wert="bogen">Bogen</button><button type="button" aria-pressed="false" data-wert="rasen">Rasenfuge</button></div>
+    <h3>Stein</h3><div class="wahl" role="group" aria-label="Stein wählen" data-wahl="stein"><button type="button" aria-pressed="true" data-wert="granit">Granit</button><button type="button" aria-pressed="false" data-wert="basalt">Basalt</button><button type="button" aria-pressed="false" data-wert="klinker">Klinker</button><button type="button" aria-pressed="false" data-wert="sand">Sandstein</button></div>
+    <h3>Wer fährt darüber?</h3><div class="wahl" role="group" aria-label="Belastung wählen" data-wahl="last"><button type="button" aria-pressed="false" data-wert="fuss">Nur Füße</button><button type="button" aria-pressed="true" data-wert="auto">Autos</button><button type="button" aria-pressed="false" data-wert="lkw">Lieferwagen</button></div>
+    <label class="legen__reg" for="qm"><span>Fläche</span><output data-qm>80 m²</output></label>
+    <input class="regler" id="qm" type="range" min="15" max="250" step="5" value="80">
+    <div class="legen__ende"><p aria-live="polite" data-satz></p><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-lweiter>So anfragen</a></div>
+  </div>
+</section>
+
+<section class="klein teil" id="klein" aria-labelledby="klein-t">
+  <div class="wrap klein__in">
+    <div><h2 class="titel" id="klein-t" data-zeigen>Kleine Arbeiten</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Abgesackte Stelle<small>aufnehmen, verdichten, neu setzen</small></dt><dd>ab 180 €</dd></div><div data-zeigen style="--i:1"><dt>Fugen neu<small>auskratzen und Sand einkehren</small></dt><dd>6 €/m²</dd></div><div data-zeigen style="--i:2"><dt>Beet einfassen<small>Kantenstein in Beton</small></dt><dd>38 €/m</dd></div><div data-zeigen style="--i:3"><dt>Rinne einbauen<small>mit Anschluss an den Ablauf</small></dt><dd>95 €/m</dd></div><div data-zeigen style="--i:0"><dt>Stufe setzen<small>Blockstufe, ein Meter breit</small></dt><dd>ab 210 €</dd></div></dl></div>
+    <div class="klein__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/fuge-800.avif 800w, assets/img/fuge-1200.avif 1200w, assets/img/fuge-1800.avif 1800w, assets/img/fuge-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/fuge-1200.webp" width="2400" height="1800" alt="Betonplatten mit breiten Fugen, in denen Gras wächst" style="background:#7f8077" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/oben-hoch-560.avif 560w, assets/img/oben-hoch-840.avif 840w, assets/img/oben-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/oben-hoch-840.webp"><source type="image/avif" srcset="assets/img/oben-1280.avif 1280w, assets/img/oben-1920.avif 1920w, assets/img/oben-2560.avif 2560w" sizes="100vw"><img src="assets/img/oben-1920.webp" width="2560" height="1439" alt="Kleines Natursteinpflaster von oben mit grünen Fugen" style="background:#838581" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Das meiste sehen Sie nie</h2>
+    <ol class="weg"><li data-zeigen><h3>Ausheben</h3><p>Bis zu einem halben Meter tief. Den Boden fahren wir ab.</p></li><li data-zeigen style="--i:1"><h3>Schotter</h3><p>In Lagen, jede einzeln verdichtet. Mit Gefälle vom Haus weg.</p></li><li data-zeigen style="--i:2"><h3>Bett und Stein</h3><p>Vier Zentimeter Splitt, glatt abgezogen. Dann Stein für Stein.</p></li><li data-zeigen style="--i:3"><h3>Rütteln</h3><p>Sand in die Fugen, einmal drüber, fertig. Sie können sofort darauf fahren.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Aufmaß anfragen</h2><p class="lead" data-zeigen style="--i:1">Wir kommen vorbei, messen und sagen, was unter der Fläche nötig ist. Das Angebot folgt innerhalb einer Woche.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–16:30 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>7–13 Uhr</dd></div><div data-tage="0 6"><dt>Wochenende</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bünder+Straße,+Rödinghausen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="buero@gummihammer.example" data-betreff="Aufmaß" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was soll gepflastert werden?</legend><div class="chips"><label class="chip"><input type="radio" name="Fläche" value="Einfahrt" checked><span>Einfahrt</span></label><label class="chip"><input type="radio" name="Fläche" value="Hof"><span>Hof</span></label><label class="chip"><input type="radio" name="Fläche" value="Terrasse"><span>Terrasse</span></label><label class="chip"><input type="radio" name="Fläche" value="Gartenweg"><span>Gartenweg</span></label><label class="chip"><input type="radio" name="Fläche" value="Reparatur"><span>Reparatur</span></label></div></fieldset>
+      <div class="feld"><label for="f-wunsch">Muster und Größe</label><div class="feld__zeile"><input id="f-wunsch" name="Wunsch" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-ort">Ort <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was liegt dort jetzt?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Aufmaß anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Pflasterbau Gummihammer, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Gummihammer</span></a>
+    <p class="fuss__zeile">Pflasterbau Gummihammer, Bünder Straße, Rödinghausen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Schichtdicken, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

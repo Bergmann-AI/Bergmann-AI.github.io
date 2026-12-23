@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Poolbau in Oerlinghausen: Größe wählen, Preis sehen – Kopfsprung</title>
+  <meta name="description" content="Poolbau in Oerlinghausen. Beckengröße am Bildschirm einstellen, Wasser anstoßen, Preis und Wassermenge sofort sehen. Vom Aushub bis zum ersten Bad.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06323b">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/baloo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/maven-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Poolbau" (Bergmann AI). Fantasie-Marke "Poolbau Kopfsprung".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M10 25V8a4 4 0 0 1 8 0M20 25V8a4 4 0 0 1 8 0M10 13h10M10 19h10" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M2 27c3-3 5-3 8 0s5 3 8 0 5-3 8 0 3 1 4 1" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Poolbau Kopfsprung, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kopfsprung</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#becken">Becken planen</a></li><li><a href="#dazu">Ausstattung</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Beratung anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kopfsprung</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#becken">Becken planen</a></li><li><a href="#dazu">Ausstattung</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Beratung anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/villa-hoch-560.avif 560w, assets/img/villa-hoch-840.avif 840w, assets/img/villa-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/villa-hoch-840.webp"><source type="image/avif" srcset="assets/img/villa-1280.avif 1280w, assets/img/villa-1920.avif 1920w, assets/img/villa-2560.avif 2560w" sizes="100vw"><img src="assets/img/villa-1920.webp" width="2560" height="1440" alt="Blauer Pool mit rosa Schwimmring vor einem modernen Haus" style="background:#5b8998" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Poolbau in Oerlinghausen</h1>
+    <div class="held__unten"><p class="held__lead">Vom Aushub bis zum ersten Kopfsprung ein Ansprechpartner. Becken mit 8 mal 4 Metern ab 24.900 €, meist fünf Wochen Bauzeit.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Beratung anfragen</a><a class="knopf knopf--neben" href="#becken">Becken planen</a></div></div>
+  </div>
+</section>
+
+<section class="becken" id="becken" aria-labelledby="becken-t" data-becken>
+  <canvas class="becken__lein" aria-hidden="true"></canvas>
+  <div class="wrap becken__in"><div class="becken__box">
+    <h2 class="becken__titel" id="becken-t">Wie groß darf er sein?</h2>
+    <label class="becken__zeile" for="lang"><span>Länge</span><b data-l></b></label><input class="regler" id="lang" type="range" min="5" max="12" step="0.5" value="8">
+    <label class="becken__zeile" for="breit"><span>Breite</span><b data-b></b></label><input class="regler" id="breit" type="range" min="2.5" max="5" step="0.5" value="4">
+    <div class="wahl" role="group" aria-label="Bauart wählen" data-wahl="art"><button type="button" aria-pressed="true" data-wert="gfk">Fertigbecken</button><button type="button" aria-pressed="false" data-wert="folie">Folie</button><button type="button" aria-pressed="false" data-wert="beton">Beton</button></div>
+    <p class="becken__preis"><strong data-p aria-live="polite"></strong><span data-x></span></p>
+    <a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-bweiter>So anfragen</a>
+  </div></div>
+</section>
+
+<section class="dazu teil" id="dazu" aria-labelledby="dazu-t">
+  <div class="wrap dazu__in">
+    <div><h2 class="titel" id="dazu-t" data-zeigen>Was noch dazukommt</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Wärmepumpe<small>28 °C von Mai bis September</small></dt><dd>ab 2.900 €</dd></div><div data-zeigen style="--i:1"><dt>Abdeckung<small>hält Wärme und Laub, schützt Kinder</small></dt><dd>ab 3.400 €</dd></div><div data-zeigen style="--i:2"><dt>Treppe über die ganze Breite<small>auch zum Sitzen</small></dt><dd>ab 1.800 €</dd></div><div data-zeigen style="--i:3"><dt>Licht unter Wasser<small>zwei Strahler, warmweiß</small></dt><dd>ab 690 €</dd></div><div data-zeigen style="--i:0"><dt>Frühjahr und Winter<small>aufmachen, einwintern, Technik prüfen</small></dt><dd>290 € im Jahr</dd></div></dl></div>
+    <div class="dazu__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/garten-800.avif 800w, assets/img/garten-1200.avif 1200w, assets/img/garten-1800.avif 1800w, assets/img/garten-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 40vw"><img src="assets/img/garten-1200.webp" width="2400" height="1800" alt="Langer Pool zwischen Büschen im Garten" style="background:#414c3b" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/abend-hoch-560.avif 560w, assets/img/abend-hoch-840.avif 840w, assets/img/abend-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/abend-hoch-840.webp"><source type="image/avif" srcset="assets/img/abend-1280.avif 1280w, assets/img/abend-1920.avif 1920w, assets/img/abend-2560.avif 2560w" sizes="100vw"><img src="assets/img/abend-1920.webp" width="2560" height="1440" alt="Pool im Garten bei Sonnenuntergang" style="background:#827f70" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Bis zum ersten Kopfsprung</h2>
+    <ol class="weg"><li data-zeigen><h3>Garten ansehen</h3><p>Boden, Zufahrt, Sonne, Leitungen. Dauert eine Stunde und kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Genehmigung klären</h3><p>Oft geht es ohne. Wir fragen beim Bauamt nach, bevor der Bagger kommt.</p></li><li data-zeigen style="--i:2"><h3>Bauen</h3><p>Fertigbecken fünf Wochen, Beton zehn bis zwölf. Der Rasen leidet, wir legen ihn neu an.</p></li><li data-zeigen style="--i:3"><h3>Einweisen</h3><p>Wasser prüfen, Filter spülen, Pumpe stellen. Zehn Minuten in der Woche reichen danach.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Beratung anfragen</h2><p class="lead" data-zeigen style="--i:1">Wer im Sommer schwimmen will, fängt im Winter an. Für einen Termin im Garten brauchen wir etwa zwei Wochen.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>8–17 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>nach Termin</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Detmolder+Straße,+Oerlinghausen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hallo@kopfsprung.example" data-betreff="Poolbau" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was planen Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Was" value="Neuer Pool" checked><span>Neuer Pool</span></label><label class="chip"><input type="radio" name="Was" value="Pool sanieren"><span>Pool sanieren</span></label><label class="chip"><input type="radio" name="Was" value="Technik erneuern"><span>Technik erneuern</span></label><label class="chip"><input type="radio" name="Was" value="Service"><span>Service</span></label></div></fieldset>
+      <div class="feld"><label for="f-wann">Wann soll er fertig sein?</label><select id="f-wann" name="Wann"><option>Noch dieses Jahr</option><option>Nächster Sommer</option><option>Ich sammle Ideen</option></select></div>
+      <div class="feld"><label for="f-ort">Wo ist der Garten? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was wünschen Sie sich?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Beratung anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Poolbau Kopfsprung, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kopfsprung</span></a>
+    <p class="fuss__zeile">Poolbau Kopfsprung, Detmolder Straße, Oerlinghausen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Bauzeiten, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Beratung anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

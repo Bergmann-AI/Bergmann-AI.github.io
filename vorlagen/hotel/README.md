@@ -7,7 +7,7 @@ Fantasie-Marke „Hotel Waldkante“. Reines HTML, CSS und JavaScript, keine Bib
 
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
-| 1 | Einstieg | Foto im Vollbild mit Leiste für Anreise, Abreise, Personen |
+| 1 | Einstieg | Foto im Vollbild, es schneit: Schnee bleibt auf Überschrift und Leiste liegen und lässt sich wegwischen. Dazu die Leiste für Anreise, Abreise, Personen |
 | 2 | Zimmer | drei große Fotos im Wechsel, Preis pro Nacht, Klick wählt das Zimmer |
 | 3 | Frühstück | Hochformat bis an den Rand, Zeiten und Preis für Tagesgäste |
 | 4 | Sauna | Foto im Vollbild |
@@ -25,7 +25,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Zimmernamen, Größen und Preise (stehen in `index.html` und in `PREISE` in `assets/js/main.js`), Aufpreis für dritte und vierte Person, Einzelbelegung, Kurbeitrag (muss im Gesamtpreis erkennbar sein), Hund, Saunazeiten, Wege, Stornoregeln. Vermittelt das Formular verbindliche Buchungen, braucht der Button die Pflichtbeschriftung.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Schneefall im Einstieg (Funktion `schnee`) außerhalb des Winters entfernen, zusammen mit dem Winterfoto. Zimmernamen, Größen und Preise (stehen in `index.html` und in `PREISE` in `assets/js/main.js`), Aufpreis für dritte und vierte Person, Einzelbelegung, Kurbeitrag (muss im Gesamtpreis erkennbar sein), Hund, Saunazeiten, Wege, Stornoregeln. Vermittelt das Formular verbindliche Buchungen, braucht der Button die Pflichtbeschriftung.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Töpfern in Warendorf: Kurse an der Drehscheibe – Töpferei Rundherum</title>
+  <meta name="description" content="Töpferkurse in Warendorf. Auf der Seite selbst ein Gefäß drehen, Glasur wählen und den Platz an der echten Scheibe anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16130f">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/livvic-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/livvic-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Töpferei" (Bergmann AI). Fantasie-Marke "Töpferei Rundherum".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M9 6h14M11 6c0 5-5 7-5 13 0 5 4 9 10 9s10-4 10-9c0-6-5-8-5-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Töpferei Rundherum, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Rundherum</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#scheibe">Selbst drehen</a></li><li><a href="#kurse">Kurse</a></li><li><a href="#anmelden">Anmelden</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anmelden">Platz anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Rundherum</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#scheibe">Selbst drehen</a></li><li><a href="#kurse">Kurse</a></li><li><a href="#anmelden">Anmelden</a></li><li><a href="#anmelden">Platz anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/haende-hoch-560.avif 560w, assets/img/haende-hoch-840.avif 840w, assets/img/haende-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/haende-hoch-840.webp"><source type="image/avif" srcset="assets/img/haende-1280.avif 1280w, assets/img/haende-1920.avif 1920w, assets/img/haende-2560.avif 2560w" sizes="100vw"><img src="assets/img/haende-1920.webp" width="2560" height="1439" alt="Hände formen ein dunkles Tongefäß auf der laufenden Drehscheibe" style="background:#373940" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Töpfern in Warendorf</h1>
+    <div class="held__unten"><p class="held__lead">Zweieinhalb Stunden an der Drehscheibe, zwei eigene Stücke. Glasieren und Brennen gehören dazu.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anmelden">Platz anfragen</a><a class="knopf knopf--neben" href="#scheibe">Hier schon drehen</a></div></div>
+  </div>
+</section>
+
+<section class="dreh" id="scheibe" aria-labelledby="scheibe-t" data-scheibe>
+  <canvas class="dreh__bild" role="img" aria-label="Ein Tongefäß dreht sich auf einer Töpferscheibe und lässt sich mit Maus oder Finger formen"></canvas>
+  <div class="wrap dreh__in">
+    <div class="dreh__oben"><h2 class="titel" id="scheibe-t">Hände an den Ton</h2><p class="dreh__hilfe">Seitlich ziehen macht weit oder eng. Oben ziehen macht hoch.</p></div>
+    <div class="dreh__unten">
+      <div><p>Anfangen mit</p><div class="wahl" role="group" aria-label="Form" data-wahl="form"><button type="button" aria-pressed="true" data-wert="becher">Becher</button><button type="button" aria-pressed="false" data-wert="schale">Schale</button><button type="button" aria-pressed="false" data-wert="vase">Vase</button><button type="button" aria-pressed="false" data-wert="flasche">Flasche</button></div></div>
+      <div><p>Glasur</p><div class="wahl" role="group" aria-label="Glasur" data-wahl="glasur"><button type="button" aria-pressed="true" data-wert="roh">Ohne</button><button type="button" aria-pressed="false" data-wert="seladon">Seladon</button><button type="button" aria-pressed="false" data-wert="kobalt">Kobalt</button><button type="button" aria-pressed="false" data-wert="rot">Ochsenblut</button><button type="button" aria-pressed="false" data-wert="weiss">Weiß</button></div></div>
+      <div class="dreh__mass" aria-live="polite"><p><b data-hoehe></b><span>hoch</span></p><p><b data-inhalt></b><span>Inhalt</span></p></div>
+      <a class="knopf knopf--haupt" href="#anmelden" data-weiter>So eins will ich drehen</a>
+    </div>
+  </div>
+</section>
+
+<section class="voll" id="kurse" aria-labelledby="kurse-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schale-hoch-560.avif 560w, assets/img/schale-hoch-840.avif 840w, assets/img/schale-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schale-hoch-840.webp"><source type="image/avif" srcset="assets/img/schale-1280.avif 1280w, assets/img/schale-1920.avif 1920w, assets/img/schale-2560.avif 2560w" sizes="100vw"><img src="assets/img/schale-1920.webp" width="2560" height="1440" alt="Eine Person formt mit einem Schwamm eine Schale auf der Drehscheibe" style="background:#87766a" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="kurse-t" data-zeigen>Vier Wege an die Scheibe</h2>
+    <ul class="kurse"><li data-zeigen style="--i:0"><a href="#anmelden" data-setze="Kurs=Schnupperkurs"><h3>Schnupperkurs</h3><p>2,5 Stunden an der Scheibe, zwei Stücke werden glasiert und gebrannt.</p><b>69 €</b></a></li><li data-zeigen style="--i:1"><a href="#anmelden" data-setze="Kurs=Abendkurs"><h3>Abendkurs</h3><p>Sechs Dienstage, vom Zentrieren bis zum Henkel. Höchstens sechs Leute.</p><b>229 €</b></a></li><li data-zeigen style="--i:2"><a href="#anmelden" data-setze="Kurs=Kinder ab 8"><h3>Kinder ab 8</h3><p>Samstags zwei Stunden, jedes Kind hat eine eigene Scheibe.</p><b>35 €</b></a></li><li data-zeigen style="--i:3"><a href="#anmelden" data-setze="Kurs=Offene Werkstatt"><h3>Offene Werkstatt</h3><p>Für alle, die den Abendkurs hatten. Ton und Brennen nach Gewicht.</p><b>12 € je Stunde</b></a></li></ul></div>
+</section>
+
+<section class="teil" id="anmelden" aria-labelledby="anmelden-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anmelden-t" data-zeigen>Eine Scheibe ist frei</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie, wann es passt. Alte Kleidung genügt, Schürzen haben wir. Fertige Stücke holen Sie nach drei bis vier Wochen ab.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/tasse-800.avif 800w, assets/img/tasse-1200.avif 1200w, assets/img/tasse-1800.avif 1800w, assets/img/tasse-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/tasse-1200.webp" width="2400" height="1500" alt="Zwei Finger formen den Rand einer hellen Tasse auf der Drehscheibe" style="background:#7e7168" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>14–21 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–17 Uhr</dd></div><div data-tage="0 1"><dt>So, Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Klosterstraße,+Warendorf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="scheibe@rundherum.example" data-betreff="Anfrage Töpferkurs" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit freien Terminen. Fingernägel bitte kurz." novalidate>
+      <div class="feld"><label for="f-kurs">Kurs</label><select id="f-kurs" name="Kurs"><option>Schnupperkurs</option><option>Abendkurs</option><option>Kinder ab 8</option><option>Offene Werkstatt</option><option>Gutschein</option></select></div>
+      <div class="feld"><label for="f-personen">Wie viele?</label><select id="f-personen" name="Personen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-stueck">Was möchten Sie drehen?</label><div class="feld__zeile"><input id="f-stueck" name="Stück" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Noch etwas?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Platz anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Töpferei Rundherum, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Rundherum</span></a>
+    <p class="fuss__zeile">Töpferei Rundherum, Klosterstraße, Warendorf</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Kurse, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anmelden">Platz anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -435,9 +435,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .sorten__liste i { width: 48px; height: 48px; border-radius: 50%; background: var(--f); box-shadow: inset -5px -6px 0 rgb(51 25 15 / 0.1); } .sorten__liste b { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; } .sorten__liste small { font-size: 14px; color: var(--muted); }
 .sorten__liste button:active { transform: scale(0.96); transition: transform 100ms ease-out; } @media (hover: hover) { .sorten__liste button:hover { background: var(--ink); color: #fff; } .sorten__liste button:hover small { color: #ecd9d1; } }
 .sorten__hinweis { margin-top: 24px; font-size: 16px; color: #4e3125; }
-.tuete { text-align: center; } .tuete svg { display: block; height: min(66vh, 600px); width: auto; max-width: 100%; margin: 0 auto; overflow: visible; }
-.tuete__text { margin-top: 14px; min-height: 3em; font-weight: 700; } .tuete button.textlink { border: 0; background: none; font: inherit; cursor: pointer; }
-@media (prefers-reduced-motion: no-preference) { .kugel.neu { animation: kugel-faellt 460ms var(--feder); } } @keyframes kugel-faellt { from { opacity: 0; transform: translateY(-90px); } }
+.theke3d { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; } .theke3d canvas { position: absolute; inset: 0 0 0 auto; width: 52%; height: 100%; } .theke3d .sorten { position: relative; pointer-events: none; } .theke3d .sorten > div { pointer-events: auto; }
+.tuete { align-self: end; justify-self: end; width: 250px; } .theke3d .tuete { pointer-events: none; } .tuete button { pointer-events: auto; } .tuete__text { font-weight: 700; font-size: 22px; line-height: 1.3; text-wrap: balance; } .tuete__kn { margin-top: 14px; display: grid; gap: 10px; } .tuete .knopf { background: #fff; } .tuete [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 .becher { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .becher .foto { aspect-ratio: 4 / 5; }
 .becher li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; } .becher .foto { grid-column: 1 / -1; margin-bottom: 20px; } .becher h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.200vw, 34px); line-height: 1.1; } .becher b { grid-column: 2; grid-row: 2; font-size: 22px; } .becher p { grid-column: 1 / -1; margin-top: 6px; color: var(--muted); }
@@ -452,7 +451,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .wagen .chip input:checked + span { background: #2d1407; border-color: #2d1407; color: #fff; } .wagen .knopf { background: #2d1407; border-color: #2d1407; color: #fff; } @media (hover: hover) { .wagen .knopf:hover { background: #fff; border-color: #fff; color: #2d1407; } }
 .fuss :focus-visible { outline-color: #fff; }
 
-@media (max-width: 900px) { .sorten, .wagen__in { grid-template-columns: minmax(0, 1fr); } .tuete svg { height: 420px; } }
+@media (max-width: 1120px) { .sorten, .wagen__in { grid-template-columns: minmax(0, 1fr); } .theke3d { display: block; min-height: 0; } .theke3d canvas { position: relative; display: block; width: 100%; height: 460px; margin-top: -40px; } .tuete { justify-self: stretch; width: 100%; } .tuete__kn { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) {
   .held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.1) 30%, rgb(var(--schleier) / 0.8) 66%, rgb(var(--schleier) / 0.94)); }
   .held__text { padding-bottom: calc(var(--leiste-h) + 24px); } .held__reihe { margin-top: 14px; } .held__reihe .knoepfe { width: 100%; } .held__reihe .knopf { flex: 1; } .held__reihe .knopf--haupt { display: inline-flex; }

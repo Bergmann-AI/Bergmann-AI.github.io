@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Druckerei in Emsdetten: Visitenkarten, Flyer, Broschüren – Andruck</title>
+  <meta name="description" content="Druckerei in Emsdetten. Visitenkarte am Bildschirm gestalten, Papier und Veredelung ansehen, Preis sofort sehen. Flyer und Plakate in zwei Tagen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141414">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Druckerei" (Bergmann AI). Fantasie-Marke "Druckerei Andruck".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.500" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M16 1.500v29M1.500 16h29" stroke="currentColor" stroke-width="2.600"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Druckerei Andruck, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Andruck</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#karte">Karte gestalten</a></li><li><a href="#preise">Preise</a></li><li><a href="#daten">Druckdaten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#angebot">Angebot anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Andruck</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#karte">Karte gestalten</a></li><li><a href="#preise">Preise</a></li><li><a href="#daten">Druckdaten</a></li><li><a href="#angebot">Angebot anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/holz-hoch-560.avif 560w, assets/img/holz-hoch-840.avif 840w, assets/img/holz-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/holz-hoch-840.webp"><source type="image/avif" srcset="assets/img/holz-1280.avif 1280w, assets/img/holz-1920.avif 1920w, assets/img/holz-2560.avif 2560w" sizes="100vw"><img src="assets/img/holz-1920.webp" width="2560" height="1439" alt="Holzlettern in einem Setzkasten" style="background:#433227" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Druckerei in Emsdetten</h1>
+    <div class="held__unten"><p class="held__lead">Visitenkarten, die niemand wegwirft. Flyer und Plakate in zwei Werktagen, Trauerkarten noch am selben Tag.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#angebot">Angebot anfragen</a><a class="knopf knopf--neben" href="#karte">Karte gestalten</a></div></div>
+  </div>
+</section>
+
+<section class="kart" id="karte" aria-labelledby="karte-t" data-karte data-papier='{"weiss": ["#f7f7f4", "#161616", 89], "grau": ["#b9b6ae", "#161616", 94], "schwarz": ["#1b1b1d", "#f2f2ef", 109], "kraft": ["#c39a68", "#1d140a", 84]}' data-vered='{"tief": ["Tiefgedruckt", 59], "blind": ["Blindprägung", 45], "gold": ["Goldfolie", 69], "farbe": ["Nur Farbe", 0]}'>
+  <div class="wrap kart__in">
+    <div class="tisch3d" data-tisch><div class="karte3d" data-3d><canvas width="1360" height="880" aria-hidden="true"></canvas></div></div>
+    <div class="kart__wahl">
+      <h2 class="kart__titel" id="karte-t">Tippen Sie Ihren Namen</h2>
+      <div class="kart__felder"><label for="k-name">Name</label><input id="k-name" type="text" value="Ida Falz" maxlength="24" autocomplete="off"><label for="k-beruf">Beruf</label><input id="k-beruf" type="text" value="Tischlerin" maxlength="30" autocomplete="off"></div>
+      <h3>Papier</h3><div class="wahl" role="group" aria-label="Papier wählen" data-wahl="papier"><button type="button" aria-pressed="true" data-wert="weiss">Weiß, 600 g</button><button type="button" aria-pressed="false" data-wert="grau">Graupappe</button><button type="button" aria-pressed="false" data-wert="schwarz">Schwarz</button><button type="button" aria-pressed="false" data-wert="kraft">Kraftkarton</button></div>
+      <h3>Druck</h3><div class="wahl" role="group" aria-label="Druck wählen" data-wahl="vered"><button type="button" aria-pressed="true" data-wert="tief">Tiefgedruckt</button><button type="button" aria-pressed="false" data-wert="blind">Blindprägung</button><button type="button" aria-pressed="false" data-wert="gold">Goldfolie</button><button type="button" aria-pressed="false" data-wert="farbe">Nur Farbe</button></div>
+      <h3>Farbe am Rand</h3><div class="kanten" role="group" aria-label="Randfarbe wählen"><button type="button" class="kante" data-kante="#fe5000" aria-pressed="true" style=--f:#fe5000><span class="nur-vorlesen">Orange</span></button><button type="button" class="kante" data-kante="#0a4bd6" aria-pressed="false" style=--f:#0a4bd6><span class="nur-vorlesen">Blau</span></button><button type="button" class="kante" data-kante="#00a36c" aria-pressed="false" style=--f:#00a36c><span class="nur-vorlesen">Grün</span></button><button type="button" class="kante" data-kante="#ffd400" aria-pressed="false" style=--f:#ffd400><span class="nur-vorlesen">Gelb</span></button><button type="button" class="kante" data-kante="#ff4f9a" aria-pressed="false" style=--f:#ff4f9a><span class="nur-vorlesen">Pink</span></button><button type="button" class="kante kante--natur" data-kante="" aria-pressed="false"><span class="nur-vorlesen">Natur</span></button></div>
+      <label class="kart__menge" for="k-menge"><span>Auflage</span><b data-menge></b></label><input class="regler" id="k-menge" type="range" min="100" max="1000" step="100" value="200">
+      <div class="kart__preis"><strong data-preis aria-live="polite"></strong><a class="knopf knopf--haupt" href="#angebot" data-setze="Was=Visitenkarten" data-kweiter>So anfragen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="drucke teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap drucke__in">
+    <div class="drucke__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/setzkasten-800.avif 800w, assets/img/setzkasten-1200.avif 1200w, assets/img/setzkasten-1800.avif 1800w" sizes="(max-width: 900px) 92vw, 38vw"><img src="assets/img/setzkasten-1200.webp" width="1800" height="2250" alt="Hand greift in ein Regal voller Bleilettern" style="background:#5b503b" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="preise-t" data-zeigen>Und das andere Papier</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>1.000 Flyer<small>A6, beidseitig, 170 g</small></dt><dd>79 €</dd></div><div data-zeigen style="--i:1"><dt>50 Plakate<small>A2, 135 g</small></dt><dd>95 €</dd></div><div data-zeigen style="--i:2"><dt>100 Broschüren<small>A5, 16 Seiten, geheftet</small></dt><dd>189 €</dd></div><div data-zeigen style="--i:3"><dt>60 Trauerkarten<small>mit Umschlag, am selben Tag</small></dt><dd>98 €</dd></div><div data-zeigen style="--i:0"><dt>250 Aufkleber<small>rund, 70 mm, wetterfest</small></dt><dd>85 €</dd></div><div data-zeigen style="--i:1"><dt>1 Stempel<small>bis 60 mm, zum Mitnehmen</small></dt><dd>29 €</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="voll" id="daten" aria-labelledby="daten-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/lettern-hoch-560.avif 560w, assets/img/lettern-hoch-840.avif 840w, assets/img/lettern-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/lettern-hoch-840.webp"><source type="image/avif" srcset="assets/img/lettern-1280.avif 1280w, assets/img/lettern-1920.avif 1920w, assets/img/lettern-2560.avif 2560w" sizes="100vw"><img src="assets/img/lettern-1920.webp" width="2560" height="1441" alt="Holzlettern in einem Metallrahmen" style="background:#8f8b7d" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="daten-t" data-zeigen>Vier Fehler, die wir vorher finden</h2>
+    <ol class="weg"><li data-zeigen><h3>Kein Rand</h3><p>Farbe muss 3 mm über die Kante laufen. Sonst blitzt beim Schneiden Weiß.</p></li><li data-zeigen style="--i:1"><h3>Falsches Grün</h3><p>Bildschirme leuchten, Papier nicht. Wir zeigen Ihnen, wie es wirklich wird.</p></li><li data-zeigen style="--i:2"><h3>Bild zu klein</h3><p>Fotos aus dem Chat haben oft zu wenig Punkte. Wir sagen, ab wann es matschig wird.</p></li><li data-zeigen style="--i:3"><h3>Tippfehler</h3><p>Falsche Telefonnummern sind der Klassiker. Wir rufen sie vor dem Druck einmal an.</p></li></ol></div>
+</section>
+
+<section class="teil" id="angebot" aria-labelledby="angebot-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="angebot-t" data-zeigen>Angebot anfragen</h2><p class="lead" data-zeigen style="--i:1">Daten können Sie danach per Mail schicken. Keine Datei? Wir setzen es für Sie, ab 45 €.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/presse-800.avif 800w, assets/img/presse-1200.avif 1200w, assets/img/presse-1800.avif 1800w, assets/img/presse-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/presse-1200.webp" width="2400" height="1500" alt="Alte Druckpresse aus Holz" style="background:#7a695c" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>8–15 Uhr</dd></div><div data-tage="0 6"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Borghorster+Straße,+Emsdetten" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="druck@andruck.example" data-betreff="Druckanfrage" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden und die Druckdatei anhängen, wenn es schon eine gibt." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was soll gedruckt werden?</legend><div class="chips"><label class="chip"><input type="radio" name="Was" value="Visitenkarten" checked><span>Visitenkarten</span></label><label class="chip"><input type="radio" name="Was" value="Flyer"><span>Flyer</span></label><label class="chip"><input type="radio" name="Was" value="Plakate"><span>Plakate</span></label><label class="chip"><input type="radio" name="Was" value="Broschüren"><span>Broschüren</span></label><label class="chip"><input type="radio" name="Was" value="Trauerkarten"><span>Trauerkarten</span></label><label class="chip"><input type="radio" name="Was" value="Anderes"><span>Anderes</span></label></div></fieldset>
+      <div class="feld"><label for="f-auflage">Wie viele Stück?</label><div class="feld__zeile"><input id="f-auflage" name="Auflage" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-fertig-bis">Bis wann?</label><div class="feld__zeile"><input id="f-fertig-bis" name="Fertig bis" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Angebot anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Druckerei Andruck, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Andruck</span></a>
+    <p class="fuss__zeile">Druckerei Andruck, Borghorster Straße, Emsdetten</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Auflagen, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#angebot">Angebot anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

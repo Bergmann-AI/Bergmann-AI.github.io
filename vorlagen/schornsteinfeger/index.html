@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schornsteinfeger in Kalletal: Kehren, Messen, Abnahme – Rußwerk</title>
+  <meta name="description" content="Schornsteinfeger in Kalletal. Wir kehren, messen und nehmen neue Öfen ab. Schauen Sie ins aufgeschnittene Haus und kehren Sie den Schornstein selbst.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bevan-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/scada-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/scada-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Schornsteinfeger" (Bergmann AI). Fantasie-Marke "Rußwerk Schornsteinfeger".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 3v11" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/><path d="M16 14v13M10 16l12 9M22 16l-12 9M8 20.500h16" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Rußwerk Schornsteinfeger, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Rußwerk</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#haus">Ins Haus schauen</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#termin-ablauf">Ihr Termin</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Rußwerk</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#haus">Ins Haus schauen</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#termin-ablauf">Ihr Termin</a></li><li><a href="#anfrage">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/dach-hoch-560.avif 560w, assets/img/dach-hoch-840.avif 840w, assets/img/dach-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/dach-hoch-840.webp"><source type="image/avif" srcset="assets/img/dach-1280.avif 1280w, assets/img/dach-1920.avif 1920w, assets/img/dach-2560.avif 2560w" sizes="100vw"><img src="assets/img/dach-1920.webp" width="2560" height="1440" alt="Schornsteinfeger in Schwarz kehrt auf dem Dach einen Edelstahl-Schornstein" style="background:#9196a1" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Schornstein&shy;feger in Kalletal</h1>
+    <div class="held__unten"><p class="held__lead">Wir kehren, messen und nehmen neue Öfen ab. Den Termin legen wir so, dass Sie nur kurz da sein müssen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Termin anfragen</a><a class="knopf knopf--neben" href="#haus">Ins Haus schauen</a></div></div>
+  </div>
+</section>
+
+<section class="haus" id="haus" aria-labelledby="haus-t" data-haus>
+  <canvas role="img" aria-label="Aufgeschnittenes Haus mit Kaminofen und Schornstein, Rauch steigt über dem Dach auf"></canvas>
+  <div class="wrap haus__in"><div class="haus__pult">
+    <h2 class="titel" id="haus-t">So sieht es innen aus</h2>
+    <p class="haus__frage" id="holz-l">Womit heizen Sie?</p>
+    <div class="wahl" role="group" aria-label="Holz wählen" data-wahl="holz"><button type="button" aria-pressed="false" data-wert="trocken">Trockenes Holz</button><button type="button" aria-pressed="true" data-wert="feucht">Feuchtes Holz</button></div>
+    <div class="haus__reg"><label for="wochen">Seit dem letzten Kehren</label><output data-w></output></div>
+    <input class="regler" id="wochen" type="range" min="0" max="30" value="22">
+    <p class="haus__satz" aria-live="polite" data-satz></p>
+    <div class="haus__kn"><button class="knopf knopf--haupt" type="button" data-kehr>Jetzt kehren</button><a class="knopf knopf--neben" href="#anfrage">Termin anfragen</a></div>
+  </div></div>
+</section>
+
+<section class="arbeit teil" id="leistungen" aria-labelledby="arbeit-t">
+  <div class="wrap arbeit__in">
+    <div><h2 class="titel" id="arbeit-t" data-zeigen>Was wir machen</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Kehren<small>Schornstein, Rohr und Ofen</small></dt><dd>ab 38 €</dd></div><div data-zeigen style="--i:1"><dt>Messen<small>Heizung mit Gas, Öl oder Holz</small></dt><dd>ab 45 €</dd></div><div data-zeigen style="--i:2"><dt>Neuen Ofen abnehmen<small>erst planen, dann kaufen</small></dt><dd>ab 85 €</dd></div><div data-zeigen style="--i:3"><dt>Lüftung reinigen<small>Bad, Küche und Rohre</small></dt><dd>nach Aufwand</dd></div><div data-zeigen style="--i:0"><dt>Nest im Schornstein<small>Dohlen, Laub, Fremdes</small></dt><dd>ab 60 €</dd></div></dl></div>
+    <div class="arbeit__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/toepfe-800.avif 800w, assets/img/toepfe-1200.avif 1200w, assets/img/toepfe-1800.avif 1800w, assets/img/toepfe-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/toepfe-1200.webp" width="2400" height="1800" alt="Rote Schornsteinköpfe auf einem Ziegeldach" style="background:#778189" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="termin-ablauf" aria-labelledby="termin-ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/leiter-hoch-560.avif 560w, assets/img/leiter-hoch-840.avif 840w, assets/img/leiter-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/leiter-hoch-840.webp"><source type="image/avif" srcset="assets/img/leiter-1280.avif 1280w, assets/img/leiter-1920.avif 1920w, assets/img/leiter-2560.avif 2560w" sizes="100vw"><img src="assets/img/leiter-1920.webp" width="2560" height="1439" alt="Leiter lehnt an einem gemauerten Schornstein" style="background:#497b9e" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="termin-ablauf-t" data-zeigen>So läuft Ihr Termin</h2>
+    <ol class="weg"><li data-zeigen><h3>Zettel</h3><p>Zwei Wochen vorher hängt der Termin an der Tür. Passt er nicht, reicht ein Anruf.</p></li><li data-zeigen style="--i:1"><h3>Ofen aus</h3><p>Bitte am Abend vorher nicht mehr heizen. Mehr müssen Sie nicht vorbereiten.</p></li><li data-zeigen style="--i:2"><h3>Sauber raus</h3><p>Den Ruß nehmen wir mit. Der Bescheid kommt per Post oder E-Mail.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wann passt es Ihnen?</h2><p class="lead" data-zeigen style="--i:1">Wir rufen zurück und nennen einen Tag. Bei Qualm in der Wohnung bitte sofort den Notruf wählen, nicht dieses Formular.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–16 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>7–13 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Hohenhausen,+Kalletal" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="termin@russwerk.example" data-betreff="Termin anfragen" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Kehren" checked><span>Kehren</span></label><label class="chip"><input type="radio" name="Anliegen" value="Messen"><span>Messen</span></label><label class="chip"><input type="radio" name="Anliegen" value="Neuer Ofen"><span>Neuer Ofen</span></label><label class="chip"><input type="radio" name="Anliegen" value="Etwas anderes"><span>Etwas anderes</span></label></div></fieldset>
+      <fieldset class="feld feld--breit"><legend>Womit heizen Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Heizung" value="Holz" checked><span>Holz</span></label><label class="chip"><input type="radio" name="Heizung" value="Gas"><span>Gas</span></label><label class="chip"><input type="radio" name="Heizung" value="Öl"><span>Öl</span></label><label class="chip"><input type="radio" name="Heizung" value="Pellets"><span>Pellets</span></label></div></fieldset>
+      <div class="feld"><label for="f-ort">Ort und Straße <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Zieht der Ofen schlecht? Riecht es?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Rußwerk Schornsteinfeger, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Rußwerk</span></a>
+    <p class="fuss__zeile">Rußwerk Schornsteinfeger, Hohenhausen, Kalletal</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

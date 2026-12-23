@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tanzschule in Gütersloh: Grundkurs, Hochzeitstanz, Salsa – Dreiviertel</title>
+  <meta name="description" content="Tanzschule in Gütersloh. Walzer, Discofox und Salsa Schritt für Schritt im Takt ansehen, Kurs finden, Hochzeitstanz planen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/limelight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pathway-extreme-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Tanzschule" (Bergmann AI). Fantasie-Marke "Tanzschule Dreiviertel".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M11 3c4 0 6 4 5.500 9-.3 3-1.500 5-1.500 7H7c0-2-1.500-4-1.500-8C5.500 6 7.500 3 11 3zM7.500 21.500h7c0 4-1 6.500-3.500 6.500s-3.500-2.500-3.500-6.500z" fill="currentColor"/><path d="M24 6c2.500 0 4 3 3.600 6.500-.3 2-1 3.500-1 5h-6c0-1.500-1-3-1-5.500C19.600 8.500 21 6 24 6zM21 19.500h5.200c0 3-.8 4.800-2.600 4.800S21 22.500 21 19.500z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Tanzschule Dreiviertel, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Dreiviertel</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#schritte">Schritte</a></li><li><a href="#kurse">Kurse</a></li><li><a href="#hochzeit">Hochzeitstanz</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anmelden">Probestunde buchen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Dreiviertel</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#schritte">Schritte</a></li><li><a href="#kurse">Kurse</a></li><li><a href="#hochzeit">Hochzeitstanz</a></li><li><a href="#anmelden">Probestunde buchen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-kugel>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/paar-hoch-560.avif 560w, assets/img/paar-hoch-840.avif 840w, assets/img/paar-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/paar-hoch-840.webp"><source type="image/avif" srcset="assets/img/paar-1280.avif 1280w, assets/img/paar-1920.avif 1920w, assets/img/paar-2560.avif 2560w" sizes="100vw"><img src="assets/img/paar-1920.webp" width="2560" height="1440" alt="Ein Paar tanzt eng Tango, der Arm der Frau ist ausgestreckt" style="background:#393939" fetchpriority="high" decoding="async"></picture>
+  <canvas class="kugel" aria-hidden="true"></canvas>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Tanzschule in Gütersloh</h1>
+    <div class="held__unten"><p class="held__lead">Die erste Stunde ist zum Ausprobieren und kostet nichts. Straßenschuhe reichen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anmelden">Probestunde buchen</a><a class="knopf knopf--neben" href="#schritte">Schritte ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="boden" id="schritte" aria-labelledby="schritte-t" data-schritte>
+  <svg width="0" height="0" aria-hidden="true" class="nur-vorlesen"><symbol id="schuh" viewBox="0 0 40 100"><path d="M20 1c11 0 17 12 16.500 27C36 41 31 48 30.500 60h-21C9 48 3.500 42 3.500 28 3.500 12 9.500 1 20 1z"/><path d="M9.800 66h20.600c.6 19-2 33-10.400 33S9.200 85 9.800 66z"/></symbol></svg>
+  <div class="parkett" aria-hidden="true"><picture class="parkett__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/parkett-hoch-560.avif 560w, assets/img/parkett-hoch-840.avif 840w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/parkett-hoch-840.webp"><source type="image/avif" srcset="assets/img/parkett-1280.avif 1280w, assets/img/parkett-1920.avif 1920w, assets/img/parkett-2560.avif 2560w" sizes="100vw"><img src="assets/img/parkett-1920.webp" width="2560" height="1440" alt="" style="background:#8a5b37" loading="lazy" decoding="async"></picture><div class="spur" data-spur></div></div>
+  <div class="wrap boden__in">
+    <div class="boden__kopf"><h2 class="titel" id="schritte-t" data-zeigen>Stellen Sie sich dazu</h2>
+      <div class="taenze" role="group" aria-label="Tanz" data-zeigen style="--i:1"><button type="button" aria-pressed="true" data-tanz="walzer">Langsamer Walzer</button><button type="button" aria-pressed="false" data-tanz="fox">Discofox</button><button type="button" aria-pressed="false" data-tanz="salsa">Salsa</button></div></div>
+    <p class="zaehler" data-zaehler aria-hidden="true">1</p>
+    <div class="boden__fuss"><p data-text aria-live="polite"></p><div class="boden__knoepfe"><button type="button" class="knopf knopf--haupt" data-start>Anhalten</button><button type="button" class="knopf knopf--neben" aria-pressed="false" data-ton>Takt hören</button><button type="button" class="knopf knopf--neben" data-rolle>Führen</button></div></div>
+  </div>
+</section>
+
+<section class="teil" id="kurse" aria-labelledby="kurse-t">
+  <div class="wrap"><h2 class="titel" id="kurse-t" data-zeigen>Die Woche</h2>
+    <div class="woche"><article data-zeigen style="--i:0"><p class="woche__tag">Mo</p><div><h3>Grundkurs Paare</h3><p>Walzer, Discofox, Cha-Cha, Rumba. Ohne Vorkenntnisse.</p></div><p class="woche__zeit"><b>19.30 Uhr</b>6 × 60 Minuten</p><p class="woche__preis">99 € je Person</p><a class="knopf knopf--haupt" href="#anmelden" data-setze="Kurs=Grundkurs Paare">Anmelden</a></article><article data-zeigen style="--i:1"><p class="woche__tag">Di</p><div><h3>Kinder ab 4</h3><p>Hüpfen, drehen, zuhören. Eltern warten im Café.</p></div><p class="woche__zeit"><b>18 Uhr</b>fortlaufend</p><p class="woche__preis">29 € im Monat</p><a class="knopf knopf--haupt" href="#anmelden" data-setze="Kurs=Kinder ab 4">Anmelden</a></article><article data-zeigen style="--i:2"><p class="woche__tag">Mi</p><div><h3>Salsa für Einzelne</h3><p>Ohne Partner kommen. Wir wechseln alle paar Minuten.</p></div><p class="woche__zeit"><b>20 Uhr</b>5 × 75 Minuten</p><p class="woche__preis">85 € je Person</p><a class="knopf knopf--haupt" href="#anmelden" data-setze="Kurs=Salsa für Einzelne">Anmelden</a></article><article data-zeigen style="--i:0"><p class="woche__tag">Do</p><div><h3>Jugendkurs ab 13</h3><p>Discofox und Walzer bis zum Abschlussball.</p></div><p class="woche__zeit"><b>17 Uhr</b>10 × 75 Minuten</p><p class="woche__preis">149 € je Person</p><a class="knopf knopf--haupt" href="#anmelden" data-setze="Kurs=Jugendkurs ab 13">Anmelden</a></article><article data-zeigen style="--i:1"><p class="woche__tag">Fr</p><div><h3>Tanzabend</h3><p>Üben mit Musik. Für alle, die bei uns Kurs haben.</p></div><p class="woche__zeit"><b>20 Uhr</b>bis 23 Uhr</p><p class="woche__preis">6 € an der Tür</p><a class="knopf knopf--haupt" href="#anmelden" data-setze="Kurs=Tanzabend">Anmelden</a></article><article data-zeigen style="--i:2"><p class="woche__tag">Sa</p><div><h3>Discofox an einem Tag</h3><p>Für Schützenfest, Hochzeit, Kreuzfahrt.</p></div><p class="woche__zeit"><b>14 Uhr</b>3 Stunden</p><p class="woche__preis">45 € je Person</p><a class="knopf knopf--haupt" href="#anmelden" data-setze="Kurs=Discofox an einem Tag">Anmelden</a></article></div>
+  </div>
+</section>
+
+<section class="hoch" id="hochzeit" aria-labelledby="hoch-t" data-hochzeit>
+  <div class="wrap hoch__in"><div><h2 class="titel" id="hoch-t" data-zeigen>Wann wird geheiratet?</h2><p class="lead" data-zeigen style="--i:1">Bringen Sie Ihr Lied mit, auch wenn es kein Walzer ist. Wir finden die Schritte dazu.</p></div>
+    <div class="hoch__plan" data-zeigen style="--i:1"><label for="hochzeitstag">Hochzeitstag</label><input id="hochzeitstag" type="date"><p class="hoch__zahl" aria-live="polite"><b data-wochen></b><span data-einheit></span></p><p data-rat></p><a class="knopf knopf--haupt" href="#anmelden" data-weiter data-setze="Kurs=Hochzeitstanz">Hochzeitstanz anfragen</a></div>
+  </div>
+</section>
+
+<section class="teil" id="anmelden" aria-labelledby="anmelden-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anmelden-t" data-zeigen>Einmal mittanzen, dann entscheiden</h2><p class="lead" data-zeigen style="--i:1">Sagen Sie uns, was Sie tanzen möchten. Wir schlagen einen Abend vor.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>16–22 Uhr</dd></div><div data-tage="5"><dt>Fr mit Tanzabend</dt><dd>16–23 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>11–18 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>17–21 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Kökerstraße,+Gütersloh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hallo@dreiviertel.example" data-betreff="Probestunde Tanzschule" data-danke="Ihre Anmeldung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir antworten mit einem Termin. Bis bald auf dem Parkett." novalidate>
+      <div class="feld"><label for="f-kurs">Kurs</label><select id="f-kurs" name="Kurs"><option>Grundkurs Paare</option><option>Kinder ab 4</option><option>Salsa für Einzelne</option><option>Jugendkurs ab 13</option><option>Tanzabend</option><option>Discofox an einem Tag</option><option>Hochzeitstanz</option><option>Weiß ich noch nicht</option></select></div>
+      <fieldset class="feld feld--breit"><legend>Wer kommt?</legend><div class="chips"><label class="chip"><input type="radio" name="Personen" value="Paar" checked><span>Paar</span></label><label class="chip"><input type="radio" name="Personen" value="Eine Person"><span>Eine Person</span></label><label class="chip"><input type="radio" name="Personen" value="Kind"><span>Kind</span></label><label class="chip"><input type="radio" name="Personen" value="Gruppe"><span>Gruppe</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Ihre Nachricht</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Probestunde buchen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Tanzschule Dreiviertel, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Dreiviertel</span></a>
+    <p class="fuss__zeile">Tanzschule Dreiviertel, Kökerstraße, Gütersloh</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Kurse, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anmelden">Probestunde buchen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

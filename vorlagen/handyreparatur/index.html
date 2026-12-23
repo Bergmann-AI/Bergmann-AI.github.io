@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Handyreparatur in Herford: Display, Akku, Kamera – Heilglas</title>
+  <meta name="description" content="Handyreparatur in Herford. Modell und Schaden wählen, Preis und Dauer sehen und erfahren, ob sich die Reparatur lohnt.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101214">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/kanit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/kanit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Handyreparatur" (Bergmann AI). Fantasie-Marke "Handywerkstatt Heilglas".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><rect x="8" y="2.500" width="16" height="27" rx="3.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8.500 12l6 2 3-6M14.500 14l1 7 8-3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Handywerkstatt Heilglas, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Heilglas</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#preis">Preis</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#termin">Vorbeibringen</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#preis">Preis ansehen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Heilglas</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#preis">Preis</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#termin">Vorbeibringen</a></li><li><a href="#preis">Preis ansehen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-glas>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/werkbank-hoch-560.avif 560w, assets/img/werkbank-hoch-840.avif 840w, assets/img/werkbank-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/werkbank-hoch-840.webp"><source type="image/avif" srcset="assets/img/werkbank-1280.avif 1280w, assets/img/werkbank-1920.avif 1920w, assets/img/werkbank-2560.avif 2560w" sizes="100vw"><img src="assets/img/werkbank-1920.webp" width="2560" height="1439" alt="Hände in schwarzen Handschuhen lösen das Display von einem geöffneten Smartphone" style="background:#484543" fetchpriority="high" decoding="async"></picture>
+  <canvas class="scherben" aria-hidden="true"></canvas><i class="kante" aria-hidden="true"></i>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Handyreparatur in Herford</h1>
+    <div class="held__unten"><p class="held__lead">Display meist in einer Stunde, Akku in dreißig Minuten. Ohne Termin, Sie können warten.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#preis">Preis ansehen</a><button type="button" class="knopf knopf--neben" data-tauschen>Glas tauschen</button></div></div>
+  </div>
+</section>
+
+<section class="wert" id="preis" aria-labelledby="preis-t" data-wert-box data-teil="0" data-modelle='{"iPhone 12":[190,139,69,79,99,89],"iPhone 13":[280,169,79,89,119,99],"iPhone 14":[370,219,89,99,139,119],"iPhone 15":[470,299,117,109,159,139],"iPhone 16":[620,409,126,119,189,149],"Galaxy A54":[160,129,69,69,79,59],"Galaxy S22":[210,199,79,79,109,69],"Galaxy S23":[320,219,89,79,119,79],"Galaxy S24":[430,231,92,89,129,89],"Pixel 8":[300,209,89,89,119,89]}'>
+  <div class="wrap wert__in">
+    <div class="wert__wahl"><h2 class="titel" id="preis-t" data-zeigen>Lohnt sich das noch?</h2>
+      <div><p>Modell</p><div class="wahl" role="group" aria-label="Modell" data-wahl="modell"><button type="button" aria-pressed="false" data-wert="iPhone 12">iPhone 12</button><button type="button" aria-pressed="true" data-wert="iPhone 13">iPhone 13</button><button type="button" aria-pressed="false" data-wert="iPhone 14">iPhone 14</button><button type="button" aria-pressed="false" data-wert="iPhone 15">iPhone 15</button><button type="button" aria-pressed="false" data-wert="iPhone 16">iPhone 16</button><button type="button" aria-pressed="false" data-wert="Galaxy A54">Galaxy A54</button><button type="button" aria-pressed="false" data-wert="Galaxy S22">Galaxy S22</button><button type="button" aria-pressed="false" data-wert="Galaxy S23">Galaxy S23</button><button type="button" aria-pressed="false" data-wert="Galaxy S24">Galaxy S24</button><button type="button" aria-pressed="false" data-wert="Pixel 8">Pixel 8</button></div></div>
+      <div><p>Was ist kaputt?</p><div class="wahl" role="group" aria-label="Schaden" data-wahl="teil"><button type="button" aria-pressed="true" data-wert="0">Display</button><button type="button" aria-pressed="false" data-wert="1">Akku</button><button type="button" aria-pressed="false" data-wert="2">Ladebuchse</button><button type="button" aria-pressed="false" data-wert="3">Kamera</button><button type="button" aria-pressed="false" data-wert="4">Rückglas</button></div></div></div>
+    <div class="telefon" aria-hidden="true"><div class="telefon__glas"><picture class="telefon__bild"><source type="image/avif" srcset="assets/img/see-400.avif 400w, assets/img/see-640.avif 640w, assets/img/see-960.avif 960w" sizes="300px"><img src="assets/img/see-640.webp" width="960" height="2027" alt="" style="background:#5f7992" loading="lazy" decoding="async"></picture><span class="telefon__uhr">9:41</span><span class="telefon__akku"><i></i></span><svg class="telefon__riss" viewBox="0 0 90 190" preserveAspectRatio="none"><path d="M62 48L90 20M62 48L80 0M62 48L40 0M62 48L0 14M62 48L0 62M62 48L10 190M62 48L52 190M62 48L90 160M62 48L90 84M54 38l18-6 6 14-8 14-16 2-10-10zM40 24l36-10 14 26M34 62l22 18 28-10M20 34l14 28-12 30 34 26 30-20" fill="none" stroke="#fff" stroke-width=".8"/></svg></div><div class="telefon__rueck"><i></i><i></i><svg viewBox="0 0 90 190" preserveAspectRatio="none"><path d="M30 130L0 100M30 130L0 150M30 130L20 190M30 130L60 190M30 130L90 150M30 130L70 70M30 130L24 60M20 118l14-6 12 12-4 16-16 4-10-12z" fill="none" stroke="#fff" stroke-width=".8"/></svg></div><b class="stecker"></b></div>
+    <div class="wert__ergebnis" aria-live="polite"><p class="wert__preis"><b data-p></b><span data-d></span></p>
+      <div class="balken"><p><span>Reparatur</span><i data-b1></i></p><p><span>Gleiches Handy gebraucht</span><i data-b2></i><em data-w></em></p></div>
+      <p class="wert__urteil"><b data-u></b><span data-ut></span></p>
+      <a class="knopf knopf--haupt" href="#termin" data-weiter>So vorbeibringen</a></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/zange-hoch-560.avif 560w, assets/img/zange-hoch-840.avif 840w, assets/img/zange-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/zange-hoch-840.webp"><source type="image/avif" srcset="assets/img/zange-1280.avif 1280w, assets/img/zange-1920.avif 1920w, assets/img/zange-2560.avif 2560w" sizes="100vw"><img src="assets/img/zange-1920.webp" width="2560" height="1440" alt="Hände in blauen Handschuhen arbeiten mit der Pinzette an einem geöffneten Smartphone" style="background:#a4b0b8" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Ihre Fotos <br>bleiben Ihre</h2>
+    <ol class="weg"><li data-zeigen><h3>Zeigen</h3><p>Wir prüfen am Tresen, was wirklich kaputt ist. Das kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Kein Code nötig</h3><p>Für Display, Akku und Buchse brauchen wir Ihren PIN nicht. Stellen Sie den Reparaturmodus an.</p></li><li data-zeigen style="--i:2"><h3>Warten</h3><p>Kaffee steht da. Das alte Teil bekommen Sie auf Wunsch mit.</p></li><li data-zeigen style="--i:3"><h3>Testen</h3><p>Touch, Ton, Kamera, Laden: Sie prüfen mit, bevor Sie zahlen. Zwölf Monate Garantie auf das neue Teil.</p></li></ol></div>
+</section>
+
+<section class="teil" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Vorbeibringen</h2><p class="lead" data-zeigen style="--i:1">Ohne Termin geht immer. Mit Anfrage liegt das Ersatzteil schon bereit, das spart Ihnen einen zweiten Weg.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/teile-800.avif 800w, assets/img/teile-1200.avif 1200w, assets/img/teile-1800.avif 1800w, assets/img/teile-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/teile-1200.webp" width="2400" height="1500" alt="Zerlegtes Smartphone mit Akku, Platine und Werkzeug auf Holz" style="background:#776f66" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–15 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bäckerstraße,+Herford" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="tresen@heilglas.example" data-betreff="Anfrage Handyreparatur" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schreiben zurück, ob das Teil da ist. Bis gleich in Herford." novalidate>
+      <div class="feld"><label for="f-modell">Modell <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-modell" name="Modell" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-modell"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-modell" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-schaden">Was ist kaputt?</label><select id="f-schaden" name="Schaden"><option>Display</option><option>Akku</option><option>Ladebuchse</option><option>Kamera</option><option>Rückglas</option><option>Wasser</option><option>Weiß ich nicht</option></select></div>
+      <div class="feld"><label for="f-datum">Wann kommen Sie?</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Andere Nummer, falls Ihr Handy aus ist</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was ist passiert?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Reparatur anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Handywerkstatt Heilglas, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Heilglas</span></a>
+    <p class="fuss__zeile">Handywerkstatt Heilglas, Bäckerstraße, Herford</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Gebrauchtwerte, Dauer, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#preis">Preis ansehen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

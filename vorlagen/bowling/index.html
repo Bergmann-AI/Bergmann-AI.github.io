@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bowling in Lippstadt: Bahnen, Preise, Kindergeburtstag – Zehn Mann</title>
+  <meta name="description" content="Bowling in Lippstadt auf zwölf Bahnen. Auf der Seite eine Probekugel werfen, Preis für die Runde ausrechnen und die Bahn anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0c0f">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/oleo-script-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hind-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hind-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Bowling" (Bergmann AI). Fantasie-Marke "Bowling Zehn Mann".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="currentColor"/><g fill="#0a0c0f"><circle cx="15" cy="9" r="2.200"/><circle cx="21" cy="10.500" r="2.200"/><circle cx="17" cy="15" r="2.500"/></g></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Bowling Zehn Mann, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zehn Mann</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#wurf">Probewurf</a></li><li><a href="#preise">Preise</a></li><li><a href="#geburtstag">Geburtstag</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfragen">Bahn anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zehn Mann</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#wurf">Probewurf</a></li><li><a href="#preise">Preise</a></li><li><a href="#geburtstag">Geburtstag</a></li><li><a href="#anfragen">Bahn anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/pins-hoch-560.avif 560w, assets/img/pins-hoch-840.avif 840w, assets/img/pins-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/pins-hoch-840.webp"><source type="image/avif" srcset="assets/img/pins-1280.avif 1280w, assets/img/pins-1920.avif 1920w, assets/img/pins-2560.avif 2560w" sizes="100vw"><img src="assets/img/pins-1920.webp" width="2560" height="1440" alt="Eine orange Kugel kurz vor den weißen Pins, die Bahn spiegelt" style="background:#474340" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Bowling in Lippstadt</h1>
+    <div class="held__unten"><p class="held__lead">Zwölf Bahnen, ab 24 € die Stunde für die ganze Bahn. Schuhe von Größe 26 bis 50.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfragen">Bahn anfragen</a><a class="knopf knopf--neben" href="#wurf">Probekugel werfen</a></div></div>
+  </div>
+</section>
+
+<section class="wurf" id="wurf" aria-labelledby="wurf-t" data-wurf>
+  <canvas class="wurf__bild" role="img" aria-label="Bowlingbahn mit zehn Pins. Der Pfeil schwenkt, ein Klick wirft die Kugel."></canvas>
+  <div class="wrap wurf__in">
+    <h2 class="titel" id="wurf-t">Ihr Probewurf</h2>
+    <div class="wurf__tafel" aria-live="polite"><b data-stand>0</b><span data-spruch>Klicken, wenn der Pfeil gut steht.</span></div>
+    <button type="button" class="knopf knopf--haupt" data-los>Werfen</button>
+  </div>
+</section>
+
+<section class="preise" id="preise" aria-labelledby="preise-t" data-preise>
+  <div class="wrap preise__in">
+    <h2 class="titel" id="preise-t" data-zeigen>Was kostet die Runde?</h2>
+    <div class="preise__wahl">
+      <div><p>Tag</p><div class="wahl" role="group" aria-label="Tag" data-wahl="tag"><button type="button" aria-pressed="true" data-wert="24">Di bis Do</button><button type="button" aria-pressed="false" data-wert="28">Fr bis 18 Uhr</button><button type="button" aria-pressed="false" data-wert="36">Fr ab 18 Uhr</button><button type="button" aria-pressed="false" data-wert="38">Sa</button><button type="button" aria-pressed="false" data-wert="30">So</button></div></div>
+      <div class="preise__regler"><label for="leute">Personen <output data-leute>4</output></label><input class="regler" id="leute" type="range" min="1" max="24" value="4"></div>
+      <div><p>Stunden</p><div class="wahl" role="group" aria-label="Stunden" data-wahl="std"><button type="button" aria-pressed="false" data-wert="1">1</button><button type="button" aria-pressed="true" data-wert="2">2</button><button type="button" aria-pressed="false" data-wert="3">3</button></div></div>
+      <div><p>Leihschuhe</p><div class="wahl" role="group" aria-label="Leihschuhe" data-wahl="schuhe"><button type="button" aria-pressed="true" data-wert="1">Für alle</button><button type="button" aria-pressed="false" data-wert="0">Bringen wir mit</button></div></div>
+    </div>
+    <div class="preise__ergebnis" aria-live="polite"><p class="gesamt"><b data-gesamt></b><span data-aus></span></p><p class="kopf-preis"><b data-kopf></b><span>pro Person</span></p><a class="knopf knopf--haupt" href="#anfragen" data-weiter>Mit diesen Angaben anfragen</a></div>
+  </div>
+</section>
+
+<section class="voll" id="geburtstag" aria-labelledby="geburtstag-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kugeln-hoch-560.avif 560w, assets/img/kugeln-hoch-840.avif 840w, assets/img/kugeln-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kugeln-hoch-840.webp"><source type="image/avif" srcset="assets/img/kugeln-1280.avif 1280w, assets/img/kugeln-1920.avif 1920w, assets/img/kugeln-2560.avif 2560w" sizes="100vw"><img src="assets/img/kugeln-1920.webp" width="2560" height="1440" alt="Bunte Bowlingkugeln in der Kugelablage neben der Bahn" style="background:#93664a" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="geburtstag-t" data-zeigen>Geburtstag? <br>Banden hoch</h2>
+    <div class="fest"><p class="lead" data-zeigen>Zwei Stunden Bahn mit Banden, Schuhe, ein Getränk und Pommes für jedes Kind. Das Geburtstagskind wirft als Erstes.</p>
+    <p class="fest__preis" data-zeigen style="--i:1"><b>16 €</b> je Kind, ab sechs Kindern</p>
+    <a class="knopf knopf--haupt" href="#anfragen" data-setze="Anlass=Kindergeburtstag|Dauer=2 Stunden" data-zeigen style="--i:2">Geburtstag anfragen</a></div></div>
+</section>
+
+<section class="teil" id="anfragen" aria-labelledby="anfragen-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfragen-t" data-zeigen>Bahn frei machen</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie Tag, Uhrzeit und wie viele Sie sind. Auf eine Bahn passen bis zu acht Leute.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/bahn-800.avif 800w, assets/img/bahn-1200.avif 1200w, assets/img/bahn-1800.avif 1800w, assets/img/bahn-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/bahn-1200.webp" width="2400" height="1500" alt="Die Kugel trifft die Pins, der erste fällt um" style="background:#3d3124" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>15–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>15–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>13–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>13–22 Uhr</dd></div><div data-tage="1"><dt>Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Rixbecker+Straße,+Lippstadt" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="bahn@zehnmann.example" data-betreff="Anfrage Bowlingbahn" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen Bahn und Uhrzeit. Üben ist bis dahin erlaubt." novalidate>
+      <div class="feld"><label for="f-datum">Tag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>13 Uhr</option><option>14 Uhr</option><option>15 Uhr</option><option>16 Uhr</option><option>17 Uhr</option><option>18 Uhr</option><option>19 Uhr</option><option>20 Uhr</option><option>21 Uhr</option></select></div>
+      <div class="feld"><label for="f-personen">Personen</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
+      <div class="feld"><label for="f-dauer">Dauer</label><select id="f-dauer" name="Dauer"><option>1 Stunde</option><option>2 Stunden</option><option>3 Stunden</option></select></div>
+      <fieldset class="feld feld--breit"><legend>Anlass</legend><div class="chips"><label class="chip"><input type="radio" name="Anlass" value="Einfach so" checked><span>Einfach so</span></label><label class="chip"><input type="radio" name="Anlass" value="Kindergeburtstag"><span>Kindergeburtstag</span></label><label class="chip"><input type="radio" name="Anlass" value="Firma oder Verein"><span>Firma oder Verein</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Schuhgrößen oder Wünsche</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Bahn anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Bowling Zehn Mann, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Zehn Mann</span></a>
+    <p class="fuss__zeile">Bowling Zehn Mann, Rixbecker Straße, Lippstadt</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Bahnen, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfragen">Bahn anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
