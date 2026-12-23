@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hofladen in Borgholzhausen: Gemüse, Saisonkalender, Gemüsekiste – Krautwerk</title>
+  <meta name="description" content="Hofladen in Borgholzhausen. Direkt ins Regal greifen, sehen, was gerade wächst, und die Gemüsekiste für die Woche bestellen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/corben-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sen-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Hofladen" (Bergmann AI). Fantasie-Marke "Hofladen Krautwerk".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 30C10 24 7.500 18 8.500 13.500 12 11 20 11 23.500 13.500 24.500 18 22 24 16 30z" fill="currentColor"/><path d="M16 12V3M16 10C14 6 11 5 8 5M16 10c2-4 5-5 8-5" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Hofladen Krautwerk, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Krautwerk</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#saison">Saison</a></li><li><a href="#kiste">Gemüsekiste</a></li><li><a href="#bestellen">Öffnungszeiten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#bestellen">Kiste bestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Krautwerk</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#saison">Saison</a></li><li><a href="#kiste">Gemüsekiste</a></li><li><a href="#bestellen">Öffnungszeiten</a></li><li><a href="#bestellen">Kiste bestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-regal>
+  <div class="regal" tabindex="-1"><div class="regal__box"><picture class="regal__bild"><source type="image/avif" srcset="assets/img/regal-1280.avif 1280w, assets/img/regal-1920.avif 1920w, assets/img/regal-2560.avif 2560w" sizes="max(100vw, 161vh)"><img src="assets/img/regal-1920.webp" width="2560" height="1596" alt="Holzkisten im Regal, gefüllt mit Mangold, Möhren, Roter Bete, Kohl und Kräutern" style="background:#877864" fetchpriority="high" decoding="async"></picture><button type="button" class="fach" style="left:0.00%;top:26.60%;width:13.16%;height:21.54%" data-name="Petersilie" data-preis="1.20" aria-label="Petersilie, 1,20 Euro je Bund, in die Kiste legen"><span class="schild"><b>Petersilie</b><span>1,20 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:13.16%;top:26.60%;width:18.68%;height:21.54%" data-name="Mangold" data-preis="2.40" aria-label="Mangold, 2,40 Euro je Bund, in die Kiste legen"><span class="schild"><b>Mangold</b><span>2,40 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:31.84%;top:26.60%;width:18.42%;height:21.54%" data-name="Minze" data-preis="1.50" aria-label="Minze, 1,50 Euro je Bund, in die Kiste legen"><span class="schild"><b>Minze</b><span>1,50 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:50.26%;top:26.60%;width:18.58%;height:21.54%" data-name="Frühlingszwiebeln" data-preis="1.30" aria-label="Frühlingszwiebeln, 1,30 Euro je Bund, in die Kiste legen"><span class="schild"><b>Frühlingszwiebeln</b><span>1,30 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:68.84%;top:26.60%;width:18.26%;height:21.54%" data-name="Goldene Bete" data-preis="2.60" aria-label="Goldene Bete, 2,60 Euro je Bund, in die Kiste legen"><span class="schild"><b>Goldene Bete</b><span>2,60 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:87.11%;top:26.60%;width:12.89%;height:21.54%" data-name="Rote Bete mit Laub" data-preis="2.40" aria-label="Rote Bete mit Laub, 2,40 Euro je Bund, in die Kiste legen"><span class="schild"><b>Rote Bete mit Laub</b><span>2,40 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:0.00%;top:48.14%;width:13.16%;height:21.54%" data-name="Basilikum" data-preis="1.80" aria-label="Basilikum, 1,80 Euro je Bund, in die Kiste legen"><span class="schild"><b>Basilikum</b><span>1,80 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:13.16%;top:48.14%;width:18.68%;height:21.54%" data-name="Bunter Mangold" data-preis="2.60" aria-label="Bunter Mangold, 2,60 Euro je Bund, in die Kiste legen"><span class="schild"><b>Bunter Mangold</b><span>2,60 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:31.84%;top:48.14%;width:18.42%;height:21.54%" data-name="Dill und Koriander" data-preis="1.40" aria-label="Dill und Koriander, 1,40 Euro je Bund, in die Kiste legen"><span class="schild"><b>Dill und Koriander</b><span>1,40 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:50.26%;top:48.14%;width:18.58%;height:21.54%" data-name="Möhren" data-preis="2.20" aria-label="Möhren, 2,20 Euro je Kilo, in die Kiste legen"><span class="schild"><b>Möhren</b><span>2,20 € / Kilo</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:68.84%;top:48.14%;width:18.26%;height:21.54%" data-name="Rote Bete" data-preis="1.90" aria-label="Rote Bete, 1,90 Euro je Kilo, in die Kiste legen"><span class="schild"><b>Rote Bete</b><span>1,90 € / Kilo</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:87.11%;top:48.14%;width:12.89%;height:21.54%" data-name="Rotkohl" data-preis="2.50" aria-label="Rotkohl, 2,50 Euro je Kopf, in die Kiste legen"><span class="schild"><b>Rotkohl</b><span>2,50 € / Kopf</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:0.00%;top:69.68%;width:13.16%;height:20.86%" data-name="Grünkohl" data-preis="2.90" aria-label="Grünkohl, 2,90 Euro je Bund, in die Kiste legen"><span class="schild"><b>Grünkohl</b><span>2,90 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:13.16%;top:69.68%;width:18.68%;height:20.86%" data-name="Roter Mangold" data-preis="2.60" aria-label="Roter Mangold, 2,60 Euro je Bund, in die Kiste legen"><span class="schild"><b>Roter Mangold</b><span>2,60 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:31.84%;top:69.68%;width:18.42%;height:20.86%" data-name="Rosmarin" data-preis="1.50" aria-label="Rosmarin, 1,50 Euro je Bund, in die Kiste legen"><span class="schild"><b>Rosmarin</b><span>1,50 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:50.26%;top:69.68%;width:18.58%;height:20.86%" data-name="Bunte Möhren" data-preis="2.80" aria-label="Bunte Möhren, 2,80 Euro je Bund, in die Kiste legen"><span class="schild"><b>Bunte Möhren</b><span>2,80 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:68.84%;top:69.68%;width:18.26%;height:20.86%" data-name="Radieschen" data-preis="1.20" aria-label="Radieschen, 1,20 Euro je Bund, in die Kiste legen"><span class="schild"><b>Radieschen</b><span>1,20 € / Bund</span></span><span class="stueck" aria-hidden="true"></span></button><button type="button" class="fach" style="left:87.11%;top:69.68%;width:12.89%;height:20.86%" data-name="Weißkohl" data-preis="2.20" aria-label="Weißkohl, 2,20 Euro je Kopf, in die Kiste legen"><span class="schild"><b>Weißkohl</b><span>2,20 € / Kopf</span></span><span class="stueck" aria-hidden="true"></span></button></div></div>
+  <div class="wrap held__text"><h1 class="held__titel">Hofladen in Borgholzhausen</h1></div>
+  <div class="korb" aria-live="polite"><p><b data-zahl>Greifen Sie ins Regal</b><span data-summe>Jede Kiste im Bild lässt sich antippen.</span></p><a class="knopf knopf--haupt" href="#bestellen" data-weiter>Kiste bestellen</a></div>
+</section>
+
+<section class="saison" id="saison" aria-labelledby="saison-t" data-saison>
+  <div class="wrap saison__in"><h2 class="titel" id="saison-t">Das wächst im <span data-monat>Juni</span></h2>
+    <p class="woerter" data-woerter><span data-frisch="4.5.6" data-lager="">Spargel</span> <span data-frisch="6.7.8.9.10.11" data-lager="12.1.2.3.4">Möhren</span> <span data-frisch="5.6.7" data-lager="">Erdbeeren</span> <span data-frisch="11.12.1.2" data-lager="">Grünkohl</span> <span data-frisch="8.9.10.11" data-lager="12.1">Kürbis</span> <span data-frisch="4.5.6.7.8.9.10" data-lager="">Radieschen</span> <span data-frisch="10.11.12.1.2.3" data-lager="">Rosenkohl</span> <span data-frisch="7.8.9.10" data-lager="">Tomaten</span> <span data-frisch="10.11.12.1.2.3" data-lager="">Feldsalat</span> <span data-frisch="4.5.6" data-lager="">Rhabarber</span> <span data-frisch="6.7.8.9.10" data-lager="11.12.1.2.3.4">Kartoffeln</span> <span data-frisch="8.9.10" data-lager="11.12.1.2.3.4">Äpfel</span> <span data-frisch="6.7.8.9.10" data-lager="">Zucchini</span> <span data-frisch="7.8.9.10.11.12.1.2.3.4" data-lager="">Lauch</span> <span data-frisch="6.7.8" data-lager="">Kirschen</span> <span data-frisch="7.8.9.10.11" data-lager="12.1.2.3.4">Rotkohl</span> <span data-frisch="6.7.8.9" data-lager="">Gurken</span> <span data-frisch="10.11.12.1.2.3" data-lager="">Pastinaken</span> <span data-frisch="8.9.10" data-lager="">Mais</span> <span data-frisch="4.5.9.10.11" data-lager="">Spinat</span> <span data-frisch="7.8.9.10.11" data-lager="12.1.2.3.4">Rote Bete</span> <span data-frisch="6.7.8" data-lager="">Himbeeren</span> <span data-frisch="6.7.8.9.10" data-lager="">Brokkoli</span> <span data-frisch="7.8.9.10" data-lager="">Pflaumen</span> <span data-frisch="5.6.7.8.9.10" data-lager="">Mangold</span> <span data-frisch="8.9.10.11" data-lager="12.1.2.3">Sellerie</span> <span data-frisch="6.7.8.9" data-lager="">Bohnen</span> <span data-frisch="8.9.10" data-lager="11.12">Birnen</span></p>
+    <div class="saison__regler"><label class="nur-vorlesen" for="monat">Monat</label><input class="regler" id="monat" type="range" min="1" max="12" value="6"><p class="saison__fuss"><span>Januar</span><span class="saison__zeichen"><b>Grün</b> frisch vom Feld, <i>Orange</i> aus dem Lager</span><span>Dezember</span></p></div>
+  </div>
+</section>
+
+<section class="voll" id="kiste" aria-labelledby="kiste-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tisch-hoch-560.avif 560w, assets/img/tisch-hoch-840.avif 840w, assets/img/tisch-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tisch-hoch-840.webp"><source type="image/avif" srcset="assets/img/tisch-1280.avif 1280w, assets/img/tisch-1920.avif 1920w, assets/img/tisch-2560.avif 2560w" sizes="100vw"><img src="assets/img/tisch-1920.webp" width="2560" height="1439" alt="Möhren, Brokkoli, Bohnen, Tomaten und Zwiebeln auf einem Holztisch" style="background:#8a7c61" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="kiste-t" data-zeigen>Jede Woche eine Kiste</h2>
+    <p class="lead" data-zeigen>Wir packen, was reif ist. Donnerstags steht die Kiste vor Ihrer Tür, die leere nehmen wir mit.</p>
+    <ul class="kisten"><li data-zeigen style="--i:0"><a href="#bestellen" data-setze="Kiste=Kleine Kiste"><h3>Kleine Kiste</h3><b>16 €</b><span>fünf Sorten, für eine oder zwei Personen</span></a></li><li data-zeigen style="--i:1"><a href="#bestellen" data-setze="Kiste=Mittlere Kiste"><h3>Mittlere Kiste</h3><b>22 €</b><span>sieben Sorten, für zwei bis drei</span></a></li><li data-zeigen style="--i:2"><a href="#bestellen" data-setze="Kiste=Große Kiste"><h3>Große Kiste</h3><b>29 €</b><span>neun Sorten und Obst, für vier und mehr</span></a></li></ul></div>
+</section>
+
+<section class="teil" id="bestellen" aria-labelledby="bestellen-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="bestellen-t" data-zeigen>Heute bestellt, Donnerstag vor der Tür</h2><p class="lead" data-zeigen style="--i:1">Bestellungen bis Mittwoch 12 Uhr. Abbestellen geht jede Woche. Außerhalb der Zeiten hilft der Eierautomat an der Einfahrt.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/stand-800.avif 800w, assets/img/stand-1200.avif 1200w, assets/img/stand-1800.avif 1800w, assets/img/stand-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/stand-1200.webp" width="2400" height="1500" alt="Lauch und Möhren auf einem Holztisch, dahinter Kisten mit Äpfeln und Kartoffeln" style="background:#80572b" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>8–14 Uhr</dd></div><div data-tage="0 1"><dt>So, Mo</dt><dd>nur Eierautomat</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Barnhauser+Straße,+Borgholzhausen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hof@krautwerk.example" data-betreff="Bestellung Gemüsekiste" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen die Kiste und den Tag. Danke, dass Sie beim Hof kaufen." novalidate>
+      <div class="feld"><label for="f-kiste">Kiste</label><select id="f-kiste" name="Kiste"><option>Kleine Kiste</option><option>Mittlere Kiste</option><option>Große Kiste</option><option>Nur meine Auswahl</option></select></div>
+      <fieldset class="feld feld--breit"><legend>Wie oft?</legend><div class="chips"><label class="chip"><input type="radio" name="Rhythmus" value="Einmal" checked><span>Einmal</span></label><label class="chip"><input type="radio" name="Rhythmus" value="Jede Woche"><span>Jede Woche</span></label><label class="chip"><input type="radio" name="Rhythmus" value="Alle zwei Wochen"><span>Alle zwei Wochen</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-auswahl">Aus dem Regal dazu</label><textarea id="f-auswahl" name="Auswahl" rows="3"></textarea></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-strasse-und-ort">Straße und Ort</label><div class="feld__zeile"><input id="f-strasse-und-ort" name="Straße und Ort" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Kiste bestellen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Hofladen Krautwerk, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Krautwerk</span></a>
+    <p class="fuss__zeile">Hofladen Krautwerk, Barnhauser Straße, Borgholzhausen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Sortiment, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#bestellen">Kiste bestellen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
