@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ofenbauer in Borgholzhausen: Kaminofen, Einbau, Austausch – Glutnest</title>
+  <meta name="description" content="Ofenbau in Borgholzhausen. Baujahr prüfen: darf der alte Ofen noch brennen? Passende Leistung ausrechnen, Aufmaß anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/alfa-slab-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bitter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Ofenbau und Kamine" (Bergmann AI). Fantasie-Marke "Glutnest Ofenbau".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 2 2 3 3 3 5 2-3 3-6 2-11z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Glutnest Ofenbau, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Glutnest</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#baujahr">Alter Ofen</a></li><li><a href="#groesse">Ofengröße</a></li><li><a href="#oefen">Öfen</a></li><li><a href="#anheizen">Anheizen</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Glutnest</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#baujahr">Alter Ofen</a></li><li><a href="#groesse">Ofengröße</a></li><li><a href="#oefen">Öfen</a></li><li><a href="#anheizen">Anheizen</a></li><li><a href="#anfrage">Aufmaß anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-feuer>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kalt-hoch-560.avif 560w, assets/img/kalt-hoch-840.avif 840w, assets/img/kalt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kalt-hoch-840.webp"><source type="image/avif" srcset="assets/img/kalt-1280.avif 1280w, assets/img/kalt-1920.avif 1920w, assets/img/kalt-2560.avif 2560w" sizes="100vw"><img src="assets/img/kalt-1920.webp" width="2560" height="1439" alt="Gusseiserner Kaminofen zwischen Ziegelwänden, daneben gestapeltes Holz" style="background:#191d23" fetchpriority="high" decoding="async"></picture>
+  <picture class="flamme flamme--warm"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/warm-hoch-560.avif 560w, assets/img/warm-hoch-840.avif 840w, assets/img/warm-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/warm-hoch-840.webp"><source type="image/avif" srcset="assets/img/warm-1280.avif 1280w, assets/img/warm-1920.avif 1920w, assets/img/warm-2560.avif 2560w" sizes="100vw"><img src="assets/img/warm-1920.webp" width="2560" height="1439" alt="" style="background:#55473a" fetchpriority="high" decoding="async"></picture>
+  <picture class="flamme flamme--hell"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hell-hoch-560.avif 560w, assets/img/hell-hoch-840.avif 840w, assets/img/hell-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hell-hoch-840.webp"><source type="image/avif" srcset="assets/img/hell-1280.avif 1280w, assets/img/hell-1920.avif 1920w, assets/img/hell-2560.avif 2560w" sizes="100vw"><img src="assets/img/hell-1920.webp" width="2560" height="1439" alt="" style="background:#735e4a" fetchpriority="high" decoding="async"></picture>
+  <svg class="streichholz" viewBox="0 0 160 160" aria-hidden="true"><path d="M34 34l112 112" stroke="#d9b98a" stroke-width="7"/><circle cx="33" cy="33" r="8" fill="#7a2413"/><path d="M33 2c5 13 14 17 14 29a14 14 0 0 1-28 0c0-9 9-14 14-29z" fill="#ffb43c"/><path d="M33 16c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 5-9 7-16z" fill="#fff3c4"/></svg>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Ofenbauer in Borgholzhausen</h1>
+    <div class="held__reihe"><p class="held__lead">Kaminöfen ab 2.900 €, mit Rohr, Bodenplatte und Anschluss. Der Schornsteinfeger nimmt ab, erst dann brennt es.</p><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a><button class="knopf knopf--neben" type="button" data-zuenden>Ofen anzünden</button></div></div>
+  </div>
+</section>
+
+<section class="baujahr" id="baujahr" aria-labelledby="baujahr-t" data-schild>
+  <div class="wrap baujahr__in">
+    <div><h2 class="titel" id="baujahr-t" data-zeigen>Darf der alte Ofen noch brennen?</h2><p data-zeigen style="--i:1">Hinten oder seitlich sitzt ein Schild mit dem Jahr der Prüfung. Stellen Sie es hier ein.</p>
+    <div data-zeigen style="--i:2"><label for="jahr">Jahr auf dem Typenschild</label><input id="jahr" type="range" min="1940" max="2026" value="1998" style="--voll:67%"></div>
+    <div class="baujahr__urteil" aria-live="polite" data-zeigen style="--i:3"><h3 data-urteil>Nur mit Nachweis</h3><p data-grund></p><a class="textlink" href="#anfrage" data-j-link data-setze="Nachricht="><svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg>Ofen prüfen lassen</a></div></div>
+    <div class="schild" data-zeigen style="--i:1" aria-hidden="true"><i></i><i></i><i></i><i></i><dl><div><dt>Geprüft</dt><dd data-jahr>1998</dd></div><div><dt>Staub</dt><dd data-staub>?</dd></div><div><dt>CO</dt><dd data-co>?</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="groesse" aria-labelledby="groesse-t" data-groesse>
+  <div class="wrap groesse">
+    <div><h2 class="titel" id="groesse-t" data-zeigen>Lieber etwas zu klein als zu groß</h2><p class="lead" data-zeigen style="--i:1">Ein zu starker Ofen wird gedrosselt. Dann rußt die Scheibe und der Schornstein versottet. Rechnen Sie nur den Raum, in dem er steht.</p>
+    <div class="groesse__regler" data-zeigen style="--i:2"><label for="flaeche">Raumgröße</label><output for="flaeche" data-qm>45 m²</output><input id="flaeche" type="range" min="12" max="90" value="45" style="--voll:42%"></div>
+    <div class="wahl" role="group" aria-label="Dämmung" data-zeigen style="--i:3"><button type="button" aria-pressed="true" data-watt="110">Altbau</button><button type="button" aria-pressed="false" data-watt="75">Saniert</button><button type="button" aria-pressed="false" data-watt="45">Neubau</button></div></div>
+    <div class="groesse__zahl" data-zeigen style="--i:1"><p aria-live="polite"><b data-kw>5</b><span>Kilowatt</span></p><p data-holz></p><div class="scheite" data-scheite aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="teil" id="oefen" aria-labelledby="oefen-t">
+  <div class="wrap"><h2 class="titel" id="oefen-t" data-zeigen>Was in Ihr Haus passt</h2>
+    <div class="oefen"><article data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/ecke-800.avif 800w, assets/img/ecke-1200.avif 1200w, assets/img/ecke-1800.avif 1800w, assets/img/ecke-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/ecke-1200.webp" width="2400" height="1800" alt="Gusseiserner Kaminofen vor einer Ziegelwand, daneben Brennholz" style="background:#483b2e" loading="lazy" decoding="async"></picture></div><h3>Kaminofen<span>ab 2.900 €</span></h3><p>Steht frei im Raum, ist nach einer halben Stunde warm. Mit Bodenplatte, Rohr und Anschluss.</p></article><article data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/einsatz-800.avif 800w, assets/img/einsatz-1200.avif 1200w, assets/img/einsatz-1800.avif 1800w, assets/img/einsatz-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/einsatz-1200.webp" width="2400" height="1800" alt="Kamineinsatz mit Glasscheibe, dahinter brennen Holzscheite" style="background:#5d2105" loading="lazy" decoding="async"></picture></div><h3>Kamineinsatz<span>ab 4.800 €</span></h3><p>Kommt in den alten offenen Kamin. Holt aus demselben Holz ein Vielfaches an Wärme.</p></article><article data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/stube-800.avif 800w, assets/img/stube-1200.avif 1200w, assets/img/stube-1800.avif 1800w, assets/img/stube-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/stube-1200.webp" width="2400" height="1800" alt="Kleiner grüner Ofen in einem Wohnraum mit Holzwänden" style="background:#817668" loading="lazy" decoding="async"></picture></div><h3>Ofentausch<span>ab 2.400 €</span></h3><p>Alter raus, neuer rein, meist an einem Tag. Den alten nehmen wir mit.</p></article></div>
+  </div>
+</section>
+
+<section class="glut" id="anheizen" aria-labelledby="anheizen-t">
+  <picture class="glut__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/glut-hoch-560.avif 560w, assets/img/glut-hoch-840.avif 840w, assets/img/glut-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/glut-hoch-840.webp"><source type="image/avif" srcset="assets/img/glut-1280.avif 1280w, assets/img/glut-1920.avif 1920w, assets/img/glut-2560.avif 2560w" sizes="100vw"><img src="assets/img/glut-1920.webp" width="2560" height="1439" alt="Glühende Holzscheite mit kleinen Flammen aus der Nähe" style="background:#481d0d" loading="lazy" decoding="async"></picture>
+  <div class="glut__blende" aria-hidden="true"></div>
+  <div class="wrap glut__in"><h2 class="titel" id="anheizen-t" data-zeigen>Von oben anzünden</h2>
+  <ol><li data-zeigen>Zwei dicke Scheite nach unten, zwei dünne quer darüber.</li><li data-zeigen style="--i:1">Obendrauf ein kleiner Turm aus Spänen, in die Mitte ein Anzünder. Kein Papier.</li><li data-zeigen style="--i:2">Luft ganz auf. Der Rauch zieht durch die Flamme und verbrennt mit.</li><li data-zeigen style="--i:3">Erst nachlegen, wenn nur noch Glut liegt. Dann Luft kleiner stellen, nie ganz zu.</li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wir messen, Sie bekommen einen Festpreis</h2><p class="lead" data-zeigen style="--i:1">Beim Termin prüfen wir Schornstein, Abstände und Zuluft und sprechen mit Ihrem Schornsteinfeger. Das Aufmaß kostet 60 €, beim Kauf ziehen wir es ab.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–13 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bahnhofstraße,+Borgholzhausen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="werkstatt@glutnest-ofenbau.example" data-betreff="Anfrage Ofenbau" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden, gern mit einem Foto vom Platz und vom Schornstein. Wir melden uns mit einem Termin." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was haben Sie vor?</legend><div class="chips"><label class="chip"><input type="radio" name="Vorhaben" value="Neuer Ofen" checked><span>Neuer Ofen</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Ofentausch"><span>Ofentausch</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Kamineinsatz"><span>Kamineinsatz</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Reparatur"><span>Reparatur</span></label></div></fieldset>
+      <div class="feld"><label for="f-ort">Ort des Hauses <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-raum">Raumgröße und Dämmung</label><div class="feld__zeile"><input id="f-raum" name="Raum" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Aufmaß anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Glutnest Ofenbau, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Glutnest</span></a>
+    <p class="fuss__zeile">Glutnest Ofenbau, Bahnhofstraße, Borgholzhausen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
