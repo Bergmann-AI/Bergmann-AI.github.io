@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stuckateur in Petershagen: Kalkputz, Lehmputz, Stuck – Kellenschlag</title>
+  <meta name="description" content="Stuckateur in Petershagen für Kalkputz, Lehmputz und alte Stuckdecken. Auf der Seite verputzen Sie selbst eine Ziegelwand und sehen den Preis.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#4c2320">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/philosopher-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tajawal-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tajawal-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Stuckateur" (Bergmann AI). Fantasie-Marke "Stuckateurbetrieb Kellenschlag".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 5h24v9H4z" fill="currentColor"/><path d="M16 14v5M10 19h12" stroke="currentColor" stroke-width="2.600" fill="none"/><path d="M9 21h14v6H9z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Stuckateurbetrieb Kellenschlag, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kellenschlag</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#wand">Selbst verputzen</a></li><li><a href="#preise">Preise</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Wand ansehen lassen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kellenschlag</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#wand">Selbst verputzen</a></li><li><a href="#preise">Preise</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Wand ansehen lassen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kelle-hoch-560.avif 560w, assets/img/kelle-hoch-840.avif 840w, assets/img/kelle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kelle-hoch-840.webp"><source type="image/avif" srcset="assets/img/kelle-1280.avif 1280w, assets/img/kelle-1920.avif 1920w, assets/img/kelle-2560.avif 2560w" sizes="100vw"><img src="assets/img/kelle-1920.webp" width="2560" height="1439" alt="Hände mit zwei Spachteln voll weißem Putz vor einer hellen Wand" style="background:#c0afa3" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Stuckateur in Petershagen</h1>
+    <div class="held__unten"><p class="held__lead">Kalkputz, Lehmputz und alte Stuckdecken. Wir arbeiten auch, wenn Sie im Haus wohnen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Wand ansehen lassen</a><a class="knopf knopf--neben" href="#wand">Selbst verputzen</a></div></div>
+  </div>
+</section>
+
+<section class="wand" id="wand" aria-labelledby="wand-t" data-wand>
+  <canvas role="img" aria-label="Ziegelwand, die mit der Kelle verputzt wird"></canvas>
+  <div class="glaette" aria-hidden="true"><svg viewBox="0 0 120 300"><defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#8f979b"/><stop offset=".3" stop-color="#dfe5e7"/><stop offset=".55" stop-color="#aeb6ba"/><stop offset="1" stop-color="#6d757a"/></linearGradient><linearGradient id="ho" x1="0" x2="1"><stop offset="0" stop-color="#7c4a22"/><stop offset=".4" stop-color="#c98a4c"/><stop offset="1" stop-color="#6a3c1a"/></linearGradient></defs><rect x="8" y="4" width="104" height="292" rx="3" fill="url(#st)"/><path d="M52 60h16v180H52z" fill="#59605f"/><rect x="42" y="84" width="36" height="132" rx="17" fill="url(#ho)"/><circle cx="60" cy="72" r="5" fill="#3d4344"/><circle cx="60" cy="228" r="5" fill="#3d4344"/></svg></div>
+  <div class="wrap wand__in"><div class="wand__text">
+    <h2 class="titel" id="wand-t">Nehmen Sie die Kelle</h2>
+    <div class="wahl" role="group" aria-label="Putzart wählen" data-wahl="putz"><button type="button" aria-pressed="true" data-wert="glatt">Kalk, glatt</button><button type="button" aria-pressed="false" data-wert="reibe">Reibeputz</button><button type="button" aria-pressed="false" data-wert="besen">Besenzug</button><button type="button" aria-pressed="false" data-wert="lehm">Lehm</button></div>
+    <div class="farben" role="group" aria-label="Farbton wählen"><button type="button" data-ton="0" aria-pressed="true" style="--c:#e9e8e4"><span class="nur-vorlesen">Kalkweiß</span></button><button type="button" data-ton="1" aria-pressed="false" style="--c:#a9b39f"><span class="nur-vorlesen">Salbei</span></button><button type="button" data-ton="2" aria-pressed="false" style="--c:#8ea3b2"><span class="nur-vorlesen">Taubenblau</span></button><button type="button" data-ton="3" aria-pressed="false" style="--c:#b86f52"><span class="nur-vorlesen">Ziegelrot</span></button><button type="button" class="farben__neu" data-neu>Neue Wand</button></div>
+    <label class="wand__reg" for="qm"><span>Ihre Wandfläche</span><output data-qm>40 m²</output></label><input class="regler" id="qm" type="range" min="10" max="160" step="5" value="40">
+    <p class="wand__satz" aria-live="polite" data-satz></p>
+    <a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-wweiter>So anfragen</a>
+  </div></div>
+</section>
+
+<section class="preise teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise__in">
+    <div><h2 class="titel" id="preise-t" data-zeigen>Preise</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Kalkputz, geglättet<small>zwei Lagen, von Hand</small></dt><dd>42 €/m²</dd></div><div data-zeigen style="--i:1"><dt>Lehmputz<small>mit Stroh oder fein, für Fachwerk</small></dt><dd>55 €/m²</dd></div><div data-zeigen style="--i:2"><dt>Alten Putz abschlagen<small>mit Staubschutz und Entsorgung</small></dt><dd>18 €/m²</dd></div><div data-zeigen style="--i:3"><dt>Stuckleiste ziehen<small>nach altem Muster, vor Ort</small></dt><dd>ab 48 €/m</dd></div><div data-zeigen style="--i:0"><dt>Rosette ergänzen<small>abgeformt vom Original</small></dt><dd>ab 260 €</dd></div></dl></div>
+    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/mauer-800.avif 800w, assets/img/mauer-1200.avif 1200w, assets/img/mauer-1800.avif 1800w, assets/img/mauer-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/mauer-1200.webp" width="2400" height="1800" alt="Hände setzen mit der Kelle einen Stein auf Mörtel" style="background:#746b67" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/alt-hoch-560.avif 560w, assets/img/alt-hoch-840.avif 840w, assets/img/alt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/alt-hoch-840.webp"><source type="image/avif" srcset="assets/img/alt-1280.avif 1280w, assets/img/alt-1920.avif 1920w, assets/img/alt-2560.avif 2560w" sizes="100vw"><img src="assets/img/alt-1920.webp" width="2560" height="1440" alt="Alter grober Putz, unter dem Ziegel hervorkommen" style="background:#504840" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So wird aus alt wieder schön</h2>
+    <ol class="weg"><li data-zeigen><h3>Klopfen</h3><p>Wir hören, wo der Putz hohl liegt, und messen die Feuchte.</p></li><li data-zeigen style="--i:1"><h3>Abdecken</h3><p>Böden und Türen werden zugeklebt. Der Staub bleibt im Raum.</p></li><li data-zeigen style="--i:2"><h3>Putzen</h3><p>Erste Lage, trocknen lassen, zweite Lage. Kalk braucht Zeit.</p></li><li data-zeigen style="--i:3"><h3>Prüfen</h3><p>Wir halten eine Lampe flach an die Wand. So sieht man jeden Fehler.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wand ansehen lassen</h2><p class="lead" data-zeigen style="--i:1">Wir kommen vorbei und schreiben danach ein Angebot. Der Besuch kostet nichts.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–16:30 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>7–14 Uhr</dd></div><div data-tage="0 6"><dt>Wochenende</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Mindener+Straße,+Petershagen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="putz@kellenschlag.example" data-betreff="Putzarbeiten" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was soll an die Wand?</legend><div class="chips"><label class="chip"><input type="radio" name="Putz" value="Kalkputz" checked><span>Kalkputz</span></label><label class="chip"><input type="radio" name="Putz" value="Reibeputz"><span>Reibeputz</span></label><label class="chip"><input type="radio" name="Putz" value="Besenzug"><span>Besenzug</span></label><label class="chip"><input type="radio" name="Putz" value="Lehmputz"><span>Lehmputz</span></label><label class="chip"><input type="radio" name="Putz" value="Stuck"><span>Stuck</span></label></div></fieldset>
+      <div class="feld"><label for="f-flaeche">Fläche und Farbe</label><div class="feld__zeile"><input id="f-flaeche" name="Fläche" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-ort">Ort <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-wunschtag">Wunschtag für den Besuch <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Stuckateurbetrieb Kellenschlag, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kellenschlag</span></a>
+    <p class="fuss__zeile">Stuckateurbetrieb Kellenschlag, Mindener Straße, Petershagen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Wand ansehen lassen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
