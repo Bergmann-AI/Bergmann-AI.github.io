@@ -1,5 +1,5 @@
 /* =====================================================================
-   Vorlage "Goldschmied" – Ring dreht sich mit eigener Gravur, Ringmaß am Bildschirm
+   Vorlage "Goldschmied" – Trauringe im Vollbild nach Metall, Ringmaß am Bildschirm
    Farben nur als Rollen. Für einen Kunden: nur den :root-Block anpassen.
    ===================================================================== */
 @font-face {
@@ -447,3 +447,11 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .mass__in { grid-template-columns: minmax(0, 1fr); } .mass__feld { min-height: 0; gap: 10px; } }
 @media (max-width: 760px) { .held__titel { font-size: 15.400vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--haupt { display: none; } .held .knopf--neben { flex: 1; } .ring { min-height: max(100svh, 910px); } .gravur { width: calc(100vw - 2 * var(--rand)); margin-top: 14px; } .ring__in { padding-block: 82px calc(var(--leiste-h) + 14px); } .ring .titel { font-size: 38px; } .ring__preis { position: absolute; left: 0; right: 0; top: 356px; text-align: center; } .ring__preis b { font-size: 31px; } .ring__preis span { font-size: 16px; } .ring__unten { gap: 10px; } .ring__unten > div p, .gravur label { margin-bottom: 4px; } .ring .wahl { gap: 6px; } .ring .wahl button { min-height: 44px; padding: 0 10px; font-size: 16px; } .ring__unten .knopf { display: none; } .mass__in { padding-block: 84px 44px; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.ring .fotos { position: absolute; inset: 0; } .ring .fotos::after { content: ""; position: absolute; inset: 0; z-index: 99; background: linear-gradient(180deg, rgb(20 22 25 / 0.82), rgb(20 22 25 / 0.1) 46%, rgb(20 22 25 / 0.86) 82%); }
+
+.ring__oben { text-shadow: 0 1px 14px rgb(12 13 15 / 0.7); } .ring .fotos::after { background: linear-gradient(180deg, rgb(20 22 25 / 0.88), rgb(20 22 25 / 0.72) 26%, rgb(20 22 25 / 0.08) 52%, rgb(20 22 25 / 0.9) 80%); }
+
+@media (max-width: 760px) { .ring .fotos::after { background: linear-gradient(180deg, rgb(20 22 25 / 0.9), rgb(20 22 25 / 0.8) 34%, rgb(20 22 25 / 0.1) 50%, rgb(20 22 25 / 0.92) 68%); } }
