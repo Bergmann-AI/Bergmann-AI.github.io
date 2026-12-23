@@ -29,9 +29,9 @@
   --error: #ff9d86;
   --feld: #12171b;
   --schleier: 12 16 19;     /* Abdunklung auf Fotos */
-  --kopf-ink: #f2f6f6;
+  --kopf-ink: var(--held-ink);
   --held-ink: #f2f6f6;
-  --fuss-bg: #0d1114; --fuss-ink: #e9eeef;
+  --fuss-bg: #0d1114; --fuss-ink: var(--ink);
 
   --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --font-text: "Sofia Sans", system-ui, sans-serif;
@@ -63,7 +63,6 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font-text); font-size: 17px; line-height: 1.55; font-weight: 400;
   text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
-  padding-bottom: var(--leiste-h);
 }
 img, svg { display: block; max-width: 100%; }
 picture { display: block; }
@@ -335,15 +334,15 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .form__danke .i { color: var(--success); width: 24px; height: 24px; margin-top: 1px; }
 
 /* ---------- Öffnungszeiten, Kontakt ---------- */
-.zeiten { display: grid; gap: 8px; font-variant-numeric: tabular-nums; }
+.zeiten { display: grid; gap: 8px; }
 .zeiten div { display: flex; justify-content: space-between; gap: 16px; }
 .zeiten dt { color: var(--muted); }
-.zeiten dd { white-space: nowrap; }
+.zeiten dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zeiten .ist-heute dt, .zeiten .ist-heute dd { color: var(--ink); font-weight: 600; }
 .vorlage-hinweis { color: var(--link); }
 
 /* ---------- Fußzeile ---------- */
-.fuss { background: var(--fuss-bg); color: var(--fuss-ink); border-top: 1px solid var(--line); padding: 44px 0 48px; }
+.fuss { background: var(--fuss-bg); color: var(--fuss-ink); border-top: 1px solid var(--line); padding: 44px 0 calc(48px + var(--leiste-h)); }
 .fuss__in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px 40px; }
 .fuss__zeile { font-size: 15px; opacity: 0.86; }
 .fuss__nav { display: flex; gap: 8px; margin-right: -10px; }
@@ -411,7 +410,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .recht h2 { margin: 40px 0 8px; font-size: 19px; font-weight: 600; }
 .recht p { max-width: 65ch; }
 .recht__hinweis { margin-top: 20px; font-size: 15px; }
-.recht-seite { padding-bottom: 0; }
+.recht-seite .fuss { padding-bottom: 48px; }
 
 /* ---------- Senkrechte Reiter (Liste links, Inhalt daneben) ---------- */
 .reiter--hoch { flex-direction: column; border-bottom: 0; border-left: 1px solid var(--line); overflow: visible; }
