@@ -241,13 +241,13 @@
     var box = document.querySelector('[data-scheibe]');
     if (!box) return;
     var cv = box.querySelector('canvas'), x = cv.getContext('2d'), bild = box.querySelector('.scheibe__dampf img'), stoss = box.querySelector('[data-stoss]'), w = 0, h = 0, alt = null, tropfen = [], sicht = true, laeuft = false, n = 0, voll = 0;
-    function nebel(a) { if (!bild.naturalWidth) return; var s = Math.max(w / bild.naturalWidth, h / bild.naturalHeight), b = bild.naturalWidth * s, q = bild.naturalHeight * s; x.globalCompositeOperation = 'source-over'; x.globalAlpha = a; x.drawImage(bild, (w - b) / 2, (h - q) / 2, b, q); x.globalAlpha = 1; }
+    function nebel(a, unter) { if (!bild.naturalWidth) return; var s = Math.max(w / bild.naturalWidth, h / bild.naturalHeight), b = bild.naturalWidth * s, q = bild.naturalHeight * s; x.globalCompositeOperation = unter ? 'destination-over' : 'source-over'; x.globalAlpha = a; x.drawImage(bild, (w - b) / 2, (h - q) / 2, b, q); x.globalAlpha = 1; }
     function mass() { var r = box.getBoundingClientRect(); w = Math.round(r.width); h = Math.round(r.height); cv.width = w; cv.height = h; nebel(1); }
     function strich(a, b, d) { x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; [[1, 0.22], [0.86, 0.35], [0.7, 0.9]].forEach(function (z) { x.globalAlpha = z[1]; x.lineWidth = d * z[0]; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }); x.globalAlpha = 1; if (Math.random() < 0.14 && tropfen.length < 40) tropfen.push([b[0] + (Math.random() - 0.5) * d * 0.9, b[1] + d * 0.42, 0, 1.6 + Math.random() * 2.6, 60 + Math.random() * h * 0.4]); }
     function breite() { return Math.max(74, w * 0.085); }
     function schritt() {
       if (!sicht) { laeuft = false; return; }
-      n++; if (voll > 0) { nebel(0.16); voll--; } else if (n % 9 === 0) nebel(0.012);
+      n++; if (voll > 0) { nebel(0.12, true); voll--; } else if (n % 9 === 0) nebel(0.016, true);
       tropfen = tropfen.filter(function (t) { t[2] += 0.04 + Math.random() * 0.05; var v = Math.min(t[2], 2.4) * (Math.random() < 0.08 ? 0 : 1); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.85; x.beginPath(); x.arc(t[0], t[1], t[3], 0, 6.3); x.fill(); x.globalAlpha = 1; t[1] += v; t[0] += (Math.random() - 0.5) * 0.5; t[4] -= v; return t[4] > 0 && t[1] < h; });
       requestAnimationFrame(schritt);
     }
