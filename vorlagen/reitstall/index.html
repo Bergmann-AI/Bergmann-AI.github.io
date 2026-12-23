@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reitschule und Pensionsstall in Versmold – Reitstall Nachtweide</title>
+  <meta name="description" content="Reiten lernen in Versmold: Longe, kleine Gruppen, Wiedereinstieg. Dazu Boxen und Offenstall für Ihr Pferd. Alle Preise auf einen Blick.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f1f0ee">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/petrona-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Reitstall und Reitschule" (Bergmann AI). Fantasie-Marke "Reitstall Nachtweide".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M9 27C5 14 8 5 16 5s11 9 7 22l-4.500-1c2.500-10 1.500-16-2.500-16s-5 6-2.500 16z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Reitstall Nachtweide, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Nachtweide</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#gangarten">Gangarten</a></li><li><a href="#unterricht">Unterricht</a></li><li><a href="#erste-stunde">Erste Stunde</a></li><li><a href="#pension">Pferd einstellen</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Probestunde anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Nachtweide</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#gangarten">Gangarten</a></li><li><a href="#unterricht">Unterricht</a></li><li><a href="#erste-stunde">Erste Stunde</a></li><li><a href="#pension">Pferd einstellen</a></li><li><a href="#anfrage">Probestunde anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Fuchs mit weißer Blesse steht im Halbdunkel der Stallgasse" style="background:#423125" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Reiten lernen in&nbsp;Versmold</h1>
+    <p class="held__lead">Reitschule für Kinder ab 5 und Erwachsene. Höchstens vier Pferde in der Gruppe, Probestunde 25&nbsp;€.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Probestunde anfragen</a><a class="knopf knopf--neben" href="#gangarten">Galopp anhören</a></div>
+  </div>
+</section>
+
+<section class="gang" id="gangarten" aria-labelledby="gangarten-t" data-gang>
+  <picture class="gang__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1440" alt="Drei Pferde laufen frei durch die dunkle Reithalle" style="background:#14110d" loading="lazy" decoding="async"></picture>
+  <div class="gang__blende" aria-hidden="true"></div>
+  <div class="wrap gang__in">
+    <div>
+      <h2 class="titel" id="gangarten-t" data-zeigen>Hören Sie mal</h2>
+      <div class="gang__wahl" role="group" aria-label="Gangart anhören" data-zeigen style="--i:1"><button type="button" class="gang__knopf" aria-pressed="false" data-gangart="0" data-satz="Vier Takte, jeder Huf einzeln. Etwa 110 Meter in der Minute. Damit fängt jede Stunde an.">Schritt</button><button type="button" class="gang__knopf" aria-pressed="false" data-gangart="1" data-satz="Zwei Takte, immer zwei Hufe über Kreuz. Etwa 220 Meter in der Minute. Hier lernen Sie das Leichttraben.">Trab</button><button type="button" class="gang__knopf" aria-pressed="false" data-gangart="2" data-satz="Drei Takte und ein Moment, in dem alle vier in der Luft sind. Etwa 350 Meter in der Minute.">Galopp</button></div>
+      <p class="gang__text" aria-live="polite" data-text>Wählen Sie eine Gangart. Es klappert, also Ton an.</p>
+    </div>
+    <div class="hufe" aria-hidden="true" data-zeigen style="--i:2"><span data-huf="VL"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M8 60C0 26 9 4 30 4s30 22 22 56l-11-3c5-25 1-39-11-39s-16 14-11 39z" fill="currentColor"/></svg></span><span data-huf="VR"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M8 60C0 26 9 4 30 4s30 22 22 56l-11-3c5-25 1-39-11-39s-16 14-11 39z" fill="currentColor"/></svg></span><span data-huf="HL"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M8 60C0 26 9 4 30 4s30 22 22 56l-11-3c5-25 1-39-11-39s-16 14-11 39z" fill="currentColor"/></svg></span><span data-huf="HR"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M8 60C0 26 9 4 30 4s30 22 22 56l-11-3c5-25 1-39-11-39s-16 14-11 39z" fill="currentColor"/></svg></span></div>
+  </div>
+</section>
+
+<section class="teil" id="unterricht" aria-labelledby="unterricht-t">
+  <div class="wrap unterricht">
+    <div>
+      <h2 class="titel" id="unterricht-t" data-zeigen>Was eine Stunde kostet</h2>
+      <ul data-zeigen style="--i:1"><li><span>Probestunde an der Longe<small>30 Min.</small></span><b>25 €</b></li><li><span>Longe, allein mit Trainerin<small>30 Min.</small></span><b>32 €</b></li><li><span>Gruppe mit höchstens vier Pferden<small>60 Min.</small></span><b>28 €</b></li><li><span>Wiedereinstieg für Erwachsene, Mi 19 Uhr<small>60 Min.</small></span><b>30 €</b></li><li><span>Ponyzeit ab 5 Jahren: putzen, führen, reiten<small>90 Min.</small></span><b>24 €</b></li><li><span>Zehnerkarte Gruppe<small>ein Jahr gültig</small></span><b>260 €</b></li></ul>
+      <p class="unterricht__satz" data-zeigen>Schulpferd, Sattel und Helm sind dabei. Absagen bis zum Vortag kosten nichts.</p>
+    </div>
+    <div class="foto unterricht__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/satteln-800.avif 800w, assets/img/satteln-1200.avif 1200w, assets/img/satteln-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/satteln-1200.webp" width="1800" height="1440" alt="Reiterin zieht den Sattelgurt an einem braunen Pferd fest" style="background:#504a46" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="erste-stunde" aria-labelledby="erste-stunde-t">
+  <div class="wrap erste">
+    <div class="foto erste__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/haflinger-800.avif 800w, assets/img/haflinger-1200.avif 1200w, assets/img/haflinger-1800.avif 1800w, assets/img/haflinger-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/haflinger-1200.webp" width="2400" height="1800" alt="Haflinger mit heller Mähne schaut über den Zaun" style="background:#957752" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="erste-stunde-t" data-zeigen>Beim ersten Mal sind Sie schon vorher da</h2>
+      <ol data-zeigen style="--i:1">
+        <li><h3>30 Minuten vorher</h3><p>Pferd holen, putzen, Hufe auskratzen. Wir zeigen alles.</p></li>
+        <li><h3>An der Longe</h3><p>Die Trainerin hält das Pferd an der langen Leine. Sie kümmern sich nur ums Sitzen.</p></li>
+        <li><h3>Danach</h3><p>Absatteln, Möhre geben, Muskelkater planen.</p></li>
+      </ol>
+      <p class="erste__satz" data-zeigen style="--i:2">Anziehen: lange, enge Hose und feste Schuhe mit kleinem Absatz. Fahrradhelme reichen nicht, wir leihen Reithelme.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pension" id="pension" aria-labelledby="pension-t">
+  <div class="pension__bild"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/platz-hoch-560.avif 560w, assets/img/platz-hoch-840.avif 840w, assets/img/platz-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/platz-hoch-840.webp"><source type="image/avif" srcset="assets/img/platz-1280.avif 1280w, assets/img/platz-1920.avif 1920w, assets/img/platz-2560.avif 2560w" sizes="100vw"><img src="assets/img/platz-1920.webp" width="2560" height="1097" alt="Reitplatz mit weißem Zaun vor einem Waldrand" style="background:#817b6a" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap pension__in">
+    <h2 class="titel" id="pension-t" data-zeigen>Ihr Pferd zieht ein</h2>
+    <div class="pension__liste"><article data-zeigen style="--i:0"><h3>Offenstall</h3><p class="pension__preis">340 €<small> im Monat</small></p><p>in der Gruppe, Heu rund um die Uhr</p></article><article data-zeigen style="--i:1"><h3>Paddockbox</h3><p class="pension__preis">460 €<small> im Monat</small></p><p>3,5 mal 4 Meter, Tür nach draußen</p></article><article data-zeigen style="--i:2"><h3>Box in der Stallgasse</h3><p class="pension__preis">420 €<small> im Monat</small></p><p>täglich Weide, auch nachts im Sommer</p></article></div>
+    <p class="pension__satz" data-zeigen>Immer dabei: Halle 20 mal 40 Meter, Außenplatz mit Licht, Heu aus Versmold, misten an sieben Tagen.</p>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wer möchte aufsteigen?</h2><p class="lead" data-zeigen style="--i:1">Wir suchen ein Pferd aus, das zu Größe und Mut passt, und rufen zurück. Ans Telefon gehen wir nur, wenn gerade niemand auf dem Pferd sitzt.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>14–20 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–15 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>nur Einsteller</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Peckeloh,+Versmold" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="stall@nachtweide.example" data-betreff="Anfrage Reitstall" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir rufen Sie zurück." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Probestunde" checked><span>Probestunde</span></label><label class="chip"><input type="radio" name="Anliegen" value="Ponyzeit"><span>Ponyzeit</span></label><label class="chip"><input type="radio" name="Anliegen" value="Wiedereinstieg"><span>Wiedereinstieg</span></label><label class="chip"><input type="radio" name="Anliegen" value="Pferd einstellen"><span>Pferd einstellen</span></label></div></fieldset>
+      <div class="feld"><label for="f-alter">Wie alt ist die Person?</label><div class="feld__zeile"><input id="f-alter" name="Alter" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-groesse-und-gewicht">Größe und Gewicht, etwa</label><div class="feld__zeile"><input id="f-groesse-und-gewicht" name="Größe und Gewicht" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-erfahrung">Schon geritten?</label><select id="f-erfahrung" name="Erfahrung"><option>Noch nie</option><option>Ein paar Mal</option><option>Früher regelmäßig</option><option>Reite aktuell</option></select></div>
+      <div class="feld"><label for="f-tag">Wann passt es?</label><select id="f-tag" name="Tag"><option>Egal</option><option>Montag bis Freitag</option><option>Samstag</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollten wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Reitstall Nachtweide, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Nachtweide</span></a>
+    <p class="fuss__zeile">Reitstall Nachtweide, Peckeloh, Versmold</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Gruppengrößen, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Probestunde anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
