@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kammerjäger in Lage: Wespen, Mäuse, Schaben – Lichtan</title>
+  <meta name="description" content="Kammerjäger in Lage. Wespen, Ameisen, Schaben und Mäuse mit Festpreis vor dem Einsatz. Meist am selben Tag, auf Wunsch mit neutralem Auto.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a1206">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/rowdies-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Schädlingsbekämpfung" (Bergmann AI). Fantasie-Marke "Schädlingsbekämpfung Lichtan".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 12h9l5-4h4v16h-4l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><path d="M26 10l4-3M26.500 16H31M26 22l4 3" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Schädlingsbekämpfung Lichtan, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lichtan</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#licht">Taschenlampe</a></li><li><a href="#preise">Preise</a></li><li><a href="#dicht">Vorbeugen</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Hilfe anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lichtan</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#licht">Taschenlampe</a></li><li><a href="#preise">Preise</a></li><li><a href="#dicht">Vorbeugen</a></li><li><a href="#anfrage">Hilfe anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wespe-hoch-560.avif 560w, assets/img/wespe-hoch-840.avif 840w, assets/img/wespe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wespe-hoch-840.webp"><source type="image/avif" srcset="assets/img/wespe-1280.avif 1280w, assets/img/wespe-1920.avif 1920w, assets/img/wespe-2560.avif 2560w" sizes="100vw"><img src="assets/img/wespe-1920.webp" width="2560" height="1440" alt="Wespe von vorn in warmem Licht" style="background:#976e3d" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Kammerjäger in Lage</h1>
+    <div class="held__unten"><p class="held__lead">Festpreis am Telefon, bevor jemand losfährt. Wespen ab 149 €, meist am selben Tag. Auf Wunsch ohne Aufschrift am Auto.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Hilfe anfragen</a><a class="knopf knopf--neben" href="#licht">Welches Tier ist es?</a></div></div>
+  </div>
+</section>
+
+<section class="nacht" id="licht" aria-labelledby="licht-t" data-nacht data-tiere='{"schabe": ["Laufen weg, sobald es hell wird", "Wer eine sieht, hat meist viele. Köder in die Ritzen, Kontrolle nach zwei und sechs Wochen.", "ab 180 €", "heute noch melden"], "ameise": ["Halten sich an ihre Straße", "Sprühen verteilt nur das Volk. Wir legen Köder auf die Straße, den Rest tragen sie selbst ins Nest.", "ab 120 €", "diese Woche reicht"], "wespe": ["Mögen die Lampe sogar", "Oft kann das Nest bleiben oder umziehen. Töten ohne Grund ist verboten, bei Hornissen braucht es eine Genehmigung.", "ab 149 €", "am selben Tag"], "maus": ["Passen durch jeden Spalt ab 6 mm", "Fallen stellen, Löcher finden, zumachen. Ohne das Zumachen kommen die nächsten.", "ab 190 €", "diese Woche"]}'>
+  <picture class="nacht__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kueche-hoch-560.avif 560w, assets/img/kueche-hoch-840.avif 840w, assets/img/kueche-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kueche-hoch-840.webp"><source type="image/avif" srcset="assets/img/kueche-1280.avif 1280w, assets/img/kueche-1920.avif 1920w, assets/img/kueche-2560.avif 2560w" sizes="100vw"><img src="assets/img/kueche-1920.webp" width="2560" height="1440" alt="Helle Küche mit Fenster und Gasherd" style="background:#888066" loading="lazy" decoding="async"></picture>
+  <canvas class="nacht__lein" aria-hidden="true"></canvas>
+  <div class="nacht__dunkel" aria-hidden="true"></div>
+  <div class="wrap nacht__in">
+    <h2 class="titel" id="licht-t">Küche, 2:40 Uhr</h2>
+    <div class="wahl" role="group" aria-label="Tier wählen" data-wahl="tier"><button type="button" aria-pressed="true" data-wert="schabe">Schaben</button><button type="button" aria-pressed="false" data-wert="ameise">Ameisen</button><button type="button" aria-pressed="false" data-wert="wespe">Wespen</button><button type="button" aria-pressed="false" data-wert="maus">Mäuse</button></div>
+    <div class="nacht__karte" aria-live="polite"><h3 data-t></h3><p data-x></p><p class="nacht__preis"><strong data-p></strong><span data-d></span></p><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-nweiter>Loswerden</a></div>
+  </div>
+</section>
+
+<section class="fest teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap">
+    <h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2>
+    <div class="fest__in"><dl class="liste"><div data-zeigen style="--i:0"><dt>Wespennest umsiedeln<small>frei hängend, bis 3 m Höhe</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Ameisen im Haus<small>Köder und eine Kontrolle</small></dt><dd>120 €</dd></div><div data-zeigen style="--i:2"><dt>Mäuse oder Ratten<small>Fallen, drei Besuche, Löcher zu</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:3"><dt>Schaben<small>Köder, Kontrolle nach 2 und 6 Wochen</small></dt><dd>180 €</dd></div><div data-zeigen style="--i:0"><dt>Bettwanzen<small>je Zimmer, zwei Behandlungen</small></dt><dd>320 €</dd></div><div data-zeigen style="--i:1"><dt>Motten<small>Kleider oder Lebensmittel</small></dt><dd>130 €</dd></div></dl>
+    <div class="fest__gut"><h3 data-zeigen>Darauf können Sie bestehen</h3><ul><li data-zeigen style="--i:1">Der Preis steht vor der Fahrt fest, mit Anfahrt und Mehrwertsteuer.</li><li data-zeigen style="--i:2">Sie erfahren, welches Mittel wo liegt und wann Kinder und Tiere wieder ins Zimmer dürfen.</li><li data-zeigen style="--i:3">Kommt das Tier in vier Wochen wieder, kommen wir ohne neue Rechnung.</li></ul></div></div>
+  </div>
+</section>
+
+<section class="voll" id="dicht" aria-labelledby="dicht-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/garten-hoch-560.avif 560w, assets/img/garten-hoch-840.avif 840w, assets/img/garten-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/garten-hoch-840.webp"><source type="image/avif" srcset="assets/img/garten-1280.avif 1280w, assets/img/garten-1920.avif 1920w, assets/img/garten-2560.avif 2560w" sizes="100vw"><img src="assets/img/garten-1920.webp" width="2560" height="1440" alt="Schwarz-gelbes Insekt auf einer gelben Blüte" style="background:#c6980d" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="dicht-t" data-zeigen>Diese bitte in Ruhe lassen</h2>
+    <ol class="weg"><li data-zeigen><h3>Bienen</h3><p>Ein Schwarm am Ast ist kein Notfall. Wir rufen den Imkerverein, das kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Hummeln</h3><p>Das Volk stirbt im Herbst von allein. Bis dahin hilft ein Umweg.</p></li><li data-zeigen style="--i:2"><h3>Hornissen</h3><p>Streng geschützt und friedlicher als ihr Ruf. Umsiedeln geht nur mit Genehmigung.</p></li><li data-zeigen style="--i:3"><h3>Spinnen</h3><p>Fressen Mücken und Motten. Ein Glas und eine Postkarte reichen.</p></li></ol></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Hilfe anfragen</h2><p class="lead" data-zeigen style="--i:1">Bei Wespen im Zimmer oder Bettwanzen bitte anrufen. Alles andere geht schriftlich.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/sauber-800.avif 800w, assets/img/sauber-1200.avif 1200w, assets/img/sauber-1800.avif 1800w, assets/img/sauber-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/sauber-1200.webp" width="2400" height="1500" alt="Saubere helle Küche mit Gemüse auf der Arbeitsplatte" style="background:#b5b1ad" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>7–19 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>8–16 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>nur Notfälle</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Schötmarsche+Straße,+Lage" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hilfe@lichtan.example" data-betreff="Schädlinge" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto vom Tier hilft uns sehr." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was haben Sie gesehen?</legend><div class="chips"><label class="chip"><input type="radio" name="Tier" value="Schaben" checked><span>Schaben</span></label><label class="chip"><input type="radio" name="Tier" value="Ameisen"><span>Ameisen</span></label><label class="chip"><input type="radio" name="Tier" value="Wespen"><span>Wespen</span></label><label class="chip"><input type="radio" name="Tier" value="Mäuse"><span>Mäuse</span></label><label class="chip"><input type="radio" name="Tier" value="Bettwanzen"><span>Bettwanzen</span></label><label class="chip"><input type="radio" name="Tier" value="Weiß nicht"><span>Weiß nicht</span></label></div></fieldset>
+      <div class="feld"><label for="f-wo">Wo?</label><select id="f-wo" name="Wo"><option>Küche</option><option>Schlafzimmer</option><option>Keller</option><option>Dach oder Rollladen</option><option>Garten</option><option>Betrieb</option></select></div>
+      <div class="feld"><label for="f-ort">Straße und Ort <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was ist Ihnen aufgefallen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Hilfe anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Schädlingsbekämpfung Lichtan, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lichtan</span></a>
+    <p class="fuss__zeile">Schädlingsbekämpfung Lichtan, Schötmarsche Straße, Lage</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Hilfe anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
