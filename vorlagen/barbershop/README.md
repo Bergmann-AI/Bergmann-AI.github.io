@@ -36,6 +36,7 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `pol` | Tim Mossholder | https://images.unsplash.com/photo-1519500528352-2d1460418d41 |
 | `held` | Nathon Oski | https://images.unsplash.com/photo-1585747860715-2ba37e788b70 |
 | `rasur` | Allef Vinicius | https://images.unsplash.com/photo-1503951914875-452162b0f3f1 |
 | `messer` | Mitchell Orr | https://images.unsplash.com/photo-1739302493888-6f96cbc37105 |
