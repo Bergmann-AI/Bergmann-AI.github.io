@@ -1,5 +1,5 @@
 /* =====================================================================
-   Vorlage "Schädlingsbekämpfung" – Dunkle Küche mit Taschenlampe, die Tiere laufen vor dem Licht weg
+   Vorlage "Schädlingsbekämpfung" – Vier Tiere im Vollbild, mit Rat und Preis
    Farben nur als Rollen. Für einen Kunden: nur den :root-Block anpassen.
    ===================================================================== */
 @font-face {
@@ -441,3 +441,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .fest__in { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .held__titel { font-size: 12.900vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .nacht__in { padding-bottom: calc(var(--leiste-h) + 20px); } .nacht .wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .nacht .wahl button { padding: 0 6px; } .nacht__karte p { min-height: 5.800em; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.nacht .fotos { position: absolute; inset: 0; } .nacht .fotos::after { content: ""; position: absolute; inset: 0; z-index: 99; background: linear-gradient(90deg, rgb(var(--schleier) / 0.88), rgb(var(--schleier) / 0.66) 34%, rgb(var(--schleier) / 0) 62%); } @media (max-width: 760px) { .nacht .fotos::after { background: linear-gradient(0deg, rgb(var(--schleier) / 0.95) 46%, rgb(var(--schleier) / 0) 74%); } }
+
+@media (max-width: 760px) { .nacht .fotos::after { background: linear-gradient(0deg, rgb(var(--schleier) / 0.96) 52%, rgb(var(--schleier) / 0.7) 64%, rgb(var(--schleier) / 0) 84%); } }
+
+@media (min-width: 761px) { .nacht .titel { max-width: 8.4em; } }
+
+@media (max-width: 760px) { .nacht { display: block; min-height: 0; } .nacht .fotos { position: relative; inset: auto; height: 40vh; min-height: 270px; } .nacht .fotos::after { display: none; } .nacht__in { padding-top: 24px; } }

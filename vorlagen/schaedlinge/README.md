@@ -24,7 +24,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise, Zeiten, Nachbesserung in vier Wochen, Sachkundenachweis des Betriebs. Artenschutz (Wespen, Hornissen) für den Kreis prüfen lassen. Die Tiere in der Küche sind gezeichnet.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise, Zeiten, Nachbesserung in vier Wochen, Sachkundenachweis des Betriebs. Artenschutz (Wespen, Hornissen) für den Kreis prüfen lassen.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.
@@ -35,8 +35,11 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `n_schabe` | Erik Karits | https://images.unsplash.com/photo-1764886773965-1f3b3a008632 |
+| `n_ameise` | Mikhail Vasilyev | https://images.unsplash.com/photo-1491723203629-ac87f78dc19b |
+| `n_wespe` | k h | https://images.unsplash.com/photo-1759147825541-e6d1e0cebfa8 |
+| `n_maus` | Kevin Yates | https://images.unsplash.com/photo-1648331607020-aa51a96ff38d |
 | `wespe` | Yana Gorbunova | https://images.unsplash.com/photo-1609147932272-86da9de801d9 |
-| `kueche` | Cat Han | https://images.unsplash.com/photo-1617228069096-4638a7ffc906 |
 | `garten` | Mike B | https://images.unsplash.com/photo-1680749191208-d6a80123321a |
 | `sauber` | Jason Briscoe | https://images.unsplash.com/photo-1556911220-bff31c812dba |
 
