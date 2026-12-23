@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Metzgerei in Sassenberg: Fleisch, Wurst, Mittagstisch – Wetzstein</title>
+  <meta name="description" content="Metzgerei in Sassenberg mit eigener Wurstküche. Fleisch vorbestellen, Mittagstisch von Dienstag bis Freitag, Partyservice ab zehn Personen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/truculenta-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/kumbh-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Metzgerei" (Bergmann AI). Fantasie-Marke "Metzgerei Wetzstein".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M5 21 22 4l5 5-9 9 3 3-4 4-3-3-4 4z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Metzgerei Wetzstein, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Wetzstein</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#waage">Vorbestellen</a></li><li><a href="#mittag">Mittagstisch</a></li><li><a href="#herkunft">Herkunft</a></li><li><a href="#party">Partyservice</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Vorbestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Wetzstein</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#waage">Vorbestellen</a></li><li><a href="#mittag">Mittagstisch</a></li><li><a href="#herkunft">Herkunft</a></li><li><a href="#party">Partyservice</a></li><li><a href="#anfrage">Vorbestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Kundin zeigt über die Fleischtheke auf ein Stück, dahinter rosa beleuchtete Kacheln" style="background:#7e534e" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Metzgerei in&nbsp;Sassenberg</h1>
+    <div class="held__reihe"><p class="held__lead">Fleisch von drei Höfen aus der Nähe, Wurst aus der eigenen Küche. Dienstag bis Freitag gibt es Mittagstisch.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#waage">Vorbestellen</a><a class="knopf knopf--neben" href="#mittag">Mittagstisch ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="waage" id="waage" aria-labelledby="waage-t" data-waage>
+  <div class="wrap waage__in">
+    <div>
+      <h2 class="titel" id="waage-t" data-zeigen>Darf’s ein bisschen mehr sein?</h2>
+      <div class="waage__wahl" role="group" aria-label="Ware wählen" data-zeigen style="--i:1"><button type="button" class="ware" aria-pressed="true" data-ware="Kochschinken" data-kilo="24.9" data-gramm="18" data-einheit="Scheibe">Kochschinken</button><button type="button" class="ware" aria-pressed="false" data-ware="Salami" data-kilo="29.9" data-gramm="8" data-einheit="Scheibe">Salami</button><button type="button" class="ware" aria-pressed="false" data-ware="Gehacktes halb und halb" data-kilo="12.9" data-gramm="100" data-einheit="Portion">Gehacktes halb und halb</button><button type="button" class="ware" aria-pressed="false" data-ware="Rouladen" data-kilo="26.9" data-gramm="170" data-einheit="Stück">Rouladen</button><button type="button" class="ware" aria-pressed="false" data-ware="Bratwurst" data-kilo="15.9" data-gramm="110" data-einheit="Stück">Bratwurst</button><button type="button" class="ware" aria-pressed="false" data-ware="Schnitzel" data-kilo="16.9" data-gramm="150" data-einheit="Stück">Schnitzel</button></div>
+      <div class="bon" data-zeigen style="--i:2"><h3>Ihr Zettel</h3><ul data-bon><li class="bon__leer">Noch leer. Wiegen Sie etwas ab.</li></ul><p><span>Etwa</span><strong data-summe>0,00 €</strong></p><a class="knopf knopf--haupt" href="#anfrage" data-w-link data-setze="Bestellung=">Zettel abgeben</a></div>
+    </div>
+    <div class="geraet" data-zeigen style="--i:1">
+      <div class="geraet__teller" aria-hidden="true"><div data-stapel></div></div>
+      <div class="geraet__anzeige" aria-live="polite">
+        <p><span>€ je kg</span><b data-kilo-an>24,90</b></p><p><span>kg</span><b data-gewicht>0,000</b></p><p><span>€</span><b data-preis>0,00</b></p>
+      </div>
+      <div class="geraet__tasten"><button type="button" data-weg>Eins runter</button><button type="button" data-drauf>Eins drauf</button><button type="button" data-mehr>Bisschen mehr</button><button type="button" data-zettel>Auf den Zettel</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="mittag" id="mittag" aria-labelledby="mittag-t">
+  <picture class="mittag__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/theke-hoch-560.avif 560w, assets/img/theke-hoch-840.avif 840w, assets/img/theke-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/theke-hoch-840.webp"><source type="image/avif" srcset="assets/img/theke-1280.avif 1280w, assets/img/theke-1920.avif 1920w, assets/img/theke-2560.avif 2560w" sizes="100vw"><img src="assets/img/theke-1920.webp" width="2560" height="1440" alt="Lange Fleischtheke in einem Laden mit Holzregalen, hinten arbeitet ein Metzger" style="background:#694d41" loading="lazy" decoding="async"></picture>
+  <div class="mittag__blende" aria-hidden="true"></div>
+  <div class="wrap mittag__in">
+    <h2 class="titel" id="mittag-t" data-zeigen>Mittags warm, 11:30 bis 13:30 Uhr</h2>
+    <ol><li data-zeigen style="--i:0"><h3>Dienstag</h3><p>Frikadellen, Kartoffelsalat</p><b>6,90 €</b></li><li data-zeigen style="--i:1"><h3>Mittwoch</h3><p>Erbsensuppe mit Mettwurst</p><b>5,50 €</b></li><li data-zeigen style="--i:2"><h3>Donnerstag</h3><p>Rinderroulade, Rotkohl, Klöße</p><b>9,80 €</b></li><li data-zeigen style="--i:3"><h3>Freitag</h3><p>Schnitzel, Bratkartoffeln, Gurkensalat</p><b>8,50 €</b></li></ol>
+    <p class="mittag__satz" data-zeigen>Zum Mitnehmen oder am Stehtisch. Wenn der Topf leer ist, ist er leer: bis 10 Uhr anrufen, dann legen wir eine Portion zurück.</p>
+  </div>
+</section>
+
+<section class="teil" id="herkunft" aria-labelledby="herkunft-t">
+  <div class="wrap herkunft">
+    <div class="foto herkunft__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/schneiden-800.avif 800w, assets/img/schneiden-1200.avif 1200w, assets/img/schneiden-1800.avif 1800w, assets/img/schneiden-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 50vw"><img src="assets/img/schneiden-1200.webp" width="2400" height="1920" alt="Metzger zerlegt ein Stück Fleisch auf einem roten Schneidbrett" style="background:#ad92a6" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="herkunft-t" data-zeigen>Fragen Sie, von welchem Hof</h2>
+      <dl data-zeigen style="--i:1"><div><dt>Schwein</dt><dd>Hof in Füchtorf, 9 km entfernt. Offener Stall mit Stroh.</dd></div><div><dt>Rind</dt><dd>Zwei Höfe in Sassenberg und Greffen. Färsen, meist 24 Monate alt.</dd></div><div><dt>Geflügel</dt><dd>Donnerstags frisch aus Delbrück.</dd></div><div><dt>Wurst</dt><dd>Dienstags und freitags in unserer Wurstküche. Gewürze mischen wir selbst.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="party" aria-labelledby="party-t">
+  <div class="wrap party">
+    <div>
+      <h2 class="titel" id="party-t" data-zeigen>Sie feiern, wir kochen</h2>
+      <ul data-zeigen style="--i:1">
+        <li><span><b>Kalte Platten</b>Aufschnitt, Käse, Mett mit Zwiebeln</span><strong>9,50 €</strong></li>
+        <li><span><b>Grillkiste</b>Bratwurst, Nacken, Spieß, zwei Salate</span><strong>13,90 €</strong></li>
+        <li><span><b>Spanferkel mit Kraut</b>ab 25 Personen, wir schneiden es an</span><strong>17,50 €</strong></li>
+        <li><span><b>Warmes Buffet</b>zwei Braten, Beilagen, Geschirr geliehen</span><strong>21,00 €</strong></li>
+      </ul>
+      <p data-zeigen>Preise je Person, ab zehn Personen. Eine Woche vorher bestellen, zu Weihnachten bis zum 15. Dezember.</p>
+    </div>
+    <div class="foto party__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/schinken-800.avif 800w, assets/img/schinken-1200.avif 1200w, assets/img/schinken-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 38vw"><img src="assets/img/schinken-1200.webp" width="1800" height="2250" alt="Schinken und Würste hängen über einer gefüllten Theke" style="background:#6f3828" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Bestellt, gepackt, abgeholt</h2>
+    <p class="lead" data-zeigen style="--i:1">Bis 16 Uhr bestellt, liegt es am nächsten Öffnungstag ab 9 Uhr bereit. Bezahlt wird nach dem echten Gewicht an der Theke.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2"><dt>Di</dt><dd>7–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>7–13 Uhr</dd></div><div data-tage="4 5"><dt>Do und Fr</dt><dd>7–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>7–13 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Klingenhagen,+Sassenberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="theke@metzgerei-wetzstein.example" data-betreff="Vorbestellung" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns nur, wenn etwas fehlt." novalidate>
+      <div class="feld feld--breit"><label for="f-bestellung">Was sollen wir packen? <span class=pflicht>(nötig)</span></label><textarea id="f-bestellung" name="Bestellung" rows="3" aria-describedby="e-f-bestellung"></textarea></div>
+      <div class="feld"><label for="f-abholtag">Abholtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-abholtag" name="Abholtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abholtag"></div><p class="fehler" id="e-f-abholtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>9 bis 11 Uhr</option><option>11 bis 13 Uhr</option><option>Nachmittag</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Vorbestellen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Metzgerei Wetzstein, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Wetzstein</span></a>
+    <p class="fuss__zeile">Metzgerei Wetzstein, Klingenhagen, Sassenberg</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Gewichte, Herkunft, Mittagstisch, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Vorbestellen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
