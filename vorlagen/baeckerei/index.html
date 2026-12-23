@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bäckerei und Café in Detmold: Brot, Frühstück, Vorbestellung – Krume</title>
+  <meta name="description" content="Bäckerei und Café in der Detmolder Altstadt. Sauerteigbrot ab 9 Uhr, Frühstück bis 12 Uhr. Brot vorbestellen und fertig verpackt abholen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbfbfa">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Bäckerei und Café" (Bergmann AI). Fantasie-Marke "Bäckerei Krume".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 20c0-7 5-12 12-12s12 5 12 12c0 3-2 4-4 4H8c-2 0-4-1-4-4Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 12.500 13.500 19M17 11.500 19.500 18" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Bäckerei Krume, zum Anfang der Seite"><span class="marke__wort">Krume</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#ofen">Aus dem Ofen</a></li><li><a href="#brote">Brote</a></li><li><a href="#fruehstueck">Frühstück</a></li><li><a href="#besuch">Besuch</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#vorbestellen">Brot vorbestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><span class="marke__wort">Krume</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#ofen">Aus dem Ofen</a></li><li><a href="#brote">Brote</a></li><li><a href="#fruehstueck">Frühstück</a></li><li><a href="#besuch">Besuch</a></li><li><a href="#vorbestellen">Brot vorbestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Frisch gebackene Sauerteigbrote auf dem Gitter" style="background:#72462b" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Bäckerei und Café in Detmold</h1>
+    <div class="held__reihe">
+      <p class="held__fakt"><span data-heute>Täglich geöffnet</span><span class="held__trenner" aria-hidden="true"></span><span>Krumme Straße, Altstadt</span></p>
+      <div class="knoepfe"><a class="knopf knopf--haupt" href="#brote">Brot vorbestellen</a><a class="knopf knopf--neben" href="#fruehstueck">Frühstückskarte</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ofen" id="ofen" aria-labelledby="ofen-t">
+  <div class="ofen__foto"><picture><source type="image/avif" srcset="assets/img/croissant-800.avif 800w, assets/img/croissant-1200.avif 1200w, assets/img/croissant-1800.avif 1800w, assets/img/croissant-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/croissant-1200.webp" width="2400" height="1799" alt="Croissants, auf die Puderzucker rieselt" style="background:#413831" loading="lazy" decoding="async"></picture></div>
+  <div class="ofen__text">
+    <h2 class="titel" id="ofen-t" data-zeigen>Was wann aus dem Ofen kommt</h2>
+    <ol class="ofen__plan" data-ofen>
+      <li data-ab="6" data-zeigen style="--i:1"><span class="ofen__zeit">6 Uhr</span><span class="ofen__was">Brötchen, Brezeln, Laugenstangen</span></li><li data-ab="7" data-zeigen style="--i:2"><span class="ofen__zeit">7 Uhr</span><span class="ofen__was">Buttercroissants und Schnecken</span></li><li data-ab="9" data-zeigen style="--i:3"><span class="ofen__zeit">9 Uhr</span><span class="ofen__was">Sauerteigbrote, noch warm</span></li><li data-ab="12" data-zeigen style="--i:4"><span class="ofen__zeit">12 Uhr</span><span class="ofen__was">Belegte Brote und Suppe</span></li><li data-ab="14" data-zeigen style="--i:5"><span class="ofen__zeit">14 Uhr</span><span class="ofen__was">Blechkuchen und Streuseltaler</span></li>
+    </ol>
+    <p class="ofen__satz" data-zeigen style="--i:6">Gebacken wird hinter dem Laden. Durch die Scheibe können Sie zusehen.</p>
+  </div>
+</section>
+
+<section class="teil" id="brote" aria-labelledby="brote-t">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <h2 class="titel" id="brote-t" data-zeigen>Brot zum Mitnehmen oder Vorbestellen</h2>
+      <p class="lead" data-zeigen style="--i:1">Tippen Sie auf Plus. Ihre Bestellung steht dann unten im Formular.</p>
+    </div>
+    <ul class="brote" data-zeigen>
+      <li class="brot"><div class="foto"><picture><source type="image/avif" srcset="assets/img/sauerteig-480.avif 480w, assets/img/sauerteig-800.avif 800w, assets/img/sauerteig-1200.avif 1200w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/sauerteig-800.webp" width="1200" height="1200" alt="Sauerteigbrot mit dunkler Kruste" style="background:#90542d" loading="lazy" decoding="async"></picture></div>
+        <div class="brot__text"><h3>Sauerteig</h3><p>Weizen, Wasser, Salz, Sauerteig. Zwei Tage geführt.</p><div class="brot__kauf"><p class="brot__preis"><b>5,90 €</b> <span>1 kg</span></p><div class="menge" data-menge data-name="Sauerteig" data-preis="5.9"><button type="button" data-weniger aria-label="Sauerteig: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">1</output><button type="button" data-mehr aria-label="Sauerteig: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div></li><li class="brot"><div class="foto"><picture><source type="image/avif" srcset="assets/img/roggen-480.avif 480w, assets/img/roggen-800.avif 800w, assets/img/roggen-1200.avif 1200w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/roggen-800.webp" width="1200" height="1200" alt="Roggenbrot mit aufgerissener Mehlkruste" style="background:#75655b" loading="lazy" decoding="async"></picture></div>
+        <div class="brot__text"><h3>Roggenkruste</h3><p>Kräftig und saftig, bleibt lange frisch.</p><div class="brot__kauf"><p class="brot__preis"><b>5,40 €</b> <span>1 kg</span></p><div class="menge" data-menge data-name="Roggenkruste" data-preis="5.4"><button type="button" data-weniger aria-label="Roggenkruste: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-mehr aria-label="Roggenkruste: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div></li><li class="brot"><div class="foto"><picture><source type="image/avif" srcset="assets/img/koerner-480.avif 480w, assets/img/koerner-800.avif 800w, assets/img/koerner-1200.avif 1200w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/koerner-800.webp" width="1200" height="1201" alt="Rundes Brot mit Sonnenblumenkernen" style="background:#5e4632" loading="lazy" decoding="async"></picture></div>
+        <div class="brot__text"><h3>Kernbrot</h3><p>Sonnenblumenkerne innen und außen.</p><div class="brot__kauf"><p class="brot__preis"><b>5,20 €</b> <span>750 g</span></p><div class="menge" data-menge data-name="Kernbrot" data-preis="5.2"><button type="button" data-weniger aria-label="Kernbrot: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-mehr aria-label="Kernbrot: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div></li><li class="brot"><div class="foto"><picture><source type="image/avif" srcset="assets/img/hoernchen-480.avif 480w, assets/img/hoernchen-800.avif 800w, assets/img/hoernchen-1200.avif 1200w, assets/img/hoernchen-1600.avif 1600w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/hoernchen-800.webp" width="1600" height="1600" alt="Croissant auf einem weißen Teller" style="background:#b2a091" loading="lazy" decoding="async"></picture></div>
+        <div class="brot__text"><h3>Buttercroissant</h3><p>Drei Tage Teigruhe, nur Butter.</p><div class="brot__kauf"><p class="brot__preis"><b>2,30 €</b> <span>Stück</span></p><div class="menge" data-menge data-name="Buttercroissant" data-preis="2.3"><button type="button" data-weniger aria-label="Buttercroissant: eins weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-mehr aria-label="Buttercroissant: eins mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div></li>
+    </ul>
+    <div class="korb" data-zeigen>
+      <p><span data-korb-zahl>1 Teil</span>, zusammen <b data-korb-summe>5,90 €</b></p>
+      <a class="knopf knopf--haupt" href="#vorbestellen">Zur Vorbestellung</a>
+      <p class="korb__klein">Bezahlt wird bei der Abholung. Zutaten und Allergene stehen in der Mappe an der Theke.</p>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="fruehstueck" aria-labelledby="fruehstueck-t">
+  <div class="wrap frueh">
+    <div class="foto frueh__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/kaffee-800.avif 800w, assets/img/kaffee-1200.avif 1200w, assets/img/kaffee-1800.avif 1800w, assets/img/kaffee-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 560px"><img src="assets/img/kaffee-1200.webp" width="2400" height="1800" alt="Cappuccino mit Milchschaumblatt, daneben Schokocroissants" style="background:#9e7554" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="fruehstueck-t" data-zeigen>Frühstück bis 12 Uhr</h2>
+      <dl class="karte">
+        <div data-zeigen><dt>Kleines Krume</dt><dd class="karte__preis">6,90 €</dd><dd>Zwei Brötchen, Butter, Marmelade, Filterkaffee</dd></div>
+        <div data-zeigen style="--i:1"><dt>Käse und Schinken</dt><dd class="karte__preis">10,80 €</dd><dd>Brotkorb, drei Käse, Schinken, Ei, Obst</dd></div>
+        <div data-zeigen style="--i:2"><dt>Rührei auf Sauerteig</dt><dd class="karte__preis">9,40 €</dd><dd>Mit Schnittlauch und Tomate</dd></div>
+        <div data-zeigen style="--i:3"><dt>Haferbrei</dt><dd class="karte__preis">6,50 €</dd><dd>Mit Hafermilch, Apfel und Nüssen, vegan</dd></div>
+        <div data-zeigen style="--i:4"><dt>Cappuccino</dt><dd class="karte__preis">3,40 €</dd><dd>Mit Kuhmilch oder Hafermilch</dd></div>
+      </dl>
+      <p data-zeigen style="--i:5">Ab sechs Personen reservieren wir gern einen Tisch.<br><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Tisch reservieren</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="besuch" id="besuch" aria-labelledby="besuch-t">
+  <picture class="besuch__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/bar-hoch-560.avif 560w, assets/img/bar-hoch-840.avif 840w, assets/img/bar-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/bar-hoch-840.webp"><source type="image/avif" srcset="assets/img/bar-1280.avif 1280w, assets/img/bar-1920.avif 1920w, assets/img/bar-2560.avif 2560w" sizes="100vw"><img src="assets/img/bar-1920.webp" width="2560" height="1440" alt="Kaffeetheke mit Siebträger, Regalen und warmen Lampen" style="background:#756d68" loading="lazy" decoding="async"></picture>
+  <div class="wrap besuch__in">
+    <div class="besuch__schild" data-zeigen>
+      <h2 class="titel" id="besuch-t">Krumme Straße, Altstadt</h2>
+      <dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>6–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>6–14 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>8–12 Uhr</dd></div></dl>
+      <p>Café mit 24 Plätzen, bei Sonne auch draußen. Hunde dürfen mit.</p>
+      <p class="links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Krumme+Straße,+Detmold" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="vorbestellen" aria-labelledby="vorbestellen-t">
+  <div class="wrap bestell">
+    <div>
+      <h2 class="titel" id="vorbestellen-t" data-zeigen>Vorbestellen und abholen</h2>
+      <p class="lead" data-zeigen style="--i:1">Bis 16 Uhr bestellt, am nächsten Morgen fertig. Wir legen alles mit Ihrem Namen zurück.</p>
+      <div class="foto bestell__foto" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 560px"><img src="assets/img/theke-1200.webp" width="2400" height="1349" alt="Theke mit Broten und Gebäck hinter Glas" style="background:#8d7e6c" loading="lazy" decoding="async"></picture></div>
+    </div>
+    <form class="form" data-form data-empfaenger="bestellung@baeckerei-krume.example" data-betreff="Vorbestellung" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir antworten, sobald sie notiert ist." novalidate>
+      <div class="feld feld--breit"><label for="f-bestellung">Ihre Bestellung</label><textarea id="f-bestellung" name="Bestellung" rows="3" aria-describedby="h-f-bestellung"></textarea><p class="feld__hilfe" id="h-f-bestellung">Kommt aus der Brotliste. Torten und Wünsche einfach dazuschreiben.</p></div>
+      <div class="feld"><label for="f-abholtag">Abholtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-abholtag" name="Abholtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abholtag"></div><p class="fehler" id="e-f-abholtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>6 bis 9 Uhr</option><option>9 bis 12 Uhr</option><option>12 bis 15 Uhr</option><option>15 bis 18 Uhr</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Vorbestellung schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Bäckerei Krume, zum Anfang der Seite"><span class="marke__wort">Krume</span></a>
+    <p class="fuss__zeile">Bäckerei Krume, Krumme Straße, Detmold-Altstadt</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten, Gewichte und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#vorbestellen">Brot vorbestellen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
