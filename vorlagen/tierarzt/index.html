@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tierarzt in Sassenberg: Hund, Katze, Kaninchen – Praxis Lappenbrink</title>
+  <meta name="description" content="Tierarztpraxis in Sassenberg für Hund, Katze und Heimtiere. Prüfen, ob es ein Notfall ist, und den Termin anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/signika-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Tierarzt" (Bergmann AI). Fantasie-Marke "Tierarztpraxis Lappenbrink".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M2 18h6l3-9 5 17 4-12 2 4h8" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Tierarztpraxis Lappenbrink, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lappenbrink</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#notfall">Notfall?</a></li><li><a href="#herz">Herzschlag</a></li><li><a href="#kosten">Kosten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lappenbrink</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#notfall">Notfall?</a></li><li><a href="#herz">Herzschlag</a></li><li><a href="#kosten">Kosten</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-ekg="180">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/katze-hoch-560.avif 560w, assets/img/katze-hoch-840.avif 840w, assets/img/katze-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/katze-hoch-840.webp"><source type="image/avif" srcset="assets/img/katze-1280.avif 1280w, assets/img/katze-1920.avif 1920w, assets/img/katze-2560.avif 2560w" sizes="100vw"><img src="assets/img/katze-1920.webp" width="2560" height="1440" alt="Getigerte Katze mit grünen Augen schaut direkt in die Kamera, das Maul leicht offen" style="background:#7b7570" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Tierarzt in Sassenberg</h1>
+    <canvas class="ekg" aria-hidden="true"></canvas>
+    <div class="held__unten"><p class="held__lead">Hund, Katze, Kaninchen und Co. Samstags von 9 bis 11 Uhr ohne Termin.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#notfall">Ist es ein Notfall?</a></div></div>
+  </div>
+</section>
+
+<section class="fall" id="notfall" aria-labelledby="notfall-t" data-fall>
+  <div class="wrap fall__in">
+    <div><h2 class="titel" id="notfall-t" data-zeigen>Was ist los?</h2>
+    <ul class="faelle"><li><button type="button" aria-pressed="true" data-art="sofort" data-text="Beim Hund kann der Magen verdreht sein. Da zählt jede Minute: anrufen und losfahren.">Bauch ist dick, würgt ohne Erfolg</button></li><li><button type="button" aria-pressed="false" data-art="sofort" data-text="Die Harnröhre kann verstopft sein. Das wartet nicht bis morgen.">Kater kann nicht pinkeln</button></li><li><button type="button" aria-pressed="false" data-art="sofort" data-text="Nichts eingeben. Verpackung oder Rest mitnehmen und unterwegs anrufen.">Hat etwas Giftiges gefressen</button></li><li><button type="button" aria-pressed="false" data-art="sofort" data-text="Ruhig halten, wenig bewegen, Fenster im Auto auf. Rufen Sie an, damit wir bereitstehen.">Atmet schwer</button></li><li><button type="button" aria-pressed="false" data-art="heute" data-text="Der Darm braucht ständig Nachschub. Nach einem halben Tag ohne Futter bitte kommen.">Kaninchen frisst nicht mehr</button></li><li><button type="button" aria-pressed="false" data-art="heute" data-text="Nicht reiben lassen, nichts hineintropfen. Wir schieben Sie heute dazwischen.">Auge zugekniffen oder trüb</button></li><li><button type="button" aria-pressed="false" data-art="heute" data-text="Sauberes Tuch darauf. Auch kleine Löcher entzünden sich oft in der Tiefe.">Bisswunde</button></li><li><button type="button" aria-pressed="false" data-art="termin" data-text="Schonen, kurze Leine. Wird es schlimmer oder tritt das Bein gar nicht mehr auf: melden.">Humpelt, frisst aber normal</button></li><li><button type="button" aria-pressed="false" data-art="termin" data-text="Bringen Sie mit, was das Tier frisst, und seit wann es juckt.">Kratzt sich ständig</button></li><li><button type="button" aria-pressed="false" data-art="termin" data-text="Mit der Zeckenzange gerade herausziehen. Bleibt die Stelle dick, schauen wir sie an.">Zecke sitzt fest</button></li></ul></div>
+    <div class="urteil" data-art="sofort" aria-live="polite"><div><b data-u-titel></b><p data-u-text></p></div><div><a class="knopf urteil__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Praxis anrufen</a><a class="knopf urteil__termin" href="#termin" data-weiter>Termin anfragen</a><p class="urteil__hinweis">Das ersetzt keine Untersuchung. Im Zweifel anrufen. Außerhalb der Zeiten sagt die Ansage, wer Notdienst hat.</p></div></div>
+  </div>
+</section>
+
+<section class="herz" id="herz" aria-labelledby="herz-t" data-herz data-ekg="180">
+  <picture class="herz__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kitten-hoch-560.avif 560w, assets/img/kitten-hoch-840.avif 840w, assets/img/kitten-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kitten-hoch-840.webp"><source type="image/avif" srcset="assets/img/kitten-1280.avif 1280w, assets/img/kitten-1920.avif 1920w, assets/img/kitten-2560.avif 2560w" sizes="100vw"><img src="assets/img/kitten-1920.webp" width="2560" height="1439" alt="Ein weißes Kätzchen wird mit dem Stethoskop abgehört" style="background:#866c5d" loading="lazy" decoding="async"></picture>
+  <div class="herz__blende" aria-hidden="true"></div>
+  <div class="wrap herz__in">
+    <div class="herz__oben"><h2 class="titel" id="herz-t">So schnell <br>schlägt es</h2><p class="herz__zahl" aria-live="polite"><b data-zahl>180</b><span data-spanne>140 bis 220 Schläge in der Minute</span></p></div>
+    <canvas class="ekg" aria-hidden="true"></canvas>
+    <div class="herz__unten"><div class="wahl" role="group" aria-label="Tier" data-wahl="tier"><button type="button" aria-pressed="true" data-wert="180">Katze</button><button type="button" aria-pressed="false" data-wert="95">Großer Hund</button><button type="button" aria-pressed="false" data-wert="125">Kleiner Hund</button><button type="button" aria-pressed="false" data-wert="225">Kaninchen</button><button type="button" aria-pressed="false" data-wert="305">Meerschweinchen</button><button type="button" aria-pressed="false" data-wert="70">Sie</button></div><button type="button" class="knopf herz__ton" aria-pressed="false" data-ton>Herzschlag hören</button></div>
+  </div>
+</section>
+
+<section class="voll" id="kosten" aria-labelledby="kosten-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/praxis-hoch-560.avif 560w, assets/img/praxis-hoch-840.avif 840w, assets/img/praxis-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/praxis-hoch-840.webp"><source type="image/avif" srcset="assets/img/praxis-1280.avif 1280w, assets/img/praxis-1920.avif 1920w, assets/img/praxis-2560.avif 2560w" sizes="100vw"><img src="assets/img/praxis-1920.webp" width="2560" height="1440" alt="Zwei Tierärzte halten und untersuchen einen Hund auf dem Behandlungstisch" style="background:#767172" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="kosten-t" data-zeigen>Was es kostet, <br>sagen wir vorher</h2>
+    <dl class="kosten"><div data-zeigen><dt>23,62 €</dt><dd>Untersuchung mit Beratung für Hund oder Katze, einfacher Satz der Gebührenordnung, ohne Mehrwertsteuer</dd></div><div data-zeigen style="--i:1"><dt>50 €</dt><dd>Gebühr im Notdienst, einmal je Besuch, dazu der höhere Satz</dd></div><div data-zeigen style="--i:2"><dt>Vorher</dt><dd>Vor jeder Operation bekommen Sie den Betrag schriftlich. Raten sind möglich.</dd></div></dl></div>
+</section>
+
+<section class="teil" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Termin für Ihr Tier</h2><p class="lead" data-zeigen style="--i:1">Impfpass mitbringen, Katzen bitte in der Box. Ängstliche Tiere dürfen im Auto warten, wir holen Sie ab.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/arm-800.avif 800w, assets/img/arm-1200.avif 1200w, assets/img/arm-1800.avif 1800w, assets/img/arm-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/arm-1200.webp" width="2400" height="1500" alt="Ein getigertes Kätzchen liegt auf dem Schoß und hebt die Pfote" style="background:#9e938c" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2"><dt>Mo, Di</dt><dd>8–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>8–13 Uhr</dd></div><div data-tage="4"><dt>Do</dt><dd>8–19 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–17 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–11 Uhr, offene Sprechstunde</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Von-Galen-Straße,+Sassenberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="praxis@lappenbrink.example" data-betreff="Terminanfrage Tierarztpraxis" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit einer Uhrzeit. Bei einem Notfall bitte anrufen." novalidate>
+      <fieldset class="feld feld--breit"><legend>Tier</legend><div class="chips"><label class="chip"><input type="radio" name="Tier" value="Hund" checked><span>Hund</span></label><label class="chip"><input type="radio" name="Tier" value="Katze"><span>Katze</span></label><label class="chip"><input type="radio" name="Tier" value="Kaninchen"><span>Kaninchen</span></label><label class="chip"><input type="radio" name="Tier" value="Anderes"><span>Anderes</span></label></div></fieldset>
+      <div class="feld"><label for="f-name-des-tiers">Name des Tiers</label><div class="feld__zeile"><input id="f-name-des-tiers" name="Name des Tiers" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-alter">Alter</label><select id="f-alter" name="Alter"><option>unter 1 Jahr</option><option>1 bis 7 Jahre</option><option>über 7 Jahre</option><option>Weiß ich nicht</option></select></div>
+      <div class="feld"><label for="f-grund">Was ist los?</label><div class="feld__zeile"><input id="f-grund" name="Grund" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Medikamente oder Vorgeschichte</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Tierarztpraxis Lappenbrink, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lappenbrink</span></a>
+    <p class="fuss__zeile">Tierarztpraxis Lappenbrink, Von-Galen-Straße, Sassenberg</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
