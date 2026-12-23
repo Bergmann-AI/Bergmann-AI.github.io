@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tischlerei in Paderborn: Küchen, Treppen, Möbel nach Maß – Kernholz</title>
+  <meta name="description" content="Tischlerei in Paderborn-Schloß Neuhaus. Küchen, Treppen und Einbauschränke nach Maß. Aufmaß, Zeichnung, Bau und Montage aus einer Werkstatt.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f5f3">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Tischlerei" (Bergmann AI). Fantasie-Marke "Tischlerei Kernholz".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 8.500a7.500 7.500 0 1 0 7.500 7.500c0-2.500-2-4.500-4.500-4.500a4.500 4.500 0 0 0-4.500 4.500 2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Tischlerei Kernholz, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kernholz</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#arbeiten">Arbeiten</a></li><li><a href="#holz">Holz</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#werkstatt">Werkstatt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Möbel anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kernholz</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#arbeiten">Arbeiten</a></li><li><a href="#holz">Holz</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#werkstatt">Werkstatt</a></li><li><a href="#anfrage">Möbel anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Tischler hobelt ein Brett an der Werkbank" style="background:#493b40" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Tischlerei in&nbsp;Paderborn</h1>
+    <p class="held__lead">Küchen, Treppen und Schränke, die auf den Zentimeter passen. Gezeichnet, gebaut und montiert von denselben Leuten.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Möbel anfragen</a><a class="knopf knopf--neben" href="#arbeiten">Arbeiten ansehen</a></div>
+    <p class="held__fakt"><span data-heute>Werkstatt Mo bis Fr ab 7 Uhr</span><span class="held__trenner" aria-hidden="true"></span><span>Schloß Neuhaus</span></p>
+  </div>
+</section>
+
+<section class="arbeiten" id="arbeiten" aria-labelledby="arbeiten-t">
+  <div class="wrap arbeiten__kopf">
+    <h2 class="titel" id="arbeiten-t" data-zeigen>Nach Maß heißt: für diese eine Wand</h2>
+    <p class="lead" data-zeigen style="--i:1">Schiefe Böden, Dachschrägen, Rohre in der Ecke. Ihr Raum wird ausgemessen und das Möbel genau dafür gebaut.</p>
+  </div>
+  <div class="wand">
+    <a href="#anfrage" data-setze="Möbel=Küche" data-zeigen><picture><source type="image/avif" srcset="assets/img/kueche-800.avif 800w, assets/img/kueche-1200.avif 1200w, assets/img/kueche-1800.avif 1800w" sizes="(max-width: 760px) 100vw, 34vw"><img src="assets/img/kueche-1200.webp" width="1800" height="2400" alt="Küche mit Holzfronten und großem Fenster" style="background:#b2a99f" loading="lazy" decoding="async"></picture><span class="wand__text"><b>Küchen</b><span>Fronten, Arbeitsplatte, Auszüge, samt Einbau Ihrer Geräte.</span></span></a>
+    <a href="#anfrage" data-setze="Möbel=Treppe" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/treppe-800.avif 800w, assets/img/treppe-1200.avif 1200w, assets/img/treppe-1800.avif 1800w" sizes="(max-width: 760px) 100vw, 34vw"><img src="assets/img/treppe-1200.webp" width="1800" height="2400" alt="Geschwungene Holztreppe mit Handlauf" style="background:#7e674c" loading="lazy" decoding="async"></picture><span class="wand__text"><b>Treppen</b><span>Neue Stufen, neuer Handlauf oder die ganze Treppe.</span></span></a>
+    <a href="#anfrage" data-setze="Möbel=Einbauschrank" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/schrank-800.avif 800w, assets/img/schrank-1200.avif 1200w, assets/img/schrank-1800.avif 1800w" sizes="(max-width: 760px) 100vw, 34vw"><img src="assets/img/schrank-1200.webp" width="1800" height="2400" alt="Raumhohe Schränke aus Holz" style="background:#a48265" loading="lazy" decoding="async"></picture><span class="wand__text"><b>Einbauschränke</b><span>Vom Boden bis zur Decke, auch unter der Schräge.</span></span></a>
+  </div>
+</section>
+
+<section class="teil" id="holz" aria-labelledby="holz-t">
+  <div class="wrap">
+    <h2 class="titel" id="holz-t" data-zeigen>Welches Holz soll es sein?</h2>
+    <div class="reiter holz__reiter" role="tablist" aria-label="Holzart" data-reiter>
+      <button class="reiter__knopf" type="button" role="tab" id="holz-k-0" aria-controls="holz-0" aria-selected="true">Eiche</button><button class="reiter__knopf" type="button" role="tab" id="holz-k-1" aria-controls="holz-1" aria-selected="false" tabindex=-1>Nussbaum</button><button class="reiter__knopf" type="button" role="tab" id="holz-k-2" aria-controls="holz-2" aria-selected="false" tabindex=-1>Kiefer</button><button class="reiter__knopf" type="button" role="tab" id="holz-k-3" aria-controls="holz-3" aria-selected="false" tabindex=-1>Ahorn</button>
+      <span class="reiter__marke" aria-hidden="true"></span>
+    </div>
+    <div class="tafeln">
+      <div class="tafel holz__tafel ist-aktiv" role="tabpanel" id="holz-0" aria-labelledby="holz-k-0" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/eiche-800.avif 800w, assets/img/eiche-1200.avif 1200w, assets/img/eiche-1800.avif 1800w, assets/img/eiche-2400.avif 2400w" sizes="100vw"><img src="assets/img/eiche-1200.webp" width="2400" height="914" alt="Holz mit ruhiger, hellbrauner Maserung" style="background:#a8856d" loading="lazy" decoding="async"></picture></div>
+        <dl class="holz__daten"><div><dt>So ist es</dt><dd>Hart und langlebig. Wird mit den Jahren etwas dunkler.</dd></div><div><dt>Dafür nehmen wir es</dt><dd>Küchenfronten, Tische, Treppenstufen</dd></div><div><dt>Gut zu wissen</dt><dd>Geölt lässt sich ein Kratzer einfach ausschleifen.</dd></div></dl>
+        <a class="textlink" href="#anfrage" data-setze="Holz=Eiche">Möbel in Eiche anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div><div class="tafel holz__tafel" role="tabpanel" id="holz-1" aria-labelledby="holz-k-1" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/nussbaum-800.avif 800w, assets/img/nussbaum-1200.avif 1200w, assets/img/nussbaum-1800.avif 1800w, assets/img/nussbaum-2400.avif 2400w" sizes="100vw"><img src="assets/img/nussbaum-1200.webp" width="2400" height="915" alt="Dunkles, rötlich braunes Holz mit Adern" style="background:#77533e" loading="lazy" decoding="async"></picture></div>
+        <dl class="holz__daten"><div><dt>So ist es</dt><dd>Dunkel, warm und fein gemasert. Jede Platte sieht anders aus.</dd></div><div><dt>Dafür nehmen wir es</dt><dd>Sideboards, Betten, einzelne Möbel</dd></div><div><dt>Gut zu wissen</dt><dd>Im Sonnenlicht wird Nussbaum heller. Das sagen wir lieber vorher.</dd></div></dl>
+        <a class="textlink" href="#anfrage" data-setze="Holz=Nussbaum">Möbel in Nussbaum anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div><div class="tafel holz__tafel" role="tabpanel" id="holz-2" aria-labelledby="holz-k-2" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/kiefer-800.avif 800w, assets/img/kiefer-1200.avif 1200w, assets/img/kiefer-1800.avif 1800w, assets/img/kiefer-2400.avif 2400w" sizes="100vw"><img src="assets/img/kiefer-1200.webp" width="2400" height="915" alt="Helles Kiefernholz mit Ästen" style="background:#da9e67" loading="lazy" decoding="async"></picture></div>
+        <dl class="holz__daten"><div><dt>So ist es</dt><dd>Leicht, günstig, mit sichtbaren Ästen. Bekommt schneller Dellen.</dd></div><div><dt>Dafür nehmen wir es</dt><dd>Regale, Kinderzimmer, Einbauten zum Streichen</dd></div><div><dt>Gut zu wissen</dt><dd>Harz an den Ästen sperren wir vor dem Lackieren ab.</dd></div></dl>
+        <a class="textlink" href="#anfrage" data-setze="Holz=Kiefer">Möbel in Kiefer anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div><div class="tafel holz__tafel" role="tabpanel" id="holz-3" aria-labelledby="holz-k-3" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/ahorn-800.avif 800w, assets/img/ahorn-1200.avif 1200w, assets/img/ahorn-1800.avif 1800w, assets/img/ahorn-2400.avif 2400w" sizes="100vw"><img src="assets/img/ahorn-1200.webp" width="2400" height="915" alt="Sehr helles Holz mit feiner Zeichnung" style="background:#f0cebc" loading="lazy" decoding="async"></picture></div>
+        <dl class="holz__daten"><div><dt>So ist es</dt><dd>Fast weiß und feinporig. Lässt kleine Räume größer wirken.</dd></div><div><dt>Dafür nehmen wir es</dt><dd>Arbeitsplatten, Schubladen, Garderoben</dd></div><div><dt>Gut zu wissen</dt><dd>Mit weißem Öl bleibt der helle Ton länger erhalten.</dd></div></dl>
+        <a class="textlink" href="#anfrage" data-setze="Holz=Ahorn">Möbel in Ahorn anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="wrap">
+    <h2 class="titel" id="ablauf-t" data-zeigen>Vier Schritte bis zum fertigen Möbel</h2>
+    <ol class="ablauf">
+      <li data-zeigen><div class="foto"><picture><source type="image/avif" srcset="assets/img/anreissen-480.avif 480w, assets/img/anreissen-800.avif 800w, assets/img/anreissen-1200.avif 1200w, assets/img/anreissen-1600.avif 1600w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/anreissen-800.webp" width="1600" height="1600" alt="Hand zeichnet mit dem Bleistift auf ein Brett" style="background:#a38c71" loading="lazy" decoding="async"></picture></div><div><h3>Aufmaß bei Ihnen</h3><p>Sie zeigen uns den Raum: Was soll hinein, wer benutzt es, was stört heute?</p></div></li>
+      <li data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/stecheisen-480.avif 480w, assets/img/stecheisen-800.avif 800w, assets/img/stecheisen-1200.avif 1200w, assets/img/stecheisen-1600.avif 1600w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/stecheisen-800.webp" width="1600" height="1601" alt="Stecheisen hebt einen feinen Span ab" style="background:#bf9261" loading="lazy" decoding="async"></picture></div><div><h3>Zeichnung und Preis</h3><p>Sie bekommen eine Zeichnung mit Maßen und einen festen Preis. Ändern kostet hier noch nichts.</p></div></li>
+      <li data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/drehen-480.avif 480w, assets/img/drehen-800.avif 800w, assets/img/drehen-1200.avif 1200w, assets/img/drehen-1600.avif 1600w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/drehen-800.webp" width="1600" height="1600" alt="Werkstück dreht sich in der Drechselbank" style="background:#9c826d" loading="lazy" decoding="async"></picture></div><div><h3>Bau in der Werkstatt</h3><p>Kommen Sie gern vorbei, solange das Möbel noch auf der Werkbank steht.</p></div></li>
+      <li data-zeigen style="--i:3"><div class="foto"><picture><source type="image/avif" srcset="assets/img/hobel-480.avif 480w, assets/img/hobel-800.avif 800w, assets/img/hobel-1200.avif 1200w, assets/img/hobel-1600.avif 1600w" sizes="(max-width: 760px) 40vw, 300px"><img src="assets/img/hobel-800.webp" width="1600" height="1599" alt="Handhobel mit frischen Holzspänen" style="background:#706161" loading="lazy" decoding="async"></picture></div><div><h3>Montage</h3><p>Aufbau und Anpassung bei Ihnen. Verpackung und Staub nehmen wir wieder mit.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="halle" id="werkstatt" aria-labelledby="werkstatt-t">
+  <picture class="halle__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/werkstatt-hoch-560.avif 560w, assets/img/werkstatt-hoch-840.avif 840w, assets/img/werkstatt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/werkstatt-hoch-840.webp"><source type="image/avif" srcset="assets/img/werkstatt-1280.avif 1280w, assets/img/werkstatt-1920.avif 1920w, assets/img/werkstatt-2560.avif 2560w" sizes="100vw"><img src="assets/img/werkstatt-1920.webp" width="2560" height="1439" alt="Alte Holzwerkstatt mit Hobelbänken und Werkzeug" style="background:#5d4135" loading="lazy" decoding="async"></picture>
+  <div class="halle__blende" aria-hidden="true"></div>
+  <div class="wrap halle__in">
+    <h2 class="titel" id="werkstatt-t" data-zeigen>Residenzstraße, Schloß Neuhaus</h2>
+    <div class="halle__reihe">
+      <p data-zeigen style="--i:1">In der Werkstatt liegen Holzmuster, Griffe und Öle. Nehmen Sie ein Stück mit und legen Sie es zu Hause ins Licht.</p>
+      <div data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–16:30 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7–13 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>nach Absprache</dd></div></dl></div>
+      <p class="halle__links" data-zeigen style="--i:3"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Schloß+Neuhaus,+Paderborn" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap anfrage">
+    <div class="anfrage__links">
+      <h2 class="titel" id="anfrage-t" data-zeigen>Möbel anfragen</h2>
+      <p class="lead" data-zeigen style="--i:1">Grobe Maße reichen. Sie bekommen einen Rückruf mit ein paar Fragen und einen Termin zum Ausmessen.</p>
+      <div class="klappen" data-zeigen style="--i:2">
+        <details><summary>Was kostet ein Einbauschrank? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Das hängt von Größe, Holz und Innenleben ab. Nennen Sie uns ein Budget, dann zeichnen wir passend dazu.</p></details>
+        <details><summary>Wie lange dauert es? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Das hängt vom Möbel und von der Auftragslage ab. Den Termin für die Montage nennen wir mit dem Angebot.</p></details>
+        <details><summary>Reparieren Sie auch? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ja. Alte Tische, Türen und Fenster arbeiten wir auf, wenn sich der Aufwand lohnt. Ein Foto genügt für eine erste Einschätzung.</p></details>
+      </div>
+    </div>
+    <form class="form" data-form data-empfaenger="anfrage@tischlerei-kernholz.example" data-betreff="Anfrage Möbel nach Maß" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto der Stelle können Sie dort gleich anhängen." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was sollen wir bauen?</legend><div class="chips"><label class="chip"><input type="radio" name="Möbel" value="Einbauschrank" checked><span>Einbauschrank</span></label><label class="chip"><input type="radio" name="Möbel" value="Küche"><span>Küche</span></label><label class="chip"><input type="radio" name="Möbel" value="Treppe"><span>Treppe</span></label><label class="chip"><input type="radio" name="Möbel" value="Tisch"><span>Tisch</span></label><label class="chip"><input type="radio" name="Möbel" value="Regal"><span>Regal</span></label><label class="chip"><input type="radio" name="Möbel" value="Reparatur"><span>Reparatur</span></label><label class="chip"><input type="radio" name="Möbel" value="Etwas anderes"><span>Etwas anderes</span></label></div></fieldset>
+      <fieldset class="feld feld--breit"><legend>Welches Holz?</legend><div class="chips"><label class="chip"><input type="radio" name="Holz" value="Weiß ich noch nicht" checked><span>Weiß ich noch nicht</span></label><label class="chip"><input type="radio" name="Holz" value="Eiche"><span>Eiche</span></label><label class="chip"><input type="radio" name="Holz" value="Nussbaum"><span>Nussbaum</span></label><label class="chip"><input type="radio" name="Holz" value="Kiefer"><span>Kiefer</span></label><label class="chip"><input type="radio" name="Holz" value="Ahorn"><span>Ahorn</span></label><label class="chip"><input type="radio" name="Holz" value="Lackiert"><span>Lackiert</span></label></div></fieldset>
+      <fieldset class="feld feld--breit"><legend>Ungefähre Maße in Zentimetern</legend><div class="masse">
+        <label>Breite<input type="number" inputmode="numeric" min="1" name="Breite in cm"></label><span aria-hidden="true">×</span>
+        <label>Höhe<input type="number" inputmode="numeric" min="1" name="Höhe in cm"></label><span aria-hidden="true">×</span>
+        <label>Tiefe<input type="number" inputmode="numeric" min="1" name="Tiefe in cm"></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-ort">Ort</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off"></div></div>
+      <div class="feld feld--breit"><label for="f-beschreibung">Was sollten wir noch wissen?</label><textarea id="f-beschreibung" name="Beschreibung" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Tischlerei Kernholz, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kernholz</span></a>
+    <p class="fuss__zeile">Tischlerei Kernholz, Residenzstraße, Paderborn-Schloß Neuhaus</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Zeiten, Adresse und Angaben zum Ablauf sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Möbel anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

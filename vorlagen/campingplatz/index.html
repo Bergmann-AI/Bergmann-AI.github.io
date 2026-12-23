@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Campingplatz am Möhnesee: Zelt, Wohnmobil, Mietzelt – Kiefernbucht</title>
+  <meta name="description" content="Campingplatz direkt am Möhnesee. Preis für Ihre Nächte ausrechnen, Platz anfragen. Zeltwiese, Stellplätze mit Strom, Mietzelte, Badestelle.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/grandstander-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mulish-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Campingplatz" (Bergmann AI). Fantasie-Marke "Kiefernbucht Camping".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 4 30 28H20l-4-8-4 8H2z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Kiefernbucht Camping, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kiefernbucht</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#preise">Preise</a></li><li><a href="#plaetze">Plätze</a></li><li><a href="#anreise">Anreise</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Platz anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kiefernbucht</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#preise">Preise</a></li><li><a href="#plaetze">Plätze</a></li><li><a href="#anreise">Anreise</a></li><li><a href="#anfrage">Platz anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-uhr>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tag-hoch-560.avif 560w, assets/img/tag-hoch-840.avif 840w, assets/img/tag-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tag-hoch-840.webp"><source type="image/avif" srcset="assets/img/tag-1280.avif 1280w, assets/img/tag-1920.avif 1920w, assets/img/tag-2560.avif 2560w" sizes="100vw"><img src="assets/img/tag-1920.webp" width="2560" height="1439" alt="Rotes Zelt unter Kiefern direkt am See, daneben eine Hängematte" style="background:#605048" fetchpriority="high" decoding="async"></picture>
+  <picture class="stunde stunde--abend"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/abend-hoch-560.avif 560w, assets/img/abend-hoch-840.avif 840w, assets/img/abend-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/abend-hoch-840.webp"><source type="image/avif" srcset="assets/img/abend-1280.avif 1280w, assets/img/abend-1920.avif 1920w, assets/img/abend-2560.avif 2560w" sizes="100vw"><img src="assets/img/abend-1920.webp" width="2560" height="1439" alt="" style="background:#5b3624" fetchpriority="high" decoding="async"></picture>
+  <picture class="stunde stunde--nacht"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/nacht-hoch-560.avif 560w, assets/img/nacht-hoch-840.avif 840w, assets/img/nacht-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/nacht-hoch-840.webp"><source type="image/avif" srcset="assets/img/nacht-1280.avif 1280w, assets/img/nacht-1920.avif 1920w, assets/img/nacht-2560.avif 2560w" sizes="100vw"><img src="assets/img/nacht-1920.webp" width="2560" height="1439" alt="" style="background:#2a2022" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Campingplatz am Möhnesee</h1>
+    <p class="held__lead" data-was aria-live="polite">Zelt für zwei ab 24 € die Nacht, Hund und Kinder willkommen.</p>
+    <div class="uhr"><label for="stunde">Uhrzeit</label><output for="stunde" data-zeit>14:00</output><input id="stunde" type="range" min="12" max="24" step="0.25" value="14" style="--voll:16%"></div>
+  </div>
+</section>
+
+<section class="teil" id="preise" aria-labelledby="preise-t" data-preis>
+  <div class="wrap preise">
+    <div><h2 class="titel" id="preise-t" data-zeigen>Was kostet unser Urlaub?</h2>
+    <div class="art" role="group" aria-label="Womit kommen Sie?" data-zeigen style="--i:1"><button type="button" aria-pressed="true" data-platz="10">Zelt</button><button type="button" aria-pressed="false" data-platz="18">Wohnmobil</button><button type="button" aria-pressed="false" data-platz="62">Mietzelt</button></div>
+    <div class="zaehler" data-zeigen style="--i:2"><div class="zeile"><span>Erwachsene<small>7 € je Nacht</small></span><div class="menge" data-menge="erw" data-preis="7" data-max="8" data-min="1"><button type="button" aria-label="Erwachsene: weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">2</output><button type="button" aria-label="Erwachsene: mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="zeile"><span>Kinder von 3 bis 14<small>4 € je Nacht</small></span><div class="menge" data-menge="kind" data-preis="4" data-max="8" data-min="0"><button type="button" aria-label="Kinder von 3 bis 14: weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" aria-label="Kinder von 3 bis 14: mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="zeile"><span>Hunde<small>3 € je Nacht</small></span><div class="menge" data-menge="hund" data-preis="3" data-max="3" data-min="0"><button type="button" aria-label="Hunde: weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" aria-label="Hunde: mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="zeile"><span>Nächte<small>ab 7 Nächten eine geschenkt</small></span><div class="menge" data-menge="nacht" data-preis="0" data-max="28" data-min="1"><button type="button" aria-label="Nächte: weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">3</output><button type="button" aria-label="Nächte: mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></div>
+    <label class="strom" data-zeigen style="--i:3"><input type="checkbox" data-strom><span>Strom am Platz</span><small>4 € je Nacht</small></label></div>
+    <div class="summe" data-zeigen style="--i:1"><p class="summe__zahl" aria-live="polite" data-summe>0 €</p><p data-satz></p><a class="knopf knopf--haupt" href="#anfrage" data-c-link data-setze="Nachricht=">Mit diesen Angaben anfragen</a><p class="summe__notiz">Dazu kommt die Kurtaxe von 1,50 € je erwachsener Person und Nacht. Duschen sind drin.</p></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="plaetze" aria-labelledby="plaetze-t">
+  <div class="wrap"><h2 class="titel" id="plaetze-t" data-zeigen>Wiese, Ufer oder fertiges Bett</h2>
+    <div class="plaetze"><article data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/zeltwiese-800.avif 800w, assets/img/zeltwiese-1200.avif 1200w, assets/img/zeltwiese-1800.avif 1800w, assets/img/zeltwiese-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/zeltwiese-1200.webp" width="2400" height="1600" alt="Grünes Zelt auf einer Wiese mit jungen Kiefern vor einem Fluss" style="background:#6b6b35" loading="lazy" decoding="async"></picture></div><h3>Zeltwiese</h3><p>Ohne Nummern, ohne Autos. Sie bauen auf, wo Platz ist. Wasser und Feuerschalen stehen am Rand.</p></article><article data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/ufer-800.avif 800w, assets/img/ufer-1200.avif 1200w, assets/img/ufer-1800.avif 1800w, assets/img/ufer-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/ufer-1200.webp" width="2400" height="1600" alt="Helles Zelt am Ufer, Zelt und Wald spiegeln sich im stillen Wasser" style="background:#556869" loading="lazy" decoding="async"></picture></div><h3>Uferplatz</h3><p>Zwölf Plätze für Wohnmobil und Wohnwagen, 80 bis 100 m², mit Strom und Blick aufs Wasser.</p></article><article data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/mietzelt-800.avif 800w, assets/img/mietzelt-1200.avif 1200w, assets/img/mietzelt-1800.avif 1800w, assets/img/mietzelt-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/mietzelt-1200.webp" width="2400" height="1600" alt="Helles Zelt im hohen Gras zwischen kahlen Bäumen, dahinter Wasser" style="background:#786761" loading="lazy" decoding="async"></picture></div><h3>Mietzelt</h3><p>Steht schon, wenn Sie kommen. Vier Betten, Kocher, Lampe. Schlafsack bringen Sie mit.</p></article></div>
+  </div>
+</section>
+
+<section class="teil" id="anreise" aria-labelledby="anreise-t">
+  <div class="wrap anreise">
+    <div><h2 class="titel" id="anreise-t" data-zeigen>Ab 14 Uhr aufbauen, bis 11 Uhr einpacken</h2><p class="lead" data-zeigen style="--i:1">Wer später als 20 Uhr kommt, findet einen Lageplan im Kasten an der Schranke. Bezahlt wird am Morgen.</p><p data-zeigen style="--i:2"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Möhnesee,+Seeufer" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div>
+    <dl data-zeigen style="--i:1"><div><dt>Brötchen</dt><dd>Ab 7:30 Uhr am Kiosk, am Vorabend bestellen.</dd></div><div><dt>Baden</dt><dd>Eigene Badestelle, flach, ohne Aufsicht.</dd></div><div><dt>Feuer</dt><dd>Nur in unseren Schalen. Holz gibt es für 6 € den Korb. Bei Trockenheit bleibt es aus.</dd></div><div><dt>Hunde</dt><dd>Angeleint auf dem Platz, frei an der Hundebucht.</dd></div><div><dt>Ruhe</dt><dd>Von 22 bis 7 Uhr, die Schranke bleibt zu.</dd></div></dl>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wann kommen Sie an?</h2><p class="lead" data-zeigen style="--i:1">Wir antworten mit einem Platz und dem genauen Preis. Fest wird es, wenn Sie zusagen. Saison ist von April bis Oktober.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4 5 6 0"><dt>Rezeption täglich</dt><dd>8–20 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Rezeption anrufen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="rezeption@kiefernbucht.example" data-betreff="Platzanfrage Campingplatz" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schicken Ihnen einen Platz und den Preis." novalidate>
+      <fieldset class="feld feld--breit"><legend>Womit kommen Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Platz" value="Zelt" checked><span>Zelt</span></label><label class="chip"><input type="radio" name="Platz" value="Wohnmobil"><span>Wohnmobil</span></label><label class="chip"><input type="radio" name="Platz" value="Wohnwagen"><span>Wohnwagen</span></label><label class="chip"><input type="radio" name="Platz" value="Mietzelt"><span>Mietzelt</span></label></div></fieldset>
+      <div class="feld"><label for="f-anreise">Anreise <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-anreise" name="Anreise" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-anreise"></div><p class="fehler" id="e-f-anreise" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-abreise">Abreise <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-abreise" name="Abreise" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abreise"></div><p class="fehler" id="e-f-abreise" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Personen, Hund, Wünsche</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Platz anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Kiefernbucht Camping, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kiefernbucht</span></a>
+    <p class="fuss__zeile">Kiefernbucht Camping, Seeuferstraße, Möhnesee</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten, Plätze und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Platz anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

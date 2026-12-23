@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zahnarzt in Herford: Vorsorge, Zahnersatz, Implantate – Praxis Weißdorn</title>
+  <meta name="description" content="Zahnarztpraxis in der Herforder Innenstadt. Neue Patienten, Schmerztermin, Zahnreinigung, Zahnersatz und ruhige Behandlung bei Angst.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Zahnarzt" (Bergmann AI). Fantasie-Marke "Zahnarztpraxis Weißdorn".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 28c0-6 0-9-6-12M16 22c0-5 2-8 7-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.6" cy="12.6" r="4.4" fill="currentColor"/><circle cx="24.6" cy="9" r="4.4" fill="currentColor"/><circle cx="16" cy="5.4" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Zahnarztpraxis Weißdorn, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Weißdorn<small>Zahnarztpraxis</small></span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#anliegen">Ihr Anliegen</a></li><li><a href="#behandlungen">Behandlungen</a></li><li><a href="#praxis">Praxis</a></li><li><a href="#kosten">Kosten</a></li><li><a href="#termin">Kontakt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Weißdorn<small>Zahnarztpraxis</small></span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#anliegen">Ihr Anliegen</a></li><li><a href="#behandlungen">Behandlungen</a></li><li><a href="#praxis">Praxis</a></li><li><a href="#kosten">Kosten</a></li><li><a href="#termin">Kontakt</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Zahnarzt begrüßt einen Patienten im Behandlungszimmer" style="background:#c4bebb" fetchpriority="high" decoding="async"></picture>
+  <div class="wrap held__text">
+    <div class="held__karte">
+      <h1 class="held__titel">Ihr Zahnarzt in Herford</h1>
+      <p class="held__lead">Wir erklären erst und behandeln dann. Für Erwachsene, Kinder und alle, die lange nicht da waren.</p>
+      <p class="held__fakt"><span data-heute>Mo bis Fr ab 8 Uhr</span></p>
+      <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Bei Schmerzen anrufen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--voll" id="anliegen" aria-labelledby="anliegen-t">
+  <div class="wrap">
+    <h2 class="titel" id="anliegen-t" data-zeigen>Weshalb möchten Sie kommen?</h2>
+    <div class="wege" data-faecher data-zeigen style="--i:1">
+      <div class="weg">
+        <picture><source type="image/avif" srcset="assets/img/schmerz-480.avif 480w, assets/img/schmerz-800.avif 800w, assets/img/schmerz-1200.avif 1200w, assets/img/schmerz-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 640px"><img src="assets/img/schmerz-800.webp" width="1600" height="1600" alt="Zahnärztin sieht sich die Zähne einer Patientin genau an" style="background:#96908e" loading="lazy" decoding="async"></picture>
+        <h3><button type="button" aria-expanded="false" aria-controls="weg-0"><span>Schmerzen</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="weg__inhalt" id="weg-0" data-inhalt inert><div><p>Rufen Sie an, am besten gleich morgens. Wir schauen, wann wir Sie heute noch einschieben können.</p><a class="knopf knopf--haupt" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Jetzt anrufen</a></div></div>
+      </div><div class="weg ist-auf">
+        <picture><source type="image/avif" srcset="assets/img/neu-480.avif 480w, assets/img/neu-800.avif 800w, assets/img/neu-1200.avif 1200w, assets/img/neu-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 640px"><img src="assets/img/neu-800.webp" width="1600" height="1600" alt="Behandlerin erklärt einer Patientin etwas" style="background:#978f8b" loading="lazy" decoding="async"></picture>
+        <h3><button type="button" aria-expanded="true" aria-controls="weg-1"><span>Erster Besuch</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="weg__inhalt" id="weg-1" data-inhalt><div><p>Bringen Sie Ihre Versichertenkarte und, falls vorhanden, Ihr Bonusheft mit. Wir nehmen uns zuerst Zeit für Fragen, dann für die Zähne.</p><a class="knopf knopf--haupt" href="#termin" data-setze="Anliegen=Erster Besuch">Termin anfragen</a></div></div>
+      </div><div class="weg">
+        <picture><source type="image/avif" srcset="assets/img/reinigung-480.avif 480w, assets/img/reinigung-800.avif 800w, assets/img/reinigung-1200.avif 1200w, assets/img/reinigung-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 640px"><img src="assets/img/reinigung-800.webp" width="1600" height="1600" alt="Lächelnder Mund aus der Nähe" style="background:#59423a" loading="lazy" decoding="async"></picture>
+        <h3><button type="button" aria-expanded="false" aria-controls="weg-2"><span>Zahnreinigung</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="weg__inhalt" id="weg-2" data-inhalt inert><div><p>Beläge, Verfärbungen, Zahnzwischenräume: Danach zeigen wir Ihnen, welche Bürste zu Ihren Zähnen passt.</p><a class="knopf knopf--haupt" href="#termin" data-setze="Anliegen=Zahnreinigung">Termin anfragen</a></div></div>
+      </div><div class="weg">
+        <picture><source type="image/avif" srcset="assets/img/ruhe-480.avif 480w, assets/img/ruhe-800.avif 800w, assets/img/ruhe-1200.avif 1200w, assets/img/ruhe-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 640px"><img src="assets/img/ruhe-800.webp" width="1600" height="1600" alt="Ruhiger Wartebereich mit Tageslicht" style="background:#a29e9a" loading="lazy" decoding="async"></picture>
+        <h3><button type="button" aria-expanded="false" aria-controls="weg-3"><span>Angst</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+        <div class="weg__inhalt" id="weg-3" data-inhalt inert><div><p>Sagen Sie es uns schon bei der Anmeldung. Der erste Termin ist dann nur ein Gespräch, ohne Behandlung.</p><a class="knopf knopf--haupt" href="#termin" data-setze="Anliegen=Gespräch bei Angst">Gespräch anfragen</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="behandlungen" aria-labelledby="behandlungen-t">
+  <div class="wrap behandlungen">
+    <div class="foto behandlungen__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/modell-800.avif 800w, assets/img/modell-1200.avif 1200w, assets/img/modell-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 520px"><img src="assets/img/modell-1200.webp" width="1800" height="2250" alt="Zahnärztin behandelt einen lächelnden Patienten" style="background:#978b87" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="behandlungen-t" data-zeigen>Behandlungen</h2>
+      <dl class="liste">
+        <div data-zeigen><dt>Vorsorge und Kontrolle</dt><dd>Zweimal im Jahr nachsehen, damit Kleines klein bleibt.</dd></div>
+        <div data-zeigen style="--i:1"><dt>Füllungen und Kronen</dt><dd>Zahnfarbene Füllungen, Kronen und Teilkronen aus Keramik.</dd></div>
+        <div data-zeigen style="--i:2"><dt>Zahnersatz und Implantate</dt><dd>Brücke, Prothese oder Implantat. Am Modell sehen Sie den Unterschied.</dd></div>
+        <div data-zeigen style="--i:3"><dt>Zahnfleisch</dt><dd>Entzündungen früh erkennen und in Schritten behandeln.</dd></div>
+        <div data-zeigen style="--i:4"><dt>Wurzelbehandlung</dt><dd>Mit Betäubung und genug Zeit, um den Zahn möglichst zu erhalten.</dd></div>
+        <div data-zeigen style="--i:5"><dt>Kinder</dt><dd>Beim ersten Mal darf Ihr Kind den Stuhl fahren lassen und zählen, was wir zählen.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="praxis" aria-labelledby="praxis-t">
+  <div class="wrap">
+    <div class="praxis__kopf">
+      <h2 class="titel" id="praxis-t" data-zeigen>Lübberstraße, mitten in Herford</h2>
+      <p class="lead" data-zeigen style="--i:1">Aufzug im Haus, Behandlungszimmer mit Tageslicht. Wer wartet, bekommt gesagt, wie lange.</p>
+    </div>
+    <div class="praxis">
+      <div class="foto p1" data-zeigen><picture><source type="image/avif" srcset="assets/img/raum-800.avif 800w, assets/img/raum-1200.avif 1200w, assets/img/raum-1800.avif 1800w, assets/img/raum-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 820px"><img src="assets/img/raum-1200.webp" width="2400" height="1500" alt="Helles Behandlungszimmer mit weißem Stuhl" style="background:#aaacb3" loading="lazy" decoding="async"></picture></div>
+      <div class="foto p2" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/glas-480.avif 480w, assets/img/glas-800.avif 800w, assets/img/glas-1200.avif 1200w, assets/img/glas-1600.avif 1600w" sizes="(max-width: 760px) 50vw, 300px"><img src="assets/img/glas-800.webp" width="1600" height="2000" alt="Behandlungszimmer hinter einer Glaswand" style="background:#c0bfbf" loading="lazy" decoding="async"></picture></div>
+      <div class="foto p3" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/scan-480.avif 480w, assets/img/scan-800.avif 800w, assets/img/scan-1200.avif 1200w, assets/img/scan-1600.avif 1600w" sizes="(max-width: 760px) 50vw, 300px"><img src="assets/img/scan-800.webp" width="1600" height="2000" alt="Bildschirm mit dem Scan eines Gebisses" style="background:#6d7275" loading="lazy" decoding="async"></picture></div>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="kosten" aria-labelledby="kosten-t">
+  <div class="wrap kosten">
+    <div><h2 class="titel" id="kosten-t" data-zeigen>Was die Kasse zahlt und was nicht</h2>
+    <p class="lead" data-zeigen style="--i:1">Sie erfahren vor jeder Behandlung, ob ein Eigenanteil anfällt. Schriftlich, mit Zeit zum Überlegen.</p></div>
+    <div class="klappen" data-zeigen style="--i:1">
+      <details open><summary>Behandeln Sie gesetzlich Versicherte? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ja, gesetzlich und privat Versicherte. Kontrolle, Betäubung und viele Füllungen übernimmt die gesetzliche Kasse.</p></details>
+      <details><summary>Was kostet eine Zahnreinigung? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Der Preis hängt vom Aufwand ab, Sie erfahren ihn vor dem Termin. Viele Kassen geben einen Zuschuss. Fragen Sie dort vorher nach.</p></details>
+      <details><summary>Wie läuft das bei Zahnersatz? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Wir erstellen einen Heil- und Kostenplan. Den prüft Ihre Kasse und nennt den Zuschuss. Ein gepflegtes Bonusheft erhöht ihn.</p></details>
+      <details><summary>Kann ich in Raten zahlen? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sprechen Sie uns vor der Behandlung an. Dann finden wir einen Weg, der auf dem Papier steht.</p></details>
+      <details><summary>Ich kann meinen Termin nicht halten <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Bitte rufen Sie spätestens am Tag vorher an. Dann bekommt jemand mit Schmerzen den Platz.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div>
+      <h2 class="titel" id="termin-t" data-zeigen>Termin anfragen</h2>
+      <p class="lead" data-zeigen style="--i:1">Wir rufen zurück und nennen Ihnen freie Zeiten. Bei Schmerzen bitte nicht schreiben, sondern anrufen.</p>
+      <div class="termin__daten" data-zeigen style="--i:2">
+        <div><h3>Sprechzeiten</h3><dl class="zeiten"><div data-tage="1 2 4"><dt>Mo, Di, Do</dt><dd>8–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>8–13 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl></div>
+        <div><h3>Adresse</h3><p>Lübberstraße<br>Herford-Innenstadt</p><p class="links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lübberstraße,+Herford" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
+        <div class="notdienst"><h3>Schmerzen am Wochenende?</h3><p>Den Notdienst in Ihrer Nähe nennt die Zahnärztekammer Westfalen-Lippe auf ihrer Website.</p></div>
+      </div>
+    </div>
+    <form class="form karte" data-form data-empfaenger="termin@praxis-weissdorn.example" data-betreff="Terminanfrage" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir rufen Sie dann in der Sprechzeit an." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Kontrolle" checked><span>Kontrolle</span></label><label class="chip"><input type="radio" name="Anliegen" value="Zahnreinigung"><span>Zahnreinigung</span></label><label class="chip"><input type="radio" name="Anliegen" value="Erster Besuch"><span>Erster Besuch</span></label><label class="chip"><input type="radio" name="Anliegen" value="Gespräch bei Angst"><span>Gespräch bei Angst</span></label><label class="chip"><input type="radio" name="Anliegen" value="Etwas anderes"><span>Etwas anderes</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <fieldset class="feld feld--breit"><legend>Wann erreichen wir Sie gut?</legend><div class="chips"><label class="chip"><input type="radio" name="Beste Zeit für den Rückruf" value="Vormittags" checked><span>Vormittags</span></label><label class="chip"><input type="radio" name="Beste Zeit für den Rückruf" value="Mittags"><span>Mittags</span></label><label class="chip"><input type="radio" name="Beste Zeit für den Rückruf" value="Nachmittags"><span>Nachmittags</span></label></div></fieldset>
+      <fieldset class="feld feld--breit"><legend>Waren Sie schon bei uns?</legend><div class="chips"><label class="chip"><input type="checkbox" name="Patient" value="Ja, ich war schon da"><span>Ja, ich war schon da</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-nachricht">Noch etwas?</label><textarea id="f-nachricht" name="Nachricht" rows="3" aria-describedby="h-f-nachricht"></textarea><p class="feld__hilfe" id="h-f-nachricht">E-Mails sind nicht verschlüsselt. Bitte schreiben Sie nichts über Krankheiten.</p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Zahnarztpraxis Weißdorn, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Weißdorn<small>Zahnarztpraxis</small></span></a>
+    <p class="fuss__zeile">Zahnarztpraxis Weißdorn, Lübberstraße, Herford-Innenstadt</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Zeiten, Adresse und Angaben zu Behandlungen sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

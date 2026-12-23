@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bodenleger in Verl: Parkett, Dielen, Linoleum verlegen – Trittfest</title>
+  <meta name="description" content="Bodenleger in Verl. Vier Böden im selben Zimmer ansehen, Fläche eingeben, Preis mit Verlegen und Verschnitt sehen. Aufmaß kostenlos.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Bodenleger und Parkett" (Bergmann AI). Fantasie-Marke "Trittfest Bodenbeläge".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M16 3 3 16l5 5L21 8zM29 16 16 3l0 10 8 8zM16 29l-5-5 13-3z" fill="currentColor" opacity="0"/><path d="M2 14 14 2l5 5L7 19zM30 18 18 30l-5-5L25 13zM18 2l12 12-5 5L13 7z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Trittfest Bodenbeläge, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Trittfest</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#rechnen">Preis rechnen</a></li><li><a href="#schleifen">Abschleifen</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Trittfest</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#rechnen">Preis rechnen</a></li><li><a href="#schleifen">Abschleifen</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Aufmaß anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-boden>
+  <div class="raum">
+    <picture class="raum__bild"><source type="image/avif" srcset="assets/img/estrich-1280.avif 1280w, assets/img/estrich-1920.avif 1920w, assets/img/estrich-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/estrich-1920.webp" width="2560" height="1707" alt="Leeres Wohnzimmer mit weißen Wänden, auf dem Boden liegt nur Estrich" style="background:#a7a6a3" fetchpriority="high" decoding="async"></picture>
+    <picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/fisch-1280.avif 1280w, assets/img/fisch-1920.avif 1920w, assets/img/fisch-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/fisch-1920.webp" width="2560" height="1707" alt="" style="background:#b19f8e" fetchpriority="high" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/diele-1280.avif 1280w, assets/img/diele-1920.avif 1920w, assets/img/diele-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/diele-1920.webp" width="2560" height="1707" alt="" style="background:#bcb2a6" fetchpriority="high" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/dunkel-1280.avif 1280w, assets/img/dunkel-1920.avif 1920w, assets/img/dunkel-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/dunkel-1920.webp" width="2560" height="1707" alt="" style="background:#918882" fetchpriority="high" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/schach-1280.avif 1280w, assets/img/schach-1920.avif 1920w, assets/img/schach-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/schach-1920.webp" width="2560" height="1707" alt="" style="background:#a1a29d" fetchpriority="high" decoding="async"></picture>
+    <canvas class="raum__lage" aria-hidden="true"></canvas><canvas class="raum__lage" aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Bodenleger in Verl</h1>
+    <p class="held__lead">Parkett, Dielen und Linoleum, verlegt ab 66&nbsp;€ je&nbsp;m². Aufmaß kostenlos.</p>
+  </div>
+  <div class="wrap belaege" role="group" aria-label="Boden im Zimmer ansehen"><button type="button" class="belag" aria-pressed="false" data-belag="fisch" data-m="68" data-v="46" data-s="12" data-name="Fischgrät Eiche"><i style="background:#b07c49"></i>Fischgrät</button><button type="button" class="belag" aria-pressed="false" data-belag="diele" data-m="59" data-v="28" data-s="7" data-name="Landhausdiele hell"><i style="background:#cdb48f"></i>Dielen</button><button type="button" class="belag" aria-pressed="false" data-belag="dunkel" data-m="74" data-v="30" data-s="7" data-name="Räuchereiche"><i style="background:#4d3324"></i>Räuchereiche</button><button type="button" class="belag" aria-pressed="false" data-belag="schach" data-m="32" data-v="34" data-s="9" data-name="Linoleum im Karo"><i style="background:#22302a"></i>Linoleum</button></div>
+</section>
+
+<section class="teil" id="rechnen" aria-labelledby="rechnen-t" data-rechnen>
+  <div class="wrap rechnen">
+    <div><h2 class="titel" id="rechnen-t" data-zeigen>Was kostet das bei mir?</h2>
+    <div class="masse" data-zeigen style="--i:1"><label for="laenge">Länge des Zimmers</label><output for="laenge" data-l>5,0 m</output><input id="laenge" type="range" min="2" max="10" step="0.1" value="5"><label for="breite">Breite des Zimmers</label><output for="breite" data-b>4,0 m</output><input id="breite" type="range" min="2" max="8" step="0.1" value="4"></div>
+    <div class="extras" data-zeigen style="--i:2"><label class="extra"><input type="checkbox" data-extra="9" data-text="alten Boden entfernen"><span>Alten Boden rausreißen und entsorgen</span><b>+ 9 € je m²</b></label><label class="extra"><input type="checkbox" data-extra="12" data-text="Estrich ausgleichen"><span>Unebenen Estrich ausgleichen</span><b>+ 12 € je m²</b></label></div></div>
+    <div class="rechnen__zahl" data-zeigen style="--i:1"><p class="rechnen__name" data-belagname>Fischgrät Eiche</p><p class="rechnen__summe" aria-live="polite" data-summe>0 €</p><dl data-posten></dl><a class="knopf knopf--haupt" href="#anfrage" data-b-link data-setze="Nachricht=">Mit diesen Maßen anfragen</a><p class="rechnen__notiz">Richtwert mit Leisten. Den Festpreis gibt es nach dem Aufmaß.</p></div>
+  </div>
+</section>
+
+<section class="schleifen" id="schleifen" aria-labelledby="schleifen-t">
+  <picture class="schleifen__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/altbau-hoch-560.avif 560w, assets/img/altbau-hoch-840.avif 840w, assets/img/altbau-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/altbau-hoch-840.webp"><source type="image/avif" srcset="assets/img/altbau-1280.avif 1280w, assets/img/altbau-1920.avif 1920w, assets/img/altbau-2560.avif 2560w" sizes="100vw"><img src="assets/img/altbau-1920.webp" width="2560" height="1440" alt="Altbauzimmer mit abgelaufenen Holzdielen vor einem hohen Fenster" style="background:#917861" loading="lazy" decoding="async"></picture>
+  <div class="schleifen__blende" aria-hidden="true"></div>
+  <div class="wrap schleifen__in"><h2 class="titel" id="schleifen-t" data-zeigen>Unter dem Teppich liegt oft der schönste Boden</h2>
+  <div class="schleifen__spalten"><p data-zeigen style="--i:1">Alte Dielen lassen sich fünf- bis achtmal abschleifen. Drei Gänge mit immer feinerem Korn, dann Öl oder Lack.</p><dl data-zeigen style="--i:2"><div><dt>Schleifen und ölen</dt><dd>34 € je m²</dd></div><div><dt>Schleifen und lackieren</dt><dd>39 € je m²</dd></div><div><dt>Diele tauschen</dt><dd>ab 45 €</dd></div></dl><a class="knopf knopf--haupt" href="#anfrage" data-setze="Vorhaben=Abschleifen" data-zeigen style="--i:3">Dielen prüfen lassen</a></div></div>
+</section>
+
+<section class="teil teil--flaeche" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="wrap ablauf">
+    <div><h2 class="titel" id="ablauf-t" data-zeigen>Drei Tage, dann ist es Ihr Zimmer</h2><ol><li data-zeigen style="--i:0"><h3>Aufmaß</h3><p>Wir messen, prüfen die Feuchte im Estrich und klopfen ihn ab. Kostenlos, dauert eine halbe Stunde.</p></li><li data-zeigen style="--i:1"><h3>Liefern und liegen lassen</h3><p>Das Holz muss zwei Tage im Zimmer liegen, bevor wir es verlegen. Sonst gibt es Fugen.</p></li><li data-zeigen style="--i:2"><h3>Verlegen</h3><p>Für 30 m² Dielen brauchen wir einen Tag, für Fischgrät zwei bis drei.</p></li><li data-zeigen style="--i:3"><h3>Betreten</h3><p>Geöltes Parkett am nächsten Tag mit Socken, Möbel nach drei Tagen, Teppich nach zwei Wochen.</p></li></ol></div>
+    <div class="foto ablauf__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/glanz-800.avif 800w, assets/img/glanz-1200.avif 1200w, assets/img/glanz-1800.avif 1800w, assets/img/glanz-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 42vw"><img src="assets/img/glanz-1200.webp" width="2400" height="1800" alt="Glänzendes Fischgrätparkett aus der Nähe" style="background:#dc9869" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wir kommen zum Messen</h2><p class="lead" data-zeigen style="--i:1">Musterbretter bringen wir mit. Legen Sie sie ans Fenster und in die dunkle Ecke, dann wissen Sie, was passt.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7–14 Uhr</dd></div><div data-tage="6"><dt>Sa, Ausstellung</dt><dd>10–13 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Gütersloher+Straße,+Verl" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="aufmass@trittfest.example" data-betreff="Anfrage Bodenleger" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden, gern mit einem Foto vom jetzigen Boden. Wir melden uns mit einem Termin." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was haben Sie vor?</legend><div class="chips"><label class="chip"><input type="radio" name="Vorhaben" value="Neuer Boden" checked><span>Neuer Boden</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Abschleifen"><span>Abschleifen</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Reparatur"><span>Reparatur</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Treppe"><span>Treppe</span></label></div></fieldset>
+      <div class="feld"><label for="f-ort">Ort <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-wunschtermin">Ab wann?</label><div class="feld__zeile"><input id="f-wunschtermin" name="Wunschtermin" type="date"></div></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Maße, Belag, Fragen</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Aufmaß anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Trittfest Bodenbeläge, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Trittfest</span></a>
+    <p class="fuss__zeile">Trittfest Bodenbeläge, Gütersloher Straße, Verl</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

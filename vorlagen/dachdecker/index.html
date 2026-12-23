@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dachdecker in Bielefeld: Steildach, Flachdach, Schiefer – Grat und Kehle</title>
+  <meta name="description" content="Dachdeckerei in Bielefeld-Brackwede: Neueindeckung, Reparatur, Flachdach, Schiefer und Dachfenster. Erst Besichtigung, dann schriftliches Angebot.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#12171b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Dachdecker" (Bergmann AI). Fantasie-Marke "Grat und Kehle".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M2 21 16 7l14 14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 26 16 18l8 8" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Grat und Kehle, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Grat <span>und</span> Kehle</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#material">Material</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#fragen">Fragen</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Besichtigung anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Grat <span>und</span> Kehle</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#leistungen">Leistungen</a></li><li><a href="#material">Material</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#fragen">Fragen</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#anfrage">Besichtigung anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Dachdecker verlegen dunkle Ziegel auf einem neuen Dach" style="background:#9e8c80" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Dachdecker<br>in Bielefeld</h1>
+    <p class="held__lead">Neu decken, abdichten, reparieren. Wir sehen uns Ihr Dach zuerst an und schreiben dann das Angebot.</p>
+    <p class="held__fakt"><span data-heute>Büro Mo bis Fr ab 7 Uhr</span><span class="held__trenner" aria-hidden="true"></span><span>Werkstatt in Brackwede</span></p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Besichtigung anfragen</a><a class="knopf knopf--neben" href="#lage">Schaden einordnen</a></div>
+  </div>
+</section>
+
+<section class="teil teil--voll" id="lage" aria-labelledby="lage-t">
+  <div class="wrap lage">
+    <div class="lage__links">
+      <h2 class="titel" id="lage-t" data-zeigen>Was ist mit Ihrem Dach?</h2>
+      <p class="lead" data-zeigen style="--i:1">Wählen Sie, was am ehesten passt. Sie sehen, was wir dann tun.</p>
+      <div class="reiter reiter--hoch lage__reiter" role="tablist" aria-label="Lage am Dach" aria-orientation="vertical" data-reiter>
+        <span class="reiter__marke" aria-hidden="true"></span>
+        <button class="reiter__knopf" type="button" role="tab" id="lage-k-0" aria-controls="lage-0" aria-selected="true">Es tropft durch</button><button class="reiter__knopf" type="button" role="tab" id="lage-k-1" aria-controls="lage-1" aria-selected="false" tabindex=-1>Nach dem Sturm fehlen Ziegel</button><button class="reiter__knopf" type="button" role="tab" id="lage-k-2" aria-controls="lage-2" aria-selected="false" tabindex=-1>Das Dach ist in die Jahre gekommen</button><button class="reiter__knopf" type="button" role="tab" id="lage-k-3" aria-controls="lage-3" aria-selected="false" tabindex=-1>Unterm Dach ist es dunkel</button>
+      </div>
+    </div>
+    <div class="tafeln">
+      <div class="tafel lage__tafel ist-aktiv" role="tabpanel" id="lage-0" aria-labelledby="lage-k-0" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/abdichten-480.avif 480w, assets/img/abdichten-800.avif 800w, assets/img/abdichten-1200.avif 1200w, assets/img/abdichten-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 60vw, 620px"><img src="assets/img/abdichten-800.webp" width="1600" height="1200" alt="Dachdecker dichtet eine Naht auf dem Dach ab" style="background:#83959f" loading="lazy" decoding="async"></picture></div>
+        <p class="lage__p">Wir suchen die Stelle, an der das Wasser eindringt, und dichten sie zuerst ab. Danach sagen wir Ihnen, ob eine Reparatur reicht.</p><ul class="haken"><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Undichte Stelle finden und sichern</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Fotos vom Schaden für Ihre Versicherung</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Angebot für die dauerhafte Reparatur</li></ul>
+        <a class="textlink" href="#anfrage" data-setze="Anliegen=Undichtes Dach">Besichtigung anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div><div class="tafel lage__tafel" role="tabpanel" id="lage-1" aria-labelledby="lage-k-1" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/ton-480.avif 480w, assets/img/ton-800.avif 800w, assets/img/ton-1200.avif 1200w, assets/img/ton-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 60vw, 620px"><img src="assets/img/ton-800.webp" width="1600" height="2000" alt="Rote Tonziegel aus der Nähe" style="background:#8f5b55" loading="lazy" decoding="async"></picture></div>
+        <p class="lage__p">Gehen Sie nicht selbst aufs Dach. Rufen Sie an, dann klären wir am Telefon, was sofort passieren muss.</p><ul class="haken"><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Lose Ziegel sichern oder abnehmen</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Offene Stellen mit Plane schließen</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Fehlende Ziegel ersetzen, auch einzelne</li></ul>
+        <a class="textlink" href="#anfrage" data-setze="Anliegen=Sturmschaden">Besichtigung anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div><div class="tafel lage__tafel" role="tabpanel" id="lage-2" aria-labelledby="lage-k-2" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/giebel-480.avif 480w, assets/img/giebel-800.avif 800w, assets/img/giebel-1200.avif 1200w, assets/img/giebel-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 60vw, 620px"><img src="assets/img/giebel-800.webp" width="1600" height="1200" alt="Haus mit dunklem Schieferdach und Giebel" style="background:#4a4949" loading="lazy" decoding="async"></picture></div>
+        <p class="lage__p">Wir prüfen Ziegel, Lattung, Dämmung und Anschlüsse. Dann wissen Sie, was noch hält und was neu muss.</p><ul class="haken"><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Prüfung von außen und vom Dachboden aus</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Neueindeckung mit oder ohne Dämmung</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Schornstein, Kehlen und Rinnen gleich mit</li></ul>
+        <a class="textlink" href="#anfrage" data-setze="Anliegen=Dach erneuern">Besichtigung anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div><div class="tafel lage__tafel" role="tabpanel" id="lage-3" aria-labelledby="lage-k-3" tabindex="0">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/fenster-480.avif 480w, assets/img/fenster-800.avif 800w, assets/img/fenster-1200.avif 1200w, assets/img/fenster-1600.avif 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 60vw, 620px"><img src="assets/img/fenster-800.webp" width="1600" height="1200" alt="Rotes Ziegeldach mit mehreren Dachfenstern" style="background:#6a7a92" loading="lazy" decoding="async"></picture></div>
+        <p class="lage__p">Ein Dachfenster bringt Licht ins Zimmer. Wir bauen neue Fenster ein und tauschen alte aus.</p><ul class="haken"><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Größe und Platz vor Ort festlegen</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Einbau mit dichtem Anschluss ans Dach</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Innenverkleidung auf Wunsch</li></ul>
+        <a class="textlink" href="#anfrage" data-setze="Anliegen=Dachfenster">Besichtigung anfragen <svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="leistungen" aria-labelledby="leistungen-t">
+  <div class="wrap">
+    <h2 class="titel" id="leistungen-t" data-zeigen>Alles am Dach aus einer Hand</h2>
+    <div class="arbeit">
+      <a class="arbeit__gross" href="#anfrage" data-setze="Anliegen=Dach erneuern" data-zeigen>
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/gaube-480.avif 480w, assets/img/gaube-800.avif 800w, assets/img/gaube-1200.avif 1200w, assets/img/gaube-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 640px"><img src="assets/img/gaube-800.webp" width="1600" height="1200" alt="Backsteinhaus mit neu gedecktem Dach und Gaube" style="background:#878a7f" loading="lazy" decoding="async"></picture></div>
+        <h3>Steildach</h3><p>Neueindeckung mit Ton, Betonstein oder Schiefer, auch mit Dämmung und neuer Lattung.</p>
+      </a>
+      <a class="arbeit__gross" href="#anfrage" data-setze="Anliegen=Flachdach" data-zeigen style="--i:1">
+        <div class="foto"><picture><source type="image/avif" srcset="assets/img/zwei-480.avif 480w, assets/img/zwei-800.avif 800w, assets/img/zwei-1200.avif 1200w, assets/img/zwei-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 640px"><img src="assets/img/zwei-800.webp" width="1600" height="1200" alt="Zwei Handwerker arbeiten zusammen auf einem Dach" style="background:#8a9289" loading="lazy" decoding="async"></picture></div>
+        <h3>Flachdach</h3><p>Abdichten mit Bitumen oder Folie, auf Garage, Anbau, Dachterrasse und Halle.</p>
+      </a>
+      <dl class="arbeit__liste" data-zeigen style="--i:2">
+        <div><dt>Schiefer und Fassade</dt><dd>Giebel, Gauben und Schornsteine verkleiden, in alter Deckart oder schlicht.</dd></div>
+        <div><dt>Rinnen und Blech</dt><dd>Dachrinnen, Fallrohre und Anschlüsse aus Zink oder Kupfer.</dd></div>
+        <div><dt>Wartung</dt><dd>Einmal im Jahr nachsehen, Rinnen säubern, lose Ziegel tauschen.</dd></div>
+        <div><dt>Vorbereitung für Solar</dt><dd>Prüfen, ob das Dach die Anlage trägt, bevor die Module kommen.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="material" aria-labelledby="material-t">
+  <div class="wrap">
+    <div class="material__kopf">
+      <h2 class="titel" id="material-t" data-zeigen>Womit wir decken</h2>
+      <p class="lead" data-zeigen style="--i:1">Muster liegen in der Werkstatt. Nehmen Sie eines mit nach Hause und halten Sie es ans Haus.</p>
+    </div>
+    <ul class="material">
+      <li data-zeigen><div class="foto"><picture><source type="image/avif" srcset="assets/img/schiefer-480.avif 480w, assets/img/schiefer-800.avif 800w, assets/img/schiefer-1200.avif 1200w, assets/img/schiefer-1600.avif 1600w" sizes="(max-width: 760px) 78vw, 400px"><img src="assets/img/schiefer-800.webp" width="1600" height="2000" alt="Runde Schieferplatten, dicht an dicht verlegt" style="background:#687b90" loading="lazy" decoding="async"></picture></div><h3>Naturschiefer</h3><p>Von Hand gelocht und genagelt. Passt zu alten Häusern und schmalen Flächen.</p></li>
+      <li data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/ton-480.avif 480w, assets/img/ton-800.avif 800w, assets/img/ton-1200.avif 1200w, assets/img/ton-1600.avif 1600w" sizes="(max-width: 760px) 78vw, 400px"><img src="assets/img/ton-800.webp" width="1600" height="2000" alt="Rote Tonziegel in Reihen" style="background:#8f5b55" loading="lazy" decoding="async"></picture></div><h3>Tonziegel</h3><p>Gebrannt, farbecht und einzeln austauschbar. Der Klassiker auf dem Wohnhaus.</p></li>
+      <li data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/glasur-480.avif 480w, assets/img/glasur-800.avif 800w, assets/img/glasur-1200.avif 1200w, assets/img/glasur-1600.avif 1600w" sizes="(max-width: 760px) 78vw, 400px"><img src="assets/img/glasur-800.webp" width="1600" height="1999" alt="Dunkel glasierte Dachziegel im Licht" style="background:#60646c" loading="lazy" decoding="async"></picture></div><h3>Glasierte Ziegel</h3><p>Glatte Oberfläche, an der weniger Moos hängen bleibt. Vorher die Vorgaben der Gemeinde prüfen.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ablauf" aria-labelledby="ablauf-t">
+  <picture class="band__bild"><source type="image/avif" srcset="assets/img/haende-800.avif 800w, assets/img/haende-1200.avif 1200w, assets/img/haende-1800.avif 1800w, assets/img/haende-2400.avif 2400w" sizes="100vw"><img src="assets/img/haende-1200.webp" width="2400" height="1349" alt="Hände befestigen einen Dachziegel" style="background:#82746b" loading="lazy" decoding="async"></picture>
+  <div class="band__blende" aria-hidden="true"></div>
+  <div class="wrap band__in">
+    <h2 class="titel" id="ablauf-t" data-zeigen>Vom Anruf bis zum dichten Dach</h2>
+    <ol class="schritte">
+      <li data-zeigen><b>Anfrage</b><span>Sie rufen an oder schreiben, worum es geht. Ein Foto vom Boden aus hilft.</span></li>
+      <li data-zeigen style="--i:1"><b>Besichtigung</b><span>Wir steigen aufs Dach, messen und machen Fotos. Sie sehen, was wir sehen.</span></li>
+      <li data-zeigen style="--i:2"><b>Angebot</b><span>Sie bekommen es schriftlich, nach Arbeiten getrennt. Sie entscheiden in Ruhe.</span></li>
+      <li data-zeigen style="--i:3"><b>Arbeit und Abnahme</b><span>Gerüst, Eindeckung, Aufräumen. Am Ende gehen wir das Dach mit Ihnen durch.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="teil" id="fragen" aria-labelledby="fragen-t">
+  <div class="wrap fragen">
+    <h2 class="titel" id="fragen-t" data-zeigen>Fragen vor dem ersten Termin</h2>
+    <div class="klappen" data-zeigen style="--i:1">
+      <details open><summary>Was kostet ein neues Dach? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Das hängt von Fläche, Neigung, Dämmung und Material ab. Einen Preis nennen wir erst, wenn wir oben waren. Dafür steht im Angebot jede Arbeit einzeln.</p></details>
+      <details><summary>Reicht eine Reparatur oder muss alles neu? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oft reicht eine Reparatur. Wenn Lattung und Unterspannbahn noch gut sind, tauschen wir nur, was kaputt ist, und sagen Ihnen das auch so.</p></details>
+      <details><summary>Muss ich beim Austausch dämmen? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Wird ein großer Teil des Dachs erneuert, gelten Vorgaben aus dem Gebäudeenergiegesetz. Wir prüfen das für Ihr Haus und zeigen, welche Dämmung passt.</p></details>
+      <details><summary>Zahlt die Versicherung einen Sturmschaden? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Das entscheidet Ihre Versicherung nach Ihrem Vertrag. Sie bekommen von uns Fotos und einen schriftlichen Bericht, den Sie einreichen können.</p></details>
+      <details><summary>Muss ich während der Arbeiten zu Hause sein? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Zur Besichtigung und zur Abnahme ja. Dazwischen brauchen wir nur Strom, Wasser und Platz für das Gerüst.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="kontakt" aria-labelledby="kontakt-t">
+  <div class="wrap kontakt">
+    <div class="kontakt__links">
+      <h2 class="titel" id="kontakt-t" data-zeigen>Besichtigung anfragen</h2>
+      <p class="lead" data-zeigen style="--i:1">Wir melden uns mit einem Terminvorschlag. Bei Sturm oder Wasser im Haus rufen Sie bitte direkt an.</p>
+      <p data-zeigen style="--i:2"><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Jetzt anrufen</a></p>
+      <div class="kontakt__daten" data-zeigen style="--i:3">
+        <div><h3>Büro</h3><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl></div>
+        <div><h3>Werkstatt</h3><p>Artur-Ladebeck-Straße<br>Bielefeld-Brackwede</p><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bielefeld-Brackwede" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></div>
+      </div>
+    </div>
+    <form class="form" id="anfrage" data-form data-empfaenger="kontakt@grat-und-kehle.example" data-betreff="Anfrage Besichtigung" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns dann mit einem Terminvorschlag." novalidate>
+      <div class="feld feld--breit"><label for="f-anliegen">Worum geht es?</label><select id="f-anliegen" name="Anliegen"><option>Undichtes Dach</option><option>Sturmschaden</option><option>Dach erneuern</option><option>Flachdach</option><option>Dachfenster</option><option>Wartung</option><option>Etwas anderes</option></select></div>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-ort-des-hauses">Ort des Hauses</label><div class="feld__zeile"><input id="f-ort-des-hauses" name="Ort des Hauses" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-beschreibung">Was sollen wir wissen?</label><textarea id="f-beschreibung" name="Beschreibung" rows="3" aria-describedby="h-f-beschreibung"></textarea><p class="feld__hilfe" id="h-f-beschreibung">Zum Beispiel Baujahr, Dachform oder seit wann es tropft.</p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Grat und Kehle, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Grat <span>und</span> Kehle</span></a>
+    <p class="fuss__zeile">Grat und Kehle, Artur-Ladebeck-Straße, Bielefeld-Brackwede</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Zeiten, Adresse und Angaben zum Ablauf sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Besichtigung anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

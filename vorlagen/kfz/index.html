@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kfz-Werkstatt in Ahlen: Inspektion, HU, Reparatur – Kolbenhof</title>
+  <meta name="description" content="Freie Kfz-Werkstatt in Ahlen für alle Marken. Inspektion, Bremsen, Reifen, HU und AU im Haus. Preis vor der Reparatur, Ersatzwagen möglich.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eceded">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Kfz-Werkstatt" (Bergmann AI). Fantasie-Marke "Kolbenhof Ahlen".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M9 3h14v10H9zM9 8h14M13 13v7M19 13v7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><circle cx="16" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.600"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Kolbenhof Ahlen, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kolbenhof</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#hu">HU-Termin</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#halle">So läuft es</a></li><li><a href="#kontakt">Zeiten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kolbenhof</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#hu">HU-Termin</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#halle">So läuft es</a></li><li><a href="#kontakt">Zeiten</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Zwei Hände arbeiten mit einem Schraubenschlüssel im Motorraum" style="background:#34251d" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Kfz-Werkstatt in&nbsp;Ahlen</h1>
+    <div class="held__reihe"><p class="held__lead">Alle Marken. HU und AU im Haus. Repariert wird erst, wenn Sie den Preis kennen.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#hu">HU fällig?</a></div></div>
+  </div>
+</section>
+
+<section class="hu" id="hu" aria-labelledby="hu-t" data-hu>
+  <div class="wrap hu__in">
+    <div>
+      <h2 class="titel" id="hu-t" data-zeigen>Was steht auf Ihrem Kennzeichen?</h2>
+      <p class="lead" data-zeigen style="--i:1">Oben steht der Monat, in der Mitte das Jahr. Stellen Sie die Plakette so ein wie Ihre.</p>
+      <div class="hu__wahl" data-zeigen style="--i:2">
+        <div class="feld"><label for="hu-monat">Monat</label><select id="hu-monat" data-monat><option value="1">Januar</option><option value="2">Februar</option><option value="3">März</option><option value="4">April</option><option value="5">Mai</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">August</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Dezember</option></select></div>
+        <div class="feld"><label for="hu-jahr">Jahr</label><select id="hu-jahr" data-jahr></select></div>
+      </div>
+      <p class="hu__text" aria-live="polite" data-text>HU bis Ende des Monats, der oben steht.</p>
+      <a class="knopf knopf--haupt" href="#termin" data-setze="Anliegen=HU und AU" data-h-link>HU-Termin anfragen</a>
+      <p class="hu__klein" data-zeigen>Der Prüfingenieur kommt dienstags und donnerstags zu uns. Fällt etwas auf, reparieren wir es und stellen den Wagen noch einmal vor.</p>
+    </div>
+    <div class="schild" aria-hidden="true" data-zeigen><div class="schild__eu"><span>D</span></div><b>WAF</b><svg viewBox="-110 -110 220 220" class="plakette"><g data-scheibe><circle r="104" fill="#17191a"/><circle r="100" data-farbe fill="#f0c400"/><path d="M-26.900 -100.400A104 104 0 0 1 26.900 -100.400L22.800 -84.900A88 88 0 0 0 -22.800 -84.900Z" fill="#17191a"/><g data-zahlen font-family="Saira, sans-serif" font-weight="700" font-size="25" text-anchor="middle"></g><circle r="50" fill="none" stroke="#17191a" stroke-width="3"/><text data-mitte y="19" font-family="Saira, sans-serif" font-weight="800" font-size="56" text-anchor="middle">27</text></g></svg><b>KH 27</b></div>
+  </div>
+</section>
+
+<section class="teil" id="leistungen" aria-labelledby="leistungen-t">
+  <div class="wrap">
+    <h2 class="titel" id="leistungen-t" data-zeigen>Was es bei uns kostet</h2>
+    <div class="leistungen">
+      <article data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/buehne-800.avif 800w, assets/img/buehne-1200.avif 1200w, assets/img/buehne-1800.avif 1800w, assets/img/buehne-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/buehne-1200.webp" width="2400" height="1600" alt="Silberner Wagen mit offener Haube auf der Hebebühne" style="background:#5b5555" loading="lazy" decoding="async"></picture></div><h3>Bremsen, Fahrwerk, Reifen</h3><dl><div><dt>Räder wechseln</dt><dd>29 €</dd></div><div><dt>Räder einlagern, je Saison</dt><dd>49 €</dd></div><div><dt>Bremsbeläge vorn, plus Teile</dt><dd>89 €</dd></div></dl></article><article data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/oel-800.avif 800w, assets/img/oel-1200.avif 1200w, assets/img/oel-1800.avif 1800w, assets/img/oel-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/oel-1200.webp" width="2400" height="1600" alt="Handschuhe füllen frisches Öl in den Motor" style="background:#5d5e5d" loading="lazy" decoding="async"></picture></div><h3>Inspektion</h3><dl><div><dt>Ölwechsel mit Filter, plus Öl</dt><dd>49 €</dd></div><div><dt>Inspektion nach Herstellerplan</dt><dd>ab 189 €</dd></div><div><dt>Klimaanlage füllen und prüfen</dt><dd>99 €</dd></div></dl></article><article data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/elektrik-800.avif 800w, assets/img/elektrik-1200.avif 1200w, assets/img/elektrik-1800.avif 1800w, assets/img/elektrik-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 33vw"><img src="assets/img/elektrik-1200.webp" width="2400" height="1600" alt="Hand hält ein Relais neben dem offenen Sicherungskasten" style="background:#797881" loading="lazy" decoding="async"></picture></div><h3>Elektrik und Diagnose</h3><dl><div><dt>Fehlerspeicher auslesen</dt><dd>39 €</dd></div><div><dt>Batterie prüfen</dt><dd>kostenlos</dd></div><div><dt>Fehlersuche, je Stunde</dt><dd>96 €</dd></div></dl></article>
+    </div>
+  </div>
+</section>
+
+<section class="halle" id="halle" aria-labelledby="halle-t">
+  <picture class="halle__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1439" alt="Helle Werkstatthalle, ein Mechaniker arbeitet an einem blaugrünen Wagen" style="background:#717c7a" loading="lazy" decoding="async"></picture>
+  <div class="halle__blende" aria-hidden="true"></div>
+  <div class="wrap halle__in">
+    <h2 class="titel" id="halle-t" data-zeigen>Kommen Sie mit unter die Bühne</h2>
+    <ol>
+      <li data-zeigen style="--i:1"><h3>Gucken</h3><p>Wir sehen uns den Wagen an und zeigen Ihnen, was kaputt ist.</p></li>
+      <li data-zeigen style="--i:2"><h3>Preis nennen</h3><p>Schriftlich, mit Teilen und Arbeit. Was warten kann, steht extra.</p></li>
+      <li data-zeigen style="--i:3"><h3>Reparieren</h3><p>Nur, was Sie freigegeben haben. Ersatzwagen gibt es für 25 € am Tag.</p></li>
+      <li data-zeigen style="--i:4"><h3>Abholen</h3><p>Alte Teile liegen bereit, wenn Sie sie sehen möchten.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div>
+      <h2 class="titel" id="termin-t" data-zeigen>Wann passt es Ihnen?</h2>
+      <p class="lead" data-zeigen style="--i:1">Wagen springt nicht an oder eine rote Lampe leuchtet? Bitte stehen lassen und anrufen.</p>
+      <div class="termin__zeiten" id="kontakt" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7:30–17:30 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7:30–16 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Beckumer+Straße,+Ahlen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p><p class="termin__nacht">Schlüsselkasten am Tor: Sie können den Wagen auch nachts abstellen.</p></div>
+    </div>
+    <form class="form" data-form data-empfaenger="termin@kolbenhof-ahlen.example" data-betreff="Werkstatt-Termin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen den Termin per Telefon oder E-Mail." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="HU und AU" checked><span>HU und AU</span></label><label class="chip"><input type="radio" name="Anliegen" value="Inspektion"><span>Inspektion</span></label><label class="chip"><input type="radio" name="Anliegen" value="Reparatur"><span>Reparatur</span></label><label class="chip"><input type="radio" name="Anliegen" value="Reifen"><span>Reifen</span></label><label class="chip"><input type="radio" name="Anliegen" value="Etwas stimmt nicht"><span>Etwas stimmt nicht</span></label></div></fieldset>
+      <div class="feld"><label for="f-fahrzeug">Marke, Modell, Baujahr</label><div class="feld__zeile"><input id="f-fahrzeug" name="Fahrzeug" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-wunschtag">Wunschtag</label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date"></div></div>
+      <fieldset class="feld feld--breit"><legend>Dazu</legend><div class="chips"><label class="chip"><input type="checkbox" name="Extras" value="Ersatzwagen"><span>Ersatzwagen</span></label><label class="chip"><input type="checkbox" name="Extras" value="Ich warte vor Ort"><span>Ich warte vor Ort</span></label><label class="chip"><input type="checkbox" name="Extras" value="Abstellen über Nacht"><span>Abstellen über Nacht</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was fällt Ihnen auf?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+
+<section class="zangen" aria-label="Werkzeug"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/zangen-hoch-560.avif 560w, assets/img/zangen-hoch-840.avif 840w, assets/img/zangen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/zangen-hoch-840.webp"><source type="image/avif" srcset="assets/img/zangen-1280.avif 1280w, assets/img/zangen-1920.avif 1920w, assets/img/zangen-2560.avif 2560w" sizes="100vw"><img src="assets/img/zangen-1920.webp" width="2560" height="1439" alt="Zangen in einer Reihe an der Werkzeugwand" style="background:#4a484c" loading="lazy" decoding="async"></picture></section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Kolbenhof Ahlen, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kolbenhof</span></a>
+    <p class="fuss__zeile">Kolbenhof, Beckumer Straße, Ahlen</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten, Prüftage und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

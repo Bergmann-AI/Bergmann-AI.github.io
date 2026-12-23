@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hundesalon in Rietberg: Baden, Schneiden, Trimmen – Fellow</title>
+  <meta name="description" content="Hundesalon in Rietberg. Baden, Föhnen, Schneiden und Trimmen, ein Hund zur Zeit. Preise nach Größe, Welpen zum Kennenlernen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poetsen-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/reddit-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Hundesalon" (Bergmann AI). Fantasie-Marke "Fellow Hundesalon".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="7.500" ry="6.500" fill="currentColor"/><ellipse cx="6" cy="14" rx="3" ry="4" fill="currentColor"/><ellipse cx="12" cy="8" rx="3" ry="4.200" fill="currentColor"/><ellipse cx="20" cy="8" rx="3" ry="4.200" fill="currentColor"/><ellipse cx="26" cy="14" rx="3" ry="4" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Fellow Hundesalon, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Fellow</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#preise">Preise</a></li><li><a href="#buersten">Bürsten</a></li><li><a href="#besuch">Erster Besuch</a></li><li><a href="#zeiten">Zeiten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Fellow</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#preise">Preise</a></li><li><a href="#buersten">Bürsten</a></li><li><a href="#besuch">Erster Besuch</a></li><li><a href="#zeiten">Zeiten</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Schwarz-weißer Hund mit braunen Flecken schaut direkt in die Kamera, rosa Wand" style="background:#c3aca1" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Hunde&shy;salon Rietberg</h1>
+    <p class="held__lead">Baden, föhnen, schneiden, trimmen. Immer nur ein Hund im Salon, ab 28 €.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#preise">Preise ansehen</a></div>
+  </div>
+</section>
+
+<section class="teil" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise">
+    <div class="foto preise__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/schere-800.avif 800w, assets/img/schere-1200.avif 1200w, assets/img/schere-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/schere-1200.webp" width="1800" height="2160" alt="Weißer Pudel wird mit der Schere am Kinn geschnitten" style="background:#b5afa9" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h2 class="titel" id="preise-t" data-zeigen>Wie groß ist er?</h2>
+      <div class="reiter" role="tablist" aria-label="Größe des Hundes" data-reiter>
+        <button class="reiter__knopf" type="button" role="tab" id="pk-0" aria-controls="p-0" aria-selected="true">Klein</button><button class="reiter__knopf" type="button" role="tab" id="pk-1" aria-controls="p-1" aria-selected="false" tabindex=-1>Mittel</button><button class="reiter__knopf" type="button" role="tab" id="pk-2" aria-controls="p-2" aria-selected="false" tabindex=-1>Groß</button>
+        <span class="reiter__marke" aria-hidden="true"></span>
+      </div>
+      <div class="tafeln"><div class="tafel ist-aktiv" role="tabpanel" id="p-0" aria-labelledby="pk-0" tabindex="0"><p class="preise__rasse">Zum Beispiel Dackel, Malteser, Yorkshire</p><dl><div><dt>Baden und Föhnen<small>45 bis 90 Minuten</small></dt><dd>ab 28 €</dd></div><div><dt>Baden, Schneiden, Styling<small>2 bis 3 Stunden</small></dt><dd>ab 55 €</dd></div><div><dt>Trimmen bei Rauhaar<small>mit der Hand gezupft</small></dt><dd>ab 60 €</dd></div><div><dt>Nur Krallen und Ohren<small>15 Minuten, auch ohne Termin am Samstag</small></dt><dd>ab 12 €</dd></div></dl></div><div class="tafel" role="tabpanel" id="p-1" aria-labelledby="pk-1" tabindex="0"><p class="preise__rasse">Zum Beispiel Cocker, Mini-Aussie, Schnauzer</p><dl><div><dt>Baden und Föhnen<small>45 bis 90 Minuten</small></dt><dd>ab 38 €</dd></div><div><dt>Baden, Schneiden, Styling<small>2 bis 3 Stunden</small></dt><dd>ab 72 €</dd></div><div><dt>Trimmen bei Rauhaar<small>mit der Hand gezupft</small></dt><dd>ab 78 €</dd></div><div><dt>Nur Krallen und Ohren<small>15 Minuten, auch ohne Termin am Samstag</small></dt><dd>ab 18 €</dd></div></dl></div><div class="tafel" role="tabpanel" id="p-2" aria-labelledby="pk-2" tabindex="0"><p class="preise__rasse">Zum Beispiel Pudel, Golden, Berner</p><dl><div><dt>Baden und Föhnen<small>45 bis 90 Minuten</small></dt><dd>ab 54 €</dd></div><div><dt>Baden, Schneiden, Styling<small>2 bis 3 Stunden</small></dt><dd>ab 98 €</dd></div><div><dt>Trimmen bei Rauhaar<small>mit der Hand gezupft</small></dt><dd>ab 105 €</dd></div><div><dt>Nur Krallen und Ohren<small>15 Minuten, auch ohne Termin am Samstag</small></dt><dd>ab 25 €</dd></div></dl></div></div>
+      <p class="preise__satz">Den genauen Preis sagen wir, wenn wir das Fell in der Hand haben. Verfilztes dauert länger, geschoren wird nur, wenn es nicht anders geht.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fell" id="buersten" aria-labelledby="buersten-t" data-fell>
+  <canvas aria-hidden="true" data-leinwand></canvas>
+  <div class="wrap fell__in">
+    <div class="fell__karte">
+      <h2 class="titel" id="buersten-t">Bitte mal bürsten</h2>
+      <p data-text aria-live="polite">Fahren Sie mit der Maus oder dem Finger über das Fell. Immer in eine Richtung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="besuch" aria-labelledby="besuch-t">
+  <div class="wrap besuch">
+    <div>
+      <h2 class="titel" id="besuch-t" data-zeigen>Beim ersten Mal wird nur geschnuppert</h2>
+      <ol data-zeigen style="--i:1">
+        <li><h3>Ankommen</h3><p>Leine ab, einmal durch den Raum. Der Föhn bleibt aus.</p></li>
+        <li><h3>Tisch, Bürste, Wasser</h3><p>Alles einzeln, in seinem Tempo. Mit Pausen und Leckerli, wenn Sie einverstanden sind.</p></li>
+        <li><h3>Sie entscheiden</h3><p>Dableiben oder abholen lassen. Wir rufen eine halbe Stunde vorher an.</p></li>
+      </ol>
+      <p class="besuch__satz" data-zeigen style="--i:2">Für Welpen bis 6 Monate kostet das Kennenlernen nichts. Bitte Impfpass mitbringen.</p>
+    </div>
+    <div class="besuch__fotos">
+      <div class="foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/handtuch-800.avif 800w, assets/img/handtuch-1200.avif 1200w, assets/img/handtuch-1800.avif 1800w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/handtuch-1200.webp" width="1800" height="2250" alt="Fuchsroter Hund mit Handtuch auf dem Kopf, daneben ein Kamm" style="background:#a87972" loading="lazy" decoding="async"></picture></div>
+      <div class="foto" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/wanne-800.avif 800w, assets/img/wanne-1200.avif 1200w, assets/img/wanne-1800.avif 1800w, assets/img/wanne-2400.avif 2400w" sizes="(max-width: 900px) 50vw, 24vw"><img src="assets/img/wanne-1200.webp" width="2400" height="1800" alt="Kleiner nasser Hund in der Badewanne" style="background:#d5ccc7" loading="lazy" decoding="async"></picture></div>
+      <div class="foto" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/corgi-800.avif 800w, assets/img/corgi-1200.avif 1200w, assets/img/corgi-1800.avif 1800w, assets/img/corgi-2400.avif 2400w" sizes="(max-width: 900px) 50vw, 24vw"><img src="assets/img/corgi-1200.webp" width="2400" height="1800" alt="Lachender Corgi vor einer rostroten Wand" style="background:#a56043" loading="lazy" decoding="async"></picture></div>
+    </div>
+  </div>
+</section>
+
+<section class="lauf" id="zeiten" aria-labelledby="zeiten-t">
+  <picture class="lauf__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/lauf-hoch-560.avif 560w, assets/img/lauf-hoch-840.avif 840w, assets/img/lauf-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/lauf-hoch-840.webp"><source type="image/avif" srcset="assets/img/lauf-1280.avif 1280w, assets/img/lauf-1920.avif 1920w, assets/img/lauf-2560.avif 2560w" sizes="100vw"><img src="assets/img/lauf-1920.webp" width="2560" height="1440" alt="Weißer lockiger Hund rennt über eine Wiese" style="background:#3e4641" loading="lazy" decoding="async"></picture>
+  <div class="lauf__blende" aria-hidden="true"></div>
+  <div class="wrap lauf__in">
+    <h2 class="titel" id="zeiten-t" data-zeigen>Danach bitte nicht gleich in die Pfütze</h2>
+    <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–17 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–13 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Rathausstraße,+Rietberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="termin-t" data-zeigen>Wer kommt vorbei?</h2><p class="lead" data-zeigen style="--i:1">Wir melden uns mit zwei Terminen. Beißt er beim Föhnen oder hat er Angst vor der Schere? Schreiben Sie es dazu, das ist kein Problem.</p></div>
+    <form class="form" data-form data-empfaenger="termin@fellow-hundesalon.example" data-betreff="Termin im Hundesalon" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto vom Hund können Sie gleich anhängen." novalidate>
+      <div class="feld"><label for="f-hund">Name des Hundes <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-hund" name="Hund" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-hund"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-hund" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-rasse">Rasse oder Mischung</label><div class="feld__zeile"><input id="f-rasse" name="Rasse" type="text" autocomplete="off"></div></div>
+      <fieldset class="feld feld--breit"><legend>Größe</legend><div class="chips"><label class="chip"><input type="radio" name="Größe" value="Klein" checked><span>Klein</span></label><label class="chip"><input type="radio" name="Größe" value="Mittel"><span>Mittel</span></label><label class="chip"><input type="radio" name="Größe" value="Groß"><span>Groß</span></label></div></fieldset>
+      <fieldset class="feld feld--breit"><legend>Was soll gemacht werden?</legend><div class="chips"><label class="chip"><input type="checkbox" name="Wunsch" value="Baden"><span>Baden</span></label><label class="chip"><input type="checkbox" name="Wunsch" value="Schneiden"><span>Schneiden</span></label><label class="chip"><input type="checkbox" name="Wunsch" value="Trimmen"><span>Trimmen</span></label><label class="chip"><input type="checkbox" name="Wunsch" value="Krallen"><span>Krallen</span></label><label class="chip"><input type="checkbox" name="Wunsch" value="Erster Besuch"><span>Erster Besuch</span></label></div></fieldset>
+      <div class="feld"><label for="f-wunschtag">Wunschtag</label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date"></div></div>
+      <div class="feld"><label for="f-tageszeit">Tageszeit</label><select id="f-tageszeit" name="Tageszeit"><option>Egal</option><option>Vormittag</option><option>Nachmittag</option></select></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollten wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Fellow Hundesalon, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Fellow</span></a>
+    <p class="fuss__zeile">Fellow Hundesalon, Rathausstraße, Rietberg</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Dauer, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

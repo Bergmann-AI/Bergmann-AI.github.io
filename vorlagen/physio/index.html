@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Physiotherapie in Lippstadt mit Terminanfrage – Am Stadtwald</title>
+  <meta name="description" content="Physiotherapie in Lippstadt. Krankengymnastik, manuelle Therapie, Lymphdrainage und Gerätetraining. Mit Rezept oder als Selbstzahler.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#eef1f4">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Physiotherapie" (Bergmann AI). Fantasie-Marke "Physiotherapie am Stadtwald".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M4 20c5 0 5-9 10-9s4 12 9 12c3 0 4-3 5-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="8" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Physiotherapie am Stadtwald, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Am Stadtwald</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#behandlung">Behandlung</a></li><li><a href="#rezept">Rezept</a></li><li><a href="#uebung">Übungen</a></li><li><a href="#praxis">Praxis</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Am Stadtwald</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#behandlung">Behandlung</a></li><li><a href="#rezept">Rezept</a></li><li><a href="#uebung">Übungen</a></li><li><a href="#praxis">Praxis</a></li><li><a href="#termin">Termin anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Physiotherapeut beugt das Knie eines liegenden Patienten" style="background:#afb1b1" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Physio&shy;therapie in&nbsp;Lippstadt</h1>
+    <p class="held__lead">Für Rücken, Knie, Schulter und alles dazwischen. Mit Rezept oder als Selbstzahler, 25 Minuten pro Termin.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#rezept">Rezept einlösen</a></div>
+  </div>
+</section>
+
+<section class="teil" id="behandlung" aria-labelledby="behandlung-t">
+  <div class="wrap">
+    <h2 class="titel" id="behandlung-t" data-zeigen>Was wir mit Ihnen machen</h2>
+    <div class="behandlung">
+      <article data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/schulter-800.avif 800w, assets/img/schulter-1200.avif 1200w, assets/img/schulter-1800.avif 1800w, assets/img/schulter-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/schulter-1200.webp" width="2400" height="1800" alt="Therapeut bewegt die Schulter einer Patientin" style="background:#837a82" loading="lazy" decoding="async"></picture></div><h3>Krankengymnastik</h3><p>Übungen und Bewegungen, die zu Ihrer Beschwerde passen, mit Plan für zu Hause.</p></article><article data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/hand-800.avif 800w, assets/img/hand-1200.avif 1200w, assets/img/hand-1800.avif 1800w, assets/img/hand-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/hand-1200.webp" width="2400" height="1800" alt="Therapeut prüft die Beweglichkeit des Handgelenks" style="background:#9b9da4" loading="lazy" decoding="async"></picture></div><h3>Manuelle Therapie</h3><p>Gelenke und Muskeln werden mit den Händen untersucht und mobilisiert.</p></article><article data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/hantel-800.avif 800w, assets/img/hantel-1200.avif 1200w, assets/img/hantel-1800.avif 1800w, assets/img/hantel-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/hantel-1200.webp" width="2400" height="1800" alt="Übung mit kleinen Hanteln unter Anleitung" style="background:#94929d" loading="lazy" decoding="async"></picture></div><h3>Training an Geräten</h3><p>Kraft und Ausdauer nach Operation, Verletzung oder langer Pause.</p></article><article data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/band-800.avif 800w, assets/img/band-1200.avif 1200w, assets/img/band-1800.avif 1800w, assets/img/band-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/band-1200.webp" width="2400" height="1800" alt="Übung mit einem grünen Trainingsband" style="background:#96949a" loading="lazy" decoding="async"></picture></div><h3>Nach einer Operation</h3><p>Abgestimmt auf den Nachbehandlungsplan aus der Klinik.</p></article>
+    </div>
+    <p class="behandlung__mehr" data-zeigen>Außerdem: Lymphdrainage, Wärme- und Kältetherapie, Kiefergelenk, Hausbesuche in Lippstadt.</p>
+  </div>
+</section>
+
+<section class="teil rezept" id="rezept" aria-labelledby="rezept-t">
+  <div class="wrap rezept__in">
+    <div>
+      <h2 class="titel" id="rezept-t" data-zeigen>So lösen Sie Ihr Rezept ein</h2>
+      <div class="foto" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/ruecken-800.avif 800w, assets/img/ruecken-1200.avif 1200w, assets/img/ruecken-1800.avif 1800w, assets/img/ruecken-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 520px"><img src="assets/img/ruecken-1200.webp" width="2400" height="1600" alt="Therapeut behandelt den Rücken eines Patienten" style="background:#9a9aa0" loading="lazy" decoding="async"></picture></div>
+    </div>
+    <div class="reiter-block" data-zeigen style="--i:1">
+      <div class="reiter" role="tablist" aria-label="Versicherung" data-reiter>
+        <button class="reiter__knopf" type="button" role="tab" id="rk-0" aria-controls="r-0" aria-selected="true">Gesetzlich</button>
+        <button class="reiter__knopf" type="button" role="tab" id="rk-1" aria-controls="r-1" aria-selected="false" tabindex="-1">Privat</button>
+        <button class="reiter__knopf" type="button" role="tab" id="rk-2" aria-controls="r-2" aria-selected="false" tabindex="-1">Ohne Rezept</button>
+        <span class="reiter__marke" aria-hidden="true"></span>
+      </div>
+      <div class="tafeln">
+        <div class="tafel ist-aktiv" role="tabpanel" id="r-0" aria-labelledby="rk-0" tabindex="0"><dl>
+          <div><dt>Frist</dt><dd>Die Behandlung muss innerhalb von 28 Tagen nach Ausstellung beginnen, bei dringendem Bedarf innerhalb von 14 Tagen.</dd></div>
+          <div><dt>Zuzahlung</dt><dd>10 € pro Rezept und 10 % der Behandlungskosten. Befreiungsausweis bitte mitbringen.</dd></div>
+          <div><dt>Mitbringen</dt><dd>Rezept, Versichertenkarte, Handtuch und Befunde, falls vorhanden.</dd></div></dl></div>
+        <div class="tafel" role="tabpanel" id="r-1" aria-labelledby="rk-1" tabindex="0"><dl>
+          <div><dt>Rechnung</dt><dd>Sie bekommen eine Rechnung und reichen sie bei Ihrer Versicherung ein.</dd></div>
+          <div><dt>Preise</dt><dd>Vor dem ersten Termin unterschreiben Sie eine Übersicht mit allen Preisen. Fragen Sie Ihre Versicherung, was sie erstattet.</dd></div>
+          <div><dt>Mitbringen</dt><dd>Rezept, Handtuch und Befunde, falls vorhanden.</dd></div></dl></div>
+        <div class="tafel" role="tabpanel" id="r-2" aria-labelledby="rk-2" tabindex="0"><dl>
+          <div><dt>Massage</dt><dd>25 Minuten 34 €, 50 Minuten 62 €</dd></div>
+          <div><dt>Training an Geräten</dt><dd>Zehnerkarte 140 €, mit Einweisung</dd></div>
+          <div><dt>Gut zu wissen</dt><dd>Für eine Behandlung bei Beschwerden brauchen Sie in der Regel ein Rezept. Vorbeugung und Training gehen ohne.</dd></div></dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="uebung" id="uebung" aria-labelledby="uebung-t" data-uebung>
+  <picture class="uebung__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/stab-hoch-560.avif 560w, assets/img/stab-hoch-840.avif 840w, assets/img/stab-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/stab-hoch-840.webp"><source type="image/avif" srcset="assets/img/stab-1280.avif 1280w, assets/img/stab-1920.avif 1920w, assets/img/stab-2560.avif 2560w" sizes="100vw"><img src="assets/img/stab-1920.webp" width="2560" height="1439" alt="Übung mit einem roten Drehstab, begleitet vom Therapeuten" style="background:#aea7ab" loading="lazy" decoding="async"></picture>
+  <div class="uebung__blende" aria-hidden="true"></div>
+  <div class="wrap uebung__in">
+    <h2 class="titel" id="uebung-t" data-zeigen>Eine Minute Pause vom Schreibtisch</h2>
+    <div class="uebung__werk" data-zeigen style="--i:1">
+      <div class="uhr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="uhr__lauf" cx="60" cy="60" r="54" pathLength="100"/></svg><span data-zahl>20</span></div>
+      <div><p class="uebung__name" aria-live="polite" data-name>Schultern kreisen</p><p data-text>Langsam nach hinten, Arme hängen locker.</p>
+      <button class="knopf knopf--haupt" type="button" data-start>Übung starten</button></div>
+    </div>
+    <p class="uebung__satz" data-zeigen style="--i:2">Drei Übungen, je 20 Sekunden. Hören Sie auf, wenn etwas wehtut, und fragen Sie beim nächsten Termin nach.</p>
+  </div>
+</section>
+
+<section class="teil" id="praxis" aria-labelledby="praxis-t">
+  <div class="wrap praxis">
+    <h2 class="titel" id="praxis-t" data-zeigen>Am Stadtwald, Lippstadt</h2>
+    <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7:30–19 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7:30–15 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p class="praxis__links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lippstadt" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
+    <ul class="praxis__liste" data-zeigen style="--i:2"><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Eingang ohne Stufen, Aufzug im Haus</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Parkplätze direkt vor der Tür</li><li><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg>Umkleide mit Schließfach</li></ul>
+  </div>
+</section>
+
+<section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
+  <div class="wrap termin">
+    <div>
+      <h2 class="titel" id="termin-t" data-zeigen>Termin anfragen</h2>
+      <p class="lead" data-zeigen style="--i:1">Sie bekommen einen Rückruf mit freien Zeiten. Schreiben Sie bitte keine Diagnosen in das Formular, das klären wir am Telefon.</p>
+    </div>
+    <form class="form" data-form data-empfaenger="termin@physio-am-stadtwald.example" data-betreff="Terminanfrage" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir rufen Sie mit freien Terminen zurück." novalidate>
+      <fieldset class="feld feld--breit"><legend>Wie rechnen wir ab?</legend><div class="chips"><label class="chip"><input type="radio" name="Abrechnung" value="Rezept, gesetzlich" checked><span>Rezept, gesetzlich</span></label><label class="chip"><input type="radio" name="Abrechnung" value="Rezept, privat"><span>Rezept, privat</span></label><label class="chip"><input type="radio" name="Abrechnung" value="Ohne Rezept"><span>Ohne Rezept</span></label></div></fieldset>
+      <fieldset class="feld feld--breit"><legend>Wann passt es Ihnen?</legend><div class="chips"><label class="chip"><input type="checkbox" name="Zeiten" value="Früh"><span>Früh</span></label><label class="chip"><input type="checkbox" name="Zeiten" value="Vormittag"><span>Vormittag</span></label><label class="chip"><input type="checkbox" name="Zeiten" value="Nachmittag"><span>Nachmittag</span></label><label class="chip"><input type="checkbox" name="Zeiten" value="Abend"><span>Abend</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-rezept-vom">Rezept ausgestellt am</label><div class="feld__zeile"><input id="f-rezept-vom" name="Rezept vom" type="date"></div></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Terminanfrage schreiben</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Physiotherapie am Stadtwald, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Am Stadtwald</span></a>
+    <p class="fuss__zeile">Physiotherapie am Stadtwald, Lippstadt</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten, Leistungen und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#termin">Termin anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
