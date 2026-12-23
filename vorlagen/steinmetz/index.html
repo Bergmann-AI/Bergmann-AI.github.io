@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Steinmetz in Soest: Grabmale, Treppen, Restaurierung – Quaderbau</title>
+  <meta name="description" content="Steinmetz in Soest. Inschrift im Stein ansehen, Preis je Buchstabe rechnen. Grabmale, Treppen, Fensterbänke und Restaurierung.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/spectral-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/spectral-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Steinmetz und Steinbildhauer" (Bergmann AI). Fantasie-Marke "Steinmetz Quaderbau".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><path d="M3 7h12v8H3zM17 7h12v8H17zM3 17h7v8H3zM12 17h8v8h-8zM22 17h7v8h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Steinmetz Quaderbau, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Quaderbau</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#inschrift">Inschrift ansehen</a></li><li><a href="#grabmale">Grabmale</a></li><li><a href="#haus">Haus und Garten</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Gespräch anfragen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Quaderbau</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#inschrift">Inschrift ansehen</a></li><li><a href="#grabmale">Grabmale</a></li><li><a href="#haus">Haus und Garten</a></li><li><a href="#anfrage">Gespräch anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top" data-stein>
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/roh-hoch-560.avif 560w, assets/img/roh-hoch-840.avif 840w, assets/img/roh-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/roh-hoch-840.webp"><source type="image/avif" srcset="assets/img/roh-1280.avif 1280w, assets/img/roh-1920.avif 1920w, assets/img/roh-2560.avif 2560w" sizes="100vw"><img src="assets/img/roh-1920.webp" width="2560" height="1439" alt="Rauer roter Sandstein, bildfüllend" style="background:#b46a52" fetchpriority="high" decoding="async"></picture>
+  <div class="stein__quelle" aria-hidden="true"><picture class="stein__glatt"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/glatt-hoch-560.avif 560w, assets/img/glatt-hoch-840.avif 840w, assets/img/glatt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/glatt-hoch-840.webp"><source type="image/avif" srcset="assets/img/glatt-1280.avif 1280w, assets/img/glatt-1920.avif 1920w, assets/img/glatt-2560.avif 2560w" sizes="100vw"><img src="assets/img/glatt-1920.webp" width="2560" height="1440" alt="" style="background:#c88a75" fetchpriority="high" decoding="async"></picture></div>
+  <canvas class="stein" aria-hidden="true"></canvas><canvas class="stein" aria-hidden="true"></canvas>
+  <div class="wrap held__text">
+    <h1 class="held__titel" data-gravur><span>Steinmetz</span> <span>in Soest</span></h1>
+    <div class="held__fuss"><p class="held__lead">Grabmale, Treppen, Fensterbänke. Von Hand gehauen, Inschrift ab 19 € je Buchstabe.</p><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Gespräch anfragen</a><a class="knopf knopf--neben" href="#inschrift">Inschrift ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="schrift" id="inschrift" aria-labelledby="inschrift-t" data-inschrift>
+  <div class="schrift__stein"><picture class="sorte ist-an"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/glatt-hoch-560.avif 560w, assets/img/glatt-hoch-840.avif 840w, assets/img/glatt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/glatt-hoch-840.webp"><source type="image/avif" srcset="assets/img/glatt-1280.avif 1280w, assets/img/glatt-1920.avif 1920w, assets/img/glatt-2560.avif 2560w" sizes="100vw"><img src="assets/img/glatt-1920.webp" width="2560" height="1440" alt="" style="background:#c88a75" fetchpriority="high" decoding="async"></picture><picture class="sorte"><source type="image/avif" srcset="assets/img/gruen-1280.avif 1280w, assets/img/gruen-1920.avif 1920w, assets/img/gruen-2560.avif 2560w" sizes="100vw"><img src="assets/img/gruen-1920.webp" width="2560" height="1440" alt="" style="background:#8e9983" fetchpriority="high" decoding="async"></picture><picture class="sorte"><source type="image/avif" srcset="assets/img/hell-1280.avif 1280w, assets/img/hell-1920.avif 1920w, assets/img/hell-2560.avif 2560w" sizes="100vw"><img src="assets/img/hell-1920.webp" width="2560" height="1440" alt="" style="background:#d4cec1" fetchpriority="high" decoding="async"></picture><picture class="sorte"><source type="image/avif" srcset="assets/img/basalt-1280.avif 1280w, assets/img/basalt-1920.avif 1920w, assets/img/basalt-2560.avif 2560w" sizes="100vw"><img src="assets/img/basalt-1920.webp" width="2560" height="1440" alt="" style="background:#3e4146" fetchpriority="high" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+  <div class="wrap schrift__in">
+    <div class="schrift__pult">
+      <h2 class="titel titel--klein" id="inschrift-t">Ihre Inschrift im Stein</h2>
+      <div class="schrift__feld"><label for="wort">Name oder Zeile</label><input id="wort" type="text" maxlength="28" value="Anna Behrens" autocomplete="off" spellcheck="false"></div>
+      <div class="schrift__feld"><label for="jahr">Zweite Zeile</label><input id="jahr" type="text" maxlength="28" value="1938 – 2024" autocomplete="off" spellcheck="false"></div>
+      <div class="wahl" role="group" aria-label="Stein"><button type="button" aria-pressed="true" data-sorte="0">Roter Sandstein</button><button type="button" aria-pressed="false" data-sorte="1">Grüner Sandstein</button><button type="button" aria-pressed="false" data-sorte="2">Muschelkalk</button><button type="button" aria-pressed="false" data-sorte="3">Basalt</button></div>
+      <div class="wahl" role="group" aria-label="Schrift"><button type="button" aria-pressed="true" data-schrift="600 1px Cinzel" data-preis="19">Kapitale</button><button type="button" aria-pressed="false" data-schrift="600 1px Spectral" data-preis="19">Antiqua</button><button type="button" aria-pressed="false" data-schrift="500 1px 'Spectral Kursiv'" data-preis="24">Kursive</button></div>
+      <p class="schrift__preis" aria-live="polite"><b data-summe>0 €</b><span data-satz></span></p>
+      <a class="knopf knopf--haupt" href="#anfrage" data-weiter data-setze="Anliegen=Grabmal|Nachricht=">Mit dieser Inschrift anfragen</a>
+    </div>
+  </div>
+</section>
+
+<section class="teil" id="grabmale" aria-labelledby="grab-t">
+  <div class="wrap grab">
+    <div><h2 class="titel" id="grab-t" data-zeigen>Ein Grabmal braucht Zeit. Die nehmen wir uns.</h2><p class="lead" data-zeigen style="--i:1">Die Erde muss sich setzen, das dauert ein halbes Jahr. Sie müssen heute nichts entscheiden. Zum ersten Gespräch kommen wir auch zu Ihnen.</p></div>
+    <ol data-zeigen style="--i:1"><li><h3>Gespräch und Skizze</h3><p>Wir zeichnen zwei Vorschläge und legen Steinproben daneben. Das kostet nichts.</p></li><li><h3>Genehmigung</h3><p>Den Antrag beim Friedhof stellen wir. Die Gebühr liegt je nach Gemeinde meist zwischen 20 und 250 €.</p></li><li><h3>Arbeit in der Werkstatt</h3><p>Sechs bis zehn Wochen. Sie dürfen zusehen, wenn die Schrift gehauen wird.</p></li><li><h3>Setzen</h3><p>Mit Fundament und geprüfter Standfestigkeit. Einmal im Jahr prüfen wir nach.</p></li></ol>
+  </div>
+</section>
+
+<section class="haus" id="haus" aria-labelledby="haus-t">
+  <picture class="haus__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/mauer-hoch-560.avif 560w, assets/img/mauer-hoch-840.avif 840w, assets/img/mauer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/mauer-hoch-840.webp"><source type="image/avif" srcset="assets/img/mauer-1280.avif 1280w, assets/img/mauer-1920.avif 1920w, assets/img/mauer-2560.avif 2560w" sizes="100vw"><img src="assets/img/mauer-1920.webp" width="2560" height="1440" alt="Mauer aus unregelmäßigen Natursteinen, bildfüllend" style="background:#a07d6b" loading="lazy" decoding="async"></picture>
+  <div class="haus__blende" aria-hidden="true"></div>
+  <div class="wrap haus__in"><h2 class="titel" id="haus-t" data-zeigen>Stein im Haus und im Garten</h2>
+  <dl data-zeigen style="--i:1"><div><dt>Fensterbank innen</dt><dd>ab 85 € je m</dd></div><div><dt>Küchenplatte Granit, 30 mm</dt><dd>ab 420 € je m²</dd></div><div><dt>Treppe belegen</dt><dd>ab 160 € je Stufe</dd></div><div><dt>Trockenmauer setzen</dt><dd>ab 290 € je m²</dd></div><div><dt>Stufe, Sockel, Gewände ausbessern</dt><dd>nach Stunden, 68 €</dd></div></dl>
+  <a class="knopf knopf--haupt" href="#anfrage" data-setze="Anliegen=Haus und Garten" data-zeigen style="--i:2">Aufmaß anfragen</a></div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Rufen Sie an oder schreiben Sie</h2><p class="lead" data-zeigen style="--i:1">Kommen Sie gern in die Werkstatt. Auf dem Hof liegen Steine zum Anfassen.</p>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa</dt><dd>nach Absprache</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Hammer+Weg,+Soest" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="werkstatt@quaderbau.example" data-betreff="Anfrage Steinmetz" data-danke="Ihre Nachricht ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir rufen Sie in Ruhe zurück." novalidate>
+      <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Grabmal" checked><span>Grabmal</span></label><label class="chip"><input type="radio" name="Anliegen" value="Haus und Garten"><span>Haus und Garten</span></label><label class="chip"><input type="radio" name="Anliegen" value="Restaurierung"><span>Restaurierung</span></label><label class="chip"><input type="radio" name="Anliegen" value="Reparatur"><span>Reparatur</span></label></div></fieldset>
+      <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-ort">Ort oder Friedhof</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off"></div></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Was sollen wir wissen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Gespräch anfragen</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Steinmetz Quaderbau, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Quaderbau</span></a>
+    <p class="fuss__zeile">Steinmetz Quaderbau, Hammer Weg, Soest</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Gespräch anfragen</a>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
