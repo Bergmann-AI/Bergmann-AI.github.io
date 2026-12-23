@@ -9,10 +9,11 @@ Fantasie-Marke „Physiotherapie am Stadtwald“. Reines HTML, CSS und JavaScrip
 |---|---|---|
 | 1 | Einstieg | helles Foto im Vollbild, dunkle Schrift |
 | 2 | Behandlung | vier Fotos versetzt mit kurzer Erklärung |
-| 3 | Rezept | Reiter: gesetzlich, privat, ohne Rezept |
-| 4 | Übung | eine Minute Pause: drei Übungen mit ablaufender Uhr |
-| 5 | Praxis | Zeiten, Route, Zugang |
-| 6 | Termin | Anfrage ohne Gesundheitsangaben |
+| 3 | Wo zwickt es? | Gliederpuppe aus Formeln, drehbar: macht zu sechs Stellen je eine Übung vor |
+| 4 | Rezept | Reiter: gesetzlich, privat, ohne Rezept |
+| 5 | Übung | eine Minute Pause: drei Übungen mit ablaufender Uhr |
+| 6 | Praxis | Zeiten, Route, Zugang |
+| 7 | Termin | Anfrage ohne Gesundheitsangaben |
 
 Am Handy steht unten immer die Leiste „Anrufen“ und „Termin anfragen“.
 Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots). „Bewegung reduzieren“ (Systemeinstellung) wird beachtet.
@@ -25,7 +26,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Leistungen und Zulassungen (manuelle Therapie, Lymphdrainage), Preise für Selbstzahler, Rezeptfristen und Zuzahlung (Stand der Heilmittel-Richtlinie prüfen), die drei Übungen fachlich freigeben, Angaben zu Zugang und Parkplatz. Heilmittelwerbegesetz: keine Heil- oder Erfolgsversprechen ergänzen.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Leistungen und Zulassungen (manuelle Therapie, Lymphdrainage), Preise für Selbstzahler, Rezeptfristen und Zuzahlung (Stand der Heilmittel-Richtlinie prüfen), die drei Übungen mit Uhr und die sechs Übungen der Gliederpuppe (`POSE` in `assets/js/main.js`) fachlich freigeben, Angaben zu Zugang und Parkplatz. Heilmittelwerbegesetz: keine Heil- oder Erfolgsversprechen ergänzen.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.

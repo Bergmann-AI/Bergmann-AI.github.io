@@ -74,7 +74,7 @@
     <div>
       <h2 class="titel" id="steaks-t" data-zeigen>Fünf Stücke vom Rind</h2>
       <ul class="cuts">
-        <li data-zeigen><h3>Rumpsteak</h3><p class="cut__preis">29 €</p><p class="cut__text">Kräftig, mit Fettrand</p><p class="cut__g">250 g</p></li><li data-zeigen><h3>Rib-Eye</h3><p class="cut__preis">36 €</p><p class="cut__text">Fein durchzogen, sehr saftig</p><p class="cut__g">300 g</p></li><li data-zeigen><h3>Filet</h3><p class="cut__preis">38 €</p><p class="cut__text">Mager und besonders zart</p><p class="cut__g">200 g</p></li><li data-zeigen><h3>T-Bone</h3><p class="cut__preis">58 €</p><p class="cut__text">Rumpsteak und Filet am Knochen</p><p class="cut__g">600 g</p></li><li data-zeigen><h3>Tomahawk</h3><p class="cut__preis">98 €</p><p class="cut__text">Rib-Eye am langen Knochen</p><p class="cut__g">1,2 kg für zwei</p></li>
+        <li data-zeigen><h3>Rumpsteak</h3><p class="cut__preis">29 €</p><p class="cut__text">Kräftig, mit Fettrand</p><p class="cut__g">250 g</p></li><li data-zeigen><h3>Rib-Eye</h3><p class="cut__preis">36 €</p><p class="cut__text">Fein durchzogen, sehr saftig</p><p class="cut__g">300 g</p></li><li data-zeigen><h3>Filet</h3><p class="cut__preis">38 €</p><p class="cut__text">Mager und besonders zart</p><p class="cut__g">200 g</p></li><li data-zeigen><h3>T-Bone</h3><p class="cut__preis">58 €</p><p class="cut__text">Rumpsteak und Filet am Knochen</p><p class="cut__g">600 g</p></li><li data-zeigen><h3>Tomahawk</h3><p class="cut__preis">98 €</p><p class="cut__text">Rib-Eye am langen Knochen</p><p class="cut__g">1,2 kg für zwei</p></li>
       </ul>
       <p class="steaks__satz" data-zeigen>Gewicht vor dem Grillen. Dazu gehören eine Sauce und Brot mit gesalzener Butter. Fragen Sie nach Allergenen, wir haben die Liste am Tisch.</p>
     </div>
@@ -82,13 +82,11 @@
 </section>
 
 <section class="gar" id="garstufe" aria-labelledby="garstufe-t" data-gar>
-  <picture class="gar__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/rost-hoch-560.avif 560w, assets/img/rost-hoch-840.avif 840w, assets/img/rost-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/rost-hoch-840.webp"><source type="image/avif" srcset="assets/img/rost-1280.avif 1280w, assets/img/rost-1920.avif 1920w, assets/img/rost-2560.avif 2560w" sizes="100vw"><img src="assets/img/rost-1920.webp" width="2560" height="1440" alt="Steak auf einem dunklen Rost über der Flamme" style="background:#1b130e" loading="lazy" decoding="async"></picture>
-  <div class="gar__blende" aria-hidden="true"></div>
+  <canvas role="img" aria-label="Aufgeschnittenes Steak auf einem Holzbrett, der Anschnitt zeigt die Garstufe"></canvas>
   <div class="wrap gar__in">
     <h2 class="titel" id="garstufe-t" data-zeigen>Wie möchten Sie es?</h2>
     <div class="gar__werk" data-zeigen style="--i:1">
       <div class="gar__stand" aria-live="polite"><p class="gar__name" data-gar-name>Medium rare</p><p class="gar__grad" data-gar-grad>48–54 °C</p></div>
-      <div class="gar__schnitt" data-gar-schnitt aria-hidden="true"></div>
       <label class="gar__regler"><span class="nur-vorlesen">Garstufe</span><input type="range" min="0" max="4" step="1" value="1" data-gar-regler aria-valuetext="Medium rare"></label>
       <ol class="gar__stufen" aria-hidden="true"><li>Rare</li><li>Medium rare</li><li>Medium</li><li>Medium well</li><li>Well done</li></ol>
       <p class="gar__text" data-gar-text>Innen warm und rot, außen kross. So empfehlen wir Rib-Eye und Rumpsteak.</p>
@@ -102,13 +100,13 @@
     <div class="beilagen">
       <div class="foto b1" data-zeigen><picture><source type="image/avif" srcset="assets/img/frites-800.avif 800w, assets/img/frites-1200.avif 1200w, assets/img/frites-1800.avif 1800w, assets/img/frites-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 620px"><img src="assets/img/frites-1200.webp" width="2400" height="2400" alt="Aufgeschnittenes Steak mit Pommes und Kräutern" style="background:#8a6241" loading="lazy" decoding="async"></picture></div>
       <dl class="liste" data-zeigen style="--i:1">
-        <div><dt>Pommes, zweimal frittiert</dt><dd>6 €</dd></div>
-        <div><dt>Grüner Spargel vom Rost</dt><dd>9 €</dd></div>
-        <div><dt>Ofenkartoffel mit Sauerrahm</dt><dd>7 €</dd></div>
-        <div><dt>Kopfsalat mit Buttermilch</dt><dd>7 €</dd></div>
-        <div><dt>Maiskolben mit Chilibutter</dt><dd>6 €</dd></div>
-        <div><dt>Pfeffersauce, Béarnaise, Chimichurri</dt><dd>je 3 €</dd></div>
-        <div><dt>Hauswein rot, 0,2 l</dt><dd>7 €</dd></div>
+        <div><dt>Pommes, zweimal frittiert</dt><dd>6 €</dd></div>
+        <div><dt>Grüner Spargel vom Rost</dt><dd>9 €</dd></div>
+        <div><dt>Ofenkartoffel mit Sauerrahm</dt><dd>7 €</dd></div>
+        <div><dt>Kopfsalat mit Buttermilch</dt><dd>7 €</dd></div>
+        <div><dt>Maiskolben mit Chilibutter</dt><dd>6 €</dd></div>
+        <div><dt>Pfeffersauce, Béarnaise, Chimichurri</dt><dd>je 3 €</dd></div>
+        <div><dt>Hauswein rot, 0,2 l</dt><dd>7 €</dd></div>
       </dl>
       <div class="foto b2" data-zeigen><picture><source type="image/avif" srcset="assets/img/spargel-480.avif 480w, assets/img/spargel-800.avif 800w, assets/img/spargel-1200.avif 1200w, assets/img/spargel-1600.avif 1600w" sizes="(max-width: 760px) 50vw, 300px"><img src="assets/img/spargel-800.webp" width="1600" height="1600" alt="Steak mit grünem Spargel und Karotten" style="background:#65482d" loading="lazy" decoding="async"></picture></div>
       <div class="foto b3" data-zeigen style="--i:1"><picture><source type="image/avif" srcset="assets/img/wein-480.avif 480w, assets/img/wein-800.avif 800w, assets/img/wein-1200.avif 1200w, assets/img/wein-1600.avif 1600w" sizes="(max-width: 760px) 50vw, 300px"><img src="assets/img/wein-800.webp" width="1600" height="1600" alt="Steak mit Brokkoli, daneben ein Glas Rotwein" style="background:#aa9685" loading="lazy" decoding="async"></picture></div>
@@ -120,7 +118,7 @@
   <div class="raum__foto"><picture><source type="image/avif" srcset="assets/img/raum-800.avif 800w, assets/img/raum-1200.avif 1200w, assets/img/raum-1800.avif 1800w, assets/img/raum-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 62vw"><img src="assets/img/raum-1200.webp" width="2400" height="1349" alt="Dunkles Restaurant mit Holztischen und hohen Fenstern" style="background:#4b4743" loading="lazy" decoding="async"></picture></div>
   <div class="raum__text">
     <h2 class="titel" id="restaurant-t" data-zeigen>Hammer Straße, Münster</h2>
-    <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>17–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>17–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>12–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>12–22 Uhr</dd></div><div data-tage="1"><dt>Mo</dt><dd>geschlossen</dd></div></dl></div>
+    <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>17–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>17–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>12–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>12–22 Uhr</dd></div><div data-tage="1"><dt>Mo</dt><dd>geschlossen</dd></div></dl></div>
     <p data-zeigen style="--i:2">Die Küche schließt eine Stunde vorher. Vom Tresen aus sehen Sie dem Feuer zu. Gruppen ab acht Personen bitte anrufen.</p>
     <p class="links" data-zeigen style="--i:3"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Hammer+Straße,+Münster" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p>
   </div>
@@ -135,7 +133,7 @@
     </div>
     <form class="form" data-form data-empfaenger="tisch@rost-und-rind.example" data-betreff="Reservierung" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen den Tisch per E-Mail oder Telefon." novalidate>
       <div class="feld"><label for="f-datum">Datum <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
-      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>17:00 Uhr</option><option>17:30 Uhr</option><option>18:00 Uhr</option><option>18:30 Uhr</option><option>19:00 Uhr</option><option>19:30 Uhr</option><option>20:00 Uhr</option><option>20:30 Uhr</option><option>21:00 Uhr</option></select></div>
+      <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>17:00 Uhr</option><option>17:30 Uhr</option><option>18:00 Uhr</option><option>18:30 Uhr</option><option>19:00 Uhr</option><option>19:30 Uhr</option><option>20:00 Uhr</option><option>20:30 Uhr</option><option>21:00 Uhr</option></select></div>
       <fieldset class="feld feld--breit"><legend>Wie viele kommen?</legend><div class="chips"><label class="chip"><input type="radio" name="Personen" value="2" checked><span>2</span></label><label class="chip"><input type="radio" name="Personen" value="3"><span>3</span></label><label class="chip"><input type="radio" name="Personen" value="4"><span>4</span></label><label class="chip"><input type="radio" name="Personen" value="5"><span>5</span></label><label class="chip"><input type="radio" name="Personen" value="6"><span>6</span></label><label class="chip"><input type="radio" name="Personen" value="7"><span>7</span></label></div></fieldset>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>

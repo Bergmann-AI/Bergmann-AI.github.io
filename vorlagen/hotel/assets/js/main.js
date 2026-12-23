@@ -1,4 +1,4 @@
-/* Vorlage "Hotel" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Aufenthalt.
+/* Vorlage "Hotel" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Aufenthalt, Schnee.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -185,9 +185,19 @@
       input.addEventListener('blur', function () { if (input.value.trim()) pruefen(input, true); });
       input.addEventListener('input', function () { pruefen(input, input.closest('.feld').classList.contains('ungueltig')); });
     });
+    /* Pflicht-Haken: mindestens einer muss gesetzt sein */
+    function hakenPruefen(g) {
+      var an = !!g.querySelector('input:checked');
+      g.classList.toggle('ungueltig', !an);
+      g.querySelector('.fehler').textContent = an ? '' : 'Bitte setzen Sie diesen Haken.';
+      return an;
+    }
+    var haken = Array.prototype.slice.call(f.querySelectorAll('[data-haken-pflicht]'));
+    haken.forEach(function (g) { g.addEventListener('change', function () { hakenPruefen(g); }); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var falsch = felder.filter(function (i) { return !pruefen(i, true); });
+      haken.forEach(function (g) { if (!hakenPruefen(g)) falsch.push(g.querySelector('input')); });
       if (falsch.length) { falsch[0].focus(); return; }
       var zeilen = [], schon = {};
       Array.prototype.forEach.call(f.elements, function (el) {
@@ -221,6 +231,48 @@
   function tage() {
     var h = new Date(), text = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
     document.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = text; });
+  }
+  /* Schnee im Einstieg: Flocken fallen, bleiben auf der Ueberschrift und der Buchungsleiste liegen. Mit Maus oder Finger wegwischen. */
+  function schnee() {
+    var held = document.querySelector('[data-schnee]'), h1 = held && held.querySelector('h1'), leiste = held && held.querySelector('.leiste');
+    if (!held) return;
+    var ruhig = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches, c = document.createElement('canvas'), x = c.getContext('2d'), W = 0, H = 0, d = 1, ZEILEN = [], F = [], P = [], an = true, t0 = 0, wind = 0;
+    c.className = 'schnee'; c.setAttribute('aria-hidden', 'true'); held.appendChild(c);
+    /* je Textzeile: obere Kante der Buchstaben als Hoehenlinie */
+    function kante() {
+      var r0 = held.getBoundingClientRect(), st = getComputedStyle(h1), txt = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), zeilen = {}, n, i;
+      while ((n = txt.nextNode())) for (i = 0; i < n.length; i++) { var g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); var q = g.getClientRects()[0]; if (!q || !q.width) continue; var k = Math.round(q.top); (zeilen[k] = zeilen[k] || []).push([n.data[i], q.left - r0.left, q.top - r0.top, q.height, q.width]); }
+      ZEILEN = Object.keys(zeilen).map(function (k) {
+        var l = zeilen[k], x0 = Math.floor(l[0][1]) - 4, x1 = Math.ceil(l[l.length - 1][1] + l[l.length - 1][4]) + 4, y0 = Math.floor(l[0][2]) - 10, w = x1 - x0, h = Math.ceil(l[0][3]) + 20, m = document.createElement('canvas'), z = m.getContext('2d', { willReadFrequently: true }), o = new Float32Array(w), a, b;
+        m.width = w; m.height = h; z.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; z.textBaseline = 'alphabetic'; if ('letterSpacing' in z) z.letterSpacing = st.letterSpacing;
+        var mt = z.measureText('H'), grund = l[0][3] / 2 + (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2; l.forEach(function (e) { z.fillText(e[0], e[1] - x0, e[2] - y0 + grund); });
+        var px = z.getImageData(0, 0, w, h).data; for (a = 0; a < w; a++) { o[a] = -1; for (b = 0; b < h; b++) if (px[(b * w + a) * 4 + 3] > 130) { o[a] = b; break; } }
+        return zeile(x0, y0, w, o, l[0][3] * 0.085);
+      });
+      if (leiste) { var q = leiste.getBoundingClientRect(), w = Math.round(q.width), o = new Float32Array(w); ZEILEN.push(zeile(q.left - r0.left, q.top - r0.top, w, o, 13)); }
+    }
+    function zeile(x0, y0, w, o, max) { var z = { x: x0, y: y0, w: w, o: o, s: new Float32Array(w), m: new Float32Array(w) }, i, l = -1; for (i = 0; i <= w; i++) { var frei = i === w || o[i] < 0 || (i && o[i - 1] >= 0 && Math.abs(o[i] - o[i - 1]) > 3); if (frei) { if (l >= 0) rand(z, l, i, max); l = i < w && o[i] >= 0 ? i : -1; } else if (l < 0) l = i; } return z; }
+    function rand(z, a, b, max) { var n = b - a; if (n < 5) return; for (var i = a; i < b; i++) { var e = Math.min(i - a + 0.5, b - i - 0.5), f = Math.min(max, n * 0.30), k = Math.min(1, e / Math.max(3, f * 0.9)); z.m[i] = f * Math.sqrt(1 - (1 - k) * (1 - k)) * (0.82 + 0.09 * Math.sin(i * 0.031 + a) + 0.06 * Math.sin(i * 0.083 + 2 * a) + 0.03 * Math.sin(i * 0.21)); } }
+    function legen(z, i, m) { for (var k = -4; k < 5; k++) { var j = i + k; if (j >= 0 && j < z.w && z.o[j] >= 0) z.s[j] = Math.min(z.m[j], z.s[j] + m * (1 - Math.abs(k) / 5)); } }
+    function groesse() { d = Math.min(2, devicePixelRatio || 1); W = held.clientWidth; H = held.clientHeight; c.width = W * d; c.height = H * d; kante(); if (ruhig) { ZEILEN.forEach(function (z) { for (var i = 0; i < z.w; i++) z.s[i] = z.m[i]; }); malen(); } }
+    function flocke(f, oben) { f.x = Math.random() * (W + 200) - 100; f.y = oben ? -10 : Math.random() * H; f.r = 0.8 + Math.pow(Math.random(), 2.2) * 2.9; f.v = 26 + f.r * 19; f.p = Math.random() * 6; return f; }
+    function malen() {
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
+      ZEILEN.forEach(function (z) { var i = 0; while (i < z.w) { if (z.o[i] < 0 || z.s[i] < 0.4) { i++; continue; } var a = i; while (i < z.w && z.o[i] >= 0 && z.s[i] >= 0.4 && (i === a || Math.abs(z.o[i] - z.o[i - 1]) <= 3)) i++; if (i - a < 2) continue; x.beginPath(); x.moveTo(z.x + a, z.y + z.o[a] + 1.2); for (var j = a; j < i; j++) x.lineTo(z.x + j, z.y + z.o[j] - z.s[j]); for (j = i - 1; j >= a; j--) x.lineTo(z.x + j, z.y + z.o[j] + Math.min(2.5, z.s[j] * 0.35)); x.closePath(); x.fillStyle = '#fbfdff'; x.fill(); x.beginPath(); for (j = a; j < i; j++) { var u = z.y + z.o[j] + Math.min(1.6, z.s[j] * 0.3); if (j === a) x.moveTo(z.x + j, u); else x.lineTo(z.x + j, u); } x.strokeStyle = 'rgba(126,150,186,.55)'; x.lineWidth = 1; x.stroke(); } });
+      x.fillStyle = '#fff'; F.forEach(function (f) { x.globalAlpha = f.r > 2.6 ? 0.8 : 0.92; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); }); P.forEach(function (p) { x.globalAlpha = Math.max(0, p.l); x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }); x.globalAlpha = 1;
+    }
+    function takt(t) {
+      if (!an) return; var dt = Math.min(0.05, (t - (t0 || t)) / 1000); t0 = t; wind = Math.sin(t / 5200) * 16 + Math.sin(t / 1900) * 5;
+      F.forEach(function (f) { var y = f.y; f.p += dt; f.x += (wind + Math.sin(f.p * 1.4) * 14) * dt; f.y += f.v * dt; for (var k = 0; k < ZEILEN.length; k++) { var z = ZEILEN[k], i = Math.round(f.x - z.x); if (i < 0 || i >= z.w || z.o[i] < 0 || z.m[i] < 0.5) continue; var g = z.y + z.o[i] - z.s[i]; if (y <= g && f.y >= g && z.s[i] < z.m[i] * 0.98) { legen(z, i, 1.1 + f.r * 0.8); flocke(f, true); break; } } if (f.y > H + 8) flocke(f, true); });
+      P = P.filter(function (p) { p.v += 520 * dt; p.x += p.u * dt; p.y += p.v * dt; p.l -= dt * 1.1; return p.l > 0; });
+      malen(); requestAnimationFrame(takt);
+    }
+    function wischen(e) { var r = held.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ZEILEN.forEach(function (z) { for (var i = Math.max(0, Math.round(px - z.x) - 20); i < Math.min(z.w, Math.round(px - z.x) + 20); i++) { if (z.o[i] < 0 || z.s[i] < 1 || Math.abs(z.y + z.o[i] - py) > 26) continue; if (P.length < 260 && Math.random() < 0.5) P.push({ x: z.x + i, y: z.y + z.o[i] - z.s[i] * Math.random(), r: 0.8 + Math.random() * 2.2, u: (e.movementX || 0) * 7 + (Math.random() - 0.5) * 60, v: -30 - Math.random() * 70, l: 0.9 }); z.s[i] = 0; } }); }
+    document.fonts.ready.then(function () {
+      groesse(); var alt = W; addEventListener('resize', function () { if (held.clientWidth !== alt) { alt = held.clientWidth; groesse(); } }); if (ruhig) return;
+      for (var i = 0; i < Math.min(230, W / 5); i++) F.push(flocke({}, false)); ZEILEN.forEach(function (z) { for (var i = 0; i < z.w; i++) z.s[i] = z.m[i] * (0.42 + 0.16 * Math.sin(i * 0.05 + z.y)); });
+      held.addEventListener('pointermove', wischen); new IntersectionObserver(function (e) { var s = e[0].isIntersecting; if (s && !an) { an = true; t0 = 0; requestAnimationFrame(takt); } an = s; }).observe(held); requestAnimationFrame(takt);
+    });
   }
 
   /* Aufenthalt: Leiste im Einstieg füllt das Formular, Nächte mal Zimmerpreis ergibt die Summe.
@@ -263,4 +315,5 @@
   formular();
   tage();
   aufenthalt();
+  schnee();
 })();

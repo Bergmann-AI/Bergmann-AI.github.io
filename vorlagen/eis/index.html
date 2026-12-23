@@ -63,29 +63,25 @@
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
     <h1 class="held__titel">Eisdiele in Wiedenbrück</h1>
-    <div class="held__reihe"><p class="held__lead">Morgens gerührt, mittags verkauft, abends weg. Die Kugel kostet 1,70 €.</p>
+    <div class="held__reihe"><p class="held__lead">Morgens gerührt, mittags verkauft, abends weg. Die Kugel kostet 1,70 €.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#sorten">Sorten ansehen</a><a class="knopf knopf--neben" href="https://www.google.com/maps/dir/?api=1&destination=Marktplatz,+Rheda-Wiedenbrück" target="_blank" rel="noopener">Route planen</a></div></div>
   </div>
 </section>
 
-<section class="teil teil--flaeche" id="sorten" aria-labelledby="sorten-t" data-tuete>
+<section class="teil teil--flaeche theke3d" id="sorten" aria-labelledby="sorten-t" data-tuete>
+  <canvas role="img" aria-label="Eistüte mit den gewählten Kugeln"></canvas>
   <div class="wrap sorten">
     <div>
       <h2 class="titel" id="sorten-t" data-zeigen>Welche zuerst?</h2>
-      <p class="lead" data-zeigen style="--i:1">Zehn der Sorten, die fast immer da sind. Tippen Sie, dann stapelt sich die Tüte.</p>
+      <p class="lead" data-zeigen style="--i:1">Zehn der Sorten, die fast immer da sind. Tippen Sie, dann stapelt sich die Tüte. Bis fünf hält sie.</p>
       <ul class="sorten__liste">
-        <li><button type="button" data-sorte="Vanille" data-farbe="#f7e3a6" style="--f:#f7e3a6"><i aria-hidden="true"></i><b>Vanille</b></button></li><li><button type="button" data-sorte="Schokolade" data-farbe="#5a3223" style="--f:#5a3223"><i aria-hidden="true"></i><b>Schokolade</b><small>vegan</small></button></li><li><button type="button" data-sorte="Erdbeere" data-farbe="#ef7c8a" style="--f:#ef7c8a"><i aria-hidden="true"></i><b>Erdbeere</b><small>vegan</small></button></li><li><button type="button" data-sorte="Pistazie" data-farbe="#a9bd6a" style="--f:#a9bd6a"><i aria-hidden="true"></i><b>Pistazie</b><small>Nüsse</small></button></li><li><button type="button" data-sorte="Minze" data-farbe="#8ed9c4" style="--f:#8ed9c4"><i aria-hidden="true"></i><b>Minze</b></button></li><li><button type="button" data-sorte="Mango" data-farbe="#ffae3d" style="--f:#ffae3d"><i aria-hidden="true"></i><b>Mango</b><small>vegan</small></button></li><li><button type="button" data-sorte="Haselnuss" data-farbe="#b98a5e" style="--f:#b98a5e"><i aria-hidden="true"></i><b>Haselnuss</b><small>Nüsse</small></button></li><li><button type="button" data-sorte="Zitrone" data-farbe="#fbf08c" style="--f:#fbf08c"><i aria-hidden="true"></i><b>Zitrone</b><small>vegan</small></button></li><li><button type="button" data-sorte="Heidelbeere" data-farbe="#5c5480" style="--f:#5c5480"><i aria-hidden="true"></i><b>Heidelbeere</b><small>vegan</small></button></li><li><button type="button" data-sorte="Stracciatella" data-farbe="#f6f0e6" style="--f:#f6f0e6"><i aria-hidden="true"></i><b>Stracciatella</b></button></li>
+        <li><button type="button" data-sorte="Vanille" data-farbe="#f7e3a6" style="--f:#f7e3a6"><i aria-hidden="true"></i><b>Vanille</b></button></li><li><button type="button" data-sorte="Schokolade" data-farbe="#5a3223" style="--f:#5a3223"><i aria-hidden="true"></i><b>Schokolade</b><small>vegan</small></button></li><li><button type="button" data-sorte="Erdbeere" data-farbe="#ef7c8a" style="--f:#ef7c8a"><i aria-hidden="true"></i><b>Erdbeere</b><small>vegan</small></button></li><li><button type="button" data-sorte="Pistazie" data-farbe="#a9bd6a" style="--f:#a9bd6a"><i aria-hidden="true"></i><b>Pistazie</b><small>Nüsse</small></button></li><li><button type="button" data-sorte="Minze" data-farbe="#8ed9c4" style="--f:#8ed9c4"><i aria-hidden="true"></i><b>Minze</b></button></li><li><button type="button" data-sorte="Mango" data-farbe="#ff9a2e" style="--f:#ff9a2e"><i aria-hidden="true"></i><b>Mango</b><small>vegan</small></button></li><li><button type="button" data-sorte="Haselnuss" data-farbe="#b98a5e" style="--f:#b98a5e"><i aria-hidden="true"></i><b>Haselnuss</b><small>Nüsse</small></button></li><li><button type="button" data-sorte="Zitrone" data-farbe="#fbf08c" style="--f:#fbf08c"><i aria-hidden="true"></i><b>Zitrone</b><small>vegan</small></button></li><li><button type="button" data-sorte="Heidelbeere" data-farbe="#5c5480" style="--f:#5c5480"><i aria-hidden="true"></i><b>Heidelbeere</b><small>vegan</small></button></li><li><button type="button" data-sorte="Stracciatella" data-farbe="#f6f0e6" style="--f:#f6f0e6"><i aria-hidden="true"></i><b>Stracciatella</b></button></li>
       </ul>
       <p class="sorten__hinweis">Nüsse, Milch und Gluten: Die Liste mit allen Zutaten hängt an der Theke.</p>
     </div>
     <div class="tuete">
-      <svg viewBox="0 0 360 620" role="img" aria-label="Eistüte mit den gewählten Kugeln" data-bild>
-        <defs><pattern id="waffel" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="26" height="26" fill="#dba05b"/><path d="M0 0H26M0 0V26" stroke="#a9692c" stroke-width="4"/></pattern></defs>
-        <g data-kugeln></g>
-        <path d="M112 400h136l-62 204q-6 14-12 0Z" fill="url(#waffel)"/><path d="M104 388h152q8 0 6 10l-3 16q-2 8-10 8H111q-8 0-10-8l-3-16q-2-10 6-10Z" fill="#c98a45"/>
-      </svg>
-      <p class="tuete__text" aria-live="polite" data-text>Noch leer. Bis zu fünf Kugeln passen drauf.</p>
-      <button class="textlink" type="button" data-leer hidden>Von vorn anfangen</button>
+      <p class="tuete__text" aria-live="polite" data-text></p>
+      <div class="tuete__kn"><button class="knopf knopf--neben" type="button" aria-pressed="false" data-sosse>Schokosoße +0,50 €</button><button class="knopf knopf--neben" type="button" data-leer>Von vorn</button></div>
     </div>
   </div>
 </section>
@@ -94,9 +90,9 @@
   <div class="wrap">
     <h2 class="titel" id="becher-t" data-zeigen>Zum Hinsetzen</h2>
     <ul class="becher">
-      <li data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/coupe-800.avif 800w, assets/img/coupe-1200.avif 1200w, assets/img/coupe-1800.avif 1800w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/coupe-1200.webp" width="1800" height="2251" alt="Eisbecher mit bunten Kugeln und Schokolinsen" style="background:#dbd1c6" loading="lazy" decoding="async"></picture></div><h3>Kindertraum</h3><p>Drei Kugeln nach Wahl, bunte Linsen, Waffelröllchen</p><b>6,90 €</b></li><li data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/schoko-800.avif 800w, assets/img/schoko-1200.avif 1200w, assets/img/schoko-1800.avif 1800w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/schoko-1200.webp" width="1800" height="2251" alt="Schüssel mit drei Kugeln Schokoladeneis auf gelbem Grund" style="background:#daad5a" loading="lazy" decoding="async"></picture></div><h3>Dreimal Schokolade</h3><p>Schokolade, Schokolade und Schokolade</p><b>6,50 €</b></li><li data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/waffel-800.avif 800w, assets/img/waffel-1200.avif 1200w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/waffel-1200.webp" width="1200" height="1500" alt="Minzeis in einer knusprigen Waffel" style="background:#a6957a" loading="lazy" decoding="async"></picture></div><h3>Waffelkorb</h3><p>Minze in der warmen Waffel, mit Sahne</p><b>7,50 €</b></li>
+      <li data-zeigen style="--i:0"><div class="foto"><picture><source type="image/avif" srcset="assets/img/coupe-800.avif 800w, assets/img/coupe-1200.avif 1200w, assets/img/coupe-1800.avif 1800w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/coupe-1200.webp" width="1800" height="2251" alt="Eisbecher mit bunten Kugeln und Schokolinsen" style="background:#dbd1c6" loading="lazy" decoding="async"></picture></div><h3>Kindertraum</h3><p>Drei Kugeln nach Wahl, bunte Linsen, Waffelröllchen</p><b>6,90 €</b></li><li data-zeigen style="--i:1"><div class="foto"><picture><source type="image/avif" srcset="assets/img/schoko-800.avif 800w, assets/img/schoko-1200.avif 1200w, assets/img/schoko-1800.avif 1800w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/schoko-1200.webp" width="1800" height="2251" alt="Schüssel mit drei Kugeln Schokoladeneis auf gelbem Grund" style="background:#daad5a" loading="lazy" decoding="async"></picture></div><h3>Dreimal Schokolade</h3><p>Schokolade, Schokolade und Schokolade</p><b>6,50 €</b></li><li data-zeigen style="--i:2"><div class="foto"><picture><source type="image/avif" srcset="assets/img/waffel-800.avif 800w, assets/img/waffel-1200.avif 1200w" sizes="(max-width: 760px) 78vw, 33vw"><img src="assets/img/waffel-1200.webp" width="1200" height="1500" alt="Minzeis in einer knusprigen Waffel" style="background:#a6957a" loading="lazy" decoding="async"></picture></div><h3>Waffelkorb</h3><p>Minze in der warmen Waffel, mit Sahne</p><b>7,50 €</b></li>
     </ul>
-    <p class="becher__mehr" data-zeigen>Dazu Espresso 2,40 €, Cappuccino 3,50 €, Affogato 4,20 € und Leitungswasser umsonst.</p>
+    <p class="becher__mehr" data-zeigen>Dazu Espresso 2,40 €, Cappuccino 3,50 €, Affogato 4,20 € und Leitungswasser umsonst.</p>
   </div>
 </section>
 
@@ -105,7 +101,7 @@
   <div class="wrap himmel__in">
     <div class="himmel__karte" data-zeigen>
       <h2 class="titel" id="zeiten-t">Heute offen?</h2>
-      <dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>11–20 Uhr</dd></div><div data-tage="5 6"><dt>Fr und Sa</dt><dd>11–21 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>11–20 Uhr</dd></div></dl>
+      <dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>11–20 Uhr</dd></div><div data-tage="5 6"><dt>Fr und Sa</dt><dd>11–21 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>11–20 Uhr</dd></div></dl>
       <p>März bis Oktober, am Marktplatz neben der Kirche. Im Winter schlafen die Maschinen.</p>
       <p><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Marktplatz,+Rheda-Wiedenbrück" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p>
     </div>

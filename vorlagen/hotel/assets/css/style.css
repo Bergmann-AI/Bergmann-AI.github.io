@@ -81,6 +81,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   width: 20px; height: 20px; flex: none;
   fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
 }
+[hidden] { display: none !important; }
 .wrap { width: min(var(--wrap), 100% - 2 * var(--rand)); margin-inline: auto; }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip {
@@ -421,6 +422,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 /* =====================================================================
    Hotel: eigene Abschnitte
    ===================================================================== */
+.schnee { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .marke__wort { font-size: 26px; }
 .held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0) 24%, rgb(var(--schleier) / 0.5) 56%, rgb(var(--schleier) / 0.88)); }
 .held__text { padding-bottom: clamp(32px, 6vh, 64px); }

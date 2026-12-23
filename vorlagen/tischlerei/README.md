@@ -10,9 +10,10 @@ Fantasie-Marke „Tischlerei Kernholz“. Reines HTML, CSS und JavaScript, keine
 | 1 | Einstieg | Foto im Vollbild, Text links |
 | 2 | Arbeiten | drei hohe Fotos randlos nebeneinander: Küchen, Treppen, Einbauschränke. Klick füllt das Formular vor |
 | 3 | Holz | Reiter mit vier Holzarten: Foto der Maserung, Eigenschaften, Einsatz |
-| 4 | Ablauf | vier Schritte mit Fotos aus der Werkstatt |
-| 5 | Werkstatt | Foto im Vollbild, Zeiten, Route |
-| 6 | Anfrage | Möbel, Holz, Maße und drei kurze Fragen |
+| 4 | Regalplaner | Regal aus Formeln, drehbar: Breite, Höhe, Böden und Holz einstellen, Preisrahmen rechnet mit, die Maße stehen danach im Formular |
+| 5 | Ablauf | vier Schritte mit Fotos aus der Werkstatt |
+| 6 | Werkstatt | Foto im Vollbild, Zeiten, Route |
+| 7 | Anfrage | Möbel, Holz, Maße und drei kurze Fragen |
 
 Am Handy steht unten immer die Leiste „Anrufen“ und „Möbel anfragen“.
 Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots). „Bewegung reduzieren“ (Systemeinstellung) wird beachtet.
@@ -25,7 +26,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Leistungen, Holzarten und Aussagen dazu, fester Preis nach der Zeichnung, Ablauf, Zeiten. Die Fotos zeigen fremde Arbeiten: vor dem Start unbedingt durch eigene ersetzen.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Regalplaner: Grundbetrag und Holzpreise (`GRUND`, `HOLZ` in `assets/js/main.js`) sind Beispielwerte, das Regal ist gerechnet. Leistungen, Holzarten und Aussagen dazu, fester Preis nach der Zeichnung, Ablauf, Zeiten. Die Fotos zeigen fremde Arbeiten: vor dem Start unbedingt durch eigene ersetzen.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.

@@ -8,7 +8,7 @@ Fantasie-Marke „Metzgerei Wetzstein“. Reines HTML, CSS und JavaScript, keine
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Theke mit rosa Kacheln, Foto im Vollbild |
-| 2 | Waage | Ware auflegen, Gewicht und Preis wie an der Theke, Zettel für die Vorbestellung |
+| 2 | Waage | Schinken, Salami, Hack, Rouladen, Bratwurst und Schnitzel aus Formeln fallen auf den Teller, Gewicht und Preis wie an der Theke, Zettel für die Vorbestellung |
 | 3 | Mittagstisch | vier Tage im Vollbild |
 | 4 | Herkunft | Höfe und Wurstküche |
 | 5 | Partyservice | vier Angebote je Person |
@@ -25,7 +25,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise, Höfe und Entfernungen, Haltung, Alter der Tiere, Wursttage, Mittagstisch, Bestellfristen. Allergene und Zusatzstoffe zum Mittagstisch ergänzen (Pflicht).
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Die Ware auf der Waage ist gerechnet, kein Foto. Preise, Höfe und Entfernungen, Haltung, Alter der Tiere, Wursttage, Mittagstisch, Bestellfristen. Allergene und Zusatzstoffe zum Mittagstisch ergänzen (Pflicht).
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.

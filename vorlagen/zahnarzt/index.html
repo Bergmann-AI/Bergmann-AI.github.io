@@ -64,7 +64,7 @@
     <div class="held__karte">
       <h1 class="held__titel">Ihr Zahnarzt in Herford</h1>
       <p class="held__lead">Wir erklären erst und behandeln dann. Für Erwachsene, Kinder und alle, die lange nicht da waren.</p>
-      <p class="held__fakt"><span data-heute>Mo bis Fr ab 8 Uhr</span></p>
+      <p class="held__fakt"><span data-heute>Mo bis Fr ab 8 Uhr</span></p>
       <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Bei Schmerzen anrufen</a></div>
     </div>
   </div>
@@ -93,6 +93,16 @@
       </div>
     </div>
   </div>
+</section>
+
+<section class="szene" id="modell" aria-labelledby="modell-t" data-zahn>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap szene__in"><div class="szene__pult">
+    <h2 class="titel" id="modell-t" data-zeigen>Was im Zahn passiert</h2>
+    <div class="wahl" data-wahl="zahn" role="group" aria-label="Zustand wählen" data-zeigen style="--i:1"><button type="button" data-wert="loch" aria-pressed="true">Loch</button><button type="button" data-wert="fuellung" aria-pressed="false">Füllung</button><button type="button" data-wert="wurzel" aria-pressed="false">Wurzel</button><button type="button" data-wert="krone" aria-pressed="false">Krone</button><button type="button" data-wert="implantat" aria-pressed="false">Implantat</button></div>
+    <div data-zeigen style="--i:2" aria-live="polite"><p class="szene__stand"><b data-zname>Ein Loch</b></p>
+    <p class="szene__text" data-ztext>Die harte Schicht ist durch, darunter wird es weich. Oft tut das noch nicht weh. Früh gesehen reicht eine kleine Füllung.</p></div>
+  </div></div>
 </section>
 
 <section class="teil teil--flaeche" id="behandlungen" aria-labelledby="behandlungen-t">
@@ -146,7 +156,7 @@
       <h2 class="titel" id="termin-t" data-zeigen>Termin anfragen</h2>
       <p class="lead" data-zeigen style="--i:1">Wir rufen zurück und nennen Ihnen freie Zeiten. Bei Schmerzen bitte nicht schreiben, sondern anrufen.</p>
       <div class="termin__daten" data-zeigen style="--i:2">
-        <div><h3>Sprechzeiten</h3><dl class="zeiten"><div data-tage="1 2 4"><dt>Mo, Di, Do</dt><dd>8–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>8–13 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl></div>
+        <div><h3>Sprechzeiten</h3><dl class="zeiten"><div data-tage="1 2 4"><dt>Mo, Di, Do</dt><dd>8–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>8–13 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl></div>
         <div><h3>Adresse</h3><p>Lübberstraße<br>Herford-Innenstadt</p><p class="links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lübberstraße,+Herford" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
         <div class="notdienst"><h3>Schmerzen am Wochenende?</h3><p>Den Notdienst in Ihrer Nähe nennt die Zahnärztekammer Westfalen-Lippe auf ihrer Website.</p></div>
       </div>

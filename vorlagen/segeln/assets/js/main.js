@@ -275,7 +275,7 @@
     function setzen() { soll = +rK.value; schS = +rS.value; sagen(); if (RUHIG) { ruhe(); male(); } }
     function ruhe() { beta = soll; sch = schS; var i; bd = kraft(beta, sch)[1] * RAD; for (i = 0; i < 500; i++) schritt(0.02); t = 12; }
     rK.addEventListener('input', setzen); rS.addEventListener('input', setzen); box.querySelector('[data-trimm]').addEventListener('click', function () { if (+rK.value < 40) rK.value = 95; rS.value = Math.round((best(+rK.value) - 5) / 0.80); setzen(); });
-    function lauf(n) { if (!sicht) { an = false; return; } var dt = Math.min(0.05, (n - letzt) / 1000); letzt = n; t += dt; schritt(dt); male(); takt.push(n); if (takt.length > 24) { var q = (n - takt[0]) / 24; takt = []; if (q > 30 && fein > 0.5) { fein *= 0.82; mass(); } } requestAnimationFrame(lauf); }
+    function lauf(n) { if (!sicht) { an = false; return; } var dt = Math.min(0.05, (n - letzt) / 1000); letzt = n; t += dt; schritt(dt); male(); takt.push(n); if (takt.length > 24) { var q = (n - takt[0]) / 24; takt = []; if (q > 30 && fein > 0.5) { fein *= 0.82; mass(); male(); } } requestAnimationFrame(lauf); }
     rumpf(); mass(); setzen(); if (RUHIG) return; bd = 0.4; male(); new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !an) { an = true; letzt = performance.now(); requestAnimationFrame(lauf); } }, { threshold: 0.1 }).observe(box);
     var bw = innerWidth; addEventListener('resize', function () { if (innerWidth !== bw) { bw = innerWidth; mass(); if (!an) male(); } });
   }
