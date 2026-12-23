@@ -232,15 +232,26 @@
     var h = new Date(), text = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
     document.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = text; });
   }
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
 
-  /* Laderaum: Möbel wählen, der kleinste passende Wagen wird beladen. Ein Kästchen sind 0,125 m³.
+  /* Laderaum: Möbel wählen, das Foto zeigt den kleinsten passenden Wagen. Ein Kästchen sind 0,125 m³.
      Preis: 190 € Anfahrt plus 38 € je m³ (Beispielwerte) */
   var WAGEN = [{ name: 'den Transporter', b: 16, h: 6 }, { name: 'den Lkw mit 20 m³', b: 20, h: 8 }, { name: 'den großen Lkw mit 35 m³', b: 28, h: 10 }];
   function laden() {
     var box = document.querySelector('[data-laden]');
     if (!box) return;
-    var svg = box.querySelector('[data-wagen]'), S = 20, NS = 'http://www.w3.org/2000/svg', stuecke = {}, zeilen = Array.prototype.slice.call(box.querySelectorAll('[data-teil]'));
-    var karosse = document.createElementNS(NS, 'g'), ladung = document.createElementNS(NS, 'g'); svg.appendChild(karosse); svg.appendChild(ladung);
+    var foto = fotos(box), zeilen = Array.prototype.slice.call(box.querySelectorAll('[data-teil]'));
     function packen(liste, w) {
       var hoehe = [], i, erg = [];
       for (i = 0; i < w.b; i++) hoehe.push(0);
@@ -255,11 +266,6 @@
       }
       return erg;
     }
-    function fahrzeug(w) {
-      var b = w.b * S, h = w.h * S, u = 236, r = 26, f = b + 24;
-      karosse.innerHTML = '<path d="M' + f + ' ' + u + 'V' + (u - 128) + 'h62l44 58v70z" fill="#fff" stroke="#1c1510" stroke-width="4" stroke-linejoin="round"/><path d="M' + (f + 14) + ' ' + (u - 114) + 'h42l33 46h-75z" fill="#1c1510"/><rect x="14" y="' + (u - h - 8) + '" width="' + (b + 10) + '" height="' + (h + 8) + '" fill="#fff" stroke="#1c1510" stroke-width="4"/><path d="M8 ' + (u + 4) + 'h' + (b + 124) + '" stroke="#1c1510" stroke-width="9"/>' + [70, b - 20 > 150 ? b - 40 : 0, b + 76].map(function (x) { return x ? '<circle cx="' + x + '" cy="' + (u + 12) + '" r="' + r + '" fill="#1c1510"/><circle cx="' + x + '" cy="' + (u + 12) + '" r="11" fill="#d79a55"/>' : ''; }).join('');
-      return { x: 19, y: u - 2 };
-    }
     function rechnen() {
       var liste = [], zellen = 0, text = [];
       zeilen.forEach(function (z) {
@@ -272,14 +278,7 @@
       var erg = null, w = null;
       WAGEN.some(function (x) { erg = packen(liste, x); w = x; return erg; });
       var kubik = zellen / 8, passt = !!erg;
-      if (!passt) { var voll = liste.slice(); while (!erg) { voll.pop(); erg = packen(voll, w); } }
-      var o = fahrzeug(w), da = {};
-      erg.forEach(function (e) {
-        var r = stuecke[e.id];
-        if (!r) { r = document.createElementNS(NS, 'rect'); r.setAttribute('fill', e.farbe); r.setAttribute('stroke', '#1c1510'); r.setAttribute('stroke-width', '2'); r.style.transform = 'translate(' + (o.x + e.p.x * S) + 'px,-60px)'; ladung.appendChild(r); stuecke[e.id] = r; r.getBoundingClientRect(); }
-        r.setAttribute('width', e.p.b * S - 1); r.setAttribute('height', e.p.h * S - 1); r.style.transform = 'translate(' + (o.x + e.p.x * S) + 'px,' + (o.y - (e.p.y + e.p.h) * S) + 'px)'; da[e.id] = true;
-      });
-      Object.keys(stuecke).forEach(function (k) { if (!da[k]) { stuecke[k].remove(); delete stuecke[k]; } });
+      foto(WAGEN.indexOf(w));
       box.querySelector('[data-kubik]').textContent = kubik.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' m³';
       box.querySelector('[data-euro]').textContent = kubik ? 'ab ' + (Math.round((190 + kubik * 38) / 10) * 10).toLocaleString('de-DE') + ' €' : '–';
       box.querySelector('[data-text]').textContent = !kubik ? 'Noch leer. Was kommt mit?' : passt ? 'Das passt in ' + w.name + '.' : 'Dafür fahren wir zweimal oder kommen mit zwei Wagen.';

@@ -36,6 +36,9 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `v_transporter` | Mathias Reding | https://images.unsplash.com/photo-1641199788912-9a7385a35c82 |
+| `v_koffer` | JavyGo | https://images.unsplash.com/photo-1614976523626-d598aafd4fda |
+| `v_lkw` | Maxim Tolchinskiy | https://images.unsplash.com/photo-1601467995997-ac1ae9a8fff4 |
 | `held` | Tasha Kostyuk | https://images.unsplash.com/photo-1794230751709-bec47921710d |
 | `karre` | Richard Stachmann | https://images.unsplash.com/photo-1694715669993-ea0022b470f7 |
 | `wagen` | Infinity Movers Cape Coral | https://images.unsplash.com/photo-1707407087163-7ab35bca9ffc |
