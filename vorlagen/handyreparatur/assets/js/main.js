@@ -1,4 +1,4 @@
-/* Vorlage "Handyreparatur" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Glas tauschen und Preis.
+/* Vorlage "Handyreparatur" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Preis und Vergleich.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,40 +227,30 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Glas: Scherben zeigen das Foto leicht versetzt. Klick auf das Bild macht einen neuen Sprung, der Knopf setzt neues Glas ein */
-  function glas() {
-    var box = document.querySelector('[data-glas]');
-    if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), k = box.querySelector('[data-tauschen]'), im = box.querySelector('.held__bild img'), kante = box.querySelector('.kante'), w = 0, h = 0, heil = false, punkt = [0.66, 0.36], saat = 7, lauf = 0;
-    function z(a, b) { var s = Math.sin(a * 91.7 + b * 47.3 + saat * 13.1) * 43758.5; return s - Math.floor(s); }
-    function sprung() {
-      var d = Math.min(2, window.devicePixelRatio || 1), N = 17, K = 9, i, j, r = [], q; w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); if (!im.complete || !im.naturalWidth) return; var px = punkt[0] * w, py = punkt[1] * h, e = Math.hypot(w, h), s = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s;
-      for (j = 0; j <= K; j++) r[j] = j ? 26 * Math.pow(e / 26, j / K) * 1.02 : 0;
-      function P(a, b) { a = (a + N) % N; var wi = (a + (z(a, 1) - 0.5) * 0.75) / N * 6.2832 + (z(a, b) - 0.5) * 0.09, ra = r[b] * (b && b < K ? 0.76 + z(a, b + 30) * 0.5 : 1); return [px + Math.cos(wi) * ra, py + Math.sin(wi) * ra]; }
-      for (j = 0; j < K; j++) for (i = 0; i < N; i++) { var a = P(i, j), b = P(i + 1, j), m = P(i + 1, j + 1), n = P(i, j + 1), v = z(i, j + 60), st = 12 * (1 - j / K) + 3; x.save(); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineTo(m[0], m[1]); x.lineTo(n[0], n[1]); x.closePath(); x.clip(); x.drawImage(im, (w - iw) / 2 + (z(i, j + 9) - 0.5) * st * 2, (h - ih) / 2 + (z(i, j + 19) - 0.5) * st * 2, iw, ih); x.fillStyle = v > 0.62 ? 'rgba(255,255,255,' + (v - 0.62) * 0.42 + ')' : 'rgba(0,0,0,' + (0.62 - v) * 0.36 + ')'; x.fillRect(0, 0, w, h); x.restore(); }
-      x.lineCap = 'round'; for (i = 0; i < N; i++) for (j = 0; j < K; j++) { a = P(i, j); n = P(i, j + 1); x.strokeStyle = 'rgba(0,0,0,.4)'; x.lineWidth = 2.4 - j * 0.16; x.beginPath(); x.moveTo(a[0] + 1.5, a[1] + 1.5); x.lineTo(n[0] + 1.5, n[1] + 1.5); x.stroke(); x.strokeStyle = 'rgba(255,255,255,' + (0.92 - j * 0.055) + ')'; x.lineWidth = 2 - j * 0.14; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(n[0], n[1]); x.stroke(); if (j && z(i, j + 80) > 0.12 + j * 0.05) { q = P(i + 1, j); x.lineWidth = 1.5 - j * 0.1; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(q[0], q[1]); x.stroke(); } }
-      for (i = 0; i < 46; i++) { var wi = z(i, 3) * 6.2832, ra = 6 + z(i, 4) * z(i, 5) * 90; x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 0.9; x.beginPath(); x.moveTo(px + Math.cos(wi) * ra * 0.3, py + Math.sin(wi) * ra * 0.3); x.lineTo(px + Math.cos(wi + 0.2) * ra, py + Math.sin(wi + 0.2) * ra); x.stroke(); }
-    }
-    function stand(p) { c.style.clipPath = 'inset(0 0 0 ' + p * 100 + '%)'; kante.style.transform = 'translateX(' + p * 100 + 'vw)'; kante.style.opacity = p > 0 && p < 1 ? 1 : 0; }
-    function kaputt() { lauf++; heil = false; stand(0); sprung(); k.textContent = 'Glas tauschen'; }
-    k.addEventListener('click', function () { if (heil) { saat++; kaputt(); return; } heil = true; k.textContent = 'Noch mal fallen lassen'; if (RUHIG) { stand(1); return; } var n = ++lauf, t0 = 0; requestAnimationFrame(function s(t) { if (n !== lauf) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / 1300); stand(p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2); if (p < 1) requestAnimationFrame(s); }); });
-    box.addEventListener('click', function (e) { if (e.target.closest('a, button')) return; var r = box.getBoundingClientRect(); punkt = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; saat++; kaputt(); });
-    sprung(); im.addEventListener('load', sprung); window.addEventListener('resize', sprung);
-  }
 
   /* Preise und Gebrauchtwerte stehen als data-modelle in index.html: Wert, Display, Akku, Buchse, Kamera, Rueckglas */
   var DAUER = ['etwa eine Stunde', 'etwa 30 Minuten', 'etwa eine Stunde', 'etwa 45 Minuten', 'etwa 90 Minuten'];
   function wert() {
     var box = document.querySelector('[data-wert-box]');
     if (!box) return;
-    var M = JSON.parse(box.dataset.modelle), m = 'iPhone 13', t = 0, q = function (n) { return box.querySelector(n); }, N = ['Display', 'Akku', 'Ladebuchse', 'Kamera', 'Rückglas'];
+    var foto = fotos(box), M = JSON.parse(box.dataset.modelle), m = 'iPhone 13', t = 0, q = function (n) { return box.querySelector(n); }, N = ['Display', 'Akku', 'Ladebuchse', 'Kamera', 'Rückglas'];
     function rechnen() { var a = M[m], p = a[t + 1], g = a[0], v = p / g, mx = Math.max(p, g); q('[data-p]').textContent = p + ' €'; q('[data-d]').textContent = 'mit Teil und Einbau, ' + DAUER[t]; q('[data-b1]').style.width = p / mx * 100 + '%'; q('[data-b2]').style.width = g / mx * 100 + '%'; q('[data-w]').textContent = 'rund ' + g + ' €'; q('[data-u]').textContent = v < 0.5 ? 'Ja.' : v < 0.72 ? 'Kommt darauf an.' : 'Eher nicht.'; q('[data-ut]').textContent = v < 0.5 ? 'Sie zahlen ' + Math.round(v * 100) + ' Prozent von dem, was ein gleiches Handy kostet.' : v < 0.72 ? 'Es rechnet sich, wenn Akku und Rest noch gut sind. Das prüfen wir vorher.' : 'Ein gleiches gebrauchtes kostet kaum mehr. Wir sichern Ihnen gern die Daten.'; q('[data-weiter]').dataset.setze = 'Modell=' + m + '|Schaden=' + N[t]; }
-    wahl(box, 'modell', function (v) { m = v; rechnen(); }); wahl(box, 'teil', function (v) { t = +v; box.dataset.teil = v; var f = q('.telefon'); f.classList.remove('neu'); void f.offsetWidth; f.classList.add('neu'); rechnen(); }); rechnen(); if (RUHIG) return;
-    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); q('.telefon').classList.add('neu'); } }, { threshold: 0.5 }).observe(box);
+    wahl(box, 'modell', function (v) { m = v; rechnen(); }); wahl(box, 'teil', function (v) { t = +v; foto(v); rechnen(); }); rechnen();
   }
 
   heuteText();
@@ -269,6 +259,5 @@
   kopf();
   menue();
   formular();
-  glas();
   wert();
 })();
