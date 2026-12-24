@@ -1,5 +1,5 @@
 /* =====================================================================
-   Vorlage "Architekturbüro" – Weißes Modell, Sonne wandert, echte Schatten
+   Vorlage "Architekturbüro" – Wohnraum im Vollbild, das Licht folgt der Uhrzeit
    Farben nur als Rollen. Für einen Kunden: nur den :root-Block anpassen.
    ===================================================================== */
 @font-face {
@@ -439,3 +439,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 1000px) { .weg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .held__titel { font-size: 15vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0) 40%, rgb(var(--schleier) / 0.8) 64%); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .sonne { min-height: max(100svh, 840px); } .sonne__in { padding-block: 84px 0; } .sonne__oben { flex-direction: column; gap: 12px; } .sonne .titel { font-size: 34px; } .sonne__ergebnis { padding: 12px 16px; } .sonne__ergebnis b { font-size: 32px; } .sonne__pult { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 14px calc(var(--leiste-h) + 14px); } .sonne__zeit output { font-size: 38px; } .sonne__pult .wahl { gap: 6px; margin-top: 6px; } .sonne__pult .wahl button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; } .honorar__in { padding-block: 84px 48px; } .honorar__kopf { flex-direction: column; align-items: flex-start; } .honorar__summe { text-align: left; } .phasen { flex-direction: column; align-items: stretch; gap: 8px; min-height: 0; } .phasen li { height: auto; display: grid; grid-template-columns: 56px 128px minmax(0, 1fr); align-items: center; gap: 10px; } .phasen b { margin: 0; font-size: 19px; } .phasen span { margin: 0; order: -1; grid-column: 2; grid-row: 1; } .phasen b { grid-column: 1; grid-row: 1; } .phasen i { grid-column: 3; grid-row: 1; height: 22px; min-height: 0; width: calc(var(--p) / 32 * 100%); transform-origin: left; } .phasen .ist-aus i { transform: scaleX(0.4); } .honorar__fuss { grid-template-columns: minmax(0, 1fr); } .honorar__fuss .knopf { width: 100%; } .honorar__fuss output { font-size: 24px; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.sonne .fotos { position: absolute; inset: 0; z-index: -1; } .sonne .fotos::after { content: ""; position: absolute; inset: 0; z-index: 99; background: linear-gradient(180deg, rgb(12 14 17 / 0.78), rgb(12 14 17 / 0.5) 34%, rgb(12 14 17 / 0) 62%); } .sonne .titel { color: #fff; }
