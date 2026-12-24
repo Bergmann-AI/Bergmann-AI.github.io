@@ -227,46 +227,31 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Kabel als Seile aus Punkten (Verlet): oben fest in der Buchse, unten im Geraet. Beim Aufraeumen wandern die Buchsen in Reihenfolge,
-     die Seile werden kuerzer und laufen durch zwei Kabelbinder. */
+  /* Vorher und nachher: der Knopf wechselt das Foto */
   function kabel() {
     var box = document.querySelector('[data-kabel]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), knopf = box.querySelector('[data-auf]'), stand = box.querySelector('[data-stand]'), FARB = ['#2f7bff', '#ffb51f', '#e9edf2', '#22b573', '#ff5a4a', '#8f9aa8'], W, H, d, K = [], n, zeigt = null, ord = 0, zo = 0, sicht = false, an = false, letzt = 0, seed = 7, blink = 0;
-    function z() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    function buchse(i) { var k = W < 760, b = Math.min(W * 0.94, 1240); return [(W - b) / 2 + b * (i + 0.5) / n, k ? 92 : 112]; }
-    function unten(i) { var k = W < 760, b = Math.min(W * 0.94, 1240); return [(W - b) / 2 + b * (i + 0.5) / n, H * (k ? 0.52 : 0.64)]; }
-    function mass() { W = box.clientWidth; H = box.clientHeight; d = Math.min(2, devicePixelRatio || 1); c.width = W * d; c.height = H * d; n = W < 760 ? 10 : 18; }
-    function saat() { K = []; seed = 11; var i, j, r = [], m = 22; for (i = 0; i < n; i++) r.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(z() * (i + 1)); var q = r[i]; r[i] = r[j]; r[j] = q; } for (i = 0; i < n; i++) { var a = buchse(i), b = unten(r[i]), p = [], quer = (z() - 0.5) * W * 0.5; for (j = 0; j < m; j++) { var u = j / (m - 1), X = a[0] + (b[0] - a[0]) * u + Math.sin(u * 3.14) * quer + Math.sin(u * 14 + i) * 30, Y = a[1] + (b[1] - a[1]) * u + Math.sin(u * 9 + i * 2) * 34; p.push({ x: X, y: Y, a: X, b: Y }); } K.push({ p: p, von: i, nach: r[i], uo: r[i], f: FARB[i % 6], l: (H * (W < 760 ? 0.42 : 0.52)) * (1.06 + z() * (W < 760 ? 0.36 : 0.5)) / (m - 1), t: z() * 9, dick: W < 760 ? 7 : 9.5 }); } K.forEach(function (k, i) { k.rang = i; }); }
-    function schritt(dt) {
-      ord += (zo - ord) * Math.min(1, dt * 1.9); var e = ord * ord * (3 - 2 * ord), k = W < 760, sp = k ? 9 : 12;
-      K.forEach(function (q, i) {
-        var p = q.p, m = p.length, A = buchse(q.von), B0 = unten(q.uo), B1 = unten(q.von), B = [B0[0] + (B1[0] - B0[0]) * e, B0[1] + (B1[1] - B0[1]) * e], j, r, g = 900 * dt * dt, lg = q.l * (1 - e) + e * (H * (W < 760 ? 0.44 : 0.54)) / (m - 1);
-        for (j = 1; j < m - 1; j++) { var o = p[j], vx = (o.x - o.a) * 0.965, vy = (o.y - o.b) * 0.965; o.a = o.x; o.b = o.y; o.x += vx; o.y += vy + g; if (zeigt) { var dx = o.x - zeigt.x, dy = o.y - zeigt.y, ab = Math.hypot(dx, dy); if (zeigt.griff === i && Math.abs(j - zeigt.j) < 2) { o.x += (zeigt.x - o.x) * 0.4; o.y += (zeigt.y - o.y) * 0.4; } else if (ab < 46 && ab > 0.1 && zeigt.griff == null) { o.x += dx / ab * (46 - ab) * 0.22 + zeigt.vx * 0.12; o.y += dy / ab * (46 - ab) * 0.22 + zeigt.vy * 0.12; } } if (e > 0.02) { var u = j / (m - 1), mitte = W / 2 + (q.von - (n - 1) / 2) * sp, br = Math.min(1, Math.min(u, 1 - u) / 0.2), sx = (u < 0.5 ? A[0] : B1[0]) * (1 - br * br * (3 - 2 * br)) + mitte * br * br * (3 - 2 * br), sy = A[1] + (B1[1] - A[1]) * u, kr = 0.16 * e * e; o.x += (sx - o.x) * kr; o.y += (sy - o.y) * kr; } }
-        for (r = 0; r < 9; r++) { p[0].x = p[0].a = A[0]; p[0].y = p[0].b = A[1]; p[1].x += (A[0] - p[1].x) * 0.5; p[m - 1].x = p[m - 1].a = B[0]; p[m - 1].y = p[m - 1].b = B[1]; p[m - 2].x += (B[0] - p[m - 2].x) * 0.5; for (j = 0; j < m - 1; j++) { var a = p[j], b = p[j + 1], ex = b.x - a.x, ey = b.y - a.y, le = Math.hypot(ex, ey) || 1, s = (le - lg) / le * 0.5; if (e > 0.5 && s < 0) s *= 0.2; ex *= s; ey *= s; if (j) { a.x += ex; a.y += ey; } if (j < m - 2) { b.x -= ex; b.y -= ey; } } }
-      });
-    }
-    function linie(p) { x.beginPath(); x.moveTo(p[0].x, p[0].y); for (var j = 1; j < p.length - 1; j++) x.quadraticCurveTo(p[j].x, p[j].y, (p[j].x + p[j + 1].x) / 2, (p[j].y + p[j + 1].y) / 2); x.lineTo(p[p.length - 1].x, p[p.length - 1].y); }
-    function rr(a, b, w, h, r) { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); }
-    function leiste(y, oben) { var b = Math.min(W * 0.94, 1240) + 24, l = (W - b) / 2, h = W < 760 ? 34 : 46, i, q = b / n, g; g = x.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#39434f'); g.addColorStop(0.15, '#1f2731'); g.addColorStop(1, '#141a22'); x.fillStyle = g; rr(l, y, b, h, 5); x.fill(); x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 1; x.stroke(); for (i = 0; i < n; i++) { var p = oben ? buchse(i) : unten(i), w = W < 760 ? 18 : 28; x.fillStyle = '#05080d'; rr(p[0] - w / 2, y + h * 0.28, w, h * 0.5, 2); x.fill(); x.fillStyle = ord > 0.86 || (Math.sin(blink * (3 + i % 4) + i * 2.4) > 0.75) ? '#5dff9c' : '#174a2c'; x.fillRect(p[0] - w / 2, y + 5, 5, 4); x.fillStyle = ord > 0.86 ? '#5dff9c' : (i % 5 === 1 ? '#ff5a4a' : '#3b2a12'); x.fillRect(p[0] + w / 2 - 5, y + 5, 5, 4); if (W >= 760) { x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '600 11px "Recursive"'; x.textAlign = 'center'; x.fillText(oben ? i + 1 : (ord > 0.86 ? i + 1 : '?'), p[0], oben ? y - 7 : y + h + 15); } } }
-    function malen() {
-      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); x.lineCap = x.lineJoin = 'round'; var h = W < 760 ? 34 : 46, o = buchse(0)[1], u = unten(0)[1]; leiste(o - h * 0.55, true); leiste(u - h * 0.45, false);
-      K.forEach(function (q) { var p = q.p, w = q.dick; x.save(); x.translate(5, 9); linie(p); x.strokeStyle = 'rgba(0,0,0,.34)'; x.lineWidth = w + 2; x.stroke(); x.restore(); linie(p); x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = w + 1.6; x.stroke(); x.strokeStyle = q.f; x.lineWidth = w; x.stroke(); x.save(); x.translate(-w * 0.2, -w * 0.2); linie(p); x.strokeStyle = 'rgba(255,255,255,.34)'; x.lineWidth = w * 0.24; x.stroke(); x.restore(); [0, p.length - 1].forEach(function (j) { var a = p[j], s = W < 760 ? 0.72 : 1, unt = j > 0; x.fillStyle = 'rgba(214,226,238,.92)'; rr(a.x - 8 * s, a.y + (unt ? -12 : -10) * s, 16 * s, 22 * s, 2); x.fill(); x.fillStyle = q.f; rr(a.x - 7 * s, a.y + (unt ? -30 : 10) * s, 14 * s, 20 * s, 4); x.fill(); x.fillStyle = '#c9a34a'; for (var k = 0; k < 4; k++) x.fillRect(a.x + (-6 + k * 3.5) * s, a.y + (unt ? 5 : -10) * s, 1.8 * s, 5 * s); }); });
-      if (ord > 0.55) { var al = Math.min(1, (ord - 0.55) * 4), sp = (W < 760 ? 9 : 12) * n; [0.36, 0.5, 0.64].forEach(function (k) { var yy = o + (u - o) * k; x.globalAlpha = al; x.fillStyle = '#0b0f16'; rr(W / 2 - sp / 2 - 5, yy - 6, sp + 10, 12, 3); x.fill(); x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(W / 2 - sp / 2 - 4, yy - 5, sp + 8, 2); x.fillStyle = '#e9edf2'; rr(W / 2 + sp / 2 - 2, yy - 9, 14, 18, 3); x.fill(); x.globalAlpha = 1; }); }
-    }
-    function lauf(t) { if (!sicht) { an = false; return; } var dt = Math.min(0.02, (t - letzt) / 1000); letzt = t; blink += dt; schritt(dt); malen(); if (zeigt) { zeigt.vx *= 0.8; zeigt.vy *= 0.8; } requestAnimationFrame(lauf); }
-    function ort(e) { var b = box.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
-    mass(); saat(); for (var i = 0; i < 160; i++) schritt(0.016); malen();
-    knopf.addEventListener('click', function () { zo = zo ? 0 : 1; knopf.textContent = zo ? 'Wieder Chaos' : 'Einmal aufräumen'; stand.textContent = zo ? n + ' Kabel, beschriftet und gebündelt. Beim nächsten Fehler finden wir das richtige in Sekunden.' : n + ' Kabel. Welches ist das Internet? Ziehen Sie ruhig mal.'; if (RUHIG) { ord = zo; for (var i = 0; i < 260; i++) schritt(0.016); malen(); } });
-    stand.textContent = n + ' Kabel. Welches ist das Internet? Ziehen Sie ruhig mal.'; var bw = innerWidth; addEventListener('resize', function () { if (innerWidth !== bw) { bw = innerWidth; mass(); saat(); malen(); } }); if (RUHIG) return;
-    box.addEventListener('pointermove', function (e) { var p = ort(e); if (e.pointerType !== 'mouse' && (!zeigt || zeigt.griff == null)) return; if (!zeigt) zeigt = { x: p[0], y: p[1], vx: 0, vy: 0, griff: null }; zeigt.vx = p[0] - zeigt.x; zeigt.vy = p[1] - zeigt.y; zeigt.x = p[0]; zeigt.y = p[1]; });
-    box.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; var p = ort(e), best = 40, g = null, jj = 0; K.forEach(function (q, i) { q.p.forEach(function (o, j) { var a = Math.hypot(o.x - p[0], o.y - p[1]); if (a < best) { best = a; g = i; jj = j; } }); }); zeigt = { x: p[0], y: p[1], vx: 0, vy: 0, griff: g, j: jj }; if (g !== null) { K.push(K.splice(g, 1)[0]); zeigt.griff = K.length - 1; } });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { box.addEventListener(n, function (e) { if (n === 'pointerup' && e.pointerType === 'mouse' && zeigt) zeigt.griff = null; else zeigt = null; }); });
-    new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !an) { an = true; letzt = performance.now(); requestAnimationFrame(lauf); } }, { threshold: 0.05 }).observe(box);
+    var foto = fotos(box), knopf = box.querySelector('[data-auf]'), stand = box.querySelector('[data-stand]'), ordnung = 0;
+    knopf.addEventListener('click', function () {
+      ordnung = 1 - ordnung; foto(ordnung); knopf.textContent = ordnung ? 'Wieder Chaos' : 'Einmal aufräumen';
+      stand.textContent = ordnung ? '18 Kabel, beschriftet und gebündelt. Beim nächsten Fehler finden wir das richtige in Sekunden.' : '18 Kabel. Welches ist das Internet?';
+    });
   }
 
   /* Ausfall: jedes Blatt steht fuer Dateien. Erst sperrt eine rote Welle alles, dann kommt zurueck, was gesichert war. */
