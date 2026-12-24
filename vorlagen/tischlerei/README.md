@@ -37,6 +37,10 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `r_eiche` | Pickawood | https://images.unsplash.com/photo-1593430980369-68efc5a5eb34 |
+| `r_nuss` | Declan Sun | https://images.unsplash.com/photo-1730165867812-913d003b75c2 |
+| `r_kiefer` | Pickawood | https://images.unsplash.com/photo-1594620302200-9a762244a156 |
+| `r_ahorn` | Pickawood | https://images.unsplash.com/photo-1604062527894-55b0712bbee3 |
 | `held` | Bailey Alexander | https://images.unsplash.com/photo-1631396326838-de37e5f8bcbc |
 | `kueche` | GoodLifeConstruction | https://images.unsplash.com/photo-1771371282665-545256b20dca |
 | `treppe` | Jones Lee | https://images.unsplash.com/photo-1777811146491-8b391f5e25ab |
