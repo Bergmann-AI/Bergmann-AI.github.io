@@ -1,4 +1,4 @@
-/* Vorlage "Uhrmacher" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Lupe und zerlegte Uhr.
+/* Vorlage "Uhrmacher" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Lupe und Fehlersuche.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,6 +227,18 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -245,19 +257,13 @@
     new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !laeuft) { laeuft = true; requestAnimationFrame(schritt); } }).observe(box);
   }
 
-  /* Uhr: Schichten ziehen sich auseinander, die Zeiger gehen nach der echten Zeit */
+  /* Fünf Fehler: Text, Preis und Dauer stehen an den Knöpfen in index.html, das Foto wechselt */
   function uhr() {
     var box = document.querySelector('[data-uhr]');
     if (!box) return;
-    var u = box.querySelector('.uhr'), r = box.querySelector('input'), k = Array.prototype.slice.call(box.querySelectorAll('[data-teil]')), s = Array.prototype.slice.call(box.querySelectorAll('[data-s]')), q = function (n) { return box.querySelector(n); }, g = { h: q('[data-z="h"]'), m: q('[data-z="m"]'), s: q('[data-z="s"]') }, sicht = true;
-    function weit(v) { u.style.setProperty('--p', v / 100); r.value = v; r.style.setProperty('--voll', v + '%'); u.classList.toggle('ist-offen', v > 30); }
-    function an(b) { k.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); s.forEach(function (x) { x.classList.toggle('gemeint', x.dataset.s === b.dataset.teil); }); q('[data-b-text]').textContent = b.dataset.text; q('[data-b-preis]').textContent = b.dataset.preis; q('[data-b-dauer]').textContent = b.dataset.dauer; q('[data-weiter]').dataset.setze = 'Fehler=' + b.textContent; }
-    k.forEach(function (b) { b.addEventListener('click', function () { an(b); if (+r.value < 60) fahren(+r.value, 100); }); });
-    var lauf = 0; r.addEventListener('input', function () { lauf++; weit(+r.value); });
-    function fahren(a, b) { var n = ++lauf, t0 = 0; requestAnimationFrame(function z(t) { if (n !== lauf) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / 1700), e = 1 - Math.pow(1 - p, 3); weit(a + (b - a) * e); if (p < 1) requestAnimationFrame(z); }); }
-    function zeit() { var d = new Date(), sek = d.getSeconds() + Math.floor(d.getMilliseconds() / 200) / 5, m = d.getMinutes() + sek / 60, h = d.getHours() % 12 + m / 60; g.s.setAttribute('transform', 'rotate(' + sek * 6 + ' 200 286)'); g.m.setAttribute('transform', 'rotate(' + m * 6 + ' 200 200)'); g.h.setAttribute('transform', 'rotate(' + h * 30 + ' 200 200)'); }
-    an(k[3]); zeit(); if (RUHIG) { weit(100); return; } weit(0); setInterval(function () { if (sicht) zeit(); }, 200);
-    var erst = true; new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; u.classList.toggle('geht', sicht); if (erst && e[0].intersectionRatio > 0.5) { erst = false; setTimeout(function () { if (!lauf) fahren(0, 100); }, 900); } }, { threshold: [0, 0.55] }).observe(box);
+    var foto = fotos(box), k = [].slice.call(box.querySelectorAll('[data-teil]')), q = function (n) { return box.querySelector(n); };
+    function an(b) { k.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); foto(b.dataset.teil); q('[data-b-text]').textContent = b.dataset.text; q('[data-b-preis]').textContent = b.dataset.preis; q('[data-b-dauer]').textContent = b.dataset.dauer; q('[data-weiter]').dataset.setze = 'Fehler=' + b.textContent; }
+    k.forEach(function (b) { b.addEventListener('click', function () { an(b); }); }); an(k[3]);
   }
 
   heuteText();
