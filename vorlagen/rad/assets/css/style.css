@@ -454,3 +454,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.05) 34%, rgb(var(--schleier) / 0.9) 84%); }
   .raeder, .wand__in { grid-template-columns: minmax(0, 1fr); } .preise h3 { font-size: 19px; } .preise b { font-size: 22px; }
 }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.pruefen .rad { position: relative; max-width: none; } .pruefen .rad picture, .pruefen .rad img { display: block; width: 100%; } .pruefen .rad img { height: auto; } .pruefen .rad i { position: absolute; width: 13%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 3px solid #0f2b2b; box-shadow: 0 0 0 3px #93efdf; opacity: 0.5; scale: 0.34; transition: scale 260ms var(--ease-out), opacity var(--dur-farbe); } .pruefen .rad i.ist-an { opacity: 1; scale: 1; }
+@media (max-width: 900px) { .pruefen .rad { width: calc(100% + 2 * var(--rand)); margin-inline: calc(var(--rand) * -1); } }

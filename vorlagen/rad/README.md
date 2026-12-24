@@ -36,6 +36,7 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `pruefrad` | Teo Zac | https://images.unsplash.com/photo-1721121245175-430dc6d0f66b |
 | `held` | pony | https://images.unsplash.com/photo-1791897754238-2101fc07f26d |
 | `griff` | pony | https://images.unsplash.com/photo-1791897754268-a6c76a628808 |
 | `wand` | camera obscura | https://images.unsplash.com/photo-1760310936486-4dd450aab2a8 |
