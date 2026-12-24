@@ -1,0 +1,19 @@
+{
+ "name": "morgen",
+ "slot": "hero",
+ "widths": [
+  640,
+  960,
+  1280,
+  1600,
+  1920,
+  2560,
+  2880
+ ],
+ "width": 2880,
+ "height": 1620,
+ "color": "#43557b",
+ "sizes": "100vw",
+ "source": "1534996858221-380b92700493-g.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}

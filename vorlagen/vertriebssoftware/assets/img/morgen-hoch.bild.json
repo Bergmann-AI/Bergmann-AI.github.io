@@ -1,0 +1,15 @@
+{
+ "name": "morgen-hoch",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280
+ ],
+ "width": 1350,
+ "height": 1800,
+ "color": "#465981",
+ "sizes": "(min-width: 1280px) 1200px, calc(100vw - 32px)",
+ "source": "1534996858221-380b92700493-g.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}

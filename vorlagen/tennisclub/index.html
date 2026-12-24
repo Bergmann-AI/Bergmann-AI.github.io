@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="de" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tennisclub in Herzebrock: Training, Plätze, Mitgliedschaft – Grundlinie</title>
+  <meta name="description" content="Tennisclub in Herzebrock mit vier Sandplätzen und zwei Hartplätzen. Auf der Seite das passende Training finden, eine freie Stunde wählen und anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16342b">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Tennisclub" (Bergmann AI). Fantasie-Marke "Tennisclub Grundlinie".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.500" fill="none" stroke="currentColor" stroke-width="2.400"/><path d="M6.500 8.500c6 3 6 12 0 15M25.500 8.500c-6 3-6 12 0 15" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Tennisclub Grundlinie, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Grundlinie</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#training">Training</a></li><li><a href="#anlage">Anlage</a></li><li><a href="#stunde">Freie Stunde</a></li><li><a href="#beitraege">Beiträge</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#anfrage">Probetraining</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Grundlinie</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#training">Training</a></li><li><a href="#anlage">Anlage</a></li><li><a href="#stunde">Freie Stunde</a></li><li><a href="#beitraege">Beiträge</a></li><li><a href="#anfrage">Probetraining</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/aufschlag-hoch-560.avif 560w, assets/img/aufschlag-hoch-840.avif 840w, assets/img/aufschlag-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/aufschlag-hoch-840.webp"><source type="image/avif" srcset="assets/img/aufschlag-1280.avif 1280w, assets/img/aufschlag-1920.avif 1920w, assets/img/aufschlag-2560.avif 2560w" sizes="100vw"><img src="assets/img/aufschlag-1920.webp" width="2560" height="1439" alt="Aufschlag auf einem Sandplatz von oben, die tiefe Sonne wirft lange Schatten" style="background:#c9672f" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Tennisclub <em>in Herzebrock</em></h1>
+    <div class="held__unten"><p class="held__lead">Vier Plätze mit Sand, zwei mit Hartbelag, Flutlicht bis 22 Uhr. Schläger für die erste Stunde leihen Sie bei uns.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Probetraining anfragen</a><a class="knopf knopf--neben" href="#stunde">Freie Stunde finden</a></div></div>
+  </div>
+</section>
+
+<section class="szene" id="training" aria-labelledby="training-t" data-training>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="kind"><picture><source type="image/avif" srcset="assets/img/t_kind-1280.avif 1280w, assets/img/t_kind-1920.avif 1920w, assets/img/t_kind-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 60vw"><img src="assets/img/t_kind-1920.webp" width="2560" height="2048" alt="Kleines Kind mit roter Kappe schlägt einen Ball an eine Betonwand" style="background:#837f7a" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="anfang" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/t_anfang-1280.avif 1280w, assets/img/t_anfang-1920.avif 1920w, assets/img/t_anfang-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 60vw"><img src="assets/img/t_anfang-1920.webp" width="2560" height="2048" alt="Hände mit Schläger und zwei Bällen vor einer weißen Linie auf Sand" style="background:#c9703d" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="wieder" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/t_wieder-1280.avif 1280w, assets/img/t_wieder-1920.avif 1920w, assets/img/t_wieder-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 60vw"><img src="assets/img/t_wieder-1920.webp" width="2560" height="2048" alt="Spieler mit roter Kappe von hinten beim Aufschlag" style="background:#4a6874" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="mannschaft" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/t_mannschaft-1280.avif 1280w, assets/img/t_mannschaft-1920.avif 1920w, assets/img/t_mannschaft-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 60vw"><img src="assets/img/t_mannschaft-1920.webp" width="2560" height="2048" alt="Spieler in Schwarz holt auf einem Hartplatz zur Vorhand aus" style="background:#4d5d5c" loading="lazy" decoding="async"></picture></div></div>
+  <div class="szene__in">
+    <h2 class="titel" id="training-t">Wer möchte spielen?</h2>
+    <div class="wahl" role="group" aria-label="Training wählen" data-wahl="stufe"><button type="button" aria-pressed="true" data-wert="kind">Kind</button><button type="button" aria-pressed="false" data-wert="anfang">Zum ersten Mal</button><button type="button" aria-pressed="false" data-wert="wieder">Wieder einsteigen</button><button type="button" aria-pressed="false" data-wert="mannschaft">Mannschaft</button></div>
+    <div aria-live="polite"><p class="training__satz" data-satz></p>
+    <dl class="training__werte"><div><dt>Gruppe</dt><dd data-gruppe></dd></div><div><dt>Zeit</dt><dd data-zeit></dd></div><div><dt>Preis</dt><dd data-preis></dd></div></dl></div>
+    <a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-anfragen>Dafür anfragen</a>
+  </div>
+</section>
+
+<section class="voll wachs w-platte" id="anlage" aria-labelledby="anlage-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Sechs Plätze <em>am Waldrand</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wald-hoch-560.avif 560w, assets/img/wald-hoch-840.avif 840w, assets/img/wald-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wald-hoch-840.webp"><source type="image/avif" srcset="assets/img/wald-1280.avif 1280w, assets/img/wald-1920.avif 1920w, assets/img/wald-2560.avif 2560w" sizes="100vw"><img src="assets/img/wald-1920.webp" width="2560" height="1440" alt="Roter Tennisplatz am Waldrand, die Morgensonne fällt durch die Bäume" style="background:#6c6655" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Sechs Plätze <em>am Waldrand</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="anlage-t" data-zeigen>Sechs Plätze <em>am Waldrand</em></h2>
+    <ol class="weg"><li data-zeigen><h3>Vier mal Sand</h3><p>Gelenkschonend und langsam. Wir ziehen sie jeden Morgen ab.</p></li><li data-zeigen style="--i:1"><h3>Zwei mal hart</h3><p>Trocknen nach Regen in einer halben Stunde.</p></li><li data-zeigen style="--i:2"><h3>Clubhaus</h3><p>Duschen, Grill und eine Terrasse mit Blick auf Platz 1.</p></li></ol></div>
+</section>
+
+<section class="stunde teil" id="stunde" aria-labelledby="stunde-t" data-stunde>
+  <div class="wrap stunde__in">
+    <div><h2 class="titel" id="stunde-t" data-zeigen>Wann ist ein Platz frei?</h2>
+      <p class="lead" data-zeigen style="--i:1">Tippen Sie auf ein freies Feld. Gäste spielen für 22 € die Stunde, Mitglieder ohne Aufpreis.</p>
+      <div class="wahl stunde__tage" role="group" aria-label="Tag wählen" data-tage-wahl></div>
+      <p class="stunde__stand" aria-live="polite" data-stand></p>
+      <a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-anfragen>Diese Stunde anfragen</a>
+      <p class="stunde__hinweis vorlage-hinweis">Beispielbelegung. Die echte kommt aus dem Buchungssystem des Clubs.</p>
+    </div>
+    <table class="plan"><thead><tr><th scope="col">Uhr</th><th scope="col">1<small>Sand</small></th><th scope="col">2<small>Sand</small></th><th scope="col">3<small>Sand</small></th><th scope="col">4<small>Sand</small></th><th scope="col">5<small>Hart</small></th><th scope="col">6<small>Hart</small></th></tr></thead><tbody data-plan></tbody></table>
+  </div>
+</section>
+
+<section class="preise teil edel-dunkel" id="beitraege" aria-labelledby="beitraege-t">
+  <div class="wrap preise__in">
+    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/netz-800.avif 800w, assets/img/netz-1200.avif 1200w, assets/img/netz-1800.avif 1800w" sizes="(max-width: 900px) 92vw, 38vw"><img src="assets/img/netz-1200.webp" width="1800" height="2250" alt="Netz über einem leeren roten Sandplatz" style="background:#df6226" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="beitraege-t" data-zeigen>Beiträge <em>im Jahr</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Erwachsene<small>alle Plätze, so oft Sie möchten</small></dt><dd>228 €</dd></div><div data-zeigen style="--i:1"><dt>Kinder bis 14<small>Spielen frei, Training kommt dazu</small></dt><dd>84 €</dd></div><div data-zeigen style="--i:2"><dt>Familie<small>zwei Erwachsene und alle Kinder</small></dt><dd>420 €</dd></div><div data-zeigen style="--i:3"><dt>Zehnerkarte für Gäste<small>zehn Stunden, ohne Mitgliedschaft</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:0"><dt>Probetraining<small>eine Stunde mit Trainer, Schläger leihen wir</small></dt><dd>15 €</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="anfrage-t" data-zeigen>Erste Stunde ausmachen</h2><p class="lead" data-zeigen style="--i:1">Wir rufen zurück und schlagen zwei Termine vor. Mitbringen müssen Sie nur Schuhe mit heller Sohle.</p>
+    <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/ball-800.avif 800w, assets/img/ball-1200.avif 1200w, assets/img/ball-1800.avif 1800w, assets/img/ball-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/ball-1200.webp" width="2400" height="1920" alt="Gelber Tennisball springt auf rotem Sand" style="background:#c16c31" loading="lazy" decoding="async"></picture></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–22 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>14–22 Uhr</dd></div><div data-tage="6 0"><dt>Wochenende</dt><dd>9–20 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Am+Freibad,+Herzebrock-Clarholz" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="spiel@grundlinie.example" data-betreff="Tennis" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was möchten Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Wunsch" value="Probetraining" checked><span>Probetraining</span></label><label class="chip"><input type="radio" name="Wunsch" value="Platz buchen"><span>Platz buchen</span></label><label class="chip"><input type="radio" name="Wunsch" value="Mitglied werden"><span>Mitglied werden</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-auswahl">Training oder Stunde</label><div class="feld__zeile"><input id="f-auswahl" name="Auswahl" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-personen">Personen</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Haben Sie schon einmal gespielt?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Anfrage senden</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Tennisclub Grundlinie, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Grundlinie</span></a>
+    <p class="fuss__zeile">Tennisclub Grundlinie, Am Freibad, Herzebrock. Sechs Plätze am Waldrand, Flutlicht bis 22 Uhr.</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Training, Belegung, Beiträge, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#anfrage">Probetraining</a>
+</div>
+
+<script type="application/json" id="berater-daten">
+{
+ "name": "Assistent im Clubhaus",
+ "knopf": "Frage stellen",
+ "untertitel": "Automatischer Assistent · keine KI",
+ "untertitel_ki": "KI-Assistent",
+ "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich finde mit Ihnen das passende Training und sage, was hier zu Plätzen und Beiträgen steht.",
+ "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich finde mit Ihnen das passende Training und sage, was hier zu Plätzen und Beiträgen steht.",
+ "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+ "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+ "ki_fehler": "Die KI ist gerade nicht erreichbar. Das steht dazu auf dieser Seite:",
+ "datenschutz": "datenschutz.html",
+ "platzhalter": "Ihre Frage …",
+ "endpoint": "",
+ "frage_feld": "#f-nachricht",
+ "start": [
+  "training",
+  "stunde",
+  "beitrag",
+  "anlage"
+ ],
+ "unbekannt": {
+  "antwort": "Das steht nicht auf dieser Seite. Ich übernehme Ihre Frage gern ins Formular.",
+  "aktionen": [
+   {
+    "text": "Frage ins Formular übernehmen",
+    "frage": true,
+    "springen": "#anfrage",
+    "fokus": "#f-name"
+   }
+  ],
+  "weiter": [
+   "training",
+   "stunde"
+  ]
+ },
+ "themen": {
+  "training": {
+   "frage": "Welches Training passt?",
+   "stichworte": [
+    "training",
+    "kurs",
+    "trainer",
+    "lernen",
+    "unterricht",
+    "passt"
+   ],
+   "antwort": "Für wen ist es?",
+   "weiter": [
+    "kind",
+    "anfang",
+    "wieder",
+    "mannschaft"
+   ]
+  },
+  "kind": {
+   "frage": "Mein Kind",
+   "stichworte": [
+    "kind",
+    "kinder",
+    "tochter",
+    "sohn",
+    "jugend",
+    "schule"
+   ],
+   "ereignis": "training",
+   "wert": "kind",
+   "antwort": "Kindertraining ab fünf Jahren, Mittwoch und Freitag um 15 Uhr, 9 € je Stunde. Ich habe es ausgewählt.",
+   "aktionen": [
+    {
+     "text": "Training zeigen",
+     "springen": "#training"
+    },
+    {
+     "text": "Anfrage öffnen",
+     "springen": "#anfrage"
+    }
+   ],
+   "weiter": [
+    "stunde",
+    "beitrag"
+   ]
+  },
+  "anfang": {
+   "frage": "Ich fange neu an",
+   "stichworte": [
+    "anfaenger",
+    "einsteiger",
+    "neu",
+    "erste mal",
+    "noch nie"
+   ],
+   "ereignis": "training",
+   "wert": "anfang",
+   "antwort": "Der Einsteigerkurs mit vier Erwachsenen, Dienstag 18 Uhr oder Samstag 10 Uhr, 14 € je Stunde. Schläger liegen bereit.",
+   "aktionen": [
+    {
+     "text": "Training zeigen",
+     "springen": "#training"
+    },
+    {
+     "text": "Anfrage öffnen",
+     "springen": "#anfrage"
+    }
+   ],
+   "weiter": [
+    "stunde",
+    "beitrag"
+   ]
+  },
+  "wieder": {
+   "frage": "Ich habe früher gespielt",
+   "stichworte": [
+    "frueher",
+    "wieder",
+    "pause",
+    "wiedereinstieg"
+   ],
+   "ereignis": "training",
+   "wert": "wieder",
+   "antwort": "Wiedereinstieg in kleiner Gruppe, Donnerstag um 19 Uhr, 16 € je Stunde.",
+   "aktionen": [
+    {
+     "text": "Training zeigen",
+     "springen": "#training"
+    },
+    {
+     "text": "Anfrage öffnen",
+     "springen": "#anfrage"
+    }
+   ],
+   "weiter": [
+    "stunde",
+    "beitrag"
+   ]
+  },
+  "mannschaft": {
+   "frage": "Ich möchte Punktspiele",
+   "stichworte": [
+    "mannschaft",
+    "punktspiel",
+    "turnier",
+    "team",
+    "liga",
+    "doppel"
+   ],
+   "ereignis": "training",
+   "wert": "mannschaft",
+   "antwort": "Mannschaftstraining Dienstag und Donnerstag um 20 Uhr. Es ist im Beitrag enthalten.",
+   "aktionen": [
+    {
+     "text": "Training zeigen",
+     "springen": "#training"
+    },
+    {
+     "text": "Anfrage öffnen",
+     "springen": "#anfrage"
+    }
+   ],
+   "weiter": [
+    "stunde",
+    "beitrag"
+   ]
+  },
+  "stunde": {
+   "frage": "Ist ein Platz frei?",
+   "stichworte": [
+    "platz",
+    "frei",
+    "buchen",
+    "reservieren",
+    "stunde",
+    "gast",
+    "gaeste"
+   ],
+   "antwort": "Gäste spielen für 22 € die Stunde. Tag und Platz wählen Sie direkt im Plan.",
+   "aktionen": [
+    {
+     "text": "Freie Stunde wählen",
+     "springen": "#stunde"
+    }
+   ],
+   "weiter": [
+    "anlage",
+    "beitrag"
+   ]
+  },
+  "anlage": {
+   "frage": "Welche Plätze gibt es?",
+   "stichworte": [
+    "sand",
+    "hartplatz",
+    "belag",
+    "anlage",
+    "flutlicht",
+    "halle",
+    "clubhaus",
+    "duschen"
+   ],
+   "antwort": "Vier Sandplätze und zwei Hartplätze, Flutlicht bis 22 Uhr. Dazu ein Clubhaus mit Duschen und Terrasse.",
+   "aktionen": [
+    {
+     "text": "Anlage zeigen",
+     "springen": "#anlage"
+    }
+   ],
+   "weiter": [
+    "stunde",
+    "training"
+   ]
+  },
+  "beitrag": {
+   "frage": "Was kostet die Mitgliedschaft?",
+   "stichworte": [
+    "beitrag",
+    "beitraege",
+    "kostet",
+    "preis",
+    "mitglied",
+    "mitgliedschaft",
+    "familie",
+    "jahr"
+   ],
+   "antwort": "Erwachsene zahlen 228 € im Jahr, Kinder bis 14 Jahre 84 €, Familien 420 €. Das Probetraining kostet 15 €.",
+   "aktionen": [
+    {
+     "text": "Beiträge zeigen",
+     "springen": "#beitraege"
+    }
+   ],
+   "weiter": [
+    "probe",
+    "training"
+   ]
+  },
+  "probe": {
+   "frage": "Kann ich erst probieren?",
+   "stichworte": [
+    "probe",
+    "probetraining",
+    "testen",
+    "schnuppern",
+    "ausprobieren"
+   ],
+   "antwort": "Ja. Eine Stunde mit Trainer für 15 €, den Schläger leihen wir.",
+   "aktionen": [
+    {
+     "text": "Probetraining anfragen",
+     "springen": "#anfrage"
+    }
+   ],
+   "weiter": [
+    "training",
+    "beitrag"
+   ]
+  },
+  "wo": {
+   "frage": "Wo sind Sie?",
+   "stichworte": [
+    "wo",
+    "adresse",
+    "anfahrt",
+    "parken",
+    "oeffnungszeiten",
+    "geoeffnet"
+   ],
+   "antwort": "Am Freibad in Herzebrock. Dienstag bis Freitag 9 bis 22 Uhr, Montag ab 14 Uhr, am Wochenende bis 20 Uhr.",
+   "aktionen": [
+    {
+     "text": "Kontakt",
+     "springen": "#anfrage"
+    }
+   ],
+   "weiter": [
+    "stunde",
+    "training"
+   ]
+  },
+  "ki": {
+   "frage": "Sind Sie eine KI?",
+   "stichworte": [
+    "ki",
+    "bot",
+    "roboter",
+    "chatgpt",
+    "kuenstlich",
+    "echter mensch"
+   ],
+   "antwort": "Nein. Ich bin ein automatischer Assistent mit festen Antworten von dieser Seite. Weiß ich etwas nicht, übernehme ich Ihre Frage ins Formular.",
+   "antwort_ki": "Ja, ich bin ein KI-Assistent. Bin ich nicht sicher, übernehme ich Ihre Frage ins Formular.",
+   "weiter": [
+    "training",
+    "stunde"
+   ]
+  },
+  "daten": {
+   "frage": "Was passiert mit meinen Daten?",
+   "stichworte": [
+    "daten",
+    "datenschutz",
+    "gespeichert",
+    "dsgvo",
+    "cookies"
+   ],
+   "antwort": "Dieser Assistent speichert nichts. Was Sie tippen, bleibt in Ihrem Browser. Das Formular öffnet Ihr E-Mail-Programm."
+  },
+  "hallo": {
+   "frage": "Hallo",
+   "stichworte": [
+    "hallo",
+    "guten tag",
+    "moin",
+    "hi",
+    "guten morgen",
+    "guten abend"
+   ],
+   "antwort": "Guten Tag. Wie kann ich helfen?"
+  },
+  "danke": {
+   "frage": "Danke",
+   "stichworte": [
+    "danke",
+    "super",
+    "prima",
+    "toll",
+    "perfekt"
+   ],
+   "antwort": "Gern geschehen."
+  }
+ }
+}
+</script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
+</body>
+</html>
