@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#16130f">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/livvic-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/livvic-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -61,7 +61,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/haende-hoch-560.avif 560w, assets/img/haende-hoch-840.avif 840w, assets/img/haende-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/haende-hoch-840.webp"><source type="image/avif" srcset="assets/img/haende-1280.avif 1280w, assets/img/haende-1920.avif 1920w, assets/img/haende-2560.avif 2560w" sizes="100vw"><img src="assets/img/haende-1920.webp" width="2560" height="1439" alt="Hände formen ein dunkles Tongefäß auf der laufenden Drehscheibe" style="background:#373940" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Töpfern in Warendorf</h1>
+    <h1 class="held__titel">Töpfern <em>in Warendorf</em></h1>
     <div class="held__unten"><p class="held__lead">Zweieinhalb Stunden an der Drehscheibe, zwei eigene Stücke. Glasieren und Brennen gehören dazu.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#anmelden">Platz anfragen</a><a class="knopf knopf--neben" href="#scheibe">Hier schon drehen</a></div></div>
   </div>
@@ -79,10 +79,12 @@
 </section>
 
 
-<section class="voll" id="kurse" aria-labelledby="kurse-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schale-hoch-560.avif 560w, assets/img/schale-hoch-840.avif 840w, assets/img/schale-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schale-hoch-840.webp"><source type="image/avif" srcset="assets/img/schale-1280.avif 1280w, assets/img/schale-1920.avif 1920w, assets/img/schale-2560.avif 2560w" sizes="100vw"><img src="assets/img/schale-1920.webp" width="2560" height="1440" alt="Eine Person formt mit einem Schwamm eine Schale auf der Drehscheibe" style="background:#87766a" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="kurse-t" data-zeigen>Vier Wege an die Scheibe</h2>
+<section class="voll wachs w-kreis" id="kurse" aria-labelledby="kurse-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Vier Wege <em>an die Scheibe</em></p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/g_becher-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/g_flasche-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/g_schale-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/g_vase-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/tasse-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schale-hoch-560.avif 560w, assets/img/schale-hoch-840.avif 840w, assets/img/schale-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schale-hoch-840.webp"><source type="image/avif" srcset="assets/img/schale-1280.avif 1280w, assets/img/schale-1920.avif 1920w, assets/img/schale-2560.avif 2560w" sizes="100vw"><img src="assets/img/schale-1920.webp" width="2560" height="1440" alt="Eine Person formt mit einem Schwamm eine Schale auf der Drehscheibe" style="background:#87766a" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Vier Wege <em>an die Scheibe</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="kurse-t" data-zeigen>Vier Wege <em>an die Scheibe</em></h2>
     <ul class="kurse"><li data-zeigen style="--i:0"><a href="#anmelden" data-setze="Kurs=Schnupperkurs"><h3>Schnupperkurs</h3><p>2,5 Stunden an der Scheibe, zwei Stücke werden glasiert und gebrannt.</p><b>69 €</b></a></li><li data-zeigen style="--i:1"><a href="#anmelden" data-setze="Kurs=Abendkurs"><h3>Abendkurs</h3><p>Sechs Dienstage, vom Zentrieren bis zum Henkel. Höchstens sechs Leute.</p><b>229 €</b></a></li><li data-zeigen style="--i:2"><a href="#anmelden" data-setze="Kurs=Kinder ab 8"><h3>Kinder ab 8</h3><p>Samstags zwei Stunden, jedes Kind hat eine eigene Scheibe.</p><b>35 €</b></a></li><li data-zeigen style="--i:3"><a href="#anmelden" data-setze="Kurs=Offene Werkstatt"><h3>Offene Werkstatt</h3><p>Für alle, die den Abendkurs hatten. Ton und Brennen nach Gewicht.</p><b>12 € je Stunde</b></a></li></ul></div>
 </section>
 
@@ -120,5 +122,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

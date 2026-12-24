@@ -445,3 +445,87 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
 
 .probe .fotos { position: absolute; inset: 0; }
+
+/* === EDEL === Farbwelt der Branche, wachsendes Foto, dunkle Preisliste, Abschluss mit Farbfeld */
+:root {
+  --bg: #f6f8fa;
+  --surface: #e2e7eb;
+  --line: #ccd0d4;
+  --feld: #fdfdfe;
+  --tief: #1c1e22;
+}
+.edel-dunkel, .termin > :first-child { --bg: #1c1e22; --surface: #282a2e; --ink: #f2f4f5; --muted: #babec3; --line: #45484c; --line-feld: #848689; --link: #ff9c8c; --focus: #f2f4f5; --feld: #282a2e; --accent-blass: #3c2f2d; --accent-rand: #ff9c8c; --accent: #ff9c8c; --accent-hover: #ffd1c6; --accent-ink: #1c1e22; background: var(--bg); color: var(--ink); }
+.wachs .wachs__fenster { --rx: 6px; --bw: min(calc(var(--hh) * 1.62), 61vw); --bh: 56svh; --s0: 0.62; }
+
+:root { --seite-bg: var(--bg); --seite-ink: var(--ink); }
+.titel em, .held__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
+@media (min-width: 761px) { .held__titel em { display: inline-block; white-space: nowrap; } }
+
+/* Foto waechst beim Scrollen: ohne JavaScript, bei weniger Bewegung und bei Pruefungen steht es gleich im Vollbild */
+.wachs__stufe { position: absolute; inset: 0; z-index: -2; }
+.wachs__fenster { position: absolute; inset: 0; }
+.wachs__fenster .wachs__bild, .wachs__fenster .wachs__blende { z-index: auto; }
+.wachs__wort, .wachs__monde, .wachs__lauf { display: none; }
+.wachs.laeuft { display: block; overflow: visible; min-height: 0; background: var(--seite-bg); }
+.laeuft .wachs__stufe { position: sticky; inset: auto; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--seite-bg); }
+.laeuft .wachs__fenster {
+  --hh: min(var(--bh), calc(var(--frei, 78svh) - 3.5svh)); --my: calc(var(--oben, 22svh) + 1svh + var(--frei, 78svh) / 2 - 1.5svh); --ix: calc((100% - var(--bw)) / 2); --rest: calc(1 - var(--p, 0));
+  clip-path: inset(calc((var(--my) - var(--hh) / 2) * var(--rest)) calc(var(--ix) * var(--rest)) calc((100svh - var(--my) - var(--hh) / 2) * var(--rest)) round calc(var(--rx) * var(--rest)));
+  will-change: clip-path;
+}
+.laeuft .wachs__fenster { z-index: 1; }
+.laeuft .wachs__bild { transform-origin: 50% 50%; transform: translate3d(calc(var(--fx, 0) * (var(--s0) * 50vw - var(--bw) / 2) * var(--rest)), calc((var(--my) - 50svh + var(--fy, 0) * (var(--s0) * 50svh - var(--hh) / 2)) * var(--rest)), 0) scale(calc(1 - (1 - var(--s0)) * var(--rest))); }
+.laeuft .wachs__blende { opacity: var(--p, 0); }
+.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: var(--p, 0); }
+.laeuft .wachs__wort { display: block; position: absolute; left: 0; right: 0; top: calc(var(--kopf-h) + 4.5svh); padding-inline: var(--rand); text-align: center; color: var(--seite-ink); }
+.laeuft .wachs__wort .titel { font-size: clamp(34px, min(5.4vw, 9svh), 92px); max-width: 17ch; margin-inline: auto; }
+.laeuft .wachs__fenster .wachs__wort { color: #fff; z-index: 2; }
+.laeuft .wachs__wort { opacity: calc(1 - var(--w, 0)); }
+.laeuft .wachs__monde { display: block; }
+.wachs__monde img { position: absolute; width: var(--g); height: var(--g); object-fit: cover; border-radius: 50%; left: var(--l); top: var(--t); opacity: calc(1 - 2.4 * var(--p, 0)); transform: translate3d(calc(var(--zx) * var(--p, 0)), calc(var(--zy) * var(--p, 0)), 0); }
+.wachs__monde img:nth-child(1) { --g: 15svmin; --l: 11vw; --t: 34svh; --zx: -14vw; --zy: -8svh; }
+.wachs__monde img:nth-child(2) { --g: 19svmin; --l: 78vw; --t: 38svh; --zx: 15vw; --zy: -6svh; }
+.wachs__monde img:nth-child(3) { --g: 21svmin; --l: 17vw; --t: 66svh; --zx: -17vw; --zy: 9svh; }
+.wachs__monde img:nth-child(4) { --g: 14svmin; --l: 72vw; --t: 74svh; --zx: 15vw; --zy: 12svh; }
+.wachs__monde img:nth-child(5) { --g: 11svmin; --l: 5vw; --t: 80svh; --zx: -10vw; --zy: 9svh; }
+.wachs__monde img:nth-child(6) { --g: 12svmin; --l: 89vw; --t: 72svh; --zx: 10vw; --zy: 6svh; }
+.laeuft .wachs__lauf { display: block; height: 78svh; pointer-events: none; }
+.laeuft > .wachs__text { position: relative; z-index: 2; }
+.laeuft.passt > .wachs__text > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .laeuft .wachs__fenster { --bh: min(84vw, 52svh); --bw: var(--hh); --rx: calc(var(--hh) / 2); --s0: 0.9; }
+  .laeuft.w-platte .wachs__fenster { --bw: 86vw; --bh: 44svh; --rx: 6px; --s0: 0.88; }
+  .laeuft.w-bogen .wachs__fenster { --bh: min(96vw, 54svh); --bw: calc(var(--hh) * 0.72); --rx: calc(var(--hh) * 0.36); --s0: 0.74; }
+  .laeuft .wachs__wort .titel { font-size: clamp(32px, 9.4vw, 46px); }
+  .laeuft .wachs__fenster::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(var(--schleier)); opacity: calc(var(--w, 0) * 0.7); }
+  .laeuft .wachs__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.1), rgb(var(--schleier) / 0.55)); }
+  .laeuft > .wachs__text { padding-top: 12svh; }
+  .wachs__monde img { --g: 21vw !important; }
+  .wachs__monde img:nth-child(1) { --l: 5vw; --t: 27svh; }
+  .wachs__monde img:nth-child(2) { --l: 74vw; --t: 25svh; }
+  .wachs__monde img:nth-child(3) { --l: 8vw; --t: 80svh; }
+  .wachs__monde img:nth-child(4) { --l: 70vw; --t: 79svh; }
+  .wachs__monde img:nth-child(n+5) { display: none; }
+}
+
+/* Preisliste auf tiefem Grund, ein ganzer Bildschirm */
+@media (min-width: 901px) { .edel-dunkel { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; } }
+
+/* Abschluss: Farbfeld links bis an den Rand, Formular rechts auf getoentem Grund */
+.teil:has(> .termin) { padding-block: 0; background: var(--surface); --surface: var(--bg-form, var(--bg)); }
+.wrap.termin { width: 100%; max-width: none; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; min-height: 100svh; }
+.termin > :first-child { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
+.termin > :first-child .titel { font-size: min(var(--titel-gross), 11.6cqi); }
+.termin > :last-child { color: var(--ink); }
+.termin > :first-child .lead { color: var(--muted); }
+.termin > :first-child .termin__zeiten { margin-top: auto; padding-top: 40px; }
+.termin > :first-child .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.termin > :last-child { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
+@media (max-width: 900px) {
+  .wrap.termin { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .termin > :first-child { padding: 72px var(--rand) 40px; }
+  .termin > :first-child .termin__zeiten { margin-top: 0; padding-top: 28px; }
+  .termin > :last-child { padding: 44px var(--rand) 64px; }
+}
+
+/* === ENDE EDEL === */

@@ -240,11 +240,11 @@
     c.className = 'schnee'; c.setAttribute('aria-hidden', 'true'); held.appendChild(c);
     /* je Textzeile: obere Kante der Buchstaben als Hoehenlinie */
     function kante() {
-      var r0 = held.getBoundingClientRect(), st = getComputedStyle(h1), txt = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), zeilen = {}, n, i;
-      while ((n = txt.nextNode())) for (i = 0; i < n.length; i++) { var g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); var q = g.getClientRects()[0]; if (!q || !q.width) continue; var k = Math.round(q.top); (zeilen[k] = zeilen[k] || []).push([n.data[i], q.left - r0.left, q.top - r0.top, q.height, q.width]); }
+      var r0 = held.getBoundingClientRect(), txt = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), zeilen = {}, n, i;
+      while ((n = txt.nextNode())) for (i = 0; i < n.length; i++) { var g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); var q = g.getClientRects()[0]; if (!q || !q.width) continue; var k = Math.round(q.top); zeilen[k] = zeilen[k] || []; zeilen[k].st = getComputedStyle(n.parentElement); zeilen[k].push([n.data[i], q.left - r0.left, q.top - r0.top, q.height, q.width]); }
       ZEILEN = Object.keys(zeilen).map(function (k) {
-        var l = zeilen[k], x0 = Math.floor(l[0][1]) - 4, x1 = Math.ceil(l[l.length - 1][1] + l[l.length - 1][4]) + 4, y0 = Math.floor(l[0][2]) - 10, w = x1 - x0, h = Math.ceil(l[0][3]) + 20, m = document.createElement('canvas'), z = m.getContext('2d', { willReadFrequently: true }), o = new Float32Array(w), a, b;
-        m.width = w; m.height = h; z.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; z.textBaseline = 'alphabetic'; if ('letterSpacing' in z) z.letterSpacing = st.letterSpacing;
+        var l = zeilen[k], st = l.st, x0 = Math.floor(l[0][1]) - 4, x1 = Math.ceil(l[l.length - 1][1] + l[l.length - 1][4]) + 4, y0 = Math.floor(l[0][2]) - 10, w = x1 - x0, h = Math.ceil(l[0][3]) + 20, m = document.createElement('canvas'), z = m.getContext('2d', { willReadFrequently: true }), o = new Float32Array(w), a, b;
+        m.width = w; m.height = h; z.font = st.fontStyle + ' ' + st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; z.textBaseline = 'alphabetic'; if ('letterSpacing' in z) z.letterSpacing = st.letterSpacing;
         var mt = z.measureText('H'), grund = l[0][3] / 2 + (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2; l.forEach(function (e) { z.fillText(e[0], e[1] - x0, e[2] - y0 + grund); });
         var px = z.getImageData(0, 0, w, h).data; for (a = 0; a < w; a++) { o[a] = -1; for (b = 0; b < h; b++) if (px[(b * w + a) * 4 + 3] > 130) { o[a] = b; break; } }
         return zeile(x0, y0, w, o, l[0][3] * 0.085);

@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#1c0e09">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/gravitas-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/work-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -61,7 +61,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hand-hoch-560.avif 560w, assets/img/hand-hoch-840.avif 840w, assets/img/hand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hand-hoch-840.webp"><source type="image/avif" srcset="assets/img/hand-1280.avif 1280w, assets/img/hand-1920.avif 1920w, assets/img/hand-2560.avif 2560w" sizes="100vw"><img src="assets/img/hand-1920.webp" width="2560" height="1439" alt="Mehlige Hand hält frische Nudeln, die aus der Maschine kommen" style="background:#6d6961" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Pasta in Delbrück</h1>
+    <h1 class="held__titel">Pasta <em>in Delbrück</em></h1>
     <div class="held__unten"><p class="held__lead">Um acht Uhr früh ist sie noch Mehl und Ei. Um sechs steht sie auf Ihrem Tisch, ab 12,50 €.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a><a class="knopf knopf--neben" href="#pasta">Nudeln ansehen</a></div></div>
   </div>
@@ -83,10 +83,12 @@
   </div>
 </section>
 
-<section class="voll" id="kueche" aria-labelledby="kueche-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/maschine-hoch-560.avif 560w, assets/img/maschine-hoch-840.avif 840w, assets/img/maschine-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/maschine-hoch-840.webp"><source type="image/avif" srcset="assets/img/maschine-1280.avif 1280w, assets/img/maschine-1920.avif 1920w, assets/img/maschine-2560.avif 2560w" sizes="100vw"><img src="assets/img/maschine-1920.webp" width="2560" height="1439" alt="Teigbahn läuft im Sonnenlicht aus einer Nudelmaschine" style="background:#65553e" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="kueche-t" data-zeigen>Ein Tag in unserer Küche</h2>
+<section class="voll wachs w-kreis" id="kueche" aria-labelledby="kueche-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Ein Tag <em>in unserer Küche</em></p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/p_farfalle-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/p_fusilli-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/p_gnocchi-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/p_rigatoni-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/p_tagliatelle-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/maschine-hoch-560.avif 560w, assets/img/maschine-hoch-840.avif 840w, assets/img/maschine-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/maschine-hoch-840.webp"><source type="image/avif" srcset="assets/img/maschine-1280.avif 1280w, assets/img/maschine-1920.avif 1920w, assets/img/maschine-2560.avif 2560w" sizes="100vw"><img src="assets/img/maschine-1920.webp" width="2560" height="1439" alt="Teigbahn läuft im Sonnenlicht aus einer Nudelmaschine" style="background:#65553e" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Ein Tag <em>in unserer Küche</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="kueche-t" data-zeigen>Ein Tag <em>in unserer Küche</em></h2>
     <ol class="weg"><li data-zeigen><h3>8 Uhr</h3><p>Hartweizen und Eier, sonst nichts. Der Teig ruht eine Stunde, wir trinken Kaffee.</p></li><li data-zeigen style="--i:1"><h3>10 Uhr</h3><p>Durch die Bronze. Sie macht die Nudel rau, daran hält die Soße.</p></li><li data-zeigen style="--i:2"><h3>16 Uhr</h3><p>Soßen auf dem Herd. Das Ragù steht da schon seit gestern.</p></li><li data-zeigen style="--i:3"><h3>18 Uhr</h3><p>Zwei Minuten ins Wasser, dann in die Pfanne, dann zu Ihnen.</p></li></ol></div>
 </section>
 
@@ -124,5 +126,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

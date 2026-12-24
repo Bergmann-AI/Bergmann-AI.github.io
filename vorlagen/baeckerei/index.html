@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#fbfbfa">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
@@ -64,7 +64,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Frisch gebackene Sauerteigbrote auf dem Gitter" style="background:#72462b" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Bäckerei und Café in Detmold</h1>
+    <h1 class="held__titel">Bäckerei und Café <em>in Detmold</em></h1>
     <div class="held__reihe">
       <p class="held__fakt"><span data-heute>Täglich geöffnet</span><span class="held__trenner" aria-hidden="true"></span><span>Krumme Straße, Altstadt</span></p>
       <div class="knoepfe"><a class="knopf knopf--haupt" href="#brote">Brot vorbestellen</a><a class="knopf knopf--neben" href="#fruehstueck">Frühstückskarte</a></div>
@@ -75,7 +75,7 @@
 <section class="ofen" id="ofen" aria-labelledby="ofen-t">
   <div class="ofen__foto"><picture><source type="image/avif" srcset="assets/img/croissant-800.avif 800w, assets/img/croissant-1200.avif 1200w, assets/img/croissant-1800.avif 1800w, assets/img/croissant-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/croissant-1200.webp" width="2400" height="1799" alt="Croissants, auf die Puderzucker rieselt" style="background:#413831" loading="lazy" decoding="async"></picture></div>
   <div class="ofen__text">
-    <h2 class="titel" id="ofen-t" data-zeigen>Was wann aus dem Ofen kommt</h2>
+    <h2 class="titel" id="ofen-t" data-zeigen>Was wann <em>aus dem Ofen kommt</em></h2>
     <ol class="ofen__plan" data-ofen>
       <li data-ab="6" data-zeigen style="--i:1"><span class="ofen__zeit">6 Uhr</span><span class="ofen__was">Brötchen, Brezeln, Laugenstangen</span></li><li data-ab="7" data-zeigen style="--i:2"><span class="ofen__zeit">7 Uhr</span><span class="ofen__was">Buttercroissants und Schnecken</span></li><li data-ab="9" data-zeigen style="--i:3"><span class="ofen__zeit">9 Uhr</span><span class="ofen__was">Sauerteigbrote, noch warm</span></li><li data-ab="12" data-zeigen style="--i:4"><span class="ofen__zeit">12 Uhr</span><span class="ofen__was">Belegte Brote und Suppe</span></li><li data-ab="14" data-zeigen style="--i:5"><span class="ofen__zeit">14 Uhr</span><span class="ofen__was">Blechkuchen und Streuseltaler</span></li>
     </ol>
@@ -97,7 +97,7 @@
 <section class="teil" id="brote" aria-labelledby="brote-t">
   <div class="wrap">
     <div class="kopfzeile">
-      <h2 class="titel" id="brote-t" data-zeigen>Brot zum Mitnehmen oder Vorbestellen</h2>
+      <h2 class="titel" id="brote-t" data-zeigen>Brot zum Mitnehmen <em>oder Vorbestellen</em></h2>
       <p class="lead" data-zeigen style="--i:1">Tippen Sie auf Plus. Ihre Bestellung steht dann unten im Formular.</p>
     </div>
     <ul class="brote" data-zeigen>
@@ -119,7 +119,7 @@
   <div class="wrap frueh">
     <div class="foto frueh__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/kaffee-800.avif 800w, assets/img/kaffee-1200.avif 1200w, assets/img/kaffee-1800.avif 1800w, assets/img/kaffee-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 560px"><img src="assets/img/kaffee-1200.webp" width="2400" height="1800" alt="Cappuccino mit Milchschaumblatt, daneben Schokocroissants" style="background:#9e7554" loading="lazy" decoding="async"></picture></div>
     <div>
-      <h2 class="titel" id="fruehstueck-t" data-zeigen>Frühstück bis 12 Uhr</h2>
+      <h2 class="titel" id="fruehstueck-t" data-zeigen>Frühstück <em>bis 12 Uhr</em></h2>
       <dl class="karte">
         <div data-zeigen><dt>Kleines Krume</dt><dd class="karte__preis">6,90 €</dd><dd>Zwei Brötchen, Butter, Marmelade, Filterkaffee</dd></div>
         <div data-zeigen style="--i:1"><dt>Käse und Schinken</dt><dd class="karte__preis">10,80 €</dd><dd>Brotkorb, drei Käse, Schinken, Ei, Obst</dd></div>
@@ -136,7 +136,7 @@
   <picture class="besuch__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/bar-hoch-560.avif 560w, assets/img/bar-hoch-840.avif 840w, assets/img/bar-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/bar-hoch-840.webp"><source type="image/avif" srcset="assets/img/bar-1280.avif 1280w, assets/img/bar-1920.avif 1920w, assets/img/bar-2560.avif 2560w" sizes="100vw"><img src="assets/img/bar-1920.webp" width="2560" height="1440" alt="Kaffeetheke mit Siebträger, Regalen und warmen Lampen" style="background:#756d68" loading="lazy" decoding="async"></picture>
   <div class="wrap besuch__in">
     <div class="besuch__schild" data-zeigen>
-      <h2 class="titel" id="besuch-t">Krumme Straße, Altstadt</h2>
+      <h2 class="titel" id="besuch-t">Krumme Straße, <em>Altstadt</em></h2>
       <dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>6–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>6–14 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>8–12 Uhr</dd></div></dl>
       <p>Café mit 24 Plätzen, bei Sonne auch draußen. Hunde dürfen mit.</p>
       <p class="links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Krumme+Straße,+Detmold" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p>
@@ -147,7 +147,7 @@
 <section class="teil" id="vorbestellen" aria-labelledby="vorbestellen-t">
   <div class="wrap bestell">
     <div>
-      <h2 class="titel" id="vorbestellen-t" data-zeigen>Vorbestellen und abholen</h2>
+      <h2 class="titel" id="vorbestellen-t" data-zeigen>Vorbestellen <em>und abholen</em></h2>
       <p class="lead" data-zeigen style="--i:1">Bis 16 Uhr bestellt, am nächsten Morgen fertig. Wir legen alles mit Ihrem Namen zurück.</p>
       <div class="foto bestell__foto" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 560px"><img src="assets/img/theke-1200.webp" width="2400" height="1349" alt="Theke mit Broten und Gebäck hinter Glas" style="background:#8d7e6c" loading="lazy" decoding="async"></picture></div>
     </div>
@@ -178,5 +178,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

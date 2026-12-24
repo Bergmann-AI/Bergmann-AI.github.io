@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#2a1604">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nobile-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nobile-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -63,7 +63,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wabe-hoch-560.avif 560w, assets/img/wabe-hoch-840.avif 840w, assets/img/wabe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wabe-hoch-840.webp"><source type="image/avif" srcset="assets/img/wabe-1280.avif 1280w, assets/img/wabe-1920.avif 1920w, assets/img/wabe-2560.avif 2560w" sizes="100vw"><img src="assets/img/wabe-1920.webp" width="2560" height="1440" alt="Bienen auf einer leuchtend gelben Wabe" style="background:#b9821d" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Honig aus Vlotho</h1>
+    <h1 class="held__titel">Honig <em>aus Vlotho</em></h1>
     <div class="held__unten"><p class="held__lead">Unsere Bienen fliegen bis zu drei Kilometer weit. Was dort blüht, steht im Glas: 500 g ab 6,90 €.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#bestellen">Honig vorbestellen</a><a class="knopf knopf--neben" href="#jahr">Durchs Bienenjahr</a></div></div>
   </div>
@@ -84,10 +84,12 @@
   <div class="wrap korb"><p><b data-korb-summe>7,90 €</b> <span>für <span data-korb-zahl>1 Glas</span>, 500 g je Glas, dazu 0,50 € Pfand je Glas</span></p><a class="knopf knopf--haupt" href="#bestellen">Zur Vorbestellung</a></div>
 </section>
 
-<section class="voll" id="besuch" aria-labelledby="besuch-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/rahmen-hoch-560.avif 560w, assets/img/rahmen-hoch-840.avif 840w, assets/img/rahmen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/rahmen-hoch-840.webp"><source type="image/avif" srcset="assets/img/rahmen-1280.avif 1280w, assets/img/rahmen-1920.avif 1920w, assets/img/rahmen-2560.avif 2560w" sizes="100vw"><img src="assets/img/rahmen-1920.webp" width="2560" height="1440" alt="Imkerin in gelbem Schutzanzug hält eine volle Honigwabe gegen das Licht" style="background:#868460" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="besuch-t" data-zeigen>Zu Besuch <br>am Bienenstock</h2>
+<section class="voll wachs w-kreis" id="besuch" aria-labelledby="besuch-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Zu Besuch <br>am Bienenstock</p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/mai-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/juni-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/juli-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/august-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/wabe-1280.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/raps-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/rahmen-hoch-560.avif 560w, assets/img/rahmen-hoch-840.avif 840w, assets/img/rahmen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/rahmen-hoch-840.webp"><source type="image/avif" srcset="assets/img/rahmen-1280.avif 1280w, assets/img/rahmen-1920.avif 1920w, assets/img/rahmen-2560.avif 2560w" sizes="100vw"><img src="assets/img/rahmen-1920.webp" width="2560" height="1440" alt="Imkerin in gelbem Schutzanzug hält eine volle Honigwabe gegen das Licht" style="background:#868460" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Zu Besuch <br>am Bienenstock</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="besuch-t" data-zeigen>Zu Besuch <br>am Bienenstock</h2>
     <ol class="weg"><li data-zeigen><h3>Wann</h3><p>Mai bis August, samstags um 14 Uhr, zwei Stunden. Bei Regen bleiben die Bienen drin.</p></li><li data-zeigen style="--i:1"><h3>Wer</h3><p>Acht Leute, Kinder ab sechs. Anzüge haben wir in allen Größen.</p></li><li data-zeigen style="--i:2"><h3>Was</h3><p>Stock öffnen, Königin suchen, Honig von der Wabe probieren. 18 €, Kinder 9 €.</p></li><li data-zeigen style="--i:3"><h3>Allergie</h3><p>Wer auf Stiche allergisch reagiert, schaut bitte vom Zaun aus zu.</p></li></ol></div>
 </section>
 
@@ -125,5 +127,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

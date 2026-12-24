@@ -60,7 +60,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/haende-hoch-560.avif 560w, assets/img/haende-hoch-840.avif 840w, assets/img/haende-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/haende-hoch-840.webp"><source type="image/avif" srcset="assets/img/haende-1280.avif 1280w, assets/img/haende-1920.avif 1920w, assets/img/haende-2560.avif 2560w" sizes="100vw"><img src="assets/img/haende-1920.webp" width="2560" height="1439" alt="Hände zeichnen eine Sohlenform auf Leder" style="background:#675547" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Schuhmacher in Melle</h1>
+    <h1 class="held__titel">Schuhmacher <em>in Melle</em></h1>
     <div class="held__unten"><p class="held__lead">Absätze ab 14 €, viele am selben Tag fertig. Und wenn sich die Reparatur nicht lohnt, sagen wir das vorher.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Reparatur anfragen</a><a class="knopf knopf--neben" href="#preise">Preise ansehen</a></div></div>
   </div>
@@ -83,10 +83,12 @@
   </div>
 </section>
 
-<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/laden-hoch-560.avif 560w, assets/img/laden-hoch-840.avif 840w, assets/img/laden-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/laden-hoch-840.webp"><source type="image/avif" srcset="assets/img/laden-1280.avif 1280w, assets/img/laden-1920.avif 1920w, assets/img/laden-2560.avif 2560w" sizes="100vw"><img src="assets/img/laden-1920.webp" width="2560" height="1440" alt="Alte Schuhmacherwerkstatt mit zwei Männern an der Werkbank" style="background:#4b4b4b" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So kommt der Schuh zurück</h2>
+<section class="voll wachs w-platte" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">So kommt der Schuh zurück</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/laden-hoch-560.avif 560w, assets/img/laden-hoch-840.avif 840w, assets/img/laden-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/laden-hoch-840.webp"><source type="image/avif" srcset="assets/img/laden-1280.avif 1280w, assets/img/laden-1920.avif 1920w, assets/img/laden-2560.avif 2560w" sizes="100vw"><img src="assets/img/laden-1920.webp" width="2560" height="1440" alt="Alte Schuhmacherwerkstatt mit zwei Männern an der Werkbank" style="background:#4b4b4b" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">So kommt der Schuh zurück</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So kommt der Schuh zurück</h2>
     <ol class="weg"><li data-zeigen><h3>Zeigen</h3><p>Schuh vorbeibringen oder Foto schicken. Bitte trocken und grob sauber.</p></li><li data-zeigen style="--i:1"><h3>Preis hören</h3><p>Sie bekommen einen Abholzettel mit Festpreis und Datum.</p></li><li data-zeigen style="--i:2"><h3>Warten</h3><p>Absätze oft am selben Tag, Sohlen etwa eine Woche.</p></li><li data-zeigen style="--i:3"><h3>Probe laufen</h3><p>Drückt etwas, wird im Laden nachgearbeitet.</p></li></ol></div>
 </section>
 
@@ -123,5 +125,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

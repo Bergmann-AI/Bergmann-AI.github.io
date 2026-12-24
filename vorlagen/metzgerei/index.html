@@ -85,10 +85,12 @@
   </div>
 </section>
 
-<section class="mittag" id="mittag" aria-labelledby="mittag-t">
-  <picture class="mittag__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/theke-hoch-560.avif 560w, assets/img/theke-hoch-840.avif 840w, assets/img/theke-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/theke-hoch-840.webp"><source type="image/avif" srcset="assets/img/theke-1280.avif 1280w, assets/img/theke-1920.avif 1920w, assets/img/theke-2560.avif 2560w" sizes="100vw"><img src="assets/img/theke-1920.webp" width="2560" height="1440" alt="Lange Fleischtheke in einem Laden mit Holzregalen, hinten arbeitet ein Metzger" style="background:#694d41" loading="lazy" decoding="async"></picture>
-  <div class="mittag__blende" aria-hidden="true"></div>
-  <div class="wrap mittag__in">
+<section class="mittag wachs w-kreis" id="mittag" aria-labelledby="mittag-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Mittags warm, 11:30 bis 13:30 Uhr</p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/w_hack-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/w_rind-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/w_salami-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/w_schinken-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/w_schnitzel-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/w_wurst-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+  <div class="wachs__fenster"><picture class="mittag__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/theke-hoch-560.avif 560w, assets/img/theke-hoch-840.avif 840w, assets/img/theke-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/theke-hoch-840.webp"><source type="image/avif" srcset="assets/img/theke-1280.avif 1280w, assets/img/theke-1920.avif 1920w, assets/img/theke-2560.avif 2560w" sizes="100vw"><img src="assets/img/theke-1920.webp" width="2560" height="1440" alt="Lange Fleischtheke in einem Laden mit Holzregalen, hinten arbeitet ein Metzger" style="background:#694d41" loading="lazy" decoding="async"></picture><div class="mittag__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Mittags warm, 11:30 bis 13:30 Uhr</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text mittag__in">
     <h2 class="titel" id="mittag-t" data-zeigen>Mittags warm, 11:30 bis 13:30 Uhr</h2>
     <ol><li data-zeigen style="--i:0"><h3>Dienstag</h3><p>Frikadellen, Kartoffelsalat</p><b>6,90 €</b></li><li data-zeigen style="--i:1"><h3>Mittwoch</h3><p>Erbsensuppe mit Mettwurst</p><b>5,50 €</b></li><li data-zeigen style="--i:2"><h3>Donnerstag</h3><p>Rinderroulade, Rotkohl, Klöße</p><b>9,80 €</b></li><li data-zeigen style="--i:3"><h3>Freitag</h3><p>Schnitzel, Bratkartoffeln, Gurkensalat</p><b>8,50 €</b></li></ol>
     <p class="mittag__satz" data-zeigen>Zum Mitnehmen oder am Stehtisch. Wenn der Topf leer ist, ist er leer: bis 10 Uhr anrufen, dann legen wir eine Portion zurück.</p>
@@ -153,5 +155,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

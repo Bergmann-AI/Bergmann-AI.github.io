@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/chonburi-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/zilla-slab-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/zilla-slab-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -61,7 +61,7 @@
   <div class="fotos" data-fotos><div class="fotos__b" data-foto="Kesselpils"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hahn-hoch-560.avif 560w, assets/img/hahn-hoch-840.avif 840w, assets/img/hahn-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hahn-hoch-840.webp"><source type="image/avif" srcset="assets/img/hahn-1280.avif 1280w, assets/img/hahn-1920.avif 1920w, assets/img/hahn-2560.avif 2560w" sizes="100vw"><img src="assets/img/hahn-1920.webp" width="2560" height="1439" alt="Eine Hand hält ein Glas schräg unter den Zapfhahn einer Theke" style="background:#5d4031" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="Dunkles" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/b_dunkel-hoch-560.avif 560w, assets/img/b_dunkel-hoch-840.avif 840w, assets/img/b_dunkel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/b_dunkel-hoch-840.webp"><source type="image/avif" srcset="assets/img/b_dunkel-1280.avif 1280w, assets/img/b_dunkel-1920.avif 1920w, assets/img/b_dunkel-2560.avif 2560w" sizes="100vw"><img src="assets/img/b_dunkel-1920.webp" width="2560" height="1439" alt="Dunkles Bier im Glas auf einem Holztisch" style="background:#795a46" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="Weizen" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/b_weizen-hoch-560.avif 560w, assets/img/b_weizen-hoch-840.avif 840w, assets/img/b_weizen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/b_weizen-hoch-840.webp"><source type="image/avif" srcset="assets/img/b_weizen-1280.avif 1280w, assets/img/b_weizen-1920.avif 1920w, assets/img/b_weizen-2560.avif 2560w" sizes="100vw"><img src="assets/img/b_weizen-1920.webp" width="2560" height="1439" alt="Weizenbier im hohen Glas" style="background:#a95b25" loading="lazy" decoding="async"></picture></div></div>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Brauhaus in Wiedenbrück</h1>
+    <h1 class="held__titel">Brauhaus <em>in Wiedenbrück</em></h1>
     <div class="deckel"><p class="deckel__satz" data-satz aria-live="polite">Drei Biere, im Haus gebraut. Welches darf es sein?</p>
       <div class="deckel__sorten" role="group" aria-label="Bier wählen"><button type="button" aria-pressed="true" data-bier="Kesselpils" data-eur="4,60" data-satz2="herb, schlank, 4,9 %" style="--b:#f2b01e">Kesselpils</button><button type="button" aria-pressed="false" data-bier="Dunkles" data-eur="4,80" data-satz2="Malz, etwas Röstbrot, 5,2 %" style="--b:#7a3413">Dunkles</button><button type="button" aria-pressed="false" data-bier="Weizen" data-eur="4,90" data-satz2="trüb, Banane und Nelke, 5,3 %" style="--b:#eda94a">Weizen</button></div>
       <button type="button" class="deckel__hahn" data-hahn>Einen Strich machen</button>
@@ -70,22 +70,24 @@
 </section>
 
 <section class="teil" id="karte" aria-labelledby="karte-t" data-passt>
-  <div class="wrap karte"><div class="karte__kopf"><h2 class="titel" id="karte-t" data-zeigen>Welches Bier zu welchem Teller?</h2>
+  <div class="wrap karte"><div class="karte__kopf"><h2 class="titel" id="karte-t" data-zeigen>Welches Bier <em>zu welchem Teller?</em></h2>
     <div class="karte__biere" role="group" aria-label="Bier wählen" data-zeigen style="--i:1"><button type="button" aria-pressed="true" data-nr="0" style="--b:#f2b01e;--t:#c97f07"><i aria-hidden="true"></i><b>Kesselpils</b><span>herb, schlank, 4,9 %</span><span>0,3 l 2,90 €, 0,5 l 4,60 €</span></button><button type="button" aria-pressed="false" data-nr="1" style="--b:#7a3413;--t:#2f1006"><i aria-hidden="true"></i><b>Dunkles</b><span>Malz, etwas Röstbrot, 5,2 %</span><span>0,3 l 3,00 €, 0,5 l 4,80 €</span></button><button type="button" aria-pressed="false" data-nr="2" style="--b:#eda94a;--t:#c9781f"><i aria-hidden="true"></i><b>Weizen</b><span>trüb, Banane und Nelke, 5,3 %</span><span>0,3 l 3,10 €, 0,5 l 4,90 €</span></button></div></div>
     <ul class="teller" data-zeigen style="--i:1"><li data-zu="1"><span>Pfefferpotthast mit Gurke und Kartoffeln</span><b>18,90 €</b></li><li data-zu="0"><span>Schnitzel vom Schwein, Bratkartoffeln, Zitrone</span><b>17,80 €</b></li><li data-zu="2"><span>Halbes Hähnchen aus dem Ofen, Krautsalat</span><b>15,90 €</b></li><li data-zu="0"><span>Treberbrot, Obatzda, Radieschen</span><b>9,80 €</b></li><li data-zu="0"><span>Matjes auf Schwarzbrot, Apfel, Zwiebel</span><b>12,40 €</b></li><li data-zu="1"><span>Rinderbacke in Dunkelbier, Sellerie</span><b>22,50 €</b></li><li data-zu="2"><span>Kartoffelpuffer mit Räucherlachs</span><b>14,90 €</b></li><li data-zu="1"><span>Käsespätzle, Röstzwiebeln, Salat</span><b>13,90 €</b></li><li data-zu="2"><span>Warmer Apfelstrudel mit Vanilleeis</span><b>7,90 €</b></li></ul>
     <p class="karte__hinweis">Bier gibt es bei uns ab 16 Jahren. Allergene stehen in der Karte am Tisch, fragen Sie gern nach.</p>
   </div>
 </section>
 
-<section class="brau" id="brautag" aria-labelledby="brau-t">
-  <picture class="brau__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kessel-hoch-560.avif 560w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kessel-hoch-560.webp"><source type="image/avif" srcset="assets/img/kessel-1280.avif 1280w, assets/img/kessel-1920.avif 1920w" sizes="100vw"><img src="assets/img/kessel-1920.webp" width="1920" height="1080" alt="Kupferner Braukessel mit Haube" style="background:#925a48" loading="lazy" decoding="async"></picture>
-  <div class="brau__blende" aria-hidden="true"></div>
-  <div class="wrap brau__in"><h2 class="titel" id="brau-t" data-zeigen>Montags ist zu. Dann wird gebraut.</h2>
+<section class="brau wachs w-kreis" id="brautag" aria-labelledby="brau-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Montags ist zu. <em>Dann wird gebraut.</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="brau__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kessel-hoch-560.avif 560w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kessel-hoch-560.webp"><source type="image/avif" srcset="assets/img/kessel-1280.avif 1280w, assets/img/kessel-1920.avif 1920w" sizes="100vw"><img src="assets/img/kessel-1920.webp" width="1920" height="1080" alt="Kupferner Braukessel mit Haube" style="background:#925a48" loading="lazy" decoding="async"></picture><div class="brau__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Montags ist zu. <em>Dann wird gebraut.</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text brau__in"><h2 class="titel" id="brau-t" data-zeigen>Montags ist zu. <em>Dann wird gebraut.</em></h2>
   <ol class="brau__zeit"><li data-zeigen style="--i:0"><b>7 Uhr</b>Malz und warmes Wasser kommen in den ersten Kessel.</li><li data-zeigen style="--i:1"><b>10 Uhr</b>Läutern: Die süße Würze läuft ab, der Treber bleibt. Daraus wird unser Brot.</li><li data-zeigen style="--i:2"><b>12 Uhr</b>Hopfen dazu, neunzig Minuten kochen.</li><li data-zeigen style="--i:3"><b>15 Uhr</b>Kühlen, Hefe dazu. Ab jetzt arbeitet das Bier allein.</li><li data-zeigen style="--i:4"><b>Vier Wochen später</b>Der erste Schluck. Dann hängt die Fahne draußen.</li></ol></div>
 </section>
 
 <section class="teil teil--flaeche" id="fuehrung" aria-labelledby="fuehr-t" data-gruppe>
-  <div class="wrap gruppe"><div><h2 class="titel" id="fuehr-t" data-zeigen>Führung für Ihre Gruppe</h2><p class="lead" data-zeigen style="--i:1">Eine Stunde durch Sudhaus, Gärkeller und Lager. Dienstag bis Samstag, ab sechs Personen.</p>
+  <div class="wrap gruppe"><div><h2 class="titel" id="fuehr-t" data-zeigen>Führung <em>für Ihre Gruppe</em></h2><p class="lead" data-zeigen style="--i:1">Eine Stunde durch Sudhaus, Gärkeller und Lager. Dienstag bis Samstag, ab sechs Personen.</p>
     <div class="leute" data-zeigen style="--i:2"><label for="leute">Personen</label><output for="leute" data-leute>12</output><input id="leute" type="range" min="6" max="40" value="12"></div></div>
     <div class="gruppe__wahl" data-zeigen style="--i:1"><fieldset><legend class="nur-vorlesen">Umfang</legend><label><input type="radio" name="umfang" value="9" data-n="Nur schauen"><span><b>Nur schauen</b>Führung und ein Glas Malzwürze zum Probieren</span><strong>9 €</strong></label><label><input type="radio" name="umfang" value="14" data-n="Führung mit Probe" checked><span><b>Führung mit Probe</b>dazu drei Biere zu je 0,1 l oder drei Limonaden</span><strong>14 €</strong></label><label><input type="radio" name="umfang" value="29" data-n="Führung mit Brotzeit"><span><b>Führung mit Brotzeit</b>dazu Treberbrot, Wurst, Käse und ein Getränk am Tisch</span><strong>29 €</strong></label></fieldset>
     <div class="gruppe__summe"><p aria-live="polite"><b data-gesamt>168 €</b><span data-text>12 Personen zu 14 €</span></p><a class="knopf knopf--haupt" href="#tisch" data-weiter data-setze="Anlass=Brauereiführung">Führung anfragen</a></div></div>
@@ -127,5 +129,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

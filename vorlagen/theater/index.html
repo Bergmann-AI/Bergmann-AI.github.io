@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#170a08">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/martel-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/martel-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
@@ -61,7 +61,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/saal-hoch-560.avif 560w, assets/img/saal-hoch-840.avif 840w, assets/img/saal-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/saal-hoch-840.webp"><source type="image/avif" srcset="assets/img/saal-1280.avif 1280w, assets/img/saal-1920.avif 1920w, assets/img/saal-2560.avif 2560w" sizes="100vw"><img src="assets/img/saal-1920.webp" width="2560" height="1440" alt="Alter Theatersaal mit geschlossenem goldenem Vorhang" style="background:#44271e" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Theater in Rheine</h1>
+    <h1 class="held__titel">Theater <em>in Rheine</em></h1>
     <div class="held__unten"><p class="held__lead">Vier Stücke, 98 Plätze, Karten ab 14 €. Von jedem Platz sehen Sie, wenn vorn jemand schwindelt.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#karten">Karten reservieren</a><a class="knopf knopf--neben" href="#buehne">Spielplan ansehen</a></div></div>
   </div>
@@ -76,16 +76,18 @@
   </div>
 </section>
 
-<section class="voll" id="abend" aria-labelledby="abend-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/reihen-hoch-560.avif 560w, assets/img/reihen-hoch-840.avif 840w, assets/img/reihen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/reihen-hoch-840.webp"><source type="image/avif" srcset="assets/img/reihen-1280.avif 1280w, assets/img/reihen-1920.avif 1920w, assets/img/reihen-2560.avif 2560w" sizes="100vw"><img src="assets/img/reihen-1920.webp" width="2560" height="1440" alt="Leere Sitzreihen eines alten Saals mit Blick zur Bühne" style="background:#313136" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="abend-t" data-zeigen>Zum ersten Mal hier?</h2>
+<section class="voll wachs w-bogen" id="abend" aria-labelledby="abend-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Zum ersten Mal hier?</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/reihen-hoch-560.avif 560w, assets/img/reihen-hoch-840.avif 840w, assets/img/reihen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/reihen-hoch-840.webp"><source type="image/avif" srcset="assets/img/reihen-1280.avif 1280w, assets/img/reihen-1920.avif 1920w, assets/img/reihen-2560.avif 2560w" sizes="100vw"><img src="assets/img/reihen-1920.webp" width="2560" height="1440" alt="Leere Sitzreihen eines alten Saals mit Blick zur Bühne" style="background:#313136" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Zum ersten Mal hier?</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="abend-t" data-zeigen>Zum ersten Mal hier?</h2>
     <ol class="weg"><li data-zeigen><h3>Anziehen</h3><p>Was Sie mögen. Zwischen Anzug und Wollpulli war hier schon alles da.</p></li><li data-zeigen style="--i:1"><h3>Ankommen</h3><p>Eine halbe Stunde vorher reicht. Die Bar ist offen, Gläser dürfen mit hinein.</p></li><li data-zeigen style="--i:2"><h3>Zu spät</h3><p>Kommt vor. Wir setzen Sie beim nächsten Umbau leise nach hinten.</p></li><li data-zeigen style="--i:3"><h3>Danach</h3><p>Die Schauspieler kommen an die Bar. Fragen Sie ruhig, warum das so enden musste.</p></li></ol></div>
 </section>
 
 <section class="preise teil" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
-    <h2 class="titel" id="preise-t" data-zeigen>Freie Platzwahl, vier Preise</h2>
+    <h2 class="titel" id="preise-t" data-zeigen>Freie Platzwahl, <em>vier Preise</em></h2>
     <dl class="tarif"><div data-zeigen><dt>24 €</dt><dd>Normal</dd></div><div data-zeigen style="--i:1"><dt>14 €</dt><dd>Schule, Studium, Ausbildung</dd></div><div data-zeigen style="--i:2"><dt>80 €</dt><dd>Vier Abende, übertragbar</dd></div><div data-zeigen style="--i:3"><dt>0 €</dt><dd>Begleitung bei Merkzeichen B</dd></div></dl>
   </div>
 </section>
@@ -124,5 +126,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>
