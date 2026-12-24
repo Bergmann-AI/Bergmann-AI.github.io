@@ -8,7 +8,7 @@ Fantasie-Marke „Trafila“. Reines HTML, CSS und JavaScript, keine Bibliothek,
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Hand mit frischen Nudeln im Vollbild |
-| 2 | Pasta | fünf Nudeln in 3D, drehbar, eine verwandelt sich in die nächste, dazu Soße, Preis und Farbe |
+| 2 | Pasta | fünf Sorten mit Foto, dazu Soße, Preis und die Farbe der Soße als Grund |
 | 3 | Karte | vier Gänge neben Foto |
 | 4 | Küche | vier Uhrzeiten vor Foto im Vollbild |
 | 5 | Tisch | Reservierung |
@@ -24,7 +24,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Gerichte, Preise, Platzzahl, Zeiten. Allergene müssen vor Ort ausliegen. Die Nudeln sind gerechnet, nicht fotografiert.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Gerichte, Preise, Platzzahl, Zeiten. Allergene müssen vor Ort ausliegen. Die Nudelfotos sind Beispiele, eigene Pasta fotografieren.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.
@@ -35,6 +35,11 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `p_rigatoni` | Francesco Esposito | https://images.unsplash.com/photo-1646953568310-8def6eb5a317 |
+| `p_fusilli` | Bozhin Karaivanov | https://images.unsplash.com/photo-1598720290281-9f26ae6d6f81 |
+| `p_farfalle` | Bozhin Karaivanov | https://images.unsplash.com/photo-1603729362753-f8162ac6c3df |
+| `p_tagliatelle` | Olesya Yemets | https://images.unsplash.com/photo-1542108339-4d5af99020f7 |
+| `p_gnocchi` | Gábor Molnár | https://images.unsplash.com/photo-1586779245509-5f429311242f |
 | `hand` | Jorge Zapata | https://images.unsplash.com/photo-1447279506476-3faec8071eee |
 | `maschine` | Lorenzo Tomassetti | https://images.unsplash.com/photo-1676833475462-7f7c3e2c2c2f |
 | `ravioli` | Lorenzo Tomassetti | https://images.unsplash.com/photo-1676832924885-e6900a18456d |
