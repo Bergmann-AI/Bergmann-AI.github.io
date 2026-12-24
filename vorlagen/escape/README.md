@@ -8,7 +8,7 @@ Fantasie-Marke „Escape Room Letzte Minute“. Reines HTML, CSS und JavaScript,
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | dunkler Raum mit Kerzen im Vollbild |
-| 2 | Das Schloss | UV-Lampe zeigt vier versteckte Zahlen, Zahlenschloss mit Rädern geht auf |
+| 2 | Das Schloss | UV-Lampe zeigt vier versteckte Zahlen, vier Räder zum Einstellen |
 | 3 | Räume | zwei Räume als halbe Bildschirme |
 | 4 | Preise | Anzahl antippen, Preis pro Person und gesamt |
 | 5 | Buchen | Formular, der gewählte Raum wird übernommen |
