@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Metallbau in Ennigerloh: Geländer, Treppen, Tore – Nahtwerk</title>
-  <meta name="description" content="Metallbau in Ennigerloh. Mit der Maus schweißen, Geländer mit Länge, Füllung und Oberfläche selbst zusammenstellen, Preisrahmen sehen, Aufmaß anfragen.">
+  <meta name="description" content="Metallbau in Ennigerloh. Geländer mit Länge, Füllung und Oberfläche selbst zusammenstellen, Preisrahmen sehen, Aufmaß anfragen.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0b1210">
   <meta name="color-scheme" content="light">
@@ -56,21 +56,19 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-naht>
+<section class="held" id="top">
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schweisser-hoch-560.avif 560w, assets/img/schweisser-hoch-840.avif 840w, assets/img/schweisser-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schweisser-hoch-840.webp"><source type="image/avif" srcset="assets/img/schweisser-1280.avif 1280w, assets/img/schweisser-1920.avif 1920w, assets/img/schweisser-2560.avif 2560w" sizes="100vw"><img src="assets/img/schweisser-1920.webp" width="2560" height="1439" alt="Ein Schweißer mit Helm führt den Brenner, rechts sprühen Funken" style="background:#445764" fetchpriority="high" decoding="async"></picture>
-  <div class="visier" aria-hidden="true"></div>
-  <canvas aria-hidden="true"></canvas>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
     <h1 class="held__titel">Metallbau <br>in Ennigerloh</h1>
-    <div class="held__unten"><p class="held__lead">Geländer, Treppen und Tore nach Maß. Drücken und ziehen Sie im Bild: Sie schweißen.</p>
+    <div class="held__unten"><p class="held__lead">Geländer, Treppen und Tore nach Maß. Wir messen bei Ihnen, bauen in der Werkstatt und montieren selbst.</p>
     <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfragen">Aufmaß anfragen</a><a class="knopf knopf--neben" href="#gelaender">Geländer planen</a></div></div>
   </div>
 </section>
 
 <section class="bau" id="gelaender" aria-labelledby="gelaender-t" data-gelaender>
   <div class="wrap bau__in"><div class="bau__kopf"><h2 class="titel" id="gelaender-t" data-zeigen>Ihr Geländer</h2><p class="bau__preis" aria-live="polite"><b data-preis></b><span data-preistext></span></p></div>
-    <div class="bau__bild" aria-hidden="true"><svg data-zeichnung></svg></div>
+    <div class="bau__bild"><div class="fotos" data-fotos><div class="fotos__b" data-foto="staebe"><picture><source type="image/avif" srcset="assets/img/g_staebe-800.avif 800w, assets/img/g_staebe-1200.avif 1200w, assets/img/g_staebe-1800.avif 1800w, assets/img/g_staebe-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 1300px"><img src="assets/img/g_staebe-1200.webp" width="2400" height="1200" alt="Geländer mit senkrechten Stäben aus Metall" style="background:#697158" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="seile" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/g_seile-800.avif 800w, assets/img/g_seile-1200.avif 1200w, assets/img/g_seile-1800.avif 1800w, assets/img/g_seile-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 1300px"><img src="assets/img/g_seile-1200.webp" width="2400" height="1200" alt="Geländer mit gespannten Stahlseilen" style="background:#7e776e" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="glas" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/g_glas-800.avif 800w, assets/img/g_glas-1200.avif 1200w, assets/img/g_glas-1800.avif 1800w, assets/img/g_glas-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 1300px"><img src="assets/img/g_glas-1200.webp" width="2400" height="1200" alt="Geländer mit Glasfüllung" style="background:#92908e" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="blech" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/g_blech-800.avif 800w, assets/img/g_blech-1200.avif 1200w, assets/img/g_blech-1800.avif 1800w, assets/img/g_blech-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 1300px"><img src="assets/img/g_blech-1200.webp" width="2400" height="1200" alt="Metallfläche aus Lochblech" style="background:#4b5862" loading="lazy" decoding="async"></picture></div></div></div>
     <div class="bau__regler"><label for="laenge">Länge <b data-laenge>6 Meter</b></label><input class="regler" id="laenge" type="range" min="1" max="16" step="0.5" value="6"></div>
     <div class="bau__wahl"><div><p>Füllung</p><div class="wahl" role="group" aria-label="Füllung" data-wahl="fuellung"><button type="button" aria-pressed="true" data-wert="staebe">Stäbe</button><button type="button" aria-pressed="false" data-wert="seile">Seile</button><button type="button" aria-pressed="false" data-wert="glas">Glas</button><button type="button" aria-pressed="false" data-wert="blech">Lochblech</button></div></div><div><p>Oberfläche</p><div class="wahl" role="group" aria-label="Oberfläche" data-wahl="farbe"><button type="button" aria-pressed="true" data-wert="zink">Verzinkt</button><button type="button" aria-pressed="false" data-wert="grau">Anthrazit</button><button type="button" aria-pressed="false" data-wert="edel">Edelstahl</button></div></div><a class="knopf knopf--haupt" href="#anfragen" data-weiter data-setze="Bauteil=Geländer">Mit diesen Angaben anfragen</a></div>
   </div>
@@ -80,7 +78,7 @@
   <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/platte-hoch-560.avif 560w, assets/img/platte-hoch-840.avif 840w, assets/img/platte-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/platte-hoch-840.webp"><source type="image/avif" srcset="assets/img/platte-1280.avif 1280w, assets/img/platte-1920.avif 1920w, assets/img/platte-2560.avif 2560w" sizes="100vw"><img src="assets/img/platte-1920.webp" width="2560" height="1439" alt="Funken sprühen beim Schweißen über eine große Stahlplatte" style="background:#45413b" loading="lazy" decoding="async"></picture>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="leistungen-t" data-zeigen>Was wir bauen</h2>
-    <ul class="leist"><li data-zeigen style="--i:0"><a href="#anfragen" data-setze="Bauteil=Innentreppe"><h3>Innentreppe</h3><p>Stahlwangen, Stufen aus Holz oder Blech</p><b>ab 4.000 €</b></a></li><li data-zeigen style="--i:1"><a href="#anfragen" data-setze="Bauteil=Außentreppe"><h3>Außentreppe</h3><p>feuerverzinkt, mit Fundament und Montage</p><b>ab 4.000 €</b></a></li><li data-zeigen style="--i:2"><a href="#anfragen" data-setze="Bauteil=Hoftor"><h3>Hoftor</h3><p>zweiflügelig oder zum Schieben, auf Wunsch mit Antrieb</p><b>ab 2.500 €</b></a></li><li data-zeigen style="--i:0"><a href="#anfragen" data-setze="Bauteil=Reparatur"><h3>Reparatur</h3><p>Scharnier gerissen, Halter abgebrochen, wir kommen</p><b>nach Stunden</b></a></li></ul></div>
+    <ul class="leist"><li data-zeigen style="--i:0"><a href="#anfragen" data-setze="Bauteil=Innentreppe"><h3>Innentreppe</h3><p>Stahlwangen, Stufen aus Holz oder Blech</p><b>ab 4.000 €</b></a></li><li data-zeigen style="--i:1"><a href="#anfragen" data-setze="Bauteil=Außentreppe"><h3>Außentreppe</h3><p>feuerverzinkt, mit Fundament und Montage</p><b>ab 4.000 €</b></a></li><li data-zeigen style="--i:2"><a href="#anfragen" data-setze="Bauteil=Hoftor"><h3>Hoftor</h3><p>zweiflügelig oder zum Schieben, auf Wunsch mit Antrieb</p><b>ab 2.500 €</b></a></li><li data-zeigen style="--i:0"><a href="#anfragen" data-setze="Bauteil=Reparatur"><h3>Reparatur</h3><p>Scharnier gerissen, Halter abgebrochen, wir kommen</p><b>nach Stunden</b></a></li></ul></div>
 </section>
 
 <section class="teil" id="ablauf" aria-labelledby="ablauf-t">
@@ -94,7 +92,7 @@
   <div class="wrap termin">
     <div><h2 class="titel" id="anfragen-t" data-zeigen>Ein Foto und ein grobes Maß reichen</h2><p class="lead" data-zeigen style="--i:1">Schicken Sie uns, was Sie vorhaben. Wir melden uns mit einem Termin fürs Aufmaß.</p>
     
-    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa, So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Westkirchener+Straße,+Ennigerloh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa, So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Westkirchener+Straße,+Ennigerloh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="werkstatt@nahtwerk.example" data-betreff="Anfrage Metallbau" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden, gern mit Foto. Wir melden uns mit einem Termin zum Messen." novalidate>
       <div class="feld"><label for="f-bauteil">Was wird gebaut?</label><select id="f-bauteil" name="Bauteil"><option>Geländer</option><option>Innentreppe</option><option>Außentreppe</option><option>Hoftor</option><option>Reparatur</option><option>Etwas anderes</option></select></div>
       <div class="feld"><label for="f-ort">Ort der Baustelle</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off"></div></div>
