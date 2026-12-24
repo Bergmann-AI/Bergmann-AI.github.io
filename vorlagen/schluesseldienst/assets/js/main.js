@@ -1,4 +1,4 @@
-/* Vorlage "Schlüsseldienst" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Festpreis und Schloss im Schnitt.
+/* Vorlage "Schlüsseldienst" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Festpreis und Türöffnung.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,6 +227,18 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -243,15 +255,13 @@
 
   /* Schloss im Schnitt: KONTUR ist die Unterkante des Schluessels aus dem Foto, alle 10 Punkte ein Wert */
   var KONTUR = [455, 427, 422, 422, 422, 420, 401, 401, 399, 395, 393, 392, 391, 390, 392, 395, 399, 397, 394, 390, 385, 381, 382, 383, 385, 393, 398, 401, 399, 401, 400, 400, 400, 400, 401, 400, 401, 400, 399, 394, 394, 395, 395, 398, 401, 402, 399, 392, 387, 385, 385, 386, 388, 389, 385, 364, 361, 358, 346, 313, 303, 293, 200], STIFTE = [705, 800, 895, 990, 1085];
+  /* Drei Lagen: Foto und Text, wie die Tür aufgeht */
   function schloss() {
     var box = document.querySelector('[data-schloss]');
     if (!box) return;
-    var r = box.querySelector('input'), key = box.querySelector('.schnitt__key'), g = Array.prototype.slice.call(box.querySelectorAll('[data-stift]')), lage = box.querySelector('[data-lage]'), lauf = 0;
-    function kante(x) { var i = (x - 640) / 10; if (i > KONTUR.length - 1) return 338; if (i < 0) return 452; var a = Math.floor(i), t = i - a; return KONTUR[a] + ((KONTUR[a + 1] || 338) - KONTUR[a]) * t; }
-    function setzen(v) { var s = (1 - v / 100) * 640; r.value = v; r.style.setProperty('--voll', v + '%'); key.style.transform = 'translateX(' + -s / 14 + '%)'; g.forEach(function (el, i) { var x = STIFTE[i], k = Math.max(338, kante(x + s)), l = 500 - kante(x), u = k + l, f = '', j; el.querySelector('[data-oben]').setAttribute('d', 'M' + x + ' ' + k + 'L' + (x + 20) + ' ' + (k + 16) + 'V' + u + 'H' + (x - 20) + 'V' + (k + 16) + 'z'); el.querySelector('[data-unten]').setAttribute('y', u); for (j = 0; j <= 10; j++) f += (j ? 'L' : 'M') + (x + (j % 2 ? 15 : -15)) + ' ' + (u + 60 + (654 - u - 60) * j / 10).toFixed(1); el.querySelector('[data-feder]').setAttribute('d', f); }); var auf = v > 99.4; box.classList.toggle('ist-auf', auf); lage.textContent = auf ? 'Auf' : 'Zu'; }
-    function fahren(a, b, d) { var n = ++lauf, t0 = 0; requestAnimationFrame(function z(t) { if (n !== lauf) return; t0 = t0 || t; var p = Math.min(1, (t - t0) / d); setzen(a + (b - a) * (1 - Math.pow(1 - p, 2.2))); if (p < 1) requestAnimationFrame(z); }); }
-    r.addEventListener('input', function () { lauf++; setzen(+r.value); }); setzen(100); if (RUHIG) return; setzen(0);
-    var erst = true; new IntersectionObserver(function (e) { if (erst && e[0].isIntersecting) { erst = false; setTimeout(function () { if (!lauf) fahren(0, 100, 2600); }, 700); } }, { threshold: 0.55 }).observe(box);
+    var foto = fotos(box), S = { zu: 'Die Tür hängt nur in der Falle. Wir ziehen sie mit Spezialwerkzeug auf und fassen das Schloss gar nicht an. Es bleibt heil.', ab: 'Der Riegel steckt im Rahmen. Meist lässt sich der Zylinder öffnen. Muss er doch raus, sagen wir es vorher und setzen gleich einen neuen ein.', bruch: 'Lassen Sie den Rest stecken, bitte nicht bohren und nicht kleben. Wir ziehen ihn heraus. Oft geht das Schloss danach wieder.' };
+    function zeig(k) { foto(k); box.querySelector('[data-satz]').textContent = S[k]; }
+    wahl(box, 'fall', zeig); zeig('zu');
   }
 
   heuteText();
