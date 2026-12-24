@@ -8,7 +8,7 @@ Fantasie-Marke „Faltenwurf Raumausstattung“. Reines HTML, CSS und JavaScript
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Wohnzimmer im Vollbild: der Vorhang geht beim Laden auf, lässt sich ziehen, fünf Stoffe, draußen wird es Abend |
-| 2 | Vorhang rechnen | Breite, Höhe und Falten ergeben Stoffmenge und Preis, das Modell zeigt den gewählten Stoff |
+| 2 | Vorhang rechnen | Breite, Höhe und Falten ergeben Stoffmenge und Preis, das Foto zeigt den Faltenwurf |
 | 3 | Ablauf | vier Schritte vor raumhohem Vorhang |
 | 4 | Polstern | Arbeitspreise |
 | 5 | Anfrage | Formular, Maße und Stoff sind eingetragen |
@@ -35,6 +35,9 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `v_normal` | J Shim | https://images.unsplash.com/photo-1588840908083-3b854a29ee5f |
+| `v_glatt` | eduard | https://images.unsplash.com/photo-1473252812967-d565c3607e28 |
+| `v_ueppig` | Reanimated Man X | https://images.unsplash.com/photo-1693661717365-003d725e7269 |
 | `zimmer` | Ariel Domenden | https://images.unsplash.com/photo-1704040686510-b747ff423ebb |
 | `leinen` | Ariel Domenden | https://images.unsplash.com/photo-1704040686510-b747ff423ebb |
 | `salbei` | Ariel Domenden | https://images.unsplash.com/photo-1704040686510-b747ff423ebb |
