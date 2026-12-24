@@ -433,7 +433,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .preise__satz { margin-top: 16px; font-size: 16px; color: var(--muted); max-width: 56ch; }
 
 .fell { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; background: #6b3410; display: flex; align-items: flex-end; cursor: grab; touch-action: pan-y; }
-.fell canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; } .fell__in { padding-block: 48px; pointer-events: none; } .fell__karte { background: #1b1817; color: #fff; border-radius: var(--radius); padding: clamp(24px, 3vw, 44px); max-width: 520px; } .fell__karte p { margin-top: 14px; font-size: 19px; min-height: 4.6em; }
+.fell__in { padding-block: 48px; pointer-events: none; } .fell__karte { background: #1b1817; color: #fff; border-radius: var(--radius); padding: clamp(24px, 3vw, 44px); max-width: 520px; } 
 
 .besuch { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 44px clamp(40px, 6vw, 96px); align-items: center; } .besuch ol { margin-top: 28px; } .besuch li { padding: 18px 0; border-top: 1px solid var(--line); } .besuch h3 { font-family: var(--font-display); font-weight: 400; font-size: 25px; } .besuch li p { color: var(--muted); } .besuch__satz { margin-top: 14px; font-weight: 600; }
 .besuch__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .besuch__fotos .foto:first-child { grid-column: 1 / -1; aspect-ratio: 1; } .besuch__fotos .foto { aspect-ratio: 4 / 3; }
@@ -452,3 +452,10 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .preise .reiter__knopf { padding-inline: 14px; } .preise .reiter__knopf:first-child { margin-left: -14px; } .fell__in { padding-block: 20px; }
   .lauf { align-items: flex-end; } .lauf__blende { background: linear-gradient(180deg, rgb(14 20 15 / 0) 30%, rgb(14 20 15 / 0.92) 78%); }
 }
+
+.wahl { display: flex; flex-wrap: wrap; gap: 8px; } .wahl button { min-height: 48px; padding: 0 18px; border: 1px solid var(--line-feld); border-radius: var(--radius-knopf); background: var(--bg); color: var(--ink); font: 600 17px/1.1 var(--font-text); cursor: pointer; touch-action: manipulation; transition: background-color var(--dur-farbe), color var(--dur-farbe), transform var(--dur-feder) var(--ease-feder); } .wahl button:active { transform: scale(0.97); transition-duration: var(--dur-druck); } .wahl button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); } @media (hover: hover) { .wahl button:not([aria-pressed="true"]):hover { background: var(--accent-blass); } }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.fell { cursor: default; } .fell .fotos { position: absolute; inset: 0; z-index: -1; } .fell__in { pointer-events: auto; width: 100%; } .fell__karte { max-width: 540px; } .fell__karte .wahl { margin-top: 20px; } .fell__karte .wahl button { background: transparent; color: #fff; border-color: #a79f9b; } .fell__karte .wahl button[aria-pressed="true"] { background: #fff; color: #1b1817; border-color: #fff; } .fell__karte p { margin-top: 18px; font-size: 19px; min-height: 6em; }
+@media (max-width: 760px) { .fell { flex-direction: column; min-height: 0; background: #1b1817; } .fell .fotos { position: relative; inset: auto; width: 100%; height: 46vh; min-height: 320px; z-index: 0; } .fell__in { padding-block: 0 20px; } .fell .fell__in { width: 100%; padding: 0 var(--rand) 20px; } .fell__karte { padding: 26px 0; } .fell__karte .wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }

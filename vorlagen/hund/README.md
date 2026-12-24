@@ -9,7 +9,7 @@ Fantasie-Marke „Fellow Hundesalon“. Reines HTML, CSS und JavaScript, keine B
 |---|---|---|
 | 1 | Einstieg | Hundeporträt vor rosa Wand im Vollbild |
 | 2 | Preise | Reiter nach Größe des Hundes |
-| 3 | Bürsten | Fell im Vollbild, das sich mit Maus oder Finger bürsten lässt |
+| 3 | Fellpflege | vier Fellarten im Vollbild mit Pflegerat |
 | 4 | Erster Besuch | drei Schritte, drei Fotos |
 | 5 | Zeiten | rennender Hund im Vollbild |
 | 6 | Termin | Anfrage mit Angaben zum Hund |
@@ -36,6 +36,10 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `f_kurz` | Max | https://images.unsplash.com/photo-1604966747909-b6cd4489e025 |
+| `f_lang` | Illia Bondar | https://images.unsplash.com/photo-1794123879942-8b472d993cca |
+| `f_lockig` | Helena Lopes | https://images.unsplash.com/photo-1789846999981-0c38152e9b00 |
+| `f_rau` | Isaac E. Quezada | https://images.unsplash.com/photo-1711945495723-a9c6bc09f549 |
 | `held` | Victor G | https://images.unsplash.com/photo-1561037404-61cd46aa615b |
 | `schere` | Buddy AN | https://images.unsplash.com/photo-1719464454959-9cf304ef4774 |
 | `handtuch` | Hayffield L | https://images.unsplash.com/photo-1611173622933-91942d394b04 |
