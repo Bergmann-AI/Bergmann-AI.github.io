@@ -227,15 +227,14 @@
     });
   }
 
-  /* Erster Satz: Saetze stehen als data-saetze in index.html. Buch waehlen, Autor raten, Ruecken zeigt danach den Titel */
   function satz() {
     var box = document.querySelector('[data-saetze]');
     if (!box) return;
-    var S = JSON.parse(box.dataset.saetze), b = Array.prototype.slice.call(box.querySelectorAll('.buch')), text = box.querySelector('[data-text]'), wahl = box.querySelector('[data-antwort]'), stand = box.querySelector('[data-stand]'), treffer = 0, fertig = {}, nr = 0;
+    var S = JSON.parse(box.dataset.saetze), b = Array.prototype.slice.call(box.querySelectorAll('[data-buch]')), text = box.querySelector('[data-text]'), wahl = box.querySelector('[data-antwort]'), stand = box.querySelector('[data-stand]'), treffer = 0, fertig = {}, nr = 0;
     function loesung(n) { var s = S[n]; wahl.innerHTML = ''; var p = document.createElement('p'), a = document.createElement('a'); p.className = 'loesung'; p.innerHTML = '<b></b> <span></span>'; p.querySelector('b').textContent = fertig[n] === 2 ? 'Richtig.' : 'Es war jemand anderes.'; p.querySelector('span').textContent = s[1] + ', ' + s[2]; a.className = 'knopf knopf--haupt'; a.href = '#wunsch'; a.textContent = 'Dieses Buch bestellen'; a.dataset.setze = 'Buch=' + s[1] + ', ' + s[2].replace(/, \d+$/, ''); wahl.appendChild(p); wahl.appendChild(a); }
     function zeigen(n) {
       nr = n; var s = S[n]; b.forEach(function (k, i) { k.setAttribute('aria-pressed', String(i === n)); }); text.textContent = '„' + s[0] + '“'; text.style.setProperty('--g', s[0].length > 110 ? 0.8 : s[0].length < 50 ? 1.5 : 1); text.classList.remove('neu'); void text.offsetWidth; text.classList.add('neu');
-      if (fertig[n]) { loesung(n); return; } wahl.innerHTML = ''; [s[1], s[3], s[4]].map(function (v, i) { return [((n * 7 + i * 5) % 11), v]; }).sort(function (p, q) { return p[0] - q[0]; }).forEach(function (v) { var k = document.createElement('button'); k.type = 'button'; k.className = 'knopf knopf--neben'; k.textContent = v[1]; k.addEventListener('click', function () { fertig[n] = v[1] === s[1] ? 2 : 1; if (fertig[n] === 2) { treffer++; stand.textContent = treffer; } b[n].classList.add('ist-fertig'); b[n].querySelector('span').textContent = s[2].replace(/, \d+$/, '').replace('Die Aufzeichnungen des Malte Laurids Brigge', 'Malte Laurids Brigge').replace('Die Leiden des jungen Werthers', 'Werther'); loesung(n); }); wahl.appendChild(k); });
+      if (fertig[n]) { loesung(n); return; } wahl.innerHTML = ''; [s[1], s[3], s[4]].map(function (v, i) { return [((n * 7 + i * 5) % 11), v]; }).sort(function (p, q) { return p[0] - q[0]; }).forEach(function (v) { var k = document.createElement('button'); k.type = 'button'; k.className = 'knopf knopf--neben'; k.textContent = v[1]; k.addEventListener('click', function () { fertig[n] = v[1] === s[1] ? 2 : 1; if (fertig[n] === 2) { treffer++; stand.textContent = treffer; } b[n].classList.add('ist-fertig'); b[n].setAttribute('aria-label', 'Satz ' + (n + 1) + ', beantwortet'); loesung(n); }); wahl.appendChild(k); });
     }
     b.forEach(function (k, i) { k.addEventListener('click', function () { zeigen(i); }); }); zeigen(0);
   }
