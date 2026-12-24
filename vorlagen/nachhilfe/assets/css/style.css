@@ -1,5 +1,5 @@
 /* =====================================================================
-   Vorlage "Nachhilfe und Lernstudio" – Schultafel mit Kreideschrift, falsche Antworten werden erklärt, dann fällt der Groschen
+   Vorlage "Nachhilfe und Lernstudio" – Schultafel mit Kreideschrift, falsche Antworten werden erklärt
    Farben nur als Rollen. Für einen Kunden: nur den :root-Block anpassen.
    ===================================================================== */
 @font-face {
@@ -452,3 +452,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .plan__in, .preise__in { grid-template-columns: minmax(0, 1fr); } .plan__blatt ol { min-height: 0; } .plan__text { min-height: 0; } .kreide__in { align-items: flex-start; padding-top: calc(var(--kopf-h) + 14px); padding-bottom: calc(var(--leiste-h) + 84px); } .kreide__links { width: 100%; height: 100%; display: flex; flex-direction: column; pointer-events: none; } .kreide .wahl { margin-top: 12px; gap: 6px; } .antwort { margin-top: auto; } .antwort .knopf { flex: 1; min-width: 0; padding-inline: 8px; } .wisch { position: absolute; right: var(--rand); top: calc(var(--kopf-h) + 12px); margin: 0; font-size: 0; width: 44px; } }
 @media (max-width: 760px) { .held__titel { font-size: 15.800vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .kreide .titel { font-size: 9.200vw; } .kreide .wahl { display: grid; grid-template-columns: 1fr 1fr; } .kreide .wahl button { padding: 0 8px; } .wisch { display: none; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.kreide__tafel, .kreide__tafel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
