@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gerüstbau in Espelkamp: Fläche und Preis selbst ausrechnen – Steigleiter</title>
-  <meta name="description" content="Gerüstbau in Espelkamp für Maler, Dachdecker und Bauherren. Hausgröße einstellen, das Gerüst baut sich auf und zeigt Quadratmeter und Preis.">
+  <meta name="description" content="Gerüstbau in Espelkamp für Maler, Dachdecker und Bauherren. Hausgröße einstellen und sofort Quadratmeter und Preisrahmen sehen.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#12222e">
   <meta name="color-scheme" content="light">
@@ -68,7 +68,7 @@
 </section>
 
 <section class="planen" id="planen" aria-labelledby="planen-t" data-planen>
-  <canvas role="img" aria-label="Haus in 3D mit einem Gerüst, das sich nach den gewählten Maßen aufbaut"></canvas>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="drei"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/h_drei-hoch-560.avif 560w, assets/img/h_drei-hoch-840.avif 840w, assets/img/h_drei-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/h_drei-hoch-840.webp"><source type="image/avif" srcset="assets/img/h_drei-800.avif 800w, assets/img/h_drei-1200.avif 1200w, assets/img/h_drei-1800.avif 1800w, assets/img/h_drei-2400.avif 2400w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/h_drei-1200.webp" width="2400" height="1800" alt="Haus mit Gerüst an drei Seiten" style="background:#8b847e" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="vorn" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/h_vorn-hoch-560.avif 560w, assets/img/h_vorn-hoch-840.avif 840w, assets/img/h_vorn-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/h_vorn-hoch-840.webp"><source type="image/avif" srcset="assets/img/h_vorn-800.avif 800w, assets/img/h_vorn-1200.avif 1200w, assets/img/h_vorn-1800.avif 1800w, assets/img/h_vorn-2400.avif 2400w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/h_vorn-1200.webp" width="2400" height="1800" alt="Fassade mit Gerüst an einer Seite" style="background:#636162" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="rund" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/h_rund-hoch-560.avif 560w, assets/img/h_rund-hoch-840.avif 840w, assets/img/h_rund-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/h_rund-hoch-840.webp"><source type="image/avif" srcset="assets/img/h_rund-800.avif 800w, assets/img/h_rund-1200.avif 1200w, assets/img/h_rund-1800.avif 1800w, assets/img/h_rund-2400.avif 2400w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/h_rund-1200.webp" width="2400" height="1800" alt="Haus rundum eingerüstet" style="background:#ad988f" loading="lazy" decoding="async"></picture></div></div>
   <div class="wrap planen__in"><div class="planen__text">
     <h2 class="titel" id="planen-t">Wie groß ist Ihr Haus?</h2>
     <label class="planen__reg" for="lang"><span>Länge</span><output data-lang>11 m</output></label><input class="regler" id="lang" type="range" min="6" max="20" value="11">
@@ -80,17 +80,19 @@
   </div></div>
 </section>
 
-<section class="arten teil" id="arten" aria-labelledby="arten-t">
+<section class="arten teil edel-dunkel" id="arten" aria-labelledby="arten-t">
   <div class="wrap arten__in">
     <div><h2 class="titel" id="arten-t" data-zeigen>Was wir stellen</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Fassadengerüst<small>für Farbe und Putz, vier Wochen</small></dt><dd>ab 8,50 €/m²</dd></div><div data-zeigen style="--i:1"><dt>Dachfang<small>mit Netz, zum Schutz vor Absturz</small></dt><dd>ab 10,50 €/m²</dd></div><div data-zeigen style="--i:2"><dt>Fahrgerüst<small>zum Selberschieben, bis sechs Meter</small></dt><dd>49 €/Tag</dd></div><div data-zeigen style="--i:3"><dt>Schornstein<small>Gerüst auf dem Dach</small></dt><dd>ab 480 €</dd></div><div data-zeigen style="--i:0"><dt>Treppenturm<small>sicherer Weg nach oben</small></dt><dd>ab 390 €</dd></div></dl></div>
     <div class="arten__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/kupplung-800.avif 800w, assets/img/kupplung-1200.avif 1200w, assets/img/kupplung-1800.avif 1800w, assets/img/kupplung-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/kupplung-1200.webp" width="2400" height="1800" alt="Verzinkte Gerüstrohre mit Kupplungen vor blauem Himmel" style="background:#3e8bac" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
-<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/himmel-hoch-560.avif 560w, assets/img/himmel-hoch-840.avif 840w, assets/img/himmel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/himmel-hoch-840.webp"><source type="image/avif" srcset="assets/img/himmel-1280.avif 1280w, assets/img/himmel-1920.avif 1920w, assets/img/himmel-2560.avif 2560w" sizes="100vw"><img src="assets/img/himmel-1920.webp" width="2560" height="1440" alt="Gerüst mit zwei Arbeitern vor hellblauem Himmel" style="background:#67849c" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Vom Anruf bis zum Abbau</h2>
+<section class="voll wachs w-platte" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Vom Anruf bis zum Abbau</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/himmel-hoch-560.avif 560w, assets/img/himmel-hoch-840.avif 840w, assets/img/himmel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/himmel-hoch-840.webp"><source type="image/avif" srcset="assets/img/himmel-1280.avif 1280w, assets/img/himmel-1920.avif 1920w, assets/img/himmel-2560.avif 2560w" sizes="100vw"><img src="assets/img/himmel-1920.webp" width="2560" height="1440" alt="Gerüst mit zwei Arbeitern vor hellblauem Himmel" style="background:#67849c" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Vom Anruf bis zum Abbau</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Vom Anruf bis zum Abbau</h2>
     <ol class="weg"><li data-zeigen><h3>Ansehen</h3><p>Wir kommen vorbei und prüfen Boden, Dach und Leitungen.</p></li><li data-zeigen style="--i:1"><h3>Genehmigen</h3><p>Steht das Gerüst auf dem Gehweg, stellen wir den Antrag bei der Stadt.</p></li><li data-zeigen style="--i:2"><h3>Aufbauen</h3><p>Jede Ebene wird verankert. Am Ende hängt das Prüfprotokoll am Aufstieg.</p></li><li data-zeigen style="--i:3"><h3>Abholen</h3><p>Ein Anruf genügt. Die Löcher der Anker verschließen wir.</p></li></ol></div>
 </section>
 
@@ -128,5 +130,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

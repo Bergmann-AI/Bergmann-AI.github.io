@@ -41,7 +41,7 @@
 <header class="kopf" data-kopf>
   <div class="wrap kopf__in">
     <a class="marke" href="#top" aria-label="Schädlingsbekämpfung Lichtan, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lichtan</span></a>
-    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#licht">Taschenlampe</a></li><li><a href="#preise">Preise</a></li><li><a href="#dicht">Vorbeugen</a></li></ul></nav>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#licht">Tier erkennen</a></li><li><a href="#preise">Preise</a></li><li><a href="#dicht">Vorbeugen</a></li></ul></nav>
     <div class="kopf__aktionen">
       <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
       <a class="knopf knopf--haupt" href="#anfrage">Hilfe anfragen</a>
@@ -52,7 +52,7 @@
 
 <dialog class="menue" id="menue" aria-label="Menü" data-menue>
   <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Lichtan</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
-  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#licht">Taschenlampe</a></li><li><a href="#preise">Preise</a></li><li><a href="#dicht">Vorbeugen</a></li><li><a href="#anfrage">Hilfe anfragen</a></li></ul></nav>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#licht">Tier erkennen</a></li><li><a href="#preise">Preise</a></li><li><a href="#dicht">Vorbeugen</a></li><li><a href="#anfrage">Hilfe anfragen</a></li></ul></nav>
 </dialog>
 
 <main id="inhalt">
@@ -67,17 +67,15 @@
 </section>
 
 <section class="nacht" id="licht" aria-labelledby="licht-t" data-nacht data-tiere='{"schabe": ["Laufen weg, sobald es hell wird", "Wer eine sieht, hat meist viele. Köder in die Ritzen, Kontrolle nach zwei und sechs Wochen.", "ab 180 €", "heute noch melden"], "ameise": ["Halten sich an ihre Straße", "Sprühen verteilt nur das Volk. Wir legen Köder auf die Straße, den Rest tragen sie selbst ins Nest.", "ab 120 €", "diese Woche reicht"], "wespe": ["Mögen die Lampe sogar", "Oft kann das Nest bleiben oder umziehen. Töten ohne Grund ist verboten, bei Hornissen braucht es eine Genehmigung.", "ab 149 €", "am selben Tag"], "maus": ["Passen durch jeden Spalt ab 6 mm", "Fallen stellen, Löcher finden, zumachen. Ohne das Zumachen kommen die nächsten.", "ab 190 €", "diese Woche"]}'>
-  <picture class="nacht__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kueche-hoch-560.avif 560w, assets/img/kueche-hoch-840.avif 840w, assets/img/kueche-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kueche-hoch-840.webp"><source type="image/avif" srcset="assets/img/kueche-1280.avif 1280w, assets/img/kueche-1920.avif 1920w, assets/img/kueche-2560.avif 2560w" sizes="100vw"><img src="assets/img/kueche-1920.webp" width="2560" height="1440" alt="Helle Küche mit Fenster und Gasherd" style="background:#888066" loading="lazy" decoding="async"></picture>
-  <canvas class="nacht__lein" aria-hidden="true"></canvas>
-  <div class="nacht__dunkel" aria-hidden="true"></div>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="schabe"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/n_schabe-hoch-560.avif 560w, assets/img/n_schabe-hoch-840.avif 840w, assets/img/n_schabe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/n_schabe-hoch-840.webp"><source type="image/avif" srcset="assets/img/n_schabe-1280.avif 1280w, assets/img/n_schabe-1920.avif 1920w, assets/img/n_schabe-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/n_schabe-1920.webp" width="2560" height="1441" alt="Braune Schabe in Nahaufnahme" style="background:#b6aeb3" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="ameise" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/n_ameise-hoch-560.avif 560w, assets/img/n_ameise-hoch-840.avif 840w, assets/img/n_ameise-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/n_ameise-hoch-840.webp"><source type="image/avif" srcset="assets/img/n_ameise-1280.avif 1280w, assets/img/n_ameise-1920.avif 1920w, assets/img/n_ameise-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/n_ameise-1920.webp" width="2560" height="1439" alt="Ameisen auf Holz in Nahaufnahme" style="background:#594035" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="wespe" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/n_wespe-hoch-560.avif 560w, assets/img/n_wespe-hoch-840.avif 840w, assets/img/n_wespe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/n_wespe-hoch-840.webp"><source type="image/avif" srcset="assets/img/n_wespe-1280.avif 1280w, assets/img/n_wespe-1920.avif 1920w, assets/img/n_wespe-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/n_wespe-1920.webp" width="2560" height="1441" alt="Wespe auf einem weißen Tisch neben einem Blatt" style="background:#aaac99" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="maus" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/n_maus-hoch-560.avif 560w, assets/img/n_maus-hoch-840.avif 840w, assets/img/n_maus-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/n_maus-hoch-840.webp"><source type="image/avif" srcset="assets/img/n_maus-1280.avif 1280w, assets/img/n_maus-1920.avif 1920w, assets/img/n_maus-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/n_maus-1920.webp" width="2560" height="1440" alt="Kleine braune Maus auf Steinplatten" style="background:#817f7c" loading="lazy" decoding="async"></picture></div></div>
   <div class="wrap nacht__in">
-    <h2 class="titel" id="licht-t">Küche, 2:40 Uhr</h2>
+    <h2 class="titel" id="licht-t">Wen haben Sie gesehen?</h2>
     <div class="wahl" role="group" aria-label="Tier wählen" data-wahl="tier"><button type="button" aria-pressed="true" data-wert="schabe">Schaben</button><button type="button" aria-pressed="false" data-wert="ameise">Ameisen</button><button type="button" aria-pressed="false" data-wert="wespe">Wespen</button><button type="button" aria-pressed="false" data-wert="maus">Mäuse</button></div>
     <div class="nacht__karte" aria-live="polite"><h3 data-t></h3><p data-x></p><p class="nacht__preis"><strong data-p></strong><span data-d></span></p><a class="knopf knopf--haupt" href="#anfrage" data-setze="" data-nweiter>Loswerden</a></div>
   </div>
 </section>
 
-<section class="fest teil" id="preise" aria-labelledby="preise-t">
+<section class="fest teil edel-dunkel" id="preise" aria-labelledby="preise-t">
   <div class="wrap">
     <h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2>
     <div class="fest__in"><dl class="liste"><div data-zeigen style="--i:0"><dt>Wespennest umsiedeln<small>frei hängend, bis 3 m Höhe</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Ameisen im Haus<small>Köder und eine Kontrolle</small></dt><dd>120 €</dd></div><div data-zeigen style="--i:2"><dt>Mäuse oder Ratten<small>Fallen, drei Besuche, Löcher zu</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:3"><dt>Schaben<small>Köder, Kontrolle nach 2 und 6 Wochen</small></dt><dd>180 €</dd></div><div data-zeigen style="--i:0"><dt>Bettwanzen<small>je Zimmer, zwei Behandlungen</small></dt><dd>320 €</dd></div><div data-zeigen style="--i:1"><dt>Motten<small>Kleider oder Lebensmittel</small></dt><dd>130 €</dd></div></dl>
@@ -85,10 +83,12 @@
   </div>
 </section>
 
-<section class="voll" id="dicht" aria-labelledby="dicht-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/garten-hoch-560.avif 560w, assets/img/garten-hoch-840.avif 840w, assets/img/garten-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/garten-hoch-840.webp"><source type="image/avif" srcset="assets/img/garten-1280.avif 1280w, assets/img/garten-1920.avif 1920w, assets/img/garten-2560.avif 2560w" sizes="100vw"><img src="assets/img/garten-1920.webp" width="2560" height="1440" alt="Schwarz-gelbes Insekt auf einer gelben Blüte" style="background:#c6980d" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="dicht-t" data-zeigen>Diese bitte in Ruhe lassen</h2>
+<section class="voll wachs w-kreis" id="dicht" aria-labelledby="dicht-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Diese bitte in Ruhe lassen</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/garten-hoch-560.avif 560w, assets/img/garten-hoch-840.avif 840w, assets/img/garten-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/garten-hoch-840.webp"><source type="image/avif" srcset="assets/img/garten-1280.avif 1280w, assets/img/garten-1920.avif 1920w, assets/img/garten-2560.avif 2560w" sizes="100vw"><img src="assets/img/garten-1920.webp" width="2560" height="1440" alt="Schwarz-gelbes Insekt auf einer gelben Blüte" style="background:#c6980d" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Diese bitte in Ruhe lassen</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="dicht-t" data-zeigen>Diese bitte in Ruhe lassen</h2>
     <ol class="weg"><li data-zeigen><h3>Bienen</h3><p>Ein Schwarm am Ast ist kein Notfall. Wir rufen den Imkerverein, das kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Hummeln</h3><p>Das Volk stirbt im Herbst von allein. Bis dahin hilft ein Umweg.</p></li><li data-zeigen style="--i:2"><h3>Hornissen</h3><p>Streng geschützt und friedlicher als ihr Ruf. Umsiedeln geht nur mit Genehmigung.</p></li><li data-zeigen style="--i:3"><h3>Spinnen</h3><p>Fressen Mücken und Motten. Ein Glas und eine Postkarte reichen.</p></li></ol></div>
 </section>
 
@@ -125,5 +125,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

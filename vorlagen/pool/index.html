@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Poolbau in Oerlinghausen: Größe wählen, Preis sehen – Kopfsprung</title>
-  <meta name="description" content="Poolbau in Oerlinghausen. Beckengröße am Bildschirm einstellen, Wasser anstoßen, Preis und Wassermenge sofort sehen. Vom Aushub bis zum ersten Bad.">
+  <meta name="description" content="Poolbau in Oerlinghausen. Beckengröße und Bauart einstellen, Preis und Wassermenge sofort sehen. Vom Aushub bis zum ersten Bad.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#06323b">
   <meta name="color-scheme" content="light">
@@ -67,7 +67,7 @@
 </section>
 
 <section class="becken" id="becken" aria-labelledby="becken-t" data-becken>
-  <canvas class="becken__lein" aria-hidden="true"></canvas>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="gfk"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/b_gfk-hoch-560.avif 560w, assets/img/b_gfk-hoch-840.avif 840w, assets/img/b_gfk-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/b_gfk-hoch-840.webp"><source type="image/avif" srcset="assets/img/b_gfk-1280.avif 1280w, assets/img/b_gfk-1920.avif 1920w, assets/img/b_gfk-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/b_gfk-1920.webp" width="2560" height="1440" alt="Rundes Fertigbecken hinter einem weißen Haus" style="background:#748e89" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="folie" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/b_folie-hoch-560.avif 560w, assets/img/b_folie-hoch-840.avif 840w, assets/img/b_folie-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/b_folie-hoch-840.webp"><source type="image/avif" srcset="assets/img/b_folie-1280.avif 1280w, assets/img/b_folie-1920.avif 1920w, assets/img/b_folie-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/b_folie-1920.webp" width="2560" height="1440" alt="Rechteckiges Becken mit Steinrand im Garten" style="background:#7d7956" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="beton" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/b_beton-hoch-560.avif 560w, assets/img/b_beton-hoch-840.avif 840w, assets/img/b_beton-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/b_beton-hoch-840.webp"><source type="image/avif" srcset="assets/img/b_beton-1280.avif 1280w, assets/img/b_beton-1920.avif 1920w, assets/img/b_beton-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/b_beton-1920.webp" width="2560" height="1440" alt="Schmales beleuchtetes Betonbecken neben einem modernen Haus am Abend" style="background:#696b5f" loading="lazy" decoding="async"></picture></div></div>
   <div class="wrap becken__in"><div class="becken__box">
     <h2 class="becken__titel" id="becken-t">Wie groß darf er sein?</h2>
     <label class="becken__zeile" for="lang"><span>Länge</span><b data-l></b></label><input class="regler" id="lang" type="range" min="5" max="12" step="0.5" value="8">
@@ -78,17 +78,19 @@
   </div></div>
 </section>
 
-<section class="dazu teil" id="dazu" aria-labelledby="dazu-t">
+<section class="dazu teil edel-dunkel" id="dazu" aria-labelledby="dazu-t">
   <div class="wrap dazu__in">
     <div><h2 class="titel" id="dazu-t" data-zeigen>Was noch dazukommt</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Wärmepumpe<small>28 °C von Mai bis September</small></dt><dd>ab 2.900 €</dd></div><div data-zeigen style="--i:1"><dt>Abdeckung<small>hält Wärme und Laub, schützt Kinder</small></dt><dd>ab 3.400 €</dd></div><div data-zeigen style="--i:2"><dt>Treppe über die ganze Breite<small>auch zum Sitzen</small></dt><dd>ab 1.800 €</dd></div><div data-zeigen style="--i:3"><dt>Licht unter Wasser<small>zwei Strahler, warmweiß</small></dt><dd>ab 690 €</dd></div><div data-zeigen style="--i:0"><dt>Frühjahr und Winter<small>aufmachen, einwintern, Technik prüfen</small></dt><dd>290 € im Jahr</dd></div></dl></div>
     <div class="dazu__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/garten-800.avif 800w, assets/img/garten-1200.avif 1200w, assets/img/garten-1800.avif 1800w, assets/img/garten-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 40vw"><img src="assets/img/garten-1200.webp" width="2400" height="1800" alt="Langer Pool zwischen Büschen im Garten" style="background:#414c3b" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
-<section class="voll" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/abend-hoch-560.avif 560w, assets/img/abend-hoch-840.avif 840w, assets/img/abend-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/abend-hoch-840.webp"><source type="image/avif" srcset="assets/img/abend-1280.avif 1280w, assets/img/abend-1920.avif 1920w, assets/img/abend-2560.avif 2560w" sizes="100vw"><img src="assets/img/abend-1920.webp" width="2560" height="1440" alt="Pool im Garten bei Sonnenuntergang" style="background:#827f70" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Bis zum ersten Kopfsprung</h2>
+<section class="voll wachs w-platte" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Bis zum ersten Kopfsprung</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/abend-hoch-560.avif 560w, assets/img/abend-hoch-840.avif 840w, assets/img/abend-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/abend-hoch-840.webp"><source type="image/avif" srcset="assets/img/abend-1280.avif 1280w, assets/img/abend-1920.avif 1920w, assets/img/abend-2560.avif 2560w" sizes="100vw"><img src="assets/img/abend-1920.webp" width="2560" height="1440" alt="Pool im Garten bei Sonnenuntergang" style="background:#827f70" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Bis zum ersten Kopfsprung</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Bis zum ersten Kopfsprung</h2>
     <ol class="weg"><li data-zeigen><h3>Garten ansehen</h3><p>Boden, Zufahrt, Sonne, Leitungen. Dauert eine Stunde und kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Genehmigung klären</h3><p>Oft geht es ohne. Wir fragen beim Bauamt nach, bevor der Bagger kommt.</p></li><li data-zeigen style="--i:2"><h3>Bauen</h3><p>Fertigbecken fünf Wochen, Beton zehn bis zwölf. Der Rasen leidet, wir legen ihn neu an.</p></li><li data-zeigen style="--i:3"><h3>Einweisen</h3><p>Wasser prüfen, Filter spülen, Pumpe stellen. Zehn Minuten in der Woche reichen danach.</p></li></ol></div>
 </section>
 
@@ -126,5 +128,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

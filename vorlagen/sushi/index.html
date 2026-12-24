@@ -98,10 +98,12 @@
   </div>
 </section>
 
-<section class="kueche" id="kueche" aria-labelledby="kueche-t">
-  <picture class="kueche__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hand-hoch-560.avif 560w, assets/img/hand-hoch-840.avif 840w, assets/img/hand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hand-hoch-840.webp"><source type="image/avif" srcset="assets/img/hand-1280.avif 1280w, assets/img/hand-1920.avif 1920w, assets/img/hand-2560.avif 2560w" sizes="100vw"><img src="assets/img/hand-1920.webp" width="2560" height="1440" alt="Hände formen ein Nigiri mit Thunfisch" style="background:#896958" loading="lazy" decoding="async"></picture>
-  <div class="kueche__blende" aria-hidden="true"></div>
-  <div class="wrap kueche__in">
+<section class="kueche wachs w-kreis" id="kueche" aria-labelledby="kueche-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Der Reis muss noch warm sein</p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/crunchy-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/maki-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/mango-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/nigiri-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+  <div class="wachs__fenster"><picture class="kueche__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hand-hoch-560.avif 560w, assets/img/hand-hoch-840.avif 840w, assets/img/hand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hand-hoch-840.webp"><source type="image/avif" srcset="assets/img/hand-1280.avif 1280w, assets/img/hand-1920.avif 1920w, assets/img/hand-2560.avif 2560w" sizes="100vw"><img src="assets/img/hand-1920.webp" width="2560" height="1440" alt="Hände formen ein Nigiri mit Thunfisch" style="background:#896958" loading="lazy" decoding="async"></picture><div class="kueche__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Der Reis muss noch warm sein</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text kueche__in">
     <h2 class="titel" id="kueche-t" data-zeigen>Der Reis muss noch warm sein</h2>
     <p data-zeigen style="--i:1">Deshalb formen wir Nigiri erst, wenn auf dem Band Platz ist. Der Fisch kommt kalt, der Reis handwarm. Mehr Geheimnis ist es nicht.</p>
   </div>
@@ -154,5 +156,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

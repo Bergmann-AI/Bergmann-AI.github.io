@@ -1,0 +1,16 @@
+{
+ "name": "classic",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#745935",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "burger-classic.png",
+ "profile": "sRGB IEC61966-2.1"
+}

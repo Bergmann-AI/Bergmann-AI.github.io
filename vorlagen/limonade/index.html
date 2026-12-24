@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="de" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Limonade aus Langenberg: vier Sorten in der Bügelflasche – Kribbel</title>
+  <meta name="description" content="Limonade aus frisch gepresstem Saft, in Langenberg abgefüllt. Vier Sorten ansehen, die eigene Kiste mit zwölf Flaschen mischen und direkt anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#143a2c">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/librebodoni.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Limonade" (Bergmann AI). Fantasie-Marke "Kribbel Limonaden".
+  Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marke" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.500" fill="none" stroke="currentColor" stroke-width="2.400"/><path d="M16 7v18M8.200 11.500l15.600 9M8.200 20.500l15.600-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" data-kopf>
+  <div class="wrap kopf__in">
+    <a class="marke" href="#top" aria-label="Kribbel Limonaden, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kribbel</span></a>
+    <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#sorten">Sorten</a></li><li><a href="#saft">Herstellung</a></li><li><a href="#kiste">Kiste mischen</a></li><li><a href="#preise">Preise</a></li></ul></nav>
+    <div class="kopf__aktionen">
+      <a class="kopf__tel" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg><span>Anrufen</span></a>
+      <a class="knopf knopf--haupt" href="#bestellen">Kiste bestellen</a>
+    </div>
+    <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="marke" aria-hidden="true"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kribbel</span></span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul class="menue__liste"><li><a href="#sorten">Sorten</a></li><li><a href="#saft">Herstellung</a></li><li><a href="#kiste">Kiste mischen</a></li><li><a href="#preise">Preise</a></li><li><a href="#bestellen">Kiste bestellen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<section class="held" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/glas-hoch-560.avif 560w, assets/img/glas-hoch-840.avif 840w, assets/img/glas-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/glas-hoch-840.webp"><source type="image/avif" srcset="assets/img/glas-1280.avif 1280w, assets/img/glas-1920.avif 1920w, assets/img/glas-2560.avif 2560w" sizes="100vw"><img src="assets/img/glas-1920.webp" width="2560" height="1440" alt="Glas Limonade mit Minze, daneben aufgeschnittene Zitronen auf einem Holzbrett" style="background:#928a68" fetchpriority="high" decoding="async"></picture>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text">
+    <h1 class="held__titel">Limonade <em>aus Langenberg</em></h1>
+    <div class="held__unten"><p class="held__lead">Vier Sorten aus frisch gepresstem Saft. Sie mischen Ihre Kiste selbst, zwölf Flaschen passen hinein.</p>
+    <div class="knoepfe"><a class="knopf knopf--haupt" href="#kiste">Kiste mischen</a><a class="knopf knopf--neben" href="#sorten">Sorten ansehen</a></div></div>
+  </div>
+</section>
+
+<section class="sorten" id="sorten" aria-labelledby="sorten-t" data-sorten data-sorte="himbeere">
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="himbeere"><picture><source type="image/avif" srcset="assets/img/s_himbeere-1280.avif 1280w, assets/img/s_himbeere-1920.avif 1920w, assets/img/s_himbeere-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 64vw"><img src="assets/img/s_himbeere-1920.webp" width="2560" height="2048" alt="Glas Himbeerlimonade mit gefrorenen Himbeeren und Eis vor weißem Stoff" style="background:#eee1e3" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="erdbeere" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/s_erdbeere-1280.avif 1280w, assets/img/s_erdbeere-1920.avif 1920w, assets/img/s_erdbeere-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 64vw"><img src="assets/img/s_erdbeere-1920.webp" width="2560" height="2048" alt="Zwei Gläser Erdbeerlimonade, am Rand steckt eine Erdbeere" style="background:#e7a683" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="limette" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/s_limette-1280.avif 1280w, assets/img/s_limette-1920.avif 1920w, assets/img/s_limette-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 64vw"><img src="assets/img/s_limette-1920.webp" width="2560" height="2048" alt="Glas Limettenlimonade mit Minze, dahinter ein Korb Limetten" style="background:#bcd1c8" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="orange" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/s_orange-1280.avif 1280w, assets/img/s_orange-1920.avif 1920w, assets/img/s_orange-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 64vw"><img src="assets/img/s_orange-1920.webp" width="2560" height="2048" alt="Hohes Glas mit Orangenlimonade, Zitronenscheibe und Minze zwischen Eiswürfeln" style="background:#8e6c26" loading="lazy" decoding="async"></picture></div></div>
+  <div class="wrap sorten__in"><div class="sorten__pult">
+    <h2 class="titel" id="sorten-t">Welche zuerst?</h2>
+    <div class="wahl" role="group" aria-label="Sorte wählen" data-wahl="sorte"><button type="button" aria-pressed="true" data-wert="himbeere">Himbeere</button><button type="button" aria-pressed="false" data-wert="erdbeere">Erdbeere</button><button type="button" aria-pressed="false" data-wert="limette">Limette</button><button type="button" aria-pressed="false" data-wert="orange">Orange</button></div>
+    <div aria-live="polite"><p class="sorten__satz" data-satz></p>
+    <dl class="sorten__werte"><div><dt>Drin ist</dt><dd data-drin></dd></div><div><dt>Passt zu</dt><dd data-passt></dd></div></dl></div>
+    <button class="knopf knopf--haupt" type="button" data-dazu>Zwei Flaschen in die Kiste</button>
+  </div></div>
+</section>
+
+<section class="voll wachs w-kreis" id="saft" aria-labelledby="saft-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Morgens gepresst, <em>mittags in der Flasche</em></p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/k_erdbeere-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/k_himbeere-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/k_limette-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/k_orange-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/zitronen-hoch-560.avif 560w, assets/img/zitronen-hoch-840.avif 840w, assets/img/zitronen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/zitronen-hoch-840.webp"><source type="image/avif" srcset="assets/img/zitronen-1280.avif 1280w, assets/img/zitronen-1920.avif 1920w, assets/img/zitronen-2560.avif 2560w" sizes="100vw"><img src="assets/img/zitronen-1920.webp" width="2560" height="1440" alt="Holzkisten voller gelber Zitronen, einige sind aufgeschnitten" style="background:#8a691c" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Morgens gepresst, <em>mittags in der Flasche</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="saft-t" data-zeigen>Morgens gepresst, <em>mittags in der Flasche</em></h2>
+    <ol class="weg"><li data-zeigen><h3>Pressen</h3><p>Um sechs Uhr laufen die Früchte durch die Presse. Saft aus dem Tank kaufen wir nicht.</p></li><li data-zeigen style="--i:1"><h3>Rühren</h3><p>Saft, Wasser und Rübenzucker, 6 Gramm auf 100 Milliliter.</p></li><li data-zeigen style="--i:2"><h3>Abfüllen</h3><p>Kohlensäure dazu, Bügel zu. Die Flaschen kommen gespült zurück in die Reihe.</p></li></ol></div>
+</section>
+
+<section class="kiste teil" id="kiste" aria-labelledby="kiste-t" data-kiste>
+  <div class="wrap kiste__in">
+    <div class="kiste__links"><h2 class="titel" id="kiste-t" data-zeigen>Zwölf Plätze, <em>Ihre Mischung</em></h2>
+      <ul class="kiste__reihen"><li data-reihe="himbeere"><span class="kiste__rund"><picture><source type="image/avif" srcset="assets/img/k_himbeere-400.avif 400w, assets/img/k_himbeere-640.avif 640w, assets/img/k_himbeere-960.avif 960w" sizes="80px"><img src="assets/img/k_himbeere-640.webp" width="960" height="960" alt="" style="background:#eac9cd" loading="lazy" decoding="async"></picture></span><b>Himbeere</b><span class="kiste__zahl"><button type="button" data-weniger aria-label="Eine Flasche Himbeere weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output data-n>0</output><button type="button" data-mehr aria-label="Eine Flasche Himbeere mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></li><li data-reihe="erdbeere"><span class="kiste__rund"><picture><source type="image/avif" srcset="assets/img/k_erdbeere-400.avif 400w, assets/img/k_erdbeere-640.avif 640w, assets/img/k_erdbeere-960.avif 960w" sizes="80px"><img src="assets/img/k_erdbeere-640.webp" width="960" height="960" alt="" style="background:#e7a58b" loading="lazy" decoding="async"></picture></span><b>Erdbeere</b><span class="kiste__zahl"><button type="button" data-weniger aria-label="Eine Flasche Erdbeere weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output data-n>0</output><button type="button" data-mehr aria-label="Eine Flasche Erdbeere mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></li><li data-reihe="limette"><span class="kiste__rund"><picture><source type="image/avif" srcset="assets/img/k_limette-400.avif 400w, assets/img/k_limette-640.avif 640w, assets/img/k_limette-960.avif 960w" sizes="80px"><img src="assets/img/k_limette-640.webp" width="960" height="959" alt="" style="background:#c6d6c0" loading="lazy" decoding="async"></picture></span><b>Limette</b><span class="kiste__zahl"><button type="button" data-weniger aria-label="Eine Flasche Limette weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output data-n>0</output><button type="button" data-mehr aria-label="Eine Flasche Limette mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></li><li data-reihe="orange"><span class="kiste__rund"><picture><source type="image/avif" srcset="assets/img/k_orange-400.avif 400w, assets/img/k_orange-640.avif 640w, assets/img/k_orange-960.avif 960w" sizes="80px"><img src="assets/img/k_orange-640.webp" width="960" height="960" alt="" style="background:#a0852f" loading="lazy" decoding="async"></picture></span><b>Orange</b><span class="kiste__zahl"><button type="button" data-weniger aria-label="Eine Flasche Orange weniger"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output data-n>0</output><button type="button" data-mehr aria-label="Eine Flasche Orange mehr"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></li></ul>
+      <p class="kiste__stand" aria-live="polite" data-stand></p>
+      <a class="knopf knopf--haupt" href="#bestellen" data-setze="" data-anfragen>Diese Kiste anfragen</a>
+    </div>
+    <div class="kiste__plaetze" data-plaetze aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="preise teil edel-dunkel" id="preise" aria-labelledby="preise-t">
+  <div class="wrap preise__in">
+    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/flaschen-800.avif 800w, assets/img/flaschen-1200.avif 1200w, assets/img/flaschen-1800.avif 1800w, assets/img/flaschen-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/flaschen-1200.webp" width="2400" height="1800" alt="Leere Bügelflaschen aus Glas in einer Reihe vor einem Fenster" style="background:#737476" loading="lazy" decoding="async"></picture></div>
+    <div><h2 class="titel" id="preise-t" data-zeigen>Kisten <em>und Preise</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Gemischte Kiste<small>12 Flaschen mit 0,33 l, 5,76 € je Liter, dazu 3,30 € Pfand</small></dt><dd>22,80 €</dd></div><div data-zeigen style="--i:1"><dt>Probierkarton<small>von jeder Sorte eine Flasche, 5,98 € je Liter, dazu 0,60 € Pfand</small></dt><dd>7,90 €</dd></div><div data-zeigen style="--i:2"><dt>Zitronensirup<small>0,5 l für vier Liter Limonade, 17,00 € je Liter</small></dt><dd>8,50 €</dd></div><div data-zeigen style="--i:3"><dt>Kühlwanne leihen<small>für Feste, ein Wochenende, mit Eis</small></dt><dd>15,00 €</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="teil" id="bestellen" aria-labelledby="bestellen-t">
+  <div class="wrap termin">
+    <div><h2 class="titel" id="bestellen-t" data-zeigen>Kiste bestellen, <em>freitags geliefert</em></h2><p class="lead" data-zeigen style="--i:1">Rund um Langenberg bringen wir die Kiste freitags vorbei. Oder Sie holen sie im Hofverkauf ab.</p>
+    
+    <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="4 5"><dt>Do und Fr</dt><dd>14–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>9–13 Uhr</dd></div><div data-tage="0 1 2 3"><dt>So bis Mi</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Wadersloher+Straße,+Langenberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
+    <form class="form" data-form data-empfaenger="hof@kribbel.example" data-betreff="Limonadenkiste" data-danke="Ihre Bestellung ist vorbereitet. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was dürfen wir packen?</legend><div class="chips"><label class="chip"><input type="radio" name="Wunsch" value="Gemischte Kiste" checked><span>Gemischte Kiste</span></label><label class="chip"><input type="radio" name="Wunsch" value="Probierkarton"><span>Probierkarton</span></label><label class="chip"><input type="radio" name="Wunsch" value="Für ein Fest"><span>Für ein Fest</span></label><label class="chip"><input type="radio" name="Wunsch" value="Für die Gastronomie"><span>Für die Gastronomie</span></label></div></fieldset>
+      <div class="feld feld--breit"><label for="f-mischung">Mischung</label><div class="feld__zeile"><input id="f-mischung" name="Mischung" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-strasse">Straße, falls wir liefern</label><div class="feld__zeile"><input id="f-strasse" name="Straße" type="text" autocomplete="off"></div></div>
+      <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-nachricht">Wann brauchen Sie die Flaschen?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Bestellung senden</button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__in">
+    <a class="marke" href="#top" aria-label="Kribbel Limonaden, zum Anfang der Seite"><svg class="marke__zeichen" aria-hidden="true"><use href="#marke"/></svg><span class="marke__wort">Kribbel</span></a>
+    <p class="fuss__zeile">Kribbel Limonaden, Wadersloher Straße, Langenberg. Hofverkauf Donnerstag bis Samstag.</p>
+    <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Sorten, Zutaten, Preise, Zeiten und Adresse sind Beispielwerte.</p>
+  </div>
+</footer>
+
+<div class="handyleiste" data-handyleiste>
+  <a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a>
+  <a class="knopf knopf--haupt" href="#bestellen">Kiste bestellen</a>
+</div>
+
+<script type="application/json" id="berater-daten">
+{
+ "name": "Kribbel-Assistent",
+ "knopf": "Frage stellen",
+ "untertitel": "Automatischer Assistent · keine KI",
+ "untertitel_ki": "KI-Assistent",
+ "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich zeige Ihnen die Sorten und sage, was hier zu Preisen und Lieferung steht.",
+ "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich zeige Ihnen die Sorten und sage, was hier zu Preisen und Lieferung steht.",
+ "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+ "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+ "ki_fehler": "Die KI ist gerade nicht erreichbar. Das steht dazu auf dieser Seite:",
+ "datenschutz": "datenschutz.html",
+ "platzhalter": "Ihre Frage …",
+ "endpoint": "",
+ "frage_feld": "#f-nachricht",
+ "start": [
+  "sorten",
+  "preis",
+  "zutaten",
+  "lieferung"
+ ],
+ "unbekannt": {
+  "antwort": "Das steht nicht auf dieser Seite. Ich übernehme Ihre Frage gern ins Formular.",
+  "aktionen": [
+   {
+    "text": "Frage ins Formular übernehmen",
+    "frage": true,
+    "springen": "#bestellen",
+    "fokus": "#f-name"
+   }
+  ],
+  "weiter": [
+   "sorten",
+   "preis"
+  ]
+ },
+ "themen": {
+  "sorten": {
+   "frage": "Welche Sorten gibt es?",
+   "stichworte": [
+    "sorte",
+    "sorten",
+    "geschmack",
+    "auswahl",
+    "welche"
+   ],
+   "antwort": "Vier: Himbeere, Erdbeere, Limette und Orange. Welche soll ich zeigen?",
+   "weiter": [
+    "himbeere",
+    "erdbeere",
+    "limette",
+    "orange"
+   ]
+  },
+  "himbeere": {
+   "frage": "Himbeere zeigen",
+   "stichworte": [
+    "himbeere",
+    "beere"
+   ],
+   "ereignis": "sorte",
+   "wert": "himbeere",
+   "antwort": "Hier ist Himbeere. Im Foto kühlen gefrorene Beeren statt Eis.",
+   "weiter": [
+    "preis",
+    "erdbeere"
+   ]
+  },
+  "erdbeere": {
+   "frage": "Erdbeere zeigen",
+   "stichworte": [
+    "erdbeere"
+   ],
+   "ereignis": "sorte",
+   "wert": "erdbeere",
+   "antwort": "Hier ist Erdbeere, die süßeste von den vieren.",
+   "weiter": [
+    "preis",
+    "limette"
+   ]
+  },
+  "limette": {
+   "frage": "Limette zeigen",
+   "stichworte": [
+    "limette",
+    "lime",
+    "minze",
+    "sauer"
+   ],
+   "ereignis": "sorte",
+   "wert": "limette",
+   "antwort": "Hier ist Limette, sauer und klar.",
+   "weiter": [
+    "preis",
+    "orange"
+   ]
+  },
+  "orange": {
+   "frage": "Orange zeigen",
+   "stichworte": [
+    "orange",
+    "apfelsine"
+   ],
+   "ereignis": "sorte",
+   "wert": "orange",
+   "antwort": "Hier ist Orange. Der Saft liegt unten, erst ansehen, dann umrühren.",
+   "weiter": [
+    "preis",
+    "himbeere"
+   ]
+  },
+  "preis": {
+   "frage": "Was kostet eine Kiste?",
+   "stichworte": [
+    "preis",
+    "kostet",
+    "kosten",
+    "teuer",
+    "euro",
+    "pfand"
+   ],
+   "antwort": "Die gemischte Kiste mit zwölf Flaschen kostet 22,80 € plus 3,30 € Pfand. Der Probierkarton mit vier Flaschen kostet 7,90 €.",
+   "aktionen": [
+    {
+     "text": "Mischung öffnen",
+     "springen": "#kiste"
+    },
+    {
+     "text": "Alle Preise",
+     "springen": "#preise"
+    }
+   ],
+   "weiter": [
+    "lieferung",
+    "sorten"
+   ]
+  },
+  "zutaten": {
+   "frage": "Was ist drin?",
+   "stichworte": [
+    "zutaten",
+    "zucker",
+    "kalorien",
+    "vegan",
+    "allergen",
+    "gluten",
+    "drin",
+    "inhalt",
+    "suess"
+   ],
+   "antwort": "Saft, Wasser und Rübenzucker, 6 Gramm auf 100 Milliliter. Allergene und Nährwerte stehen noch nicht auf dieser Seite.",
+   "aktionen": [
+    {
+     "text": "Danach fragen",
+     "frage": true,
+     "springen": "#bestellen",
+     "fokus": "#f-name"
+    }
+   ],
+   "weiter": [
+    "sorten",
+    "preis"
+   ]
+  },
+  "lieferung": {
+   "frage": "Liefern Sie?",
+   "stichworte": [
+    "liefern",
+    "lieferung",
+    "versand",
+    "bringen",
+    "abholen",
+    "hofverkauf",
+    "geoeffnet",
+    "oeffnungszeiten",
+    "wo",
+    "adresse"
+   ],
+   "antwort": "Rund um Langenberg freitags. Oder Sie holen die Kiste im Hofverkauf ab: Donnerstag und Freitag 14 bis 18 Uhr, Samstag 9 bis 13 Uhr.",
+   "aktionen": [
+    {
+     "text": "Bestellen",
+     "springen": "#bestellen"
+    }
+   ],
+   "weiter": [
+    "preis",
+    "kiste"
+   ]
+  },
+  "kiste": {
+   "frage": "Kann ich die Kiste mischen?",
+   "stichworte": [
+    "mischen",
+    "kiste",
+    "kasten",
+    "gemischt",
+    "bestellen",
+    "kaufen"
+   ],
+   "antwort": "Ja. Zwölf Flaschen passen hinein, Sie verteilen sie auf die vier Sorten.",
+   "aktionen": [
+    {
+     "text": "Mischung öffnen",
+     "springen": "#kiste"
+    }
+   ],
+   "weiter": [
+    "preis",
+    "lieferung"
+   ]
+  },
+  "ki": {
+   "frage": "Sind Sie eine KI?",
+   "stichworte": [
+    "ki",
+    "bot",
+    "roboter",
+    "chatgpt",
+    "kuenstlich",
+    "echter mensch"
+   ],
+   "antwort": "Nein. Ich bin ein automatischer Assistent mit festen Antworten von dieser Seite. Weiß ich etwas nicht, übernehme ich Ihre Frage ins Formular.",
+   "antwort_ki": "Ja, ich bin ein KI-Assistent. Bin ich nicht sicher, übernehme ich Ihre Frage ins Formular.",
+   "weiter": [
+    "sorten",
+    "preis"
+   ]
+  },
+  "daten": {
+   "frage": "Was passiert mit meinen Daten?",
+   "stichworte": [
+    "daten",
+    "datenschutz",
+    "gespeichert",
+    "dsgvo",
+    "cookies"
+   ],
+   "antwort": "Dieser Assistent speichert nichts. Was Sie tippen, bleibt in Ihrem Browser. Das Formular öffnet Ihr E-Mail-Programm."
+  },
+  "hallo": {
+   "frage": "Hallo",
+   "stichworte": [
+    "hallo",
+    "guten tag",
+    "moin",
+    "hi",
+    "guten morgen",
+    "guten abend"
+   ],
+   "antwort": "Guten Tag. Wie kann ich helfen?"
+  },
+  "danke": {
+   "frage": "Danke",
+   "stichworte": [
+    "danke",
+    "super",
+    "prima",
+    "toll",
+    "perfekt"
+   ],
+   "antwort": "Gern geschehen."
+  }
+ }
+}
+</script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
+</body>
+</html>

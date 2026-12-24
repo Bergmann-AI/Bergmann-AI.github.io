@@ -82,7 +82,7 @@
         <a class="knopf knopf--haupt" href="#termin">Damit Termin anfragen</a>
       </div>
     </div>
-    <div class="saeule" data-saeule data-zeigen><canvas aria-hidden="true"></canvas><p data-saeule-text>Sie dreht sich: offen.</p></div>
+    <div class="saeule" data-zeigen><picture><source type="image/avif" srcset="assets/img/pol-480.avif 480w, assets/img/pol-800.avif 800w, assets/img/pol-1200.avif 1200w, assets/img/pol-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 30vw"><img src="assets/img/pol-800.webp" width="1600" height="2133" alt="Barber-Säule mit roten, weißen und blauen Streifen neben einem Rasierpinsel" style="background:#947a76" loading="lazy" decoding="async"></picture></div>
     <ul class="posten-liste" data-zeigen style="--i:1">
       <li><label class="posten"><input type="checkbox" name="wahl" value="Haarschnitt" data-preis="32" data-min="45" checked><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Haarschnitt</span><span class="posten__preis">32 €</span><span class="posten__min">45 Min.</span><span class="posten__text">Schere und Maschine, mit Waschen</span></label></li><li><label class="posten"><input type="checkbox" name="wahl" value="Maschinenschnitt" data-preis="22" data-min="25"><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Maschinenschnitt</span><span class="posten__preis">22 €</span><span class="posten__min">25 Min.</span><span class="posten__text">Eine oder zwei Längen</span></label></li><li><label class="posten"><input type="checkbox" name="wahl" value="Bart formen" data-preis="18" data-min="20"><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Bart formen</span><span class="posten__preis">18 €</span><span class="posten__min">20 Min.</span><span class="posten__text">Trimmen und Konturen mit dem Messer</span></label></li><li><label class="posten"><input type="checkbox" name="wahl" value="Rasur mit heißem Tuch" data-preis="26" data-min="30"><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Rasur mit heißem Tuch</span><span class="posten__preis">26 €</span><span class="posten__min">30 Min.</span><span class="posten__text">Schaum, zwei Durchgänge, kaltes Tuch</span></label></li><li><label class="posten"><input type="checkbox" name="wahl" value="Kinderschnitt" data-preis="22" data-min="30"><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Kinderschnitt</span><span class="posten__preis">22 €</span><span class="posten__min">30 Min.</span><span class="posten__text">Bis 12 Jahre</span></label></li><li><label class="posten"><input type="checkbox" name="wahl" value="Augenbrauen und Ohren" data-preis="6" data-min="10"><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Augenbrauen und Ohren</span><span class="posten__preis">6 €</span><span class="posten__min">10 Min.</span></label></li><li><label class="posten"><input type="checkbox" name="wahl" value="Kopfmassage" data-preis="10" data-min="10"><span class="posten__box" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-haken"/></svg></span><span class="posten__name">Kopfmassage</span><span class="posten__preis">10 €</span><span class="posten__min">10 Min.</span><span class="posten__text">Beim Waschen</span></label></li>
     </ul>
@@ -116,10 +116,12 @@
   </div>
 </section>
 
-<section class="laden" id="laden" aria-labelledby="laden-t">
-  <picture class="laden__bild"><source type="image/avif" srcset="assets/img/laden-800.avif 800w, assets/img/laden-1200.avif 1200w, assets/img/laden-1800.avif 1800w, assets/img/laden-2400.avif 2400w" sizes="100vw"><img src="assets/img/laden-1200.webp" width="2400" height="1351" alt="Blick in den dunklen Barbershop mit beleuchteten Spiegeln" style="background:#2d2627" loading="lazy" decoding="async"></picture>
-  <div class="laden__blende" aria-hidden="true"></div>
-  <div class="wrap laden__in">
+<section class="laden wachs w-platte" id="laden" aria-labelledby="laden-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Berliner Straße, Gütersloh</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="laden__bild wachs__bild"><source type="image/avif" srcset="assets/img/laden-800.avif 800w, assets/img/laden-1200.avif 1200w, assets/img/laden-1800.avif 1800w, assets/img/laden-2400.avif 2400w" sizes="100vw"><img src="assets/img/laden-1200.webp" width="2400" height="1351" alt="Blick in den dunklen Barbershop mit beleuchteten Spiegeln" style="background:#2d2627" loading="lazy" decoding="async"></picture><div class="laden__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Berliner Straße, Gütersloh</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text laden__in">
     <h2 class="titel" id="laden-t" data-zeigen>Berliner Straße, Gütersloh</h2>
     <div class="laden__reihe">
       <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3"><dt>Di und Mi</dt><dd>10–19 Uhr</dd></div><div data-tage="4 5"><dt>Do und Fr</dt><dd>10–20 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–16 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl></div>
@@ -164,5 +166,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

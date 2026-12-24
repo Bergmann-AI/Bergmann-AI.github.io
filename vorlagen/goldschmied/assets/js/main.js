@@ -230,41 +230,27 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Preise fuer das Paar bei 3 mm und je Millimeter mehr */
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
+  /* Preis je Paar: Grundpreis bei 3 mm und Aufschlag je Millimeter */
   var PAAR = { gelb: [1290, 260], rose: [1290, 260], weiss: [1490, 290], platin: [1890, 380], silber: [390, 60] };
-  /* Ring: Band aus Flaechen, Glanz haengt am Raum, Gravur und Hammerschlag drehen mit */
   function ring() {
     var box = document.querySelector('[data-ring]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), t = box.querySelector('#gravur'), w = 0, h = 0, d = 1, cx = 0, cy = 0, R = 0, dreh = 0, sicht = false, laeuft = false, vor = 0, metall = 'gelb', fl = 'glanz', br = 5, b = 5, e = 0.58, halt = 0, M = { gelb: [232, 180, 74], rose: [222, 150, 118], weiss: [206, 204, 196], platin: [188, 194, 202], silber: [220, 224, 228] }, f = M.gelb.slice();
-    function mass() { d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; var s = w < 760; cx = w * (s ? 0.5 : 0.63); cy = s ? 372 : h * 0.44; R = s ? w * 0.4 : Math.min(w * 0.255, h * 0.4); malen(); }
-    function licht(a, innen) { var q = Math.sin(a * 2 + 0.6) * 0.5 + 0.5, s = Math.pow(Math.max(0, Math.cos(a - 1.95)), 40) * 1 + Math.pow(Math.max(0, Math.cos(a - 1.1)), 90) * 0.7 + Math.pow(Math.max(0, Math.cos(a + 0.9)), 30) * 0.45; var v = fl === 'matt' ? 0.5 + q * 0.32 + s * 0.12 : 0.24 + q * q * 0.62 + s * 0.85; return innen ? v * 0.72 : v; }
-    function ton(v) { return 'rgb(' + f.map(function (k) { return Math.round(Math.max(0, Math.min(255, v < 1 ? k * v : k + (255 - k) * (v - 1) * 1.3))); }).join() + ')'; }
-    function zufall(i, j) { var s = Math.sin(i * 127.1 + j * 311.7) * 43758.5; return s - Math.floor(s); }
-    function band(innen) {
-      var N = 220, H = R * b * 0.092, r = innen ? R * 0.9 : R, ce = Math.cos(e), se = Math.sin(e), i, j, J = 1; for (i = 0; i < N; i++) { var a = i / N * 6.2832, a2 = (i + 1.35) / N * 6.2832, m = a + 0.014; if (innen ? Math.sin(m) > 0.12 : Math.sin(m) < -0.02) continue; for (j = 0; j < J; j++) { var y1 = -H / 2 + H * j / J, y2 = -H / 2 + H * (j + 1) / J, v = licht(m, innen); if (!innen && fl === 'hammer') v = 0.3 + v * 0.55;  x.fillStyle = ton(v); x.beginPath(); x.moveTo(cx + r * Math.cos(a), cy + y1 * ce + r * Math.sin(a) * se); x.lineTo(cx + r * Math.cos(a2), cy + y1 * ce + r * Math.sin(a2) * se); x.lineTo(cx + r * Math.cos(a2), cy + y2 * ce + r * Math.sin(a2) * se + 0.6); x.lineTo(cx + r * Math.cos(a), cy + y2 * ce + r * Math.sin(a) * se + 0.6); x.closePath(); x.fill(); } }
-    }
-    function gravur() {
-      var s = (t.value || ' ').trim() || ' ', H = R * b * 0.092, r = R * 0.9, ce = Math.cos(e), se = Math.sin(e), g = Math.min(H * 0.62, r * 0.2), i; x.font = g + 'px "Italiana", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; var br2 = s.split('').map(function (z) { return x.measureText(z).width + g * 0.07; }), ges = br2.reduce(function (p, q) { return p + q; }, 0), st = Math.min(1, r * 5.4 / ges), a = -Math.PI / 2 + dreh - ges * st / r / 2;
-      for (i = 0; i < s.length; i++) { a += br2[i] * st / r / 2; var m = ((a % 6.2832) + 6.2832) % 6.2832, si = Math.sin(m), co = Math.cos(m); if (si < -0.06) { x.save(); x.translate(cx + r * co, cy + r * si * se); x.transform(-si * st, co * se * st, 0, ce, 0, 0); x.globalAlpha = Math.min(1, -si * 2.4); x.fillStyle = 'rgba(255,255,255,.42)'; x.fillText(s[i], 0, 1.8); x.fillStyle = x.strokeStyle = 'rgba(30,16,2,.95)'; x.lineWidth = g * 0.026; x.fillText(s[i], 0, 0); x.strokeText(s[i], 0, 0); x.restore(); } a += br2[i] * st / r / 2; }
-    }
-    function hammer() {
-      if (fl !== 'hammer') return; var H = R * b * 0.092, ce = Math.cos(e), se = Math.sin(e), zl = Math.max(2, Math.round(b * 0.6)), i, k, z; x.save(); x.beginPath(); for (i = 0; i <= 60; i++) { var a = i / 60 * Math.PI; x.lineTo(cx + R * Math.cos(a), cy - H / 2 * ce + R * Math.sin(a) * se); } for (i = 60; i >= 0; i--) { a = i / 60 * Math.PI; x.lineTo(cx + R * Math.cos(a), cy + H / 2 * ce + R * Math.sin(a) * se); } x.closePath(); x.clip();
-      for (z = 0; z < zl; z++) for (k = 0; k < 40; k++) { var q = zufall(k, z), m = (k + z * 0.5 + q * 0.35) * 0.157 + dreh, si = Math.sin(m), co = Math.cos(m); if (si < 0.03) continue; var ry = H / zl * 0.62 * ce, rx = R * 0.1 * si + 1; x.save(); x.translate(cx + R * co, cy + (-H / 2 + H * (z + 0.5 + (q - 0.5) * 0.3) / zl) * ce + R * si * se); x.transform(1, co * se / Math.max(0.3, si) * -0.6, 0, 1, 0, 0); var l = 0.42 + licht(m, false) * 0.3 + (q - 0.5) * 0.2, g = x.createLinearGradient(-rx, -ry, rx, ry); g.addColorStop(0, ton(l * 0.5)); g.addColorStop(0.45, ton(l)); g.addColorStop(0.85, ton(l + 0.62)); g.addColorStop(1, ton(l + 0.2)); x.fillStyle = g; x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, 6.2832); x.fill(); x.restore(); }
-      x.restore();
-    }
-    function kante(oben) { var H = R * b * 0.092, y = cy + (oben ? -1 : 1) * H / 2 * Math.cos(e), se = Math.sin(e), i, N = 160; for (i = 0; i < N; i++) { var a = i / N * 6.2832, a2 = (i + 1.3) / N * 6.2832; x.fillStyle = ton(0.5 + licht(a + 0.7) * 0.72); x.beginPath(); x.moveTo(cx + R * Math.cos(a), y + R * Math.sin(a) * se); x.lineTo(cx + R * Math.cos(a2), y + R * Math.sin(a2) * se); x.lineTo(cx + R * 0.9 * Math.cos(a2), y + R * 0.9 * Math.sin(a2) * se); x.lineTo(cx + R * 0.9 * Math.cos(a), y + R * 0.9 * Math.sin(a) * se); x.closePath(); x.fill(); } }
-    function malen() { x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); var H = R * b * 0.092; x.save(); x.filter = 'blur(' + Math.round(R * 0.05) + 'px)'; x.strokeStyle = 'rgba(0,0,0,.6)'; x.lineWidth = R * 0.12; x.beginPath(); x.ellipse(cx + R * 0.03, cy + H * 0.62, R * 0.97, R * 0.97 * Math.sin(e), 0, 0, 6.2832); x.stroke(); x.restore(); band(true); gravur(); band(false); hammer(); kante(true); }
+    var foto = fotos(box), t = box.querySelector('#gravur'), metall = 'gelb', br = 5;
     function preis() { var p = PAAR[metall], v = p[0] + (br - 3) * p[1]; box.querySelector('[data-preis]').textContent = 'ab ' + v.toLocaleString('de-DE') + ' €'; var n = function (k) { return box.querySelector('[data-wahl="' + k + '"] [aria-pressed="true"]').textContent; }; box.querySelector('[data-weiter]').dataset.setze = 'Anlass=Trauringe|Ring=' + n('metall') + ', ' + n('flaeche').toLowerCase() + ', ' + n('breite') + '|Gravur=' + t.value.replace(/[|=]/g, ' '); }
-    function schritt(z) { if (!sicht) { laeuft = false; return; } var dt = Math.min(50, z - vor); vor = z; if (halt > 0) { halt -= dt; var q = Math.round(dreh / 6.2832) * 6.2832; dreh += (q - dreh) * 0.12; } else dreh += dt * 0.00034; b += (br - b) * 0.12; M[metall].forEach(function (v, i) { f[i] += (v - f[i]) * 0.1; }); malen(); requestAnimationFrame(schritt); }
-    function neu() { preis(); if (RUHIG) { b = br; f = M[metall].slice(); malen(); } }
-    wahl(box, 'metall', function (v) { metall = v; neu(); }); wahl(box, 'flaeche', function (v) { fl = v; neu(); }); wahl(box, 'breite', function (v) { br = +v; neu(); }); t.addEventListener('input', function () { halt = 2600; neu(); });
-    preis(); mass(); if (document.fonts) document.fonts.ready.then(malen); window.addEventListener('resize', mass); if (RUHIG) return; dreh = -0.9; halt = 0;
-    new IntersectionObserver(function (a) { sicht = a[0].isIntersecting; if (sicht && !laeuft) { laeuft = true; vor = performance.now(); requestAnimationFrame(schritt); } }).observe(box);
+    wahl(box, 'metall', function (v) { metall = v; foto(v); preis(); }); wahl(box, 'flaeche', preis); wahl(box, 'breite', function (v) { br = +v; preis(); }); t.addEventListener('input', preis); preis();
   }
-
-  /* Ringmass: ein 1-Euro-Stueck hat immer 23,25 mm Durchmesser, daraus folgt die Groesse des Kreises. Ringgroesse = Innenumfang in mm */
   function ringmass() {
     var box = document.querySelector('[data-mass]');
     if (!box) return;

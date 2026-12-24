@@ -1,4 +1,4 @@
-/* Vorlage "Architekturbüro" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Sonnenstand am Modell und Honorar.
+/* Vorlage "Architekturbüro" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Sonnenstand und Honorar.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,6 +227,18 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -236,7 +248,7 @@
   function sonne() {
     var box = document.querySelector('[data-sonne]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), w, h, uhr = box.querySelector('[data-zeit]'), dreh = box.querySelector('[data-dreh]'), dekl = 0, K = [], BR = 52 * Math.PI / 180, ich, fenster, laeuft = null, q = function (n) { return box.querySelector(n); };
+    var foto = fotos(box), uhr = box.querySelector('[data-zeit]'), dreh = box.querySelector('[data-dreh]'), dekl = 0, K = [], BR = 52 * Math.PI / 180, ich, fenster, laeuft = null, q = function (n) { return box.querySelector(n); };
     function kreuz(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
     function minus(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
     function mal(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
@@ -249,32 +261,14 @@
     function stand(t) { var H = (t - 0.44 - (dekl > 0 ? 1 : 0) - 12) * 15 * Math.PI / 180, d = dekl * Math.PI / 180; return [-Math.cos(d) * Math.sin(H), Math.cos(BR) * Math.sin(d) - Math.sin(BR) * Math.cos(d) * Math.cos(H), Math.sin(BR) * Math.sin(d) + Math.cos(BR) * Math.cos(d) * Math.cos(H)]; }
     function verdeckt(p, s) { return K.some(function (k) { if (k === ich) return false; var a = 0, b = 1e9; for (var i = 0; i < k.F.length; i++) { var f = k.F[i], n = mal(f.n, s), d = mal(f.n, minus(f.p[0], p)); if (Math.abs(n) < 1e-6) { if (d < 0) return false; } else if (n < 0) a = Math.max(a, d / n); else b = Math.min(b, d / n); if (a > b) return false; } return b > 0; }); }
     function trifft(t) { var s = stand(t); return s[2] > 0.03 && mal(s, ich.F[0].n) > 0.06 && !verdeckt(fenster, s); }
-    function huelle(P) { P = P.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); function halb(L) { var r = []; L.forEach(function (p) { while (r.length > 1 && (r[r.length - 1][0] - r[r.length - 2][0]) * (p[1] - r[r.length - 2][1]) - (r[r.length - 1][1] - r[r.length - 2][1]) * (p[0] - r[r.length - 2][0]) <= 0) r.pop(); r.push(p); }); r.pop(); return r; } return halb(P).concat(halb(P.slice().reverse())); }
-    function malen() {
-      var s = stand(+uhr.value), schmal = w < 760, az = -0.42, el = 0.68, m = schmal ? w / 38 : Math.min(w / 74, h / 41), cx = w * (schmal ? 0.5 : 0.56), cy = h * (schmal ? 0.5 : 0.53), ca = Math.cos(az), sa = Math.sin(az), se = Math.sin(el), ce = Math.cos(el), tief = Math.max(0, Math.min(1, s[2] / 0.5)), warm = 1 - tief;
-      function P(p) { var a = p[0] * ca - p[1] * sa, b = p[0] * sa + p[1] * ca; return [cx + a * m, cy - (b * se + p[2] * ce) * m]; }
-      function form(L) { x.beginPath(); L.forEach(function (p, i) { x[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); x.closePath(); }
-      function ton(l) { var A = [104, 122, 141], B = [255, 255 - 16 * warm, 255 - 44 * warm]; return 'rgb(' + A.map(function (v, i) { return Math.round(v + (B[i] - v) * l); }).join(',') + ')'; }
-      var blick = [sa * ce, -ca * ce, se], boden = ton(0.5 + 0.42 * Math.pow(Math.max(0, s[2]), 0.5)), schat = ton(0.36);
-      x.fillStyle = boden; x.fillRect(0, 0, w, h);
-      x.strokeStyle = 'rgba(18,20,23,.11)'; x.lineWidth = 1; for (var i = -9; i <= 9; i++) { [[[i * 10, -90, 0], [i * 10, 90, 0]], [[-90, i * 10, 0], [90, i * 10, 0]]].forEach(function (l) { var a = P(l[0]), b = P(l[1]); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }); }
-      if (s[2] > 0.012) { x.fillStyle = schat; x.beginPath(); K.forEach(function (k) { var L = huelle(k.P.map(function (p) { var t = p[2] / s[2]; return [p[0] - s[0] * t, p[1] - s[1] * t]; })); L.forEach(function (p, i) { p = P([p[0], p[1], 0]); x[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); x.closePath(); }); x.fill('nonzero'); }
-      K.slice().sort(function (a, b) { return (b.m[0] * sa + b.m[1] * ca) - (a.m[0] * sa + a.m[1] * ca); }).forEach(function (k) {
-        k.F.forEach(function (f, nr) {
-          if (mal(f.n, blick) <= 0) return; var l = mal(f.n, s), hell = l > 0 && s[2] > 0, F = f.p.map(P); form(F); x.fillStyle = ton(hell ? 0.52 + 0.46 * Math.pow(l, 0.6) : 0.3 + 0.07 * f.n[2] + 0.04 * f.n[0]); x.fill(); x.strokeStyle = x.fillStyle; x.lineWidth = 0.8; x.stroke();
-          if (hell) { x.save(); form(F); x.clip(); x.fillStyle = ton(0.34); K.forEach(function (o) { if (o === k) return; var L = []; o.P.forEach(function (p) { var t = mal(minus(p, f.p[0]), f.n) / l; if (t > 0) L.push(P([p[0] - s[0] * t, p[1] - s[1] * t, p[2] - s[2] * t])); }); if (L.length > 2) { form(huelle(L)); x.fill(); } }); x.restore(); }
-          if (k === ich && nr === 0) { var a = f.p[0], b = f.p[1], e = function (u, z) { return P([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, z]); }, an = trifft(+uhr.value); [[0.06, 0.33], [0.36, 0.64], [0.67, 0.94]].forEach(function (u) { form([e(u[0], 0.15), e(u[1], 0.15), e(u[1], 2.7), e(u[0], 2.7)]); x.fillStyle = an ? '#ffb52e' : '#39424c'; x.fill(); }); }
-        });
-      });
-      var n0 = P([0, 0, 0]);
-    }
+    function malen() { var t = +uhr.value; foto(stand(t)[2] < 0.05 ? 'nacht' : !trifft(t) ? 'ohne' : t < 10.5 ? 'morgen' : t < 16.75 ? 'tag' : 'abend'); }
+
     function de(t) { var a = Math.floor(t), b = Math.round((t - a) * 60); if (b === 60) { a++; b = 0; } return a + ':' + (b < 10 ? '0' : '') + b; }
     function tag() { var t = 3, a = 0, b = 0; for (; t < 23; t += 1 / 60) if (stand(t)[2] > 0.015) { a = a || t; b = t; } uhr.min = (Math.ceil(a * 20) / 20).toFixed(2); uhr.max = (Math.floor(b * 20) / 20).toFixed(2); }
     function neu() { uhr.style.setProperty('--voll', (uhr.value - uhr.min) / (uhr.max - uhr.min) * 100 + '%'); dreh.style.setProperty('--voll', (+dreh.value + 135) / 2.7 + '%'); q('[data-uhr]').textContent = de(+uhr.value); uhr.setAttribute('aria-valuetext', de(+uhr.value) + ' Uhr'); malen(); }
     function rechnen() { aufstellen(); var N = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten', 'Norden'], g = +dreh.value + 180, t, L = [], n = 0; q('[data-richtung]').textContent = N[Math.round(g / 45) % 8]; for (t = 3; t < 23; t += 1 / 12) if (trifft(t)) { n++; if (L.length && t - L[L.length - 1][1] < 0.1) L[L.length - 1][1] = t; else L.push([t, t]); } L = L.filter(function (a) { return a[1] - a[0] > 0.2; }); var min = n * 5; q('[data-dauer]').textContent = min < 15 ? 'Keine Sonne' : Math.floor(min / 60) + ' h ' + (min % 60 < 10 ? '0' : '') + min % 60 + ' min'; q('[data-von]').textContent = L.length ? 'von ' + L.map(function (a) { return de(a[0]) + ' bis ' + de(a[1]); }).join(' und ') + ' Uhr' : 'Drehen Sie das Haus.'; neu(); }
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); }
     function halt() { if (laeuft) cancelAnimationFrame(laeuft); laeuft = null; }
-    mass(); tag(); rechnen(); window.addEventListener('resize', function () { mass(); malen(); }); uhr.addEventListener('input', function () { halt(); neu(); }); dreh.addEventListener('input', function () { halt(); rechnen(); }); wahl(box, 'tag', function (v) { halt(); dekl = +v; var u = +uhr.value; tag(); uhr.value = Math.min(uhr.max, Math.max(uhr.min, u)); rechnen(); }); if (RUHIG) return;
+    tag(); rechnen(); uhr.addEventListener('input', function () { halt(); neu(); }); dreh.addEventListener('input', function () { halt(); rechnen(); }); wahl(box, 'tag', function (v) { halt(); dekl = +v; var u = +uhr.value; tag(); uhr.value = Math.min(uhr.max, Math.max(uhr.min, u)); rechnen(); }); if (RUHIG) return;
     new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); var a = +uhr.min + 0.6, b = 16.4, t0 = performance.now(); (function lauf(t) { var p = Math.min(1, Math.max(0, (t - t0) / 6500)); uhr.value = a + (b - a) * (p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2); neu(); laeuft = p < 1 ? requestAnimationFrame(lauf) : null; })(t0); }, { threshold: 0.45 }).observe(box);
   }
 

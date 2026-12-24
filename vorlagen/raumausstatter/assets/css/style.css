@@ -432,8 +432,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .stoffe { display: flex; gap: 8px; } .stoffwahl { position: relative; width: 92px; height: 76px; padding: 0; border: 0; background: #2a2119; color: #fff; cursor: pointer; touch-action: manipulation; transition: transform var(--dur-feder) var(--ease-feder), outline-color var(--dur-farbe); outline: 3px solid transparent; outline-offset: 2px; } .stoffwahl__bild { position: absolute; inset: 0 0 26px; overflow: hidden; } .stoffwahl__bild img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 60%; } .stoffwahl b { position: absolute; left: 0; right: 0; bottom: 0; line-height: 26px; font-size: 15px; font-weight: 600; } .stoffwahl:active { transform: scale(0.96); transition-duration: var(--dur-druck); } .stoffwahl[aria-pressed="true"], .stoffwahl:focus-visible { outline-color: #fff; } @media (hover: hover) { .stoffwahl:hover { outline-color: rgb(255 255 255 / 0.6); } }
 
 .rechnen { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; } .rechnen__wand { position: relative; aspect-ratio: 1 / 1; max-height: 78vh; width: 100%; background: linear-gradient(180deg, #dfe6e0 0 90%, #8d6f54 90%); overflow: hidden; }
-.modell { position: absolute; left: 50%; bottom: 7.500%; width: calc(var(--b, .5) * 94%); height: calc(var(--h, .8) * 80%); transform: translateX(-50%); transition: width 260ms var(--ease-out), height 260ms var(--ease-out); } .modell__glas { position: absolute; left: 14%; right: 14%; top: 7%; bottom: 0; border: 10px solid #fff; background: linear-gradient(90deg, transparent calc(50% - 5px), #fff calc(50% - 5px) calc(50% + 5px), transparent calc(50% + 5px)), linear-gradient(180deg, #b7cfe0, #dbe8e6 64%, #7d9a76 64%); } .modell__stange { position: absolute; left: -2%; right: -2%; top: -7px; height: 7px; background: var(--ink); border-radius: 4px; }
-.modell__stoff { position: absolute; left: 0; top: 0; bottom: 0; width: 33%; background: var(--stoff) 0 0 / var(--kachel, 100%) 100%; } .modell__stoff--rechts { left: auto; right: 0; transform: scaleX(-1); }
+
+
 .masse { margin-top: 26px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 20px; } .masse label { font-weight: 600; } .masse output { font: 400 26px/1 var(--font-display); } .masse input { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 46px; margin: 0; background: linear-gradient(var(--accent), var(--accent)) 0 50% / var(--voll) 3px no-repeat, linear-gradient(#a9b5ab, #a9b5ab) 0 50% / 100% 3px no-repeat; cursor: pointer; } .masse input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--accent); } .masse input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--accent); }
 .fuelle { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; } .fuelle button { min-height: 50px; border: 1px solid var(--line-feld); margin-left: -1px; background: #fff; color: var(--ink); font: 600 16px/1 var(--font-text); cursor: pointer; touch-action: manipulation; transition: background-color var(--dur-farbe), color var(--dur-farbe); } .fuelle button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); } @media (hover: hover) { .fuelle button:not([aria-pressed="true"]):hover { background: var(--accent-blass); } }
 .rechnen__preis { margin: 24px 0 20px; } .rechnen__preis b { display: block; font: 400 clamp(64px, 7.600vw, 120px)/1 var(--font-display); letter-spacing: -0.03em; } .rechnen__preis span { display: block; margin-top: 8px; min-height: 4.800em; max-width: 46ch; color: var(--muted); }
@@ -449,3 +449,100 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .held__text { padding-bottom: calc(var(--leiste-h) + 20px); } .held__titel { font-size: clamp(42px, 13.400vw, 70px); } .held__reihe { margin-top: 12px; } .stoffe { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; gap: 6px; } .stoffwahl { width: auto; height: 68px; }
   .ruhe { flex-direction: column; justify-content: flex-start; } .ruhe__bild { position: relative; height: 56vh; z-index: 0; } .ruhe__karte { width: 100%; margin: 0; padding: 40px var(--rand); } .rechnen .knopf { width: 100%; }
 }
+
+.fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
+
+.rechnen__wand { background: none; } .rechnen__wand .fotos { width: 100%; aspect-ratio: 1; }
+@media (max-width: 760px) { .rechnen__wand .fotos { aspect-ratio: 5 / 4; } }
+
+/* === EDEL === Farbwelt der Branche, wachsendes Foto, dunkle Preisliste, Abschluss mit Farbfeld */
+@font-face { font-family: "Kursiv"; src: url("../fonts/cormorant-kursiv.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
+:root {
+  --bg: #f9f8f1;
+  --surface: #e9e7d9;
+  --line: #d2d0c3;
+  --feld: #fefdfb;
+  --font-em: "Kursiv", var(--font-display);
+  --tief: #162118;
+}
+.edel-dunkel, .termin > :first-child { --bg: #162118; --surface: #212e24; --ink: #f4f4ee; --muted: #bfbeb7; --line: #3f4b41; --line-feld: #808981; --link: #a7c8ad; --focus: #f4f4ee; --feld: #212e24; --accent-blass: #2a372c; --accent-rand: #a7c8ad; --accent: #a7c8ad; --accent-hover: #cdefd4; --accent-ink: #162118; background: var(--bg); color: var(--ink); }
+.wachs .wachs__fenster { --rx: calc(var(--hh) * 0.38); --bw: calc(var(--hh) * 0.76); --bh: 62svh; --s0: 0.66; }
+
+:root { --seite-bg: var(--bg); --seite-ink: var(--ink); }
+.titel em, .held__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
+@media (min-width: 761px) { .held__titel em { display: inline-block; white-space: nowrap; } }
+
+/* Foto waechst beim Scrollen: ohne JavaScript, bei weniger Bewegung und bei Pruefungen steht es gleich im Vollbild */
+.wachs__stufe { position: absolute; inset: 0; z-index: -2; }
+.wachs__fenster { position: absolute; inset: 0; }
+.wachs__fenster .wachs__bild, .wachs__fenster .wachs__blende { z-index: auto; }
+.wachs__wort, .wachs__monde, .wachs__lauf { display: none; }
+.wachs.laeuft { display: block; overflow: visible; min-height: 0; background: var(--seite-bg); }
+.laeuft .wachs__stufe { position: sticky; inset: auto; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--seite-bg); }
+.laeuft .wachs__fenster {
+  --hh: min(var(--bh), calc(var(--frei, 78svh) - 3.5svh)); --my: calc(var(--oben, 22svh) + 1svh + var(--frei, 78svh) / 2 - 1.5svh); --ix: calc((100% - var(--bw)) / 2); --rest: calc(1 - var(--p, 0));
+  clip-path: inset(calc((var(--my) - var(--hh) / 2) * var(--rest)) calc(var(--ix) * var(--rest)) calc((100svh - var(--my) - var(--hh) / 2) * var(--rest)) round calc(var(--rx) * var(--rest)));
+  will-change: clip-path;
+}
+.laeuft .wachs__fenster { z-index: 1; }
+.laeuft .wachs__bild { transform-origin: 50% 50%; transform: translate3d(calc(var(--fx, 0) * (var(--s0) * 50vw - var(--bw) / 2) * var(--rest)), calc((var(--my) - 50svh + var(--fy, 0) * (var(--s0) * 50svh - var(--hh) / 2)) * var(--rest)), 0) scale(calc(1 - (1 - var(--s0)) * var(--rest))); }
+.laeuft .wachs__blende { opacity: var(--p, 0); }
+.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: var(--p, 0); }
+.laeuft .wachs__wort { display: block; position: absolute; left: 0; right: 0; top: calc(var(--kopf-h) + 4.5svh); padding-inline: var(--rand); text-align: center; color: var(--seite-ink); }
+.laeuft .wachs__wort .titel { font-size: clamp(34px, min(5.4vw, 9svh), 92px); max-width: 17ch; margin-inline: auto; }
+.laeuft .wachs__fenster .wachs__wort { color: #fff; z-index: 2; }
+.laeuft .wachs__wort { opacity: calc(1 - var(--w, 0)); }
+.laeuft .wachs__monde { display: block; }
+.wachs__monde img { position: absolute; width: var(--g); height: var(--g); object-fit: cover; border-radius: 50%; left: var(--l); top: var(--t); opacity: calc(1 - 2.4 * var(--p, 0)); transform: translate3d(calc(var(--zx) * var(--p, 0)), calc(var(--zy) * var(--p, 0)), 0); }
+.wachs__monde img:nth-child(1) { --g: 15svmin; --l: 11vw; --t: 34svh; --zx: -14vw; --zy: -8svh; }
+.wachs__monde img:nth-child(2) { --g: 19svmin; --l: 78vw; --t: 38svh; --zx: 15vw; --zy: -6svh; }
+.wachs__monde img:nth-child(3) { --g: 21svmin; --l: 17vw; --t: 66svh; --zx: -17vw; --zy: 9svh; }
+.wachs__monde img:nth-child(4) { --g: 14svmin; --l: 72vw; --t: 74svh; --zx: 15vw; --zy: 12svh; }
+.wachs__monde img:nth-child(5) { --g: 11svmin; --l: 5vw; --t: 80svh; --zx: -10vw; --zy: 9svh; }
+.wachs__monde img:nth-child(6) { --g: 12svmin; --l: 89vw; --t: 72svh; --zx: 10vw; --zy: 6svh; }
+.laeuft .wachs__lauf { display: block; height: 78svh; pointer-events: none; }
+.laeuft > .wachs__text { position: relative; z-index: 2; }
+.laeuft.passt > .wachs__text > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  .laeuft .wachs__fenster { --bh: min(84vw, 52svh); --bw: var(--hh); --rx: calc(var(--hh) / 2); --s0: 0.9; }
+  .laeuft.w-platte .wachs__fenster { --bw: 86vw; --bh: 44svh; --rx: 6px; --s0: 0.88; }
+  .laeuft.w-bogen .wachs__fenster { --bh: min(96vw, 54svh); --bw: calc(var(--hh) * 0.72); --rx: calc(var(--hh) * 0.36); --s0: 0.74; }
+  .laeuft .wachs__wort .titel { font-size: clamp(32px, 9.4vw, 46px); }
+  .laeuft .wachs__fenster::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(var(--schleier)); opacity: calc(var(--w, 0) * 0.7); }
+  .laeuft .wachs__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.1), rgb(var(--schleier) / 0.55)); }
+  .laeuft > .wachs__text { padding-top: 12svh; }
+  .wachs__monde img { --g: 21vw !important; }
+  .wachs__monde img:nth-child(1) { --l: 5vw; --t: 27svh; }
+  .wachs__monde img:nth-child(2) { --l: 74vw; --t: 25svh; }
+  .wachs__monde img:nth-child(3) { --l: 8vw; --t: 80svh; }
+  .wachs__monde img:nth-child(4) { --l: 70vw; --t: 79svh; }
+  .wachs__monde img:nth-child(n+5) { display: none; }
+}
+
+/* Preisliste auf tiefem Grund, ein ganzer Bildschirm */
+@media (min-width: 901px) { .edel-dunkel { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; } }
+
+/* Abschluss: Farbfeld links bis an den Rand, Formular rechts auf getoentem Grund */
+.teil:has(> .termin) { padding-block: 0; background: var(--surface); --surface: var(--bg-form, var(--bg)); }
+.wrap.termin { width: 100%; max-width: none; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; min-height: 100svh; }
+.termin > :first-child { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
+.termin > :first-child .titel { font-size: min(var(--titel-gross), 11.6cqi); }
+.termin > :last-child { color: var(--ink); }
+.termin > :first-child .lead { color: var(--muted); }
+.termin > :first-child .termin__zeiten { margin-top: auto; padding-top: 40px; }
+.termin > :first-child .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.termin > :last-child { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
+@media (max-width: 900px) {
+  .wrap.termin { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .termin > :first-child { padding: 72px var(--rand) 40px; }
+  .termin > :first-child .termin__zeiten { margin-top: 0; padding-top: 28px; }
+  .termin > :last-child { padding: 44px var(--rand) 64px; }
+}
+
+/* Feine Felder: nur eine Linie statt Kasten */
+.termin .feld input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), .termin .feld textarea, .termin .feld select { border-width: 0 0 1px; border-radius: 0; background-color: transparent; padding-inline: 2px; }
+.termin .feld textarea { min-height: 84px; }
+.termin .feld label:not(.chip), .termin .feld legend { font-weight: 500; margin-bottom: 4px; }
+.termin .form { gap: 26px 32px; }
+
+/* === ENDE EDEL === */

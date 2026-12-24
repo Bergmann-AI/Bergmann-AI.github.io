@@ -241,7 +241,7 @@
     box.addEventListener('change', function () {
       var an = [];
       Array.prototype.forEach.call(box.querySelectorAll('[data-punkt]'), function (i) {
-        document.getElementById('t-' + i.dataset.punkt).classList.toggle('ist-an', i.checked);
+        box.querySelector('[data-ring="' + i.dataset.punkt + '"]').classList.toggle('ist-an', i.checked);
         if (i.checked) an.push(i.value);
       });
       box.querySelector('[data-urteil]').textContent = !an.length ? 'Alles gut? Dann reicht einmal im Jahr eine Inspektion.' : an.length === 1 ? 'Eine Sache. Meist schnell erledigt.' : an.length < 4 ? an.length + ' Sachen. Bringen Sie es vorbei, bevor mehr kaputtgeht.' : 'Alle vier. Bitte nicht mehr damit fahren.';

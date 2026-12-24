@@ -8,7 +8,7 @@ Fantasie-Marke „Lernstudio Groschen“. Reines HTML, CSS und JavaScript, keine
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Hand an der Tafel im Vollbild |
-| 2 | An die Tafel | vier Aufgaben in Kreideschrift, falsche Antwort wird durchgestrichen und erklärt, dann fällt eine Münze, freies Malen möglich |
+| 2 | An die Tafel | vier Aufgaben in Kreideschrift, falsche Antwort wird durchgestrichen und erklärt, freies Malen möglich |
 | 3 | Lernplan | Regler bis zur Klassenarbeit, Termine und Summe |
 | 4 | Preise | vier Angebote neben Foto |
 | 5 | Ablauf | vier Schritte vor Foto im Vollbild |
@@ -36,6 +36,7 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `tafel` | Aleyna Çatak | https://images.unsplash.com/photo-1711062717319-393e424a3538 |
 | `hand` | Vitaly Gariev | https://images.unsplash.com/photo-1758685848697-b5fb55f87407 |
 | `junge` | Vitaly Gariev | https://images.unsplash.com/photo-1758685733685-7e0f30c35a17 |
 | `formeln` | Thomas T | https://images.unsplash.com/photo-1635372722656-389f87a941b7 |

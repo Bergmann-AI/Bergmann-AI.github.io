@@ -8,7 +8,7 @@ Fantasie-Marke „IT-Service Feierabend“. Reines HTML, CSS und JavaScript, kei
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Serverschrank im Vollbild |
-| 2 | Aufräumen | Kabelsalat zum Ziehen, ordnet sich per Klick |
+| 2 | Aufräumen | Kabelsalat und aufgeräumter Schrank als Foto, Wechsel per Klick |
 | 3 | Was wäre wenn | Dateien werden gesperrt, je nach letzter Sicherung kommt mehr oder weniger zurück |
 | 4 | Preise | Rechner nach Arbeitsplätzen und Umfang |
 | 5 | Erster Monat | vier Schritte vor Foto im Vollbild |
@@ -25,7 +25,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise (netto), Antwortzeit, Kündigungsfrist, Zeiten. Die Dateien und Kabel sind gezeichnet, die Verluste sind Beispiele.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise (netto), Antwortzeit, Kündigungsfrist, Zeiten. Die Kabelfotos sind Beispiele, am besten eigene Vorher-Nachher-Fotos zeigen. Die Dateien sind gezeichnet, die Verluste sind Beispiele.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.
@@ -36,8 +36,9 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `k_chaos` | Kit | https://images.unsplash.com/photo-1581558775369-0fe7925f0035 |
+| `k_ordnung` | U. Storsberg | https://images.unsplash.com/photo-1663932210347-164a05ed0ccd |
 | `blau` | Scott Rodgerson | https://images.unsplash.com/photo-1683322499436-f4383dd59f5a |
-| `schrank` | Kier in Sight Archives | https://images.unsplash.com/photo-1667264501379-c1537934c7ab |
 | `dosen` | Jordan Harrison | https://images.unsplash.com/photo-1544197150-b99a580bb7a8 |
 
 ## Schriften

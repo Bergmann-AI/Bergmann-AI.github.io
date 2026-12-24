@@ -62,7 +62,7 @@
   <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Verschneite Bäume unter rosa Morgenhimmel" style="background:#93838c" fetchpriority="high" decoding="async"></picture>
   <div class="held__blende" aria-hidden="true"></div>
   <div class="wrap held__text">
-    <h1 class="held__titel">Hotel am Waldrand in&nbsp;Winterberg</h1>
+    <h1 class="held__titel">Hotel <em>am Waldrand in&nbsp;Winterberg</em></h1>
     <p class="held__lead">Zimmer mit Frühstück ab 119 € pro Nacht. Sauna im Haus, Wanderweg vor der Tür.</p>
     <form class="leiste" data-leiste aria-label="Aufenthalt wählen">
       <label>Anreise<input type="date" name="an" required></label>
@@ -75,7 +75,7 @@
 
 <section class="teil" id="zimmer" aria-labelledby="zimmer-t">
   <div class="wrap">
-    <h2 class="titel" id="zimmer-t" data-zeigen>Drei Zimmer mit Waldblick</h2>
+    <h2 class="titel" id="zimmer-t" data-zeigen>Drei Zimmer <em>mit Waldblick</em></h2>
     <article class="zimmer" data-zeigen>
       <div class="foto"><picture><source type="image/avif" srcset="assets/img/fichte-800.avif 800w, assets/img/fichte-1200.avif 1200w, assets/img/fichte-1800.avif 1800w, assets/img/fichte-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 60vw"><img src="assets/img/fichte-1200.webp" width="2400" height="1600" alt="Bett vor einem breiten Fenster mit Blick in den Wald" style="background:#3a4949" loading="lazy" decoding="async"></picture></div>
       <div class="zimmer__text"><h3>Fichte</h3><p>Das Bett steht direkt am Fenster zum Wald.</p><p class="zimmer__masse">18 m², Doppelbett, Dusche</p><p class="zimmer__preis"><b>119 €</b> pro Nacht für zwei, mit Frühstück</p><a class="knopf" href="#aufenthalt" data-setze="Zimmer=Fichte">Zimmer Fichte anfragen</a></div>
@@ -92,18 +92,20 @@
 <section class="fruehstueck" id="fruehstueck" aria-labelledby="fruehstueck-t">
   <div class="fruehstueck__hoch" data-zeigen><picture><source type="image/avif" srcset="assets/img/fruehstueck-800.avif 800w, assets/img/fruehstueck-1200.avif 1200w, assets/img/fruehstueck-1800.avif 1800w" sizes="(max-width: 760px) 100vw, 42vw"><img src="assets/img/fruehstueck-1200.webp" width="1800" height="2250" alt="Frühstück mit Kaffee am Tisch" style="background:#5c6968" loading="lazy" decoding="async"></picture></div>
   <div class="fruehstueck__text">
-    <h2 class="titel" id="fruehstueck-t" data-zeigen>Frühstück bis halb elf</h2>
+    <h2 class="titel" id="fruehstueck-t" data-zeigen>Frühstück <em>bis halb elf</em></h2>
     <p class="lead" data-zeigen style="--i:1">Brot und Brötchen vom Bäcker im Ort, Eier nach Wunsch, Marmelade aus der eigenen Küche. Wer früh auf den Berg will, bekommt am Abend vorher eine Brotdose.</p>
     <dl class="karte-klein" data-zeigen style="--i:2"><div><dt>Mo bis Fr</dt><dd>7–10 Uhr</dd></div><div><dt>Sa und So</dt><dd>7:30–10:30 Uhr</dd></div><div><dt>Für Tagesgäste</dt><dd>17 €</dd></div></dl>
     <div class="foto" data-zeigen style="--i:3"><picture><source type="image/avif" srcset="assets/img/tisch-800.avif 800w, assets/img/tisch-1200.avif 1200w, assets/img/tisch-1800.avif 1800w, assets/img/tisch-2400.avif 2400w" sizes="(max-width: 760px) 100vw, 44vw"><img src="assets/img/tisch-1200.webp" width="2400" height="1600" alt="Gedeckter Tisch mit Waffeln, Eiern und Saft" style="background:#b29981" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
-<section class="voll" id="sauna" aria-labelledby="sauna-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/sauna-hoch-560.avif 560w, assets/img/sauna-hoch-840.avif 840w, assets/img/sauna-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/sauna-hoch-840.webp"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="100vw"><img src="assets/img/sauna-1920.webp" width="2560" height="1439" alt="Sauna aus hellem Holz mit Ofen" style="background:#583b30" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in">
-    <h2 class="titel" id="sauna-t" data-zeigen>Sauna, täglich ab 15 Uhr</h2>
+<section class="voll wachs w-bogen" id="sauna" aria-labelledby="sauna-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Sauna, <em>täglich ab 15 Uhr</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/sauna-hoch-560.avif 560w, assets/img/sauna-hoch-840.avif 840w, assets/img/sauna-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/sauna-hoch-840.webp"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="100vw"><img src="assets/img/sauna-1920.webp" width="2560" height="1439" alt="Sauna aus hellem Holz mit Ofen" style="background:#583b30" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Sauna, <em>täglich ab 15 Uhr</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in">
+    <h2 class="titel" id="sauna-t" data-zeigen>Sauna, <em>täglich ab 15 Uhr</em></h2>
     <p data-zeigen style="--i:1">Für Hausgäste kostenlos, Handtücher liegen bereit. Danach zum Abkühlen einfach vor die Tür.</p>
   </div>
 </section>
@@ -111,7 +113,7 @@
 <section class="teil" id="umgebung" aria-labelledby="umgebung-t">
   <div class="wrap umgebung">
     <div>
-      <h2 class="titel" id="umgebung-t" data-zeigen>Loslaufen ohne Auto</h2>
+      <h2 class="titel" id="umgebung-t" data-zeigen>Loslaufen <em>ohne Auto</em></h2>
       <p class="lead" data-zeigen style="--i:1">Karten und Wanderstöcke leihen Sie an der Rezeption aus. Sie nennt Ihnen auch, wo es nach Regen rutschig ist.</p>
     </div>
     <ul class="wege">
@@ -159,5 +161,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

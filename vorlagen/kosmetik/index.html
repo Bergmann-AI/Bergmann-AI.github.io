@@ -97,11 +97,13 @@
   </div>
 </section>
 
-<section class="raum" id="raeume" aria-labelledby="raum-t">
-  <picture class="raum__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/raum1-hoch-560.avif 560w, assets/img/raum1-hoch-840.avif 840w, assets/img/raum1-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/raum1-hoch-840.webp"><source type="image/avif" srcset="assets/img/raum1-1280.avif 1280w, assets/img/raum1-1920.avif 1920w, assets/img/raum1-2560.avif 2560w" sizes="100vw"><img src="assets/img/raum1-1920.webp" width="2560" height="1439" alt="Behandlungsraum mit Liege, großes Fenster zum grünen Garten" style="background:#6d6250" loading="lazy" decoding="async"></picture>
-  <div class="raum__blende" aria-hidden="true"></div>
-  <div class="wrap raum__in">
-    <h2 class="titel" id="raum-t" data-zeigen>Ein Raum, eine Person, kein Telefon</h2>
+<section class="raum wachs w-bogen" id="raeume" aria-labelledby="raum-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Ein Raum, <em>eine Person, kein Telefon</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="raum__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/raum1-hoch-560.avif 560w, assets/img/raum1-hoch-840.avif 840w, assets/img/raum1-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/raum1-hoch-840.webp"><source type="image/avif" srcset="assets/img/raum1-1280.avif 1280w, assets/img/raum1-1920.avif 1920w, assets/img/raum1-2560.avif 2560w" sizes="100vw"><img src="assets/img/raum1-1920.webp" width="2560" height="1439" alt="Behandlungsraum mit Liege, großes Fenster zum grünen Garten" style="background:#6d6250" loading="lazy" decoding="async"></picture><div class="raum__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Ein Raum, <em>eine Person, kein Telefon</em></p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text raum__in">
+    <h2 class="titel" id="raum-t" data-zeigen>Ein Raum, <em>eine Person, kein Telefon</em></h2>
     <p data-zeigen style="--i:1">Zwischen zwei Terminen liegt immer eine Viertelstunde. Niemand wartet vor der Tür, niemand schaut auf die Uhr.</p>
   </div>
 </section>
@@ -126,7 +128,7 @@
   <div class="wrap studio">
     <div class="foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/raum2-800.avif 800w, assets/img/raum2-1200.avif 1200w, assets/img/raum2-1800.avif 1800w, assets/img/raum2-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 56vw"><img src="assets/img/raum2-1200.webp" width="2400" height="1600" alt="Raum mit Holzwänden, Liege und Blick auf die Berge" style="background:#6e4d3c" loading="lazy" decoding="async"></picture></div>
     <div>
-      <h2 class="titel" id="studio-t" data-zeigen>Lange Straße, Bad Salzuflen</h2>
+      <h2 class="titel" id="studio-t" data-zeigen>Lange Straße, <em>Bad Salzuflen</em></h2>
       <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 5"><dt>Di, Mi, Fr</dt><dd>10–19 Uhr</dd></div><div data-tage="4"><dt>Do</dt><dd>10–20 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–14 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl></div>
       <p class="studio__satz" data-zeigen style="--i:2">Absagen sind bis 24 Stunden vorher kostenlos.</p>
       <p data-zeigen style="--i:3"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lange+Straße,+Bad+Salzuflen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a> <a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p>
@@ -169,5 +171,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

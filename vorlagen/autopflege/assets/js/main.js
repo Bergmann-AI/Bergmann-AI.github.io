@@ -1,4 +1,4 @@
-/* Vorlage "Autopflege" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Regen auf dem Lack und Preis.
+/* Vorlage "Autopflege" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Lackschutz und Preis.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -230,31 +230,26 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Regen: jeder Tropfen ist ein Kreis mit Radius. Ohne Schutz wird er breit und bleibt, mit Schutz rund und rollt ab */
-  var SCHICHT = [{ t: 'Wasser steht', s: 'Es trocknet auf dem Lack und lässt Kalkränder zurück.', breit: 1.75, hoch: 0.24, roll: 999, tempo: 0 }, { t: 'Wasser perlt', s: 'Große Tropfen laufen ab. Wachs hält etwa drei Monate.', breit: 1.12, hoch: 0.7, roll: 27, tempo: 2.4 }, { t: 'Wasser flieht', s: 'Schon kleine Perlen rollen ab und nehmen Staub mit. Hält rund drei Jahre.', breit: 0.94, hoch: 1, roll: 15, tempo: 6.4 }];
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = von || (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
+  /* Lack mit Wasser: ohne Schutz, mit Wachs, mit Keramik. Haltbarkeit hier anpassen. */
   function regen() {
     var box = document.querySelector('[data-regen]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), w, h, T = [], art = 2, guss = 0, sicht = false, laeuft = false, saat = 5, letzt = 0, muster = [];
-    function z() { saat = (saat * 16807) % 2147483647; return saat / 2147483647; }
-    /* Tropfenbilder vorher zeichnen: 3 Formen je Schicht */
-    function stempel(s, n) { var k = document.createElement('canvas'), g = k.getContext('2d'), L = 128, i, e, a; k.width = k.height = L * 2; g.translate(L, L); g.beginPath(); for (i = 0; i <= 40; i++) { a = i / 40 * 6.2832; e = L * 0.9 * (1 + (s.hoch < 0.5 ? 0.17 * Math.sin(a * 2 + n * 2) + 0.12 * Math.sin(a * 3 + n * 5) : 0.035 * Math.sin(a * 2 + n)) - (s.hoch < 0.5 ? 0.17 : 0)); g.lineTo(Math.cos(a) * e, Math.sin(a) * e); } g.closePath(); g.save(); g.clip(); var v = g.createLinearGradient(0, -L, 0, L); v.addColorStop(0, 'rgba(2,8,14,' + (0.5 * s.hoch + 0.1) + ')'); v.addColorStop(0.5, 'rgba(30,70,92,' + (0.22 * s.hoch + 0.05) + ')'); v.addColorStop(1, 'rgba(196,232,246,' + (0.62 * s.hoch + 0.1) + ')'); g.fillStyle = v; g.fillRect(-L, -L, L * 2, L * 2); v = g.createRadialGradient(0, -L * 0.16, L * 0.62, 0, 0, L * 0.96); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,6,10,' + 0.62 * s.hoch + ')'); g.fillStyle = v; g.fillRect(-L, -L, L * 2, L * 2); g.restore(); g.lineWidth = 5; g.strokeStyle = 'rgba(210,238,250,' + (0.18 + 0.2 * s.hoch) + ')'; g.stroke(); g.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.68 * s.hoch) + ')'; g.beginPath(); g.ellipse(-L * 0.3, -L * 0.42, L * (0.1 + 0.1 * s.hoch), L * (0.06 + 0.05 * s.hoch), -0.6, 0, 6.2832); g.fill(); g.beginPath(); g.ellipse(L * 0.26, L * 0.56, L * 0.3, L * 0.07 * s.hoch, -0.42, 0, 6.2832); g.fillStyle = 'rgba(255,255,255,' + 0.5 * s.hoch + ')'; g.fill(); return k; }
-    function neu() { muster = [0, 1, 2].map(function (n) { return stempel(SCHICHT[art], n); }); }
-    function rein(px, py, r) { for (var i = 0; i < T.length; i++) { var t = T[i], d = Math.hypot(t.x - px, t.y - py); if (d < (t.r + r) * 0.82) { var a = t.r * t.r * t.r, b = r * r * r; t.x = (t.x * a + px * b) / (a + b); t.y = (t.y * a + py * b) / (a + b); t.r = Math.min(art ? 60 : 74, Math.cbrt(a + b)); return; } } if (T.length < 900) T.push({ x: px, y: py, r: r, f: Math.floor(z() * 3), v: 0 }); }
-    function groesse() { return art === 0 ? 7 + z() * 13 : art === 1 ? 4 + z() * 11 : 2.5 + Math.pow(z(), 2.4) * 13; }
-    function bewegen(dt) {
-      var s = SCHICHT[art], i, j, n = guss > 0 ? 16 : 1.6; for (i = 0; i < n; i++) if (i < Math.floor(n) || z() < n % 1) rein(z() * w, z() * h, groesse() * (guss > 0 ? 1.35 : 1)); guss = Math.max(0, guss - dt);
-      for (i = T.length - 1; i >= 0; i--) { var t = T[i]; if (!t) continue; if (t.r > s.roll || t.v > 0) { t.v = Math.min(s.tempo * (1 + t.r / 24), t.v + s.tempo * 0.06); t.y += t.v; t.x += Math.sin(t.y * 0.03 + t.f) * 0.35; for (j = T.length - 1; j >= 0; j--) { var u = T[j]; if (u === t || !u) continue; if (Math.abs(u.x - t.x) < t.r + u.r * 0.7 && Math.abs(u.y - t.y) < t.r + u.r) { t.r = Math.min(44, Math.cbrt(t.r * t.r * t.r + u.r * u.r * u.r * 0.7)); T.splice(j, 1); if (j < i) i--; } } if (t.y > h + 80) T.splice(T.indexOf(t), 1); } }
-    }
-    function malen() { var s = SCHICHT[art]; x.clearRect(0, 0, w, h); T.forEach(function (t) { var r = t.r * s.breit * 1.1, l = t.v > 0 ? Math.min(0.5, t.v * 0.05) : 0; x.drawImage(muster[t.f], t.x - r * (1 - l * 0.3), t.y - r * (1 + l), r * 2 * (1 - l * 0.3), r * 2 * (1 + l * 0.9)); }); }
-    function mass() { var d = Math.min(1.5, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); }
-    function lauf(t) { if (!sicht) { laeuft = false; return; } var dt = Math.min(50, t - letzt); letzt = t; bewegen(dt); malen(); requestAnimationFrame(lauf); }
-    function start() { mass(); neu(); T = []; saat = 5; var i; for (i = 0; i < (art === 0 ? 260 : art === 1 ? 420 : 760) * w * h / 1296000; i++) rein(z() * w, z() * h, groesse()); if (RUHIG) for (i = 0; i < 40; i++) bewegen(16); box.querySelector('[data-rt]').textContent = SCHICHT[art].t; box.querySelector('[data-rs]').textContent = SCHICHT[art].s; malen(); }
-    wahl(box, 'schicht', function (v) { art = +v; start(); guss = 700; }); box.querySelector('[data-giessen]').addEventListener('click', function () { guss = 1500; if (RUHIG) { for (var i = 0; i < 30; i++) bewegen(16); malen(); } }); start(); window.addEventListener('resize', start); if (RUHIG) return;
-    new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !laeuft) { laeuft = true; letzt = performance.now(); requestAnimationFrame(lauf); } }).observe(box);
+    var foto = fotos(box), SCHICHT = [{ t: 'Wasser steht', s: 'Es trocknet auf dem Lack und lässt Kalkränder zurück.', breit: 1.75, hoch: 0.24, roll: 999, tempo: 0 }, { t: 'Wasser perlt', s: 'Große Tropfen laufen ab. Wachs hält etwa drei Monate.', breit: 1.12, hoch: 0.7, roll: 27, tempo: 2.4 }, { t: 'Wasser flieht', s: 'Schon kleine Perlen rollen ab und nehmen Staub mit. Hält rund drei Jahre.', breit: 0.94, hoch: 1, roll: 15, tempo: 6.4 }];
+    function zeigen(v) { foto(v); box.querySelector('[data-rt]').textContent = SCHICHT[v].t; box.querySelector('[data-rs]').textContent = SCHICHT[v].s; }
+    wahl(box, 'schicht', zeigen); zeigen(2);
   }
-
   /* Preis: Grundpreis und Stunden stehen an den Knoepfen in index.html */
   function preis() {
     var box = document.querySelector('[data-preis]');

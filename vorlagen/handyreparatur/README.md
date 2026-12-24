@@ -7,8 +7,8 @@ Fantasie-Marke „Handywerkstatt Heilglas“. Reines HTML, CSS und JavaScript, k
 
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
-| 1 | Einstieg | Reparatur im Vollbild hinter gesprungenem Glas, Knopf setzt neues Glas ein, Klick macht einen neuen Sprung |
-| 2 | Lohnt sich das noch? | zehn Modelle, fünf Schäden, Preis, Dauer und Vergleich mit dem Gebrauchtwert |
+| 1 | Einstieg | Reparatur im Vollbild |
+| 2 | Lohnt sich das noch? | zehn Modelle, fünf Schäden mit Foto, Preis, Dauer und Vergleich mit dem Gebrauchtwert |
 | 3 | Ablauf | vier Schritte vor Foto im Vollbild |
 | 4 | Vorbeibringen | Formular, Modell und Schaden sind eingetragen |
 
@@ -23,7 +23,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise und Gebrauchtwerte (data-modelle in index.html), Dauer (js/main.js), Garantie. Die Sprünge im Glas werden im Browser gerechnet, das Telefon ist gezeichnet.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise und Gebrauchtwerte (data-modelle in index.html), Dauer (js/main.js), Garantie. Die Fotos der Schäden sind Beispiele.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.
@@ -34,9 +34,13 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `h_display` | Fotografia Lui Vlad | https://images.unsplash.com/photo-1746006084498-85e68bfc1061 |
+| `h_akku` | Vitalijus | https://images.unsplash.com/photo-1639776738932-956082f0b704 |
+| `h_buchse` | Gavin Phillips | https://images.unsplash.com/photo-1774137909186-3fe3ae3ddc08 |
+| `h_kamera` | Amanz | https://images.unsplash.com/photo-1758186342771-b36aa21f8494 |
+| `h_rueck` | Fotografia Lui Vlad | https://images.unsplash.com/photo-1746005718004-1f992c399428 |
 | `werkbank` | max bushuev | https://images.unsplash.com/photo-1539331586018-346b53b2aaa4 |
 | `zange` | Vitalijus | https://images.unsplash.com/photo-1639776739297-f7e1f21526f4 |
-| `see` | Daniel Stenholm | https://images.unsplash.com/photo-1636730740168-c94f3ab802e6 |
 | `teile` | insung yoon | https://images.unsplash.com/photo-1611396000732-f8c9a933424f |
 
 ## Schriften

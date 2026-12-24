@@ -230,45 +230,26 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Drehscheibe: das Gefaess besteht aus 90 Ringen, jeder mit eigenem Radius. Ziehen verschiebt die Ringe in der Naehe */
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
+  /* Vier Formen: Name, Höhe, Inhalt und ein Satz dazu (Beispielwerte) */
   function scheibe() {
     var box = document.querySelector('[data-scheibe]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), N = 90, w = 0, h = 0, e = 1, cx = 0, boden = 0, K = 0.27, dreh = 0, sicht = true, laeuft = false, vor = 0, zieht = null, nass = 0;
-    var F = { becher: [1.35, [0.44, 0.47, 0.48, 0.48, 0.48, 0.49, 0.5]], schale: [0.78, [0.3, 0.46, 0.64, 0.78, 0.88, 0.95, 1]], vase: [2, [0.4, 0.6, 0.74, 0.7, 0.46, 0.33, 0.46]], flasche: [2.15, [0.5, 0.6, 0.62, 0.55, 0.28, 0.19, 0.24]] };
-    var G = { roh: null, seladon: [146, 196, 176], kobalt: [38, 74, 158], rot: [138, 26, 30], weiss: [238, 238, 232] }, TON = [164, 138, 120];
-    var r = [], ziel = [], hoch = 1, zhoch = 1, glasur = null, alt = null, lauf = 1;
-    function form(n, sofort) { var f = F[n]; zhoch = f[0]; for (var i = 0; i < N; i++) { var p = i / (N - 1) * 6, a = Math.floor(p), b = Math.min(6, a + 1), t = p - a; t = t * t * (3 - 2 * t); ziel[i] = f[1][a] + (f[1][b] - f[1][a]) * t; if (sofort) r[i] = ziel[i]; } if (sofort) hoch = zhoch; }
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); cx = w / 2; e = Math.min(h * 0.245, w * 0.29); boden = h * (w < 760 ? 0.6 : 0.69); }
-    function farbe(f, l) { return 'rgb(' + f.map(function (v) { return Math.max(0, Math.min(255, Math.round(v * l + (l > 1 ? (l - 1) * 60 : 0)))); }).join() + ')'; }
-    function ring(f, y, R, q, glanz) { var g = x.createLinearGradient(cx - R, 0, cx + R, 0); g.addColorStop(0, farbe(f, 0.34 * q)); g.addColorStop(0.16, farbe(f, 0.74 * q)); g.addColorStop(0.34, farbe(f, (glanz ? 1.5 : 1.06) * q)); g.addColorStop(0.44, farbe(f, 1.02 * q)); g.addColorStop(0.72, farbe(f, 0.6 * q)); g.addColorStop(0.93, farbe(f, 0.3 * q)); g.addColorStop(1, farbe(f, 0.42 * q)); x.fillStyle = g; x.beginPath(); x.ellipse(cx, y, R, R * K, 0, 0, 6.2832); x.fill(); }
-    function koerper(f, glanz) { for (var i = 0; i < N; i++) { var s = i ? r[i] - r[i - 1] : 0, q = 1 + Math.max(-0.35, Math.min(0.3, -s * 9)) + (glanz ? 0.014 : 0.03) * Math.sin(i * 0.9 + dreh); ring(f, boden - i / (N - 1) * hoch * e, r[i] * e * (1 + 0.004 * Math.sin(dreh * 2 + i / 14)), q, glanz); } }
-    function malen() {
-      x.clearRect(0, 0, w, h); var S = e * 1.62, y = boden + e * 0.05, i;
-      x.fillStyle = '#0e0c0a'; x.beginPath(); x.ellipse(cx, y + e * 0.17, S, S * K, 0, 0, 6.2832); x.fill(); x.fillRect(cx - S, y, S * 2, e * 0.17);
-      var g = x.createLinearGradient(cx - S, 0, cx + S, 0); g.addColorStop(0, '#4d463f'); g.addColorStop(0.35, '#8c837a'); g.addColorStop(0.6, '#5d554d'); g.addColorStop(1, '#2c2722'); x.fillStyle = g; x.beginPath(); x.ellipse(cx, y, S, S * K, 0, 0, 6.2832); x.fill();
-      x.lineWidth = 1.5; for (i = 0; i < 7; i++) { x.strokeStyle = 'rgba(20,16,12,' + (0.25 + i * 0.02) + ')'; x.beginPath(); x.ellipse(cx, y, S * (0.5 + i * 0.08), S * (0.5 + i * 0.08) * K, 0, dreh * (0.4 + i * 0.02), dreh * (0.4 + i * 0.02) + 4.2); x.stroke(); }
-      x.fillStyle = 'rgba(150,126,108,.9)'; for (i = 0; i < 9; i++) { var a = dreh + i * 0.71, R = S * (0.62 + (i * 37 % 30) / 100); x.beginPath(); x.ellipse(cx + Math.cos(a) * R, y + Math.sin(a) * R * K, 7 + i % 4 * 3, 3, 0, 0, 6.2832); x.fill(); }
-      x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.ellipse(cx + r[0] * e * 0.2, y + 2, r[0] * e * 1.25, r[0] * e * 1.25 * K, 0, 0, 6.2832); x.fill();
-      koerper(alt || TON, !!alt);
-      var oben = boden - hoch * e, Ro = r[N - 1] * e, unten = boden - hoch * e * 0.13;
-      if (glasur && lauf > 0) { x.save(); x.beginPath(); var tief = oben - Ro * K - 4 + (unten - oben + Ro * K) * lauf; x.moveTo(cx - w, oben - Ro * K - 40); for (i = 0; i <= 60; i++) { var t = i / 60 * 2 - 1, wx = cx + t * e * 1.15, bogen = Math.sqrt(Math.max(0, 1 - t * t * 0.9)) * r[8] * e * K, tropf = (Math.sin(i * 0.8) + Math.sin(i * 1.7 + 2)) * e * 0.035; x.lineTo(wx, tief + bogen + tropf); } x.lineTo(cx + w, oben - Ro * K - 40); x.closePath(); x.clip(); koerper(glasur, true); x.restore(); }
-      var f = glasur && lauf > 0.02 ? glasur : alt || TON, D = Ro * 0.9; x.fillStyle = farbe(f, 1.12); x.beginPath(); x.ellipse(cx, oben, Ro, Ro * K, 0, 0, 6.2832); x.fill(); g = x.createLinearGradient(cx - D, 0, cx + D, 0); g.addColorStop(0, farbe(f, 0.22)); g.addColorStop(0.6, farbe(f, 0.42)); g.addColorStop(1, farbe(f, 0.72)); x.fillStyle = g; x.beginPath(); x.ellipse(cx, oben + 1, D, D * K, 0, 0, 6.2832); x.fill();
-      if (zieht && nass > 0) { x.strokeStyle = 'rgba(255,255,255,' + 0.5 * nass + ')'; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, zieht.y, zieht.r * e + 5, (zieht.r * e + 5) * K, 0, 0, Math.PI); x.stroke(); }
-    }
-    function mass2() { var v = 0, cm = 8, i; for (i = 1; i < N; i++) { var q = r[i] * cm * 0.93; v += Math.PI * q * q * (hoch * cm / N); } box.querySelector('[data-hoehe]').textContent = Math.round(hoch * cm) + ' cm'; box.querySelector('[data-inhalt]').textContent = (v / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' l'; }
-    function schritt(t) { if (!sicht) { laeuft = false; return; } var dt = Math.min(50, t - vor); vor = t; dreh += dt * 0.011; for (var i = 0; i < N; i++) r[i] += (ziel[i] - r[i]) * 0.1; hoch += (zhoch - hoch) * 0.1; if (lauf < 1) { lauf = Math.min(1, lauf + dt / 1900); if (lauf === 1) alt = null; } malen(); mass2(); requestAnimationFrame(schritt); }
-    function druecken(ev) { var b = c.getBoundingClientRect(), px = ev.clientX - b.left, py = ev.clientY - b.top, u = (boden - py) / (hoch * e); if (zieht.rand) { zhoch = Math.max(0.55, Math.min(2.35, (boden - py) / e)); } else { var i, k = Math.max(0, Math.min(1, u)) * (N - 1), neu = Math.max(0.16, Math.min(1.08, Math.abs(px - cx) / e - zieht.v)); for (i = 0; i < N; i++) { var q = Math.exp(-Math.pow((i - k) / 11, 2)); ziel[i] = Math.max(0.15, Math.min(1.08, ziel[i] + (neu - ziel[i]) * q * 0.4)); } ziel[0] = Math.min(ziel[0], 0.85); zieht.y = py; zieht.r = r[Math.round(k)]; nass = 1; } }
-    c.addEventListener('pointerdown', function (ev) { var b = c.getBoundingClientRect(), px = ev.clientX - b.left, py = ev.clientY - b.top, u = (boden - py) / (hoch * e), k = Math.round(Math.max(0, Math.min(1, u)) * (N - 1)); if (Math.abs(px - cx) > e * 1.5 || u > 1.5 || u < -0.15) return; ev.preventDefault(); try { c.setPointerCapture(ev.pointerId); } catch (f) {} zieht = { rand: u > 0.93, v: Math.abs(px - cx) / e - r[k], y: py, r: r[k] }; box.classList.add('ist-dran'); });
-    c.addEventListener('pointermove', function (ev) { if (zieht) druecken(ev); }); ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { zieht = null; }); });
-    var F2 = { becher: 'Becher', schale: 'Schale', vase: 'Vase', flasche: 'Flasche' }, m1 = 'Becher', m2 = '';
-    function merken() { box.querySelector('[data-weiter]').dataset.setze = 'Stück=' + m1 + (m2 ? ', ' + m2 : ''); }
-    wahl(box, 'form', function (n) { m1 = F2[n]; form(n, RUHIG); merken(); if (RUHIG) { malen(); mass2(); } });
-    wahl(box, 'glasur', function (n, z) { alt = lauf >= 1 ? glasur : null; glasur = G[n]; lauf = RUHIG ? 1 : 0; if (RUHIG) alt = null; if (!glasur) { alt = null; lauf = 1; } m2 = n === 'roh' ? '' : 'Glasur ' + z.textContent; merken(); if (RUHIG) { malen(); mass2(); } });
-    mass(); form('becher', true); merken(); if (RUHIG) { malen(); mass2(); window.addEventListener('resize', function () { mass(); malen(); }); return; }
-    hoch = zhoch = 0.6; for (var i = 0; i < N; i++) r[i] = ziel[i] = 0.62 - 0.12 * i / N; window.addEventListener('resize', mass);
-    var erst = true; new IntersectionObserver(function (a) { sicht = a[0].isIntersecting; if (sicht && !laeuft) { laeuft = true; vor = performance.now(); requestAnimationFrame(schritt); } if (sicht && erst && a[0].intersectionRatio > 0.5) { erst = false; setTimeout(function () { if (!zieht) form('becher'); }, 900); } }, { threshold: [0, 0.55] }).observe(box);
+    var foto = fotos(box);
+    var G = { becher: ['Becher', '11 cm', '0,4 l', 'Der beste Anfang. Nach zwei Stunden steht meist einer, aus dem man trinken kann.'], schale: ['Schale', '6 cm', '0,6 l', 'Weit aufziehen, bevor der Rand müde wird. Wir halten mit.'], vase: ['Vase', '16 cm', '0,9 l', 'Erst Bauch, dann Hals. Die kommt im Abendkurs dran.'], flasche: ['Flasche', '17 cm', '0,6 l', 'Der enge Hals ist die Kür. Bringen Sie Geduld mit.'] };
+    function zeig(k) { var g = G[k]; box.querySelector('[data-hoehe]').textContent = g[1]; box.querySelector('[data-inhalt]').textContent = g[2]; box.querySelector('[data-satz]').textContent = g[3]; box.querySelector('[data-weiter]').dataset.setze = 'Stück=' + g[0]; foto(k); }
+    wahl(box, 'form', zeig); zeig('becher');
   }
 
   heuteText();

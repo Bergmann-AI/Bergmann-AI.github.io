@@ -227,6 +227,18 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Datumsfelder: frühestens heute */
   function tage() {
     var h = new Date(), text = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
@@ -252,26 +264,22 @@
     if (ruhig) setzen(45); else { setzen(100); setTimeout(function () { fahren(100, 12, 2400); }, 450); }
   }
 
-  /* Vorhangpreis: Stoff nach Breite mal Faltenzugabe, dazu Nähen, Schiene, Montage */
   function rechnen() {
     var box = document.querySelector('[data-rechnen]');
     if (!box) return;
-    var b = box.querySelector('#breite'), h = box.querySelector('#hoehe'), fuellen = Array.prototype.slice.call(box.querySelectorAll('[data-fuelle]')), an = fuellen[1], modell = box.querySelector('.modell'), stoff = document.querySelector('[data-stoff]'), bild = document.querySelector('.bahn img');
+    var b = box.querySelector('#breite'), h = box.querySelector('#hoehe'), fuellen = Array.prototype.slice.call(box.querySelectorAll('[data-fuelle]')), an = fuellen[1], foto = fotos(box), stoff = document.querySelector('[data-stoff]');
     function zahl(z) { return Math.round(z).toLocaleString('de-DE'); }
-    function malen() { modell.style.setProperty('--stoff', 'url("' + (bild.currentSrc || bild.src) + '")'); }
     function los() {
       var br = Number(b.value), ho = Number(h.value), f = Number(an.dataset.fuelle), m = br * f / 100, preis = m * Number(stoff.dataset.meter) + m * 22 + br / 100 * 28 + 65;
       [b, h].forEach(function (r) { r.style.setProperty('--voll', (r.value - r.min) / (r.max - r.min) * 100 + '%'); });
       box.querySelector('[data-b]').textContent = br + ' cm'; box.querySelector('[data-h]').textContent = ho + ' cm';
-      modell.style.setProperty('--b', br / 500); modell.style.setProperty('--h', ho / 290); modell.style.setProperty('--kachel', 100 / Math.max(0.5, br * f / 480) + '%');
       box.querySelector('[data-preis]').textContent = zahl(preis) + ' €';
       box.querySelector('[data-satz]').textContent = m.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' m ' + stoff.textContent + ', genäht, mit Schiene und Montage. Verdunkelnder Futterstoff kostet ' + zahl(m * 14) + ' € mehr.';
       box.querySelector('[data-r-link]').dataset.setze = 'Nachricht=Vorhang ' + br + ' × ' + ho + ' cm, Stoff ' + stoff.textContent + ', Falten ' + an.textContent.toLowerCase() + '.';
     }
     [b, h].forEach(function (r) { r.addEventListener('input', los); });
-    fuellen.forEach(function (k) { k.addEventListener('click', function () { an = k; fuellen.forEach(function (z) { z.setAttribute('aria-pressed', String(z === k)); }); los(); }); });
-    stoffwechsel.push(function (k, img) { stoff = k; bild = img; malen(); los(); });
-    if (bild.complete) malen(); else bild.addEventListener('load', malen);
+    fuellen.forEach(function (k) { k.addEventListener('click', function () { an = k; foto(k.dataset.fuelle); fuellen.forEach(function (z) { z.setAttribute('aria-pressed', String(z === k)); }); los(); }); });
+    stoffwechsel.push(function (k) { stoff = k; los(); });
     los();
   }
 

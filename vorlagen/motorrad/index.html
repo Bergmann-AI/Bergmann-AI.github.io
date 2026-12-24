@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Motorradwerkstatt in Lengerich: Inspektion und Reparatur – Kaltstart</title>
-  <meta name="description" content="Motorradwerkstatt in Lengerich für alle Marken. Fehler nach Drehzahl finden, Inspektion nach Kilometerstand ausrechnen, Termin anfragen.">
+  <meta name="description" content="Motorradwerkstatt in Lengerich für alle Marken. Fehler nach Fahrsituation finden, Inspektion nach Kilometerstand ausrechnen, Termin anfragen.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#08110e">
   <meta name="color-scheme" content="dark">
@@ -66,16 +66,15 @@
   </div>
 </section>
 
-<section class="gas" id="gas" aria-labelledby="gas-t" data-gas data-fehler='{"leerlauf": 1100, "anfahren": 3200, "landstrasse": 5800, "oben": 8900}'>
-  <picture class="gas__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/dunkel-hoch-560.avif 560w, assets/img/dunkel-hoch-840.avif 840w, assets/img/dunkel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/dunkel-hoch-840.webp"><source type="image/avif" srcset="assets/img/dunkel-1280.avif 1280w, assets/img/dunkel-1920.avif 1920w, assets/img/dunkel-2560.avif 2560w" sizes="100vw"><img src="assets/img/dunkel-1920.webp" width="2560" height="1439" alt="Altes Motorrad in einer dunklen Werkstatt" style="background:#14161b" loading="lazy" decoding="async"></picture>
+<section class="gas" id="gas" aria-labelledby="gas-t" data-gas data-fehler='{"leerlauf": "Geht im Leerlauf aus", "anfahren": "Ruckelt beim Anfahren", "landstrasse": "Vibriert ab mittlerer Drehzahl", "oben": "Zieht oben nicht durch"}'>
+  <div class="fotos" data-fotos><div class="fotos__b" data-foto="leerlauf"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/g_uhren-hoch-560.avif 560w, assets/img/g_uhren-hoch-840.avif 840w, assets/img/g_uhren-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/g_uhren-hoch-840.webp"><source type="image/avif" srcset="assets/img/g_uhren-1280.avif 1280w, assets/img/g_uhren-1920.avif 1920w, assets/img/g_uhren-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/g_uhren-1920.webp" width="2560" height="1440" alt="Motorrad mit zwei runden Instrumenten von oben" style="background:#706a68" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="anfahren" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/g_lenker-hoch-560.avif 560w, assets/img/g_lenker-hoch-840.avif 840w, assets/img/g_lenker-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/g_lenker-hoch-840.webp"><source type="image/avif" srcset="assets/img/g_lenker-1280.avif 1280w, assets/img/g_lenker-1920.avif 1920w, assets/img/g_lenker-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/g_lenker-1920.webp" width="2560" height="1439" alt="Lenker und Gabelbrücke eines Motorrads" style="background:#514843" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="landstrasse" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/g_strasse-hoch-560.avif 560w, assets/img/g_strasse-hoch-840.avif 840w, assets/img/g_strasse-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/g_strasse-hoch-840.webp"><source type="image/avif" srcset="assets/img/g_strasse-1280.avif 1280w, assets/img/g_strasse-1920.avif 1920w, assets/img/g_strasse-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/g_strasse-1920.webp" width="2560" height="1439" alt="Blick vom Fahrersitz auf eine Landstraße im Herbstwald" style="background:#43453d" loading="lazy" decoding="async"></picture></div><div class="fotos__b" data-foto="oben" aria-hidden="true"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/g_fahrt-hoch-560.avif 560w, assets/img/g_fahrt-hoch-840.avif 840w, assets/img/g_fahrt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/g_fahrt-hoch-840.webp"><source type="image/avif" srcset="assets/img/g_fahrt-1280.avif 1280w, assets/img/g_fahrt-1920.avif 1920w, assets/img/g_fahrt-2560.avif 2560w" sizes="(max-width: 900px) 130vw, 100vw"><img src="assets/img/g_fahrt-1920.webp" width="2560" height="1440" alt="Motorradfahrer mit Helm auf einer kurvigen Straße" style="background:#7b8f98" loading="lazy" decoding="async"></picture></div></div>
   <div class="gas__blende" aria-hidden="true"></div>
   <div class="wrap gas__in">
-    <canvas class="gas__uhr" aria-hidden="true"></canvas>
     <div class="gas__text">
       <h2 class="titel" id="gas-t">Wann macht es Ärger?</h2>
-      <div class="wahl" role="group" aria-label="Drehzahlbereich wählen" data-wahl="fehler"><button type="button" aria-pressed="true" data-wert="leerlauf">Im Leerlauf</button><button type="button" aria-pressed="false" data-wert="anfahren">Beim Anfahren</button><button type="button" aria-pressed="false" data-wert="landstrasse">Auf der Landstraße</button><button type="button" aria-pressed="false" data-wert="oben">Ganz oben</button></div>
+      <div class="wahl" role="group" aria-label="Wann der Fehler auftritt" data-wahl="fehler"><button type="button" aria-pressed="true" data-wert="leerlauf">Im Leerlauf</button><button type="button" aria-pressed="false" data-wert="anfahren">Beim Anfahren</button><button type="button" aria-pressed="false" data-wert="landstrasse">Auf der Landstraße</button><button type="button" aria-pressed="false" data-wert="oben">Ganz oben</button></div>
       <div class="gas__rat" aria-live="polite"><div data-rat="leerlauf"><h3>Geht an der Ampel aus</h3><p>Oft sind es Vergaser oder Drosselklappen. Reinigen und abgleichen.</p><p class="gas__preis">ab 120 €</p></div><div data-rat="anfahren" hidden><h3>Ruckelt und stottert</h3><p>Zündkerzen, Kupplung oder zu wenig Spannung. Das messen wir zuerst.</p><p class="gas__preis">ab 60 €</p></div><div data-rat="landstrasse" hidden><h3>Vibriert in den Füßen</h3><p>Meist Kette, Radlager oder ein Reifen mit Standplatte vom Winter.</p><p class="gas__preis">ab 90 €</p></div><div data-rat="oben" hidden><h3>Zieht nicht mehr durch</h3><p>Luftfilter, Ventilspiel, Einspritzung. In dieser Reihenfolge.</p><p class="gas__preis">ab 180 €</p></div></div>
-      <div class="gas__knoepfe"><button type="button" class="knopf gas__griff" data-griff>Gas geben, gedrückt halten</button><button type="button" class="knopf knopf--neben" data-ton aria-pressed="false">Ton an</button></div>
+      <a class="knopf knopf--haupt" href="#termin" data-gweiter data-setze="">Mit diesem Fehler kommen</a>
     </div>
   </div>
 </section>
@@ -89,10 +88,12 @@
   </div>
 </section>
 
-<section class="voll" id="halle" aria-labelledby="halle-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1440" alt="Mechaniker arbeitet in der Werkstatt an einem gelben Geländemotorrad" style="background:#574f44" loading="lazy" decoding="async"></picture>
-  <div class="voll__blende" aria-hidden="true"></div>
-  <div class="wrap voll__in"><h2 class="titel" id="halle-t" data-zeigen>Im März wollen alle. <br>Kommen Sie im Januar.</h2>
+<section class="voll wachs w-platte" id="halle" aria-labelledby="halle-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Im März wollen alle. <br>Kommen Sie im Januar.</p></div><div class="wachs__monde" aria-hidden="true"></div>
+  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1440" alt="Mechaniker arbeitet in der Werkstatt an einem gelben Geländemotorrad" style="background:#574f44" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Im März wollen alle. <br>Kommen Sie im Januar.</p></div></div></div>
+  <div class="wachs__lauf" aria-hidden="true"></div>
+  
+  <div class="wrap wachs__text voll__in"><h2 class="titel" id="halle-t" data-zeigen>Im März wollen alle. <br>Kommen Sie im Januar.</h2>
     <dl class="preisliste"><div data-zeigen><dt>Inspektion klein</dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Reifenwechsel, Räder ausgebaut</dt><dd>25 €</dd></div><div data-zeigen style="--i:2"><dt>HU mit Vorabcheck, dienstags</dt><dd>98 €</dd></div><div data-zeigen style="--i:3"><dt>Winterlager je Monat</dt><dd>35 €</dd></div><div data-zeigen style="--i:4"><dt>Abholen im Umkreis von 30 km</dt><dd>45 €</dd></div><div data-zeigen style="--i:5"><dt>Fehler suchen, je halbe Stunde</dt><dd>44 €</dd></div></dl></div>
 </section>
 
@@ -132,5 +133,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

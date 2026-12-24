@@ -1,4 +1,4 @@
-/* Vorlage "Imkerei" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Waben nach Monat und Honigkorb.
+/* Vorlage "Imkerei" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Bienenjahr und Honigkorb.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -230,6 +230,18 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Mengen wählen: Summe mitrechnen und ins Formularfeld „Bestellung“ schreiben.
      Name und Preis stehen in index.html am Element (data-name, data-preis). */
   function korb() {
@@ -257,30 +269,14 @@
     });
     rechnen();
   }
-
-  /* Bienenjahr: Text je Monat, Farbe oben und unten in der Zelle, Fuellstand 0 bis 1 */
-  var MONAT = { 5: ['Mai', 'Es blüht: Raps, Apfel, Löwenzahn', 'Im Glas: Frühling, hell und cremig', '#fff0b8', '#efcf6e', 0.82], 6: ['Juni', 'Es blüht: Robinie, Himbeere, Klee', 'Schwarmzeit: Ein Volk zieht aus und sucht ein neues Haus', '#ffdf73', '#eeb22c', 0.6], 7: ['Juli', 'Es blüht: Linde, Brombeere, Phacelia', 'Im Glas: Linde und Sommer', '#ffcb4a', '#e08f0e', 0.97], 8: ['August', 'Es blüht wenig, im Wald tropft es', 'Im Glas: Wald, dunkel und malzig', '#c56a24', '#6b2c08', 0.9], 12: ['Winter', 'Es blüht nichts', 'Die Bienen sitzen eng zusammen und leben von ihrem Vorrat', '#d9a03c', '#a8660f', 0.3] };
+  /* Bienenjahr: Monat, was blüht, was ins Glas kommt. */
+  var MONAT = { 5: ['Mai', 'Es blüht: Raps, Apfel, Löwenzahn', 'Im Glas: Frühling, hell und cremig'], 6: ['Juni', 'Es blüht: Robinie, Himbeere, Klee', 'Schwarmzeit: Ein Volk zieht aus und sucht ein neues Haus'], 7: ['Juli', 'Es blüht: Linde, Brombeere, Phacelia', 'Im Glas: Linde und Sommer'], 8: ['August', 'Es blüht wenig, im Wald tropft es', 'Im Glas: Wald, dunkel und malzig'], 12: ['Winter', 'Es blüht nichts', 'Die Bienen sitzen eng zusammen und leben von ihrem Vorrat'] };
   function jahr() {
     var box = document.querySelector('[data-jahr]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), w, h, Z = [], m = '7', t0 = 0, n = 0;
-    function zu(a, b) { var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return s - Math.floor(s); }
-    function sechs(px, py, r) { x.beginPath(); for (var i = 0; i < 6; i++) x.lineTo(px + r * Math.cos(i * 1.0472 + 0.5236), py + r * Math.sin(i * 1.0472 + 0.5236)); x.closePath(); }
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1), r, i, j; w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); r = w < 760 ? 30 : Math.max(38, w / 31); Z = []; for (j = -1; j * r * 1.5 < h + r * 2; j++) for (i = -1; i * r * 1.732 < w + r * 2; i++) Z.push({ x: (i + (j & 1 ? 0.5 : 0)) * r * 1.732 + (zu(i, j) - 0.5) * r * 0.07, y: j * r * 1.5 + (zu(j, i) - 0.5) * r * 0.07, r: r, z: zu(i + 3, j + 7), v: 0 }); }
-    function malen(p, jetzt) {
-      var M = MONAT[m], g; g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#e9a51e'); g.addColorStop(0.5, '#d2850e'); g.addColorStop(1, '#a95f08'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-      Z.forEach(function (o) {
-        var r = o.r * 0.875, mitte = Math.hypot(o.x - w * 0.62, o.y - h * 0.5) / Math.hypot(w, h), s = m === '12' ? (o.y < h * 0.42 ? 0.92 : 0.05) : M[5], ziel = Math.max(0, Math.min(1, s + (o.z - 0.55) * (s > 0.9 ? 0.06 : 0.42))), q = Math.max(0, Math.min(1, (p - mitte * 1.1 - o.z * 0.22) * 1.9)); q = 1 - Math.pow(1 - q, 3); var v = ziel * q;
-        x.save(); sechs(o.x, o.y, r); x.clip(); g = x.createRadialGradient(o.x + r * 0.1, o.y + r * 0.2, r * 0.1, o.x, o.y, r * 1.05); g.addColorStop(0, '#2a1203'); g.addColorStop(0.7, '#5a2c07'); g.addColorStop(1, '#a5660f'); x.fillStyle = g; x.fillRect(o.x - r, o.y - r, r * 2, r * 2);
-        if (v > 0.01) { var y = o.y + r - v * r * 2, k = Math.sin(jetzt / 260 + o.z * 9) * r * 0.05 * (1 - q); g = x.createLinearGradient(0, y, 0, o.y + r); g.addColorStop(0, M[3]); g.addColorStop(0.4, M[4]); g.addColorStop(1, M[4]); x.fillStyle = g; x.beginPath(); x.moveTo(o.x - r, y + k); x.quadraticCurveTo(o.x, y - k * 2 + r * 0.05, o.x + r, y + k); x.lineTo(o.x + r, o.y + r); x.lineTo(o.x - r, o.y + r); x.closePath(); x.fill(); x.fillStyle = 'rgba(40,16,0,.2)'; x.beginPath(); x.moveTo(o.x + r, o.y - r); x.lineTo(o.x + r, o.y + r); x.lineTo(o.x - r * 0.3, o.y + r); x.quadraticCurveTo(o.x + r * 0.7, o.y + r * 0.5, o.x + r * 0.62, o.y - r); x.fill(); }
-        var deckel = ziel > 0.86 && o.z > 0.62 ? Math.max(0, Math.min(1, (p - 1.15 - o.z * 0.4) * 2.6)) : 0; if (deckel) { x.globalAlpha = deckel; g = x.createRadialGradient(o.x - r * 0.3, o.y - r * 0.35, r * 0.1, o.x, o.y, r * 1.1); g.addColorStop(0, '#ffdf94'); g.addColorStop(0.6, '#e9ae42'); g.addColorStop(1, '#b87314'); x.fillStyle = g; x.fillRect(o.x - r, o.y - r, r * 2, r * 2); x.fillStyle = 'rgba(120,64,4,.22)'; for (var i = 0; i < 7; i++) { x.beginPath(); x.arc(o.x + (zu(i, o.z * 99) - 0.5) * r * 1.3, o.y + (zu(o.z * 77, i) - 0.5) * r * 1.3, r * 0.05, 0, 6.3); x.fill(); } x.globalAlpha = 1; } else if (v > 0.3) { x.fillStyle = 'rgba(255,255,255,.72)'; x.beginPath(); x.ellipse(o.x - r * 0.36, o.y + r - v * r * 2 + r * 0.3, r * 0.17, r * 0.07, -0.5, 0, 6.3); x.fill(); }
-        x.restore(); sechs(o.x, o.y, r); x.lineWidth = o.r * 0.05; x.strokeStyle = 'rgba(255,214,120,.6)'; x.stroke();
-      });
-    }
-    function lauf(t) { t0 = t0 || t; var p = (t - t0) / 1500; malen(p, t); if (p < 2.1) { var k = n; requestAnimationFrame(function (z) { if (k === n) lauf(z); }); } }
-    function start() { var M = MONAT[m]; box.querySelector('[data-monat]').textContent = M[0]; box.querySelector('[data-blueht]').textContent = M[1]; box.querySelector('[data-glas]').textContent = M[2]; n++; t0 = 0; if (RUHIG) malen(3, 0); else { malen(0, 0); requestAnimationFrame(lauf); } }
-    mass(); start(); window.addEventListener('resize', function () { mass(); n++; malen(3, 0); }); wahl(box, 'monat', function (v) { m = v; start(); }); if (RUHIG) return; n++; malen(0, 0);
-    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { threshold: 0.35 }).observe(box);
+    var foto = fotos(box);
+    function zeigen(m) { var M = MONAT[m]; foto(m); box.querySelector('[data-monat]').textContent = M[0]; box.querySelector('[data-blueht]').textContent = M[1]; box.querySelector('[data-glas]').textContent = M[2]; }
+    wahl(box, 'monat', zeigen); zeigen(7);
   }
 
   heuteText();

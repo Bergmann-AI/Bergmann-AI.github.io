@@ -230,13 +230,24 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Dachstuhl: Balken als Quader, in Stuecke geteilt und von hinten nach vorn gezeichnet. Preis je m2 Dachflaeche */
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
+  /* Preis je Quadratmeter Dachfläche nach Form (Beispielwerte) */
   var SATZ = { sattel: 95, walm: 135, pult: 80 };
   function dach() {
     var box = document.querySelector('[data-dach]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), M = { b: 9, l: 12, n: 40 }, form = 'sattel', B = [], w, h, dreh = -0.62, zeit = 0, alt = 0, sicht = false, an = false, zug = null, frei = 0, q = function (n) { return box.querySelector(n); };
+    var foto = fotos(box), M = { b: 9, l: 12, n: 40 }, form = 'sattel', B = [], q = function (n) { return box.querySelector(n); };
     function bal(a, b, br, ho, t) { B.push({ a: a, b: b, w: br, h: ho, t: t }); }
     function bauen() {
       B = []; var b = M.b / 2, L = M.l, l = L / 2, n = Math.max(6, Math.round(L / 0.8)), i, z, g = Math.min(M.n, form === 'pult' ? 25 : 55) * Math.PI / 180, k = Math.tan(g), H = form === 'pult' ? 2 * b * k : b * k, u = 0.55, s = Math.floor(b / 0.85);
@@ -253,26 +264,9 @@
       } else for (i = 0; i <= n; i++) { z = -l + L * i / n; bal([-b - u, -u * k + 0.22, z], [b + u, H + u * k + 0.22, z], 0.1, 0.24, 2.6 + i / n * 1.8); }
       var F = (M.b + 2 * u) * (L + (form === 'walm' ? 2 * u : 0.8)) / Math.cos(g), V = 0; B.forEach(function (o) { V += Math.hypot(o.a[0] - o.b[0], o.a[1] - o.b[1], o.a[2] - o.b[2]) * o.w * o.h; });
       var de = function (v, s) { return v.toLocaleString('de-DE', { maximumFractionDigits: s || 0 }); }; q('[data-euro]').textContent = de(Math.round(F * SATZ[form] * 0.85 / 500) * 500) + ' bis ' + de(Math.round(F * SATZ[form] * 1.2 / 500) * 500) + ' €'; q('[data-flaeche]').textContent = de(F) + ' m²'; q('[data-holz]').textContent = de(V, 1) + ' m³'; q('[data-balken]').textContent = B.length;
-      box.dataset.H = H;
     }
-    function malen(t) {
-      x.clearRect(0, 0, w, h); var s = w < 760, H = +box.dataset.H, R = Math.max(M.b * 1.15, M.l, 8), co = Math.cos(dreh), si = Math.sin(dreh), ne = 0.2, cn = Math.cos(ne), sn = Math.sin(ne), D = R * 2.6, f = Math.min(w * (s ? 1.72 : 1.42), h * (s ? 1.5 : 2.1)), F = [], Y = Math.max(1.2, H * 0.48), cy = h * (s ? 0.5 : 0.51), cx = w * 0.5;
-      function P(p) { var a = p[0] * co + p[2] * si, b = -p[0] * si + p[2] * co, y = p[1] - Y, z = b * cn - y * sn + D, v = y * cn + b * sn; return [cx + a * f / z, cy - v * f / z, z]; }
-      B.forEach(function (o) {
-        var e = Math.min(1, Math.max(0, (t - o.t) * 2.2)); if (e <= 0) return; e = 1 - Math.pow(1 - e, 3); var ab = (1 - e) * 2.4, a = o.a, b = o.b, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]); d = d.map(function (v) { return v / L; }); var up = Math.abs(d[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], S = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]], sl = Math.hypot(S[0], S[1], S[2]); S = S.map(function (v) { return v / sl; }); var U = [S[1] * d[2] - S[2] * d[1], S[2] * d[0] - S[0] * d[2], S[0] * d[1] - S[1] * d[0]], N = Math.ceil(L / 1.1), i;
-        function E(k, v, r) { return P([a[0] + d[0] * k + S[0] * v * o.w / 2 + U[0] * r * o.h / 2, a[1] + ab + d[1] * k + S[1] * v * o.w / 2 + U[1] * r * o.h / 2, a[2] + d[2] * k + S[2] * v * o.w / 2 + U[2] * r * o.h / 2]); }
-        function flaeche(p, n) { var ar = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]); if (ar <= 0) return; var li = 0.5 + 0.34 * n[1] + 0.26 * (n[0] * -0.55 + n[2] * 0.6), zz = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4, nah = Math.max(0, Math.min(1, (zz - D + R * 0.75) / (R * 1.5))); F.push([zz, p, li, nah, e]); }
-        for (i = 0; i < N; i++) { var k = L * i / N, m = L * (i + 1) / N, A = [E(k, -1, -1), E(k, 1, -1), E(k, 1, 1), E(k, -1, 1)], C = [E(m, -1, -1), E(m, 1, -1), E(m, 1, 1), E(m, -1, 1)], neg = function (v) { return v.map(function (z) { return -z; }); }; flaeche([A[3], A[2], C[2], C[3]], U); flaeche([A[1], A[0], C[0], C[1]], neg(U)); flaeche([A[2], A[1], C[1], C[2]], S); flaeche([A[0], A[3], C[3], C[0]], neg(S)); if (!i) flaeche([A[0], A[1], A[2], A[3]], neg(d)); if (i === N - 1) flaeche([C[1], C[0], C[3], C[2]], d); }
-      });
-      F.sort(function (a, b) { return b[0] - a[0]; }); F.forEach(function (g) { var l = Math.max(0.2, g[2]), n = g[3] * 0.42, r = [246, 200, 134], hi = [217, 232, 245], k = r.map(function (v, i) { return Math.round((v * (0.42 + l * 0.68)) * (1 - n) + hi[i] * n); }); x.globalAlpha = g[4]; x.fillStyle = x.strokeStyle = 'rgb(' + Math.min(255, k[0]) + ',' + Math.min(255, k[1]) + ',' + Math.min(255, k[2]) + ')'; x.lineWidth = 0.7; x.beginPath(); g[1].forEach(function (p, i) { x[i ? 'lineTo' : 'moveTo'](p[0], p[1]); }); x.closePath(); x.fill(); x.stroke(); }); x.globalAlpha = 1;
-      if (t > 6) { var e = Math.min(1, (t - 6) * 1.6), fz = form === 'walm' ? Math.max(0.3, M.l / 2 - M.b / 2) : M.l / 2, p = P([form === 'pult' ? M.b / 2 : 0, H + 0.55, -fz]), r = 0.85 * f / p[2] * e, i; if (r > 1) { ['#c8332b', '#ffffff', '#2456a6'].forEach(function (v, j) { x.strokeStyle = v; x.lineWidth = r * 0.13; x.beginPath(); x.moveTo(p[0] + (j - 1) * r * 0.3, p[1] - r * 0.3); x.quadraticCurveTo(p[0] + (j - 1) * r * 0.9 + Math.sin(t * 1.4 + j) * r * 0.2, p[1] + r * 0.5, p[0] + (j - 1) * r * 0.75 + Math.sin(t * 1.4 + j) * r * 0.35, p[1] + r * 1.25); x.stroke(); }); for (i = 0; i < 46; i++) { var a = i / 46 * 6.2832, z = Math.sin(i * 12.9898) * 43758.5; z -= Math.floor(z); x.strokeStyle = z > 0.5 ? '#2f6b3a' : '#1d4d2a'; x.lineWidth = r * 0.12; x.beginPath(); x.moveTo(p[0] + Math.cos(a) * r * 0.42, p[1] - r * 0.7 + Math.sin(a) * r * 0.42); x.lineTo(p[0] + Math.cos(a + 0.5) * r * (0.66 + z * 0.16), p[1] - r * 0.7 + Math.sin(a + 0.5) * r * (0.66 + z * 0.16)); x.stroke(); } } }
-    }
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); }
-    function neu() { box.querySelectorAll('[data-r]').forEach(function (r) { var k = r.dataset.r, v = +r.value; M[k] = v; r.style.setProperty('--voll', (v - r.min) / (r.max - r.min) * 100 + '%'); q('[data-o="' + k + '"]').textContent = k === 'n' ? Math.min(v, form === 'pult' ? 25 : 55) + '°' : v.toLocaleString('de-DE') + ' m'; }); bauen(); if (!an) malen(RUHIG ? 9 : zeit); }
-    function lauf(t) { if (!sicht) { an = false; return; } var dt = Math.min(0.05, (t - alt) / 1000); alt = t; zeit += dt; if (!zug && t - frei > 1800) dreh += dt * 0.1; malen(zeit); requestAnimationFrame(lauf); }
-    mass(); neu(); window.addEventListener('resize', function () { mass(); if (!an) malen(9); }); box.querySelectorAll('[data-r]').forEach(function (r) { r.addEventListener('input', function () { zeit = Math.max(zeit, 9); neu(); }); }); wahl(box, 'form', function (v) { form = v; zeit = 0; neu(); }); q('[data-richten]').addEventListener('click', function () { zeit = 0; }); if (RUHIG) return;
-    box.addEventListener('pointerdown', function (e) { if (!e.target.closest('input, button, label')) zug = [e.clientX, dreh]; }); window.addEventListener('pointermove', function (e) { if (zug) dreh = zug[1] - (e.clientX - zug[0]) * 0.006; }); ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function () { if (zug) { zug = null; frei = performance.now(); } }); });
-    new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !an) { an = true; alt = performance.now(); requestAnimationFrame(lauf); } }, { threshold: 0.25 }).observe(box);
+    function neu() { box.querySelectorAll('[data-r]').forEach(function (r) { var k = r.dataset.r, v = +r.value; M[k] = v; r.style.setProperty('--voll', (v - r.min) / (r.max - r.min) * 100 + '%'); q('[data-o="' + k + '"]').textContent = k === 'n' ? Math.min(v, form === 'pult' ? 25 : 55) + '°' : v.toLocaleString('de-DE') + ' m'; }); bauen(); q('[data-dweiter]').dataset.setze = 'Vorhaben=Dachstuhl|Nachricht=' + { sattel: 'Satteldach', walm: 'Walmdach', pult: 'Pultdach' }[form] + ', ' + M.b.toLocaleString('de-DE') + ' mal ' + M.l.toLocaleString('de-DE') + ' Meter'; }
+    neu(); box.querySelectorAll('[data-r]').forEach(function (r) { r.addEventListener('input', neu); }); wahl(box, 'form', function (v) { form = v; foto(v); neu(); });
   }
 
   heuteText();

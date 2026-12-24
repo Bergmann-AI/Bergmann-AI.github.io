@@ -7,7 +7,7 @@ Fantasie-Marke „Brauhaus Drei Kessel“. Reines HTML, CSS und JavaScript, kein
 
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
-| 1 | Einstieg | Theke im Vollbild: Hahn halten, der Bildschirm läuft voll Bier bis zum Eichstrich, der Strich kommt auf den Deckel |
+| 1 | Einstieg | Theke im Vollbild, drei Biere mit Foto, Striche und Summe auf dem Deckel |
 | 2 | Karte | Bier wählen, passende Teller werden markiert |
 | 3 | Brautag | Kupferkessel im Vollbild mit fünf Uhrzeiten |
 | 4 | Führung | Personen und Umfang, Preis für die Gruppe |
@@ -35,6 +35,8 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `b_dunkel` | Boris Izmaylov | https://images.unsplash.com/photo-1732765224736-9620df5ac97c |
+| `b_weizen` | Georg Pflueger | https://images.unsplash.com/photo-1592647416745-3db83f5590d7 |
 | `hahn` | Amie Johnson | https://images.unsplash.com/photo-1546622891-02c72c1537b6 |
 | `kessel` | Martin Martz | https://images.unsplash.com/photo-1445140463371-d8036feedc2f |
 | `glas` | Gerrie van der Walt | https://images.unsplash.com/photo-1566633806327-68e152aaf26d |

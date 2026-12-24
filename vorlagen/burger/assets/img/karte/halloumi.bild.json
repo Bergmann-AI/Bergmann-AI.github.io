@@ -1,0 +1,16 @@
+{
+ "name": "halloumi",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#a77a51",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "1723476634131-013b8bbd8a81.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}

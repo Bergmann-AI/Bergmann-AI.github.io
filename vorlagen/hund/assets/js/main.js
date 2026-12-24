@@ -1,4 +1,4 @@
-/* Vorlage "Hundesalon" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Fell zum Bürsten.
+/* Vorlage "Hundesalon" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Pflege nach Fellart.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,56 +227,39 @@
     });
   }
 
+  /* Umschalter: genau ein Knopf ist an */
+  function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
+  var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Datumsfelder: frühestens heute */
   function tage() {
     var h = new Date(), text = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
     document.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = text; });
   }
 
-  /* Fell: Haare auf einer Leinwand, die sich in die Bürstrichtung legen. Gezeichnet wird nur bei Bewegung. */
+  /* Vier Fellarten: das Foto und der Pflegerat wechseln */
   function fell() {
     var box = document.querySelector('[data-fell]');
     if (!box) return;
-    var cv = box.querySelector('[data-leinwand]'), ctx = cv.getContext('2d'), haare = [], w = 0, h = 0, letzt = null, offen = false, strecke = 0, fertig = false;
-    var toene = [['#8a4414', '#d98a45'], ['#96500f', '#e6a25c'], ['#7a3a10', '#c97733'], ['#a35a1c', '#f0b878'], ['#8f4a18', '#de9550']];
-    function zufall(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
-    function anlegen() {
-      var d = Math.min(1.5, window.devicePixelRatio || 1), r = box.getBoundingClientRect(), s = r.width < 700 ? 13 : 17, n = 0, x, y;
-      w = r.width; h = r.height; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); haare = [];
-      for (y = -30; y < h + 10; y += s * 0.8) for (x = -20; x < w + 20; x += s) {
-        n += 1;
-        var wirr = Math.sin(x * 0.007 + Math.cos(y * 0.011) * 2) * 1.5 + (zufall(n) - 0.5) * 1.3;
-        haare.push({ x: x + (zufall(n + 0.3) - 0.5) * s, y: y + (zufall(n + 0.6) - 0.5) * s, a: Math.PI / 2 + wirr, z: null, l: 34 + zufall(n + 0.9) * 26, t: toene[Math.floor(zufall(n + 0.2) * 5)], b: 1.6 + zufall(n + 0.8) * 1.8 });
-      }
-      zeichnen();
-    }
-    function zeichnen() {
-      offen = false; ctx.fillStyle = '#6b3410'; ctx.fillRect(0, 0, w, h); ctx.lineCap = 'round';
-      var bewegt = false;
-      haare.forEach(function (o) {
-        if (o.z !== null) { var u = Math.atan2(Math.sin(o.z - o.a), Math.cos(o.z - o.a)); if (Math.abs(u) > 0.02) { o.a += u * 0.28; bewegt = true; } else o.z = null; }
-        var c = Math.cos(o.a), s = Math.sin(o.a), mx = o.x + c * o.l * 0.5 - s * 4, my = o.y + s * o.l * 0.5 + c * 4, ex = o.x + c * o.l, ey = o.y + s * o.l + 5;
-        ctx.lineWidth = o.b + 1; ctx.strokeStyle = o.t[0]; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(mx, my); ctx.stroke();
-        ctx.lineWidth = o.b; ctx.strokeStyle = o.t[1]; ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo((mx + ex) / 2 - s * 2, (my + ey) / 2 + c * 2, ex, ey); ctx.stroke();
-      });
-      if (bewegt) neu();
-    }
-    function neu() { if (!offen) { offen = true; requestAnimationFrame(zeichnen); } }
-    function kaemmen(x, y) {
-      if (letzt) {
-        var dx = x - letzt[0], dy = y - letzt[1], d = Math.hypot(dx, dy);
-        if (d < 4) return;
-        var a = Math.atan2(dy, dx), r = w < 700 ? 64 : 100;
-        haare.forEach(function (o) { var q = Math.hypot(o.x - x, o.y - y); if (q < r) o.z = a + (o.b - 2.5) * 0.12; });
-        strecke += d; neu();
-        if (!fertig && strecke > w * 6) { fertig = true; box.querySelector('[data-text]').textContent = 'So ist es schön. Zu Hause reichen zehn Minuten, zweimal die Woche. Dann ziept es bei uns auch nicht.'; }
-      }
-      letzt = [x, y];
-    }
-    box.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); kaemmen(e.clientX - r.left, e.clientY - r.top); });
-    box.addEventListener('pointerleave', function () { letzt = null; });
-    box.addEventListener('pointerdown', function () { letzt = null; });
-    var breite = 0; new ResizeObserver(function () { if (box.clientWidth !== breite) { breite = box.clientWidth; anlegen(); } }).observe(box);
+    var foto = fotos(box), RAT = {
+      kurz: 'Einmal die Woche mit dem Gummistriegel. Im Fellwechsel hilft ein Bad mit gründlichem Ausbürsten bei uns.',
+      lang: 'Alle zwei bis drei Tage bürsten, zuerst hinter den Ohren und unter den Achseln. Bei uns alle acht bis zwölf Wochen.',
+      lockig: 'Fast jeden Tag kämmen, sonst verfilzt es bis zur Haut. Bei uns alle sechs bis acht Wochen baden und schneiden.',
+      rau: 'Drahthaar wird getrimmt, nicht geschoren. Bei uns zwei- bis viermal im Jahr, dazwischen einmal die Woche bürsten.'
+    };
+    function zeig(k) { foto(k); box.querySelector('[data-text]').textContent = RAT[k]; }
+    wahl(box, 'fell', zeig); zeig('lang');
   }
 
   heuteText();

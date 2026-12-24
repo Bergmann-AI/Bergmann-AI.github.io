@@ -1,0 +1,16 @@
+{
+ "name": "hero-hoch",
+ "slot": "breit",
+ "widths": [
+  640,
+  960,
+  1280,
+  1597
+ ],
+ "width": 1597,
+ "height": 2129,
+ "color": "#21222a",
+ "sizes": "(min-width: 1280px) 1200px, calc(100vw - 32px)",
+ "source": "1451187580459-43490279c0fa-g.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}

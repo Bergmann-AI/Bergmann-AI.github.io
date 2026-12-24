@@ -8,7 +8,7 @@ Fantasie-Marke „Poolbau Kopfsprung“. Reines HTML, CSS und JavaScript, keine 
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Pool am Haus im Vollbild |
-| 2 | Becken planen | Pool von oben, Länge und Breite per Regler, drei Bauarten, Wasser reagiert auf den Zeiger, Preis und Wassermenge |
+| 2 | Becken planen | Länge und Breite per Regler, drei Bauarten mit Foto, Preis und Wassermenge |
 | 3 | Ausstattung | fünf Extras mit Preis neben Foto |
 | 4 | Ablauf | vier Schritte vor Abendfoto |
 | 5 | Anfrage | Formular, das geplante Becken wird mitgeschickt |
@@ -24,7 +24,7 @@ Mit `?statisch` hinter der Adresse sind alle Einblendungen aus (für Screenshots
 4. **Formular:** `data-empfaenger` am `<form>` auf die echte E-Mail-Adresse setzen. Das Formular öffnet das E-Mail-Programm. Soll die Anfrage direkt ankommen, in `assets/js/main.js` bei `mailto:` den eigenen Dienst (zum Beispiel n8n) eintragen und die Datenschutzerklärung anpassen.
 5. **Öffnungszeiten:** an zwei Stellen gleich halten: Liste in `index.html` und `ZEITEN` oben in `assets/js/main.js` (0 = Sonntag, `null` = geschlossen).
 6. **Adresse:** Einstieg, Kontakt, Fußzeile und den Link „Route planen“.
-7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise, Bauzeiten, Zeiten. Genehmigung hängt vom Bundesland und vom Bebauungsplan ab. Pool, Wasser und Schwimmring in der Planung sind gerechnet, Farbe und Fliesen sind nur ein Beispiel.
+7. **Beispielwerte, die der Kunde liefern oder bestätigen muss:** Preise, Bauzeiten, Zeiten. Genehmigung hängt vom Bundesland und vom Bebauungsplan ab. Die Fotos der Bauarten sind Beispiele, eigene Becken fotografieren.
 8. **Hinweise löschen:** alle Elemente mit `vorlage-hinweis`.
 9. **Impressum und Datenschutz:** mit den echten Angaben füllen.
 10. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live geht.
@@ -35,6 +35,9 @@ Freie Fotos von Unsplash (Unsplash-Lizenz, auch gewerblich, Nennung freiwillig; 
 
 | Datei | Fotograf | Quelle |
 |---|---|---|
+| `b_gfk` | asd asd | https://images.unsplash.com/photo-1786051385612-5fac26efaf88 |
+| `b_folie` | Clay Banks | https://images.unsplash.com/photo-1787237849351-5dcba5f478c4 |
+| `b_beton` | RETRATO INMOBILIARIO | https://images.unsplash.com/photo-1762811054950-b74e0a055c80 |
 | `villa` | Zoshua Colah | https://images.unsplash.com/photo-1711114378509-acc95d490b25 |
 | `abend` | DaYsO | https://images.unsplash.com/photo-1601560896164-834d6f61ea66 |
 | `garten` | Andreas Andreas Conrad | https://images.unsplash.com/photo-1797675596380-6f17f509498d |

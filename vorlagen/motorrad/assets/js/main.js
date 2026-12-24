@@ -230,39 +230,26 @@
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Gas: Drehzahl hat Schwung. Griff halten treibt sie hoch, loslassen faellt zurueck auf den gewaehlten Bereich.
-     Helligkeit der Halle, Zittern und Motorklang haengen an derselben Zahl. Ton nur auf Knopfdruck. */
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
+  /* Fehlersuche: vier Lagen, Rat und Preis stehen in index.html */
   function gas() {
     var box = document.querySelector('[data-gas]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), bild = box.querySelector('.gas__bild'), F = JSON.parse(box.dataset.fehler), griff = box.querySelector('[data-griff]'), ton = box.querySelector('[data-ton]'), w, soll = 1100, n = RUHIG ? 1100 : 0, zu = false, an = false, sicht = false, art = 'leerlauf', letzt = 0, halt = 0, A = null, laut = false, voll = 11000;
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; c.width = w * d; c.height = w * d; x.setTransform(d, 0, 0, d, 0, 0); }
-    function winkel(v) { return Math.PI * (0.75 + 1.5 * v / voll); }
-    function malen(v) {
-      var R = w * 0.48, i, a, g; x.clearRect(0, 0, w, w); x.save(); x.translate(w / 2, w / 2); g = x.createLinearGradient(0, -R, 0, R); g.addColorStop(0, '#1b2b24'); g.addColorStop(1, '#0a120f'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, R, 0, 6.3); x.fill(); x.lineWidth = w * 0.016; x.strokeStyle = '#d8e2dc'; x.stroke(); x.lineWidth = w * 0.004; x.strokeStyle = '#4a5f55'; x.beginPath(); x.arc(0, 0, R * 0.955, 0, 6.3); x.stroke();
-      x.lineWidth = w * 0.026; x.strokeStyle = '#ff5a3c'; x.beginPath(); x.arc(0, 0, R * 0.87, winkel(9500), winkel(11000)); x.stroke(); x.fillStyle = '#eef7f2'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      for (i = 0; i <= 44; i++) { a = winkel(i * 250); var gz = i % 4 === 0; x.strokeStyle = i >= 38 ? '#ffd9d0' : '#eef7f2'; x.lineWidth = w * (gz ? 0.009 : 0.004); x.beginPath(); x.moveTo(Math.cos(a) * R * 0.91, Math.sin(a) * R * 0.91); x.lineTo(Math.cos(a) * R * (gz ? 0.79 : 0.85), Math.sin(a) * R * (gz ? 0.79 : 0.85)); x.stroke(); if (gz) { x.font = '400 ' + w * 0.068 + 'px "Fugaz One"'; x.fillText(String(i / 4), Math.cos(a) * R * 0.66, Math.sin(a) * R * 0.66); } }
-      x.fillStyle = '#eef7f2'; x.font = '400 ' + w * 0.085 + 'px "Fugaz One"'; x.fillText((Math.round(v / 50) * 50).toLocaleString('de-DE'), 0, R * 0.5); x.font = '500 ' + w * 0.036 + 'px "Chivo"'; x.fillStyle = '#a9bfb4'; x.fillText('Umdrehungen je Minute', 0, R * 0.66);
-      a = winkel(v); x.save(); x.rotate(a); x.fillStyle = 'rgba(0,0,0,.4)'; x.beginPath(); x.moveTo(-R * 0.16, R * 0.045); x.lineTo(R * 0.82, R * 0.03); x.lineTo(-R * 0.16, R * 0.075); x.fill(); x.fillStyle = '#ff5a3c'; x.beginPath(); x.moveTo(-R * 0.17, -R * 0.026); x.lineTo(R * 0.84, -R * 0.006); x.lineTo(R * 0.84, R * 0.006); x.lineTo(-R * 0.17, R * 0.026); x.closePath(); x.fill(); x.restore(); g = x.createLinearGradient(0, -R * 0.1, 0, R * 0.1); g.addColorStop(0, '#dfe8e3'); g.addColorStop(1, '#5c6d64'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, R * 0.085, 0, 6.3); x.fill(); x.restore();
-      var h = v / voll; bild.style.filter = 'brightness(' + (0.5 + 1.75 * h).toFixed(3) + ')';
-    }
-    function zeigen(k) { if (k === art) return; art = k; box.querySelectorAll('[data-rat]').forEach(function (e) { e.hidden = e.dataset.rat !== k; }); box.querySelectorAll('[data-wert]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.wert === k)); }); }
-    function bereich(v) { return v < 2200 ? 'leerlauf' : v < 4500 ? 'anfahren' : v < 7500 ? 'landstrasse' : 'oben'; }
-    /* Motorklang: Pulsfolge eines Zweizylinders, durch Verzerrer und Tiefpass */
-    function klang() { var K = window.AudioContext || window.webkitAudioContext; if (!K || A) return; var k = new K(), o = k.createOscillator(), o2 = k.createOscillator(), v = k.createWaveShaper(), t = k.createBiquadFilter(), g = k.createGain(), m = k.createGain(), s = new Float32Array(256), i, len = k.sampleRate, b = k.createBuffer(1, len, len), d = b.getChannelData(0), r = k.createBufferSource(), rg = k.createGain(); for (i = 0; i < 256; i++) { var u = i / 128 - 1; s[i] = Math.tanh(u * 3.2) * 0.8 + 0.2 * Math.sin(u * 9); } v.curve = s; o.type = 'sawtooth'; o2.type = 'square'; t.type = 'lowpass'; t.Q.value = 2.5; for (i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; r.buffer = b; r.loop = true; rg.gain.value = 0.05; m.gain.value = 0.5; g.gain.value = 0; o.connect(v); o2.connect(m); m.connect(v); r.connect(rg); rg.connect(v); v.connect(t); t.connect(g); g.connect(k.destination); o.start(); o2.start(); r.start(); A = { k: k, o: o, o2: o2, t: t, g: g }; }
-    function hoeren() { if (!A) return; var t = A.k.currentTime, f = Math.max(9, n / 60) * (0.99 + 0.02 * Math.random()); A.o.frequency.setTargetAtTime(f, t, 0.02); A.o2.frequency.setTargetAtTime(f * 0.5, t, 0.02); A.t.frequency.setTargetAtTime(170 + n * 0.16, t, 0.03); A.g.gain.setTargetAtTime(laut && sicht ? 0.05 + 0.1 * n / voll : 0, t, 0.06); }
-    function lauf(t) { if (!sicht) { an = false; hoeren(); return; } var dt = Math.min(0.05, (t - letzt) / 1000); letzt = t; if (zu) { n += (12600 - n) * dt * 1.15; if (n > 10700) n -= 900 + 300 * Math.random(); halt = t; } else if (t - halt > 900 || halt === 0) n += (soll - n) * dt * 2.6; else n += -n * dt * 0.12; if (zu) zeigen(bereich(n)); else if (halt) { soll = F[art]; } var v = n + Math.sin(t / 43) * 28 + Math.sin(t / 17) * 14; malen(Math.max(0, v)); var z = zu ? n / voll * 2.2 : 0; box.style.setProperty('--zx', (Math.random() - 0.5) * z + 'px'); box.style.setProperty('--zy', (Math.random() - 0.5) * z + 'px'); hoeren(); requestAnimationFrame(lauf); }
-    mass(); malen(n); window.addEventListener('resize', function () { mass(); malen(n); }); if (document.fonts) document.fonts.load('400 40px "Fugaz One"').then(function () { malen(n); });
-    wahl(box, 'fehler', function (k) { zeigen(k); soll = F[k]; halt = 0; if (RUHIG) { n = soll; malen(n); } });
-    ton.addEventListener('click', function () { klang(); laut = !laut; if (A) A.k.resume(); ton.setAttribute('aria-pressed', String(laut)); ton.textContent = laut ? 'Ton aus' : 'Ton an'; if (laut && !zu) n = Math.max(n, 2600); hoeren(); });
-    if (RUHIG) { griff.addEventListener('click', function () { var K = Object.keys(F), k = K[(K.indexOf(art) + 1) % K.length]; zeigen(k); n = F[k]; malen(n); }); return; }
-    function an_(e) { if (e.type === 'keydown' && (e.repeat || (e.key !== ' ' && e.key !== 'Enter'))) return; e.preventDefault(); zu = true; griff.classList.add('ist-zu'); } function ab() { zu = false; griff.classList.remove('ist-zu'); }
-    griff.addEventListener('pointerdown', an_); griff.addEventListener('keydown', an_); window.addEventListener('pointerup', ab); window.addEventListener('pointercancel', ab); window.addEventListener('keyup', ab); griff.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !an) { an = true; letzt = performance.now(); requestAnimationFrame(lauf); } }, { threshold: 0.15 }).observe(box);
+    var foto = fotos(box), F = JSON.parse(box.dataset.fehler), weiter = box.querySelector('[data-gweiter]');
+    function zeigen(k) { box.querySelectorAll('[data-rat]').forEach(function (e) { e.hidden = e.dataset.rat !== k; }); weiter.dataset.setze = 'Nachricht=' + F[k]; foto(k); }
+    wahl(box, 'fehler', zeigen); zeigen('leerlauf');
   }
-
-  /* Kilometerstand: Intervalle durchrechnen. Faellig heisst: in den letzten 2000 km ueberschritten oder genau erreicht */
   function kilometer() {
     var box = document.querySelector('[data-km]'); if (!box) return; var r = box.querySelector('input'), T = JSON.parse(box.dataset.teile), W = Array.prototype.slice.call(box.querySelectorAll('.walze i')), L = Array.prototype.slice.call(box.querySelectorAll('[data-teil]')), knopf = box.querySelector('[data-km-weiter]');
     function setzen() { var k = +r.value, s = 0, z = String(k).padStart(5, '0'), da = []; r.style.setProperty('--voll', (k - 1000) / 59000 * 100 + '%'); W.forEach(function (e, i) { e.style.transform = 'translateY(' + -z[i] / 11 * 100 + '%)'; }); L.forEach(function (e, i) { var t = T[i], rest = k % t[1], f = k >= t[1] && rest < 2000; e.classList.toggle('ist-dran', f); e.querySelector('[data-wann]').textContent = f ? t[2] + ' €' : 'in ' + (t[1] - rest).toLocaleString('de-DE') + ' km'; if (f) { s += t[2]; da.push(t[0]); } }); box.querySelector('[data-summe]').textContent = s ? s.toLocaleString('de-DE') + ' €' : 'nichts'; knopf.dataset.setze = 'Worum geht es=Inspektion|Kilometerstand=' + k + '|Nachricht=' + (da.length ? 'Fällig laut Rechner: ' + da.join(', ') : 'Laut Rechner ist nichts fällig. Bitte einmal durchsehen.'); }

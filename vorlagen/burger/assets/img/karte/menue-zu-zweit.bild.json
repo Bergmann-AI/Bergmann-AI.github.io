@@ -1,0 +1,16 @@
+{
+ "name": "menue-zu-zweit",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#8f7261",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "1778221489553-9730e52f46fe.jpg",
+ "profile": "Display P3"
+}
