@@ -1,4 +1,4 @@
-/* Vorlage "Brauhaus und Gasthausbrauerei" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Bier zapfen.
+/* Vorlage "Brauhaus und Gasthausbrauerei" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Bierdeckel.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,52 +227,33 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Datumsfelder: frühestens heute */
   function tage() {
     var h = new Date(), text = h.getFullYear() + '-' + ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
     document.querySelectorAll('input[type="date"]').forEach(function (d) { d.min = text; });
   }
 
-  /* Zapfen: Bier steigt auf der Leinwand, solange der Hahn gehalten wird. Eichstrich = 0,5 l. */
+  /* Bierdeckel: Sorte wählen, das Foto wechselt, jeder Strich zählt den Preis dazu */
   function zapfen() {
     var box = document.querySelector('[data-zapfen]');
     if (!box) return;
-    var cv = box.querySelector('canvas'), x = cv.getContext('2d'), hahn = box.querySelector('[data-hahn]'), sorten = Array.prototype.slice.call(box.querySelectorAll('[data-bier]')), eich = box.querySelector('.eich'), satz = box.querySelector('[data-satz]'), ruhig = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var an = sorten[0], stand = 0, schaum = 0, auf = false, fertig = false, leert = false, summe = 0, zahl = 0, blasen = [], w = 0, h = 0, d = 1, laeuft = false, zuletzt = 0, ziel = 0, sicht = true;
-    var MARKE = 0.56; eich.style.bottom = MARKE * 100 + '%';
-    function mass() { var r = box.getBoundingClientRect(); w = r.width; h = r.height; d = Math.min(1.5, window.devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-    function rgb(f) { var n = parseInt(f.slice(1), 16); return (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
-    function kante(px, t, y, s) { return y + Math.sin(px * 0.011 + t * 0.0021) * s + Math.sin(px * 0.023 - t * 0.0014) * s * 0.6; }
-    var KOPF = []; for (var q = 0; q < 260; q++) KOPF.push([Math.random(), Math.random(), 0.3 + Math.random() * 0.7]);
-    function malen(t) {
-      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); if (stand <= 0.002) return;
-      var y = h - stand * h, s = auf ? 9 : 3, f = Math.min(schaum, 1) * Math.min(h * 0.1, 88), v = x.createLinearGradient(0, y, 0, h), i, px; v.addColorStop(0, 'rgba(' + rgb(an.dataset.hell) + ',' + an.dataset.dicht + ')'); v.addColorStop(1, 'rgba(' + rgb(an.dataset.tief) + ',' + Math.min(0.97, Number(an.dataset.dicht) + 0.08) + ')');
-      x.fillStyle = v; x.beginPath(); x.moveTo(0, h); for (px = 0; px <= w + 24; px += 24) x.lineTo(px, kante(px, t, y, s)); x.lineTo(w, h); x.fill();
-      blasen.forEach(function (b) { var by = b.y; if (by < y + 6) return; x.globalAlpha = 0.5 * b.a; x.strokeStyle = '#fff6dc'; x.lineWidth = 1.1; x.beginPath(); x.arc(b.x + Math.sin(by * 0.03 + b.p) * 3, by, b.r, 0, 6.3); x.stroke(); }); x.globalAlpha = 1;
-      if (f > 1) { var n = Math.min(260, Math.round(w / 6)); x.fillStyle = '#f4e8cf'; x.beginPath(); x.moveTo(0, y + 10); for (px = 0; px <= w + 24; px += 24) x.lineTo(px, kante(px, t, y + 7, s)); for (px = w + 24; px >= 0; px -= 24) x.lineTo(px, kante(px, t, y - f * 0.72, s * 0.7)); x.fill();
-        for (i = 0; i < n; i++) { var k = KOPF[i], kx = k[0] * w, kr = (8 + 26 * k[2]) * (0.45 + 0.55 * Math.min(1, schaum)), ky = kante(kx, t, y - f * 0.68 + (k[1] - 0.45) * f * 0.36, s * 0.7); x.fillStyle = k[1] < 0.35 ? '#fffaf0' : k[1] < 0.7 ? '#f8eed9' : '#eedfc0'; x.beginPath(); x.arc(kx, ky, kr, 0, 6.3); x.fill(); }
-        x.fillStyle = 'rgba(190,150,90,.28)'; for (i = 0; i < n; i += 2) { var c = KOPF[i]; x.beginPath(); x.arc(c[1] * w, y - f * 0.55 * c[2] + 2, 1.6 + c[0] * 3, 0, 6.3); x.fill(); } }
-    }
-    function schritt(t) {
-      if (!laeuft) return; var dt = Math.min(50, t - zuletzt || 16); zuletzt = t;
-      if (leert) { stand -= dt / 700; schaum = Math.max(0, schaum - dt / 900); if (stand <= 0) { stand = 0; leert = false; fertig = false; } }
-      else if (auf || ziel > stand) { stand = Math.min(0.665, stand + dt / 4600); schaum = Math.min(1, schaum + dt / 900); if (!auf && stand >= ziel) { ziel = 0; wertung(false); } if (stand >= 0.66 && auf) los(false); }
-      else schaum += (0.42 - schaum) * dt / 2600 * (stand > 0 ? 1 : 0);
-      if (stand > 0.03 && blasen.length < (auf ? 130 : 60) && Math.random() < (auf ? 0.9 : 0.35)) blasen.push({ x: Math.random() * w, y: h + 8, r: 1 + Math.random() * 3.4, a: 0.4 + Math.random() * 0.6, v: 0.05 + Math.random() * 0.12, p: Math.random() * 6 });
-      blasen = blasen.filter(function (b) { b.y -= b.v * dt * (1 + b.r * 0.25); return b.y > h - stand * h; }); malen(t); if (sicht) requestAnimationFrame(schritt); else laeuft = false;
-    }
-    function an_() { if (ruhig) { malen(0); return; } if (!laeuft && sicht) { laeuft = true; zuletzt = 0; requestAnimationFrame(schritt); } }
+    var foto = fotos(box), sorten = [].slice.call(box.querySelectorAll('[data-bier]')), satz = box.querySelector('[data-satz]'), an = sorten[0], summe = 0, zahl = 0;
     function geld(v) { return v.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €'; }
     function strich() { var s = box.querySelector('[data-striche]'), i = zahl++, g = Math.floor(i / 5), n = i % 5, X = 8 + g * 58, p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); if (g > 3) return; p.setAttribute('d', n < 4 ? 'M' + (X + n * 10) + ' 5c1.500 11-1 22 .5 34' : 'M' + (X - 6) + ' 33c14-6 28-16 44-24'); p.setAttribute('pathLength', '1'); s.appendChild(p); }
-    function wertung(echt) { var a = stand - MARKE; if (a < -0.025) { satz.textContent = echt ? 'Da fehlt noch was. Weiter halten.' : 'Bis zum Strich fehlt noch etwas. Jetzt Sie.'; return; } fertig = true; if (a <= 0.035) { summe += Number(an.dataset.eur.replace(',', '.')); satz.textContent = 'Genau auf den Strich. ' + an.dataset.bier + ', ' + an.dataset.eur + ' €.'; strich(); box.querySelector('[data-summe]').textContent = geld(summe); } else satz.textContent = 'Übergelaufen. Das geht aufs Haus.'; hahn.textContent = 'Neues Glas'; }
-    function los(z) { if (z) { if (fertig) { leert = true; hahn.textContent = 'Halten und zapfen'; satz.textContent = 'Frisches Glas. Hahn auf.'; an_(); return; } if (leert) return; ziel = 0; auf = true; if (ruhig) { stand = MARKE; schaum = 0.6; } hahn.classList.add('ist-auf'); an_(); } else if (auf) { auf = false; hahn.classList.remove('ist-auf'); wertung(true); } }
-    hahn.addEventListener('pointerdown', function (e) { if (e.button) return; try { hahn.setPointerCapture(e.pointerId); } catch (f) { /* ohne Zeiger */ } los(true); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { hahn.addEventListener(n, function () { los(false); }); }); hahn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    hahn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); los(true); } }); hahn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); los(false); } });
-    sorten.forEach(function (k) { k.addEventListener('click', function () { an = k; sorten.forEach(function (z) { z.setAttribute('aria-pressed', String(z === k)); }); auf = false; fertig = false; hahn.textContent = 'Halten und zapfen'; satz.textContent = k.dataset.bier + ', 0,5 l für ' + k.dataset.eur + ' €. Hahn auf.'; if (ruhig) malen(0); else { if (stand > 0.02) { leert = true; } ziel = 0; an_(); } }); });
-    window.addEventListener('resize', function () { mass(); malen(0); }); mass();
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && stand > 0) an_(); }).observe(box);
-    if (ruhig) { stand = 0.4; schaum = 0.6; for (var i = 0; i < 60; i++) blasen.push({ x: Math.random() * w, y: h - Math.random() * h * 0.38, r: 1 + Math.random() * 3, a: 0.7, v: 0, p: i }); malen(0); }
-    else setTimeout(function () { if (!stand && !auf) { ziel = 0.4; an_(); } }, 1100);
+    sorten.forEach(function (b) { b.addEventListener('click', function () { an = b; sorten.forEach(function (k) { k.setAttribute('aria-pressed', String(k === b)); }); foto(b.dataset.bier); satz.textContent = b.dataset.bier + ', 0,5 Liter, ' + b.dataset.eur + ' €. ' + b.dataset.satz2 + '.'; }); });
+    box.querySelector('[data-hahn]').addEventListener('click', function () { if (zahl >= 20) { satz.textContent = 'Der Deckel ist voll. Ein Wasser vielleicht?'; return; } summe += Number(an.dataset.eur.replace(',', '.')); strich(); box.querySelector('[data-summe]').textContent = geld(summe); satz.textContent = zahl === 1 ? 'Ein ' + an.dataset.bier + ' steht auf dem Deckel.' : zahl + ' Biere stehen auf dem Deckel.'; });
   }
 
   /* Passt dazu: Bier waehlen, passende Teller nach vorn */
