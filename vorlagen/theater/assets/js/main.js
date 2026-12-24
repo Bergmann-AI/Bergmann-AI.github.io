@@ -1,4 +1,4 @@
-/* Vorlage "Theater" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Vorhang und Spielplan.
+/* Vorlage "Theater" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Spielplan.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,42 +227,28 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Buehne: Titel als Buchstaben im Gegenlicht, davor das Vorhangfoto in senkrechten Streifen.
-     Beim Oeffnen schiebt die vordere Kante den Stoff zusammen, der Rest haengt still, bis er an der Reihe ist. */
+  /* Spielplan: Foto und Text je Stück wechseln */
   function buehne() {
     var box = document.querySelector('[data-buehne]');
     if (!box) return;
-    var c = box.querySelector('canvas'), x = c.getContext('2d'), im = box.querySelector('.buehne__bild img'), S = Array.prototype.slice.call(box.querySelectorAll('[data-stueck]')), karte = box.querySelector('[data-karte]'), w, h, auf = 0, zug = 0, titel = S[0].dataset.buehnentitel.split('|'), an = false, folge = 0, N = 90, staub = [];
-    for (var i = 0; i < 46; i++) staub.push([Math.random(), Math.random(), Math.random()]);
-    function mass() { var d = Math.min(2, window.devicePixelRatio || 1); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); }
-    function licht(t) {
-      var g, s = w < 760, fy = h * (s ? 0.52 : 0.6), mx = w / 2, i; x.fillStyle = '#0d0504'; x.fillRect(0, 0, w, h);
-      g = x.createRadialGradient(mx, fy, 0, mx, fy, w * (s ? 0.9 : 0.5)); g.addColorStop(0, '#ffcf9c'); g.addColorStop(0.3, '#c2723c'); g.addColorStop(0.68, '#4a1d10'); g.addColorStop(1, '#0d0504'); x.save(); x.beginPath(); x.rect(0, fy, w, h - fy); x.clip(); x.translate(0, fy); x.scale(1, 0.55); x.translate(0, -fy); x.fillStyle = g; x.fillRect(0, fy, w, (h - fy) * 2); x.restore();
-      x.strokeStyle = 'rgba(20,6,2,.5)'; for (i = -22; i <= 22; i++) { x.lineWidth = 1.5; x.beginPath(); x.moveTo(mx + i * w * 0.028, fy); x.lineTo(mx + i * w * 0.115, h); x.stroke(); }
-      var n = titel.length, z = 0.94, gr = 200, L; x.font = '400 200px "Yeseva One"'; L = Math.max.apply(0, titel.map(function (v) { return x.measureText(v).width; })); gr = Math.min(200 * w * (s ? 0.86 : 0.66) / L, h * (n > 1 ? 0.185 : 0.3)); x.font = '400 ' + gr + 'px "Yeseva One"'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-      g = x.createLinearGradient(0, 0, 0, fy); g.addColorStop(0, 'rgba(255,214,170,.5)'); g.addColorStop(1, 'rgba(255,190,130,.1)'); x.fillStyle = g; x.beginPath(); x.moveTo(mx - w * 0.012, 0); x.lineTo(mx + w * 0.012, 0); x.lineTo(mx + w * (s ? 0.5 : 0.36), fy); x.lineTo(mx - w * (s ? 0.5 : 0.36), fy); x.closePath(); x.fill();
-      x.fillStyle = 'rgba(255,232,206,.7)'; staub.forEach(function (o) { var k = (o[1] + t / 60000 * (0.4 + o[2])) % 1, px = mx + (o[0] - 0.5) * w * 0.7 * k + Math.sin(t / 2400 + o[2] * 9) * 9; x.globalAlpha = 0.16 + 0.4 * o[2] * Math.sin(k * 3.14); x.beginPath(); x.arc(px, k * fy, 0.7 + o[2] * 1.2, 0, 6.3); x.fill(); }); x.globalAlpha = 1;
-      titel.forEach(function (v, i) { var y = (n - 1 - i) * gr * z; x.save(); x.translate(mx, fy); x.transform(1, 0, 0, -0.95, 0, 0); x.fillStyle = 'rgba(16,4,1,.78)'; x.fillText(v, 0, -y); x.restore(); });
-      titel.forEach(function (v, i) { var y = fy - (n - 1 - i) * gr * z, k; for (k = 7; k > 0; k--) { x.fillStyle = '#6b2f17'; x.fillText(v, mx, y - k * gr * 0.006); } g = x.createLinearGradient(0, y - gr * 0.75, 0, y); g.addColorStop(0, '#fff3e4'); g.addColorStop(1, '#f2a867'); x.fillStyle = g; x.fillText(v, mx, y); });
-    }
-    function stoff(p, t) {
-      if (!im.naturalWidth) { x.fillStyle = '#6d0d14'; x.fillRect(0, 0, w, h); return; } var iw = im.naturalWidth, ih = im.naturalHeight, m = Math.max(w / iw, h / ih), sw = w / m, sh = h / m, sx = (iw - sw) / 2, sy = (ih - sh) / 2, W = w / 2, R = w < 760 ? 0.13 : 0.19, E = W * (1 - p * (1 - R)), i, a, b, u, H = h + 6;
-      function ort(u) { var A = u * W, B = E - (1 - u) * W * R * 1, d = B - A, k = w * 0.02; return A + (d - Math.sqrt(d * d + k * k)) / 2 + k / 2; }
-      [0, 1].forEach(function (r) { x.save(); if (r) { x.translate(w, 0); x.scale(-1, 1); } for (i = 0; i < N; i++) { u = i / N; a = ort(u); b = ort((i + 1) / N); var eng = Math.max(0, 1 - (b - a) / (W / N)), fal = Math.sin(i * 1.900), lag = zug * eng * 26, saum = 5 * Math.sin(i * 0.9) * eng; x.save(); x.transform(1, 0, -lag / h, 1, 0, 0); x.drawImage(im, r ? iw - sx - (u + 1 / N) * sw / 2 : sx + u * sw / 2, sy, sw / 2 / N, sh, a, -3, b - a + 0.8, H - saum - 10 * p); x.fillStyle = 'rgba(10,0,1,' + (0.5 * eng * (0.5 + 0.5 * fal)).toFixed(3) + ')'; x.fillRect(a, -3, b - a + 0.8, H); x.restore(); } if (p > 0.01) { var g = x.createLinearGradient(E, 0, E + w * 0.05, 0); g.addColorStop(0, 'rgba(6,1,1,' + 0.75 * Math.min(1, p * 4) + ')'); g.addColorStop(1, 'rgba(6,1,1,0)'); x.fillStyle = g; x.fillRect(E, 0, w * 0.05, h); } x.restore(); });
-    }
-    function malen(t) { if (auf > 0.002) licht(t); stoff(auf, t); }
-    function lauf(t) { if (!an) return; malen(t); requestAnimationFrame(lauf); }
-    function ziehen(zu, dauer, fertig) { var a = auf, t0 = performance.now(), nr = ++folge; (function s(t) { if (nr !== folge) return; var p = Math.min(1, Math.max(0, (t - t0) / dauer)), v = auf; auf = a + (zu - a) * (p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2); zug += ((auf - v) * 70 - zug) * 0.2; if (p < 1) requestAnimationFrame(s); else if (fertig) fertig(); })(t0); }
-    function setzen(k) { S.forEach(function (e) { e.hidden = e.dataset.stueck !== k; if (!e.hidden) { titel = e.dataset.buehnentitel.split('|'); karte.dataset.setze = 'Stück=' + e.querySelector('h3').textContent; } }); }
-    box.classList.add('mit-stoff'); mass(); window.addEventListener('resize', function () { mass(); malen(performance.now()); });
-    wahl(box, 'stueck', function (k) { if (RUHIG) { setzen(k); malen(0); return; } ziehen(0, 750, function () { setzen(k); setTimeout(function () { ziehen(1, 1700); }, 260); }); });
-    function still() { malen(0); } if (RUHIG) { auf = 1; still(); im.addEventListener('load', still); if (document.fonts) { document.fonts.load('400 40px "Yeseva One"').then(still); document.fonts.ready.then(still); } return; }
-    if (document.fonts) document.fonts.load('400 40px "Yeseva One"'); malen(0); im.addEventListener('load', function () { malen(0); });
-    var los = false; new IntersectionObserver(function (e) { var s = e[0].isIntersecting; if (s && !an) { an = true; requestAnimationFrame(lauf); } if (!s) an = false; if (e[0].intersectionRatio > 0.55 && !los) { los = true; setTimeout(function () { ziehen(1, 2300); }, 350); } }, { threshold: [0, 0.56] }).observe(box);
+    var foto = fotos(box), karte = box.querySelector('[data-karte]'), S = [].slice.call(box.querySelectorAll('[data-stueck]'));
+    wahl(box, 'stueck', function (k) { foto(k); S.forEach(function (e) { e.hidden = e.dataset.stueck !== k; if (!e.hidden) karte.dataset.setze = 'Stück=' + e.querySelector('h3').textContent; }); });
   }
 
   heuteText();
