@@ -41,7 +41,7 @@
 <!--
   VORLAGE "Burger" (Bergmann AI): dunkle, edle Seite für ein Burger-Restaurant, aufgebaut wie eine Werbung.
   Fantasie-Marke "Glut". Für einen Kunden: Name, Logo, Adresse, Telefon, Öffnungszeiten (auch in assets/js/main.js, ZEITEN),
-  Gerichte und Preise ersetzen. Fotos der Gerichte kommen in die Felder mit data-foto (README.md).
+  Gerichte, Preise und Fotos ersetzen: Felder mit data-foto (README.md).
   Art: place (Restaurant). Dunkel, drei Videos ohne Ton und Scroll-Video: ausdrücklicher Wunsch des Inhabers (16.12.2026).
   Name, Preise, Zeiten und Adresse sind Beispielwerte.
 -->
@@ -230,7 +230,7 @@
     </div>
   </section>
 
-  <!-- 4 · Speisekarte: Burger und Menüs. Fotos folgen: je Gericht ein Feld mit data-foto. -->
+  <!-- 4 · Speisekarte: Burger und Menüs, je Gericht ein Feld mit data-foto. -->
   <section class="karte" id="karte" aria-labelledby="karte-titel">
     <div class="wrap">
       <div class="karte__kopf">
@@ -249,34 +249,34 @@
           <h3 class="tafel__titel">Burger</h3>
           <ul class="gerichte">
             <li class="gericht">
-              <div class="gericht__foto" data-foto="double-cheese"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="double-cheese"><picture><source type="image/avif" srcset="assets/img/karte/double-cheese-320.avif 320w, assets/img/karte/double-cheese-480.avif 480w, assets/img/karte/double-cheese-640.avif 640w, assets/img/karte/double-cheese-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/double-cheese-320.webp 320w, assets/img/karte/double-cheese-480.webp 480w, assets/img/karte/double-cheese-640.webp 640w, assets/img/karte/double-cheese-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/double-cheese-480.webp" width="960" height="720" alt="Burger mit zwei dunkel gebratenen Patties, geschmolzenem Cheddar und roter Zwiebel" loading="lazy" decoding="async"style="background:#705a50"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Double Cheese</h4><p class="gericht__preis">12,90 €</p></div>
-              <p class="gericht__info">Zwei Smash-Patties, zwei Scheiben Cheddar, Gewürzgurke, weiße Zwiebel, Glut-Sauce</p>
+              <p class="gericht__info">Zwei Smash-Patties, zwei Scheiben Cheddar, rote Zwiebel, Glut-Sauce</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="classic"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="classic"><picture><source type="image/avif" srcset="assets/img/karte/classic-320.avif 320w, assets/img/karte/classic-480.avif 480w, assets/img/karte/classic-640.avif 640w, assets/img/karte/classic-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/classic-320.webp 320w, assets/img/karte/classic-480.webp 480w, assets/img/karte/classic-640.webp 640w, assets/img/karte/classic-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/classic-480.webp" width="960" height="720" alt="Burger mit einem Patty, Käse, Tomate, Zwiebel, Gurke und Salat" loading="lazy" decoding="async"style="background:#745935"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Classic</h4><p class="gericht__preis">9,90 €</p></div>
-              <p class="gericht__info">Ein Smash-Patty, Cheddar, Salat, Tomate, Gewürzgurke, Burgersauce</p>
+              <p class="gericht__info">Ein Smash-Patty, Cheddar, Salat, Tomate, Zwiebel, Gewürzgurke, Burgersauce</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="triple-smash"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="triple-smash"><picture><source type="image/avif" srcset="assets/img/karte/triple-smash-320.avif 320w, assets/img/karte/triple-smash-480.avif 480w, assets/img/karte/triple-smash-640.avif 640w, assets/img/karte/triple-smash-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/triple-smash-320.webp 320w, assets/img/karte/triple-smash-480.webp 480w, assets/img/karte/triple-smash-640.webp 640w, assets/img/karte/triple-smash-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/triple-smash-480.webp" width="960" height="720" alt="Hoher Burger mit drei Patties, Cheddar, Tomate, Zwiebel und Salat" loading="lazy" decoding="async"style="background:#a3786b"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Triple Smash</h4><p class="gericht__preis">15,50 €</p></div>
-              <p class="gericht__info">Drei Patties, drei Scheiben Cheddar, Röstzwiebeln, Senf, Ketchup</p>
+              <p class="gericht__info">Drei Patties, drei Scheiben Cheddar, Salat, Tomate, weiße Zwiebel, Burgersauce</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="bacon-bbq"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="bacon-bbq"><picture><source type="image/avif" srcset="assets/img/karte/bacon-bbq-320.avif 320w, assets/img/karte/bacon-bbq-480.avif 480w, assets/img/karte/bacon-bbq-640.avif 640w, assets/img/karte/bacon-bbq-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/bacon-bbq-320.webp 320w, assets/img/karte/bacon-bbq-480.webp 480w, assets/img/karte/bacon-bbq-640.webp 640w, assets/img/karte/bacon-bbq-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/bacon-bbq-480.webp" width="960" height="720" alt="Burger mit Bacon, geschmolzenem Cheddar und dunklen Zwiebeln" loading="lazy" decoding="async"style="background:#977c62"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Bacon BBQ</h4><p class="gericht__preis">14,50 €</p></div>
-              <p class="gericht__info">Zwei Patties, knuspriger Bacon, Cheddar, karamellisierte Zwiebeln, BBQ-Sauce</p>
+              <p class="gericht__info">Knuspriger Bacon, Cheddar, karamellisierte Zwiebeln, BBQ-Sauce</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="trueffel"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="trueffel"><picture><source type="image/avif" srcset="assets/img/karte/trueffel-320.avif 320w, assets/img/karte/trueffel-480.avif 480w, assets/img/karte/trueffel-640.avif 640w, assets/img/karte/trueffel-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/trueffel-320.webp 320w, assets/img/karte/trueffel-480.webp 480w, assets/img/karte/trueffel-640.webp 640w, assets/img/karte/trueffel-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/trueffel-480.webp" width="960" height="720" alt="Burger mit Salat und heller Sauce auf einem Holzbrett vor schwarzem Grund" loading="lazy" decoding="async"style="background:#6a5835"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Trüffel</h4><p class="gericht__preis">14,90 €</p></div>
-              <p class="gericht__info">Zwei Patties, Bergkäse, Rucola, Trüffelmayonnaise</p>
+              <p class="gericht__info">Bergkäse, Salat, Trüffelmayonnaise</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="halloumi"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="halloumi"><picture><source type="image/avif" srcset="assets/img/karte/halloumi-320.avif 320w, assets/img/karte/halloumi-480.avif 480w, assets/img/karte/halloumi-640.avif 640w, assets/img/karte/halloumi-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/halloumi-320.webp 320w, assets/img/karte/halloumi-480.webp 480w, assets/img/karte/halloumi-640.webp 640w, assets/img/karte/halloumi-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/halloumi-480.webp" width="960" height="720" alt="Brötchen mit gegrilltem Halloumi, Rucola, Tomate und roter Zwiebel" loading="lazy" decoding="async"style="background:#a77a51"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Halloumi</h4><p class="gericht__preis">11,90 €</p></div>
-              <p class="gericht__info">Gegrillter Halloumi, Salat, Tomate, eingelegte rote Zwiebel, Kräutersauce</p>
+              <p class="gericht__info">Gegrillter Halloumi, Rucola, Tomate, rote Zwiebel, Kräutersauce</p>
               <p class="etikett"><svg class="i" aria-hidden="true"><use href="#i-blatt"/></svg>vegetarisch</p>
             </li>
           </ul>
@@ -286,22 +286,22 @@
           <h3 class="tafel__titel">Menüs</h3>
           <ul class="gerichte gerichte--menues">
             <li class="gericht">
-              <div class="gericht__foto" data-foto="menue-classic"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="menue-classic"><picture><source type="image/avif" srcset="assets/img/karte/menue-classic-320.avif 320w, assets/img/karte/menue-classic-480.avif 480w, assets/img/karte/menue-classic-640.avif 640w, assets/img/karte/menue-classic-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/menue-classic-320.webp 320w, assets/img/karte/menue-classic-480.webp 480w, assets/img/karte/menue-classic-640.webp 640w, assets/img/karte/menue-classic-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/menue-classic-480.webp" width="960" height="720" alt="Burger und ein Becher Pommes auf einem Holzbrett" loading="lazy" decoding="async"style="background:#845d3e"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Menü Classic</h4><p class="gericht__preis">13,90 €</p></div>
               <p class="gericht__info">Classic, Pommes, Getränk 0,33 l</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="menue-double"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="menue-double"><picture><source type="image/avif" srcset="assets/img/karte/menue-double-320.avif 320w, assets/img/karte/menue-double-480.avif 480w, assets/img/karte/menue-double-640.avif 640w, assets/img/karte/menue-double-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/menue-double-320.webp 320w, assets/img/karte/menue-double-480.webp 480w, assets/img/karte/menue-double-640.webp 640w, assets/img/karte/menue-double-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/menue-double-480.webp" width="960" height="720" alt="Pommes und ein Burger mit zwei Patties auf einem Holzbrett" loading="lazy" decoding="async"style="background:#82532b"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Menü Double</h4><p class="gericht__preis">16,90 €</p></div>
               <p class="gericht__info">Double Cheese, Pommes, Getränk 0,33 l</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="menue-zu-zweit"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="menue-zu-zweit"><picture><source type="image/avif" srcset="assets/img/karte/menue-zu-zweit-320.avif 320w, assets/img/karte/menue-zu-zweit-480.avif 480w, assets/img/karte/menue-zu-zweit-640.avif 640w, assets/img/karte/menue-zu-zweit-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/menue-zu-zweit-320.webp 320w, assets/img/karte/menue-zu-zweit-480.webp 480w, assets/img/karte/menue-zu-zweit-640.webp 640w, assets/img/karte/menue-zu-zweit-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/menue-zu-zweit-480.webp" width="960" height="720" alt="Zwei Burger mit zwei Portionen Pommes und Saucen von oben" loading="lazy" decoding="async"style="background:#8f7261"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Menü zu zweit</h4><p class="gericht__preis">29,90 €</p></div>
               <p class="gericht__info">Zwei Double Cheese, große Pommes, zwei Getränke 0,33 l</p>
             </li>
             <li class="gericht">
-              <div class="gericht__foto" data-foto="menue-kinder"><svg class="i" aria-hidden="true"><use href="#i-kamera"/></svg><span>Foto folgt</span></div>
+              <div class="gericht__foto" data-foto="menue-kinder"><picture><source type="image/avif" srcset="assets/img/karte/menue-kinder-320.avif 320w, assets/img/karte/menue-kinder-480.avif 480w, assets/img/karte/menue-kinder-640.avif 640w, assets/img/karte/menue-kinder-960.avif 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><source type="image/webp" srcset="assets/img/karte/menue-kinder-320.webp 320w, assets/img/karte/menue-kinder-480.webp 480w, assets/img/karte/menue-kinder-640.webp 640w, assets/img/karte/menue-kinder-960.webp 960w" sizes="(max-width: 760px) 104px, (max-width: 1100px) 50vw, 400px"><img src="assets/img/karte/menue-kinder-480.webp" width="960" height="720" alt="Kleiner Burger mit Pommes in einem Korb" loading="lazy" decoding="async"style="background:#615247"></picture></div>
               <div class="gericht__kopf"><h4 class="gericht__name">Kindermenü</h4><p class="gericht__preis">8,50 €</p></div>
               <p class="gericht__info">Kleiner Classic, kleine Pommes, Apfelschorle 0,2 l</p>
             </li>
@@ -370,6 +370,7 @@
       <a href="datenschutz.html">Datenschutz</a>
     </nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Öffnungszeiten und Adresse sind Beispielwerte.</p>
+    <p class="fuss__klein">Fotos der Speisekarte: Manu Ros, Giorgi Iremadze, Emma Miller, Mike, Jonathan Borba, Joanna und weitere über Unsplash</p>
   </div>
 </footer>
 

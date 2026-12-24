@@ -1,0 +1,16 @@
+{
+ "name": "double-cheese",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#705a50",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "burger-double-cheese.png",
+ "profile": "sRGB IEC61966-2.1"
+}

@@ -13,7 +13,7 @@ Fantasie-Marke „Glut“. Reines HTML, CSS und JavaScript, keine Bibliothek, ke
 | 1 | Einstieg „Smash-Burger mit Kruste.“ | Video „Aufbau“ im Vollbild: Der Burger wird geschichtet, bleibt kurz fertig stehen, blendet über Schwarz und beginnt von vorn. Pause-Knopf unten rechts. |
 | 2 | „So entsteht die Kruste“ | Video „Smash“ läuft mit dem Scrollen: Kugel, flach gedrückt, Kruste. Drei Takte „Rund. Flach. Knusprig.“ |
 | 3 | „Alles, was auf den Burger gehört.“ | Standbild aus dem Aufbau-Video, die vier Schichten erklärt |
-| 4 | Speisekarte | Reiter „Burger“ und „Menüs“, Fotos folgen |
+| 4 | Speisekarte | Reiter „Burger“ und „Menüs“, zu jedem Gericht ein echtes Foto |
 | 5 | „Hunger auf Burger?“ | Video „Schnitt“ läuft einmal ab, wenn es im Bild ist. Bestellen, Anrufen, Öffnungszeiten, Adresse |
 
 Am Handy steht unten immer die Leiste „Anrufen“ und „Burger bestellen“.
@@ -35,18 +35,21 @@ Bei „Bewegung reduzieren“ (Systemeinstellung) laufen keine Videos, es stehen
 
 ## Fotos der Speisekarte
 
-Jedes Gericht hat ein Feld `gericht__foto` mit `data-foto="…"`. Dort steht jetzt „Foto folgt“.
+Jedes Gericht hat ein Feld `gericht__foto` mit `data-foto="…"`. Darin steht ein echtes Foto von Unsplash (Unsplash-Lizenz) als Beispiel.
+Für einen Kunden kommen dort seine eigenen Fotos hinein. Die Zutaten in der Karte passen zu dem, was auf dem jeweiligen Foto zu sehen ist.
 Die Namen: `double-cheese`, `classic`, `triple-smash`, `bacon-bbq`, `trueffel`, `halloumi`,
 `menue-classic`, `menue-double`, `menue-zu-zweit`, `menue-kinder`.
 
-So kommt ein Foto hinein:
+Fotos: Manu Ros, Giorgi Iremadze, Emma Miller, Mike, Jonathan Borba, Joanna und weitere über Unsplash.
+
+So kommt ein eigenes Foto hinein:
 
 ```bash
 python3 -I <website-bilder>/scripts/bilder.py machen foto.jpg --slot karte --name double-cheese \
   --ziel vorlagen/burger/assets/img/karte --format 4:3 --alt "Double Cheese mit zwei Patties und Cheddar"
 ```
 
-Den gedruckten `<picture>`-Baustein (Pfade auf `assets/img/karte/…` kürzen) in das Feld setzen und Symbol und „Foto folgt“ löschen.
+Den gedruckten `<picture>`-Baustein (Pfade auf `assets/img/karte/…` kürzen) in das Feld setzen und den alten Baustein ersetzen.
 Das Bild füllt das Feld von selbst. Am Handy zeigt die Seite es quadratisch, darum das Gericht mittig fotografieren.
 Am besten alle Fotos vor demselben dunklen Grund und mit demselben Licht wie die Videos.
 

@@ -1,0 +1,16 @@
+{
+ "name": "menue-kinder",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#615247",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "1627781962452-6b468257844b.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}

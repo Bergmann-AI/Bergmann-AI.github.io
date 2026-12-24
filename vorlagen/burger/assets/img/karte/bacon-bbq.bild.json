@@ -1,0 +1,16 @@
+{
+ "name": "bacon-bbq",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#977c62",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "1598182198871-d3f4ab4fd181.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}

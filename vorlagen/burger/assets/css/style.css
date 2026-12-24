@@ -720,3 +720,6 @@ button { font: inherit; color: inherit; }
 .recht p { max-width: 65ch; }
 .recht__hinweis { margin-top: 20px; font-size: 15px; }
 .recht-seite { padding-bottom: 0; }
+
+/* Handy: weniger Leere zwischen Karte und Abschluss */
+@media (max-width: 760px) { .karte { padding-bottom: 48px; } .bestellen { padding-top: 64px; min-height: 0; } }

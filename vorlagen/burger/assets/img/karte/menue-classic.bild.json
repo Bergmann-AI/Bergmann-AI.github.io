@@ -1,0 +1,16 @@
+{
+ "name": "menue-classic",
+ "slot": "karte",
+ "widths": [
+  320,
+  480,
+  640,
+  960
+ ],
+ "width": 960,
+ "height": 720,
+ "color": "#845d3e",
+ "sizes": "(min-width: 1280px) 400px, (min-width: 820px) 33vw, calc(100vw - 32px)",
+ "source": "1594212699903-ec8a3eca50f5.jpg",
+ "profile": "sRGB IEC61966-2.1"
+}
