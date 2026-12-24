@@ -19,12 +19,12 @@
     window.matchMedia('(min-width: 1000px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
-  // Handy-Leiste unten erst zeigen, wenn die Knöpfe im Einstieg aus dem Bild sind (sonst stünde derselbe Knopf doppelt da)
+  // Handy-Leiste unten: immer da, nur beim Ausfüllen des Formulars weg (Bildschirmtastatur)
   var leiste = document.querySelector('.aktion');
-  var heroKnoepfe = document.querySelector('.hero .ctas');
-  if (leiste && heroKnoepfe && 'IntersectionObserver' in window) {
-    leiste.classList.add('weg');
-    new IntersectionObserver(function (e) { leiste.classList.toggle('weg', e[0].isIntersecting); }).observe(heroKnoepfe);
+  var felder = document.getElementById('form');
+  if (leiste && felder) {
+    felder.addEventListener('focusin', function (e) { if (e.target.matches('input, textarea, select')) leiste.classList.add('weg'); });
+    felder.addEventListener('focusout', function () { leiste.classList.remove('weg'); });
   }
 
   // Öffnungszeiten: heutigen Tag fett, oben „Heute geöffnet bis …“ (Zeiten stehen im HTML, Zeitzone Berlin)
@@ -123,4 +123,10 @@
     window.location.href = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent('Probetraining buchen') + '&body=' + encodeURIComponent(zeilen.join('\n'));
     status.classList.add('an');
   });
+
+  /* Handy: Chat-Knopf erst nach dem Einstieg zeigen, dort liegt er sonst auf „Probetraining buchen“ */
+  function ganzOben() { document.documentElement.classList.toggle('ganz-oben', window.scrollY < 300);
+    document.documentElement.classList.toggle('menue-offen', !!document.querySelector('.nav__menu[aria-expanded="true"]')); }
+  window.addEventListener('scroll', ganzOben, { passive: true }); ganzOben();
+  document.addEventListener('click', function () { setTimeout(ganzOben, 0); }); document.addEventListener('keyup', ganzOben);
 })();

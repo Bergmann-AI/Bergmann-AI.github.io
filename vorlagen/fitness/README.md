@@ -45,7 +45,7 @@ Am Handy sitzt unten eine Leiste mit „Probetraining buchen“. Sie erscheint e
    Beste Fotos: Trainingsfläche vom Eingang, Freihantelbereich, Kursraum mit Kurs, Trainer mit Mitglied, Details (Hände, Hanteln);
    Tageslicht, ohne Blitz, Hoch- und Querformat.
 5. **Formular:** schickt an `probetraining@example.com` (oben in `assets/js/main.js`, `EMPFAENGER`). Für einen echten Kunden die
-   Adresse eintragen oder das Formular an seinen Dienst senden (z. B. n8n-Webhook). Telefonnummer ergänzen, wenn das Studio Anrufe will.
+   Adresse eintragen oder das Formular an seinen Dienst senden (z. B. n8n-Webhook). Telefonnummer in der Handy-Leiste („Anrufen“, `tel:+490000000000`) durch die echte ersetzen.
 6. **Impressum und Datenschutz** mit den echten Angaben füllen.
 7. **Suchmaschinen:** `<meta name="robots" content="noindex, nofollow">` entfernen, sobald die Seite live gehen soll.
 8. **Fußzeile:** den Satz „Vorlage: … sind Beispiele“ löschen, sobald echte Angaben und Fotos drin sind.
