@@ -1,4 +1,4 @@
-/* Vorlage "Druckerei" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Visitenkarte in 3D.
+/* Vorlage "Druckerei" – Öffnungszeiten, Menü, Reiter, Formular, Einblenden, Visitenkarte planen.
    Reines JavaScript, keine Bibliothek. */
 (function () {
   'use strict';
@@ -227,38 +227,35 @@
     });
   }
 
+  /* Fotos umschalten: Das neue Foto wischt über das alte, vorwärts von links, zurück von rechts. */
+  function fotos(box) {
+    var l = Array.prototype.slice.call(box.querySelector('[data-fotos]').children), jetzt = l[0], z = 1;
+    return function (k, von) {
+      var n = l.filter(function (e) { return e.dataset.foto === String(k); })[0]; if (!n || n === jetzt) return;
+      var start = typeof von === 'string' ? von : (l.indexOf(n) > l.indexOf(jetzt) ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)');
+      jetzt.setAttribute('aria-hidden', 'true'); n.removeAttribute('aria-hidden'); n.style.zIndex = ++z; jetzt = n;
+      if (RUHIG || !n.animate) return;
+      n.animate([{ clipPath: start }, { clipPath: 'inset(0 0 0 0)' }], { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' });
+      n.firstElementChild.animate([{ transform: 'scale(1.07)' }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+  }
   /* Umschalter: genau ein Knopf ist an */
   function wahl(box, name, fn) { var k = Array.prototype.slice.call(box.querySelectorAll('[data-wahl="' + name + '"] button')); k.forEach(function (z) { z.addEventListener('click', function () { k.forEach(function (q) { q.setAttribute('aria-pressed', String(q === z)); }); fn(z.dataset.wert, z); }); }); }
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Visitenkarte: Papier, Praegung und Folie werden auf eine Leinwand gezeichnet, die Karte selbst ist ein Stapel
-     aus Schichten in 3D (die Kante zeigt die Randfarbe). Der Folienglanz haengt am Neigungswinkel. */
+  /* Visitenkarte: Papier, Druck, Randfarbe und Auflage. Die Grundpreise stehen in index.html bei data-papier und data-vered. */
   function karte() {
     var box = document.querySelector('[data-karte]');
     if (!box) return;
-    var tisch = box.querySelector('[data-tisch]'), k3 = box.querySelector('[data-3d]'), c = k3.querySelector('canvas'), x = c.getContext('2d'), P = JSON.parse(box.dataset.papier), V = JSON.parse(box.dataset.vered), name = box.querySelector('#k-name'), beruf = box.querySelector('#k-beruf'), menge = box.querySelector('#k-menge'), weiter = box.querySelector('[data-kweiter]'), papier = 'weiss', vered = 'tief', kante = '#fe5000', kname = 'Orange', rx = 14, ry = -24, zx = rx, zy = ry, an = false, sicht = false, maus = 0, i, W = c.width, H = c.height, korn = document.createElement('canvas'), lage = document.createElement('canvas');
-    lage.width = W; lage.height = H; korn.width = korn.height = 340; (function () { var k = korn.getContext('2d'), d = k.createImageData(340, 340), n; for (var i = 0; i < d.data.length; i += 4) { n = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 16; } k.putImageData(d, 0, 0); for (i = 0; i < 150; i++) { k.strokeStyle = Math.random() > 0.5 ? 'rgba(255,255,255,.12)' : 'rgba(40,30,20,.1)'; k.lineWidth = 1; k.beginPath(); var a = Math.random() * 340, b = Math.random() * 340; k.moveTo(a, b); k.quadraticCurveTo(a + 9, b + Math.random() * 14 - 7, a + Math.random() * 26 - 8, b + Math.random() * 22 - 11); k.stroke(); } })();
-    for (i = 1; i <= 14; i++) { var s = document.createElement('i'); s.style.transform = 'translateZ(' + -i + 'px)'; k3.insertBefore(s, c); }
-    function schrift(k) { var n = (name.value || 'Ihr Name').trim(), t = 190; k.textBaseline = 'alphabetic'; k.font = '800 ' + t + 'px "Syne"'; var m = k.measureText(n).width; if (m > W - 200) { t = t * (W - 200) / m; k.font = '800 ' + t + 'px "Syne"'; } if ('letterSpacing' in k) k.letterSpacing = -t * 0.04 + 'px'; k.fillText(n, 92, H - 250); if ('letterSpacing' in k) k.letterSpacing = '0px'; k.font = '500 46px "Rubik"'; k.fillText((beruf.value || 'Ihr Beruf').trim(), 98, H - 168); k.font = '400 34px "Rubik"'; k.fillText('hallo@' + (n.toLowerCase().split(/\s+/).pop().replace(/[^a-zäöüß0-9-]/g, '') || 'name') + '.example', 98, H - 98); k.lineWidth = 11; k.beginPath(); k.arc(W - 168, 168, 44, 0, 6.3); k.moveTo(W - 168, 88); k.lineTo(W - 168, 248); k.moveTo(W - 248, 168); k.lineTo(W - 88, 168); k.stroke(); }
-    function ebene(farbe) { var k = lage.getContext('2d'); k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, W, H); k.fillStyle = k.strokeStyle = farbe; schrift(k); return k; }
-    function malen() {
-      var p = P[papier], dunkel = papier === 'schwarz', g, k; x.globalCompositeOperation = 'source-over'; x.fillStyle = p[0]; x.fillRect(0, 0, W, H); x.fillStyle = x.createPattern(korn, 'repeat'); x.fillRect(0, 0, W, H);
-      var sx = -ry / 14, sy = rx / 14;
-      if (vered === 'farbe') { ebene(p[1]); x.drawImage(lage, 0, 0); }
-      if (vered === 'tief') { ebene(dunkel ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.95)'); x.drawImage(lage, 2.6 + sx, 3.4 + sy); ebene(p[1]); x.drawImage(lage, 0, 0); k = ebene(p[1]); k.globalCompositeOperation = 'source-in'; g = k.createLinearGradient(0, H * 0.4, 0, H); g.addColorStop(0, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = g; k.fillRect(0, 0, W, H); x.drawImage(lage, 0, 0); }
-      if (vered === 'blind') { ebene(dunkel ? 'rgba(0,0,0,.95)' : 'rgba(60,50,40,.62)'); x.filter = 'blur(2.5px)'; x.drawImage(lage, -4 + sx, -4.5 + sy); ebene(dunkel ? 'rgba(255,255,255,.4)' : 'rgba(255,255,255,1)'); x.drawImage(lage, 4 + sx, 4.500 + sy); x.filter = 'none'; ebene(p[0]); x.drawImage(lage, 0, 0); k = ebene(dunkel ? 'rgba(0,0,0,.25)' : 'rgba(90,75,60,.13)'); x.drawImage(lage, 0, 0); }
-      if (vered === 'gold') { ebene('rgba(30,18,0,.4)'); x.drawImage(lage, 1.500, 2.500); k = ebene('#b8862b'); k.globalCompositeOperation = 'source-in'; var v = (ry + rx * 0.7) * 26; g = k.createLinearGradient(-300 + v, 0, W + 100 + v, H); [[0, '#7a4e12'], [0.16, '#d9a94a'], [0.27, '#fff3c4'], [0.36, '#c98f2e'], [0.52, '#8a5a16'], [0.63, '#f3d07a'], [0.7, '#fffbe6'], [0.8, '#cf9836'], [1, '#6e4510']].forEach(function (q) { g.addColorStop(q[0], q[1]); }); k.fillStyle = g; k.fillRect(0, 0, W, H); x.drawImage(lage, 0, 0); }
-      g = x.createLinearGradient(W * (0.2 - ry / 60), 0, W * (0.9 - ry / 60), H); g.addColorStop(0, 'rgba(255,255,255,' + (dunkel ? 0.09 : 0.2) + ')'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,' + (dunkel ? 0.3 : 0.1) + ')'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var foto = fotos(box), P = JSON.parse(box.dataset.papier), V = JSON.parse(box.dataset.vered), menge = box.querySelector('#k-menge'), weiter = box.querySelector('[data-kweiter]'), papier = 'weiss', vered = 'tief', kante = '#fe5000', kname = 'Orange';
+    function preis() {
+      var m = +menge.value, p = Math.round((P[papier][2] + V[vered][1] + (kante ? 25 : 0)) * (1 + (m / 100 - 1) * 0.31));
+      menge.style.setProperty('--voll', (m - 100) / 9 + '%'); box.querySelector('[data-menge]').textContent = m.toLocaleString('de-DE') + ' Stück'; box.querySelector('[data-preis]').textContent = p.toLocaleString('de-DE') + ' €';
+      weiter.dataset.setze = 'Was=Visitenkarten|Auflage=' + m + '|Nachricht=' + box.querySelector('[data-wert=' + papier + ']').textContent + ', ' + V[vered][0] + ', Rand ' + kname + ', ' + p + ' € laut Rechner.';
     }
-    function drehen() { k3.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)'; k3.style.setProperty('--sx', (-ry * 1.4).toFixed(1) + 'px'); k3.style.setProperty('--sy', (26 + rx).toFixed(1) + 'px'); }
-    function preis() { var m = +menge.value, p = (P[papier][2] + V[vered][1] + (kante ? 25 : 0)) * (1 + (m / 100 - 1) * 0.31); p = Math.round(p); menge.style.setProperty('--voll', (m - 100) / 9 + '%'); box.querySelector('[data-menge]').textContent = m.toLocaleString('de-DE') + ' Stück'; box.querySelector('[data-preis]').textContent = p.toLocaleString('de-DE') + ' €'; weiter.dataset.setze = 'Was=Visitenkarten|Auflage=' + m + '|Nachricht=Karte für ' + (name.value || '') + ', ' + (beruf.value || '') + '. ' + box.querySelector('[data-wert=' + papier + ']').textContent + ', ' + V[vered][0] + ', Rand ' + kname + ', ' + p + ' € laut Rechner.'; }
-    function neu() { k3.style.setProperty('--kante', kante || P[papier][0]); malen(); preis(); }
-    wahl(box.querySelector('[data-wahl=papier]'), 'papier', function (k) { papier = k; neu(); }); wahl(box.querySelector('[data-wahl=vered]'), 'vered', function (k) { vered = k; neu(); }); [name, beruf].forEach(function (e) { e.addEventListener('input', neu); }); menge.addEventListener('input', preis);
-    var K = Array.prototype.slice.call(box.querySelectorAll('[data-kante]')); K.forEach(function (b) { b.addEventListener('click', function () { K.forEach(function (e) { e.setAttribute('aria-pressed', String(e === b)); }); kante = b.dataset.kante; kname = b.textContent; if (!RUHIG) { zx = 22; zy = -46; maus = performance.now() + 900; } neu(); }); });
-    neu(); drehen(); if (document.fonts) Promise.all([document.fonts.load('800 40px "Syne"'), document.fonts.load('500 40px "Rubik"')]).then(neu); if (RUHIG) return;
-    function lauf(t) { if (!sicht) { an = false; return; } if (t - maus > 2200) { zx = 13 + 7 * Math.sin(t / 1900); zy = -16 + 24 * Math.sin(t / 2600); } var a = rx, b = ry; rx += (zx - rx) * 0.07; ry += (zy - ry) * 0.07; drehen(); if (Math.abs(a - rx) + Math.abs(b - ry) > 0.02) malen(); requestAnimationFrame(lauf); }
-    tisch.addEventListener('pointermove', function (e) { var b = tisch.getBoundingClientRect(); maus = performance.now(); zy = ((e.clientX - b.left) / b.width - 0.5) * 74; zx = -((e.clientY - b.top) / b.height - 0.5) * 54; });
-    new IntersectionObserver(function (e) { sicht = e[0].isIntersecting; if (sicht && !an) { an = true; requestAnimationFrame(lauf); } }, { threshold: 0.1 }).observe(box);
+    wahl(box, 'papier', function (k) { papier = k; foto(k); preis(); }); wahl(box, 'vered', function (k) { vered = k; preis(); }); menge.addEventListener('input', preis);
+    var K = [].slice.call(box.querySelectorAll('[data-kante]')); K.forEach(function (b) { b.addEventListener('click', function () { K.forEach(function (e) { e.setAttribute('aria-pressed', String(e === b)); }); kante = b.dataset.kante; kname = b.textContent; preis(); }); });
+    preis();
   }
 
   heuteText();
