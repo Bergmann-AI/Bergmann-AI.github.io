@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -92,9 +92,9 @@
     <ol class="weg"><li data-zeigen><h3>8 Uhr</h3><p>Hartweizen und Eier, sonst nichts. Der Teig ruht eine Stunde, wir trinken Kaffee.</p></li><li data-zeigen style="--i:1"><h3>10 Uhr</h3><p>Durch die Bronze. Sie macht die Nudel rau, daran hält die Soße.</p></li><li data-zeigen style="--i:2"><h3>16 Uhr</h3><p>Soßen auf dem Herd. Das Ragù steht da schon seit gestern.</p></li><li data-zeigen style="--i:3"><h3>18 Uhr</h3><p>Zwei Minuten ins Wasser, dann in die Pfanne, dann zu Ihnen.</p></li></ol></div>
 </section>
 
-<section class="teil" id="tisch" aria-labelledby="tisch-t">
+<section class="s-bild teil" id="tisch" aria-labelledby="tisch-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="tisch-t" data-zeigen>Tisch reservieren</h2><p class="lead" data-zeigen style="--i:1">36 Plätze, am Wochenende schnell voll. Ab acht Personen kochen wir ein Menü nach Absprache.</p>
+    <div class="termin__feld ton-m"><h2 class="titel" id="tisch-t" data-zeigen>Tisch reservieren</h2><p class="lead" data-zeigen style="--i:1">36 Plätze, am Wochenende schnell voll. Ab acht Personen kochen wir ein Menü nach Absprache.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/ei-800.avif 800w, assets/img/ei-1200.avif 1200w, assets/img/ei-1800.avif 1800w, assets/img/ei-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/ei-1200.webp" width="2400" height="1500" alt="Aufgeschlagenes Ei in einem Berg Mehl, daneben frische Nudeln" style="background:#ada59a" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="3 4"><dt>Mi und Do</dt><dd>17–22 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>17–23 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>12–23 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>12–21 Uhr</dd></div><div data-tage="1 2"><dt>Mo und Di</dt><dd>Ruhetag</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lange+Straße,+Delbrück" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="tavolo@trafila.example" data-betreff="Tischreservierung" data-danke="Ihre Reservierung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Fest ist der Tisch, sobald wir geantwortet haben." novalidate>

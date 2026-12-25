@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -76,7 +76,7 @@
   </div></div>
 </section>
 
-<section class="pakete teil edel-dunkel" id="pakete" aria-labelledby="pakete-t">
+<section class="pakete teil edel-dunkel ton-d" id="pakete" aria-labelledby="pakete-t">
   <div class="wrap pakete__in">
     <div class="pakete__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/gruen-800.avif 800w, assets/img/gruen-1200.avif 1200w, assets/img/gruen-1800.avif 1800w, assets/img/gruen-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/gruen-1200.webp" width="2400" height="1800" alt="Lange Tafel mit weißen Blumen, Kerzen und geflochtenen Stühlen" style="background:#57523e" loading="lazy" decoding="async"></picture></div>
     <div><h2 class="titel" id="pakete-t" data-zeigen>Pakete</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Scheune, Samstag<small>Freitag 12 Uhr bis Sonntag 12 Uhr</small></dt><dd>3.900 €</dd></div><div data-zeigen style="--i:1"><dt>Scheune, Freitag<small>Donnerstag 16 Uhr bis Samstag 11 Uhr</small></dt><dd>2.900 €</dd></div><div data-zeigen style="--i:2"><dt>Trauung im Garten<small>Stühle, Bogen, Tonanlage, Plan bei Regen</small></dt><dd>650 €</dd></div><div data-zeigen style="--i:3"><dt>Essen und Trinken<small>drei Gänge, Getränke bis zwei Uhr</small></dt><dd>ab 89 € je Gast</dd></div><div data-zeigen style="--i:0"><dt>Zimmer am Hof<small>elf Doppelzimmer, mit Frühstück</small></dt><dd>98 €</dd></div></dl></div>
@@ -92,9 +92,9 @@
     <ol class="weg"><li data-zeigen><h3>14 Uhr</h3><p>Trauung unter den Linden. Bei Regen in der offenen Tenne.</p></li><li data-zeigen style="--i:1"><h3>15 Uhr</h3><p>Sekt im Hof, Kuchen vom Blech, Fotos an der Mauer.</p></li><li data-zeigen style="--i:2"><h3>18 Uhr</h3><p>Essen in der Scheune. Die Lichterketten gehen an.</p></li><li data-zeigen style="--i:3"><h3>22 Uhr</h3><p>Tore zu, Musik lauter. Um drei Uhr ist Schluss.</p></li></ol></div>
 </section>
 
-<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-linie teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Termin prüfen</h2><p class="lead" data-zeigen style="--i:1">Sie bekommen innerhalb von zwei Tagen Antwort, ob Ihr Datum frei ist. Danach zeigen wir Ihnen den Hof.</p>
+    <div class="termin__feld"><h2 class="titel" id="anfrage-t" data-zeigen>Termin prüfen</h2><p class="lead" data-zeigen style="--i:1">Sie bekommen innerhalb von zwei Tagen Antwort, ob Ihr Datum frei ist. Danach zeigen wir Ihnen den Hof.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="3 4"><dt>Mi und Do</dt><dd>15–19 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>15–18 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>14–17 Uhr</dd></div><div data-tage="1 2 6"><dt>Mo, Di, Sa</dt><dd>nach Absprache</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bauerschaft+Wieningen,+Everswinkel" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="hof@zwoelf-linden.example" data-betreff="Hochzeit" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>

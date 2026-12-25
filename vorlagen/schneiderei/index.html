@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -81,7 +81,7 @@
   </div>
 </section>
 
-<section class="werk wachs w-bogen" id="werkstatt" aria-labelledby="werk-t">
+<section class="werk wachs w-platte" id="werkstatt" aria-labelledby="werk-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst anprobieren, <em>dann schneiden</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
   <div class="wachs__fenster"><picture class="werk__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/naht-hoch-560.avif 560w, assets/img/naht-hoch-840.avif 840w, assets/img/naht-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/naht-hoch-840.webp"><source type="image/avif" srcset="assets/img/naht-1280.avif 1280w, assets/img/naht-1920.avif 1920w, assets/img/naht-2560.avif 2560w" sizes="100vw"><img src="assets/img/naht-1920.webp" width="2560" height="1440" alt="Eine Hand führt grauen Wollstoff unter die Nadel einer Nähmaschine" style="background:#353e41" loading="lazy" decoding="async"></picture><div class="werk__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst anprobieren, <em>dann schneiden</em></p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
@@ -90,9 +90,9 @@
   <div class="werk__spalten"><p data-zeigen style="--i:1"><b>Abstecken</b>Sie ziehen es an, wir stecken ab. Fünf Minuten, ohne Termin.</p><p data-zeigen style="--i:2"><b>Nahtzugabe bleibt</b>Wo es geht, lassen wir Stoff in der Naht. Dann kann man es später wieder weiter machen.</p><p data-zeigen style="--i:3"><b>Lohnt es sich?</b>Wenn die Änderung teurer ist als das Stück, sagen wir es vorher.</p></div></div>
 </section>
 
-<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-bild teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Bringen Sie es vorbei</h2><p class="lead" data-zeigen style="--i:1">Für Brautkleid und Anzug nehmen wir uns eine Stunde. Dafür bitte einen Termin machen.</p>
+    <div class="termin__feld"><h2 class="titel" id="anfrage-t" data-zeigen>Bringen Sie es vorbei</h2><p class="lead" data-zeigen style="--i:1">Für Brautkleid und Anzug nehmen wir uns eine Stunde. Dafür bitte einen Termin machen.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/finger-800.avif 800w, assets/img/finger-1200.avif 1200w, assets/img/finger-1800.avif 1800w, assets/img/finger-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/finger-1200.webp" width="2400" height="1800" alt="Zwei Hände führen hellen Stoff durch eine Nähmaschine" style="background:#9a897a" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 4 5"><dt>Mo, Di, Do, Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="3 6"><dt>Mi und Sa</dt><dd>9–13 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Münsterstraße,+Versmold" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="werkstatt@saumundsoehne.example" data-betreff="Änderung anmelden" data-danke="Ihre Nachricht ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir sagen Ihnen, wann es fertig sein kann." novalidate>

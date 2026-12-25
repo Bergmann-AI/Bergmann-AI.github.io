@@ -38,8 +38,8 @@
   --error: #ff998e;
 
   /* Blasser Ruhezustand der Buttons (H2): gleiche Farbe, wenig Deckkraft */
-  --accent-blass: color-mix(in oklab, var(--accent) 16%, var(--bg));
-  --accent-rand: color-mix(in oklab, var(--accent) 62%, var(--bg));
+  --accent-blass: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --accent-rand: var(--link);
 
   --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --font-text: "Archivo", "Helvetica Neue", Arial, sans-serif;

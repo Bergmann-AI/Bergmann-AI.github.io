@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -78,9 +78,9 @@
   </div></div>
 </section>
 
-<section class="theke teil edel-dunkel" id="theke" aria-labelledby="theke-t">
+<section class="theke teil edel-dunkel ton-d" id="theke" aria-labelledby="theke-t">
   <div class="wrap theke__in">
-    <div class="theke__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1801" alt="Kuchenstücke mit heller Creme und Pistazien auf einem Holzbrett" style="background:#866b53" loading="lazy" decoding="async"></picture></div>
+    <div class="theke__bild duo"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1801" alt="Kuchenstücke mit heller Creme und Pistazien auf einem Holzbrett" style="background:#866b53" loading="lazy" decoding="async"></picture><img class="duo__zwei" src="assets/img/t_kirsch-800.avif" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
     <div><h2 class="titel" id="theke-t" data-zeigen>Heute <em>in der Theke</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Käsekuchen<small>ohne Boden, mit Zitrone</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:1"><dt>Möhre und Pistazie<small>mit Frischkäse</small></dt><dd>4,20 €</dd></div><div data-zeigen style="--i:2"><dt>Schwarzwälder<small>mit Kirschwasser</small></dt><dd>4,80 €</dd></div><div data-zeigen style="--i:3"><dt>Apfelkuchen<small>warm, mit Sahne</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:0"><dt>Baiser<small>gefüllt mit Himbeere</small></dt><dd>2,80 €</dd></div></dl><p class="theke__hin">Ab 14 Uhr ist manches weg. Rufen Sie an, wir legen Ihnen etwas zurück.</p></div>
   </div>
 </section>
@@ -94,9 +94,9 @@
     <ol class="weg"><li data-zeigen><h3>Bestellen</h3><p>Geburtstagstorten eine Woche vorher, Hochzeitstorten acht Wochen vorher.</p></li><li data-zeigen style="--i:1"><h3>Probieren</h3><p>Zur Hochzeit bekommen Sie drei Sorten zum Probieren, für 25 €.</p></li><li data-zeigen style="--i:2"><h3>Abholen oder liefern</h3><p>Im Umkreis von 20 Kilometern bringen wir sie und setzen die Etagen vor Ort.</p></li></ol></div>
 </section>
 
-<section class="teil" id="bestellung" aria-labelledby="bestellung-t">
+<section class="s-ganz ton-d teil" id="bestellung" aria-labelledby="bestellung-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="bestellung-t" data-zeigen>Torte bestellen</h2><p class="lead" data-zeigen style="--i:1">Wir schreiben Ihnen zurück, ob der Tag noch frei ist. Erst dann gilt die Bestellung.</p>
+    <div class="termin__feld"><h2 class="titel" id="bestellung-t" data-zeigen>Torte bestellen</h2><p class="lead" data-zeigen style="--i:1">Wir schreiben Ihnen zurück, ob der Tag noch frei ist. Erst dann gilt die Bestellung.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>8–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>8–17 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>13–17 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Am+Marktplatz,+Leopoldshöhe" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="torte@zuckerbaecker-lind.example" data-betreff="Tortenbestellung" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>

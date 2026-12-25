@@ -74,12 +74,10 @@
   </div>
 </section>
 
-<section class="mal wachs w-platte" id="erstesmal" aria-labelledby="mal-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Das erste Mal: vier Dinge</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="mal__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/ueberhang-hoch-560.avif 560w, assets/img/ueberhang-hoch-840.avif 840w, assets/img/ueberhang-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/ueberhang-hoch-840.webp"><source type="image/avif" srcset="assets/img/ueberhang-1280.avif 1280w, assets/img/ueberhang-1920.avif 1920w, assets/img/ueberhang-2560.avif 2560w" sizes="100vw"><img src="assets/img/ueberhang-1920.webp" width="2560" height="1440" alt="Person hängt mit beiden Händen an einem Griff im Überhang" style="background:#636056" loading="lazy" decoding="async"></picture><div class="mal__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Das erste Mal: vier Dinge</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text mal__in"><h2 class="titel" id="mal-t" data-zeigen>Das erste Mal: vier Dinge</h2>
+<section class="mal" id="erstesmal" aria-labelledby="mal-t">
+  <picture class="mal__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/ueberhang-hoch-560.avif 560w, assets/img/ueberhang-hoch-840.avif 840w, assets/img/ueberhang-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/ueberhang-hoch-840.webp"><source type="image/avif" srcset="assets/img/ueberhang-1280.avif 1280w, assets/img/ueberhang-1920.avif 1920w, assets/img/ueberhang-2560.avif 2560w" sizes="100vw"><img src="assets/img/ueberhang-1920.webp" width="2560" height="1440" alt="Person hängt mit beiden Händen an einem Griff im Überhang" style="background:#636056" loading="lazy" decoding="async"></picture>
+  <div class="mal__blende" aria-hidden="true"></div>
+  <div class="wrap mal__in"><h2 class="titel" id="mal-t" data-zeigen>Das erste Mal: vier Dinge</h2>
   <ul><li data-zeigen><b>Ringe ab</b>Uhr und Ketten auch. Schließfächer sind kostenlos.</li><li data-zeigen style="--i:1"><b>Start und Ende</b>Zwei Zettel zeigen, wo es losgeht. Oben mit beiden Händen festhalten, geschafft.</li><li data-zeigen style="--i:2"><b>Abklettern</b>Springen nur, wenn es sein muss: in die Knie, dann nach hinten rollen.</li><li data-zeigen style="--i:3"><b>Matte frei</b>Nie unter anderen stehen, sitzen oder Taschen ablegen.</li></ul></div>
 </section>
 
@@ -92,9 +90,9 @@
   </div>
 </section>
 
-<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-ganz ton-m teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Lieber mit Anleitung?</h2><p class="lead" data-zeigen style="--i:1">Einsteigerkurs samstags um 11 Uhr, 90 Minuten, höchstens acht Leute. 29 € mit Schuhen und Eintritt. Danach dürfen Sie bleiben.</p><p class="termin__tel" data-zeigen style="--i:2"><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
+    <div class="termin__feld"><h2 class="titel" id="anfrage-t" data-zeigen>Lieber mit Anleitung?</h2><p class="lead" data-zeigen style="--i:1">Einsteigerkurs samstags um 11 Uhr, 90 Minuten, höchstens acht Leute. 29 € mit Schuhen und Eintritt. Danach dürfen Sie bleiben.</p><p class="termin__tel" data-zeigen style="--i:2"><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
     <form class="form" data-form data-empfaenger="halle@magnesia-boulder.example" data-betreff="Anfrage Boulderhalle" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen den Platz per Antwort." novalidate>
       <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Worum geht es?" value="Einsteigerkurs" checked><span>Einsteigerkurs</span></label><label class="chip"><input type="radio" name="Worum geht es?" value="Kindergruppe"><span>Kindergruppe</span></label><label class="chip"><input type="radio" name="Worum geht es?" value="Kindergeburtstag"><span>Kindergeburtstag</span></label><label class="chip"><input type="radio" name="Worum geht es?" value="Firma oder Schule"><span>Firma oder Schule</span></label></div></fieldset>
       <div class="feld"><label for="f-wunschtermin">Wunschtermin</label><div class="feld__zeile"><input id="f-wunschtermin" name="Wunschtermin" type="date"></div></div>
@@ -123,6 +121,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

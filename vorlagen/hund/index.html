@@ -113,12 +113,10 @@
   </div>
 </section>
 
-<section class="lauf wachs w-kreis" id="zeiten" aria-labelledby="zeiten-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Danach bitte nicht gleich in die Pfütze</p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/corgi-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/f_kurz-1280.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/f_lockig-1280.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/f_rau-1280.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-  <div class="wachs__fenster"><picture class="lauf__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/lauf-hoch-560.avif 560w, assets/img/lauf-hoch-840.avif 840w, assets/img/lauf-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/lauf-hoch-840.webp"><source type="image/avif" srcset="assets/img/lauf-1280.avif 1280w, assets/img/lauf-1920.avif 1920w, assets/img/lauf-2560.avif 2560w" sizes="100vw"><img src="assets/img/lauf-1920.webp" width="2560" height="1440" alt="Weißer lockiger Hund rennt über eine Wiese" style="background:#3e4641" loading="lazy" decoding="async"></picture><div class="lauf__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Danach bitte nicht gleich in die Pfütze</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text lauf__in">
+<section class="lauf" id="zeiten" aria-labelledby="zeiten-t">
+  <picture class="lauf__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/lauf-hoch-560.avif 560w, assets/img/lauf-hoch-840.avif 840w, assets/img/lauf-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/lauf-hoch-840.webp"><source type="image/avif" srcset="assets/img/lauf-1280.avif 1280w, assets/img/lauf-1920.avif 1920w, assets/img/lauf-2560.avif 2560w" sizes="100vw"><img src="assets/img/lauf-1920.webp" width="2560" height="1440" alt="Weißer lockiger Hund rennt über eine Wiese" style="background:#3e4641" loading="lazy" decoding="async"></picture>
+  <div class="lauf__blende" aria-hidden="true"></div>
+  <div class="wrap lauf__in">
     <h2 class="titel" id="zeiten-t" data-zeigen>Danach bitte nicht gleich in die Pfütze</h2>
     <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–17 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–13 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Rathausstraße,+Rietberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
   </div>
@@ -126,7 +124,7 @@
 
 <section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="termin-t" data-zeigen>Wer kommt vorbei?</h2><p class="lead" data-zeigen style="--i:1">Wir melden uns mit zwei Terminen. Beißt er beim Föhnen oder hat er Angst vor der Schere? Schreiben Sie es dazu, das ist kein Problem.</p></div>
+    <div class="termin__feld ton-g"><h2 class="titel" id="termin-t" data-zeigen>Wer kommt vorbei?</h2><p class="lead" data-zeigen style="--i:1">Wir melden uns mit zwei Terminen. Beißt er beim Föhnen oder hat er Angst vor der Schere? Schreiben Sie es dazu, das ist kein Problem.</p></div>
     <form class="form" data-form data-empfaenger="termin@fellow-hundesalon.example" data-betreff="Termin im Hundesalon" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto vom Hund können Sie gleich anhängen." novalidate>
       <div class="feld"><label for="f-hund">Name des Hundes <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-hund" name="Hund" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-hund"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-hund" aria-live="polite"></p></div>
       <div class="feld"><label for="f-rasse">Rasse oder Mischung</label><div class="feld__zeile"><input id="f-rasse" name="Rasse" type="text" autocomplete="off"></div></div>
@@ -158,6 +156,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

@@ -439,7 +439,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 760px) { .held__titel { font-size: 15.200vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .stange .titel { font-size: 9.400vw; } .farben { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } .farben button { min-width: 0; padding: 0 8px; min-height: 46px; } .stange__schild { left: 0; right: 0; bottom: var(--leiste-h); width: auto; padding: 12px 20px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; } .stange__schild p { display: contents; } .stange__schild b { font-size: 24px; } .stange__schild:not(.an) b { grid-column: 1 / -1; } .stange__schild span { min-height: 0; margin: 0; font-size: 18px; grid-column: 1 / -1; grid-row: 2; } .stange__schild .knopf { margin: 0; padding-inline: 14px; min-height: 46px; font-size: 17px; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } .liste dt { font-size: 21px; } .liste dd { font-size: 19px; } .liste div { gap: 12px; } }
 
-/* === EDEL === Farbwelt der Branche, wachsendes Foto, dunkle Preisliste, Abschluss mit Farbfeld */
+/* === EDEL === Farbwelt der Branche und ausgewaehlte Bausteine */
 @font-face { font-family: "Bodoni Moda"; src: url("../fonts/bodoni.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Bodoni Moda"; src: url("../fonts/bodoni-kursiv.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
 :root {
@@ -447,6 +447,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   --surface: #f0e4da;
   --line: #d9cdc4;
   --feld: #fffdfb;
+  --accent-blass: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --accent-rand: var(--link);
   --font-display: "Bodoni Moda", Georgia, serif;
   --titel-staerke: 500;
   --titel-weite: -0.025em;
@@ -454,12 +456,12 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   --font-em: "Bodoni Moda", Georgia, serif;
   --tief: #1c2015;
 }
-.edel-dunkel, .termin > :first-child { --bg: #1c2015; --surface: #282c21; --ink: #f7f2ef; --muted: #c3bcb7; --line: #454a3f; --line-feld: #848780; --link: #ff9c98; --focus: #f7f2ef; --feld: #282c21; --accent-blass: #3d2f2e; --accent-rand: #ff9c98; --accent: #ff9c98; --accent-hover: #ffd0cc; --accent-ink: #1c2015; background: var(--bg); color: var(--ink); }
-.wachs .wachs__fenster { --rx: calc(var(--hh) * 0.38); --bw: calc(var(--hh) * 0.76); --bh: 62svh; --s0: 0.66; }
+.ton-d { --bg: #1c2015; --surface: #282c21; --ink: #f7f2ef; --muted: #c3bcb7; --line: #454a3f; --line-feld: #848780; --link: #ff9c98; --focus: #f7f2ef; --feld: #282c21; --accent-blass: #3d2f2e; --accent-rand: #ff9c98; --accent: #ff9c98; --accent-hover: #ffd0cc; --accent-ink: #1c2015; color-scheme: dark; background: var(--bg); color: var(--ink); }
 
 :root { --seite-bg: var(--bg); --seite-ink: var(--ink); }
 .titel em, .held__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
 @media (min-width: 761px) { .held__titel em { display: inline-block; white-space: nowrap; } }
+.wachs .wachs__fenster { --rx: calc(var(--hh) * 0.38); --bw: calc(var(--hh) * 0.76); --bh: 62svh; --s0: 0.66; }
 
 /* Foto waechst beim Scrollen: ohne JavaScript, bei weniger Bewegung und bei Pruefungen steht es gleich im Vollbild */
 .wachs__stufe { position: absolute; inset: 0; z-index: -2; }
@@ -476,7 +478,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .laeuft .wachs__fenster { z-index: 1; }
 .laeuft .wachs__bild { transform-origin: 50% 50%; transform: translate3d(calc(var(--fx, 0) * (var(--s0) * 50vw - var(--bw) / 2) * var(--rest)), calc((var(--my) - 50svh + var(--fy, 0) * (var(--s0) * 50svh - var(--hh) / 2)) * var(--rest)), 0) scale(calc(1 - (1 - var(--s0)) * var(--rest))); }
 .laeuft .wachs__blende { opacity: var(--p, 0); }
-.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: var(--p, 0); }
+.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: min(1, calc(var(--p, 0) * 3)); }
 .laeuft .wachs__wort { display: block; position: absolute; left: 0; right: 0; top: calc(var(--kopf-h) + 4.5svh); padding-inline: var(--rand); text-align: center; color: var(--seite-ink); }
 .laeuft .wachs__wort .titel { font-size: clamp(34px, min(5.4vw, 9svh), 92px); max-width: 17ch; margin-inline: auto; }
 .laeuft .wachs__fenster .wachs__wort { color: #fff; z-index: 2; }
@@ -514,18 +516,32 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 /* Abschluss: Farbfeld links bis an den Rand, Formular rechts auf getoentem Grund */
 .teil:has(> .termin) { padding-block: 0; background: var(--surface); --surface: var(--bg-form, var(--bg)); }
 .wrap.termin { width: 100%; max-width: none; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; min-height: 100svh; }
-.termin > :first-child { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
-.termin > :first-child .titel { font-size: min(var(--titel-gross), 11.6cqi); }
-.termin > :last-child { color: var(--ink); }
-.termin > :first-child .lead { color: var(--muted); }
-.termin > :first-child .termin__zeiten { margin-top: auto; padding-top: 40px; }
-.termin > :first-child .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.termin > :last-child { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
+.termin__feld { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
+.termin__feld .titel { font-size: min(var(--titel-gross), 11.6cqi); }
+.termin > .form { color: var(--ink); }
+.termin__feld .lead { color: var(--muted); }
+.termin__feld .termin__zeiten { margin-top: auto; padding-top: 40px; }
+.termin__feld .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.termin > .form { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
 @media (max-width: 900px) {
   .wrap.termin { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .termin > :first-child { padding: 72px var(--rand) 40px; }
-  .termin > :first-child .termin__zeiten { margin-top: 0; padding-top: 28px; }
-  .termin > :last-child { padding: 44px var(--rand) 64px; }
+  .termin__feld { padding: 72px var(--rand) 40px; }
+  .termin__feld .termin__zeiten { margin-top: 26px; padding-top: 6px; }
+  .termin > .form { padding: 44px var(--rand) 64px; }
+}
+
+/* Heller Abschluss: Ueberschrift ueber die ganze Breite, darunter Formular */
+.s-linie .termin__feld { container-type: normal; }
+.s-linie .termin__feld .titel { font-size: clamp(40px, 7vw, 124px); max-width: none; }
+.s-linie .termin .termin__foto { display: none; }
+@media (min-width: 901px) {
+  .s-linie .wrap.termin { width: min(var(--wrap), 100% - 2 * var(--rand)); margin-inline: auto; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto auto 1fr; gap: 0 clamp(40px, 6vw, 96px); padding-block: clamp(92px, 11.4vh, 150px) clamp(36px, 5vh, 88px); }
+  .s-linie .termin .form { row-gap: 18px; }
+  .s-linie .termin__feld { display: contents; }
+  .s-linie .termin__feld .titel { grid-column: 1 / -1; padding-bottom: clamp(18px, 3vh, 30px); margin-bottom: clamp(24px, 4.4vh, 44px); border-bottom: 2px solid var(--ink); }
+  .s-linie .termin__feld .lead { grid-column: 1; margin-top: 0; }
+  .s-linie .termin__feld .termin__zeiten { grid-column: 1; align-self: end; padding-top: 28px; }
+  .s-linie .termin > .form { grid-column: 2; grid-row: 2 / span 2; padding: 0; align-self: start; }
 }
 
 /* Feine Felder: nur eine Linie statt Kasten */

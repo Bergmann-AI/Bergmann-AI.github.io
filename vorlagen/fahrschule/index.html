@@ -118,9 +118,9 @@
   </div>
 </section>
 
-<section class="teil teil--flaeche" id="anmelden" aria-labelledby="anmelden-t">
+<section class="s-linie ton-g teil teil--flaeche" id="anmelden" aria-labelledby="anmelden-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anmelden-t" data-zeigen>Wann geht es los?</h2><p class="lead" data-zeigen style="--i:1">Für die Anmeldung reicht ein Ausweis. Sehtest, Passfoto und Erste-Hilfe-Schein reichen Sie nach. Wer noch keine 18 ist, bringt die Unterschrift der Eltern mit.</p></div>
+    <div class="termin__feld"><h2 class="titel" id="anmelden-t" data-zeigen>Wann geht es los?</h2><p class="lead" data-zeigen style="--i:1">Für die Anmeldung reicht ein Ausweis. Sehtest, Passfoto und Erste-Hilfe-Schein reichen Sie nach. Wer noch keine 18 ist, bringt die Unterschrift der Eltern mit.</p></div>
     <form class="form" data-form data-empfaenger="anmeldung@fahrschule-ortsausgang.example" data-betreff="Anmeldung Fahrschule" data-danke="Ihre Anmeldung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit dem nächsten Theorieabend." novalidate>
       <fieldset class="feld feld--breit"><legend>Welcher Führerschein?</legend><div class="chips"><label class="chip"><input type="radio" name="Führerschein" value="Auto mit 17 (BF17)" checked><span>Auto mit 17 (BF17)</span></label><label class="chip"><input type="radio" name="Führerschein" value="Auto ab 18"><span>Auto ab 18</span></label><label class="chip"><input type="radio" name="Führerschein" value="Automatik mit Schaltung (B197)"><span>Automatik mit Schaltung (B197)</span></label><label class="chip"><input type="radio" name="Führerschein" value="Anhänger"><span>Anhänger</span></label><label class="chip"><input type="radio" name="Führerschein" value="Auffrischung"><span>Auffrischung</span></label></div></fieldset>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
@@ -149,6 +149,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

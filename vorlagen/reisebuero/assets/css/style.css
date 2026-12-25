@@ -440,20 +440,22 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 760px) { .held__titel { font-size: 13.800vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .reise h3 { font-size: 12.500vw; } .kabine .wahl { gap: 6px; } .kabine .wahl button { padding: 0 11px; font-size: 15px; } .monat__in { padding-block: 88px calc(var(--leiste-h) + 18px); } .saeulen { gap: 12px; min-height: 240px; } .saeule h3 { font-size: 15.500px; overflow-wrap: anywhere; hyphens: auto; } .saeule p { font-size: 15px; line-height: 1.3; min-height: 3.9em; hyphens: auto; } .saeule b { font-size: 10vw; } .saeule i { height: calc(var(--h, .5) * 26vh + 4px); } .monat__skala span:nth-child(even) { visibility: hidden; } .monat__skala span { width: 26px; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 
-/* === EDEL === Farbwelt der Branche, wachsendes Foto, dunkle Preisliste, Abschluss mit Farbfeld */
+/* === EDEL === Farbwelt der Branche und ausgewaehlte Bausteine */
 :root {
   --bg: #fbf7ef;
   --surface: #ede5d6;
   --line: #d6cfc0;
   --feld: #fefdfb;
+  --accent-blass: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --accent-rand: var(--link);
   --tief: #002135;
 }
-.edel-dunkel, .termin > :first-child { --bg: #002135; --surface: #0b2d42; --ink: #f6f3ed; --muted: #c1bdb5; --line: #2e4b60; --line-feld: #758998; --link: #deba50; --focus: #f6f3ed; --feld: #0b2d42; --accent-blass: #3d3212; --accent-rand: #deba50; --accent: #deba50; --accent-hover: #f9e3a7; --accent-ink: #002135; background: var(--bg); color: var(--ink); }
-.wachs .wachs__fenster { --rx: calc(var(--hh) / 2); --bw: var(--hh); --bh: 56svh; --s0: 0.62; }
+.ton-m { --bg: #ffcf33; --surface: #ebc133; --ink: #0b2233; --muted: #3c4533; --line: #998633; --line-feld: #686433; --link: #0b2233; --focus: #0b2233; --feld: #f3c633; --accent-blass: #e2ba33; --accent-rand: #0b2233; --accent: #0b2233; --accent-hover: #2d3a33; --accent-ink: #ffcf33; --success: #0b2233; --error: #0b2233; color-scheme: light; background: var(--bg); color: var(--ink); }
 
 :root { --seite-bg: var(--bg); --seite-ink: var(--ink); }
 .titel em, .held__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
 @media (min-width: 761px) { .held__titel em { display: inline-block; white-space: nowrap; } }
+.wachs .wachs__fenster { --rx: 6px; --bw: min(calc(var(--hh) * 1.62), 61vw); --bh: 56svh; --s0: 0.62; }
 
 /* Foto waechst beim Scrollen: ohne JavaScript, bei weniger Bewegung und bei Pruefungen steht es gleich im Vollbild */
 .wachs__stufe { position: absolute; inset: 0; z-index: -2; }
@@ -470,7 +472,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .laeuft .wachs__fenster { z-index: 1; }
 .laeuft .wachs__bild { transform-origin: 50% 50%; transform: translate3d(calc(var(--fx, 0) * (var(--s0) * 50vw - var(--bw) / 2) * var(--rest)), calc((var(--my) - 50svh + var(--fy, 0) * (var(--s0) * 50svh - var(--hh) / 2)) * var(--rest)), 0) scale(calc(1 - (1 - var(--s0)) * var(--rest))); }
 .laeuft .wachs__blende { opacity: var(--p, 0); }
-.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: var(--p, 0); }
+.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: min(1, calc(var(--p, 0) * 3)); }
 .laeuft .wachs__wort { display: block; position: absolute; left: 0; right: 0; top: calc(var(--kopf-h) + 4.5svh); padding-inline: var(--rand); text-align: center; color: var(--seite-ink); }
 .laeuft .wachs__wort .titel { font-size: clamp(34px, min(5.4vw, 9svh), 92px); max-width: 17ch; margin-inline: auto; }
 .laeuft .wachs__fenster .wachs__wort { color: #fff; z-index: 2; }
@@ -502,25 +504,28 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .wachs__monde img:nth-child(n+5) { display: none; }
 }
 
-/* Preisliste auf tiefem Grund, ein ganzer Bildschirm */
-@media (min-width: 901px) { .edel-dunkel { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; } }
-
 /* Abschluss: Farbfeld links bis an den Rand, Formular rechts auf getoentem Grund */
 .teil:has(> .termin) { padding-block: 0; background: var(--surface); --surface: var(--bg-form, var(--bg)); }
 .wrap.termin { width: 100%; max-width: none; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; min-height: 100svh; }
-.termin > :first-child { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
-.termin > :first-child .titel { font-size: min(var(--titel-gross), 11.6cqi); }
-.termin > :last-child { color: var(--ink); }
-.termin > :first-child .lead { color: var(--muted); }
-.termin > :first-child .termin__zeiten { margin-top: auto; padding-top: 40px; }
-.termin > :first-child .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.termin > :last-child { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
+.termin__feld { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
+.termin__feld .titel { font-size: min(var(--titel-gross), 11.6cqi); }
+.termin > .form { color: var(--ink); }
+.termin__feld .lead { color: var(--muted); }
+.termin__feld .termin__zeiten { margin-top: auto; padding-top: 40px; }
+.termin__feld .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.termin > .form { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
 @media (max-width: 900px) {
   .wrap.termin { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .termin > :first-child { padding: 72px var(--rand) 40px; }
-  .termin > :first-child .termin__zeiten { margin-top: 0; padding-top: 28px; }
-  .termin > :last-child { padding: 44px var(--rand) 64px; }
+  .termin__feld { padding: 72px var(--rand) 40px; }
+  .termin__feld .termin__zeiten { margin-top: 26px; padding-top: 6px; }
+  .termin > .form { padding: 44px var(--rand) 64px; }
 }
+
+/* Farbfeld mit randlosem Foto */
+.s-bild .termin__feld { padding-top: 0; }
+.s-bild .termin__feld .termin__foto { order: -1; flex: 1 1 0; min-height: clamp(220px, 34vh, 460px); aspect-ratio: auto; border-radius: 0; margin: 0 calc(-1 * clamp(32px, 4.5vw, 84px)) clamp(26px, 4vh, 44px) calc(-1 * max(var(--rand), calc((100vw - var(--wrap)) / 2))); }
+.s-bild .termin__feld .termin__zeiten { margin-top: 0; padding-top: 26px; }
+@media (max-width: 900px) { .s-bild .termin__feld .termin__foto { margin-inline: calc(-1 * var(--rand)); min-height: 0; height: 58vw; flex: none; } }
 
 /* Feine Felder: nur eine Linie statt Kasten */
 .termin .feld input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), .termin .feld textarea, .termin .feld select { border-width: 0 0 1px; border-radius: 0; background-color: transparent; padding-inline: 2px; }

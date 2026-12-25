@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -85,15 +85,15 @@
     <ol class="weg"><li data-zeigen><h3>Ansehen</h3><p>Wir öffnen die Uhr vor Ihren Augen. Das kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Kostenvoranschlag</h3><p>Schriftlich, mit Preis und Dauer. Ohne Ihr Ja passiert nichts.</p></li><li data-zeigen style="--i:2"><h3>Reparieren</h3><p>Alte Teile bekommen Sie auf Wunsch in einer Tüte zurück.</p></li><li data-zeigen style="--i:3"><h3>Prüfen</h3><p>Acht Tage in sechs Lagen, danach zwölf Monate Garantie auf unsere Arbeit.</p></li></ol></div>
 </section>
 
-<section class="teil edel-dunkel" id="preise" aria-labelledby="preise-t">
+<section class="teil edel-dunkel ton-d" id="preise" aria-labelledby="preise-t">
   <div class="wrap preis"><div><h2 class="titel" id="preise-t" data-zeigen>Preise</h2><p class="lead" data-zeigen style="--i:1">Jede Uhr ist anders. Diese Beträge sind der Anfang, der genaue Preis steht im Kostenvoranschlag.</p><div class="foto preis__foto" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/werkzeug-800.avif 800w, assets/img/werkzeug-1200.avif 1200w, assets/img/werkzeug-1800.avif 1800w, assets/img/werkzeug-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/werkzeug-1200.webp" width="2400" height="1500" alt="Uhrmacherwerkzeug, Schrauben und Federn in kleinen Schachteln auf einem roten Tisch" style="background:#6a4a44" loading="lazy" decoding="async"></picture></div></div>
     <dl class="liste" data-zeigen style="--i:1"><div><dt>Batterie mit Dichtung und Drucktest</dt><dd>15 €</dd></div><div><dt>Armband kürzen</dt><dd>8 €</dd></div><div><dt>Glas polieren</dt><dd>25 €</dd></div><div><dt>Glas ersetzen</dt><dd>ab 45 €</dd></div><div><dt>Revision Handaufzug</dt><dd>ab 180 €</dd></div><div><dt>Revision Automatik</dt><dd>ab 240 €</dd></div><div><dt>Revision Chronograph</dt><dd>ab 390 €</dd></div><div><dt>Standuhr, Abholung im Umkreis von 25 km</dt><dd>ab 320 €</dd></div></dl>
   </div>
 </section>
 
-<section class="teil" id="anmelden" aria-labelledby="anmelden-t">
+<section class="s-ganz ton-d teil" id="anmelden" aria-labelledby="anmelden-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anmelden-t" data-zeigen>Bringen Sie sie vorbei</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie kurz, was die Uhr macht oder nicht mehr macht. Dann liegt das Werkzeug schon bereit.</p>
+    <div class="termin__feld"><h2 class="titel" id="anmelden-t" data-zeigen>Bringen Sie sie vorbei</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie kurz, was die Uhr macht oder nicht mehr macht. Dann liegt das Werkzeug schon bereit.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–13 Uhr</dd></div><div data-tage="0 1"><dt>So, Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Kapellenstraße,+Telgte" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="werkstatt@unruh.example" data-betreff="Anmeldung Uhr" data-danke="Ihre Anmeldung ist fertig. Bitte jetzt im E-Mail-Programm absenden, gern mit Foto. Wir sagen Ihnen, wann Sie kommen können." novalidate>

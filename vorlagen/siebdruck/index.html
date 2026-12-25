@@ -97,12 +97,10 @@
   </div>
 </section>
 
-<section class="farbe wachs w-platte" id="vergleich" aria-labelledby="vergleich-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Manchmal raten wir ab</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="farbe__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/farbe-hoch-560.avif 560w, assets/img/farbe-hoch-840.avif 840w, assets/img/farbe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/farbe-hoch-840.webp"><source type="image/avif" srcset="assets/img/farbe-1280.avif 1280w, assets/img/farbe-1920.avif 1920w, assets/img/farbe-2560.avif 2560w" sizes="100vw"><img src="assets/img/farbe-1920.webp" width="2560" height="1439" alt="Rakel schiebt rote Farbe über das Gewebe eines Drucksiebs" style="background:#8c6040" loading="lazy" decoding="async"></picture><div class="farbe__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Manchmal raten wir ab</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text farbe__in">
+<section class="farbe" id="vergleich" aria-labelledby="vergleich-t">
+  <picture class="farbe__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/farbe-hoch-560.avif 560w, assets/img/farbe-hoch-840.avif 840w, assets/img/farbe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/farbe-hoch-840.webp"><source type="image/avif" srcset="assets/img/farbe-1280.avif 1280w, assets/img/farbe-1920.avif 1920w, assets/img/farbe-2560.avif 2560w" sizes="100vw"><img src="assets/img/farbe-1920.webp" width="2560" height="1439" alt="Rakel schiebt rote Farbe über das Gewebe eines Drucksiebs" style="background:#8c6040" loading="lazy" decoding="async"></picture>
+  <div class="farbe__blende" aria-hidden="true"></div>
+  <div class="wrap farbe__in">
     <h2 class="titel" id="vergleich-t" data-zeigen>Manchmal raten wir ab</h2>
     <div class="farbe__zwei"><div data-zeigen><h3>Siebdruck passt</h3><p>Ab 25 Stück mit gleichem Motiv. Klare Flächen, bis vier Farben, kräftiger Ton auf dunklem Stoff. Hält länger als das Shirt.</p></div>
     <div data-zeigen style="--i:1"><h3>Digitaldruck passt besser</h3><p>Zehn Shirts zum Junggesellenabschied, ein Foto auf der Brust oder jeder Rücken mit eigenem Namen. Das machen Kollegen in Gütersloh, die Nummer geben wir Ihnen.</p></div></div>
@@ -117,9 +115,9 @@
   </div>
 </section>
 
-<section class="teil anfrage" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-ganz ton-m teil anfrage" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Bis wann sollen sie da sein?</h2><p class="lead" data-zeigen style="--i:1">Sie bekommen ein Angebot mit Festpreis und eine Ansicht zum Freigeben. Gedruckt wird erst, wenn Sie Ja sagen.</p>
+    <div class="termin__feld"><h2 class="titel" id="anfrage-t" data-zeigen>Bis wann sollen sie da sein?</h2><p class="lead" data-zeigen style="--i:1">Sie bekommen ein Angebot mit Festpreis und eine Ansicht zum Freigeben. Gedruckt wird erst, wenn Sie Ja sagen.</p>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>9–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>9–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Delbrücker+Straße,+Rietberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="druck@nass-in-nass.example" data-betreff="Anfrage Siebdruck" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden und das Motiv anhängen. Dann rechnen wir den Festpreis." novalidate>
       <div class="feld"><label for="f-stueck">Wie viele Stück? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-stueck" name="Stück" type="number" inputmode="numeric" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-stueck"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-stueck" aria-live="polite"></p></div>
@@ -150,6 +148,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

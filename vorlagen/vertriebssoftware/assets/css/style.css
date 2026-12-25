@@ -44,6 +44,37 @@ section{padding:clamp(72px,10vw,136px) 0}
 .start,.ende{padding:0}
 .kopfzeile{max-width:760px}
 .kopfzeile p{margin-top:18px;font-size:18px;color:var(--muted)}
+/* Werk (E2): eine Karte entsteht aus einer E-Mail. Alles steht als HTML da und wird nur aufgedeckt */
+.werk__oben{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.werk__knopf{min-height:44px;padding:0;background:none;border:0;color:var(--link);font:600 15.5px/1.2 Manrope,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer;touch-action:manipulation}
+.werk__flaeche{position:relative;margin-top:34px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:20px clamp(20px,3vw,40px);padding:clamp(20px,3vw,40px);border-radius:18px;background:radial-gradient(circle,var(--line) 1.2px,transparent 1.4px) 0 0/26px 26px var(--flaeche)}
+.blatt{padding:28px 30px 32px;border-radius:14px;background:#f3f6fb;color:#111a29}
+.blatt__von{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14.5px;color:#4c5a72}
+.blatt h3{margin-top:14px;font-size:24px}
+.blatt__text{margin-top:14px;font-size:17px;line-height:1.75}
+.blatt mark{color:inherit;background:linear-gradient(#a9efcd,#a9efcd) 0 0/100% 100% no-repeat;border-radius:4px;padding:2px 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.kundenkarte{grid-column:2;grid-row:1/span 2;padding:28px 30px 30px;border-radius:14px;background:var(--flaeche-2);border:1px solid var(--line-2);display:flex;flex-direction:column}
+.kundenkarte__kopf{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kundenkarte h3{font-size:24px}
+.kundenkarte__stand{padding:5px 13px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:14.5px;font-weight:700}
+.kundenkarte dl{margin:20px 0 26px}
+.kundenkarte dl div{display:grid;grid-template-columns:8.500em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.kundenkarte dt{color:var(--muted)}
+.kundenkarte dd{margin:0;font-weight:600}
+.kundenkarte__antwort{margin-top:auto;padding:18px 20px 20px;border-radius:10px;background:var(--bg);border:1px solid var(--line-2)}
+.kundenkarte__antwort b{display:block;font-size:14.5px;color:var(--link);margin-bottom:6px}
+.kundenkarte__antwort span{display:block}
+.merker{align-self:start;display:flex;gap:16px;align-items:center;padding:18px 22px;border-radius:14px;background:var(--accent);color:var(--accent-ink)}
+.merker svg{flex:none;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.merker b,.merker span{display:block}.merker span{font-size:15px}
+.zeiger{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;display:flex;align-items:flex-start;color:var(--accent)}
+.zeiger svg{width:26px;height:26px;fill:currentColor;stroke:#080d16;stroke-width:1.4;stroke-linejoin:round}
+.zeiger span{margin:18px 0 0 -4px;padding:4px 11px;border-radius:7px;background:currentColor;font-size:14px;font-weight:700;white-space:nowrap}
+.zeiger span::first-line{color:#080d16}
+.zeiger--b{color:var(--ink)}
+.werk{padding-top:clamp(72px,7vw,100px);padding-bottom:clamp(56px,6vw,88px)}
+.baut .werk.wartet [data-b]{opacity:0}
+.werk + section{padding-top:0}
 /* Ausprobieren: Tafel mit Anfragen */
 .tafel{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:var(--flaeche);overflow:hidden}
 .tafel__kopf{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
@@ -125,6 +156,8 @@ section{padding:clamp(72px,10vw,136px) 0}
 .js [data-auf]{opacity:0;transform:translateY(14px)}
 .js [data-auf].da{opacity:1;transform:none;transition:opacity .45s ease-out var(--v,0ms),transform .45s ease-out var(--v,0ms)}
 @media(max-width:1020px){.nav{display:none}.spalten{grid-template-columns:1fr 1fr}.spalte{min-height:0}.spalte:nth-child(3){border-left:0}.spalte:nth-child(n+3){border-top:1px solid var(--line)}.feature-grid{grid-template-columns:1fr 1fr}.card:not(:nth-child(3n+1)){padding-left:0;border-left:0}.card{padding-right:28px}.card:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}.zeit__in,.ende__in{grid-template-columns:1fr}}
+@media(max-width:1020px){.werk__flaeche{grid-template-columns:1fr;grid-template-rows:none}.kundenkarte{grid-column:1;grid-row:auto}}
+@media(max-width:760px){.werk__flaeche{margin-top:28px;padding:14px;gap:14px}.blatt,.kundenkarte{padding:20px 20px 22px}.blatt h3,.kundenkarte h3{font-size:21px}.kundenkarte dl div{grid-template-columns:6.500em 1fr;gap:12px}.merker{padding:16px 18px}}
 @media(max-width:760px){.wrap{width:calc(100% - 40px)}body{padding-bottom:calc(74px + env(safe-area-inset-bottom));font-size:16.5px}html{scroll-padding-bottom:90px}
 .kopf .btn{display:none}.kopf__in{min-height:62px}
 .start::after{background:linear-gradient(0deg,#080d16 0,#080d16cc 34%,#080d1640 62%,#080d1666 100%)}.start__in{padding:110px 0 40px}

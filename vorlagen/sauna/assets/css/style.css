@@ -451,20 +451,22 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .plan__liste li { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; }
 }
 
-/* === EDEL === Farbwelt der Branche, wachsendes Foto, dunkle Preisliste, Abschluss mit Farbfeld */
+/* === EDEL === Farbwelt der Branche und ausgewaehlte Bausteine */
 :root {
   --bg: #fef6f0;
   --surface: #f2e3d7;
   --line: #daccc2;
   --feld: #fffdfb;
+  --accent-blass: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --accent-rand: var(--link);
   --tief: #2a1a14;
 }
-.edel-dunkel, .termin > :first-child { --bg: #2a1a14; --surface: #362520; --ink: #f8f2ee; --muted: #c4bcb6; --line: #54433e; --line-feld: #90837f; --link: #ffa179; --focus: #f8f2ee; --feld: #362520; --accent-blass: #3f2e28; --accent-rand: #ffa179; --accent: #ffa179; --accent-hover: #ffd4bb; --accent-ink: #2a1a14; background: var(--bg); color: var(--ink); }
-.wachs .wachs__fenster { --rx: calc(var(--hh) / 2); --bw: var(--hh); --bh: 56svh; --s0: 0.62; }
+.ton-m { --bg: #a84310; --surface: #af5223; --ink: #ffffff; --muted: #f1e1d9; --line: #cd9274; --line-feld: #deb8a4; --link: #ffffff; --focus: #ffffff; --feld: #ac4c1c; --accent-blass: #b25a2d; --accent-rand: #ffffff; --accent: #ffffff; --accent-hover: #f3e5de; --accent-ink: #a84310; --success: #ffffff; --error: #ffffff; color-scheme: dark; background: var(--bg); color: var(--ink); }
 
 :root { --seite-bg: var(--bg); --seite-ink: var(--ink); }
 .titel em, .held__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
 @media (min-width: 761px) { .held__titel em { display: inline-block; white-space: nowrap; } }
+.wachs .wachs__fenster { --rx: calc(var(--hh) / 2); --bw: var(--hh); --bh: 56svh; --s0: 0.62; }
 
 /* Foto waechst beim Scrollen: ohne JavaScript, bei weniger Bewegung und bei Pruefungen steht es gleich im Vollbild */
 .wachs__stufe { position: absolute; inset: 0; z-index: -2; }
@@ -481,7 +483,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .laeuft .wachs__fenster { z-index: 1; }
 .laeuft .wachs__bild { transform-origin: 50% 50%; transform: translate3d(calc(var(--fx, 0) * (var(--s0) * 50vw - var(--bw) / 2) * var(--rest)), calc((var(--my) - 50svh + var(--fy, 0) * (var(--s0) * 50svh - var(--hh) / 2)) * var(--rest)), 0) scale(calc(1 - (1 - var(--s0)) * var(--rest))); }
 .laeuft .wachs__blende { opacity: var(--p, 0); }
-.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: var(--p, 0); }
+.laeuft .wachs__fenster::after { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(180deg, rgb(var(--schleier) / 0.72), rgb(var(--schleier) / 0)); opacity: min(1, calc(var(--p, 0) * 3)); }
 .laeuft .wachs__wort { display: block; position: absolute; left: 0; right: 0; top: calc(var(--kopf-h) + 4.5svh); padding-inline: var(--rand); text-align: center; color: var(--seite-ink); }
 .laeuft .wachs__wort .titel { font-size: clamp(34px, min(5.4vw, 9svh), 92px); max-width: 17ch; margin-inline: auto; }
 .laeuft .wachs__fenster .wachs__wort { color: #fff; z-index: 2; }
@@ -513,24 +515,21 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .wachs__monde img:nth-child(n+5) { display: none; }
 }
 
-/* Preisliste auf tiefem Grund, ein ganzer Bildschirm */
-@media (min-width: 901px) { .edel-dunkel { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; } }
-
 /* Abschluss: Farbfeld links bis an den Rand, Formular rechts auf getoentem Grund */
 .teil:has(> .termin) { padding-block: 0; background: var(--surface); --surface: var(--bg-form, var(--bg)); }
 .wrap.termin { width: 100%; max-width: none; gap: 0; align-items: stretch; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 100vh; min-height: 100svh; }
-.termin > :first-child { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
-.termin > :first-child .titel { font-size: min(var(--titel-gross), 11.6cqi); }
-.termin > :last-child { color: var(--ink); }
-.termin > :first-child .lead { color: var(--muted); }
-.termin > :first-child .termin__zeiten { margin-top: auto; padding-top: 40px; }
-.termin > :first-child .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.termin > :last-child { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
+.termin__feld { padding: clamp(88px, 13vh, 150px) clamp(32px, 4.5vw, 84px) clamp(56px, 9vh, 104px) max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; container-type: inline-size; }
+.termin__feld .titel { font-size: min(var(--titel-gross), 11.6cqi); }
+.termin > .form { color: var(--ink); }
+.termin__feld .lead { color: var(--muted); }
+.termin__feld .termin__zeiten { margin-top: auto; padding-top: 40px; }
+.termin__feld .zeiten div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.termin > .form { padding: clamp(88px, 13vh, 150px) max(var(--rand), calc((100vw - var(--wrap)) / 2)) clamp(56px, 9vh, 104px) clamp(32px, 4.5vw, 84px); align-self: center; }
 @media (max-width: 900px) {
   .wrap.termin { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .termin > :first-child { padding: 72px var(--rand) 40px; }
-  .termin > :first-child .termin__zeiten { margin-top: 0; padding-top: 28px; }
-  .termin > :last-child { padding: 44px var(--rand) 64px; }
+  .termin__feld { padding: 72px var(--rand) 40px; }
+  .termin__feld .termin__zeiten { margin-top: 26px; padding-top: 6px; }
+  .termin > .form { padding: 44px var(--rand) 64px; }
 }
 
 /* Feine Felder: nur eine Linie statt Kasten */

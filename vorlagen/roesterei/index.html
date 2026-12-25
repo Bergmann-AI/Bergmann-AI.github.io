@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -93,9 +93,9 @@
   <div class="kurs__spalten"><p data-zeigen style="--i:1"><b>Zwischen 14 und 17 Uhr läuft die Trommel.</b> Kommen Sie einfach rein. Es knackt, es raucht, und Sie probieren den Kaffee vom letzten Mal.</p><p data-zeigen style="--i:2"><b>Röstkurs, 69 €</b> Jeden ersten Samstag, 16 Uhr, zweieinhalb Stunden, sechs Leute. Sie rösten selbst und nehmen 500 g mit.</p><a class="knopf knopf--haupt" href="#laden" data-setze="Anliegen=Röstkurs" data-zeigen style="--i:3">Kursplatz anfragen</a></div></div>
 </section>
 
-<section class="teil" id="laden" aria-labelledby="laden-t">
+<section class="s-bild teil" id="laden" aria-labelledby="laden-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="laden-t" data-zeigen>Abholen, <em>sitzen bleiben</em></h2><p class="lead" data-zeigen style="--i:1">Acht Tische, Filterkaffee 2,80 €, Kuchen aus der Nachbarschaft. Wir mahlen auf Wunsch für Ihre Maschine.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="laden-t" data-zeigen>Abholen, <em>sitzen bleiben</em></h2><p class="lead" data-zeigen style="--i:1">Acht Tische, Filterkaffee 2,80 €, Kuchen aus der Nachbarschaft. Wir mahlen auf Wunsch für Ihre Maschine.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/cafe-800.avif 800w, assets/img/cafe-1200.avif 1200w, assets/img/cafe-1800.avif 1800w, assets/img/cafe-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/cafe-1200.webp" width="2400" height="1800" alt="Helles Café mit Holztischen, Stühlen und Regal an der Wand" style="background:#987c65" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–15 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Nordstraße,+Beckum" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="laden@erster-knack.example" data-betreff="Vorbestellung Kaffeerösterei" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns, sobald die Tüten bereitstehen. Bezahlt wird im Laden." novalidate>

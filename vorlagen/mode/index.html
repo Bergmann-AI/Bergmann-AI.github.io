@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -74,7 +74,7 @@
   <div class="stange__schild" data-schild><p aria-live="polite"><b data-kopf>Einmal drüberstreichen</b><span data-satz>Oder eine Farbe antippen, dann kommen die passenden Teile nach vorn.</span></p><a class="knopf knopf--haupt" href="#termin" data-setze="" data-sweiter>Zurücklegen lassen</a></div>
 </section>
 
-<section class="preise teil edel-dunkel" id="preise" aria-labelledby="preise-t">
+<section class="preise teil edel-dunkel ton-d" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
     <div><h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Hosen<small>Baumwolle, Leinen, Wolle</small></dt><dd>59 bis 149 €</dd></div><div data-zeigen style="--i:1"><dt>Blusen und Hemden<small>auch lange Größen</small></dt><dd>49 bis 129 €</dd></div><div data-zeigen style="--i:2"><dt>Strick<small>Baumwolle und Merino</small></dt><dd>79 bis 189 €</dd></div><div data-zeigen style="--i:3"><dt>Jacken und Mäntel<small>im Winter mit Futter</small></dt><dd>149 bis 389 €</dd></div><div data-zeigen style="--i:0"><dt>Hose kürzen<small>bei uns gekauft kostenlos</small></dt><dd>14 €</dd></div></dl></div>
     <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/jacken-800.avif 800w, assets/img/jacken-1200.avif 1200w, assets/img/jacken-1800.avif 1800w, assets/img/jacken-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 46vw"><img src="assets/img/jacken-1200.webp" width="2400" height="1800" alt="Fünf Jacken an einer Stange, daneben ein heller Hut" style="background:#979595" loading="lazy" decoding="async"></picture></div>
@@ -90,9 +90,9 @@
     <ol class="weg"><li data-zeigen><h3>Anrufen</h3><p>Größe, Anlass, was Sie nicht mögen. Fünf Minuten reichen.</p></li><li data-zeigen style="--i:1"><h3>Wir hängen vor</h3><p>Rund 15 Teile warten in der Kabine, wenn Sie kommen.</p></li><li data-zeigen style="--i:2"><h3>Anprobieren</h3><p>Ab 18:30 Uhr, allein oder zu dritt. Die Tür ist zu, der Kaffee ist an.</p></li><li data-zeigen style="--i:3"><h3>Nichts müssen</h3><p>Der Abend kostet nichts. Auch wenn Sie ohne Tüte gehen.</p></li></ol></div>
 </section>
 
-<section class="teil" id="termin" aria-labelledby="termin-t">
+<section class="s-linie teil" id="termin" aria-labelledby="termin-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="termin-t" data-zeigen>Anprobe buchen</h2><p class="lead" data-zeigen style="--i:1">Donnerstagabend oder tagsüber. Wir melden uns am selben Tag, wenn Sie vor 17 Uhr schreiben.</p>
+    <div class="termin__feld"><h2 class="titel" id="termin-t" data-zeigen>Anprobe buchen</h2><p class="lead" data-zeigen style="--i:1">Donnerstagabend oder tagsüber. Wir melden uns am selben Tag, wenn Sie vor 17 Uhr schreiben.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 5"><dt>Di, Mi, Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="4"><dt>Donnerstag</dt><dd>10–21 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>10–15 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lange+Straße,+Bad+Driburg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="hallo@seitennaht.example" data-betreff="Anprobe" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>

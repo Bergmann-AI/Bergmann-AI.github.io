@@ -87,12 +87,10 @@
   </div>
 </section>
 
-<section class="plan wachs w-platte" id="zeitplan" aria-labelledby="zeitplan-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Was wann passiert</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="plan__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/karre-hoch-560.avif 560w, assets/img/karre-hoch-840.avif 840w, assets/img/karre-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/karre-hoch-840.webp"><source type="image/avif" srcset="assets/img/karre-1280.avif 1280w, assets/img/karre-1920.avif 1920w, assets/img/karre-2560.avif 2560w" sizes="100vw"><img src="assets/img/karre-1920.webp" width="2560" height="1440" alt="Mann schiebt eine hoch bepackte Sackkarre zum weißen Transporter" style="background:#84705b" loading="lazy" decoding="async"></picture><div class="plan__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Was wann passiert</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text plan__in">
+<section class="plan" id="zeitplan" aria-labelledby="zeitplan-t">
+  <picture class="plan__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/karre-hoch-560.avif 560w, assets/img/karre-hoch-840.avif 840w, assets/img/karre-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/karre-hoch-840.webp"><source type="image/avif" srcset="assets/img/karre-1280.avif 1280w, assets/img/karre-1920.avif 1920w, assets/img/karre-2560.avif 2560w" sizes="100vw"><img src="assets/img/karre-1920.webp" width="2560" height="1440" alt="Mann schiebt eine hoch bepackte Sackkarre zum weißen Transporter" style="background:#84705b" loading="lazy" decoding="async"></picture>
+  <div class="plan__blende" aria-hidden="true"></div>
+  <div class="wrap plan__in">
     <h2 class="titel" id="zeitplan-t" data-zeigen>Was wann passiert</h2>
     <ol><li data-zeigen style="--i:0"><h3>8 Wochen vorher</h3><p>Termin sichern. Monatsende und Samstage sind zuerst weg.</p></li><li data-zeigen style="--i:1"><h3>4 Wochen vorher</h3><p>Wir sehen uns alles an und nennen den Festpreis. Halteverbot läuft.</p></li><li data-zeigen style="--i:2"><h3>1 Woche vorher</h3><p>Kartons packen. Schwere Sachen in kleine Kartons, höchstens 15 kg.</p></li><li data-zeigen style="--i:3"><h3>Am Tag selbst</h3><p>Wir kommen um 7.30 Uhr. Sie zeigen, wohin was soll. Strom und Zähler ablesen.</p></li></ol>
   </div>
@@ -105,9 +103,9 @@
   </div>
 </section>
 
-<section class="teil teil--flaeche" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-rechts teil teil--flaeche" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Von wo nach wo?</h2><p class="lead" data-zeigen style="--i:1">Wir rufen an und machen einen Termin zum Ansehen. Das geht auch per Video und kostet nichts.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="anfrage-t" data-zeigen>Von wo nach wo?</h2><p class="lead" data-zeigen style="--i:1">Wir rufen an und machen einen Termin zum Ansehen. Das geht auch per Video und kostet nichts.</p>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–14 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>nur Umzüge</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div></div>
     <form class="form" data-form data-empfaenger="umzug@treppenhaus-umzuege.example" data-betreff="Anfrage Umzug" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir rufen an und kommen zum Ansehen vorbei." novalidate>
       <div class="feld"><label for="f-von">Von: Ort und Stockwerk <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-von" name="Von" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-von"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-von" aria-live="polite"></p></div>
@@ -139,6 +137,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

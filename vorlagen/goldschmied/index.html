@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -100,9 +100,9 @@
     <ol class="weg"><li data-zeigen><h3>Wiegen</h3><p>Wir prüfen und wiegen das Gold vor Ihren Augen. Steine fassen wir vorher aus.</p></li><li data-zeigen style="--i:1"><h3>Zeichnen</h3><p>Zwei Entwürfe auf Papier, dazu der Preis. Danach entscheiden Sie.</p></li><li data-zeigen style="--i:2"><h3>Schmelzen</h3><p>Sie dürfen dabei sein. Es bleibt Ihr Gold, wir mischen nichts Fremdes hinein.</p></li><li data-zeigen style="--i:3"><h3>Tragen</h3><p>Reinigen und Nachpolieren ist im ersten Jahr dabei.</p></li></ol></div>
 </section>
 
-<section class="teil" id="termin" aria-labelledby="termin-t">
+<section class="s-bild teil" id="termin" aria-labelledby="termin-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="termin-t" data-zeigen>Setzen Sie sich ans Werkbrett</h2><p class="lead" data-zeigen style="--i:1">Für Trauringe nehmen wir uns eine Stunde Zeit, auch montags. Bringen Sie mit, was Ihnen gefällt.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="termin-t" data-zeigen>Setzen Sie sich ans Werkbrett</h2><p class="lead" data-zeigen style="--i:1">Für Trauringe nehmen wir uns eine Stunde Zeit, auch montags. Bringen Sie mit, was Ihnen gefällt.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/saege-800.avif 800w, assets/img/saege-1200.avif 1200w, assets/img/saege-1800.avif 1800w, assets/img/saege-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/saege-1200.webp" width="2400" height="1500" alt="Ein junger Goldschmied prüft mit der Säge ein kleines Werkstück" style="background:#5d554c" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–14 Uhr</dd></div><div data-tage="0 1"><dt>So, Mo</dt><dd>nach Absprache</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Ravensberger+Straße,+Werther" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="werkbrett@punze.example" data-betreff="Anfrage Goldschmiede" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit einem Termin. Wir freuen uns auf Sie." novalidate>

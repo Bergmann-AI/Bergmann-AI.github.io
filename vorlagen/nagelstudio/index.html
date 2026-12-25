@@ -88,18 +88,16 @@
   </div>
 </section>
 
-<section class="studio wachs w-kreis" id="studio" aria-labelledby="studio-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Zwei Plätze, keine Hektik</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="studio__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/studio-hoch-560.avif 560w, assets/img/studio-hoch-840.avif 840w, assets/img/studio-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/studio-hoch-840.webp"><source type="image/avif" srcset="assets/img/studio-1280.avif 1280w, assets/img/studio-1920.avif 1920w, assets/img/studio-2560.avif 2560w" sizes="100vw"><img src="assets/img/studio-1920.webp" width="2560" height="1439" alt="Zwei Personen am Arbeitstisch, eine Hand wird mit dem Pinsel bearbeitet" style="background:#baa28f" loading="lazy" decoding="async"></picture><div class="studio__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Zwei Plätze, keine Hektik</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text studio__in"><h2 class="titel" id="studio-t" data-zeigen>Zwei Plätze, keine Hektik</h2>
+<section class="studio" id="studio" aria-labelledby="studio-t">
+  <picture class="studio__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/studio-hoch-560.avif 560w, assets/img/studio-hoch-840.avif 840w, assets/img/studio-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/studio-hoch-840.webp"><source type="image/avif" srcset="assets/img/studio-1280.avif 1280w, assets/img/studio-1920.avif 1920w, assets/img/studio-2560.avif 2560w" sizes="100vw"><img src="assets/img/studio-1920.webp" width="2560" height="1439" alt="Zwei Personen am Arbeitstisch, eine Hand wird mit dem Pinsel bearbeitet" style="background:#baa28f" loading="lazy" decoding="async"></picture>
+  <div class="studio__blende" aria-hidden="true"></div>
+  <div class="wrap studio__in"><h2 class="titel" id="studio-t" data-zeigen>Zwei Plätze, keine Hektik</h2>
   <div class="studio__spalten"><p data-zeigen style="--i:1"><b>Sauber</b>Feilen gibt es für jede Kundin und jeden Kunden neu. Metallwerkzeug geht nach jedem Termin in den Sterilisator.</p><p data-zeigen style="--i:2"><b>Ehrlich</b>Bei Entzündung oder Pilz lackieren wir nicht. Dann hilft zuerst die Hautarztpraxis.</p><p data-zeigen style="--i:3"><b>Absagen</b>Bis 24 Stunden vorher kostenlos. Danach berechnen wir die Hälfte.</p></div></div>
 </section>
 
 <section class="teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Wann passt es?</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie zwei Zeiten auf. Wir bestätigen eine davon.</p>
+    <div class="termin__feld ton-m"><h2 class="titel" id="anfrage-t" data-zeigen>Wann passt es?</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie zwei Zeiten auf. Wir bestätigen eine davon.</p>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 5"><dt>Di, Mi, Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="4"><dt>Do</dt><dd>9–20 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–14 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Rathausstraße,+Rietberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="termin@lackundlaune.example" data-betreff="Terminanfrage Nagelstudio" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Der Termin gilt, sobald wir ihn bestätigen." novalidate>
       <div class="feld"><label for="f-tag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
@@ -128,6 +126,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

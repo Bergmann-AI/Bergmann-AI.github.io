@@ -90,19 +90,17 @@
   </div>
 </section>
 
-<section class="haus wachs w-platte" id="haus" aria-labelledby="haus-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Stein im Haus und im Garten</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="haus__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/mauer-hoch-560.avif 560w, assets/img/mauer-hoch-840.avif 840w, assets/img/mauer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/mauer-hoch-840.webp"><source type="image/avif" srcset="assets/img/mauer-1280.avif 1280w, assets/img/mauer-1920.avif 1920w, assets/img/mauer-2560.avif 2560w" sizes="100vw"><img src="assets/img/mauer-1920.webp" width="2560" height="1440" alt="Mauer aus unregelmäßigen Natursteinen, bildfüllend" style="background:#a07d6b" loading="lazy" decoding="async"></picture><div class="haus__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Stein im Haus und im Garten</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text haus__in"><h2 class="titel" id="haus-t" data-zeigen>Stein im Haus und im Garten</h2>
+<section class="haus" id="haus" aria-labelledby="haus-t">
+  <picture class="haus__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/mauer-hoch-560.avif 560w, assets/img/mauer-hoch-840.avif 840w, assets/img/mauer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/mauer-hoch-840.webp"><source type="image/avif" srcset="assets/img/mauer-1280.avif 1280w, assets/img/mauer-1920.avif 1920w, assets/img/mauer-2560.avif 2560w" sizes="100vw"><img src="assets/img/mauer-1920.webp" width="2560" height="1440" alt="Mauer aus unregelmäßigen Natursteinen, bildfüllend" style="background:#a07d6b" loading="lazy" decoding="async"></picture>
+  <div class="haus__blende" aria-hidden="true"></div>
+  <div class="wrap haus__in"><h2 class="titel" id="haus-t" data-zeigen>Stein im Haus und im Garten</h2>
   <dl data-zeigen style="--i:1"><div><dt>Fensterbank innen</dt><dd>ab 85 € je m</dd></div><div><dt>Küchenplatte Granit, 30 mm</dt><dd>ab 420 € je m²</dd></div><div><dt>Treppe belegen</dt><dd>ab 160 € je Stufe</dd></div><div><dt>Trockenmauer setzen</dt><dd>ab 290 € je m²</dd></div><div><dt>Stufe, Sockel, Gewände ausbessern</dt><dd>nach Stunden, 68 €</dd></div></dl>
   <a class="knopf knopf--haupt" href="#anfrage" data-setze="Anliegen=Haus und Garten" data-zeigen style="--i:2">Aufmaß anfragen</a></div>
 </section>
 
-<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-rechts teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Rufen Sie an oder schreiben Sie</h2><p class="lead" data-zeigen style="--i:1">Kommen Sie gern in die Werkstatt. Auf dem Hof liegen Steine zum Anfassen.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="anfrage-t" data-zeigen>Rufen Sie an oder schreiben Sie</h2><p class="lead" data-zeigen style="--i:1">Kommen Sie gern in die Werkstatt. Auf dem Hof liegen Steine zum Anfassen.</p>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–14 Uhr</dd></div><div data-tage="6 0"><dt>Sa</dt><dd>nach Absprache</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Hammer+Weg,+Soest" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="werkstatt@quaderbau.example" data-betreff="Anfrage Steinmetz" data-danke="Ihre Nachricht ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir rufen Sie in Ruhe zurück." novalidate>
       <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Grabmal" checked><span>Grabmal</span></label><label class="chip"><input type="radio" name="Anliegen" value="Haus und Garten"><span>Haus und Garten</span></label><label class="chip"><input type="radio" name="Anliegen" value="Restaurierung"><span>Restaurierung</span></label><label class="chip"><input type="radio" name="Anliegen" value="Reparatur"><span>Reparatur</span></label></div></fieldset>
@@ -131,6 +129,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

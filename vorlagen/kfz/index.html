@@ -94,12 +94,10 @@
   </div>
 </section>
 
-<section class="halle wachs w-platte" id="halle" aria-labelledby="halle-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Kommen Sie mit unter die Bühne</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="halle__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1439" alt="Helle Werkstatthalle, ein Mechaniker arbeitet an einem blaugrünen Wagen" style="background:#717c7a" loading="lazy" decoding="async"></picture><div class="halle__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Kommen Sie mit unter die Bühne</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text halle__in">
+<section class="halle" id="halle" aria-labelledby="halle-t">
+  <picture class="halle__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/halle-hoch-560.avif 560w, assets/img/halle-hoch-840.avif 840w, assets/img/halle-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/halle-hoch-840.webp"><source type="image/avif" srcset="assets/img/halle-1280.avif 1280w, assets/img/halle-1920.avif 1920w, assets/img/halle-2560.avif 2560w" sizes="100vw"><img src="assets/img/halle-1920.webp" width="2560" height="1439" alt="Helle Werkstatthalle, ein Mechaniker arbeitet an einem blaugrünen Wagen" style="background:#717c7a" loading="lazy" decoding="async"></picture>
+  <div class="halle__blende" aria-hidden="true"></div>
+  <div class="wrap halle__in">
     <h2 class="titel" id="halle-t" data-zeigen>Kommen Sie mit unter die Bühne</h2>
     <ol>
       <li data-zeigen style="--i:1"><h3>Gucken</h3><p>Wir sehen uns den Wagen an und zeigen Ihnen, was kaputt ist.</p></li>
@@ -112,7 +110,7 @@
 
 <section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
   <div class="wrap termin">
-    <div>
+    <div class="termin__feld ton-m">
       <h2 class="titel" id="termin-t" data-zeigen>Wann passt es Ihnen?</h2>
       <p class="lead" data-zeigen style="--i:1">Wagen springt nicht an oder eine rote Lampe leuchtet? Bitte stehen lassen und anrufen.</p>
       <div class="termin__zeiten" id="kontakt" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>7:30–17:30 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>7:30–16 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Beckumer+Straße,+Ahlen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p><p class="termin__nacht">Schlüsselkasten am Tor: Sie können den Wagen auch nachts abstellen.</p></div>
@@ -148,6 +146,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

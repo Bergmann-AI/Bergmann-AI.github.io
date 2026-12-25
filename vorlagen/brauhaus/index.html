@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -94,9 +94,9 @@
   </div>
 </section>
 
-<section class="teil" id="tisch" aria-labelledby="tisch-t">
+<section class="s-bild teil" id="tisch" aria-labelledby="tisch-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="tisch-t" data-zeigen>Tisch freihalten</h2><p class="lead" data-zeigen style="--i:1">Küche bis eine Stunde vor Schluss. Im Biergarten sitzt man ohne Reservierung.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="tisch-t" data-zeigen>Tisch freihalten</h2><p class="lead" data-zeigen style="--i:1">Küche bis eine Stunde vor Schluss. Im Biergarten sitzt man ohne Reservierung.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/glas-800.avif 800w, assets/img/glas-1200.avif 1200w, assets/img/glas-1800.avif 1800w, assets/img/glas-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/glas-1200.webp" width="2400" height="1800" alt="Ein Glas Bier wird am Tisch eingeschenkt, daneben ein Korb mit Besteck" style="background:#59402b" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>17–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>17–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>11–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>11–22 Uhr</dd></div><div data-tage="1"><dt>Mo</dt><dd>Brautag, geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lange+Straße,+Rheda-Wiedenbrück" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="tisch@drei-kessel.example" data-betreff="Reservierung Brauhaus" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Der Tisch ist fest, sobald wir antworten. Bis dann." novalidate>
