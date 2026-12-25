@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -84,7 +84,6 @@
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Morgens gepresst, <em>mittags in der Flasche</em></p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/k_erdbeere-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/k_himbeere-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/k_limette-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/k_orange-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
   <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/zitronen-hoch-560.avif 560w, assets/img/zitronen-hoch-840.avif 840w, assets/img/zitronen-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/zitronen-hoch-840.webp"><source type="image/avif" srcset="assets/img/zitronen-1280.avif 1280w, assets/img/zitronen-1920.avif 1920w, assets/img/zitronen-2560.avif 2560w" sizes="100vw"><img src="assets/img/zitronen-1920.webp" width="2560" height="1440" alt="Holzkisten voller gelber Zitronen, einige sind aufgeschnitten" style="background:#8a691c" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Morgens gepresst, <em>mittags in der Flasche</em></p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
-  
   <div class="wrap wachs__text voll__in"><h2 class="titel" id="saft-t" data-zeigen>Morgens gepresst, <em>mittags in der Flasche</em></h2>
     <ol class="weg"><li data-zeigen><h3>Pressen</h3><p>Um sechs Uhr laufen die Früchte durch die Presse. Saft aus dem Tank kaufen wir nicht.</p></li><li data-zeigen style="--i:1"><h3>Rühren</h3><p>Saft, Wasser und Rübenzucker, 6 Gramm auf 100 Milliliter.</p></li><li data-zeigen style="--i:2"><h3>Abfüllen</h3><p>Kohlensäure dazu, Bügel zu. Die Flaschen kommen gespült zurück in die Reihe.</p></li></ol></div>
 </section>
@@ -100,16 +99,16 @@
   </div>
 </section>
 
-<section class="preise teil edel-dunkel" id="preise" aria-labelledby="preise-t">
+<section class="preise teil edel-dunkel ton-d" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
     <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/flaschen-800.avif 800w, assets/img/flaschen-1200.avif 1200w, assets/img/flaschen-1800.avif 1800w, assets/img/flaschen-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/flaschen-1200.webp" width="2400" height="1800" alt="Leere Bügelflaschen aus Glas in einer Reihe vor einem Fenster" style="background:#737476" loading="lazy" decoding="async"></picture></div>
     <div><h2 class="titel" id="preise-t" data-zeigen>Kisten <em>und Preise</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Gemischte Kiste<small>12 Flaschen mit 0,33 l, 5,76 € je Liter, dazu 3,30 € Pfand</small></dt><dd>22,80 €</dd></div><div data-zeigen style="--i:1"><dt>Probierkarton<small>von jeder Sorte eine Flasche, 5,98 € je Liter, dazu 0,60 € Pfand</small></dt><dd>7,90 €</dd></div><div data-zeigen style="--i:2"><dt>Zitronensirup<small>0,5 l für vier Liter Limonade, 17,00 € je Liter</small></dt><dd>8,50 €</dd></div><div data-zeigen style="--i:3"><dt>Kühlwanne leihen<small>für Feste, ein Wochenende, mit Eis</small></dt><dd>15,00 €</dd></div></dl></div>
   </div>
 </section>
 
-<section class="teil" id="bestellen" aria-labelledby="bestellen-t">
+<section class="s-ganz ton-m teil" id="bestellen" aria-labelledby="bestellen-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="bestellen-t" data-zeigen>Kiste bestellen, <em>freitags geliefert</em></h2><p class="lead" data-zeigen style="--i:1">Rund um Langenberg bringen wir die Kiste freitags vorbei. Oder Sie holen sie im Hofverkauf ab.</p>
+    <div class="termin__feld"><h2 class="titel" id="bestellen-t" data-zeigen>Kiste bestellen, <em>freitags geliefert</em></h2><p class="lead" data-zeigen style="--i:1">Rund um Langenberg bringen wir die Kiste freitags vorbei. Oder Sie holen sie im Hofverkauf ab.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="4 5"><dt>Do und Fr</dt><dd>14–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>9–13 Uhr</dd></div><div data-tage="0 1 2 3"><dt>So bis Mi</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Wadersloher+Straße,+Langenberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="hof@kribbel.example" data-betreff="Limonadenkiste" data-danke="Ihre Bestellung ist vorbereitet. Bitte jetzt im E-Mail-Programm absenden." novalidate>

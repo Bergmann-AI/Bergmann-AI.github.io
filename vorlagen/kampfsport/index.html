@@ -67,12 +67,10 @@
   </div>
 </section>
 
-<section class="voll grau wachs w-platte" id="gruppen" aria-labelledby="gruppen-t" data-alter>
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Wie alt sind Sie, <br>wie alt ist Ihr Kind?</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/strand-hoch-560.avif 560w, assets/img/strand-hoch-840.avif 840w, assets/img/strand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/strand-hoch-840.webp"><source type="image/avif" srcset="assets/img/strand-1280.avif 1280w, assets/img/strand-1920.avif 1920w, assets/img/strand-2560.avif 2560w" sizes="100vw"><img src="assets/img/strand-1920.webp" width="2560" height="1440" alt="Ein Karateka steht bei tiefer Sonne in Grundstellung am Strand" style="background:#a87a45" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Wie alt sind Sie, <br>wie alt ist Ihr Kind?</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text voll__in alter"><h2 class="titel" id="gruppen-t" data-zeigen>Wie alt sind Sie, <br>wie alt ist Ihr Kind?</h2>
+<section class="voll grau" id="gruppen" aria-labelledby="gruppen-t" data-alter>
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/strand-hoch-560.avif 560w, assets/img/strand-hoch-840.avif 840w, assets/img/strand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/strand-hoch-840.webp"><source type="image/avif" srcset="assets/img/strand-1280.avif 1280w, assets/img/strand-1920.avif 1920w, assets/img/strand-2560.avif 2560w" sizes="100vw"><img src="assets/img/strand-1920.webp" width="2560" height="1440" alt="Ein Karateka steht bei tiefer Sonne in Grundstellung am Strand" style="background:#a87a45" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in alter"><h2 class="titel" id="gruppen-t" data-zeigen>Wie alt sind Sie, <br>wie alt ist Ihr Kind?</h2>
     <div class="alter__unten"><p class="alter__zahl" aria-hidden="true" data-jahre>8</p>
     <div class="alter__gruppe" aria-live="polite"><h3 data-g-name></h3><p data-g-text></p><p class="alter__zeit"><b data-g-zeit></b><span data-g-preis></span></p><a class="knopf knopf--haupt" href="#anmelden" data-weiter data-setze="Gruppe=Kinder 7 bis 11">In dieser Gruppe mitmachen</a></div></div>
     <label class="nur-vorlesen" for="jahre">Alter in Jahren</label><input class="regler" id="jahre" type="range" min="4" max="80" value="8">
@@ -98,9 +96,9 @@
   </div>
 </section>
 
-<section class="teil" id="anmelden" aria-labelledby="anmelden-t">
+<section class="s-ganz ton-m teil" id="anmelden" aria-labelledby="anmelden-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anmelden-t" data-zeigen>Zweimal mittrainieren, dann entscheiden</h2><p class="lead" data-zeigen style="--i:1">Sagen Sie uns, wer kommt. Wir antworten mit einem Termin und sagen, was Sie mitbringen.</p>
+    <div class="termin__feld"><h2 class="titel" id="anmelden-t" data-zeigen>Zweimal mittrainieren, dann entscheiden</h2><p class="lead" data-zeigen style="--i:1">Sagen Sie uns, wer kommt. Wir antworten mit einem Termin und sagen, was Sie mitbringen.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 4"><dt>Mo, Di, Do</dt><dd>16–21 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>10–21 Uhr</dd></div><div data-tage="5"><dt>Fr freies Training</dt><dd>16–20 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–13 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lange+Straße,+Oelde" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="hallo@kihon.example" data-betreff="Probetraining Karate" data-danke="Ihre Anmeldung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns mit einem Termin. Bis bald im Dojo." novalidate>
@@ -131,6 +129,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

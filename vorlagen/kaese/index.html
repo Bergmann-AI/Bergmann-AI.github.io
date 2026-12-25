@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -80,9 +80,9 @@
   </div></div>
 </section>
 
-<section class="theke teil edel-dunkel" id="theke" aria-labelledby="theke-t">
+<section class="theke teil edel-dunkel ton-d" id="theke" aria-labelledby="theke-t">
   <div class="wrap theke__in">
-    <div class="theke__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1800" alt="Käsetheke mit vielen Sorten und kleinen Schildern" style="background:#6c665a" loading="lazy" decoding="async"></picture></div>
+    <div class="theke__bild duo"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1800" alt="Käsetheke mit vielen Sorten und kleinen Schildern" style="background:#6c665a" loading="lazy" decoding="async"></picture><img class="duo__zwei" src="assets/img/alt-800.avif" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
     <div><h2 class="titel" id="theke-t" data-zeigen>Diese Woche <em>an der Theke</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Bergkäse<small>Kuh, Rohmilch, 14 Monate</small></dt><dd>3,40 €</dd></div><div data-zeigen style="--i:1"><dt>Ziegenrolle in Asche<small>jung, zitronig</small></dt><dd>3,20 €</dd></div><div data-zeigen style="--i:2"><dt>Blauschimmel<small>Schaf, salzig und cremig</small></dt><dd>3,60 €</dd></div><div data-zeigen style="--i:3"><dt>Weichkäse aus der Region<small>läuft ab dem dritten Tag</small></dt><dd>2,60 €</dd></div><div data-zeigen style="--i:0"><dt>Käseplatte<small>mit Brot und Senf, für jeden Gast</small></dt><dd>14 €</dd></div></dl><p class="theke__satz" data-zeigen>Preise für 100 Gramm. Rohmilchkäse kennzeichnen wir am Schild.</p></div>
   </div>
 </section>
@@ -96,9 +96,9 @@
     <ol class="weg"><li data-zeigen><h3>Acht Käse</h3><p>Von mild bis laut. Dazu Brot, Birnensenf und drei Weine oder Säfte.</p></li><li data-zeigen style="--i:1"><h3>Donnerstags</h3><p>Um 19 Uhr, zwei Stunden lang. Im Keller sind es 13 Grad, bitte Jacke mitbringen.</p></li><li data-zeigen style="--i:2"><h3>36 € für jeden</h3><p>Höchstens zwölf Gäste. Ab acht Personen öffnen wir auch an anderen Tagen.</p></li></ol></div>
 </section>
 
-<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-rechts teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Platte, <em>Stück oder Abend</em></h2><p class="lead" data-zeigen style="--i:1">Platten brauchen zwei Tage Vorlauf. Wir rufen kurz an, bevor wir anfangen zu schneiden.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="anfrage-t" data-zeigen>Platte, <em>Stück oder Abend</em></h2><p class="lead" data-zeigen style="--i:1">Platten brauchen zwei Tage Vorlauf. Wir rufen kurz an, bevor wir anfangen zu schneiden.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>9–18 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>8–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>8–14 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Thieplatz,+Bad+Laer" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="theke@laibundlab.example" data-betreff="Käse" data-danke="Ihre Nachricht ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>

@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -78,10 +78,10 @@
   </div></div>
 </section>
 
-<section class="preise teil edel-dunkel" id="preise" aria-labelledby="preise-t">
+<section class="preise teil li-rand li-links" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
-    <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/grau-800.avif 800w, assets/img/grau-1200.avif 1200w, assets/img/grau-1800.avif 1800w, assets/img/grau-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 46vw"><img src="assets/img/grau-1200.webp" width="2400" height="1800" alt="Helle Küche mit grauer Kochinsel und drei Hängelampen" style="background:#a8aaab" loading="lazy" decoding="async"></picture></div>
-    <div><h2 class="titel" id="preise-t" data-zeigen>Was Küchen kosten</h2><p class="lead" data-zeigen style="--i:1">Mit Geräten, Lieferung und Einbau. Den Festpreis bekommen Sie nach dem Aufmaß.</p><dl class="liste"><div data-zeigen style="--i:0"><dt>Zeile<small>3 Meter, vier Geräte</small></dt><dd>ab 6.900 €</dd></div><div data-zeigen style="--i:1"><dt>Winkel<small>für Ecken und kleine Räume</small></dt><dd>ab 9.400 €</dd></div><div data-zeigen style="--i:2"><dt>Insel<small>mit Kochfeld in der Mitte</small></dt><dd>ab 17.500 €</dd></div><div data-zeigen style="--i:3"><dt>Neue Fronten<small>Schränke bleiben, Türen und Platte neu</small></dt><dd>ab 3.200 €</dd></div></dl></div>
+    <div class="preise__bild li__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/grau-800.avif 800w, assets/img/grau-1200.avif 1200w, assets/img/grau-1800.avif 1800w, assets/img/grau-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 46vw"><img src="assets/img/grau-1200.webp" width="2400" height="1800" alt="Helle Küche mit grauer Kochinsel und drei Hängelampen" style="background:#a8aaab" loading="lazy" decoding="async"></picture></div>
+    <div class="li__text"><h2 class="titel" id="preise-t" data-zeigen>Was Küchen kosten</h2><p class="lead" data-zeigen style="--i:1">Mit Geräten, Lieferung und Einbau. Den Festpreis bekommen Sie nach dem Aufmaß.</p><dl class="liste"><div data-zeigen style="--i:0"><dt>Zeile<small>3 Meter, vier Geräte</small></dt><dd>ab 6.900 €</dd></div><div data-zeigen style="--i:1"><dt>Winkel<small>für Ecken und kleine Räume</small></dt><dd>ab 9.400 €</dd></div><div data-zeigen style="--i:2"><dt>Insel<small>mit Kochfeld in der Mitte</small></dt><dd>ab 17.500 €</dd></div><div data-zeigen style="--i:3"><dt>Neue Fronten<small>Schränke bleiben, Türen und Platte neu</small></dt><dd>ab 3.200 €</dd></div></dl></div>
   </div>
 </section>
 
@@ -94,9 +94,9 @@
     <ol class="weg"><li data-zeigen><h3>Reden</h3><p>Zwei Stunden bei uns. Bringen Sie Fotos und ein paar grobe Maße mit.</p></li><li data-zeigen style="--i:1"><h3>Messen</h3><p>Bei Ihnen zu Hause: Wände, Wasser, Strom und Ihr Ellenbogen.</p></li><li data-zeigen style="--i:2"><h3>Entscheiden</h3><p>Plan und Festpreis. Sie nehmen beides mit, auch wenn Sie noch vergleichen.</p></li><li data-zeigen style="--i:3"><h3>Einbauen</h3><p>Zwei bis drei Tage mit eigenen Leuten. Die alte Küche nehmen wir mit.</p></li></ol></div>
 </section>
 
-<section class="teil" id="termin" aria-labelledby="termin-t">
+<section class="s-linie ton-g teil" id="termin" aria-labelledby="termin-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="termin-t" data-zeigen>Planung vereinbaren</h2><p class="lead" data-zeigen style="--i:1">Der erste Termin kostet nichts und dauert etwa zwei Stunden. Wir melden uns am nächsten Werktag.</p>
+    <div class="termin__feld"><h2 class="titel" id="termin-t" data-zeigen>Planung vereinbaren</h2><p class="lead" data-zeigen style="--i:1">Der erste Termin kostet nichts und dauert etwa zwei Stunden. Wir melden uns am nächsten Werktag.</p>
     
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>10–15 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lübbecker+Straße,+Kirchlengern" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="planung@ellenbogen.example" data-betreff="Planungstermin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>

@@ -80,19 +80,17 @@
   </div>
 </section>
 
-<section class="voll wachs w-platte" id="mieten" aria-labelledby="mieten-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Der Saal nur für Sie</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/reihe-hoch-560.avif 560w, assets/img/reihe-hoch-840.avif 840w, assets/img/reihe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/reihe-hoch-840.webp"><source type="image/avif" srcset="assets/img/reihe-1280.avif 1280w, assets/img/reihe-1920.avif 1920w, assets/img/reihe-2560.avif 2560w" sizes="100vw"><img src="assets/img/reihe-1920.webp" width="2560" height="1439" alt="Rote Kinosessel mit Holzlehnen, von der Seite gesehen" style="background:#612d20" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Der Saal nur für Sie</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text voll__in"><h2 class="titel" id="mieten-t" data-zeigen>Der Saal nur für Sie</h2>
+<section class="voll" id="mieten" aria-labelledby="mieten-t">
+  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/reihe-hoch-560.avif 560w, assets/img/reihe-hoch-840.avif 840w, assets/img/reihe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/reihe-hoch-840.webp"><source type="image/avif" srcset="assets/img/reihe-1280.avif 1280w, assets/img/reihe-1920.avif 1920w, assets/img/reihe-2560.avif 2560w" sizes="100vw"><img src="assets/img/reihe-1920.webp" width="2560" height="1439" alt="Rote Kinosessel mit Holzlehnen, von der Seite gesehen" style="background:#612d20" loading="lazy" decoding="async"></picture>
+  <div class="voll__blende" aria-hidden="true"></div>
+  <div class="wrap voll__in"><h2 class="titel" id="mieten-t" data-zeigen>Der Saal nur für Sie</h2>
     <div class="miete"><p class="lead" data-zeigen>Ihr Film, Ihr Fußballspiel, Ihr Heiratsantrag. Wir bringen es auf die Leinwand, Sie bringen die Leute.</p>
     <dl data-zeigen style="--i:1"><div><dt>Mo bis Fr bis 17 Uhr</dt><dd>140 €</dd></div><div><dt>Abends und Wochenende</dt><dd>190 €</dd></div><div><dt>Kindergeburtstag, 10 Kinder mit Popcorn</dt><dd>120 €</dd></div></dl><a class="knopf knopf--neben" href="#reservieren" data-setze="Anlass=Saal mieten" data-zeigen style="--i:2">Saal anfragen</a></div></div>
 </section>
 
-<section class="teil" id="reservieren" aria-labelledby="reservieren-t">
+<section class="s-bild teil" id="reservieren" aria-labelledby="reservieren-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="reservieren-t" data-zeigen>Karten liegen an der Kasse</h2><p class="lead" data-zeigen style="--i:1">Reservierte Karten holen Sie bis 15 Minuten vor dem Film ab. Bezahlt wird an der Kasse, bar oder mit Karte.</p>
+    <div class="termin__feld ton-m"><h2 class="titel" id="reservieren-t" data-zeigen>Karten liegen an der Kasse</h2><p class="lead" data-zeigen style="--i:1">Reservierte Karten holen Sie bis 15 Minuten vor dem Film ab. Bezahlt wird an der Kasse, bar oder mit Karte.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/gang-800.avif 800w, assets/img/gang-1200.avif 1200w, assets/img/gang-1800.avif 1800w, assets/img/gang-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/gang-1200.webp" width="2400" height="1350" alt="Blick von der Leinwand auf die roten Sitzreihen, hinten leuchtet der Projektor" style="background:#28060e" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>17–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>17–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>14–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>14–23 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Oststraße,+Ahlen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="kasse@bogenlicht.example" data-betreff="Reservierung Kino" data-danke="Ihre Reservierung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Die Karten liegen dann an der Kasse. Viel Vergnügen." novalidate>
@@ -122,6 +120,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

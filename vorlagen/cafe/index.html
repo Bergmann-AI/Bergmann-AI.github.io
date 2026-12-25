@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -96,7 +96,7 @@
 
 <section class="teil" id="tisch" aria-labelledby="tisch-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="tisch-t" data-zeigen>Tisch reservieren</h2><p class="lead" data-zeigen style="--i:1">Zum Frühstück am Wochenende bitte vorher melden. Unter der Woche ist meistens etwas frei.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="tisch-t" data-zeigen>Tisch reservieren</h2><p class="lead" data-zeigen style="--i:1">Zum Frühstück am Wochenende bitte vorher melden. Unter der Woche ist meistens etwas frei.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/maschine-800.avif 800w, assets/img/maschine-1200.avif 1200w, assets/img/maschine-1800.avif 1800w, assets/img/maschine-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/maschine-1200.webp" width="2400" height="1500" alt="Rote Tassen auf einer Espressomaschine" style="background:#4a3f2f" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5 6 0"><dt>Di bis So</dt><dd>9–18 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>Ruhetag</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Große+Straße,+Bad+Iburg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="tisch@untertasse.example" data-betreff="Tischreservierung" data-danke="Ihre Reservierung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen den Tisch per Antwort." novalidate>

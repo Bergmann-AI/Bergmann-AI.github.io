@@ -94,12 +94,14 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease), transform var(--dur-press) var(--ease);
 }
 .btn:active { transform: scale(0.97); }
-.btn--fill { background: var(--btn); color: var(--btn-ink); }
+.btn--fill { background: color-mix(in srgb, var(--btn) 14%, var(--bg)); color: var(--btn); border-color: var(--btn); }
+.btn--fill:focus-visible { background: var(--btn); color: var(--btn-ink); }
+@media (hover: none) { .btn--fill { background: var(--btn); color: var(--btn-ink); } }
 .btn--line { background: transparent; color: var(--ink); border-color: #cacacb; }
 .btn--hell { background: #fff; color: var(--ink); }
 .btn--sm { min-height: 40px; padding: 0 18px; font-size: 15px; }
 @media (hover: hover) and (pointer: fine) {
-  .btn--fill:hover { background: var(--btn-hover); }
+  .btn--fill:hover { background: var(--btn); color: var(--btn-ink); }
   .btn--line:hover { border-color: var(--ink); }
   .btn--hell:hover { background: #e5e5e5; }
 }

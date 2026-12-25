@@ -18,7 +18,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -79,9 +79,9 @@
     <ul class="kisten"><li data-zeigen style="--i:0"><a href="#bestellen" data-setze="Kiste=Kleine Kiste"><h3>Kleine Kiste</h3><b>16 €</b><span>fünf Sorten, für eine oder zwei Personen</span></a></li><li data-zeigen style="--i:1"><a href="#bestellen" data-setze="Kiste=Mittlere Kiste"><h3>Mittlere Kiste</h3><b>22 €</b><span>sieben Sorten, für zwei bis drei</span></a></li><li data-zeigen style="--i:2"><a href="#bestellen" data-setze="Kiste=Große Kiste"><h3>Große Kiste</h3><b>29 €</b><span>neun Sorten und Obst, für vier und mehr</span></a></li></ul></div>
 </section>
 
-<section class="teil" id="bestellen" aria-labelledby="bestellen-t">
+<section class="s-bild teil" id="bestellen" aria-labelledby="bestellen-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="bestellen-t" data-zeigen>Heute bestellt, <em>Donnerstag vor der Tür</em></h2><p class="lead" data-zeigen style="--i:1">Bestellungen bis Mittwoch 12 Uhr. Abbestellen geht jede Woche. Außerhalb der Zeiten hilft der Eierautomat an der Einfahrt.</p>
+    <div class="termin__feld"><h2 class="titel" id="bestellen-t" data-zeigen>Heute bestellt, <em>Donnerstag vor der Tür</em></h2><p class="lead" data-zeigen style="--i:1">Bestellungen bis Mittwoch 12 Uhr. Abbestellen geht jede Woche. Außerhalb der Zeiten hilft der Eierautomat an der Einfahrt.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/stand-800.avif 800w, assets/img/stand-1200.avif 1200w, assets/img/stand-1800.avif 1800w, assets/img/stand-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/stand-1200.webp" width="2400" height="1500" alt="Lauch und Möhren auf einem Holztisch, dahinter Kisten mit Äpfeln und Kartoffeln" style="background:#80572b" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>8–14 Uhr</dd></div><div data-tage="0 1"><dt>So, Mo</dt><dd>nur Eierautomat</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Barnhauser+Straße,+Borgholzhausen" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="hof@krautwerk.example" data-betreff="Bestellung Gemüsekiste" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen die Kiste und den Tag. Danke, dass Sie beim Hof kaufen." novalidate>

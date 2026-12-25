@@ -90,12 +90,10 @@
   </div>
 </section>
 
-<section class="pflege wachs w-platte" id="pflege" aria-labelledby="pflege-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Danach: Schwamm, kein Wachs</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="pflege__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/garage-hoch-560.avif 560w, assets/img/garage-hoch-840.avif 840w, assets/img/garage-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/garage-hoch-840.webp"><source type="image/avif" srcset="assets/img/garage-1280.avif 1280w, assets/img/garage-1920.avif 1920w, assets/img/garage-2560.avif 2560w" sizes="100vw"><img src="assets/img/garage-1920.webp" width="2560" height="1439" alt="Zwei weiße Autos stehen mit Licht in einer dunklen Halle" style="background:#312e2b" loading="lazy" decoding="async"></picture><div class="pflege__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Danach: Schwamm, kein Wachs</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text pflege__in">
+<section class="pflege" id="pflege" aria-labelledby="pflege-t">
+  <picture class="pflege__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/garage-hoch-560.avif 560w, assets/img/garage-hoch-840.avif 840w, assets/img/garage-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/garage-hoch-840.webp"><source type="image/avif" srcset="assets/img/garage-1280.avif 1280w, assets/img/garage-1920.avif 1920w, assets/img/garage-2560.avif 2560w" sizes="100vw"><img src="assets/img/garage-1920.webp" width="2560" height="1439" alt="Zwei weiße Autos stehen mit Licht in einer dunklen Halle" style="background:#312e2b" loading="lazy" decoding="async"></picture>
+  <div class="pflege__blende" aria-hidden="true"></div>
+  <div class="wrap pflege__in">
     <h2 class="titel" id="pflege-t" data-zeigen>Danach: Schwamm, kein Wachs</h2>
     <dl>
       <div data-zeigen><dt>Erste Woche</dt><dd>Nicht waschen. Der Kleber braucht sieben Tage, bis er fest sitzt.</dd></div>
@@ -106,9 +104,9 @@
   </div>
 </section>
 
-<section class="teil teil--flaeche" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-rechts teil teil--flaeche" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Zeigen Sie uns das Auto</h2><p class="lead" data-zeigen style="--i:1">Vor dem Festpreis sehen wir uns den Lack an. Das dauert zehn Minuten und kostet nichts. Folienmuster liegen draußen im Tageslicht bereit.</p>
+    <div class="termin__feld ton-d"><h2 class="titel" id="anfrage-t" data-zeigen>Zeigen Sie uns das Auto</h2><p class="lead" data-zeigen style="--i:1">Vor dem Festpreis sehen wir uns den Lack an. Das dauert zehn Minuten und kostet nichts. Folienmuster liegen draußen im Tageslicht bereit.</p>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>8–17 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>8–15 Uhr</dd></div><div data-tage="6 0"><dt>Sa und So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Rixbecker+Straße,+Lippstadt" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="werkstatt@zweite-haut.example" data-betreff="Anfrage Folierung" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden, gern mit zwei Fotos vom Auto. Wir melden uns mit einem Termin." novalidate>
       <div class="feld"><label for="f-auto">Marke, Modell, Baujahr <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-auto" name="Auto" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-auto"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-auto" aria-live="polite"></p></div>
@@ -139,6 +137,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>

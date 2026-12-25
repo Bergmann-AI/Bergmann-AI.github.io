@@ -19,7 +19,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -93,9 +93,9 @@
     <ol class="weg"><li data-zeigen><h3>Wann</h3><p>Mai bis August, samstags um 14 Uhr, zwei Stunden. Bei Regen bleiben die Bienen drin.</p></li><li data-zeigen style="--i:1"><h3>Wer</h3><p>Acht Leute, Kinder ab sechs. Anzüge haben wir in allen Größen.</p></li><li data-zeigen style="--i:2"><h3>Was</h3><p>Stock öffnen, Königin suchen, Honig von der Wabe probieren. 18 €, Kinder 9 €.</p></li><li data-zeigen style="--i:3"><h3>Allergie</h3><p>Wer auf Stiche allergisch reagiert, schaut bitte vom Zaun aus zu.</p></li></ol></div>
 </section>
 
-<section class="teil" id="bestellen" aria-labelledby="bestellen-t">
+<section class="s-bild teil" id="bestellen" aria-labelledby="bestellen-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="bestellen-t" data-zeigen>Honig vorbestellen</h2><p class="lead" data-zeigen style="--i:1">Abholen am Hoftisch oder freitags und samstags bei uns. Leere Gläser nehmen wir gern zurück.</p>
+    <div class="termin__feld ton-m"><h2 class="titel" id="bestellen-t" data-zeigen>Honig vorbestellen</h2><p class="lead" data-zeigen style="--i:1">Abholen am Hoftisch oder freitags und samstags bei uns. Leere Gläser nehmen wir gern zurück.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/raps-800.avif 800w, assets/img/raps-1200.avif 1200w, assets/img/raps-1800.avif 1800w, assets/img/raps-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/raps-1200.webp" width="2400" height="1500" alt="Imker mit Bienenkasten in einem blühenden Rapsfeld" style="background:#aeae86" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="5"><dt>Freitag</dt><dd>15–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>10–13 Uhr</dd></div><div data-tage="0 1 2 3 4"><dt>sonst</dt><dd>Selbstbedienung am Hoftisch</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Weserstraße,+Vlotho" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="glas@flugloch.example" data-betreff="Vorbestellung Honig" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir stellen die Gläser mit Ihrem Namen auf den Hoftisch." novalidate>

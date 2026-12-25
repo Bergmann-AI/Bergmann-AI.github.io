@@ -17,7 +17,7 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
@@ -85,8 +85,8 @@
   </div>
 </section>
 
-<section class="voll wachs w-kreis" id="ablauf" aria-labelledby="ablauf-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">So wird aus einer Idee ein Koffer</p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/griechenland-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/insel-1280.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/kamele-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/lissabon-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/lofoten-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/marokko-400.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
+<section class="voll wachs w-platte" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">So wird aus einer Idee ein Koffer</p></div><div class="wachs__monde" aria-hidden="true"></div>
   <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/fluegel-hoch-560.avif 560w, assets/img/fluegel-hoch-840.avif 840w, assets/img/fluegel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/fluegel-hoch-840.webp"><source type="image/avif" srcset="assets/img/fluegel-1280.avif 1280w, assets/img/fluegel-1920.avif 1920w, assets/img/fluegel-2560.avif 2560w" sizes="100vw"><img src="assets/img/fluegel-1920.webp" width="2560" height="1439" alt="Tragfläche eines Flugzeugs über den Wolken bei Sonnenuntergang" style="background:#656083" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">So wird aus einer Idee ein Koffer</p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
@@ -94,9 +94,9 @@
     <ol class="weg"><li data-zeigen><h3>Erzählen</h3><p>Zeitraum, Budget und was auf keinen Fall. Bei Kaffee im Laden oder am Telefon.</p></li><li data-zeigen style="--i:1"><h3>Vorschlag</h3><p>Zwei bis drei Reisen mit Gesamtpreis. Dafür brauchen wir meist zwei Tage.</p></li><li data-zeigen style="--i:2"><h3>Buchen</h3><p>Sie bekommen alles auf einem Blatt, dazu den Sicherungsschein bei Pauschalreisen.</p></li><li data-zeigen style="--i:3"><h3>Unterwegs</h3><p>Flug weg, Hotel laut? Sie rufen uns an, nicht eine Warteschleife.</p></li></ol></div>
 </section>
 
-<section class="teil" id="anfrage" aria-labelledby="anfrage-t">
+<section class="s-bild teil" id="anfrage" aria-labelledby="anfrage-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="anfrage-t" data-zeigen>Reise planen lassen</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie ruhig, was Sie nicht wollen. Das hilft am meisten.</p>
+    <div class="termin__feld ton-m"><h2 class="titel" id="anfrage-t" data-zeigen>Reise planen lassen</h2><p class="lead" data-zeigen style="--i:1">Schreiben Sie ruhig, was Sie nicht wollen. Das hilft am meisten.</p>
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/kamele-800.avif 800w, assets/img/kamele-1200.avif 1200w, assets/img/kamele-1800.avif 1800w, assets/img/kamele-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/kamele-1200.webp" width="2400" height="1500" alt="Kamele auf einer orangen Düne unter blauem Himmel" style="background:#9b6f72" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4 5"><dt>Mo bis Fr</dt><dd>10–18 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>10–13 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Marktstraße,+Greven" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="reise@fensterplatz.example" data-betreff="Reiseanfrage" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Danach melden wir uns mit Fragen oder gleich mit Ideen." novalidate>

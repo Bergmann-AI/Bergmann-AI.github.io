@@ -103,21 +103,19 @@
   </div>
 </section>
 
-<section class="wand wachs w-platte" id="laden" aria-labelledby="laden-t">
-  <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Emsstraße, Warendorf</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="wand__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wand-hoch-560.avif 560w, assets/img/wand-hoch-840.avif 840w, assets/img/wand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wand-hoch-840.webp"><source type="image/avif" srcset="assets/img/wand-1280.avif 1280w, assets/img/wand-1920.avif 1920w, assets/img/wand-2560.avif 2560w" sizes="100vw"><img src="assets/img/wand-1920.webp" width="2560" height="1439" alt="Werkzeugwand über einer Werkbank, warmes Licht" style="background:#765c48" loading="lazy" decoding="async"></picture><div class="wand__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Emsstraße, Warendorf</p></div></div></div>
-  <div class="wachs__lauf" aria-hidden="true"></div>
-  
-  <div class="wrap wachs__text wand__in">
+<section class="wand" id="laden" aria-labelledby="laden-t">
+  <picture class="wand__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wand-hoch-560.avif 560w, assets/img/wand-hoch-840.avif 840w, assets/img/wand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wand-hoch-840.webp"><source type="image/avif" srcset="assets/img/wand-1280.avif 1280w, assets/img/wand-1920.avif 1920w, assets/img/wand-2560.avif 2560w" sizes="100vw"><img src="assets/img/wand-1920.webp" width="2560" height="1439" alt="Werkzeugwand über einer Werkbank, warmes Licht" style="background:#765c48" loading="lazy" decoding="async"></picture>
+  <div class="wand__blende" aria-hidden="true"></div>
+  <div class="wrap wand__in">
     <h2 class="titel" id="laden-t" data-zeigen>Emsstraße, Warendorf</h2>
     <div data-zeigen style="--i:1"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>9–14 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p class="wand__links"><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Emsstraße,+Warendorf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a></p></div>
     <p data-zeigen style="--i:2">Pumpe und Werkzeug hängen draußen an der Säule. Rund um die Uhr, kostet nichts.</p>
   </div>
 </section>
 
-<section class="teil teil--flaeche" id="termin" aria-labelledby="termin-t">
+<section class="s-ganz ton-m teil teil--flaeche" id="termin" aria-labelledby="termin-t">
   <div class="wrap termin">
-    <div><h2 class="titel" id="termin-t" data-zeigen>Termin für Ihr Rad</h2><p class="lead" data-zeigen style="--i:1">Wir schreiben zurück, wann Sie es bringen können. Wird es teurer als besprochen, rufen wir vorher an.</p></div>
+    <div class="termin__feld"><h2 class="titel" id="termin-t" data-zeigen>Termin für Ihr Rad</h2><p class="lead" data-zeigen style="--i:1">Wir schreiben zurück, wann Sie es bringen können. Wird es teurer als besprochen, rufen wir vorher an.</p></div>
     <form class="form" data-form data-empfaenger="werkstatt@speiche32.example" data-betreff="Werkstatt-Termin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto vom Rad können Sie gleich anhängen." novalidate>
       <fieldset class="feld feld--breit"><legend>Was ist zu tun?</legend><div class="chips"><label class="chip"><input type="checkbox" name="Reparatur" value="Platter Reifen"><span>Platter Reifen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Bremsen einstellen"><span>Bremsen einstellen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Inspektion"><span>Inspektion</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Inspektion E-Bike"><span>Inspektion E-Bike</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Kette und Ritzel tauschen"><span>Kette und Ritzel tauschen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Laufrad zentrieren"><span>Laufrad zentrieren</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Probefahrt"><span>Probefahrt</span></label></div></fieldset>
       <div class="feld"><label for="f-rad">Welches Rad?</label><select id="f-rad" name="Rad"><option>Alltagsrad</option><option>E-Bike</option><option>Rennrad oder Gravel</option><option>Mountainbike</option><option>Kinderrad</option><option>Lastenrad</option></select></div>
@@ -146,6 +144,5 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/edel.js" defer></script>
 </body>
 </html>
