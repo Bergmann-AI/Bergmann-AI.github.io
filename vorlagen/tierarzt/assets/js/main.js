@@ -244,8 +244,19 @@
     var a = document.querySelector('.held[data-ekg]'), box = document.querySelector('[data-herz]'); if (a) ekg(a); if (!box) return;
     var S = { 180: '140 bis 220', 95: '70 bis 120', 125: '90 bis 160', 225: '150 bis 300', 305: '230 bis 380', 70: '60 bis 80' }, zahl = box.querySelector('[data-zahl]'), ton = box.querySelector('[data-ton]'), ac = null, an = false;
     function poch(z, f, l) { var o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, z); o.frequency.exponentialRampToValueAtTime(f * 0.55, z + 0.09); g.gain.setValueAtTime(0.0001, z); g.gain.exponentialRampToValueAtTime(l, z + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, z + 0.12); o.connect(g); g.connect(ac.destination); o.start(z); o.stop(z + 0.14); }
+    /* Zu jedem Tier das eigene Foto: erst laden, dann wischt es über das alte */
+    var fotos = Array.prototype.slice.call(box.querySelectorAll('[data-foto]')), ebene = 1, soll = '180';
+    function foto(v) {
+      var n = fotos.filter(function (e) { return e.dataset.foto === v; })[0], i = n && n.querySelector('img'); soll = v; if (!n) return;
+      function zeig() {
+        if (soll !== v) return; n.style.zIndex = ++ebene; n.style.visibility = ''; fotos.forEach(function (e) { e.setAttribute('aria-hidden', String(e !== n)); });
+        if (!RUHIG && n.animate) n.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
+      }
+      if (n.hidden) { n.style.visibility = 'hidden'; n.hidden = false; i.loading = 'eager'; }
+      if (i.decode) i.decode().then(zeig, zeig); else zeig();
+    }
     ekg(box, function () { zahl.classList.remove('schlag'); void zahl.offsetWidth; zahl.classList.add('schlag'); if (an && ac) { var p = 60 / +box.dataset.ekg; poch(ac.currentTime, 92, 0.9); poch(ac.currentTime + p * 0.32, 124, 0.5); } });
-    wahl(box, 'tier', function (v) { box.dataset.ekg = v; zahl.textContent = v; box.querySelector('[data-spanne]').textContent = S[v] + ' Schläge in der Minute'; });
+    wahl(box, 'tier', function (v) { box.dataset.ekg = v; zahl.textContent = v; box.querySelector('[data-spanne]').textContent = S[v] + ' Schläge in der Minute'; foto(v); });
     ton.addEventListener('click', function () { an = !an; if (an && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac && an) ac.resume(); ton.setAttribute('aria-pressed', String(an)); ton.textContent = an ? 'Ton aus' : 'Herzschlag hören'; });
   }
 
