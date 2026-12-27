@@ -16,29 +16,33 @@ const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * 
 const mix = (a, b, t) => a + (b - a) * t;
 const D2R = Math.PI / 180;
 
-/* ---------- Fingerhaltungen: Beugung in Grad je Gelenk; Daumen [Grundgelenk, Endglied, Abspreizen] ---------- */
+/* ---------- Fingerhaltungen: Beugung in Grad je Gelenk. Daumen d: Richtung von Mittelhand, Grund- und Endglied und wohin
+   seine Innenseite zeigt, in Hand-Koordinaten (x zum Daumen, y zu den Fingern, z = Handfläche nach außen) ---------- */
 const HALTUNG = {
-  offen: { 2: [6, 8, 5], 3: [4, 7, 5], 4: [7, 9, 6], 5: [10, 12, 8], 1: [4, 6, 10], spreiz: 1 },
-  zeigen: { 2: [12, 12, 8], 3: [66, 82, 42], 4: [72, 86, 44], 5: [74, 84, 42], 1: [38, 40, -26], spreiz: 0.25 },
-  faust: { 2: [82, 96, 58], 3: [84, 98, 58], 4: [86, 98, 58], 5: [88, 96, 56], 1: [38, 48, -30], spreiz: 0 },
-  ruhe: { 2: [20, 26, 14], 3: [26, 32, 16], 4: [30, 36, 18], 5: [34, 38, 20], 1: [12, 16, -4], spreiz: 0.5 }
+  offen: { 2: [5, 9, 6], 3: [3, 8, 6], 4: [6, 10, 7], 5: [9, 13, 9], d: [[0.74, 0.60, 0.30], [0.52, 0.84, 0.16], [0.38, 0.92, 0.06], [-0.35, 0.10, 0.93]], spreiz: 1 },
+  zeigen: { 2: [9, 13, 9], 3: [74, 92, 50], 4: [79, 94, 50], 5: [82, 92, 48], d: [[0.30, 0.66, 0.69], [-0.28, 0.70, 0.66], [-0.78, 0.46, 0.42], [-0.62, 0.10, -0.78]], spreiz: 0.12 },
+  faust: { 2: [80, 96, 58], 3: [82, 98, 58], 4: [84, 98, 58], 5: [86, 96, 56], d: [[0.30, 0.60, 0.74], [-0.36, 0.60, 0.71], [-0.85, 0.34, 0.40], [-0.60, 0.05, -0.80]], spreiz: 0 },
+  ruhe: { 2: [20, 26, 14], 3: [26, 32, 16], 4: [30, 36, 18], 5: [34, 38, 20], d: [[0.60, 0.66, 0.45], [0.26, 0.90, 0.34], [0.10, 0.96, 0.26], [-0.62, 0.05, 0.60]], spreiz: 0.45 }
 };
 const FINGER = [1, 2, 3, 4, 5];
 function mische(liste) {   // [[haltung, gewicht], …]
-  const r = { spreiz: 0 }; let s = 0;
+  const r = { spreiz: 0, d: [0, 1, 2, 3].map(() => [0, 0, 0]) }; let s = 0;
   for (const [, g] of liste) s += g;
-  for (const i of FINGER) r[i] = [0, 0, 0];
-  for (const [h, g] of liste) { const w = g / s; r.spreiz += HALTUNG[h].spreiz * w; for (const i of FINGER) for (let k = 0; k < 3; k++) r[i][k] += HALTUNG[h][i][k] * w; }
+  for (const i of [2, 3, 4, 5]) r[i] = [0, 0, 0];
+  for (const [h, g] of liste) {
+    const w = g / s, H = HALTUNG[h]; r.spreiz += H.spreiz * w;
+    for (let k = 0; k < 3; k++) { for (const i of [2, 3, 4, 5]) r[i][k] += H[i][k] * w; for (let n = 0; n < 4; n++) r.d[n][k] += H.d[n][k] * w; }
+  }
   return r;
 }
 
 /* ---------- Material: ein Programm für alles, das Material steht je Punkt im Netz ---------- */
-function material(U, art, uDimm, arm = false) {
+function material(U, art, uDimm, uFuss = { value: 1 }) {
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.28, envMapIntensity: 1 });
   m.defines = { ...m.defines, [art]: 1 };
   m.customProgramCacheKey = () => 'roboter-' + art;
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U, { uDimm, uFuss: { value: arm ? 0 : 1 } });
+    Object.assign(s.uniforms, U, { uDimm, uFuss });
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>
         attribute vec2 aEx; varying vec2 vEx; varying vec3 vP; varying vec4 vBild; varying float vY;
@@ -131,7 +135,7 @@ function material(U, art, uDimm, arm = false) {
         c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.08);
         c+=gEmis;
         // wo Text darüber steht, bleibt der Roboter dunkel genug zum Lesen (Maske aus roboter-wahl.js, weiche Ränder)
-        { vec2 b=vBild.xy/vBild.w; float t=texture2D(uMaske,vec2(b.x*.5+.5,b.y*uText.x+uText.y)).r*uText.z, l=dot(c,vec3(.25,.65,.10))/.16; l*=l; c*=mix(1.,pow(1.+l*l,-.25),t); }
+        { vec2 b=vBild.xy/vBild.w; float t=min(1.,texture2D(uMaske,vec2(b.x*.5+.5,b.y*uText.x+uText.y)).r*1.25)*uText.z, l=dot(c,vec3(.25,.65,.10))/.18; l*=l; c*=mix(1.,pow(1.+l*l,-.25),t); }
         gl_FragColor=vec4(c,1.);`)
       .replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '');
   };
@@ -155,7 +159,7 @@ function umgebung(renderer) {
 
 /* ---------- Laden ---------- */
 async function ladeModell() {
-  const url = n => new URL(`./roboter/${n}`, import.meta.url).href;
+  const url = n => new URL(`./roboter/${n}?v=2`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
   const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
   const [info, bin] = await Promise.all([
     fetch(url('roboter.json')).then(ok).then(r => r.json()),
@@ -185,14 +189,17 @@ function baueArm(kn, geo, mat, matHand, matSpitze) {
   ['oberarm', 'unterarm', 'hand'].forEach(n => knoten(n, wurzel));
   for (const i of FINGER) { let e = N.hand; for (let k = 1; kn[`f${i}${k}`]; k++) e = knoten(`f${i}${k}`, e); }
   for (const n in geo) if (N[geo[n].knoten]) N[geo[n].knoten].add(new THREE.Mesh(geo[n].g, n === 'f23' ? matSpitze : n.startsWith('oberarm') ? mat : matHand));
-  const daumenRuhe = N.f11.quaternion.clone(), e = new Euler(), dq = new Quaternion();
+  const S = v3(), d = v3(), E = v3(), p = v3(), x = v3(), y = v3(), z = v3(), R = new Matrix4(), hz = v3();
+  const e = new Euler(), D3 = [0, 1, 2].map(() => new Quaternion());
   function finger(h) {
     for (const i of [2, 3, 4, 5]) {
       N[`f${i}1`].quaternion.setFromEuler(e.set(h[i][0] * D2R, 0, kn[`f${i}1`].spreiz * h.spreiz, 'ZXY'));
       N[`f${i}2`].quaternion.setFromEuler(e.set(h[i][1] * D2R, 0, 0)); N[`f${i}3`].quaternion.setFromEuler(e.set(h[i][2] * D2R, 0, 0));
     }
-    N.f11.quaternion.copy(daumenRuhe).multiply(dq.setFromEuler(e.set(h[1][0] * D2R, 0, h[1][2] * D2R)));
-    N.f12.quaternion.setFromEuler(e.set(h[1][1] * D2R, 0, 0));
+    // Daumen: drei Glieder, jedes schaut in seine Richtung
+    hz.fromArray(h.d[3]);
+    for (let k = 0; k < 3; k++) { y.fromArray(h.d[k]).normalize(); z.copy(hz).addScaledVector(y, -hz.dot(y)).normalize(); x.crossVectors(y, z); D3[k].setFromRotationMatrix(R.makeBasis(x, y, z)); }
+    N.f11.quaternion.copy(D3[0]); N.f12.quaternion.copy(D3[0]).invert().multiply(D3[1]); N.f13.quaternion.copy(D3[1]).invert().multiply(D3[2]);
   }
   // Spitze des Zeigefingers in Hand-Koordinaten
   const m = new Matrix4(), m2 = new Matrix4(), eins = v3(1, 1, 1);
@@ -203,17 +210,24 @@ function baueArm(kn, geo, mat, matHand, matSpitze) {
   }
   /* Zwei-Knochen-Rechnung: Handgelenk W und Handlage Q sind vorgegeben, der Ellbogen sucht seinen Platz (Pol). */
   const L1 = kn.oberarm.l, L2 = kn.unterarm.l, S0 = v3().fromArray(kn.oberarm.p);
-  const S = v3(), d = v3(), E = v3(), p = v3(), x = v3(), y = v3(), z = v3(), R = new Matrix4(), hz = v3();
   function lage(o, von, nach, flaeche) {   // y entlang des Knochens, z zur Beugeseite
     y.copy(nach).sub(von).normalize(); z.copy(flaeche).addScaledVector(y, -flaeche.dot(y)).normalize(); x.crossVectors(y, z);
     o.position.copy(von); o.quaternion.setFromRotationMatrix(R.makeBasis(x, y, z));
   }
+  /* Die Schulter sitzt fest im Rumpf. Nur das Schlüsselbein gibt etwas nach (höchstens rund 2 cm, das verdeckt die Kugel). */
+  const LANG = (L1 + L2) * 0.992;
+  function schulter(W) { d.copy(W).sub(S0); return S.set(S0.x + clamp(d.x, -0.4, 0.4) * 0.035, S0.y + clamp((d.y + 0.05) / 0.5) * 0.020, S0.z + clamp(d.z / 0.5) * 0.020); }
+  /* Reicht der Arm nicht bis zur Scheibe, bleibt der Finger auf dem Sehstrahl zum Mauszeiger (o + t * r), nur etwas weiter hinten.
+     W = Handgelenk bei t. Geht auch das nicht, streckt er sich so weit er kann. */
+  function erreiche(W, r) {
+    schulter(W); d.copy(W).sub(S); let l = d.length(); if (l <= LANG) return W;
+    const b = d.dot(r), c = l * l - LANG * LANG, q = b * b - c;
+    if (q >= 0 && b < 0) return W.addScaledVector(r, -b - Math.sqrt(q));   // r ist normiert und zeigt vom Besucher weg
+    W.addScaledVector(r, Math.max(0, -b)); d.copy(W).sub(S); l = d.length(); return l > LANG ? W.copy(S).addScaledVector(d, LANG / l) : W;
+  }
   function loese(W, Q, pol) {
-    S.copy(S0); d.copy(W).sub(S);
-    // das Schlüsselbein geht mit: Schulter ein Stück zum Ziel
-    const heb = clamp((d.y + 0.05) / 0.5) * 0.035; S.y += heb; S.x += clamp(d.x, -0.4, 0.6) * 0.05; S.z += clamp(d.z / 0.5) * 0.025; d.copy(W).sub(S);
-    let l = d.length(); const max = (L1 + L2) * 0.995;
-    if (l > max) { S.addScaledVector(d, (l - max) / l); d.copy(W).sub(S); l = d.length(); }   // außer Reichweite: die Schulter kommt mit
+    schulter(W); d.copy(W).sub(S); let l = d.length();
+    if (l > LANG) { W.copy(S).addScaledVector(d, LANG / l); d.copy(W).sub(S); l = LANG; }   // nie länger als der Arm: die Hand bleibt am Arm, der Arm an der Schulter
     const a = (L1 * L1 - L2 * L2 + l * l) / (2 * l), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
     d.divideScalar(l); p.copy(pol).addScaledVector(d, -pol.dot(d)).normalize();
     E.copy(S).addScaledVector(d, a).addScaledVector(p, h);
@@ -223,7 +237,7 @@ function baueArm(kn, geo, mat, matHand, matSpitze) {
     lage(N.unterarm, E, W, hz);
     N.hand.position.copy(W); N.hand.quaternion.copy(Q);
   }
-  return { wurzel, N, finger, spitze, loese, S0, get ellbogen() { return E; } };
+  return { wurzel, N, finger, spitze, loese, erreiche, S0, get ellbogen() { return E; } };
 }
 
 /* ---------- Scheibe: Lichtring beim Berühren, feine Risse nach dem Schlag ---------- */
@@ -267,8 +281,9 @@ function baueScheibe() {
 /* ====================================================================================================== */
 export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.05, 12);
-  const U = { uLicht: { value: 0 }, uSpitze: { value: 0 }, uAugen: { value: 0 }, uHell: { value: 1 }, uHals: { value: 1 }, uNM: { value: new THREE.Matrix3() }, uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() }, uMaske: { value: null }, uText: { value: new THREE.Vector4() } };
-  const D = { kopf: { value: 1 }, koerper: { value: 1 }, oberarm: { value: 1 }, hand: { value: 1 } };   // Helligkeit je Körperteil
+  const U = { uLicht: { value: 0 }, uAugen: { value: 0 }, uHell: { value: 1 }, uHals: { value: 1 }, uNM: { value: new THREE.Matrix3() }, uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() }, uMaske: { value: null }, uText: { value: new THREE.Vector4() } };
+  const D = { kopf: { value: 1 }, koerper: { value: 1 } };   // Helligkeit je Körperteil
+  const seite = () => ({ oberarm: { value: 1 }, hand: { value: 1 }, fuss: { value: 0 }, spitze: { value: 0 } }), A2 = { r: seite(), l: seite() };
   const figur = new THREE.Group(); scene.add(figur);   // Drehpunkt in der Taille
   const TAILLE = v3(0, 0.2, 0);
   let R = null, laedt = null, fertig = false;
@@ -287,14 +302,18 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   /* ---------- weiche Nachläufe ---------- */
   const feder = (x, hz, d = 1) => ({ x, v: 0, hz, d });
   function zieh(f, ziel, dt) { if (reduce) { f.v = 0; return f.x = ziel; } const w = f.hz * 6.283, n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n; for (let i = 0; i < n; i++) { f.v += (w * w * (ziel - f.x) - 2 * f.d * w * f.v) * h; f.x += f.v * h; } return f.x; }
-  const F = { mx: feder(0, 2.6, 0.95), my: feder(0, 2.6, 0.95), kx: feder(0, 1.3), ky: feder(0, 1.3), ax: feder(0, 4), ay: feder(0, 4), rx: feder(0, 0.8), ry: feder(0, 0.8),
+  const F = { kx: feder(0, 1.3), ky: feder(0, 1.3), ax: feder(0, 4), ay: feder(0, 4), rx: feder(0, 0.8), ry: feder(0, 0.8),
     da: feder(0, 0.55, 1), wahl: feder(0, 0.75), zeig: feder(0, 1.6), tipp: feder(0, 6.5, 0.8), hell: feder(1, 0.8), links: feder(0, 0.9) };
   let zeit = 0, auftritt = 0, geschlagen = false, ringT = 9, rissT = 9, tippT = -1, tippOk = null, maus = { x: -0.25, y: 0.1, an: false };
   const einschlag = v3();
+  /* Zwei Arme, die Seitenmitte entscheidet: links davon zeigt seine rechte Hand, rechts davon seine linke (Wunsch des Inhabers).
+     g = wie sehr der Arm der Maus folgt, x/y = sein eigenes Ziel; der andere Arm geht in Ruhe. MITTE: kleiner Spielraum gegen Flattern */
+  const MITTE = 0.03, H = { r: { g: feder(1, 1.5), x: feder(-0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: -0.25, zy: 0.1 }, l: { g: feder(0, 1.5), x: feder(0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: 0.25, zy: 0.1 } };
+  let dran = 'r';
 
   /* ---------- Hilfsgrößen je Bild ---------- */
   const T = v3(), o = v3(), dir = v3(), W = v3(), sp = v3(), q1 = new Quaternion(), q2 = new Quaternion(), q3 = new Quaternion(), Qh = new Quaternion(), pol = v3(), mt = new Matrix4(), inv = new Matrix4(), qi = new Quaternion(), e = new Euler();
-  const yA = v3(), zA = v3(), xA = v3(), fd = v3();
+  const yA = v3(), zA = v3(), xA = v3(), fd = v3(), WM = v3(), WR = v3(), strahl = v3();
   function aufScheibe(nx, ny, z, ziel) {   // Bildschirmpunkt (-1..1) auf die Ebene z
     o.copy(camera.position); dir.set(nx, ny, 0.5).unproject(camera).sub(o).normalize();
     return ziel.copy(o).addScaledVector(dir, (z - o.z) / dir.z);
@@ -310,8 +329,8 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   function lade() {
     if (laedt) return laedt;
     laedt = ladeModell().then(({ kn, geo }) => {
-      const UT = { ...U, uLicht: U.uSpitze }, mat = material(U, 'TEIL', D.koerper), mk = material(U, 'KOPF', D.kopf), mkt = material(U, 'TEIL', D.kopf), ma = material(U, 'AUGEN', D.kopf), mh = material(U, 'HALS', D.koerper);
-      const mo = material(U, 'TEIL', D.oberarm, true), mha = material(U, 'TEIL', D.hand, true), msp = material(UT, 'TEIL', D.hand, true);
+      const mat = material(U, 'TEIL', D.koerper), mk = material(U, 'KOPF', D.kopf), mkt = material(U, 'TEIL', D.kopf), ma = material(U, 'AUGEN', D.kopf), mh = material(U, 'HALS', D.koerper);
+      const arm = a => baueArm(kn, geo, material(U, 'TEIL', a.oberarm, a.fuss), material(U, 'TEIL', a.hand, a.fuss), material({ ...U, uLicht: a.spitze }, 'TEIL', a.hand, a.fuss));
       const env = umgebung(renderer); scene.environment = env; scene.environmentIntensity = 0.36;
       const innen = new THREE.Group(); innen.position.copy(TAILLE).negate(); figur.add(innen);
       const mesh = (n, m, eltern) => { const x = new THREE.Mesh(geo[n].g, m); eltern.add(x); return x; };
@@ -320,7 +339,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
       const schale = mesh('kopf', mk, kopf); mesh('kopf_technik', mkt, kopf);
       schale.onBeforeRender = () => { U.uNM.value.copy(schale.normalMatrix); mk.uniformsNeedUpdate = true; };
       const augen = [1, -1].map(sx => { const g = new THREE.Group(); g.position.set(kn.auge.p[0] * sx - kn.kopf.p[0], kn.auge.p[1] - kn.kopf.p[1], kn.auge.p[2] - kn.kopf.p[2]); g.add(new THREE.Mesh(geo.auge.g, ma)); kopf.add(g); return g; });
-      const rechts = baueArm(kn, geo, mo, mha, msp), links = baueArm(kn, geo, mat, mat, mat); innen.add(rechts.wurzel); links.wurzel.scale.x = -1; innen.add(links.wurzel);
+      const rechts = arm(A2.r), links = arm(A2.l); innen.add(rechts.wurzel); links.wurzel.scale.x = -1; innen.add(links.wurzel);
       R = { kn, innen, kopf, augen, rechts, links, env, emblem: v3().fromArray(kn._.emblem) };
       fertig = true;
     });
@@ -348,7 +367,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     camera.position.set(blick.x, blick.y + stoss, blick.d); camera.rotation.set(0, 0, 0); camera.updateMatrixWorld();
 
     /* Ziel der Maus */
-    const mx = zieh(F.mx, maus.x, dt), my = zieh(F.my, maus.y, dt), kx = zieh(F.kx, maus.x, dt), ky = zieh(F.ky, maus.y, dt);
+    const kx = zieh(F.kx, maus.x, dt), ky = zieh(F.ky, maus.y, dt);
     const ax = zieh(F.ax, maus.x, dt), ay = zieh(F.ay, maus.y, dt), rx = zieh(F.rx, maus.x, dt), ry = zieh(F.ry, maus.y, dt);
 
     /* Tippen: kurz ausholen, berühren, lösen */
@@ -377,45 +396,60 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     for (const g of R.augen) { sp.copy(T); g.parent.worldToLocal(sp).sub(g.position); g.rotation.set(clamp(-Math.atan2(sp.y, sp.z), -0.34, 0.34) * folgt, clamp(Math.atan2(sp.x, sp.z), -0.5, 0.5) * folgt, 0, 'YXZ'); }
     const lid = leben && (zeit % 5.3) < 0.13 ? 0.15 : 1;   // kurzes Blinzeln der Augenringe
     U.uAugen.value = reduce ? 1 : an * lid; U.uLicht.value = (reduce ? 1 : sstep(0.9, 1.6, A)) * (1.15 + 0.12 * atem + tipp * 0.9); U.uHell.value = hell * mix(0.35, 1, da);
-    D.kopf.value = U.uHals.value = mix(1, z.kopf, wahl); D.koerper.value = mix(1, z.koerper, wahl); D.oberarm.value = mix(1, (z.koerper + 1) / 2 * 0.8, wahl); D.hand.value = mix(1, 1.25, wahl);
-    U.uSpitze.value = U.uLicht.value * (1 + 1.1 * F.zeig.x + tipp * 1.2);
+    D.kopf.value = U.uHals.value = mix(1, z.kopf, wahl); D.koerper.value = mix(1, z.koerper, wahl);
 
-    /* rechte Hand: Faust und Schlag, dann offen oder zeigend zur Maus */
-    const zeig = reduce ? 1 : zieh(F.zeig, wahl > 0.35 || z.zeig ? 1 : 0, dt);
-    const arm = R.rechts;
-    arm.finger(mische([['faust', holt * (1 - oeffnet) + 1e-4], ['ruhe', (1 - holt) + 1e-4], ['offen', oeffnet * (1 - zeig)], ['zeigen', oeffnet * zeig]]));
-    // Handlage beim Zeigen: Finger nach oben und zur Scheibe, die Handfläche zum Besucher
-    arm.spitze(sp); sp.lerp(R.emblem, 1 - zeig);
-    aufScheibe(mx, my, GLAS - HOVER + tipp * HOVER, T);
-    T.x += Math.sin(zeit * 0.9) * 0.002 * leben; T.y += Math.sin(zeit * 1.15) * 0.0025 * leben;
-    const ziel = T.applyMatrix4(inv);
-    const quer = clamp((ziel.x - arm.S0.x) / 0.5, -1, 1);
-    yA.set(0.10 + quer * 0.42, 0.86, mix(0.16, 0.56, zeig) + tipp * 0.10); zA.set(-quer * 0.30, -0.35 * zeig, 1);
-    achsen(q1, fd.copy(yA), o.copy(zA));
-    W.copy(sp).applyQuaternion(q1).negate().add(ziel);
-    // Auftritt: hängend → ausholen → Schlag auf die Scheibe
-    const tief = o.set(-0.30, 0.13, 0.10), hol = dir.set(-0.40, 0.80, 0.02);
-    achsen(q2, yA.set(-0.1, -1, 0.15), zA.set(0.4, 0.1, -0.2)); achsen(q3, yA.set(0.42, 0.62, 0.35), zA.set(0.75, -0.45, 0.2));
-    const WA = tief.lerp(hol, holt); q2.slerp(q3, holt);
-    if (schlag > 0) {
-      achsen(q3, yA.set(0.18, 0.55, 0.80), zA.set(0.25, -0.80, 0.55));
-      if (!geschlagen) { const n = hoch ? [-0.30, 0.18] : [-0.34, 0.20]; aufScheibe(n[0], n[1], GLAS, einschlag); }
-      sp.copy(einschlag).applyMatrix4(inv); sp.addScaledVector(yA.set(0, 1, 0).applyQuaternion(q3), -0.098);
-      WA.lerp(sp, schlag); q2.slerp(q3, schlag);
-      if (schlag > 0.97 && !geschlagen) { geschlagen = true; if (A < 3) { ringT = rissT = 0; scheibe.ring.position.copy(einschlag); scheibe.riss.position.copy(einschlag); scheibe.ring.scale.setScalar(0.75); scheibe.U.st.value = 1.3 * (1 - 0.75 * wahl); } }
+    /* Welche Hand ist dran? */
+    if (maus.x > MITTE) dran = 'l'; else if (maus.x < -MITTE) dran = 'r';
+    if (A < 2.5 && !reduce) dran = 'r';                     // der Schlag gehört der rechten
+    const zeig = reduce ? 1 : zieh(F.zeig, wahl > 0.35 || z.zeig ? 1 : 0, dt), li = reduce ? 0 : zieh(F.links, z.links && A > 1.2 ? 1 : 0, dt);
+    for (const n of ['r', 'l']) {
+      const h = H[n], sx = n === 'r' ? 1 : -1, arm = n === 'r' ? R.rechts : R.links, u = A2[n], ist = dran === n;
+      if (ist) { h.zx = maus.x; h.zy = maus.y; }
+      const g = zieh(h.g, ist ? 1 : 0, dt * (tippT >= 0 && ist ? 2.4 : 1)), eile = tippT >= 0 && ist ? 1.5 : 1, mx = zieh(h.x, h.zx, dt * eile), my = zieh(h.y, h.zy, dt * eile), tp = ist ? tipp : 0;
+      u.oberarm.value = mix(1, mix(z.koerper, (z.koerper + 1) / 2 * 0.8, g), wahl); u.hand.value = mix(1, mix(z.koerper, 1.25, g), wahl); u.fuss.value = clamp(1 - g) * wahl;
+      u.spitze.value = U.uLicht.value * (1 + 1.1 * zeig * g + tp * 1.2);
+      const oeffne = n === 'r' ? oeffnet : 1, hol_ = n === 'r' ? holt : 0, zz = zeig * g, off = Math.max(1e-4, oeffne * mix(li, 1, g));
+      arm.finger(mische([['faust', hol_ * (1 - oeffne) + 1e-4], ['ruhe', (1 - hol_) * (1 - oeffne) + oeffne * (1 - g) * (1 - li) + 1e-4], ['offen', off * (1 - zz)], ['zeigen', oeffne * zz + 1e-4]]));
+
+      /* Ziel: der Punkt unter der Maus, auf der Scheibe (gerechnet in den Koordinaten des Arms, links gespiegelt) */
+      arm.spitze(sp); sp.lerp(R.emblem, 1 - zeig);
+      aufScheibe(mx, my, GLAS - HOVER + tp * HOVER, T);
+      T.x += Math.sin(zeit * 0.9) * 0.002 * leben; T.y += Math.sin(zeit * 1.15) * 0.0025 * leben;
+      strahl.copy(dir).transformDirection(inv); strahl.x *= sx;
+      const ziel = T.applyMatrix4(inv); ziel.x *= sx;
+      const quer = clamp((ziel.x - arm.S0.x) / 0.5, -1, 1);
+      yA.set(0.10 + quer * 0.42, 0.86, mix(0.16, 0.62, zeig) + tp * 0.10); zA.set(-quer * 0.30, -0.35 * zeig, 1);
+      achsen(q1, fd.copy(yA), o.copy(zA));
+      WM.copy(sp).applyQuaternion(q1).negate().add(ziel); arm.erreiche(WM, strahl);
+
+      /* Ruhe: im Einstieg liegt die Hand offen an der Scheibe, bei der Auswahl hängt der Arm */
+      achsen(q2, yA.set(-0.1, -1, 0.15), zA.set(0.6, 0.1, -0.2)); WR.set(-0.30, 0.10, 0.06);
+      if (li > 0.001) {
+        aufScheibe((hoch ? 0.66 : 0.40) * -sx, hoch ? -0.27 : -0.06, GLAS - 0.012, T).applyMatrix4(inv); T.x *= sx;
+        achsen(q3, yA.set(-0.16, 1, 0.10), zA.set(0.05, 0, 1)); o.copy(R.emblem).applyQuaternion(q3).negate().add(T);
+        WR.lerp(o, li); q2.slerp(q3, li);
+      }
+      const bogen = Math.sin(Math.PI * clamp(g)) * (1 - li);   // auf dem Weg schwingt die Hand außen herum, nicht durch den Körper
+      W.lerpVectors(WR, WM, g); W.x -= bogen * 0.07; W.z += bogen * 0.05; Qh.slerpQuaternions(q2, q1, clamp(g));
+      pol.set(-0.55 + Math.max(0, quer) * 0.25 * g, -1, -0.12);
+
+      /* Auftritt der rechten Hand: hängend → ausholen → Schlag auf die Scheibe → öffnen */
+      if (n === 'r' && oeffnet < 1) {
+        const tief = o.set(-0.30, 0.13, 0.10), hol = fd.set(-0.40, 0.80, 0.02);
+        achsen(q2, yA.set(-0.1, -1, 0.15), zA.set(0.4, 0.1, -0.2)); achsen(q3, yA.set(0.42, 0.62, 0.35), zA.set(0.75, -0.45, 0.2));
+        const WA = tief.lerp(hol, holt); q2.slerp(q3, holt);
+        if (schlag > 0) {
+          achsen(q3, yA.set(0.18, 0.55, 0.80), zA.set(0.25, -0.80, 0.55));
+          if (!geschlagen) { const n0 = hoch ? [-0.30, 0.18] : [-0.34, 0.20]; const m = WA.clone(); aufScheibe(n0[0], n0[1], GLAS, einschlag); WA.copy(m); }
+          sp.copy(einschlag).applyMatrix4(inv); sp.addScaledVector(yA.set(0, 1, 0).applyQuaternion(q3), -0.098);
+          WA.lerp(sp, schlag); q2.slerp(q3, schlag);
+          if (schlag > 0.97 && !geschlagen) { geschlagen = true; if (A < 3) { ringT = rissT = 0; scheibe.ring.position.copy(einschlag); scheibe.riss.position.copy(einschlag); scheibe.ring.scale.setScalar(0.75); scheibe.U.st.value = 1.3 * (1 - 0.75 * wahl); } }
+        }
+        W.lerpVectors(WA, W, oeffnet); q2.slerp(Qh, oeffnet); Qh.copy(q2);
+        if (oeffnet < 0.5) pol.set(mix(-0.55, -0.85, holt * (1 - oeffnet)), -1, mix(-0.25, -0.5, holt));
+      }
+      arm.loese(W, Qh, pol);
     }
-    W.lerpVectors(WA, W, oeffnet); Qh.slerpQuaternions(q2, q1, oeffnet);
-    pol.set(mix(-0.55, -0.85, holt * (1 - oeffnet)), -1, mix(-0.25, -0.5, holt)); if (oeffnet > 0.5) pol.set(-0.55 + Math.max(0, quer) * 0.25, -1, -0.12);
-    arm.loese(W, Qh, pol);
-
-    /* linke Hand: liegt im Einstieg offen an der Scheibe, bei der Auswahl hängt der Arm */
-    const li = reduce ? 0 : zieh(F.links, z.links && A > 1.2 ? 1 : 0, dt), al = R.links;
-    al.finger(mische([['ruhe', 1 - li + 1e-4], ['offen', li + 1e-4]]));
-    aufScheibe(hoch ? 0.66 : 0.40, hoch ? -0.27 : -0.06, GLAS - 0.012, T); T.applyMatrix4(inv); T.x = -T.x;
-    achsen(q1, yA.set(-0.16, 1, 0.10), zA.set(0.05, 0, 1));
-    W.copy(R.emblem).applyQuaternion(q1).negate().add(T);
-    achsen(q2, yA.set(-0.1, -1, 0.15), zA.set(0.6, 0.1, -0.2)); o.set(-0.30, 0.10, 0.06); W.lerpVectors(o, W, li); Qh.slerpQuaternions(q2, q1, li);
-    al.loese(W, Qh, pol.set(-0.6, -1, -0.2));
 
     /* Scheibe */
     ringT += dt; rissT += dt;

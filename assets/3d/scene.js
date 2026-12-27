@@ -20,7 +20,7 @@
 import * as THREE from './three.module.min.js';
 import { createFilm, FLIGHT } from './film.js';
 import { createBloom } from './bloom.js';
-import { createRobot } from './roboter.js';
+import { createRobot } from './roboter.js?v=2';
 import { createStage } from './roboter-wahl.js';
 import { decode, canStream, stripUploader, compileAhead } from './gpu-upload.js';
 
