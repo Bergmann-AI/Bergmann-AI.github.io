@@ -86,8 +86,9 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     // the light of the picture, blurred (the summed levels): what spills around bright parts
     get glow() { return B[0].texture; },
     // draws the scene with its bloom to the screen, or into target (for the intro's letters)
-    render(scene, camera, target = null) {
-      renderer.setRenderTarget(rtScene); renderer.clear(); renderer.render(scene, camera);
+    // over: draws something on top into the same float target (the robot), so it glows with the rest
+    render(scene, camera, target = null, over = null) {
+      renderer.setRenderTarget(rtScene); renderer.clear(); renderer.render(scene, camera); if (over) over();
       bright.uniforms.t.value = rtScene.texture; draw(bright, A[0]);
       for (let i = 0; i < levels; i++) {
         const src = i === 0 ? A[0] : A[i - 1];

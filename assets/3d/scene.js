@@ -6,6 +6,9 @@
                picture, until the earth stands alone (S 8.6), then it holds briefly
      10 .. 11  the hero ("KI-Chatbots und Automatisierungen für Betriebe") comes up over the earth
      11        the page: the earth only turns in the background
+   From S 8.2 to the end of the choice "Was führt Sie zu mir?" the robot stands in front of the earth
+   (roboter.js, roboter-wahl.js): its own scene and camera, drawn over the globe into the same float target,
+   so it shares the bloom. It loads after the earth and only plays once it is there.
    Scroll: GSAP ScrollTrigger (assets/vendor) reads it, gsap.quickTo smooths S; without GSAP a plain
    scroll listener and an own easing do the same. The globe behind the page gets a light bloom (bloom.js).
    Without WebGL a still of the globe (assets/img/hero-earth-1600.webp) stands in.
@@ -17,6 +20,8 @@
 import * as THREE from './three.module.min.js';
 import { createFilm, FLIGHT } from './film.js';
 import { createBloom } from './bloom.js';
+import { createRobot } from './roboter.js';
+import { createStage } from './roboter-wahl.js';
 import { decode, canStream, stripUploader, compileAhead } from './gpu-upload.js';
 
 const canvas = document.getElementById('earth3d');
@@ -63,6 +68,10 @@ function start() {
     ? { levels: 3, scale: 0.34, msaa: 0, strength: 0.7, threshold: 0.6, sceneScale: BG_DPR / DPR }
     : { levels: 4, scale: 0.5, msaa: BG_DPR < 1.5 ? 4 : 0, strength: 0.85, threshold: 0.6, sceneScale: BG_DPR / DPR });
   const film = createFilm(renderer);
+  // the robot in front of the earth; without DecompressionStream (old browsers) or on a data saver the page stays as it was
+  const robot = root.classList.contains('mit-roboter') ? createRobot(renderer, { small, reduce }) : null;
+  const stage = robot && createStage({ canvas, robot, reduce });
+  const drawRobot = () => { renderer.clearDepth(); renderer.render(robot.scene, robot.camera); };
   film.warm();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 400);
@@ -215,6 +224,7 @@ function start() {
     vh = (on && view && view.offsetHeight) || innerHeight;
     if (on) { introTop = intro.getBoundingClientRect().top + scrollY; introLen = Math.max(1, intro.offsetHeight - vh); }
     else { introTop = 0; introLen = 0; }
+    if (stage) stage.messe();
   }
   function readScroll() {
     if (reduce) { target = 11; return; }
@@ -264,10 +274,11 @@ function start() {
       film.use(aspect < 0.95 ? 'two' : 'one');
       film.setAspect(w / (h - top), top / h);
       evalShots();
+      if (robot) robot.resize(aspect);
     }
     measure(); readScroll();
   }
-  let warmed = false;
+  let warmed = false, robotReady = false;
   addEventListener('resize', resize);
   resize();
   S = prox.s = target;
@@ -297,7 +308,20 @@ function start() {
   const mapUrl = n => new URL(`./earth-${n}-${small ? '2k' : '4k'}.webp`, import.meta.url).href;
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   let ready = false, readyAt = 0;
-  const isReady = () => { ready = true; readyAt = performance.now(); };
+  const isReady = () => { ready = true; readyAt = performance.now(); loadRobot(); };
+  // the robot comes last: model, programs and buffers are prepared in idle time, long before it shows
+  let robotAsked = false;
+  function loadRobot() {
+    if (!robot || robotAsked) return; robotAsked = true;
+    idle(() => robot.lade().then(() => compileAhead(renderer, robot.scene, robot.camera)).then(() => {
+      firstUse(robot.materialien());
+      const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+      robot.scene.traverse(o => { o.userData.fc = o.frustumCulled; o.frustumCulled = false; });
+      renderer.setRenderTarget(rt); renderer.render(robot.scene, robot.camera); renderer.setRenderTarget(null); rt.dispose();
+      robot.scene.traverse(o => { o.frustumCulled = o.userData.fc; });
+      robotReady = true;
+    }).catch(e => { if (/[?&]debug\b/.test(location.search)) console.error(e); }), { timeout: 2500 });
+  }
   // older browsers, or when streaming fails: one upload per map, done as soon as it is loaded rather
   // than on the first globe frame
   function viaLoader() {
@@ -413,13 +437,14 @@ function start() {
     // the word shows, the globe goes into a texture first and the word is laid over it.
     if (S < FLIGHT[1] && !film.ready && !reduce) { syncUi(); return; }   // the word comes first
     update3d(S, dt);
+    const robotOn = robotReady && robot.update(dt, stage.zustand(S, vh));
     if (film.ready && !reduce && film.showing(S, auto)) {
       bloom.render(scene, camera, live);
       renderer.setRenderTarget(null); renderer.clear();
       film.render(S, auto, T.value, live.texture, bloom.glow, live.width, live.height);
     } else {
       renderer.setRenderTarget(null); renderer.clear();
-      bloom.render(scene, camera, null);
+      bloom.render(scene, camera, null, robotOn ? drawRobot : null);
     }
     if (++frames === 2) canvas.classList.add('is-ready');
     syncUi();
@@ -444,9 +469,11 @@ function start() {
     visible = false;
     scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { if (x.map) x.map.dispose(); x.dispose(); }); });
     earthTex.forEach(t => t.dispose());
+    if (robot) robot.dispose();
     film.dispose(); bloom.dispose(); live.dispose(); renderer.dispose();
   });
   window.__scene = {
+    robot, get robotReady() { return robotReady; },
     get S() { return S; }, get target() { return target; }, get ready() { return ready; }, get uploading() { return uploads.length; }, get quality() { return bloom.quality; }, get fadeIn() { return EU.uReady.value; },
     set: s => { target = S = prox.s = s; if (sTo) sTo(s, s); },
     snap: () => { readScroll(); S = prox.s = target; if (sTo) sTo(target, target); }
