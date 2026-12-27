@@ -17,7 +17,9 @@
   else if (location.hash.length < 2) { d.classList.add('adaptiv-tor'); setTimeout(function () { if (!window.adaptiv) d.classList.remove('adaptiv-tor'); }, 3000); }
 } catch (e) {} })();</script>
 <script>/* 3D vor dem ersten Zeichnen prüfen: Ohne WebGL2 gilt no-3d sofort, sonst springt die Seite, wenn der Einstieg nach dem Laden wegfällt. */
-(function () { try { var gl = document.createElement('canvas').getContext('webgl2'); if (gl) { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return; } } catch (e) {} document.documentElement.classList.add('no-3d'); })();</script>
+(function () { try { var gl = document.createElement('canvas').getContext('webgl2'); if (gl) { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return; } } catch (e) {} document.documentElement.classList.add('no-3d'); })();
+/* Der Roboter (assets/3d/roboter.js) kommt nur, wo er laufen kann; die Klasse hält ihm vor dem ersten Zeichnen seinen Platz frei. */
+(function () { var d = document.documentElement, c = navigator.connection; if (!d.classList.contains('no-3d') && typeof DecompressionStream === 'function' && !(c && c.saveData)) d.classList.add('mit-roboter'); })();</script>
 <link rel="icon" href="logo.webp" type="image/webp">
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -553,6 +555,27 @@ main > section#wegwahl { height: auto !important; min-height: 0; padding-top: cl
   .weg { padding: var(--s-5) 0 var(--s-6); }
   .wegwahl__recht { margin-left: 0; }
 }
+/* the robot (owner, 27.12.2026) looks over the choice: its face stands free beside the question (on a phone above it),
+   the card it points at (phone) or taps lights its line */
+.mit-roboter .wegwahl .section-head { min-height: clamp(180px, 31vh, 320px); min-height: clamp(180px, 31svh, 320px); margin-bottom: 0; align-content: center; }
+.mit-roboter .weg { padding: var(--s-5) 0 var(--s-6); }
+.weg.ist-gezeigt, .weg.ist-getippt { border-image: var(--blau) 1; }
+.weg.ist-getippt .weg__pfeil { transform: translateX(4px); }
+@media (min-width: 1024px) {
+  .mit-roboter main > section#wegwahl { padding-bottom: var(--s-7); }
+}
+.mit-roboter .nav { opacity: .999; }   /* some Chromium builds cut a strip the bar's height off the bottom of the canvas under a fully opaque sticky bar */
+/* low laptop screens: the whole choice still fits under the header */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .mit-roboter main > section#wegwahl { padding-bottom: var(--s-5); }
+  .mit-roboter .wegwahl .section-head { min-height: 25vh; min-height: 25svh; }
+  .mit-roboter .weg { padding: var(--s-4) 0 var(--s-5); }
+  .mit-roboter .wegwahl__fuss { padding-top: var(--s-4); }
+}
+@media (max-width: 767px) {
+  .mit-roboter main > section.hero--space { min-height: 46vh; min-height: 46svh; }   /* the face needs room above the question: the way there stays short */
+  .mit-roboter .wegwahl .section-head { min-height: 0; padding-top: 30vh; padding-top: 30svh; margin-bottom: var(--s-6); }
+}
 /* the n8n view: one line under the office heading, only there */
 .buero__einzeln { color: var(--p-muted); }
 /* in a view, the offer that fits it best comes first */
@@ -635,7 +658,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 </header>
 
 <main id="top">
-  <section class="intro" id="intro" aria-label="Animation: der Schriftzug Bergmann AI öffnet sich zur drehenden Erde">
+  <section class="intro" id="intro" aria-label="Animation: der Schriftzug Bergmann AI öffnet sich zur drehenden Erde, davor erscheint ein Roboter">
     <div class="intro__view">
       <p class="intro__hint" aria-hidden="true">Scrollen<i></i></p>
       <a class="intro__skip" href="#start">Animation überspringen</a>
