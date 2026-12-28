@@ -11,8 +11,6 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/commissioner-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
@@ -20,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-standard">
 <!--
   VORLAGE "Fahrradladen und Werkstatt" (Bergmann AI). Fantasie-Marke "Speiche 32".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -58,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Mechaniker schraubt an einer türkisen Federgabel in der Werkstatt" style="background:#806f64" fetchpriority="high" decoding="async"></picture>
+<section class="held k-plakat" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Vorderrad im Gegenlicht" style="background:#a2abae" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Fahrrad&shy;werkstatt Warendorf</h1>
-    <p class="held__lead">Rad morgens bringen, abends wieder fahren. Den Preis kennen Sie, bevor wir anfangen.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Werkstatt-Termin anfragen</a><a class="knopf knopf--neben" href="#werkstatt">Preise ansehen</a></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Fahrradwerkstatt Warendorf</h1><div class="held__info"><p class="held__lead">Rad morgens bringen, abends wieder fahren. Den Preis kennen Sie, bevor wir anfangen.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Werkstatt-Termin anfragen</a><a class="knopf knopf--neben" href="#werkstatt">Preise ansehen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="teil" id="werkstatt" aria-labelledby="werkstatt-t">
@@ -104,7 +100,7 @@
 </section>
 
 <section class="wand" id="laden" aria-labelledby="laden-t">
-  <picture class="wand__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wand-hoch-560.avif 560w, assets/img/wand-hoch-840.avif 840w, assets/img/wand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wand-hoch-840.webp"><source type="image/avif" srcset="assets/img/wand-1280.avif 1280w, assets/img/wand-1920.avif 1920w, assets/img/wand-2560.avif 2560w" sizes="100vw"><img src="assets/img/wand-1920.webp" width="2560" height="1439" alt="Werkzeugwand über einer Werkbank, warmes Licht" style="background:#765c48" loading="lazy" decoding="async"></picture>
+  <div class="wand__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wand-hoch-560.avif 560w, assets/img/wand-hoch-840.avif 840w, assets/img/wand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wand-hoch-840.webp"><source type="image/avif" srcset="assets/img/wand-1280.avif 1280w, assets/img/wand-1920.avif 1920w, assets/img/wand-2560.avif 2560w" sizes="100vw"><img src="assets/img/wand-1920.webp" width="2560" height="1439" alt="Werkzeugwand über einer Werkbank, warmes Licht" style="background:#765c48" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="wand__blende" aria-hidden="true"></div>
   <div class="wrap wand__in">
     <h2 class="titel" id="laden-t" data-zeigen>Emsstraße, Warendorf</h2>
@@ -119,7 +115,7 @@
     <form class="form" data-form data-empfaenger="werkstatt@speiche32.example" data-betreff="Werkstatt-Termin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Ein Foto vom Rad können Sie gleich anhängen." novalidate>
       <fieldset class="feld feld--breit"><legend>Was ist zu tun?</legend><div class="chips"><label class="chip"><input type="checkbox" name="Reparatur" value="Platter Reifen"><span>Platter Reifen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Bremsen einstellen"><span>Bremsen einstellen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Inspektion"><span>Inspektion</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Inspektion E-Bike"><span>Inspektion E-Bike</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Kette und Ritzel tauschen"><span>Kette und Ritzel tauschen</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Laufrad zentrieren"><span>Laufrad zentrieren</span></label><label class="chip"><input type="checkbox" name="Reparatur" value="Probefahrt"><span>Probefahrt</span></label></div></fieldset>
       <div class="feld"><label for="f-rad">Welches Rad?</label><select id="f-rad" name="Rad"><option>Alltagsrad</option><option>E-Bike</option><option>Rennrad oder Gravel</option><option>Mountainbike</option><option>Kinderrad</option><option>Lastenrad</option></select></div>
-      <div class="feld"><label for="f-wunschtag">Wunschtag</label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date"></div></div>
+      <div class="feld"><label for="f-wunschtag">Wunschtag</label><div class="feld__zeile"><input data-tagwahl id="f-wunschtag" name="Wunschtag" type="date"></div></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
       <div class="feld feld--breit"><label for="f-nachricht">Was klappert?</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
@@ -144,5 +140,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

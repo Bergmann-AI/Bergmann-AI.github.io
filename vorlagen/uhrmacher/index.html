@@ -22,7 +22,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-mitte">
 <!--
   VORLAGE "Uhrmacher" (Bergmann AI). Fantasie-Marke "Uhrmacherei Unruh".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,22 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-lupe>
-  <picture class="held__bild"><source type="image/avif" srcset="assets/img/werk-1280.avif 1280w, assets/img/werk-1920.avif 1920w, assets/img/werk-2560.avif 2560w" sizes="100vw"><img src="assets/img/werk-1920.webp" width="2560" height="1440" alt="Offenes Uhrwerk mit goldenem Rad, eine Schraubendreherspitze sitzt auf der Platine" style="background:#2d2929" fetchpriority="high" decoding="async"></picture>
+<section class="held k-mitte" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Armbanduhr aus der Nähe" style="background:#8a8d88" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text"><h1 class="held__titel">Uhrmacher <em>in&nbsp;Telgte</em></h1><div class="held__info"><p class="held__lead">Armbanduhr, Taschenuhr, Standuhr. Kostenvoranschlag, bevor wir ein Rad anfassen.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anmelden">Uhr anmelden</a><a class="knopf knopf--neben" href="#ausprobieren">Uhrwerk ansehen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
+</section>
+
+<section class="spiel" id="ausprobieren" data-lupe>
+  <picture class="spiel__bild"><source type="image/avif" srcset="assets/img/werk-1280.avif 1280w, assets/img/werk-1920.avif 1920w, assets/img/werk-2560.avif 2560w" sizes="100vw"><img src="assets/img/werk-1920.webp" width="2560" height="1440" alt="Offenes Uhrwerk mit goldenem Rad, eine Schraubendreherspitze sitzt auf der Platine" style="background:#2d2929" loading="lazy" decoding="async"></picture>
+  <div class="spiel__blende" aria-hidden="true"></div>
   <div class="lupe" aria-hidden="true"><div class="lupe__glas"><picture class="lupe__bild"><source type="image/avif" srcset="assets/img/werk-1280.avif 1280w, assets/img/werk-1920.avif 1920w, assets/img/werk-2560.avif 2560w" sizes="200vw"><img src="assets/img/werk-1920.webp" width="2560" height="1440" alt="" style="background:#2d2929" loading="lazy" decoding="async"></picture></div></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Uhrmacher <em>in Telgte</em></h1>
-    <div class="held__unten"><p class="held__lead">Armbanduhr, Taschenuhr, Standuhr. Kostenvoranschlag, bevor wir ein Rad anfassen.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anmelden">Uhr anmelden</a><a class="knopf knopf--neben" href="#uhr">Fehler finden</a></div></div>
+  <div class="wrap spiel__text">
+    <h2 class="spiel__titel">Mit der Lupe ins Werk</h2>
+    <div class="spiel__unten">
+    <div class="knoepfe"><a class="knopf knopf--neben" href="#uhr">Fehler finden</a></div></div>
   </div>
 </section>
 
@@ -87,7 +95,7 @@
 
 <section class="teil edel-dunkel ton-d" id="preise" aria-labelledby="preise-t">
   <div class="wrap preis"><div><h2 class="titel" id="preise-t" data-zeigen>Preise</h2><p class="lead" data-zeigen style="--i:1">Jede Uhr ist anders. Diese Beträge sind der Anfang, der genaue Preis steht im Kostenvoranschlag.</p><div class="foto preis__foto" data-zeigen style="--i:2"><picture><source type="image/avif" srcset="assets/img/werkzeug-800.avif 800w, assets/img/werkzeug-1200.avif 1200w, assets/img/werkzeug-1800.avif 1800w, assets/img/werkzeug-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 46vw"><img src="assets/img/werkzeug-1200.webp" width="2400" height="1500" alt="Uhrmacherwerkzeug, Schrauben und Federn in kleinen Schachteln auf einem roten Tisch" style="background:#6a4a44" loading="lazy" decoding="async"></picture></div></div>
-    <dl class="liste" data-zeigen style="--i:1"><div><dt>Batterie mit Dichtung und Drucktest</dt><dd>15 €</dd></div><div><dt>Armband kürzen</dt><dd>8 €</dd></div><div><dt>Glas polieren</dt><dd>25 €</dd></div><div><dt>Glas ersetzen</dt><dd>ab 45 €</dd></div><div><dt>Revision Handaufzug</dt><dd>ab 180 €</dd></div><div><dt>Revision Automatik</dt><dd>ab 240 €</dd></div><div><dt>Revision Chronograph</dt><dd>ab 390 €</dd></div><div><dt>Standuhr, Abholung im Umkreis von 25 km</dt><dd>ab 320 €</dd></div></dl>
+    <dl class="liste" data-merken data-zeigen style="--i:1"><div><dt>Batterie mit Dichtung und Drucktest</dt><dd>15 €</dd></div><div><dt>Armband kürzen</dt><dd>8 €</dd></div><div><dt>Glas polieren</dt><dd>25 €</dd></div><div><dt>Glas ersetzen</dt><dd>ab 45 €</dd></div><div><dt>Revision Handaufzug</dt><dd>ab 180 €</dd></div><div><dt>Revision Automatik</dt><dd>ab 240 €</dd></div><div><dt>Revision Chronograph</dt><dd>ab 390 €</dd></div><div><dt>Standuhr, Abholung im Umkreis von 25 km</dt><dd>ab 320 €</dd></div></dl>
   </div>
 </section>
 
@@ -125,6 +133,8 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

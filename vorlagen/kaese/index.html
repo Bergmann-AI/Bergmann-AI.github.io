@@ -23,7 +23,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-pille">
 <!--
   VORLAGE "Käseladen" (Bergmann AI). Fantasie-Marke "Laib und Lab".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/laibe-hoch-560.avif 560w, assets/img/laibe-hoch-840.avif 840w, assets/img/laibe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/laibe-hoch-840.webp"><source type="image/avif" srcset="assets/img/laibe-1280.avif 1280w, assets/img/laibe-1920.avif 1920w, assets/img/laibe-2560.avif 2560w" sizes="100vw"><img src="assets/img/laibe-1920.webp" width="2560" height="1439" alt="Große gelbe und grüne Käselaibe gestapelt" style="background:#8a6e47" fetchpriority="high" decoding="async"></picture>
+<section class="held k-oben" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Käse wird gerieben" style="background:#93816e" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Käseladen <em>in Bad Laer</em></h1>
-    <div class="held__unten"><p class="held__lead">90 Sorten an der Theke, die besten reifen unten im Keller weiter. Probieren kostet nichts.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Platte bestellen</a><a class="knopf knopf--neben" href="#reife">In den Keller schauen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Käseladen <em>in&nbsp;Bad Laer</em></h1><div class="held__info"><p class="held__lead">90 Sorten an der Theke, die besten reifen unten im Keller weiter. Probieren kostet nichts.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Platte bestellen</a><a class="knopf knopf--neben" href="#reife">In den Keller schauen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="reife" id="reife" aria-labelledby="reife-t" data-reife>
@@ -83,13 +81,13 @@
 <section class="theke teil edel-dunkel ton-d" id="theke" aria-labelledby="theke-t">
   <div class="wrap theke__in">
     <div class="theke__bild duo"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1800" alt="Käsetheke mit vielen Sorten und kleinen Schildern" style="background:#6c665a" loading="lazy" decoding="async"></picture><img class="duo__zwei" src="assets/img/alt-800.avif" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
-    <div><h2 class="titel" id="theke-t" data-zeigen>Diese Woche <em>an der Theke</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Bergkäse<small>Kuh, Rohmilch, 14 Monate</small></dt><dd>3,40 €</dd></div><div data-zeigen style="--i:1"><dt>Ziegenrolle in Asche<small>jung, zitronig</small></dt><dd>3,20 €</dd></div><div data-zeigen style="--i:2"><dt>Blauschimmel<small>Schaf, salzig und cremig</small></dt><dd>3,60 €</dd></div><div data-zeigen style="--i:3"><dt>Weichkäse aus der Region<small>läuft ab dem dritten Tag</small></dt><dd>2,60 €</dd></div><div data-zeigen style="--i:0"><dt>Käseplatte<small>mit Brot und Senf, für jeden Gast</small></dt><dd>14 €</dd></div></dl><p class="theke__satz" data-zeigen>Preise für 100 Gramm. Rohmilchkäse kennzeichnen wir am Schild.</p></div>
+    <div><h2 class="titel" id="theke-t" data-zeigen>Diese Woche <em>an der Theke</em></h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Bergkäse<small>Kuh, Rohmilch, 14 Monate</small></dt><dd>3,40 €</dd></div><div data-zeigen style="--i:1"><dt>Ziegenrolle in Asche<small>jung, zitronig</small></dt><dd>3,20 €</dd></div><div data-zeigen style="--i:2"><dt>Blauschimmel<small>Schaf, salzig und cremig</small></dt><dd>3,60 €</dd></div><div data-zeigen style="--i:3"><dt>Weichkäse aus der Region<small>läuft ab dem dritten Tag</small></dt><dd>2,60 €</dd></div><div data-zeigen style="--i:0"><dt>Käseplatte<small>mit Brot und Senf, für jeden Gast</small></dt><dd>14 €</dd></div></dl><p class="theke__satz" data-zeigen>Preise für 100 Gramm. Rohmilchkäse kennzeichnen wir am Schild.</p></div>
   </div>
 </section>
 
 <section class="voll wachs w-kreis" id="abend" aria-labelledby="abend-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Verkostung <em>im Keller</em></p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/alt-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/jung-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/mittel-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/uralt-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/regal-hoch-560.avif 560w, assets/img/regal-hoch-840.avif 840w, assets/img/regal-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/regal-hoch-840.webp"><source type="image/avif" srcset="assets/img/regal-1280.avif 1280w, assets/img/regal-1920.avif 1920w, assets/img/regal-2560.avif 2560w" sizes="100vw"><img src="assets/img/regal-1920.webp" width="2560" height="1439" alt="Regale voller eingewickelter Käselaibe" style="background:#745547" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Verkostung <em>im Keller</em></p></div></div></div>
+  <div class="wachs__fenster"><div class="voll__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/regal-hoch-560.avif 560w, assets/img/regal-hoch-840.avif 840w, assets/img/regal-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/regal-hoch-840.webp"><source type="image/avif" srcset="assets/img/regal-1280.avif 1280w, assets/img/regal-1920.avif 1920w, assets/img/regal-2560.avif 2560w" sizes="100vw"><img src="assets/img/regal-1920.webp" width="2560" height="1439" alt="Regale voller eingewickelter Käselaibe" style="background:#745547" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Verkostung <em>im Keller</em></p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text voll__in"><h2 class="titel" id="abend-t" data-zeigen>Verkostung <em>im Keller</em></h2>
@@ -123,6 +121,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Sorten, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Laib und Lab</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -131,6 +130,8 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

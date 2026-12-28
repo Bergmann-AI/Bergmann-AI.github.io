@@ -202,23 +202,23 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
+.spiel {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
   display: flex; align-items: flex-end;
   background: rgb(var(--schleier)); color: var(--held-ink);
 }
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
+.spiel__bild, .spiel__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spiel__bild { z-index: -2; }
+.spiel__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.spiel__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
+.spiel__titel {
   font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
   font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
   text-wrap: balance;
 }
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
-.held__fakt {
+.spiel__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held__fakt ,.spiel__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
 }
@@ -226,13 +226,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%;
   background: #7fd694; vertical-align: 1px;
 }
-.held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
-.held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
+.held__trenner ,.spiel__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
+.spiel .knoepfe { margin-top: 30px; }
+.held .knopf--haupt ,.spiel .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.held .knopf--neben ,.spiel .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
-  .held .knopf--haupt:hover, .kopf:not(.ist-fest) .knopf--haupt:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .held .knopf--neben:hover { background: var(--held-ink); color: rgb(var(--schleier)); border-color: var(--held-ink); }
+  .held .knopf--haupt:hover, .kopf:not(.ist-fest) .knopf--haupt:hover ,.spiel .knopf--haupt:hover{ background: var(--accent-hover); border-color: var(--accent-hover); }
+  .held .knopf--neben:hover ,.spiel .knopf--neben:hover { background: var(--held-ink); color: rgb(var(--schleier)); border-color: var(--held-ink); }
 }
 
 /* ---------- Abschnitte ---------- */
@@ -371,11 +371,11 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  .spiel__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .spiel .knoepfe { margin-top: 22px; }
+  .spiel .knoepfe .knopf { flex: 1 1 100%; }
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
-  .held .knoepfe .knopf--haupt { display: none; }
+  .held .knoepfe .knopf--haupt ,.spiel .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .form__ende .knopf { width: 100%; }
@@ -421,9 +421,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    Hofladen: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font: 700 23px/1.2 var(--font-display); letter-spacing: -0.04em; } .marke__zeichen { width: 30px; height: 30px; }
-.kopf:not(.ist-unten)::before { opacity: 0; } .held { background: #ece6dc; overflow: hidden; } .regal { position: absolute; inset: 0; overflow: hidden; container-type: size; } .regal__box { --b: max(100cqw, 160.500cqh); position: absolute; bottom: 0; left: calc((100cqw - var(--b)) / 2); width: var(--b); aspect-ratio: 1900 / 1184; } .regal__bild, .regal__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kopf:not(.ist-unten)::before { opacity: 0; } .spiel { background: #ece6dc; overflow: hidden; } .regal { position: absolute; inset: 0; overflow: hidden; container-type: size; } .regal__box { --b: max(100cqw, 160.500cqh); position: absolute; bottom: 0; left: calc((100cqw - var(--b)) / 2); width: var(--b); aspect-ratio: 1900 / 1184; } .regal__bild, .regal__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fach { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } .fach::before { content: ""; position: absolute; inset: 3% 2%; border: 4px solid #fff; opacity: 0; transition: opacity var(--dur-farbe); } .schild { position: absolute; left: 50%; bottom: 9%; translate: -50% 6px; opacity: 0; padding: 9px 15px 10px; background: #fff; color: #17260f; white-space: nowrap; border-radius: 6px; font: 600 16px/1.25 var(--font-text); transition: opacity 160ms, translate 200ms var(--ease-out); pointer-events: none; text-align: center; } .schild b { display: block; font: 700 18px/1.3 var(--font-display); letter-spacing: -0.03em; } .stueck { position: absolute; right: 7%; top: 9%; min-width: 46px; height: 46px; border-radius: 999px; background: var(--accent); color: #17260f; display: grid; place-items: center; font: 700 21px/1 var(--font-display); scale: 0; transition: scale var(--dur-feder) var(--ease-feder); } .drin .stueck { scale: 1; } .zeigt .schild, .fach:focus-visible .schild { opacity: 1; translate: -50% 0; } .zeigt::before, .fach:focus-visible::before { opacity: 1; } .fach:focus-visible { outline: none; } @media (hover: hover) { .fach:hover .schild { opacity: 1; translate: -50% 0; } .fach:hover::before { opacity: 1; } } .hopp .stueck { animation: hopp 320ms var(--ease-feder); } @keyframes hopp { from { transform: translateY(-34px); } } .fach:active::before { inset: 5% 4%; }
-.held__text { align-self: flex-start; padding-top: calc(var(--kopf-h) + 10px); pointer-events: none; } .held__titel { max-width: none; white-space: nowrap; font-size: clamp(38px, 4.800vw, 84px); }
+.spiel__text { align-self: flex-start; padding-top: calc(var(--kopf-h) + 10px); pointer-events: none; } .spiel__titel { max-width: none; white-space: nowrap; font-size: clamp(38px, 4.800vw, 84px); }
 .korb { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; padding: 14px max(var(--rand), (100vw - var(--wrap)) / 2); display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; } .korb p { min-width: 0; } .korb b { display: block; font: 700 22px/1.3 var(--font-display); letter-spacing: -0.035em; } .korb span { display: block; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .saison { background: #fff; min-height: 100vh; min-height: 100svh; display: flex; } .saison__in { padding-block: 100px 44px; display: flex; flex-direction: column; } .saison .titel span { color: var(--link); } .woerter { margin: auto 0; padding-block: 28px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.1em 0.7em; } .woerter span { font: 700 19px/1.25 var(--font-display); letter-spacing: -0.02em; color: #66735f; transition: font-size 460ms var(--ease-out), color 300ms; } .woerter .frisch { font-size: clamp(30px, 4.700vw, 76px); letter-spacing: -0.045em; color: #256022; } .woerter .lager { font-size: clamp(25px, 3.200vw, 50px); letter-spacing: -0.04em; color: #b9530a; } .saison__regler { --rv: #256022; --rk: #256022; } .saison__fuss { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); } .saison__zeichen b { color: #256022; } .saison__zeichen i { color: #b9530a; font-style: normal; font-weight: 700; }
 #kiste .lead { color: #eef4ea; margin-top: 14px; font-size: 20px; } .kisten { margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .kisten a { display: block; height: 100%; padding: 22px 24px 24px; background: #fff; color: var(--ink); text-decoration: none; border-radius: 8px; transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe); } .kisten a:active { transform: scale(0.98); transition-duration: var(--dur-druck); } @media (hover: hover) { .kisten a:hover { background: var(--accent); } } .kisten h3 { font: 600 20px/1.2 var(--font-text); } .kisten b { display: block; margin: 8px 0 10px; font: 700 clamp(42px, 4.600vw, 72px)/1.1 var(--font-display); letter-spacing: -0.05em; }
@@ -438,7 +438,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (max-width: 900px) { .kisten { grid-template-columns: minmax(0, 1fr); gap: 10px; } .kisten a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: center; padding: 16px 20px; } .kisten b { grid-row: 1 / span 2; grid-column: 2; margin: 0; font-size: 40px; } .kisten span { font-size: 17px; } }
 @media (max-width: 760px) {
-  .regal { overflow-x: auto; bottom: calc(var(--leiste-h) + 74px); scrollbar-width: none; } .regal::-webkit-scrollbar { display: none; } .regal__box { left: 0; } .korb { bottom: var(--leiste-h); min-height: 74px; padding-block: 10px; } .korb .knopf { display: none; } .korb b { font-size: 19px; } .held__titel { font-size: 8.900vw; white-space: normal; } .held__text { padding-top: calc(var(--kopf-h) + 22px); }
+  .regal { overflow-x: auto; bottom: calc(var(--leiste-h) + 74px); scrollbar-width: none; } .regal::-webkit-scrollbar { display: none; } .regal__box { left: 0; } .korb { bottom: var(--leiste-h); min-height: 74px; padding-block: 10px; } .korb .knopf { display: none; } .korb b { font-size: 19px; } .spiel__titel { font-size: 8.900vw; white-space: normal; } .spiel__text { padding-top: calc(var(--kopf-h) + 22px); }
   .saison__in { padding-block: 74px calc(var(--leiste-h) + 20px); } .woerter span { font-size: 17px; } .saison__fuss span:not(.saison__zeichen) { display: none; } .woerter { gap: 0.05em 0.5em; }
 }
 
@@ -461,8 +461,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 :root { --seite-bg: var(--bg); --seite-ink: var(--ink); }
-.titel em, .held__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
-@media (min-width: 761px) { .held__titel em { display: inline-block; white-space: nowrap; } }
+.titel em, .held__titel em , .spiel__titel em { font-family: var(--font-em, inherit); font-style: italic; font-weight: inherit; letter-spacing: -0.01em; }
+@media (min-width: 761px) { .held__titel em ,.spiel__titel em { display: inline-block; white-space: nowrap; } }
 .wachs .wachs__fenster { --rx: calc(var(--hh) / 2); --bw: var(--hh); --bh: 56svh; --s0: 0.62; }
 
 /* Foto waechst beim Scrollen: ohne JavaScript, bei weniger Bewegung und bei Pruefungen steht es gleich im Vollbild */
@@ -540,5 +540,81 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .termin .feld textarea { min-height: 84px; }
 .termin .feld label:not(.chip), .termin .feld legend { font-weight: 500; margin-bottom: 4px; }
 .termin .form { gap: 26px 32px; }
-.held__text::before { content: ""; position: absolute; z-index: -1; inset: 0 -50vw 0; background: linear-gradient(180deg, rgb(250 246 238 / 0.86) 55%, rgb(250 246 238 / 0)); } .held__text { isolation: isolate; } @media (max-width: 760px) { .held__text { padding-bottom: 34px; } }
+.spiel__text::before { content: ""; position: absolute; z-index: -1; inset: 0 -50vw 0; background: linear-gradient(180deg, rgb(250 246 238 / 0.86) 55%, rgb(250 246 238 / 0)); } .spiel__text { isolation: isolate; } @media (max-width: 760px) { .spiel__text { padding-bottom: 34px; } }
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 7 13 5;
+  --tg: 11.592cqi; --th: 20.83svh; --tk: 11.771cqi; --tkh: 14.58svh; --tz: 0.96; --boden: #dce2cc;
+}
+
+.held.k-rahmen { margin: var(--rahmen) var(--rahmen) 0; min-height: calc(100vh - 2 * var(--rahmen)); min-height: calc(100svh - 2 * var(--rahmen)); border-radius: var(--rund); overflow: hidden; }
+.k-rahmen .held__text { width: auto; max-width: none; margin-inline: clamp(20px, 3.4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 64px; align-content: end; align-items: end; }
+.k-rahmen .held__mess { container-type: inline-size; grid-row: 1 / span 2; }
+.k-rahmen .held__titel { line-height: var(--tz); }
+.k-rahmen .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.1) 30%, rgb(var(--film-dunkel) / 0.55) 62%, rgb(var(--film-dunkel) / 0.86)); }
+@media (max-width: 760px) { .k-rahmen .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.06) 20%, rgb(var(--film-dunkel) / 0.6) 52%, rgb(var(--film-dunkel) / 0.88) 80%); } }
+.k-rahmen .film__knopf { right: clamp(20px, 3.4vw, 52px); }
+@media (max-width: 900px) {
+  .k-rahmen .held__text { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-inline: 18px; }
+  .held.k-rahmen .held__text { padding-bottom: calc(var(--leiste-h) + 14px); }
+  .k-rahmen .held__mess { grid-row: auto; }
+}
+
+.b-rund { --rund: 30px; --rahmen: 12px; background: var(--boden); }
+.b-rund main > section:not(.held) { margin: var(--rahmen) var(--rahmen) 0; border-radius: var(--rund); overflow: clip; }
+:where(.b-rund main > section:not(.held)) { background-color: var(--bg); }
+.b-rund .fuss { margin: var(--rahmen); border: 0; border-radius: var(--rund); padding-bottom: 40px; }
+.b-rund .li__bild { inset: 12px 12px 12px auto; }
+@media (max-width: 900px) { .b-rund { --rund: 22px; --rahmen: 8px; } .b-rund .fuss { margin-bottom: calc(var(--leiste-h) + var(--rahmen)); } }
+
+.film-feld > picture { position: static; }
+.film-feld .film__knopf { top: auto; bottom: 18px; right: 18px; }
+.voll__bild.film-feld:not(.ab__bild) { pointer-events: none; }
+.voll__bild.film-feld .film__knopf { pointer-events: auto; }
+.voll:not(.ab):has(.film-feld) .film__knopf { bottom: auto; top: 18px; }
+.held__blende::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.5), rgb(var(--film-dunkel) / 0.36) 45%, rgb(var(--film-dunkel) / 0)); }
+.held .knopf--neben { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.62); }
+@media (hover: hover) and (pointer: fine) { .held .knopf--neben:hover { background: #fff; color: #14161a; border-color: #fff; } }
+
+/* === ENDE KINO === */

@@ -205,22 +205,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: flex-end;
-  background: rgb(var(--schleier)); color: var(--held-ink);
-}
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
-  font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
-  font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
-  text-wrap: balance;
-}
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+
+
+
+
+
+
+
 .held__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
@@ -230,7 +221,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   background: #7fd694; vertical-align: 1px;
 }
 .held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
+
 .held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
@@ -374,9 +365,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  
+  
+  
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
   .held .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
@@ -424,7 +415,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    Motorradwerkstatt: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font: 400 27px/1 var(--font-display); letter-spacing: -0.02em; } .marke__zeichen { width: 33px; height: 33px; }
-.held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.5), rgb(var(--schleier) / 0) 26% 46%, rgb(var(--schleier) / 0.94) 90%); } .held__text { padding-bottom: 42px; } .held__titel { max-width: none; } .held__unten { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 40px; } .held__unten .held__lead { margin: 0; max-width: 48ch; font-size: clamp(18px, 1.450vw, 21px); } .held .held__unten .knoepfe { margin: 0; }
+     
 .gas { position: relative; isolation: isolate; scroll-margin-top: calc(var(--kopf-h) * -1); min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; background: #050a08; } .gas__bild, .gas__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .gas__bild { z-index: -2; will-change: filter; } .gas__blende { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(5 10 8 / 0.35), rgb(5 10 8 / 0.86) 62%); } .gas__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 130px); align-items: center; padding-block: 104px 48px; } .gas__uhr { width: min(70vh, 40vw); aspect-ratio: 1; transform: translate(var(--zx, 0), var(--zy, 0)); } .gas .titel { font-size: clamp(40px, 4.900vw, 84px); margin-bottom: 26px; } .gas .wahl button { background: rgb(8 17 14 / 0.7); color: #eef7f2; border-color: #7e998c; } .gas .wahl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } @media (hover: hover) { .gas .wahl button:not([aria-pressed="true"]):hover { background: #1d3a30; } } .gas__rat { min-height: 210px; margin-top: 28px; } .gas__rat h3 { font: 400 clamp(26px, 2.400vw, 40px)/1.1 var(--font-display); letter-spacing: -0.015em; } .gas__rat p { margin-top: 10px; max-width: 30em; font-size: 19px; } .gas__rat .gas__preis { font: 400 clamp(34px, 3.200vw, 54px)/1 var(--font-display); color: var(--accent); margin-top: 16px; } .gas__knoepfe { display: flex; flex-wrap: wrap; gap: 12px; } .gas__griff { background: #ff5a3c; border-color: #ff5a3c; color: #1a0400; user-select: none; -webkit-user-select: none; touch-action: none; min-height: 60px; padding-inline: 30px; } .gas__griff.ist-zu { transform: scale(0.96); background: #ff8a72; } @media (hover: hover) { .gas__griff:hover { background: #ff7a60; border-color: #ff7a60; color: #1a0400; } }
 .km { scroll-margin-top: calc(var(--kopf-h) * -1); min-height: 100vh; min-height: 100svh; display: flex; background: var(--accent); color: #08110e; --rv: #08110e; --rl: #57957f; --rk: #08110e; --rg: #8fd8c0; } .km__in { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding-block: 108px 48px; } .km__titel { font: 400 clamp(24px, 2.400vw, 40px)/1.1 var(--font-display); letter-spacing: -0.015em; } .zaehler { display: flex; align-items: flex-end; gap: clamp(4px, .600vw, 10px); font: 400 clamp(76px, 15vw, 270px)/1 var(--font-display); letter-spacing: 0; } .walze { display: block; height: 1.12em; width: .84em; overflow: hidden; background: #08110e; color: #eef7f2; } .walze:last-of-type { background: #ff5a3c; color: #1a0400; } .walze i { display: block; font-style: normal; transition: transform 620ms var(--ease-out); } .walze b { display: block; height: 1.12em; line-height: 1.12em; font-weight: 400; text-align: center; } .zaehler em { font: 400 clamp(26px, 3.400vw, 58px)/1.2 var(--font-display); margin-left: .3em; } .km__unten { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 30px clamp(32px, 6vw, 110px); align-items: end; } .teile { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; } .teile li { break-inside: avoid; display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #4d8873; } .teile b { font-weight: 500; } .teile span { white-space: nowrap; } .teile .ist-dran b, .teile .ist-dran span { font-weight: 800; } .teile .ist-dran { border-bottom: 3px solid #08110e; padding-bottom: 8px; } .km__summe strong { display: block; font: 400 clamp(52px, 5.900vw, 104px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; margin: 4px 0 18px; } .km .knopf { background: #08110e; border-color: #08110e; color: #eef7f2; } @media (hover: hover) { .km .knopf:hover { background: #1d3a30; border-color: #1d3a30; color: #fff; } } .km :focus-visible { outline-color: #08110e; }
 .preisliste { margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; } .preisliste div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 16px 0; border-top: 1px solid rgb(255 255 255 / 0.6); } .preisliste dd { margin: 0; font: 400 clamp(26px, 2.300vw, 38px)/1 var(--font-display); white-space: nowrap; }
@@ -441,7 +432,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (max-width: 1000px) { .preisliste { grid-template-columns: repeat(2, minmax(0, 1fr)); } .teile { columns: 1; } }
 @media (max-width: 900px) { .gas__in { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 86px calc(var(--leiste-h) + 20px); justify-items: center; } .gas__text { width: 100%; display: flex; flex-direction: column; } .gas__knoepfe { order: 1; } .gas .wahl { order: 2; margin-top: 14px; } .gas__rat { order: 3; } .gas__uhr { width: min(66vw, 34vh); } .gas .titel { font-size: 8.800vw; margin-bottom: 14px; } .gas__blende { background: linear-gradient(180deg, rgb(5 10 8 / 0.3), rgb(5 10 8 / 0.88) 44%); } .gas__rat { min-height: 178px; margin-top: 16px; } .gas__rat p { font-size: 17px; } .km__unten { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .held__titel { font-size: 15vw; hyphens: manual; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .gas .wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .gas .wahl button { padding: 0 6px; font-size: 15px; } .gas__knoepfe { flex-wrap: nowrap; } .gas__griff { flex: 1; padding-inline: 12px; } .zaehler { font-size: 18vw; } .zaehler em { font-size: 22px; } .km__in { padding-block: 84px 48px; } }
+@media (max-width: 760px) {    .held .knopf--neben { flex: 1; } .gas .wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .gas .wahl button { padding: 0 6px; font-size: 15px; } .gas__knoepfe { flex-wrap: nowrap; } .gas__griff { flex: 1; padding-inline: 12px; } .zaehler { font-size: 18vw; } .zaehler em { font-size: 22px; } .km__in { padding-block: 84px 48px; } }
 @media (max-width: 560px) { .preisliste { grid-template-columns: minmax(0, 1fr); } }
 
 .fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
@@ -484,3 +475,84 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .s-bild .termin__feld .termin__foto { margin-inline: calc(-1 * var(--rand)); min-height: 0; height: 58vw; flex: none; } }
 
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 3 14 9;
+  --tg: 10.250cqi; --th: 26.04svh; --tk: 10.147cqi; --tkh: 17.71svh; --tz: 0.96; --fg: 21.204cqi; --boden: #19221f;
+}
+
+.k-plakat .held__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 48px; align-content: end; align-items: end; container-type: inline-size; }
+.k-plakat .held__titel { grid-column: 1 / -1; grid-row: 2; line-height: var(--tz); }
+.k-plakat .held__info { grid-row: 1; }
+.k-plakat .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.05) 14%, rgb(var(--film-dunkel) / 0.64) 46%, rgb(var(--film-dunkel) / 0.86)); }
+@media (max-width: 900px) {
+  .k-plakat .held__text { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .k-plakat .held__titel { grid-row: 1; }
+  .k-plakat .held__info { grid-row: 2; }
+}
+
+.n-linie .kopf__in { height: 100%; }
+.n-linie .kopf:not(.ist-fest) { border-bottom-color: rgb(255 255 255 / 0.4); }
+
+.fuss__gross { margin-top: 30px; overflow: hidden; container-type: inline-size; }
+.fuss__gross span { display: block; font-family: var(--font-display); font-weight: var(--titel-staerke); font-size: var(--fg); line-height: 0.92; letter-spacing: var(--titel-weite); white-space: nowrap; opacity: 0.94; }
+.fuss:has(.fuss__gross) { padding-bottom: calc(14px + var(--leiste-h)); }
+
+.film-feld > picture { position: static; }
+.film-feld .film__knopf { top: auto; bottom: 18px; right: 18px; }
+.voll__bild.film-feld:not(.ab__bild) { pointer-events: none; }
+.voll__bild.film-feld .film__knopf { pointer-events: auto; }
+.voll:not(.ab):has(.film-feld) .film__knopf { bottom: auto; top: 18px; }
+.held .knopf--neben { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.62); }
+@media (hover: hover) and (pointer: fine) { .held .knopf--neben:hover { background: #fff; color: #14161a; border-color: #fff; } }
+
+/* Tage zum Antippen */
+.tagwahl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.tagwahl button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 60px; padding: 6px 2px; border: 1px solid var(--line-feld); border-radius: var(--radius-feld); background: var(--feld, transparent); color: inherit; cursor: pointer; font: 600 20px/1 var(--font-text); font-variant-numeric: lining-nums; touch-action: manipulation; transition: transform 260ms var(--ease-feder), background-color 160ms, color 160ms, border-color 160ms; }
+.tagwahl b { font-weight: 600; }
+.tagwahl small { font-size: 14px; font-weight: 500; }
+.tagwahl button:active { transform: scale(0.95); transition-duration: 90ms; }
+.tagwahl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) { .tagwahl button:not([aria-pressed="true"]):hover { border-color: currentColor; } }
+
+/* === ENDE KINO === */

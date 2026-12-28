@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-pille">
 <!--
   VORLAGE "Bowling" (Bergmann AI). Fantasie-Marke "Bowling Zehn Mann".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/pins-hoch-560.avif 560w, assets/img/pins-hoch-840.avif 840w, assets/img/pins-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/pins-hoch-840.webp"><source type="image/avif" srcset="assets/img/pins-1280.avif 1280w, assets/img/pins-1920.avif 1920w, assets/img/pins-2560.avif 2560w" sizes="100vw"><img src="assets/img/pins-1920.webp" width="2560" height="1440" alt="Eine orange Kugel kurz vor den weißen Pins, die Bahn spiegelt" style="background:#474340" fetchpriority="high" decoding="async"></picture>
+<section class="held k-balken" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-404.avif 404w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-404.webp 404w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w" sizes="100vw"><img src="assets/img/film-1280.webp" srcset="assets/img/film-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Kugel wird auf die Bahn geworfen" style="background:#695132" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Bowling in Lippstadt</h1>
-    <div class="held__unten"><p class="held__lead">Zwölf Bahnen, ab 24 € die Stunde für die ganze Bahn. Schuhe von Größe 26 bis 50.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfragen">Bahn anfragen</a><a class="knopf knopf--neben" href="#wurf">Probekugel werfen</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__band"><div class="wrap"><div class="held__mess"><h1 class="held__titel">Bowling in&nbsp;Lippstadt</h1></div><div><div class="held__info"><p class="held__lead">Zwölf Bahnen, ab 24 € die Stunde für die ganze Bahn. Schuhe von Größe 26 bis 50.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfragen">Bahn anfragen</a><a class="knopf knopf--neben" href="#wurf">Probekugel werfen</a></div></div></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="wurf" id="wurf" aria-labelledby="wurf-t" data-wurf>
@@ -90,7 +88,7 @@
 </section>
 
 <section class="voll" id="geburtstag" aria-labelledby="geburtstag-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kugeln-hoch-560.avif 560w, assets/img/kugeln-hoch-840.avif 840w, assets/img/kugeln-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kugeln-hoch-840.webp"><source type="image/avif" srcset="assets/img/kugeln-1280.avif 1280w, assets/img/kugeln-1920.avif 1920w, assets/img/kugeln-2560.avif 2560w" sizes="100vw"><img src="assets/img/kugeln-1920.webp" width="2560" height="1440" alt="Bunte Bowlingkugeln in der Kugelablage neben der Bahn" style="background:#93664a" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kugeln-hoch-560.avif 560w, assets/img/kugeln-hoch-840.avif 840w, assets/img/kugeln-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kugeln-hoch-840.webp"><source type="image/avif" srcset="assets/img/kugeln-1280.avif 1280w, assets/img/kugeln-1920.avif 1920w, assets/img/kugeln-2560.avif 2560w" sizes="100vw"><img src="assets/img/kugeln-1920.webp" width="2560" height="1440" alt="Bunte Bowlingkugeln in der Kugelablage neben der Bahn" style="background:#93664a" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="geburtstag-t" data-zeigen>Geburtstag? <br>Banden hoch</h2>
     <div class="fest"><p class="lead" data-zeigen>Zwei Stunden Bahn mit Banden, Schuhe, ein Getränk und Pommes für jedes Kind. Das Geburtstagskind wirft als Erstes.</p>
@@ -104,7 +102,7 @@
     <div class="foto termin__foto" data-zeigen><picture><source type="image/avif" srcset="assets/img/bahn-800.avif 800w, assets/img/bahn-1200.avif 1200w, assets/img/bahn-1800.avif 1800w, assets/img/bahn-2400.avif 2400w" sizes="(max-width: 900px) 100vw, 40vw"><img src="assets/img/bahn-1200.webp" width="2400" height="1500" alt="Die Kugel trifft die Pins, der erste fällt um" style="background:#3d3124" loading="lazy" decoding="async"></picture></div>
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>15–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>15–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>13–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>13–22 Uhr</dd></div><div data-tage="1"><dt>Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Rixbecker+Straße,+Lippstadt" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="bahn@zehnmann.example" data-betreff="Anfrage Bowlingbahn" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen Bahn und Uhrzeit. Üben ist bis dahin erlaubt." novalidate>
-      <div class="feld"><label for="f-datum">Tag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-datum">Tag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
       <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>13 Uhr</option><option>14 Uhr</option><option>15 Uhr</option><option>16 Uhr</option><option>17 Uhr</option><option>18 Uhr</option><option>19 Uhr</option><option>20 Uhr</option><option>21 Uhr</option></select></div>
       <div class="feld"><label for="f-personen">Personen</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
       <div class="feld"><label for="f-dauer">Dauer</label><select id="f-dauer" name="Dauer"><option>1 Stunde</option><option>2 Stunden</option><option>3 Stunden</option></select></div>
@@ -125,6 +123,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Bahnen, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Zehn Mann</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -133,5 +132,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

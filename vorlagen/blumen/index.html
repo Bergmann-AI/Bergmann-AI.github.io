@@ -11,8 +11,6 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rosarivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
@@ -20,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-pille">
 <!--
   VORLAGE "Blumenladen" (Bergmann AI). Fantasie-Marke "Wicke und Mohn".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -58,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Floristin steht am Tisch in ihrem Laden, davor grüne Pflanzen" style="background:#3f4c48" fetchpriority="high" decoding="async"></picture>
+<section class="held k-rahmen" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Rosen und Schnittblumen im Laden" style="background:#615952" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Blumenladen in&nbsp;Lemgo</h1>
-    <p class="held__lead">Sträuße ab 28 €, jeden Morgen frisch gebunden. Bis 12 Uhr bestellt, am selben Tag in Lemgo geliefert.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#bestellen">Strauß bestellen</a><a class="knopf knopf--neben" href="#laden">Laden finden</a></div>
-  </div>
+  <div class="held__text"><div class="held__mess"><h1 class="held__titel">Blumenladen in&nbsp;Lemgo</h1></div><div class="held__info"><p class="held__lead">Sträuße ab 28 €, jeden Morgen frisch gebunden. Bis 12 Uhr bestellt, am selben Tag in Lemgo geliefert.</p><p class="held__fakt"><span data-heute>Mo bis Fr 9–18 Uhr</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#bestellen">Strauß bestellen</a><a class="knopf knopf--neben" href="#laden">Laden finden</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="teil" id="strauss" aria-labelledby="strauss-t" data-strauss>
@@ -95,7 +91,7 @@
 </section>
 
 <section class="markt" id="laden" aria-labelledby="laden-t">
-  <picture class="markt__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/eimer-hoch-560.avif 560w, assets/img/eimer-hoch-840.avif 840w, assets/img/eimer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/eimer-hoch-840.webp"><source type="image/avif" srcset="assets/img/eimer-1280.avif 1280w, assets/img/eimer-1920.avif 1920w, assets/img/eimer-2560.avif 2560w" sizes="100vw"><img src="assets/img/eimer-1920.webp" width="2560" height="1440" alt="Rosa und weiße Blumen in Zinkeimern vor dem Schaufenster" style="background:#5b493d" loading="lazy" decoding="async"></picture>
+  <div class="markt__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/eimer-hoch-560.avif 560w, assets/img/eimer-hoch-840.avif 840w, assets/img/eimer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/eimer-hoch-840.webp"><source type="image/avif" srcset="assets/img/eimer-1280.avif 1280w, assets/img/eimer-1920.avif 1920w, assets/img/eimer-2560.avif 2560w" sizes="100vw"><img src="assets/img/eimer-1920.webp" width="2560" height="1440" alt="Rosa und weiße Blumen in Zinkeimern vor dem Schaufenster" style="background:#5b493d" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="wrap markt__in">
     <div class="markt__karte" data-zeigen>
       <h2 class="titel" id="laden-t">Mittelstraße, <em>Lemgo</em></h2>
@@ -117,7 +113,7 @@
       <fieldset class="feld feld--breit"><legend>Farben</legend><div class="chips"><label class="chip"><input type="radio" name="Farben" value="Rosa und Weiß" checked><span>Rosa und Weiß</span></label><label class="chip"><input type="radio" name="Farben" value="Bunt"><span>Bunt</span></label><label class="chip"><input type="radio" name="Farben" value="Rot und Eukalyptus"><span>Rot und Eukalyptus</span></label><label class="chip"><input type="radio" name="Farben" value="Überraschung"><span>Überraschung</span></label></div></fieldset>
       <div class="feld"><label for="f-groesse">Größe</label><select id="f-groesse" name="Größe"><option>Klein, 28 €</option><option>Mittel, 42 €</option><option>Groß, 65 €</option></select></div>
       <div class="feld"><label for="f-anlass">Anlass</label><select id="f-anlass" name="Anlass"><option>Einfach so</option><option>Geburtstag</option><option>Dankeschön</option><option>Hochzeit</option><option>Trauer</option></select></div>
-      <div class="feld"><label for="f-tag">Für welchen Tag? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-tag">Für welchen Tag? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
       <div class="feld"><label for="f-uebergabe">Abholen oder liefern?</label><select id="f-uebergabe" name="Übergabe"><option>Im Laden abholen</option><option>Liefern in Lemgo, 6 €</option></select></div>
       <div class="feld feld--breit"><label for="f-karte">Text für die Karte und Lieferadresse</label><textarea id="f-karte" name="Karte" rows="3"></textarea></div>
       <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
@@ -143,5 +139,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

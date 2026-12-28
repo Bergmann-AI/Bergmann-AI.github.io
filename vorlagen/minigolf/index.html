@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-pille">
 <!--
   VORLAGE "Minigolf" (Bergmann AI). Fantasie-Marke "Minigolf Bande".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schatten-hoch-560.avif 560w, assets/img/schatten-hoch-840.avif 840w, assets/img/schatten-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schatten-hoch-840.webp"><source type="image/avif" srcset="assets/img/schatten-1280.avif 1280w, assets/img/schatten-1920.avif 1920w, assets/img/schatten-2560.avif 2560w" sizes="100vw"><img src="assets/img/schatten-1920.webp" width="2560" height="1440" alt="Schatten einer Person mit Minigolfschläger auf leuchtend grüner Bahn, der Ball liegt am Loch" style="background:#67d071" fetchpriority="high" decoding="async"></picture>
+<section class="held k-rahmen" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Golfgrün mit Sandbunkern von oben" style="background:#697b4b" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Minigolf in Rahden</h1>
-    <div class="held__unten"><p class="held__lead">18 Bahnen unter alten Bäumen. Erwachsene 5 €, Kinder 3,50 €, der Schläger ist dabei und das Eis steht am Kiosk.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Bahn reservieren</a><a class="knopf knopf--neben" href="#bahn">Probeschlag</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__mess"><h1 class="held__titel">Minigolf in&nbsp;Rahden</h1></div><div class="held__info"><p class="held__lead">18 Bahnen unter alten Bäumen. Erwachsene 5 €, Kinder 3,50 €, der Schläger ist dabei und das Eis steht am Kiosk.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Bahn reservieren</a><a class="knopf knopf--neben" href="#bahn">Probeschlag</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="bahn" id="bahn" aria-labelledby="bahn-t" data-bahn>
@@ -77,7 +75,7 @@
 <section class="preise teil edel-dunkel ton-m" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
     <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/loch-800.avif 800w, assets/img/loch-1200.avif 1200w, assets/img/loch-1800.avif 1800w, assets/img/loch-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 42vw"><img src="assets/img/loch-1200.webp" width="2400" height="1800" alt="Golfball am Rand eines Lochs im Gegenlicht" style="background:#b0ac52" loading="lazy" decoding="async"></picture></div>
-    <div><h2 class="titel" id="preise-t" data-zeigen>Eine Runde kostet</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Erwachsene<small>18 Bahnen, etwa 75 Minuten</small></dt><dd>5,00 €</dd></div><div data-zeigen style="--i:1"><dt>Kinder<small>bis 15 Jahre, unter 4 frei</small></dt><dd>3,50 €</dd></div><div data-zeigen style="--i:2"><dt>Familie<small>zwei Große, bis zu drei Kinder</small></dt><dd>16,00 €</dd></div><div data-zeigen style="--i:3"><dt>Zweite Runde<small>am selben Tag</small></dt><dd>2,00 €</dd></div><div data-zeigen style="--i:0"><dt>Zehnerkarte<small>übertragbar, gilt zwei Jahre</small></dt><dd>42,00 €</dd></div></dl></div>
+    <div><h2 class="titel" id="preise-t" data-zeigen>Eine Runde kostet</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Erwachsene<small>18 Bahnen, etwa 75 Minuten</small></dt><dd>5,00 €</dd></div><div data-zeigen style="--i:1"><dt>Kinder<small>bis 15 Jahre, unter 4 frei</small></dt><dd>3,50 €</dd></div><div data-zeigen style="--i:2"><dt>Familie<small>zwei Große, bis zu drei Kinder</small></dt><dd>16,00 €</dd></div><div data-zeigen style="--i:3"><dt>Zweite Runde<small>am selben Tag</small></dt><dd>2,00 €</dd></div><div data-zeigen style="--i:0"><dt>Zehnerkarte<small>übertragbar, gilt zwei Jahre</small></dt><dd>42,00 €</dd></div></dl></div>
   </div>
 </section>
 
@@ -95,7 +93,7 @@
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4"><dt>Di bis Do</dt><dd>14–20 Uhr</dd></div><div data-tage="5"><dt>Freitag</dt><dd>14–21 Uhr</dd></div><div data-tage="6"><dt>Samstag</dt><dd>11–21 Uhr</dd></div><div data-tage="0"><dt>Sonntag</dt><dd>11–20 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lemförder+Straße,+Rahden" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="platz@bande.example" data-betreff="Reservierung" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
       <fieldset class="feld feld--breit"><legend>Was haben Sie vor?</legend><div class="chips"><label class="chip"><input type="radio" name="Anlass" value="Runde mit Freunden" checked><span>Runde mit Freunden</span></label><label class="chip"><input type="radio" name="Anlass" value="Kindergeburtstag"><span>Kindergeburtstag</span></label><label class="chip"><input type="radio" name="Anlass" value="Schulklasse"><span>Schulklasse</span></label><label class="chip"><input type="radio" name="Anlass" value="Betriebsausflug"><span>Betriebsausflug</span></label></div></fieldset>
-      <div class="feld"><label for="f-tag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-tag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
       <div class="feld"><label for="f-personen">Wie viele Personen?</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
@@ -114,6 +112,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Saison, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Bande</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -122,5 +121,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

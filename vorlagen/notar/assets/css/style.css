@@ -209,22 +209,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: flex-end;
-  background: rgb(var(--schleier)); color: var(--held-ink);
-}
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
-  font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
-  font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
-  text-wrap: balance;
-}
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+
+
+
+
+
+
+
 .held__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
@@ -234,7 +225,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   background: #7fd694; vertical-align: 1px;
 }
 .held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
+
 .held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
@@ -378,9 +369,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  
+  
+  
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
   .held .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
@@ -428,7 +419,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    Notariat: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font: 500 26px/1 var(--font-display); letter-spacing: -0.02em; } .marke__zeichen { width: 30px; height: 30px; } .knopf { font-weight: 700; }
-.held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.5), rgb(var(--schleier) / 0.05) 32% 50%, rgb(var(--schleier) / 0.82) 95%); } .held__text { padding-bottom: 42px; } .held__titel { max-width: none; } .held__unten { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 40px; } .held__unten .held__lead { margin: 0; max-width: 54ch; font-size: clamp(18px, 1.400vw, 21px); } .held .held__unten .knoepfe { margin: 0; }
+     
 .gebuehr { scroll-margin-top: calc(var(--kopf-h) * -1); position: relative; height: 100vh; height: 100svh; min-height: 740px; overflow: hidden; background: #12151d; color: #fff; } .gebuehr canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; } .gebuehr__in { position: relative; height: 100%; display: flex; align-items: center; padding-top: var(--kopf-h); pointer-events: none; } .gebuehr__pult { width: min(500px, 40vw); pointer-events: auto; } .gebuehr .titel { color: #fff; } .gebuehr .wahl { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; } .gebuehr .wahl button { min-height: 48px; padding: 0 16px; background: rgb(18 21 29 / 0.6); color: #fff; border-color: rgb(255 255 255 / 0.6); } .gebuehr .wahl button[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--ink); } .gebuehr__reg { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 24px; } .gebuehr__reg output { font: 500 32px/1 var(--font-display); font-variant-numeric: lining-nums; white-space: nowrap; } .gebuehr .regler { margin: 0; --rv: #fff; --rk: #d5262f; --rl: #7d8494; --rg: #fff; } .gebuehr__summe { margin-top: 14px; } .gebuehr__summe b { display: block; font: 500 clamp(52px, 5vw, 84px)/0.95 var(--font-display); font-variant-numeric: lining-nums; letter-spacing: -0.04em; } .gebuehr__summe span { display: block; margin-top: 6px; } .gebuehr__satz { min-height: 4.600em; margin: 14px 0 12px; max-width: 46ch; line-height: 1.5; color: #dfe2e9; }
 .gebuehr .knopf--haupt { background: #f9e1e2; color: #7d0d14; border-color: #f9e1e2; } @media (hover: hover) { .gebuehr .knopf--haupt:hover { background: #c71f29; border-color: #c71f29; color: #fff; } } @media (hover: none) { .gebuehr .knopf--haupt { background: #c71f29; border-color: #c71f29; color: #fff; } }
 .mappe__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 90px); align-items: center; } .liste { margin: 14px 0 0; } .liste div { display: grid; grid-template-columns: minmax(0, 2.600fr) minmax(0, 5fr); gap: 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); } .liste dt { font: 500 clamp(27px, 2.200vw, 36px)/1 var(--font-display); letter-spacing: -0.02em; } .liste dd { margin: 0; color: var(--muted); }
@@ -445,7 +436,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .termin { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 900px) { .gebuehr { height: auto; min-height: 0; padding-top: var(--kopf-h); } .gebuehr canvas { position: static; display: block; height: 400px; } .gebuehr__in { height: auto; padding: 24px var(--rand) 36px; margin: 0; } .gebuehr__pult { width: 100%; } .mappe__in { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .marke__wort { font-size: 21px; } .held__titel { font-size: 21vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .gebuehr__pult .knopf { width: 100%; } .liste div { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
+@media (max-width: 760px) { .marke__wort { font-size: 21px; }    .held .knopf--neben { flex: 1; } .gebuehr__pult .knopf { width: 100%; } .liste div { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
 @media (max-width: 700px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 
 .fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
@@ -520,3 +511,74 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .termin .form { gap: 26px 32px; }
 
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 6 11 20;
+  --tg: 21.317cqi; --th: 23.96svh; --tk: 23.330cqi; --tkh: 18.75svh; --tz: 0.96; --mehr: 0.26; --boden: #e9ddce;
+}
+
+.k-oben .held__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 0 48px; container-type: inline-size; }
+.held.k-oben .held__text { padding-top: calc(var(--kopf-h) + clamp(28px, 6vh, 64px)); }
+.k-oben .held__titel { grid-column: 1 / -1; line-height: var(--tz); padding-right: 60px; }
+.k-oben .held__info, .k-oben .knoepfe { border-top: 1px solid rgb(255 255 255 / 0.5); padding-top: 24px; margin-right: -48px; }
+.k-oben .held__info { padding-right: 48px; }
+.k-oben .knoepfe { margin-right: 0; align-content: start; }
+.k-oben .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.78), rgb(var(--film-dunkel) / 0.5) 42%, rgb(var(--film-dunkel) / 0.12) 62%, rgb(var(--film-dunkel) / 0.84) 90%); }
+@media (max-width: 760px) { .k-oben .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.8), rgb(var(--film-dunkel) / 0.5) 36%, rgb(var(--film-dunkel) / 0.22) 50%, rgb(var(--film-dunkel) / 0.8) 68%, rgb(var(--film-dunkel) / 0.92)); } }
+@media (max-width: 900px) {
+  .k-oben .held__text { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 0; }
+  .k-oben .held__titel { padding-right: 52px; }
+  .k-oben .held__info, .k-oben .knoepfe { margin-right: 0; padding-right: 0; }
+  .k-oben .knoepfe { border-top: 0; padding-top: 18px; }
+}
+
+@media (min-width: 1081px) {
+  .n-mitte .kopf__in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .n-mitte .nav { grid-area: 1 / 1; margin: 0 0 0 -14px; }
+  .n-mitte .kopf .marke { grid-area: 1 / 2; }
+  .n-mitte .kopf__aktionen { grid-area: 1 / 3; justify-self: end; }
+}
+.held .knopf--neben { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.62); }
+@media (hover: hover) and (pointer: fine) { .held .knopf--neben:hover { background: #fff; color: #14161a; border-color: #fff; } }
+
+/* === ENDE KINO === */

@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-standard">
 <!--
   VORLAGE "Flugschule" (Bergmann AI). Fantasie-Marke "Flugschule Platzrunde".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/himmel-hoch-560.avif 560w, assets/img/himmel-hoch-840.avif 840w, assets/img/himmel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/himmel-hoch-840.webp"><source type="image/avif" srcset="assets/img/himmel-1280.avif 1280w, assets/img/himmel-1920.avif 1920w, assets/img/himmel-2560.avif 2560w" sizes="100vw"><img src="assets/img/himmel-1920.webp" width="2560" height="1440" alt="Weiß-rotes Sportflugzeug vor blauem Himmel mit Wolkenfetzen" style="background:#7e99b3" fetchpriority="high" decoding="async"></picture>
+<section class="held k-marke" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Blick aus dem Flugzeug in die Wolken" style="background:#7a91b7" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Flugschule in Hille</h1>
-    <div class="held__unten"><p class="held__lead">Beim Schnupperflug sitzen Sie links und steuern selbst. 30 Minuten in der Luft, der Fluglehrer sitzt daneben.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Schnupperflug buchen</a><a class="knopf knopf--neben" href="#flug">Hier probefliegen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Flugschule in&nbsp;Hille</h1><div class="held__info"><p class="held__lead">Beim Schnupperflug sitzen Sie links und steuern selbst. 30 Minuten in der Luft, der Fluglehrer sitzt daneben.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Schnupperflug buchen</a><a class="knopf knopf--neben" href="#flug">Hier probefliegen</a></div><p class="held__gross" aria-hidden="true">Platzrunde</p></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="flug" id="flug" aria-labelledby="flug-t" data-flug>
@@ -81,12 +79,12 @@
 <section class="preise teil li-rand li-links" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
     <div class="preise__bild li__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/bahn-800.avif 800w, assets/img/bahn-1200.avif 1200w, assets/img/bahn-1800.avif 1800w, assets/img/bahn-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 50vw"><img src="assets/img/bahn-1200.webp" width="2400" height="1800" alt="Einmotoriges Schulflugzeug steht auf der Startbahn" style="background:#a6a397" loading="lazy" decoding="async"></picture></div>
-    <div class="li__text"><h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Schnupperflug<small>30 Minuten, Sie steuern mit</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Flugstunde<small>zweisitzig, mit Lehrer</small></dt><dd>219 €</dd></div><div data-zeigen style="--i:2"><dt>Flugstunde allein<small>ab der ersten Solorunde</small></dt><dd>174 €</dd></div><div data-zeigen style="--i:3"><dt>Theorie<small>Abendkurs, ein Winter lang</small></dt><dd>690 €</dd></div><div data-zeigen style="--i:0"><dt>Landung<small>auf dem eigenen Platz</small></dt><dd>6 €</dd></div></dl></div>
+    <div class="li__text"><h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Schnupperflug<small>30 Minuten, Sie steuern mit</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Flugstunde<small>zweisitzig, mit Lehrer</small></dt><dd>219 €</dd></div><div data-zeigen style="--i:2"><dt>Flugstunde allein<small>ab der ersten Solorunde</small></dt><dd>174 €</dd></div><div data-zeigen style="--i:3"><dt>Theorie<small>Abendkurs, ein Winter lang</small></dt><dd>690 €</dd></div><div data-zeigen style="--i:0"><dt>Landung<small>auf dem eigenen Platz</small></dt><dd>6 €</dd></div></dl></div>
   </div>
 </section>
 
 <section class="voll" id="weg" aria-labelledby="weg-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/start-hoch-560.avif 560w, assets/img/start-hoch-840.avif 840w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/start-hoch-840.webp"><source type="image/avif" srcset="assets/img/start-1280.avif 1280w, assets/img/start-1920.avif 1920w, assets/img/start-2560.avif 2560w" sizes="100vw"><img src="assets/img/start-1920.webp" width="2560" height="1440" alt="Kleines Flugzeug steigt über einem Nadelwald in den Abendhimmel" style="background:#a3a8ac" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/start-hoch-560.avif 560w, assets/img/start-hoch-840.avif 840w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/start-hoch-840.webp"><source type="image/avif" srcset="assets/img/start-1280.avif 1280w, assets/img/start-1920.avif 1920w, assets/img/start-2560.avif 2560w" sizes="100vw"><img src="assets/img/start-1920.webp" width="2560" height="1440" alt="Kleines Flugzeug steigt über einem Nadelwald in den Abendhimmel" style="background:#a3a8ac" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="weg-t" data-zeigen>Bis zum ersten Flug allein</h2>
     <ol class="weg"><li data-zeigen><h3>Fliegerarzt</h3><p>Eine Untersuchung zeigt, ob Sie fliegen dürfen. Machen Sie die zuerst, dann erst den Vertrag.</p></li><li data-zeigen style="--i:1"><h3>Mit Lehrer</h3><p>Starten, landen, kreisen. Und üben, was man tut, wenn der Motor steht.</p></li><li data-zeigen style="--i:2"><h3>Allein</h3><p>Ihr Lehrer steigt aus und bleibt am Funk. Das geht ab 16 Jahren.</p></li></ol></div>
@@ -126,5 +124,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-linien n-standard">
 <!--
   VORLAGE "Zimmerei" (Bergmann AI). Fantasie-Marke "Zimmerei Richtkranz".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -58,14 +58,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/sparren-hoch-560.avif 560w, assets/img/sparren-hoch-840.avif 840w, assets/img/sparren-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/sparren-hoch-840.webp"><source type="image/avif" srcset="assets/img/sparren-1280.avif 1280w, assets/img/sparren-1920.avif 1920w, assets/img/sparren-2560.avif 2560w" sizes="100vw"><img src="assets/img/sparren-1920.webp" width="2560" height="1439" alt="Helle Dachbalken vor tiefblauem Himmel" style="background:#878f9a" fetchpriority="high" decoding="async"></picture>
+<section class="held k-marke" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Holz wird bearbeitet" style="background:#443b35" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Zimmerei <br>in Spenge</h1>
-    <div class="held__unten"><p class="held__lead">Dachstuhl, Gaube, Carport und Anbau. Ein Einfamilienhaus richten wir meist an zwei Tagen.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Vorhaben anfragen</a><a class="knopf knopf--neben" href="#dach">Dachstuhl aufrichten</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Zimmerei in&nbsp;Spenge</h1><div class="held__info"><p class="held__lead">Dachstuhl, Gaube, Carport und Anbau. Ein Einfamilienhaus richten wir meist an zwei Tagen.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Vorhaben anfragen</a><a class="knopf knopf--neben" href="#dach">Dachstuhl aufrichten</a></div><p class="held__gross" aria-hidden="true">Richtkranz</p></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="dach" id="dach" aria-labelledby="dach-t" data-dach>
@@ -89,7 +87,7 @@
 </section>
 
 <section class="voll ab ab-band ton-d" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild ab__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/vordach-hoch-560.avif 560w, assets/img/vordach-hoch-840.avif 840w, assets/img/vordach-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/vordach-hoch-840.webp"><source type="image/avif" srcset="assets/img/vordach-1280.avif 1280w, assets/img/vordach-1920.avif 1920w, assets/img/vordach-2560.avif 2560w" sizes="100vw"><img src="assets/img/vordach-1920.webp" width="2560" height="1440" alt="Vordach aus kräftigen Holzbalken an einem dunklen Holzhaus" style="background:#86776d" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild ab__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/vordach-hoch-560.avif 560w, assets/img/vordach-hoch-840.avif 840w, assets/img/vordach-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/vordach-hoch-840.webp"><source type="image/avif" srcset="assets/img/vordach-1280.avif 1280w, assets/img/vordach-1920.avif 1920w, assets/img/vordach-2560.avif 2560w" sizes="100vw"><img src="assets/img/vordach-1920.webp" width="2560" height="1440" alt="Vordach aus kräftigen Holzbalken an einem dunklen Holzhaus" style="background:#86776d" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende ab__blende" aria-hidden="true"></div>
   <div class="wrap ab__in voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Vom Zollstock <br>zum Richtfest</h2>
     <ol class="weg"><li data-zeigen><h3>Aufmaß</h3><p>Wir steigen aufs Dach und messen selbst. Danach gibt es ein Angebot mit Balkenliste.</p></li><li data-zeigen style="--i:1"><h3>Abbund</h3><p>Jeder Balken wird in der Halle gesägt und nummeriert.</p></li><li data-zeigen style="--i:2"><h3>Richten</h3><p>Morgens kommt der Kran, abends steht das Gerüst Ihres Dachs.</p></li><li data-zeigen style="--i:3"><h3>Richtfest</h3><p>Der Kranz kommt an den First, den Richtspruch halten wir.</p></li></ol></div>
@@ -130,5 +128,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-mitte">
 <!--
   VORLAGE "Konditorei" (Bergmann AI). Fantasie-Marke "Konditorei Zuckerbäcker Lind".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/stueck-hoch-560.avif 560w, assets/img/stueck-hoch-840.avif 840w, assets/img/stueck-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/stueck-hoch-840.webp"><source type="image/avif" srcset="assets/img/stueck-1280.avif 1280w, assets/img/stueck-1920.avif 1920w, assets/img/stueck-2560.avif 2560w" sizes="100vw"><img src="assets/img/stueck-1920.webp" width="2560" height="1439" alt="Hohes Stück Schokoladentorte mit Cremeschichten auf einem weißen Teller" style="background:#937e71" fetchpriority="high" decoding="async"></picture>
+<section class="held k-rahmen" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Torte mit Herzen wird verziert" style="background:#5d444a" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Konditorei <em>in Leopolds&shy;höhe</em></h1>
-    <div class="held__unten"><p class="held__lead">Torten für Geburtstag und Hochzeit, ab 12 Stück. Kuchen für heute steht ab 8 Uhr in der Theke.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#bestellung">Torte bestellen</a><a class="knopf knopf--neben" href="#torte">Torte bauen</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__mess"><h1 class="held__titel">Konditorei <em>in&nbsp;Leopoldshöhe</em></h1></div><div class="held__info"><p class="held__lead">Torten für Geburtstag und Hochzeit, ab 12 Stück. Kuchen für heute steht ab 8 Uhr in der Theke.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#bestellung">Torte bestellen</a><a class="knopf knopf--neben" href="#torte">Torte bauen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="torte" id="torte" aria-labelledby="torte-t" data-torte>
@@ -81,13 +79,13 @@
 <section class="theke teil edel-dunkel ton-d" id="theke" aria-labelledby="theke-t">
   <div class="wrap theke__in">
     <div class="theke__bild duo"><picture class="foto"><source type="image/avif" srcset="assets/img/theke-800.avif 800w, assets/img/theke-1200.avif 1200w, assets/img/theke-1800.avif 1800w, assets/img/theke-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/theke-1200.webp" width="2400" height="1801" alt="Kuchenstücke mit heller Creme und Pistazien auf einem Holzbrett" style="background:#866b53" loading="lazy" decoding="async"></picture><img class="duo__zwei" src="assets/img/t_kirsch-800.avif" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
-    <div><h2 class="titel" id="theke-t" data-zeigen>Heute <em>in der Theke</em></h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Käsekuchen<small>ohne Boden, mit Zitrone</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:1"><dt>Möhre und Pistazie<small>mit Frischkäse</small></dt><dd>4,20 €</dd></div><div data-zeigen style="--i:2"><dt>Schwarzwälder<small>mit Kirschwasser</small></dt><dd>4,80 €</dd></div><div data-zeigen style="--i:3"><dt>Apfelkuchen<small>warm, mit Sahne</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:0"><dt>Baiser<small>gefüllt mit Himbeere</small></dt><dd>2,80 €</dd></div></dl><p class="theke__hin">Ab 14 Uhr ist manches weg. Rufen Sie an, wir legen Ihnen etwas zurück.</p></div>
+    <div><h2 class="titel" id="theke-t" data-zeigen>Heute <em>in der Theke</em></h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Käsekuchen<small>ohne Boden, mit Zitrone</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:1"><dt>Möhre und Pistazie<small>mit Frischkäse</small></dt><dd>4,20 €</dd></div><div data-zeigen style="--i:2"><dt>Schwarzwälder<small>mit Kirschwasser</small></dt><dd>4,80 €</dd></div><div data-zeigen style="--i:3"><dt>Apfelkuchen<small>warm, mit Sahne</small></dt><dd>3,90 €</dd></div><div data-zeigen style="--i:0"><dt>Baiser<small>gefüllt mit Himbeere</small></dt><dd>2,80 €</dd></div></dl><p class="theke__hin">Ab 14 Uhr ist manches weg. Rufen Sie an, wir legen Ihnen etwas zurück.</p></div>
   </div>
 </section>
 
 <section class="voll wachs w-kreis" id="ablauf" aria-labelledby="ablauf-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">So kommt die Torte <em>zu Ihnen</em></p></div><div class="wachs__monde" aria-hidden="true"><img src="assets/img/t_himbeer-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/t_kirsch-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/t_nuss-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/t_zitrone-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="assets/img/theke-800.avif" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kaese-hoch-560.avif 560w, assets/img/kaese-hoch-840.avif 840w, assets/img/kaese-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kaese-hoch-840.webp"><source type="image/avif" srcset="assets/img/kaese-1280.avif 1280w, assets/img/kaese-1920.avif 1920w, assets/img/kaese-2560.avif 2560w" sizes="100vw"><img src="assets/img/kaese-1920.webp" width="2560" height="1440" alt="Käsekuchen und eine Tasse Tee auf einem Holztisch, von oben" style="background:#8d6b41" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">So kommt die Torte <em>zu Ihnen</em></p></div></div></div>
+  <div class="wachs__fenster"><div class="voll__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kaese-hoch-560.avif 560w, assets/img/kaese-hoch-840.avif 840w, assets/img/kaese-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kaese-hoch-840.webp"><source type="image/avif" srcset="assets/img/kaese-1280.avif 1280w, assets/img/kaese-1920.avif 1920w, assets/img/kaese-2560.avif 2560w" sizes="100vw"><img src="assets/img/kaese-1920.webp" width="2560" height="1440" alt="Käsekuchen und eine Tasse Tee auf einem Holztisch, von oben" style="background:#8d6b41" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">So kommt die Torte <em>zu Ihnen</em></p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So kommt die Torte <em>zu Ihnen</em></h2>
@@ -121,6 +119,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Torten, Stückzahlen, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Zuckerbäcker Lind</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -129,6 +128,8 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

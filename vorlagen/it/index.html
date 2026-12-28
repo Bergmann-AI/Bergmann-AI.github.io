@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-linien n-linie">
 <!--
   VORLAGE "IT-Service" (Bergmann AI). Fantasie-Marke "IT-Service Feierabend".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/blau-hoch-560.avif 560w, assets/img/blau-hoch-840.avif 840w, assets/img/blau-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/blau-hoch-840.webp"><source type="image/avif" srcset="assets/img/blau-1280.avif 1280w, assets/img/blau-1920.avif 1920w, assets/img/blau-2560.avif 2560w" sizes="100vw"><img src="assets/img/blau-1920.webp" width="2560" height="1440" alt="Viele blaue Netzwerkkabel in einem Serverschrank" style="background:#0d111d" fetchpriority="high" decoding="async"></picture>
+<section class="held k-oben" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Zeilen auf einem Bildschirm" style="background:#333134" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">IT-Service <br>in Brakel</h1>
-    <div class="held__unten"><p class="held__lead">Für Betriebe mit 2 bis 30 Arbeitsplätzen. Ab 49 € je Platz im Monat, mit Datensicherung, und am Telefon spricht ein Mensch.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#preise">Preise ansehen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">IT-⁠Service in&nbsp;Brakel</h1><div class="held__info"><p class="held__lead">Für Betriebe mit 2 bis 30 Arbeitsplätzen. Ab 49 € je Platz im Monat, mit Datensicherung, und am Telefon spricht ein Mensch.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#preise">Preise ansehen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="kabel" id="kabel" aria-labelledby="kabel-t" data-kabel>
@@ -99,7 +97,7 @@
 </section>
 
 <section class="voll ab ab-band" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild ab__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/blau-hoch-560.avif 560w, assets/img/blau-hoch-840.avif 840w, assets/img/blau-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/blau-hoch-840.webp"><source type="image/avif" srcset="assets/img/blau-1280.avif 1280w, assets/img/blau-1920.avif 1920w, assets/img/blau-2560.avif 2560w" sizes="100vw"><img src="assets/img/blau-1920.webp" width="2560" height="1440" alt="Blaue Netzwerkkabel mit goldenen Steckern" style="background:#0d111d" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild ab__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/blau-hoch-560.avif 560w, assets/img/blau-hoch-840.avif 840w, assets/img/blau-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/blau-hoch-840.webp"><source type="image/avif" srcset="assets/img/blau-1280.avif 1280w, assets/img/blau-1920.avif 1920w, assets/img/blau-2560.avif 2560w" sizes="100vw"><img src="assets/img/blau-1920.webp" width="2560" height="1440" alt="Blaue Netzwerkkabel mit goldenen Steckern" style="background:#0d111d" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende ab__blende" aria-hidden="true"></div>
   <div class="wrap ab__in voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Der erste Monat</h2>
     <ol class="weg"><li data-zeigen><h3>Aufnehmen</h3><p>Ein Vormittag bei Ihnen. Danach gibt es eine Liste mit allen Geräten, Zugängen und Verträgen.</p></li><li data-zeigen style="--i:1"><h3>Sichern</h3><p>Zuerst die Daten. Alles andere kann warten.</p></li><li data-zeigen style="--i:2"><h3>Aufräumen</h3><p>Alte Konten zu, Updates rein, Kabel beschriftet.</p></li><li data-zeigen style="--i:3"><h3>Übergeben</h3><p>Die Liste gehört Ihnen. Auch wenn Sie später wechseln.</p></li></ol></div>
@@ -139,5 +137,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 </body>
 </html>

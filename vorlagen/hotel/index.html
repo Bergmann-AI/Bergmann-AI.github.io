@@ -11,8 +11,6 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/gilda-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
@@ -24,7 +22,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-mitte">
 <!--
   VORLAGE "Hotel" (Bergmann AI). Fantasie-Marke "Hotel Waldkante".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -58,19 +56,17 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-schnee>
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Verschneite Bäume unter rosa Morgenhimmel" style="background:#93838c" fetchpriority="high" decoding="async"></picture>
+<section class="held k-leise" id="top" data-schnee>
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Tannen am Waldrand im Nebel" style="background:#5d4d44" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Hotel <em>am Waldrand in&nbsp;Winterberg</em></h1>
-    <p class="held__lead">Zimmer mit Frühstück ab 119 € pro Nacht. Sauna im Haus, Wanderweg vor der Tür.</p>
-    <form class="leiste" data-leiste aria-label="Aufenthalt wählen">
+  <div class="wrap held__text"><div class="held__mess"><h1 class="held__titel">Hotel <em>am&nbsp;Waldrand in&nbsp;Winterberg</em></h1></div><div class="held__info"><p class="held__lead">Zimmer mit Frühstück ab 119 € pro Nacht. Sauna im Haus, Wanderweg vor der Tür.</p></div><form class="leiste" data-leiste aria-label="Aufenthalt wählen">
       <label>Anreise<input type="date" name="an" required></label>
       <label>Abreise<input type="date" name="ab" required></label>
       <label>Personen<select name="p"><option>2</option><option>1</option><option>3</option><option>4</option></select></label>
       <button class="knopf knopf--haupt" type="submit">Zimmer anfragen</button>
-    </form>
-  </div>
+    </form></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="teil" id="zimmer" aria-labelledby="zimmer-t">
@@ -101,7 +97,7 @@
 
 <section class="voll wachs w-bogen" id="sauna" aria-labelledby="sauna-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Sauna, <em>täglich ab 15 Uhr</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/sauna-hoch-560.avif 560w, assets/img/sauna-hoch-840.avif 840w, assets/img/sauna-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/sauna-hoch-840.webp"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="100vw"><img src="assets/img/sauna-1920.webp" width="2560" height="1439" alt="Sauna aus hellem Holz mit Ofen" style="background:#583b30" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Sauna, <em>täglich ab 15 Uhr</em></p></div></div></div>
+  <div class="wachs__fenster"><div class="voll__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/sauna-hoch-560.avif 560w, assets/img/sauna-hoch-840.avif 840w, assets/img/sauna-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/sauna-hoch-840.webp"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="100vw"><img src="assets/img/sauna-1920.webp" width="2560" height="1439" alt="Sauna aus hellem Holz mit Ofen" style="background:#583b30" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Sauna, <em>täglich ab 15 Uhr</em></p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text voll__in">
@@ -153,6 +149,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zimmer, Zeiten, Wege und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Waldkante</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -161,6 +158,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

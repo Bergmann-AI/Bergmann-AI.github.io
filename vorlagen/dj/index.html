@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-linie">
 <!--
   VORLAGE "DJ" (Bergmann AI). Fantasie-Marke "Halb Acht DJ-Team".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/pult-hoch-560.avif 560w, assets/img/pult-hoch-840.avif 840w, assets/img/pult-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/pult-hoch-840.webp"><source type="image/avif" srcset="assets/img/pult-1280.avif 1280w, assets/img/pult-1920.avif 1920w, assets/img/pult-2560.avif 2560w" sizes="100vw"><img src="assets/img/pult-1920.webp" width="2560" height="1439" alt="DJ-Pult mit Kopfhörer in Schwarz-Weiß" style="background:#2e2e2e" fetchpriority="high" decoding="async"></picture>
+<section class="held k-plakat" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Publikum vor einer beleuchteten Bühne" style="background:#3f3d46" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">DJ in Hidden&shy;hausen</h1>
-    <div class="held__unten"><p class="held__lead">Für Hochzeit, Geburtstag und Firmenfest. Ein Preis für den ganzen Abend, Ton und Licht sind dabei.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Datum anfragen</a><a class="knopf knopf--neben" href="#takt">Takt bauen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">DJ in&nbsp;Hiddenhausen</h1><div class="held__info"><p class="held__lead">Für Hochzeit, Geburtstag und Firmenfest. Ein Preis für den ganzen Abend, Ton und Licht sind dabei.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Datum anfragen</a><a class="knopf knopf--neben" href="#takt">Takt bauen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="takt" id="takt" aria-labelledby="takt-t" data-takt>
@@ -81,13 +79,13 @@
 
 <section class="preise teil edel-dunkel ton-m" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
-    <div><h2 class="titel" id="preise-t" data-zeigen>Ein Preis, keine Uhr</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Hochzeit<small>vom Sektempfang bis zum letzten Lied</small></dt><dd>1.490 €</dd></div><div data-zeigen style="--i:1"><dt>Geburtstag<small>bis 80 Gäste, Ende offen</small></dt><dd>790 €</dd></div><div data-zeigen style="--i:2"><dt>Firmenfest<small>mit Mikrofon für die Rede</small></dt><dd>950 €</dd></div><div data-zeigen style="--i:3"><dt>Freie Trauung<small>Ton draußen, ohne Stromanschluss</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:0"><dt>Fahrt<small>bis 40 Kilometer dabei, danach je km</small></dt><dd>0,60 €</dd></div></dl></div>
+    <div><h2 class="titel" id="preise-t" data-zeigen>Ein Preis, keine Uhr</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Hochzeit<small>vom Sektempfang bis zum letzten Lied</small></dt><dd>1.490 €</dd></div><div data-zeigen style="--i:1"><dt>Geburtstag<small>bis 80 Gäste, Ende offen</small></dt><dd>790 €</dd></div><div data-zeigen style="--i:2"><dt>Firmenfest<small>mit Mikrofon für die Rede</small></dt><dd>950 €</dd></div><div data-zeigen style="--i:3"><dt>Freie Trauung<small>Ton draußen, ohne Stromanschluss</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:0"><dt>Fahrt<small>bis 40 Kilometer dabei, danach je km</small></dt><dd>0,60 €</dd></div></dl></div>
     <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/laptop-800.avif 800w, assets/img/laptop-1200.avif 1200w, assets/img/laptop-1800.avif 1800w, assets/img/laptop-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 44vw"><img src="assets/img/laptop-1200.webp" width="2400" height="1800" alt="DJ-Laptop in blauem Licht auf einer Feier" style="background:#132552" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
 <section class="voll" id="abend" aria-labelledby="abend-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/regler-hoch-560.avif 560w, assets/img/regler-hoch-840.avif 840w, assets/img/regler-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/regler-hoch-840.webp"><source type="image/avif" srcset="assets/img/regler-1280.avif 1280w, assets/img/regler-1920.avif 1920w, assets/img/regler-2560.avif 2560w" sizes="100vw"><img src="assets/img/regler-1920.webp" width="2560" height="1440" alt="Leuchtende Regler und Plattenteller eines DJ-Pults" style="background:#112b51" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/regler-hoch-560.avif 560w, assets/img/regler-hoch-840.avif 840w, assets/img/regler-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/regler-hoch-840.webp"><source type="image/avif" srcset="assets/img/regler-1280.avif 1280w, assets/img/regler-1920.avif 1920w, assets/img/regler-2560.avif 2560w" sizes="100vw"><img src="assets/img/regler-1920.webp" width="2560" height="1440" alt="Leuchtende Regler und Plattenteller eines DJ-Pults" style="background:#112b51" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="abend-t" data-zeigen>So wird der Abend</h2>
     <ol class="weg"><li data-zeigen><h3>Vorher reden</h3><p>Welche Lieder müssen laufen? Und welches auf gar keinen Fall?</p></li><li data-zeigen style="--i:1"><h3>Um halb acht</h3><p>steht alles. Beim Essen läuft es leise, damit man sich noch versteht.</p></li><li data-zeigen style="--i:2"><h3>Bis zum Schluss</h3><p>Die Tanzfläche entscheidet. Wünsche nehmen wir, wenn sie passen.</p></li></ol></div>
@@ -121,6 +119,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>HALB ACHT</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -129,5 +128,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

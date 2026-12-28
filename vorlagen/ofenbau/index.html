@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-standard">
 <!--
   VORLAGE "Ofenbau und Kamine" (Bergmann AI). Fantasie-Marke "Glutnest Ofenbau".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,15 +57,23 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-feuer>
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kalt-hoch-560.avif 560w, assets/img/kalt-hoch-840.avif 840w, assets/img/kalt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kalt-hoch-840.webp"><source type="image/avif" srcset="assets/img/kalt-1280.avif 1280w, assets/img/kalt-1920.avif 1920w, assets/img/kalt-2560.avif 2560w" sizes="100vw"><img src="assets/img/kalt-1920.webp" width="2560" height="1439" alt="Gusseiserner Kaminofen zwischen Ziegelwänden, daneben gestapeltes Holz" style="background:#191d23" fetchpriority="high" decoding="async"></picture>
-  <picture class="flamme flamme--warm"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/warm-hoch-560.avif 560w, assets/img/warm-hoch-840.avif 840w, assets/img/warm-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/warm-hoch-840.webp"><source type="image/avif" srcset="assets/img/warm-1280.avif 1280w, assets/img/warm-1920.avif 1920w, assets/img/warm-2560.avif 2560w" sizes="100vw"><img src="assets/img/warm-1920.webp" width="2560" height="1439" alt="" style="background:#55473a" fetchpriority="high" decoding="async"></picture>
-  <picture class="flamme flamme--hell"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hell-hoch-560.avif 560w, assets/img/hell-hoch-840.avif 840w, assets/img/hell-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hell-hoch-840.webp"><source type="image/avif" srcset="assets/img/hell-1280.avif 1280w, assets/img/hell-1920.avif 1920w, assets/img/hell-2560.avif 2560w" sizes="100vw"><img src="assets/img/hell-1920.webp" width="2560" height="1439" alt="" style="background:#735e4a" fetchpriority="high" decoding="async"></picture>
-  <svg class="streichholz" viewBox="0 0 160 160" aria-hidden="true"><path d="M34 34l112 112" stroke="#d9b98a" stroke-width="7"/><circle cx="33" cy="33" r="8" fill="#7a2413"/><path d="M33 2c5 13 14 17 14 29a14 14 0 0 1-28 0c0-9 9-14 14-29z" fill="#ffb43c"/><path d="M33 16c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 5-9 7-16z" fill="#fff3c4"/></svg>
+<section class="held k-leise" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Holz brennt im Feuer" style="background:#78513f" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Ofenbauer in Borgholzhausen</h1>
-    <div class="held__reihe"><p class="held__lead">Kaminöfen ab 2.900 €, mit Rohr, Bodenplatte und Anschluss. Der Schornsteinfeger nimmt ab, erst dann brennt es.</p><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a><button class="knopf knopf--neben" type="button" data-zuenden>Ofen anzünden</button></div></div>
+  <div class="wrap held__text"><div class="held__mess"><h1 class="held__titel">Ofenbauer in&nbsp;Borgholzhausen</h1></div><div class="held__info"><p class="held__lead">Kaminöfen ab 2.900 €, mit Rohr, Bodenplatte und Anschluss. Der Schornsteinfeger nimmt ab, erst dann brennt es.</p><p class="held__fakt"><span data-heute>Mo bis Do 8–17 Uhr</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a><a class="knopf knopf--neben" href="#ausprobieren">Feuer ansehen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
+</section>
+
+<section class="spiel" id="ausprobieren" data-feuer>
+  <picture class="spiel__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kalt-hoch-560.avif 560w, assets/img/kalt-hoch-840.avif 840w, assets/img/kalt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kalt-hoch-840.webp"><source type="image/avif" srcset="assets/img/kalt-1280.avif 1280w, assets/img/kalt-1920.avif 1920w, assets/img/kalt-2560.avif 2560w" sizes="100vw"><img src="assets/img/kalt-1920.webp" width="2560" height="1439" alt="Gusseiserner Kaminofen zwischen Ziegelwänden, daneben gestapeltes Holz" style="background:#191d23" loading="lazy" decoding="async"></picture>
+  <picture class="flamme flamme--warm"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/warm-hoch-560.avif 560w, assets/img/warm-hoch-840.avif 840w, assets/img/warm-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/warm-hoch-840.webp"><source type="image/avif" srcset="assets/img/warm-1280.avif 1280w, assets/img/warm-1920.avif 1920w, assets/img/warm-2560.avif 2560w" sizes="100vw"><img src="assets/img/warm-1920.webp" width="2560" height="1439" alt="" style="background:#55473a" loading="lazy" decoding="async"></picture>
+  <picture class="flamme flamme--hell"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hell-hoch-560.avif 560w, assets/img/hell-hoch-840.avif 840w, assets/img/hell-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hell-hoch-840.webp"><source type="image/avif" srcset="assets/img/hell-1280.avif 1280w, assets/img/hell-1920.avif 1920w, assets/img/hell-2560.avif 2560w" sizes="100vw"><img src="assets/img/hell-1920.webp" width="2560" height="1439" alt="" style="background:#735e4a" loading="lazy" decoding="async"></picture>
+  <svg class="streichholz" viewBox="0 0 160 160" aria-hidden="true"><path d="M34 34l112 112" stroke="#d9b98a" stroke-width="7"/><circle cx="33" cy="33" r="8" fill="#7a2413"/><path d="M33 2c5 13 14 17 14 29a14 14 0 0 1-28 0c0-9 9-14 14-29z" fill="#ffb43c"/><path d="M33 16c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 5-9 7-16z" fill="#fff3c4"/></svg>
+  <div class="spiel__blende" aria-hidden="true"></div>
+  <div class="wrap spiel__text">
+    <h2 class="spiel__titel">Zünden Sie den Ofen an</h2>
+    <div class="spiel__reihe"><div class="knoepfe"><button class="knopf knopf--neben" type="button" data-zuenden>Ofen anzünden</button></div></div>
   </div>
 </section>
 
@@ -94,7 +102,7 @@
 </section>
 
 <section class="glut" id="anheizen" aria-labelledby="anheizen-t">
-  <picture class="glut__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/glut-hoch-560.avif 560w, assets/img/glut-hoch-840.avif 840w, assets/img/glut-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/glut-hoch-840.webp"><source type="image/avif" srcset="assets/img/glut-1280.avif 1280w, assets/img/glut-1920.avif 1920w, assets/img/glut-2560.avif 2560w" sizes="100vw"><img src="assets/img/glut-1920.webp" width="2560" height="1439" alt="Glühende Holzscheite mit kleinen Flammen aus der Nähe" style="background:#481d0d" loading="lazy" decoding="async"></picture>
+  <div class="glut__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/glut-hoch-560.avif 560w, assets/img/glut-hoch-840.avif 840w, assets/img/glut-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/glut-hoch-840.webp"><source type="image/avif" srcset="assets/img/glut-1280.avif 1280w, assets/img/glut-1920.avif 1920w, assets/img/glut-2560.avif 2560w" sizes="100vw"><img src="assets/img/glut-1920.webp" width="2560" height="1439" alt="Glühende Holzscheite mit kleinen Flammen aus der Nähe" style="background:#481d0d" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="glut__blende" aria-hidden="true"></div>
   <div class="wrap glut__in"><h2 class="titel" id="anheizen-t" data-zeigen>Von oben anzünden</h2>
   <ol><li data-zeigen>Zwei dicke Scheite nach unten, zwei dünne quer darüber.</li><li data-zeigen style="--i:1">Obendrauf ein kleiner Turm aus Spänen, in die Mitte ein Anzünder. Kein Papier.</li><li data-zeigen style="--i:2">Luft ganz auf. Der Rauch zieht durch die Flamme und verbrennt mit.</li><li data-zeigen style="--i:3">Erst nachlegen, wenn nur noch Glut liegt. Dann Luft kleiner stellen, nie ganz zu.</li></ol></div>
@@ -132,5 +140,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 </body>
 </html>

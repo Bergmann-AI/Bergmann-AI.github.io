@@ -17,11 +17,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-pille">
 <!--
   VORLAGE "Tierarzt" (Bergmann AI). Fantasie-Marke "Tierarztpraxis Lappenbrink".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -55,15 +55,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-ekg="180">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/katze-hoch-560.avif 560w, assets/img/katze-hoch-840.avif 840w, assets/img/katze-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/katze-hoch-840.webp"><source type="image/avif" srcset="assets/img/katze-1280.avif 1280w, assets/img/katze-1920.avif 1920w, assets/img/katze-2560.avif 2560w" sizes="100vw"><img src="assets/img/katze-1920.webp" width="2560" height="1440" alt="Getigerte Katze mit grünen Augen schaut direkt in die Kamera, das Maul leicht offen" style="background:#7b7570" fetchpriority="high" decoding="async"></picture>
+<section class="held k-karte" id="top" data-ekg="180">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-516.avif 516w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-516.webp 516w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1634.avif 1634w" sizes="100vw"><img src="assets/img/film-1634.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1634.webp 1634w" sizes="100vw" width="1634" height="918" alt="Kleine Katze schaut in die Kamera" style="background:#767364" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Tierarzt in Sassenberg</h1>
-    <canvas class="ekg" aria-hidden="true"></canvas>
-    <div class="held__unten"><p class="held__lead">Hund, Katze, Kaninchen und Co. Samstags von 9 bis 11 Uhr ohne Termin.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#notfall">Ist es ein Notfall?</a></div></div>
-  </div>
+  <canvas class="ekg" aria-hidden="true"></canvas><div class="held__text"><div class="held__karte"><h1 class="held__titel">Tierarzt in&nbsp;Sassenberg</h1><div class="held__info"><p class="held__lead">Hund, Katze, Kaninchen und Co. Samstags von 9 bis 11 Uhr ohne Termin.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#notfall">Ist es ein Notfall?</a></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="fall" id="notfall" aria-labelledby="notfall-t" data-fall>
@@ -85,7 +82,7 @@
 </section>
 
 <section class="voll" id="kosten" aria-labelledby="kosten-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/praxis-hoch-560.avif 560w, assets/img/praxis-hoch-840.avif 840w, assets/img/praxis-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/praxis-hoch-840.webp"><source type="image/avif" srcset="assets/img/praxis-1280.avif 1280w, assets/img/praxis-1920.avif 1920w, assets/img/praxis-2560.avif 2560w" sizes="100vw"><img src="assets/img/praxis-1920.webp" width="2560" height="1440" alt="Zwei Tierärzte halten und untersuchen einen Hund auf dem Behandlungstisch" style="background:#767172" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/praxis-hoch-560.avif 560w, assets/img/praxis-hoch-840.avif 840w, assets/img/praxis-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/praxis-hoch-840.webp"><source type="image/avif" srcset="assets/img/praxis-1280.avif 1280w, assets/img/praxis-1920.avif 1920w, assets/img/praxis-2560.avif 2560w" sizes="100vw"><img src="assets/img/praxis-1920.webp" width="2560" height="1440" alt="Zwei Tierärzte halten und untersuchen einen Hund auf dem Behandlungstisch" style="background:#767172" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="kosten-t" data-zeigen>Was es kostet, <br>sagen wir vorher</h2>
     <dl class="kosten"><div data-zeigen><dt>23,62 €</dt><dd>Untersuchung mit Beratung für Hund oder Katze, einfacher Satz der Gebührenordnung, ohne Mehrwertsteuer</dd></div><div data-zeigen style="--i:1"><dt>50 €</dt><dd>Gebühr im Notdienst, einmal je Besuch, dazu der höhere Satz</dd></div><div data-zeigen style="--i:2"><dt>Vorher</dt><dd>Vor jeder Operation bekommen Sie den Betrag schriftlich. Raten sind möglich.</dd></div></dl></div>
@@ -101,7 +98,7 @@
       <div class="feld"><label for="f-name-des-tiers">Name des Tiers</label><div class="feld__zeile"><input id="f-name-des-tiers" name="Name des Tiers" type="text" autocomplete="off"></div></div>
       <div class="feld"><label for="f-alter">Alter</label><select id="f-alter" name="Alter"><option>unter 1 Jahr</option><option>1 bis 7 Jahre</option><option>über 7 Jahre</option><option>Weiß ich nicht</option></select></div>
       <div class="feld"><label for="f-grund">Was ist los?</label><div class="feld__zeile"><input id="f-grund" name="Grund" type="text" autocomplete="off"></div></div>
-      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input data-tagwahl id="f-datum" name="Datum" type="date"></div></div>
       <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
       <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
@@ -127,5 +124,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

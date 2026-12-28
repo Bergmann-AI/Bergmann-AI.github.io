@@ -21,7 +21,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-mitte">
 <!--
   VORLAGE "Reisebüro" (Bergmann AI). Fantasie-Marke "Reisebüro Fensterplatz".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -55,14 +55,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/insel-hoch-560.avif 560w, assets/img/insel-hoch-840.avif 840w, assets/img/insel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/insel-hoch-840.webp"><source type="image/avif" srcset="assets/img/insel-1280.avif 1280w, assets/img/insel-1920.avif 1920w, assets/img/insel-2560.avif 2560w" sizes="100vw"><img src="assets/img/insel-1920.webp" width="2560" height="1439" alt="Fischerdorf auf kleinen Inseln der Lofoten von oben" style="background:#687b77" fetchpriority="high" decoding="async"></picture>
+<section class="held k-mitte" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Strand mit Palmen" style="background:#777e7e" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Reisebüro in Greven</h1>
-    <div class="held__unten"><p class="held__lead">Sie sagen, wann und wie viel. Wir suchen, vergleichen und buchen. Der erste Vorschlag kostet nichts.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Reise planen lassen</a><a class="knopf knopf--neben" href="#fenster">Aus dem Fenster sehen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Reisebüro in&nbsp;Greven</h1><div class="held__info"><p class="held__lead">Sie sagen, wann und wie viel. Wir suchen, vergleichen und buchen. Der erste Vorschlag kostet nichts.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Reise planen lassen</a><a class="knopf knopf--neben" href="#fenster">Aus dem Fenster sehen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="kabine" id="fenster" aria-labelledby="fenster-t" data-kabine>
@@ -87,7 +85,7 @@
 
 <section class="voll wachs w-platte" id="ablauf" aria-labelledby="ablauf-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">So wird aus einer Idee ein Koffer</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/fluegel-hoch-560.avif 560w, assets/img/fluegel-hoch-840.avif 840w, assets/img/fluegel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/fluegel-hoch-840.webp"><source type="image/avif" srcset="assets/img/fluegel-1280.avif 1280w, assets/img/fluegel-1920.avif 1920w, assets/img/fluegel-2560.avif 2560w" sizes="100vw"><img src="assets/img/fluegel-1920.webp" width="2560" height="1439" alt="Tragfläche eines Flugzeugs über den Wolken bei Sonnenuntergang" style="background:#656083" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">So wird aus einer Idee ein Koffer</p></div></div></div>
+  <div class="wachs__fenster"><div class="voll__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/fluegel-hoch-560.avif 560w, assets/img/fluegel-hoch-840.avif 840w, assets/img/fluegel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/fluegel-hoch-840.webp"><source type="image/avif" srcset="assets/img/fluegel-1280.avif 1280w, assets/img/fluegel-1920.avif 1920w, assets/img/fluegel-2560.avif 2560w" sizes="100vw"><img src="assets/img/fluegel-1920.webp" width="2560" height="1439" alt="Tragfläche eines Flugzeugs über den Wolken bei Sonnenuntergang" style="background:#656083" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">So wird aus einer Idee ein Koffer</p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So wird aus einer Idee ein Koffer</h2>
@@ -121,6 +119,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Reisen, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Fensterplatz</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -129,6 +128,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

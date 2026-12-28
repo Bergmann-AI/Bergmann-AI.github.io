@@ -21,7 +21,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-linien n-linie">
 <!--
   VORLAGE "Architekturbüro" (Bergmann AI). Fantasie-Marke "Südseite Architektur".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -55,14 +55,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/stadt-hoch-560.avif 560w, assets/img/stadt-hoch-840.avif 840w, assets/img/stadt-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/stadt-hoch-840.webp"><source type="image/avif" srcset="assets/img/stadt-1280.avif 1280w, assets/img/stadt-1920.avif 1920w, assets/img/stadt-2560.avif 2560w" sizes="100vw"><img src="assets/img/stadt-1920.webp" width="2560" height="1440" alt="Weißes Architekturmodell einer kleinen Siedlung" style="background:#babdbd" fetchpriority="high" decoding="async"></picture>
+<section class="held k-oben" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-404.avif 404w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-404.webp 404w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w" sizes="100vw"><img src="assets/img/film-1280.webp" srcset="assets/img/film-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Hände zeigen auf einen Bauplan" style="background:#7e8391" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Architektur in Steinhagen</h1>
-    <div class="held__unten"><p class="held__lead">Neubau, Umbau und Anbau für private Bauherren. Zuerst fragen wir, wann bei Ihnen die Sonne in der Küche stehen soll.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#gespraech">Gespräch vereinbaren</a><a class="knopf knopf--neben" href="#sonne">Sonne ausprobieren</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Architektur in&nbsp;Steinhagen</h1><div class="held__info"><p class="held__lead">Neubau, Umbau und Anbau für private Bauherren. Zuerst fragen wir, wann bei Ihnen die Sonne in der Küche stehen soll.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#gespraech">Gespräch vereinbaren</a><a class="knopf knopf--neben" href="#sonne">Sonne ausprobieren</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="sonne" id="sonne" aria-labelledby="sonne-t" data-sonne>
@@ -88,7 +86,7 @@
 
 <section class="voll wachs w-platte" id="ablauf" aria-labelledby="ablauf-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst Pappe, <br>dann Beton</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kuppel-hoch-560.avif 560w, assets/img/kuppel-hoch-840.avif 840w, assets/img/kuppel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kuppel-hoch-840.webp"><source type="image/avif" srcset="assets/img/kuppel-1280.avif 1280w, assets/img/kuppel-1920.avif 1920w, assets/img/kuppel-2560.avif 2560w" sizes="100vw"><img src="assets/img/kuppel-1920.webp" width="2560" height="1439" alt="Holzmodell eines Kuppelbaus mit kleinen weißen Figuren" style="background:#7a5632" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst Pappe, <br>dann Beton</p></div></div></div>
+  <div class="wachs__fenster"><div class="voll__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kuppel-hoch-560.avif 560w, assets/img/kuppel-hoch-840.avif 840w, assets/img/kuppel-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kuppel-hoch-840.webp"><source type="image/avif" srcset="assets/img/kuppel-1280.avif 1280w, assets/img/kuppel-1920.avif 1920w, assets/img/kuppel-2560.avif 2560w" sizes="100vw"><img src="assets/img/kuppel-1920.webp" width="2560" height="1439" alt="Holzmodell eines Kuppelbaus mit kleinen weißen Figuren" style="background:#7a5632" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst Pappe, <br>dann Beton</p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Erst Pappe, <br>dann Beton</h2>
@@ -122,6 +120,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Honorarsätze, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Südseite</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -130,6 +129,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

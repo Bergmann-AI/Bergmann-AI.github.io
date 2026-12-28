@@ -22,7 +22,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-mitte">
 <!--
   VORLAGE "Sauna" (Bergmann AI). Fantasie-Marke "Saunahaus Birkenkelle".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,15 +56,23 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-scheibe>
-  <picture class="held__bild"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="max(100vw, 150vh)"><img src="assets/img/sauna-1920.webp" width="2560" height="1707" alt="Leere Holzsauna mit zwei Bänken, über der unteren hängt ein Handtuch" style="background:#a3673b" fetchpriority="high" decoding="async"></picture>
+<section class="held k-mitte" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Dampf über warmem Wasser" style="background:#53473f" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text"><h1 class="held__titel">Sauna in&nbsp;Bad Sassendorf</h1><div class="held__info"><p class="held__lead">Saunagang, Aufguss und ein Platz auf der Bank.</p><p class="held__fakt"><span data-heute>Mo bis Do 14–23 Uhr</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#reservieren">Platz reservieren</a><a class="knopf knopf--neben" href="#ausprobieren">Scheibe wischen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
+</section>
+
+<section class="spiel" id="ausprobieren" data-scheibe>
+  <picture class="spiel__bild"><source type="image/avif" srcset="assets/img/sauna-1280.avif 1280w, assets/img/sauna-1920.avif 1920w, assets/img/sauna-2560.avif 2560w" sizes="max(100vw, 150vh)"><img src="assets/img/sauna-1920.webp" width="2560" height="1707" alt="Leere Holzsauna mit zwei Bänken, über der unteren hängt ein Handtuch" style="background:#a3673b" loading="lazy" decoding="async"></picture>
   <picture class="scheibe__dampf"><source type="image/avif" srcset="assets/img/dampf-800.avif 800w, assets/img/dampf-1200.avif 1200w, assets/img/dampf-1800.avif 1800w, assets/img/dampf-2400.avif 2400w" sizes="max(100vw, 150vh)"><img src="assets/img/dampf-1200.webp" width="2400" height="1600" alt="" style="background:#d1bcaa" loading="lazy" decoding="async"></picture>
   <canvas class="scheibe" aria-hidden="true"></canvas>
   <div class="scheibe__stoss" aria-hidden="true" data-stoss></div>
-  <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <div><h1 class="held__titel">Sauna in Bad Sassendorf</h1><p class="held__lead">Wischen Sie die Scheibe frei. Drinnen sind es 90 Grad.</p></div>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#reservieren">Platz reservieren</a><button type="button" class="knopf knopf--neben" data-aufguss>Aufguss machen</button></div>
+  <div class="spiel__blende" aria-hidden="true"></div>
+  <div class="wrap spiel__text">
+    <div><h2 class="spiel__titel">Wischen Sie die Scheibe frei</h2><p class="spiel__lead">Drinnen sind es 90 Grad.</p></div>
+    <div class="knoepfe"><button type="button" class="knopf knopf--neben" data-aufguss>Aufguss machen</button></div>
   </div>
 </section>
 
@@ -87,7 +95,7 @@
 
 <section class="voll wachs w-kreis" id="haus" aria-labelledby="haus-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Drei Saunen, ein kaltes Becken</p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="voll__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/fenster-hoch-560.avif 560w, assets/img/fenster-hoch-840.avif 840w, assets/img/fenster-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/fenster-hoch-840.webp"><source type="image/avif" srcset="assets/img/fenster-1280.avif 1280w, assets/img/fenster-1920.avif 1920w, assets/img/fenster-2560.avif 2560w" sizes="100vw"><img src="assets/img/fenster-1920.webp" width="2560" height="1440" alt="Holzsauna mit Kübel und Blick durch ein Fenster ins Grüne" style="background:#814626" loading="lazy" decoding="async"></picture><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Drei Saunen, ein kaltes Becken</p></div></div></div>
+  <div class="wachs__fenster"><div class="voll__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/fenster-hoch-560.avif 560w, assets/img/fenster-hoch-840.avif 840w, assets/img/fenster-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/fenster-hoch-840.webp"><source type="image/avif" srcset="assets/img/fenster-1280.avif 1280w, assets/img/fenster-1920.avif 1920w, assets/img/fenster-2560.avif 2560w" sizes="100vw"><img src="assets/img/fenster-1920.webp" width="2560" height="1440" alt="Holzsauna mit Kübel und Blick durch ein Fenster ins Grüne" style="background:#814626" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="voll__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Drei Saunen, ein kaltes Becken</p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text voll__in"><h2 class="titel" id="haus-t" data-zeigen>Drei Saunen, ein kaltes Becken</h2>
@@ -108,7 +116,7 @@
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 3 4"><dt>Mo bis Do</dt><dd>14–23 Uhr</dd></div><div data-tage="5"><dt>Fr</dt><dd>14–24 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>10–24 Uhr</dd></div><div data-tage="0"><dt>So</dt><dd>10–21 Uhr</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Bismarckstraße,+Bad+Sassendorf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="hallo@birkenkelle.example" data-betreff="Reservierung Sauna" data-danke="Ihre Reservierung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir bestätigen Ihnen den Platz. Bis bald in der Wärme." novalidate>
       <div class="feld"><label for="f-karte">Karte</label><select id="f-karte" name="Karte"><option>2 Stunden</option><option>4 Stunden</option><option>Tageskarte</option><option>Gutschein zum Verschenken</option></select></div>
-      <div class="feld"><label for="f-tag">Tag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-tag">Tag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-tag" name="Tag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-tag"></div><p class="fehler" id="e-f-tag" aria-live="polite"></p></div>
       <fieldset class="feld feld--breit"><legend>Personen</legend><div class="chips"><label class="chip"><input type="radio" name="Personen" value="1" checked><span>1</span></label><label class="chip"><input type="radio" name="Personen" value="2"><span>2</span></label><label class="chip"><input type="radio" name="Personen" value="3"><span>3</span></label><label class="chip"><input type="radio" name="Personen" value="4"><span>4</span></label><label class="chip"><input type="radio" name="Personen" value="Mehr"><span>Mehr</span></label></div></fieldset>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
@@ -134,6 +142,8 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

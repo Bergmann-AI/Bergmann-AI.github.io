@@ -863,3 +863,7 @@ fieldset.feld.ungueltig .fehler { display: flex; }
 .nach__hinweis.fehlt { color: var(--orange-text); font-weight: 500; }
 /* Orange als Schrift im Aufbau-Hinweis: auf Creme die dunklere Stufe (Kontrast) */
 .adaptiv-bau.an .adaptiv-bau__teil svg, .adaptiv-bau.fertig .adaptiv-bau__kopf, .adaptiv-vorhang--fertig .adaptiv-vorhang__kopf { color: var(--orange-text); }
+
+/* Film ueber die ganze Bildschirmflaeche */
+@media (min-width: 761px) { .film { width: 100%; aspect-ratio: auto; height: 100vh; height: 100svh; } .film__knopf { right: var(--rand, 32px); bottom: 92px; } }
+@media (max-width: 760px) { .film { width: 100%; aspect-ratio: 4 / 5; max-height: 72svh; } }

@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-flach n-standard">
 <!--
   VORLAGE "Bodenleger und Parkett" (Bergmann AI). Fantasie-Marke "Trittfest Bodenbeläge".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,15 +56,23 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-boden>
+<section class="held k-karte" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Holzleisten werden befestigt" style="background:#846550" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="held__blende" aria-hidden="true"></div>
+  <div class="held__text"><div class="held__karte"><h1 class="held__titel">Bodenleger in&nbsp;Verl</h1><div class="held__info"><p class="held__lead">Parkett, Dielen und Linoleum, verlegt ab 66&nbsp;€ je&nbsp;m². Aufmaß kostenlos.</p><p class="held__fakt"><span data-heute>Mo bis Do 7–17 Uhr</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Aufmaß anfragen</a><a class="knopf knopf--neben" href="#ausprobieren">Böden ansehen</a></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
+</section>
+
+<section class="spiel" id="ausprobieren" data-boden>
   <div class="raum">
-    <picture class="raum__bild"><source type="image/avif" srcset="assets/img/estrich-1280.avif 1280w, assets/img/estrich-1920.avif 1920w, assets/img/estrich-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/estrich-1920.webp" width="2560" height="1707" alt="Leeres Wohnzimmer mit weißen Wänden, auf dem Boden liegt nur Estrich" style="background:#a7a6a3" fetchpriority="high" decoding="async"></picture>
-    <picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/fisch-1280.avif 1280w, assets/img/fisch-1920.avif 1920w, assets/img/fisch-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/fisch-1920.webp" width="2560" height="1707" alt="" style="background:#b19f8e" fetchpriority="high" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/diele-1280.avif 1280w, assets/img/diele-1920.avif 1920w, assets/img/diele-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/diele-1920.webp" width="2560" height="1707" alt="" style="background:#bcb2a6" fetchpriority="high" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/dunkel-1280.avif 1280w, assets/img/dunkel-1920.avif 1920w, assets/img/dunkel-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/dunkel-1920.webp" width="2560" height="1707" alt="" style="background:#918882" fetchpriority="high" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/schach-1280.avif 1280w, assets/img/schach-1920.avif 1920w, assets/img/schach-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/schach-1920.webp" width="2560" height="1707" alt="" style="background:#a1a29d" fetchpriority="high" decoding="async"></picture>
+    <picture class="raum__bild"><source type="image/avif" srcset="assets/img/estrich-1280.avif 1280w, assets/img/estrich-1920.avif 1920w, assets/img/estrich-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/estrich-1920.webp" width="2560" height="1707" alt="Leeres Wohnzimmer mit weißen Wänden, auf dem Boden liegt nur Estrich" style="background:#a7a6a3" loading="lazy" decoding="async"></picture>
+    <picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/fisch-1280.avif 1280w, assets/img/fisch-1920.avif 1920w, assets/img/fisch-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/fisch-1920.webp" width="2560" height="1707" alt="" style="background:#b19f8e" loading="lazy" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/diele-1280.avif 1280w, assets/img/diele-1920.avif 1920w, assets/img/diele-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/diele-1920.webp" width="2560" height="1707" alt="" style="background:#bcb2a6" loading="lazy" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/dunkel-1280.avif 1280w, assets/img/dunkel-1920.avif 1920w, assets/img/dunkel-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/dunkel-1920.webp" width="2560" height="1707" alt="" style="background:#918882" loading="lazy" decoding="async"></picture><picture class="raum__bild raum__belag"><source type="image/avif" srcset="assets/img/schach-1280.avif 1280w, assets/img/schach-1920.avif 1920w, assets/img/schach-2560.avif 2560w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"><img src="assets/img/schach-1920.webp" width="2560" height="1707" alt="" style="background:#a1a29d" loading="lazy" decoding="async"></picture>
     <canvas class="raum__lage" aria-hidden="true"></canvas><canvas class="raum__lage" aria-hidden="true"></canvas>
   </div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Bodenleger in Verl</h1>
-    <p class="held__lead">Parkett, Dielen und Linoleum, verlegt ab 66&nbsp;€ je&nbsp;m². Aufmaß kostenlos.</p>
+  <div class="wrap spiel__text">
+    <h2 class="spiel__titel">Welcher Boden darf es sein?</h2>
+    
   </div>
   <div class="wrap belaege" role="group" aria-label="Boden im Zimmer ansehen"><button type="button" class="belag" aria-pressed="false" data-belag="fisch" data-m="68" data-v="46" data-s="12" data-name="Fischgrät Eiche"><i style="background:#b07c49"></i>Fischgrät</button><button type="button" class="belag" aria-pressed="false" data-belag="diele" data-m="59" data-v="28" data-s="7" data-name="Landhausdiele hell"><i style="background:#cdb48f"></i>Dielen</button><button type="button" class="belag" aria-pressed="false" data-belag="dunkel" data-m="74" data-v="30" data-s="7" data-name="Räuchereiche"><i style="background:#4d3324"></i>Räuchereiche</button><button type="button" class="belag" aria-pressed="false" data-belag="schach" data-m="32" data-v="34" data-s="9" data-name="Linoleum im Karo"><i style="background:#22302a"></i>Linoleum</button></div>
 </section>
@@ -99,7 +107,7 @@
     <form class="form" data-form data-empfaenger="aufmass@trittfest.example" data-betreff="Anfrage Bodenleger" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden, gern mit einem Foto vom jetzigen Boden. Wir melden uns mit einem Termin." novalidate>
       <fieldset class="feld feld--breit"><legend>Was haben Sie vor?</legend><div class="chips"><label class="chip"><input type="radio" name="Vorhaben" value="Neuer Boden" checked><span>Neuer Boden</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Abschleifen"><span>Abschleifen</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Reparatur"><span>Reparatur</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Treppe"><span>Treppe</span></label></div></fieldset>
       <div class="feld"><label for="f-ort">Ort <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-ort" aria-live="polite"></p></div>
-      <div class="feld"><label for="f-wunschtermin">Ab wann?</label><div class="feld__zeile"><input id="f-wunschtermin" name="Wunschtermin" type="date"></div></div>
+      <div class="feld"><label for="f-wunschtermin">Ab wann?</label><div class="feld__zeile"><input data-tagwahl id="f-wunschtermin" name="Wunschtermin" type="date"></div></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
       <div class="feld feld--breit"><label for="f-nachricht">Maße, Belag, Fragen</label><textarea id="f-nachricht" name="Nachricht" rows="3"></textarea></div>
@@ -124,5 +132,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

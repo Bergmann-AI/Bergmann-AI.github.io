@@ -232,10 +232,23 @@
   var RUHIG = navigator.webdriver || /[?&]statisch/.test(location.search) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Waermebild: zweites Foto liegt deckungsgleich darueber und ist nur in der Linse sichtbar. Temperatur kommt aus einem Raster 40 x 30 */
+  /* Mitmach-Abschnitt: selbst startende Bewegungen warten, bis er zu sehen ist */
+  var SP = (function () {
+    var s = document.getElementById('ausprobieren'), w = window, q = [], z = 0;
+    var da = !s || !('IntersectionObserver' in w) || document.documentElement.classList.contains('statisch');
+    if (!da) new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); da = true; q.forEach(function (a) { if (!a.weg) a.n = a.r ? w.requestAnimationFrame(a.f) : w.setTimeout(a.f, a.ms); }); }, { threshold: 0.35 }).observe(s);
+    function spaeter(f, ms, r) { var a = { f: f, ms: ms, r: r, id: --z }; q.push(a); return a.id; }
+    return {
+      t: function (f, ms) { return da ? w.setTimeout(f, ms) : spaeter(f, ms); },
+      r: function (f) { return da ? w.requestAnimationFrame(f) : spaeter(f, 0, true); },
+      c: function (id) { if (id < 0) { var a = q[-id - 1]; a.weg = true; w.clearTimeout(a.n); } else w.clearTimeout(id); }
+    };
+  })();
   function waerme() {
+    var setTimeout = SP.t, clearTimeout = SP.c, requestAnimationFrame = SP.r;
     var box = document.querySelector('[data-waerme]');
     if (!box) return;
-    var T = box.dataset.waerme, im = box.querySelector('.held__bild img'), warm = box.querySelector('.held__waerme'), linse = box.querySelector('.linse'), grad = box.querySelector('[data-grad]'), ziel = null, x = 0, y = 0, r = 0, los = 0, wert = 0;
+    var T = box.dataset.waerme, im = box.querySelector('.spiel__bild img'), warm = box.querySelector('.spiel__waerme'), linse = box.querySelector('.linse'), grad = box.querySelector('[data-grad]'), ziel = null, x = 0, y = 0, r = 0, los = 0, wert = 0;
     function temp(px, py) { var w = box.clientWidth, h = box.clientHeight, nw = im.naturalWidth || 16, nh = im.naturalHeight || 9, s = Math.max(w / nw, h / nh), u = (px - (w - nw * s) / 2) / (nw * s), v = (py - (h - nh * s) / 2) / (nh * s), q = nw / nh, R = 4 / 3, hoch = q < 1, cw = q > R ? R : q, ch = q > R ? R / q : 1, fx = hoch ? 0.82 : 0.5, fy = hoch ? 0.4 : 0.5, x0 = Math.min(Math.max(fx * R - cw / 2, 0), R - cw), y0 = Math.min(Math.max(fy - ch / 2, 0), 1 - ch), a = Math.floor((x0 + u * cw) / R * 40), b = Math.floor((y0 + v * ch) * 30); return T.charCodeAt(Math.min(29, Math.max(0, b)) * 40 + Math.min(39, Math.max(0, a))) - 34; }
     function malen() { warm.style.clipPath = 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'; linse.style.transform = 'translate(' + (x - r) + 'px,' + (y - r) + 'px)'; linse.style.width = linse.style.height = r * 2 + 'px'; var t = temp(x, y); wert += (t - wert) * 0.2; grad.textContent = Math.round(wert) + ' °C'; }
     function weg(t) { var w = box.clientWidth, h = box.clientHeight, s = w < 760; return [w * (s ? 0.52 + 0.24 * Math.sin(t / 2300) : 0.64 + 0.25 * Math.sin(t / 2900)), h * (s ? 0.31 + 0.1 * Math.sin(t / 1500 + 1) : 0.33 + 0.09 * Math.sin(t / 1900 + 1))]; }

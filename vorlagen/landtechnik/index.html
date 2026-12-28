@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-linien n-standard">
 <!--
   VORLAGE "Landtechnik" (Bergmann AI). Fantasie-Marke "Landtechnik Ackerrand".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/acker-hoch-560.avif 560w, assets/img/acker-hoch-840.avif 840w, assets/img/acker-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/acker-hoch-840.webp"><source type="image/avif" srcset="assets/img/acker-1280.avif 1280w, assets/img/acker-1920.avif 1920w, assets/img/acker-2560.avif 2560w" sizes="100vw"><img src="assets/img/acker-1920.webp" width="2560" height="1440" alt="Traktor zieht gerade Furchen durch einen weiten Acker unter hellem Himmel" style="background:#56462f" fetchpriority="high" decoding="async"></picture>
+<section class="held k-plakat" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Feld im Abendlicht von oben" style="background:#86735f" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Landtechnik in Drensteinfurt</h1>
-    <div class="held__unten"><p class="held__lead">Werkstatt, Mietmaschinen und Lohndrusch. In der Ernte sind wir von 6 bis 22 Uhr erreichbar.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Maschine anfragen</a><a class="knopf knopf--neben" href="#feld">Fläche rechnen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Landtechnik in&nbsp;Drensteinfurt</h1><div class="held__info"><p class="held__lead">Werkstatt, Mietmaschinen und Lohndrusch. In der Ernte sind wir von 6 bis 22 Uhr erreichbar.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Maschine anfragen</a><a class="knopf knopf--neben" href="#feld">Fläche rechnen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="feld3" id="feld" aria-labelledby="feld-t" data-feld>
@@ -79,13 +77,13 @@
 
 <section class="leist teil li-rand li-rechts" id="leistungen" aria-labelledby="leist-t">
   <div class="wrap leist__in">
-    <div class="li__text"><h2 class="titel" id="leist-t" data-zeigen>Werkstatt, Miete, Drusch</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Werkstatt<small>alle Marken, Festpreis vor Beginn</small></dt><dd>82 € je Stunde</dd></div><div data-zeigen style="--i:1"><dt>Kundendienst<small>Stoppelbereifung, Presse, Hydraulik</small></dt><dd>ab 140 €</dd></div><div data-zeigen style="--i:2"><dt>Mieten<small>Radlader, Güllefass, Mulcher</small></dt><dd>ab 95 € je Tag</dd></div><div data-zeigen style="--i:3"><dt>Lohndrusch<small>mit Fahrer und Diesel</small></dt><dd>ab 145 € je ha</dd></div><div data-zeigen style="--i:0"><dt>Gebraucht kaufen<small>geprüft, mit Prüfprotokoll</small></dt><dd>auf Anfrage</dd></div></dl></div>
+    <div class="li__text"><h2 class="titel" id="leist-t" data-zeigen>Werkstatt, Miete, Drusch</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Werkstatt<small>alle Marken, Festpreis vor Beginn</small></dt><dd>82 € je Stunde</dd></div><div data-zeigen style="--i:1"><dt>Kundendienst<small>Stoppelbereifung, Presse, Hydraulik</small></dt><dd>ab 140 €</dd></div><div data-zeigen style="--i:2"><dt>Mieten<small>Radlader, Güllefass, Mulcher</small></dt><dd>ab 95 € je Tag</dd></div><div data-zeigen style="--i:3"><dt>Lohndrusch<small>mit Fahrer und Diesel</small></dt><dd>ab 145 € je ha</dd></div><div data-zeigen style="--i:0"><dt>Gebraucht kaufen<small>geprüft, mit Prüfprotokoll</small></dt><dd>auf Anfrage</dd></div></dl></div>
     <div class="leist__bild li__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/saat-800.avif 800w, assets/img/saat-1200.avif 1200w, assets/img/saat-1800.avif 1800w, assets/img/saat-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 50vw"><img src="assets/img/saat-1200.webp" width="2400" height="1800" alt="Traktor bei der Bodenbearbeitung hinter einem grünen Feld, Möwen fliegen mit" style="background:#6e6c48" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
 <section class="voll ab ab-band ton-m" id="ernte" aria-labelledby="ernte-t">
-  <picture class="voll__bild ab__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/presse-hoch-560.avif 560w, assets/img/presse-hoch-840.avif 840w, assets/img/presse-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/presse-hoch-840.webp"><source type="image/avif" srcset="assets/img/presse-1280.avif 1280w, assets/img/presse-1920.avif 1920w, assets/img/presse-2560.avif 2560w" sizes="100vw"><img src="assets/img/presse-1920.webp" width="2560" height="1440" alt="Traktor mit Ballenpresse auf einem Stoppelfeld bei blauem Himmel" style="background:#85847c" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild ab__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/presse-hoch-560.avif 560w, assets/img/presse-hoch-840.avif 840w, assets/img/presse-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/presse-hoch-840.webp"><source type="image/avif" srcset="assets/img/presse-1280.avif 1280w, assets/img/presse-1920.avif 1920w, assets/img/presse-2560.avif 2560w" sizes="100vw"><img src="assets/img/presse-1920.webp" width="2560" height="1440" alt="Traktor mit Ballenpresse auf einem Stoppelfeld bei blauem Himmel" style="background:#85847c" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende ab__blende" aria-hidden="true"></div>
   <div class="wrap ab__in voll__in"><h2 class="titel" id="ernte-t" data-zeigen>Wenn er mitten im Feld steht</h2>
     <ol class="weg"><li data-zeigen><h3>Anrufen</h3><p>Maschine, Feld und was zuletzt zu hören war. Mehr müssen Sie nicht wissen.</p></li><li data-zeigen style="--i:1"><h3>Hilfe am Feldrand</h3><p>Mit Werkstattwagen und den Teilen, die am häufigsten fehlen.</p></li><li data-zeigen style="--i:2"><h3>Weiterfahren</h3><p>Klappt es nicht am selben Tag, stellen wir eine Mietmaschine hin, wenn eine da ist.</p></li></ol></div>
@@ -118,6 +116,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Maschinen, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Ackerrand</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -126,5 +125,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-linien n-mitte">
 <!--
   VORLAGE "Änderungsschneiderei" (Bergmann AI). Fantasie-Marke "Schneiderei Saum & Söhne".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,13 +56,21 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-sticken>
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tuch-hoch-560.avif 560w, assets/img/tuch-hoch-840.avif 840w, assets/img/tuch-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tuch-hoch-840.webp"><source type="image/avif" srcset="assets/img/tuch-1280.avif 1280w, assets/img/tuch-1920.avif 1920w, assets/img/tuch-2560.avif 2560w" sizes="100vw"><img src="assets/img/tuch-1920.webp" width="2560" height="1440" alt="Nähfuß einer Nähmaschine auf schwarzem Wollstoff" style="background:#141618" fetchpriority="high" decoding="async"></picture>
+<section class="held k-leise" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Kleidung wird zurechtgelegt" style="background:#8f755f" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
+  <div class="wrap held__text"><div class="held__mess"><h1 class="held__titel">Änderungsschneiderei <em>in&nbsp;Versmold</em></h1></div><div class="held__info"><p class="held__lead">Hose kürzen 14 €, meist in drei Tagen fertig.</p><p class="held__fakt"><span data-heute>Mo, Di, Do, Fr 9–18 Uhr</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Änderung anmelden</a><a class="knopf knopf--neben" href="#ausprobieren">Namen sticken</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
+</section>
+
+<section class="spiel" id="ausprobieren" data-sticken>
+  <picture class="spiel__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/tuch-hoch-560.avif 560w, assets/img/tuch-hoch-840.avif 840w, assets/img/tuch-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/tuch-hoch-840.webp"><source type="image/avif" srcset="assets/img/tuch-1280.avif 1280w, assets/img/tuch-1920.avif 1920w, assets/img/tuch-2560.avif 2560w" sizes="100vw"><img src="assets/img/tuch-1920.webp" width="2560" height="1440" alt="Nähfuß einer Nähmaschine auf schwarzem Wollstoff" style="background:#141618" loading="lazy" decoding="async"></picture>
+  <div class="spiel__blende" aria-hidden="true"></div>
   <canvas class="garn" aria-hidden="true"></canvas>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Änderungsschneiderei <em>in Versmold</em></h1>
-    <div class="held__unten"><p class="held__lead">Hose kürzen 14 €, meist in drei Tagen fertig. Und Ihr Name passt auch aufs Tuch.</p>
+  <div class="wrap spiel__text">
+    <h2 class="spiel__titel">Ihr Name aufs Tuch</h2>
+    <div class="spiel__unten">
     <div class="stick"><label for="name-garn">Name zum Sticken</label><input id="name-garn" type="text" maxlength="12" value="Passt!" autocomplete="off" spellcheck="false"><div class="rollen" role="group" aria-label="Garnfarbe"><button type="button" aria-label="Kreideblau" aria-pressed="true" data-garn="#a9cdf5" style="--g:#a9cdf5"></button><button type="button" aria-label="Wollweiß" aria-pressed="false" data-garn="#f4f1ea" style="--g:#f4f1ea"></button><button type="button" aria-label="Rot" aria-pressed="false" data-garn="#e23b2e" style="--g:#e23b2e"></button><button type="button" aria-label="Gelb" aria-pressed="false" data-garn="#f3c321" style="--g:#f3c321"></button><button type="button" aria-label="Grün" aria-pressed="false" data-garn="#3fa564" style="--g:#3fa564"></button></div></div></div>
   </div>
 </section>
@@ -83,7 +91,7 @@
 
 <section class="werk wachs w-platte" id="werkstatt" aria-labelledby="werk-t">
   <div class="wachs__stufe"><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst anprobieren, <em>dann schneiden</em></p></div><div class="wachs__monde" aria-hidden="true"></div>
-  <div class="wachs__fenster"><picture class="werk__bild wachs__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/naht-hoch-560.avif 560w, assets/img/naht-hoch-840.avif 840w, assets/img/naht-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/naht-hoch-840.webp"><source type="image/avif" srcset="assets/img/naht-1280.avif 1280w, assets/img/naht-1920.avif 1920w, assets/img/naht-2560.avif 2560w" sizes="100vw"><img src="assets/img/naht-1920.webp" width="2560" height="1440" alt="Eine Hand führt grauen Wollstoff unter die Nadel einer Nähmaschine" style="background:#353e41" loading="lazy" decoding="async"></picture><div class="werk__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst anprobieren, <em>dann schneiden</em></p></div></div></div>
+  <div class="wachs__fenster"><div class="werk__bild wachs__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/naht-hoch-560.avif 560w, assets/img/naht-hoch-840.avif 840w, assets/img/naht-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/naht-hoch-840.webp"><source type="image/avif" srcset="assets/img/naht-1280.avif 1280w, assets/img/naht-1920.avif 1920w, assets/img/naht-2560.avif 2560w" sizes="100vw"><img src="assets/img/naht-1920.webp" width="2560" height="1440" alt="Eine Hand führt grauen Wollstoff unter die Nadel einer Nähmaschine" style="background:#353e41" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div><div class="werk__blende wachs__blende" aria-hidden="true"></div><div class="wachs__wort" aria-hidden="true"><p class="titel">Erst anprobieren, <em>dann schneiden</em></p></div></div></div>
   <div class="wachs__lauf" aria-hidden="true"></div>
   
   <div class="wrap wachs__text werk__in"><h2 class="titel" id="werk-t" data-zeigen>Erst anprobieren, <em>dann schneiden</em></h2>
@@ -122,6 +130,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

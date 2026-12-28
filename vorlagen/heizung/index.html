@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-flach n-linie">
 <!--
   VORLAGE "Heizungsbau" (Bergmann AI). Fantasie-Marke "Heizungsbau Vorlauf".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,15 +57,23 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top" data-waerme="666666666666666666666666666656666666666666666666666666666656666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666776666666666666666667676777777666666666777777666668966666777777789999777777666677777777778<;777778<???ACDDCB@=:777777867777777778=<97788=CEEEEEFFFFEEEECA?>=@;7888888888:?<8889AEFFFFFFFFFFFFFFFFEFDB87998998899:??:99?DEFFEFFEEEEFFFFFFFFGHG<8::::::::::=@@>>EFFEEEFEFEEEFFFEFGGGFEE<9;;;;;<<<<<=>@@@DFDBBEGFDEDDDCBCEFHGDBCA<SSTTTUUUUVWYXWVNEGSOIDHMMLMORUQOIGEIZZX@VVVVVVVVVVWWXWVTIGWWVUVXWWVWWYWSSQFDVWV>RTSTTRTSTTRUSSTTRPUTVSSURUSUTUVRSSSBORU=SURVTTVRVSTUSVTVUPWSVRTURVSWSVTPUTWEISU=STQUSSUQURSTRUSUTPVRUSSTRVRURURPVSUJDPU<RSQTRSTQTRSTQUQTSQUQURSTQUQTRSQQUSTQMQT;RRPTQRSPTQSSPTPSSQTPTQRSPTPTQSQQTRSPVPR;RQPSPRROSPRRPSORRPSOSPQROSOSPRRQSQRNUOP;QPPRORQOSORQOSORQOSORPQROSOSORQPRORMTNO:QOPRNRPORNQPNRNQPORNROPQNRNRNQPORNRMSNN:QNOQMQONQMQONQMQONQMQNOPMRMQNPPNQMRMRMM:PMOPMQNNPMPNNQLQNNPMQMOPMQMQMOONPMQLQLK:PLOOLPMNPLPMMPLPMMPLPMNOLPLPMNOMPLQLPLJ:OKONLOLNOKOMMOKOMMOKOLNOKPKPLNNLOKPKPKI;OKNMKOKMNKOLLNKOLLNKOLMNKOKOLMNKOJOJOKH;NKNLKNJMMJNKLNJNKLMJNKLMJOJNKLMJOJOJNJH;MJMKKMIMLINJLMIMJKMINJLMINIMJKMININIMJG<">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/katze-hoch-560.avif 560w, assets/img/katze-hoch-840.avif 840w, assets/img/katze-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/katze-hoch-840.webp"><source type="image/avif" srcset="assets/img/katze-1280.avif 1280w, assets/img/katze-1920.avif 1920w, assets/img/katze-2560.avif 2560w" sizes="100vw"><img src="assets/img/katze-1920.webp" width="2560" height="1439" alt="Eine Katze schläft auf einem weißen Heizkörper" style="background:#a39f99" fetchpriority="high" decoding="async"></picture>
-  <picture class="held__bild held__waerme"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/waerme-hoch-560.avif 560w, assets/img/waerme-hoch-840.avif 840w, assets/img/waerme-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/waerme-hoch-840.webp"><source type="image/avif" srcset="assets/img/waerme-1280.avif 1280w, assets/img/waerme-1920.avif 1920w, assets/img/waerme-2560.avif 2560w" sizes="100vw"><img src="assets/img/waerme-1920.webp" width="2560" height="1439" alt="" style="background:#b0935b" loading="lazy" decoding="async"></picture>
+<section class="held k-karte" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Zwei Hände an einer warmen Tasse" style="background:#44352f" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
+  <div class="held__text"><div class="held__karte"><h1 class="held__titel">Heizung in&nbsp;Löhne</h1><div class="held__info"><p class="held__lead">Wartung ab 139 €, Notdienst bei kalter Heizung auch am Wochenende, neue Heizung mit Antrag auf Zuschuss.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#ausprobieren">Wärmebild ansehen</a></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
+</section>
+
+<section class="spiel" id="ausprobieren" data-waerme="666666666666666666666666666656666666666666666666666666666656666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666776666666666666666667676777777666666666777777666668966666777777789999777777666677777777778<;777778<???ACDDCB@=:777777867777777778=<97788=CEEEEEFFFFEEEECA?>=@;7888888888:?<8889AEFFFFFFFFFFFFFFFFEFDB87998998899:??:99?DEFFEFFEEEEFFFFFFFFGHG<8::::::::::=@@>>EFFEEEFEFEEEFFFEFGGGFEE<9;;;;;<<<<<=>@@@DFDBBEGFDEDDDCBCEFHGDBCA<SSTTTUUUUVWYXWVNEGSOIDHMMLMORUQOIGEIZZX@VVVVVVVVVVWWXWVTIGWWVUVXWWVWWYWSSQFDVWV>RTSTTRTSTTRUSSTTRPUTVSSURUSUTUVRSSSBORU=SURVTTVRVSTUSVTVUPWSVRTURVSWSVTPUTWEISU=STQUSSUQURSTRUSUTPVRUSSTRVRURURPVSUJDPU<RSQTRSTQTRSTQUQTSQUQURSTQUQTRSQQUSTQMQT;RRPTQRSPTQSSPTPSSQTPTQRSPTPTQSQQTRSPVPR;RQPSPRROSPRRPSORRPSOSPQROSOSPRRQSQRNUOP;QPPRORQOSORQOSORQOSORPQROSOSORQPRORMTNO:QOPRNRPORNQPNRNQPORNROPQNRNRNQPORNRMSNN:QNOQMQONQMQONQMQONQMQNOPMRMQNPPNQMRMRMM:PMOPMQNNPMPNNQLQNNPMQMOPMQMQMOONPMQLQLK:PLOOLPMNPLPMMPLPMMPLPMNOLPLPMNOMPLQLPLJ:OKONLOLNOKOMMOKOMMOKOLNOKPKPLNNLOKPKPKI;OKNMKOKMNKOLLNKOLLNKOLMNKOKOLMNKOJOJOKH;NKNLKNJMMJNKLNJNKLMJNKLMJOJNKLMJOJOJNJH;MJMKKMIMLINJLMIMJKMINJLMINIMJKMININIMJG<">
+  <picture class="spiel__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/katze-hoch-560.avif 560w, assets/img/katze-hoch-840.avif 840w, assets/img/katze-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/katze-hoch-840.webp"><source type="image/avif" srcset="assets/img/katze-1280.avif 1280w, assets/img/katze-1920.avif 1920w, assets/img/katze-2560.avif 2560w" sizes="100vw"><img src="assets/img/katze-1920.webp" width="2560" height="1439" alt="Eine Katze schläft auf einem weißen Heizkörper" style="background:#a39f99" loading="lazy" decoding="async"></picture>
+  <picture class="spiel__bild spiel__waerme"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/waerme-hoch-560.avif 560w, assets/img/waerme-hoch-840.avif 840w, assets/img/waerme-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/waerme-hoch-840.webp"><source type="image/avif" srcset="assets/img/waerme-1280.avif 1280w, assets/img/waerme-1920.avif 1920w, assets/img/waerme-2560.avif 2560w" sizes="100vw"><img src="assets/img/waerme-1920.webp" width="2560" height="1439" alt="" style="background:#b0935b" loading="lazy" decoding="async"></picture>
+  <div class="spiel__blende" aria-hidden="true"></div>
   <div class="linse" aria-hidden="true"><b data-grad></b></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Heizung in Löhne</h1>
-    <div class="held__unten"><p class="held__lead">Wartung ab 139 €, Notdienst bei kalter Heizung auch am Wochenende, neue Heizung mit Antrag auf Zuschuss.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#kalt">Heizung kalt?</a></div></div>
+  <div class="wrap spiel__text">
+    <h2 class="spiel__titel">Wo geht die Wärme hin?</h2>
+    <div class="spiel__unten">
+    <div class="knoepfe"><a class="knopf knopf--neben" href="#kalt">Heizung kalt?</a></div></div>
   </div>
 </section>
 
@@ -121,5 +129,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 </body>
 </html>

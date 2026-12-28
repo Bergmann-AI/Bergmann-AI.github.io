@@ -11,8 +11,6 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/truculenta-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/kumbh-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
@@ -20,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-standard">
 <!--
   VORLAGE "Metzgerei" (Bergmann AI). Fantasie-Marke "Metzgerei Wetzstein".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -58,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Kundin zeigt über die Fleischtheke auf ein Stück, dahinter rosa beleuchtete Kacheln" style="background:#7e534e" fetchpriority="high" decoding="async"></picture>
+<section class="held k-plakat" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Rohe Steaks liegen auf dunklem Grund" style="background:#794641" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Metzgerei in&nbsp;Sassenberg</h1>
-    <div class="held__reihe"><p class="held__lead">Fleisch von drei Höfen aus der Nähe, Wurst aus der eigenen Küche. Dienstag bis Freitag gibt es Mittagstisch.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#waage">Vorbestellen</a><a class="knopf knopf--neben" href="#mittag">Mittagstisch ansehen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Metzgerei in&nbsp;Sassenberg</h1><div class="held__info"><p class="held__lead">Fleisch von drei Höfen aus der Nähe, Wurst aus der eigenen Küche. Dienstag bis Freitag gibt es Mittagstisch.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#waage">Vorbestellen</a><a class="knopf knopf--neben" href="#mittag">Mittagstisch ansehen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="waage" id="waage" aria-labelledby="waage-t" data-waage>
@@ -86,7 +82,7 @@
 </section>
 
 <section class="mittag" id="mittag" aria-labelledby="mittag-t">
-  <picture class="mittag__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/theke-hoch-560.avif 560w, assets/img/theke-hoch-840.avif 840w, assets/img/theke-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/theke-hoch-840.webp"><source type="image/avif" srcset="assets/img/theke-1280.avif 1280w, assets/img/theke-1920.avif 1920w, assets/img/theke-2560.avif 2560w" sizes="100vw"><img src="assets/img/theke-1920.webp" width="2560" height="1440" alt="Lange Fleischtheke in einem Laden mit Holzregalen, hinten arbeitet ein Metzger" style="background:#694d41" loading="lazy" decoding="async"></picture>
+  <div class="mittag__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/theke-hoch-560.avif 560w, assets/img/theke-hoch-840.avif 840w, assets/img/theke-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/theke-hoch-840.webp"><source type="image/avif" srcset="assets/img/theke-1280.avif 1280w, assets/img/theke-1920.avif 1920w, assets/img/theke-2560.avif 2560w" sizes="100vw"><img src="assets/img/theke-1920.webp" width="2560" height="1440" alt="Lange Fleischtheke in einem Laden mit Holzregalen, hinten arbeitet ein Metzger" style="background:#694d41" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="mittag__blende" aria-hidden="true"></div>
   <div class="wrap mittag__in">
     <h2 class="titel" id="mittag-t" data-zeigen>Mittags warm, 11:30 bis 13:30 Uhr</h2>
@@ -128,7 +124,7 @@
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2"><dt>Di</dt><dd>7–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>7–13 Uhr</dd></div><div data-tage="4 5"><dt>Do und Fr</dt><dd>7–18 Uhr</dd></div><div data-tage="6"><dt>Sa</dt><dd>7–13 Uhr</dd></div><div data-tage="0 1"><dt>So und Mo</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Klingenhagen,+Sassenberg" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="theke@metzgerei-wetzstein.example" data-betreff="Vorbestellung" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir melden uns nur, wenn etwas fehlt." novalidate>
       <div class="feld feld--breit"><label for="f-bestellung">Was sollen wir packen? <span class=pflicht>(nötig)</span></label><textarea id="f-bestellung" name="Bestellung" rows="3" aria-describedby="e-f-bestellung"></textarea></div>
-      <div class="feld"><label for="f-abholtag">Abholtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-abholtag" name="Abholtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abholtag"></div><p class="fehler" id="e-f-abholtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-abholtag">Abholtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-abholtag" name="Abholtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abholtag"></div><p class="fehler" id="e-f-abholtag" aria-live="polite"></p></div>
       <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>9 bis 11 Uhr</option><option>11 bis 13 Uhr</option><option>Nachmittag</option></select></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
@@ -153,5 +149,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

@@ -202,22 +202,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: flex-end;
-  background: rgb(var(--schleier)); color: var(--held-ink);
-}
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
-  font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
-  font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
-  text-wrap: balance;
-}
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+
+
+
+
+
+
+
 .held__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
@@ -227,7 +218,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   background: #7fd694; vertical-align: 1px;
 }
 .held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
+
 .held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
@@ -371,9 +362,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  
+  
+  
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
   .held .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
@@ -421,9 +412,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    Augenoptiker: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font-weight: 800; font-size: 25px; letter-spacing: -0.05em; padding-top: 0.2em; } .marke__zeichen { width: 38px; height: 38px; }
-.titel, .held__titel { padding-top: 0.08em; } .kopf::before { background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.8) 62%, rgb(255 255 255 / 0)); }
-.held__blende { background: linear-gradient(180deg, rgb(255 255 255 / 0) 42%, rgb(255 255 255 / 0.88) 82%); }
-.held__titel { max-width: 8ch; } .held__reihe { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 60px; margin-top: 10px; } .held__reihe .held__lead, .held__reihe .knoepfe { margin: 0; } .held__lead { max-width: 44ch; font-weight: 500; }
+.titel{ padding-top: 0.08em; } .kopf::before { background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.8) 62%, rgb(255 255 255 / 0)); }
+
+   
 
 .probe { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; background: var(--surface); --weich: 0.3vw; --r: clamp(74px, 9vw, 150px); }
 .probe__tafel { position: absolute; inset: 0; overflow: hidden; cursor: none; touch-action: pan-y; } .probe__text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-left: 36%; text-align: center; font-weight: 800; letter-spacing: 0.02em; line-height: 1.16; background: var(--surface); user-select: none; }
@@ -449,7 +440,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .z1 { font-size: 27vw; } .z2 { font-size: 17vw; } .z3 { font-size: 12vw; } .z4 { font-size: 8.400vw; } .z5 { font-size: 5.800vw; } .z6 { font-size: 3.900vw; } .z7 { font-size: 12px; } .probe { --r: min(21vw, 130px); }
 }
 @media (max-width: 760px) {
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); } .held__reihe { margin-top: 6px; } .held__reihe .knoepfe { width: 100%; } .held__reihe .knopf { flex: 1; } .held__blende { background: linear-gradient(180deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.92) 64%); } .reihen { height: 70vh; }
+       .reihen { height: 70vh; }
 }
 
 /* === EDEL === Farbwelt der Branche und ausgewaehlte Bausteine */
@@ -505,3 +496,94 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .termin .form { gap: 26px 32px; }
 
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 12 11 9;
+  --tg: 24.034cqi; --th: 15.62svh; --tk: 24.405cqi; --tkh: 12.50svh; --tz: 0.96; --boden: #e0e0d3;
+}
+
+.held.k-karte { --ecke: 34px; }
+.k-karte .held__text { width: 100%; max-width: none; margin: 0; display: grid; justify-items: start; align-content: end; }
+.held.k-karte .held__text { padding-bottom: 0; }
+.k-karte .held__karte { position: relative; container-type: inline-size; width: min(660px, 54vw); padding: 44px 48px 48px max(var(--rand), calc((100vw - var(--wrap)) / 2)); width: calc(min(560px, 44vw) + max(var(--rand), (100vw - var(--wrap)) / 2)); background: var(--bg); color: var(--ink); border-radius: 0 var(--ecke) 0 0; display: grid; gap: 22px; }
+.k-karte .held__karte::before, .k-karte .held__karte::after { content: ""; position: absolute; width: var(--ecke); height: var(--ecke); background: radial-gradient(circle at 100% 0, transparent calc(var(--ecke) - 0.5px), var(--bg) var(--ecke)); }
+.k-karte .held__karte::before { left: 0; bottom: 100%; }
+.k-karte .held__karte::after { left: 100%; bottom: 0; }
+.k-karte .held__titel { line-height: var(--tz); }
+.k-karte .held__lead { color: var(--muted); }
+.held.k-karte .knopf--neben { color: var(--ink); border-color: var(--line-feld); background: transparent; }
+@media (hover: hover) and (pointer: fine) { .held.k-karte .knopf--neben:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); } }
+.k-karte .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.34), rgb(var(--film-dunkel) / 0) 30%); }
+.k-karte.k-rechts .held__text { justify-items: end; }
+.k-karte.k-rechts .held__karte { padding: 44px max(var(--rand), calc((100vw - var(--wrap)) / 2)) 48px 48px; border-radius: var(--ecke) 0 0 0; }
+.k-karte.k-rechts .held__karte::before { left: auto; right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--ecke) - 0.5px), var(--bg) var(--ecke)); }
+.k-karte.k-rechts .held__karte::after { left: auto; right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--ecke) - 0.5px), var(--bg) var(--ecke)); }
+@media (max-width: 900px) {
+  .k-karte .held__karte, .k-karte.k-rechts .held__karte { width: calc(100% - 28px); padding: 28px 24px calc(var(--leiste-h) + 22px) var(--rand); gap: 16px; }
+  .k-karte.k-rechts .held__karte { padding: 28px var(--rand) calc(var(--leiste-h) + 22px) 24px; }
+  .held.k-karte { --ecke: 26px; }
+}
+
+.n-pille { --kopf-h: 88px; }
+.n-pille .kopf { top: 14px; height: 60px; left: 50%; right: auto; translate: -50% 0; width: min(var(--wrap), 100% - 2 * var(--rand)); padding: 0 8px 0 22px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: min(var(--radius-knopf), 999px); --kopf-ink: var(--ink); }
+.n-pille .kopf::before { content: none; }
+.n-pille .kopf__in { width: 100%; }
+@media (max-width: 900px) { .n-pille { --kopf-h: 76px; } .n-pille .kopf { top: 10px; height: 56px; padding: 0 14px 0 18px; } .n-pille .menue__kopf { height: 76px; } }
+
+.b-rund { --rund: 30px; --rahmen: 12px; background: var(--boden); }
+.b-rund main > section:not(.held) { margin: var(--rahmen) var(--rahmen) 0; border-radius: var(--rund); overflow: clip; }
+:where(.b-rund main > section:not(.held)) { background-color: var(--bg); }
+.b-rund .fuss { margin: var(--rahmen); border: 0; border-radius: var(--rund); padding-bottom: 40px; }
+.b-rund .li__bild { inset: 12px 12px 12px auto; }
+@media (max-width: 900px) { .b-rund { --rund: 22px; --rahmen: 8px; } .b-rund .fuss { margin-bottom: calc(var(--leiste-h) + var(--rahmen)); } }
+
+/* Tage zum Antippen */
+.tagwahl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.tagwahl button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 60px; padding: 6px 2px; border: 1px solid var(--line-feld); border-radius: var(--radius-feld); background: var(--feld, transparent); color: inherit; cursor: pointer; font: 600 20px/1 var(--font-text); font-variant-numeric: lining-nums; touch-action: manipulation; transition: transform 260ms var(--ease-feder), background-color 160ms, color 160ms, border-color 160ms; }
+.tagwahl b { font-weight: 600; }
+.tagwahl small { font-size: 14px; font-weight: 500; }
+.tagwahl button:active { transform: scale(0.95); transition-duration: 90ms; }
+.tagwahl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) { .tagwahl button:not([aria-pressed="true"]):hover { border-color: currentColor; } }
+
+/* === ENDE KINO === */
