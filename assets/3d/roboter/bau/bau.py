@@ -181,203 +181,212 @@ for sx in (1, -1):   # zwei Kolben seitlich vorn
 dazu('hals', 'hals', summe(hals), .03, 40)
 
 # ================================================================== RUMPF
+# Die Körperform des Grundmodells wird rundherum abgetastet (Winkel, Höhe) und geglättet. Alle Panzerplatten liegen als eigene
+# saubere Gitter auf dieser Fläche; nichts wird aus dem Netz herausgeschnitten, darum gibt es keine Zacken an den Kanten.
 SCHULTER = P('r-shoulder'); ELLB = P('r-elbow'); HAND = P('r-hand')
-rumpf_f = [f for f in koerper if .16 < np.mean([V[i][1] for i in f]) < .70 and abs(np.mean([V[i][0] for i in f])) < .30]
-rumpf = subdiv(teil(rumpf_f), 1)
-arm_n = nrm((1, .42, 0))
-seiten = [((.182, .55, 0), arm_n), ((-.182, .55, 0), arm_n * [-1, 1, 1])]
-rumpf = schnitt(rumpf, seiten + [((0, .642, 0), (0, 1, .10)), ((0, .20, 0), (0, -1, 0))], deckel=False)
-def versatz(n, d):   # entlang der Normalen
-    o = zu_obj(n); me = o.data; nn = np.array([v.normal[:] for v in me.vertices]); bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
-    return Netz(n.v + nn * d, n.f, n.m)
-unter = versatz(rumpf, -.0065); unter.m = [GRAPHIT] * len(unter.f)
-def platte(ebenen, m=SCHALE, dicke=.0055, rund=.0022, d=0.0):
-    p = schnitt(versatz(rumpf, d), ebenen, deckel=False); p.m = [m] * len(p.f)
-    p = mod(p, ('SOLIDIFY', dict(thickness=dicke, offset=-1, use_even_offset=False)), ('BEVEL', dict(width=rund, segments=2, limit_method='ANGLE', angle_limit=math.radians(50))))
-    return p
+kb_ = subdiv(teil([f for f in koerper if .10 < np.mean([V[i][1] for i in f]) < .75 and abs(np.mean([V[i][0] for i in f])) < .34]), 1)
+kbv = BVHTree.FromPolygons(kb_.v.tolist(), kb_.f)
+TY = np.concatenate([np.arange(.19, .57, .010), np.arange(.57, .6601, .004)]); NT = 120; Z0 = .022; XMAX = .171
+def weichmin(a, b, k=.012): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b * (1 - h) + a * h - k * h * (1 - h)
+TR = np.zeros((len(TY), NT))
+for i, y in enumerate(TY):
+    for j in range(NT):
+        w = 2 * math.pi * j / NT; h = kbv.ray_cast(Vector((0, y, Z0)), Vector((math.sin(w), 0, math.cos(w)))); r = h[3] if h[0] else .3
+        TR[i, j] = weichmin(r, (XMAX + .010 * min(0, (.45 - y) / .1)) / max(abs(math.sin(w)), 1e-3), .02)
+for _ in range(3):   # weich, rundherum geschlossen
+    TR = .25 * np.roll(TR, 1, 1) + .5 * TR + .25 * np.roll(TR, -1, 1); q = np.vstack([TR[:1], TR, TR[-1:]]); TR = .25 * q[:-2] + .5 * q[1:-1] + .25 * q[2:]
+def haut(w, y, d=0.):
+    """Punkt der Rumpffläche: Winkel w (0 = vorn, minus = rechts), Höhe y, d nach außen entlang der Normalen"""
+    w, y = np.broadcast_arrays(np.asarray(w, float), np.asarray(y, float))
+    def r(w, y):
+        a = (w / (2 * math.pi) * NT) % NT; b = np.interp(y, TY, np.arange(len(TY))); i = np.floor(a).astype(int); j = np.clip(np.floor(b).astype(int), 0, len(TY) - 2); u, v = a - i, b - j
+        g = lambda t: [(-t + 2 * t ** 2 - t ** 3) / 2, (2 - 5 * t ** 2 + 3 * t ** 3) / 2, (t + 4 * t ** 2 - 3 * t ** 3) / 2, (-t ** 2 + t ** 3) / 2]
+        gu, gv = g(u), g(v); s = 0
+        for p in range(4):
+            for q in range(4): s = s + gv[p] * gu[q] * TR[np.clip(j + p - 1, 0, len(TY) - 1), (i + q - 1) % NT]
+        return s
+    def p(w, y): R_ = r(w, y); return np.stack([R_ * np.sin(w), y, Z0 + R_ * np.cos(w)], -1)
+    c = p(w, y)
+    if np.any(d):
+        e = .02; tw = p(w + e, y) - p(w - e, y); ty = p(w, y + .003) - p(w, y - .003); n = np.cross(tw, ty); n /= np.linalg.norm(n, axis=-1)[..., None]; c = c + n * np.asarray(d)[..., None]
+    return c
+def winkel(x, y):   # Winkel zu einem Punkt der Frontansicht
+    w = np.linspace(-1.75, 1.75, 1401); X = haut(w, np.full_like(w, y))[:, 0]; k = np.argmin(np.where(np.abs(w) < 1.62, np.abs(X - x), 9)); return w[k]
+def netz_aus(P_, m=0, mz=None):   # Gitter (nu, nv, 3) zu Flächen
+    a, b = P_.shape[:2]; f = [[i * b + j, (i + 1) * b + j, (i + 1) * b + j + 1, i * b + j + 1] for i in range(a - 1) for j in range(b - 1)]
+    return Netz(P_.reshape(-1, 3), f, m if mz is None else mz)
+def platte(ecken, m=GRAPHIT, d=.0015, dicke=.007, rund=.0026, rc=.007, n=(16, 14), bogen=0.):
+    """Panzerplatte: ecken = Frontansicht (x, y) oder ('w', Winkel, y): unten innen, unten außen, oben außen, oben innen"""
+    E_ = np.array([(e[1], e[2]) if e[0] == 'w' else (winkel(*e), e[1]) for e in ecken])
+    lu = np.mean([np.linalg.norm(haut(*E_[1]) - haut(*E_[0])), np.linalg.norm(haut(*E_[2]) - haut(*E_[3]))]); lv = np.mean([np.linalg.norm(haut(*E_[3]) - haut(*E_[0])), np.linalg.norm(haut(*E_[2]) - haut(*E_[1]))])
+    rand = [0.] + [rund * (1 - math.cos(t)) for t in np.radians([0, 25, 50, 75, 100])[:4]] + [rund * 1.15]
+    def reihe(l, k):
+        a = rand + [rc * .55, rc, rc * 1.35]; mi = np.linspace(rc * 1.35, l - rc * 1.35, k)[1:-1]; return np.array(a + list(mi) + [l - x for x in a[::-1]])
+    su, sv = reihe(lu, n[0]), reihe(lv, n[1]); A, B = np.meshgrid(su, sv, indexing='ij'); du, dv = np.minimum(A, lu - A), np.minimum(B, lv - B)
+    p, q = np.maximum(rc - du, 0), np.maximum(rc - dv, 0); r_ = np.maximum(p, q); h_ = np.hypot(p, q); f_ = np.where(h_ > 1e-9, r_ / np.maximum(h_, 1e-9), 1.)   # Ecken rund
+    du2, dv2 = np.where((p > 0) & (q > 0), rc - p * f_, du), np.where((p > 0) & (q > 0), rc - q * f_, dv)
+    A, B = np.where(A < lu / 2, du2, lu - du2), np.where(B < lv / 2, dv2, lv - dv2)
+    s = np.minimum(du, dv); h = np.where(s < rund, -rund * (1 - np.sqrt(np.maximum(0, 1 - (1 - s / rund) ** 2))), 0.); iu, iv = np.minimum(np.arange(len(su)), np.arange(len(su))[::-1]), np.minimum(np.arange(len(sv)), np.arange(len(sv))[::-1])
+    h[np.minimum(*np.meshgrid(iu, iv, indexing='ij')) == 0] = -dicke
+    u, v = A / lu, B / lv; W_ = lambda k: (E_[0, k] * (1 - u) + E_[1, k] * u) * (1 - v) + (E_[3, k] * (1 - u) + E_[2, k] * u) * v
+    P_ = haut(W_(0), W_(1) + bogen * 4 * u * (1 - u), d + h); return netz_aus(P_[::-1] if E_[1, 0] < E_[0, 0] else P_, m)
 def spiegel(n): return n.tr(np.diag([-1., 1, 1]))
-E_ = lambda p, q, seite: None
-def ebene2(a, b, oben):   # Schnitt in der Frontansicht durch zwei Punkte (x,y); oben=True: alles darüber fällt weg
-    d = np.array([b[0] - a[0], b[1] - a[1]]); n = nrm((-d[1], d[0], 0)); n = n if (n[1] > 0) == oben else -n; return ((a[0], a[1], 0), n)
-vorn = ((0, 0, .012), (0, 0, -1)); hinten = ((0, 0, .008), (0, 0, 1))
-mitte = ((-.0035, 0, 0), nrm((1, 0, 0)))   # rechte Körperhälfte (x<0)
+def paar(*a, **k): p = platte(*a, **k); return [p, spiegel(p)]
+wi = np.linspace(-math.pi, math.pi, 121); yi = np.concatenate([np.arange(.195, .57, .011), np.arange(.57, .6561, .004)])
+unter = netz_aus(haut(*np.meshgrid(wi, yi, indexing='ij'), np.full((len(wi), len(yi)), -.0050)), GRAPHIT)
 pl = []
-schl_a, schl_b = (-.004, .583), (-.185, .612)       # Schlüsselbein-Linie
-pec_a, pec_b = (-.004, .468), (-.150, .445)          # Unterkante Brust
-aussen = ((-.158, .5, 0), nrm((-1, .30, 0)))
-v_aus = ((-.0055, .480, 0), nrm((1, .34, 0)))
-pl.append(platte([v_aus, vorn, ebene2(schl_a, schl_b, True), ebene2(pec_a, pec_b, False), aussen], PANZER, d=.0015, dicke=.008, rund=.003))
-pl.append(platte([((-.0085, .480, 0), nrm((-1, -.34, 0))), mitte, vorn, ((0, .478, 0), (0, -1, 0)), ((0, .578, 0), (0, 1, 0))], GRAPHIT, .003, .001, -.0035))
-pl.append(platte([mitte, vorn, ebene2((-.004, .589), (-.185, .618), False), ((-.05, .628, 0), nrm((.62, 1, .0))), ((-.172, .5, 0), nrm((-1, .42, 0)))], GRAPHIT, .005, .002))
-pl.append(platte([mitte, vorn, ebene2((-.004, .462), (-.150, .439), True), ebene2((-.004, .402), (-.150, .385), False), ((-.112, .4, 0), nrm((-1, -.25, 0)))], GRAPHIT))
-pl.append(platte([mitte, vorn, ebene2((-.004, .396), (-.150, .379), True), ebene2((-.004, .335), (-.150, .322), False), ((-.100, .4, 0), nrm((-1, -.1, 0)))], GRAPHIT))
-pl.append(platte([mitte, vorn, ebene2((-.004, .329), (-.150, .316), True), ((-.09, .4, 0), nrm((-1, 0, 0)))], GRAPHIT))
-pl.append(platte([((-.118, .4, 0), nrm((1, .25, 0))), ebene2((-.10, .432), (-.2, .418), True), ((0, 0, -.03), (0, 0, -1)), ((0, .30, 0), (0, -1, 0))], GRAPHIT))
+pl += paar([(-.0055, .4715), (-.158, .4505), (-.127, .6035), (-.0415, .5870)], PANZER, .0022, .009, .0034, .010, (22, 20))                       # Brust
+pl += paar([(-.0040, .5925), (-.140, .6120), ('w', -1.36, .6320), (-.0040, .6300)], GRAPHIT, .0020, .008, .0030, .006, (22, 10))                # Schlüsselbein
+pl += paar([(-.0040, .4040), (-.104, .3930), (-.116, .4460), (-.0040, .4640)], GRAPHIT, .0016, .007, .0028, .008)                               # Bauch, drei Reihen
+pl += paar([(-.0040, .3370), (-.094, .3290), (-.1025, .3860), (-.0040, .3970)], GRAPHIT, .0016, .007, .0028, .008)
+pl += paar([(-.0040, .2050), (-.082, .2050), (-.0925, .3220), (-.0040, .3300)], GRAPHIT, .0016, .007, .0028, .008)
+pl += paar([(-.1010, .3000), ('w', -1.75, .3000), ('w', -1.75, .4300), (-.1235, .4430)], GRAPHIT, .0018, .008, .0030, .008, (20, 16))            # Flanke
+pl.append(platte([(-.0030, .4790), (.0030, .4790), (.0375, .5830), (-.0375, .5830)], GRAPHIT, -.0030, .004, .0012, .0020, (14, 18)))                 # vertieftes V
 # Kragen: drei Ringe um den Hals, dazwischen eine feine Lichtlinie
 kr = []
 for i, (R, y, r, m) in enumerate([(.0840, .632, .0062, GRAPHIT), (.0775, .6405, .0055, METALL), (.0815, .6385, .0016, LICHT), (.0715, .648, .0052, GRAPHIT)]):
     t = ring(R, r, 0, m, 88, 12, .90); c = math.cos(.16); s_ = math.sin(.16)
     kr.append(t.tr([[1, 0, 0], [0, c, -s_], [0, s_, c]], (0, y, .010)))
-rb = BVHTree.FromPolygons(unter.v.tolist(), unter.f)
-for i in range(7):
-    y = .500 + i * .0125; b = max(.004, (y - .480) * .34 - .003); pts = []
-    for x in np.linspace(-b, b, 5): h = rb.ray_cast(Vector((x, y, .4)), Vector((0, 0, -1))); pts.append((x, y, h[0][2] + .0035))
-    kr.append(rohr(pts, .0036, METALL, 10, 0, 8))
-# feine Lichtlinie zwischen den Brustplatten
-brustz = max(v[2] for v in rumpf.v if abs(v[0]) < .02 and .50 < v[1] < .55)
-dazu('rumpf', 'rumpf', summe(pl + [spiegel(p) for p in pl]), .09, 38)
-dazu('rumpf_technik', 'rumpf', summe([unter] + kr), .09, 60)
+for i in range(7):   # Lamellen im V
+    y = .500 + i * .0118; b = max(.004, (y - .480) * .345 - .0035); kr.append(rohr([haut(winkel(x, y), y, .0002) for x in np.linspace(-b, b, 5)], .0030, METALL, 10, 0, 8))
+dazu('rumpf', 'rumpf', summe(pl), .06, 42)
+dazu('rumpf_technik', 'rumpf', summe([unter] + kr), .07, 60)
 
 # ================================================================== ARM (rechts), in Knochen-Koordinaten: y entlang, z = Beugeseite
 def rahmen(a, b, z):
     y = nrm(np.asarray(b) - a); z = nrm(z - y * np.dot(z, y)); x = np.cross(y, z); return np.stack([x, y, z], 1)   # Spalten = Achsen
 beuge = nrm(np.cross(np.cross(ELLB - SCHULTER, HAND - ELLB), ELLB - SCHULTER))   # Richtung, in die der Unterarm beugt
 R_OA = rahmen(SCHULTER, ELLB, beuge); L_OA = np.linalg.norm(ELLB - SCHULTER)
-MCP = {i: P('r-finger-%d-1' % i) for i in (2, 3, 4, 5)}
-yh = nrm(MCP[3] - HAND); xh = MCP[5] - MCP[2]; zh = nrm(np.cross(xh, yh))
-if zh[0] < 0: zh = -zh          # Handfläche zeigt zum Körper
-R_H = rahmen(HAND, MCP[3], zh)
 R_UA = rahmen(ELLB, HAND, beuge); L_UA = np.linalg.norm(HAND - ELLB)
-print('Laengen', L_OA, L_UA, 'x index', (MCP[2] - HAND) @ R_H, (MCP[5] - HAND) @ R_H)
-rechts = [f for f in koerper if np.mean([V[i][0] for i in f]) < -.12 and np.mean([V[i][1] for i in f]) > -.05]
-def lok(n, R, t): return Netz((n.v - t) @ R, n.f, n.m)
-arm = subdiv(teil(rechts), 1); armfein = subdiv(arm, 1)
-# Oberarm: Schale zwischen Schulterkugel und Ellbogen
-oa = lok(arm, R_OA, SCHULTER)
-oa = schnitt(oa, [((0, .062, 0), (0, -1, 0)), ((0, L_OA - .040, 0), (0, 1, 0)), ((0, 0, .2), (0, 0, 1)), ((.10, 0, 0), (1, 0, 0)), ((-.10, 0, 0), (-1, 0, 0))], dm=GRAPHIT)
-def rund_begrenzt(n, c, lim):   # Ausbuchtungen (Achsel) weich auf einen Radius ziehen
-    q = n.v[:, [0, 2]] - c; r_ = np.linalg.norm(q, axis=1); ziel = np.where(r_ > lim * .8, lim * .8 + lim * .2 * np.tanh((r_ - lim * .8) / (lim * .2)), r_); n.v[:, [0, 2]] = c + q * (ziel / np.maximum(r_, 1e-9))[:, None]
-oa.v[:, 0] *= .90; oa.v[:, 2] *= .92; rund_begrenzt(oa, np.array([0., 0.]), .047)
-oa = fase(oa, .003)
-def kugelprofil(R):
+def weich(st, n):   # Stützstellen (y, a, b, cz, e) mit weicher Kurve verbinden
+    st = np.array(st, float); y = st[:, 0]; k = len(y); A = np.zeros((k, k)); B = np.zeros((k, st.shape[1])); A[0, 0] = A[-1, -1] = 1; h = np.diff(y)
+    for i in range(1, k - 1): A[i, i - 1], A[i, i], A[i, i + 1] = h[i - 1], 2 * (h[i - 1] + h[i]), h[i]; B[i] = 6 * ((st[i + 1] - st[i]) / h[i] - (st[i] - st[i - 1]) / h[i - 1])
+    M_ = np.linalg.solve(A, B); r = []
+    for x in np.linspace(y[0], y[-1], n):
+        i = min(max(np.searchsorted(y, x) - 1, 0), k - 2); a, b = (y[i + 1] - x) / h[i], (x - y[i]) / h[i]; z = a * st[i] + b * st[i + 1] + ((a ** 3 - a) * M_[i] + (b ** 3 - b) * M_[i + 1]) * h[i] ** 2 / 6; z[0] = x; r.append(z)
+    return r
+def schale(st, n=18, seg=56, r=.0030, m=SCHALE, fugen=()):
+    """Armschale: weiche Form, runde Kanten, an beiden Enden nach innen umgeschlagen; fugen = Höhen feiner dunkler Rillen"""
+    S_ = weich(st, n); rund = [(r * (1 - math.sin(t)), r * (1 - math.cos(t))) for t in np.radians([0, 30, 60, 90])]; a0, a1 = S_[0], S_[-1]
+    zeile = lambda s, y, i, mm: (y, s[1] - i, s[2] - i, s[3], s[4], mm)
+    L_ = [zeile(a0, a0[0] + .012, .0065, GUMMI), zeile(a0, a0[0] + .001, .0055, GUMMI)] + [zeile(a0, a0[0] + y, i, m) for i, y in rund]
+    mitte_ = [(s[0], s[1], s[2], s[3], s[4], m) for s in S_ if a0[0] + r * 1.4 < s[0] < a1[0] - r * 1.4 and all(abs(s[0] - f) > .0026 for f in fugen)]
+    for f in fugen:
+        s = weich(st, 400); s = s[int(np.argmin([abs(x[0] - f) for x in s]))]; mitte_ += [zeile(s, f - .0014, 0, m), zeile(s, f - .0008, .0016, GRAPHIT), zeile(s, f + .0008, .0016, GRAPHIT), zeile(s, f + .0014, 0, m)]
+    L_ += sorted(mitte_, key=lambda q: q[0]) + [zeile(a1, a1[0] - y, i, m) for i, y in rund[::-1]] + [zeile(a1, a1[0] - .001, .0055, GUMMI), zeile(a1, a1[0] - .012, .0065, GUMMI)]
+    return loft(L_, seg, m)
+def kugelprofil(R):   # Schulterkugel mit einer Rille, unten geht sie glatt in die Manschette über
     p = []
-    for g in np.linspace(0, 122, 46):
-        a = math.radians(g); tief = .0022 if 58 < g < 63 else (.0011 if 55.5 < g < 65.5 else 0); p.append((max(1e-7, (R - tief) * math.sin(a)), -(R - tief) * math.cos(a), GRAPHIT if 57 < g < 64 else SCHALE))
-    return p
-schulter = dreh(kugelprofil(.066), 72, SCHALE, 1, True).tr(np.diag([1., 1.04, 1.]))
-sr = [ring(.0570, .0052, .038, GRAPHIT, 64), ring(.0528, .0042, .0475, METALL, 64), ring(.0542, .0014, .0442, LICHT, 64), dreh([(.040, .03), (.040, .07)], 40, GUMMI)]
-oa_t = [dreh([(.030, L_OA - .046), (.030, L_OA - .02)], 32, GUMMI)]
-def gelenk(r, b, tief=.004):   # Zylinder mit Deckelringen, Achse x, Mitte im Ursprung
-    p = [(r * .30, -b, METALL), (r * .34, -b + tief, METALL), (r * .62, -b + tief, METALL), (r * .66, -b, GRAPHIT), (r * .94, -b, GRAPHIT), (r, -b + r * .08, GRAPHIT), (r, -b * .42, GRAPHIT), (r * .94, -b * .36, METALL), (r * .94, b * .36, METALL), (r, b * .42, GRAPHIT), (r, b - r * .08, GRAPHIT), (r * .94, b, GRAPHIT), (r * .66, b, GRAPHIT), (r * .62, b - tief, METALL), (r * .34, b - tief, METALL), (r * .30, b, METALL)]
-    return dreh(p, 44, GRAPHIT, 0)
+    for g in np.linspace(0, 128, 50):
+        a = math.radians(g); tief = .0016 if 60.5 < g < 63.5 else 0; p.append((max(1e-7, (R - tief) * math.sin(a)), -(R - tief) * math.cos(a), GRAPHIT if 60 < g < 65 else SCHALE))
+    r, h = p[-1][:2]; return p + [(r - .0012, h + .0014, SCHALE), (r - .0030, h + .0016, GRAPHIT)]
+r0 = .066 * math.sin(math.radians(128)); h0 = -.066 * math.cos(math.radians(128)) * 1.0
+schulter = dreh(kugelprofil(.066), 72, SCHALE, 1, True)
+manschette = dreh([(r0 - .004, h0 - .004, GRAPHIT), (r0 - .0035, h0 + .0030, GRAPHIT), (r0 - .0040, h0 + .0036, LICHT), (r0 - .0040, h0 + .0056, LICHT), (r0 - .0035, h0 + .0062, GRAPHIT), (r0 - .0040, h0 + .0105, GRAPHIT), (r0 - .0058, h0 + .0125, GRAPHIT), (r0 - .0105, h0 + .0130, GRAPHIT), (r0 - .0110, h0 + .030, GUMMI)], 72, GRAPHIT)
+oa = schale([(h0 + .0150, .0455, .0455, 0, 2.05), (.105, .0465, .0475, .0015, 2.1), (.150, .0420, .0435, .0015, 2.15), (L_OA - .043, .0365, .0370, 0, 2.2)], 16, 60, .0030, fugen=(L_OA - .054,))
+def gelenk(r, b, tief=.004, seg=44):   # Zylinder mit Deckelringen, Achse x, Mitte im Ursprung
+    p = [(0, -b + tief * .6, GRAPHIT), (r * .28, -b + tief * .6, GRAPHIT), (r * .32, -b, METALL), (r * .40, -b, METALL), (r * .44, -b + tief, METALL), (r * .66, -b + tief, METALL), (r * .70, -b, GRAPHIT), (r * .90, -b, GRAPHIT), (r, -b + r * .10, GRAPHIT), (r, -b * .46, GRAPHIT), (r * .955, -b * .42, METALL), (r * .955, b * .42, METALL), (r, b * .46, GRAPHIT), (r, b - r * .10, GRAPHIT), (r * .90, b, GRAPHIT), (r * .70, b, GRAPHIT), (r * .66, b - tief, METALL), (r * .44, b - tief, METALL), (r * .40, b, METALL), (r * .32, b, METALL), (r * .28, b - tief * .6, GRAPHIT), (0, b - tief * .6, GRAPHIT)]
+    return dreh(p, seg, GRAPHIT, 0, False)
+oa_t = [manschette, loft([(L_OA - .060, .0290, .0290, 0, 2.3), (L_OA - .036, .0285, .0300, 0, 2.4), (L_OA - .020, .0235, .0290, 0, 2.6), (L_OA, .0215, .0270, 0, 2.6)], 40, GRAPHIT)]   # Gabel zum Ellbogen
 dazu('oberarm', 'oberarm', oa + schulter, .05, 40)
-dazu('oberarm_technik', 'oberarm', summe(sr + oa_t), .03, 40)
-# Unterarm: Schale mit schräger Stulpe, dahinter dunkle Technik und der Lichtring am Handgelenk
-ua = lok(armfein, R_UA, ELLB)
-ua = schnitt(ua, [((0, .036, 0), nrm((0, -1, .25))), ((0, L_UA - .050, 0), nrm((0, 1, -.18))), ((0, 0, .15), (0, 0, 1)), ((.09, 0, 0), (1, 0, 0)), ((-.09, 0, 0), (-1, 0, 0))], dm=GRAPHIT)
-ua = fase(ua, .003)
+dazu('oberarm_technik', 'oberarm', summe(oa_t), .03, 40)
 hw = L_UA
-ut = [gelenk(.036, .036), dreh([(.030, .012), (.034, .04), (.030, .06)], 36, GUMMI),
-      loft([(hw - .066, .0300, .0245, 0, 2.2), (hw - .040, .0275, .0220, 0, 2.2), (hw - .036, .0285, .0230, 0, 2.2), (hw - .024, .0285, .0230, 0, 2.2), (hw - .022, .0272, .0217, 0, 2.2)], 44, GRAPHIT),
-      loft([(hw - .0222, .0280, .0225, 0, 2.2), (hw - .0212, .0290, .0235, 0, 2.2), (hw - .0184, .0290, .0235, 0, 2.2), (hw - .0174, .0280, .0225, 0, 2.2)], 56, LICHT),
-      loft([(hw - .0176, .0272, .0217, 0, 2.2), (hw - .016, .0285, .0230, 0, 2.2), (hw - .008, .0280, .0225, 0, 2.2), (hw - .006, .0255, .0200, 0, 2.2)], 44, GRAPHIT),
-      loft([(hw - .008, .0225, .0175, 0, 2.2), (hw + .010, .0215, .0165, 0, 2.2)], 32, GUMMI)]
-for k in range(6):
-    a = math.radians(k * 60 + 30); ut.append(rohr([(.0250 * math.cos(a), hw - .064, .0205 * math.sin(a)), (.0275 * math.cos(a), hw - .045, .0225 * math.sin(a)), (.0262 * math.cos(a), hw - .03, .021 * math.sin(a))], .0026, METALL, 8, 0, 10))
-dazu('unterarm', 'unterarm', ua, .05, 40); dazu('unterarm_technik', 'unterarm', summe(ut), .02, 35)
+ua = schale([(.0430, .0375, .0360, 0, 2.15), (.090, .0420, .0400, .0010, 2.15), (.150, .0365, .0335, .0010, 2.2), (hw - .060, .0300, .0252, 0, 2.3), (hw - .040, .0285, .0232, 0, 2.35)], 20, 60, .0030, fugen=(.0560, hw - .052))
+ab = lambda y, i, m=GRAPHIT: (hw - y, .0285 - i, .0232 - i, 0, 2.35, m)   # Handgelenk: glatte Manschette mit Lichtring, bündig zur Schale
+ut = [gelenk(.0345, .0345), loft([(.004, .0215, .0270, 0, 2.6), (.030, .0245, .0290, 0, 2.5), (.056, .0300, .0290, 0, 2.3)], 40, GRAPHIT),
+      loft([ab(.050, .0050), ab(.0365, .0042), ab(.0270, .0042), ab(.0268, .0034, LICHT), ab(.0240, .0034, LICHT), ab(.0238, .0042), ab(.0125, .0044), ab(.0105, .0056), ab(.0102, .0086)], 60, GRAPHIT),
+      loft([(hw - .018, .0215, .0165, 0, 2.2), (hw - .008, .0225, .0172, 0, 2.2), (hw + .002, .0218, .0168, 0, 2.2), (hw + .010, .0185, .0145, 0, 2.2), (hw + .016, .0120, .0095, 0, 2.1), (hw + .018, .0040, .0030, 0, 2.)], 40, GUMMI)]   # Kugel des Handgelenks
+dazu('unterarm', 'unterarm', ua, .05, 40); dazu('unterarm_technik', 'unterarm', summe(ut), .02, 40)
 
-# ================================================================== HAND (rechts): x quer (Daumen → kleiner Finger je nach Vorzeichen), y zu den Fingern, z = Handfläche nach außen
-hl = lambda p: (np.asarray(p) - HAND) @ R_H
-hand = lok(arm, R_H, HAND)
-D1, D2, D3 = hl(P('r-finger-1-2')), hl(P('r-finger-1-3')), hl(P('r-finger-1-4')); D0 = hl(P('r-finger-1-1'))
-sgn = 1 if hl(MCP[5])[0] > 0 else -1   # Richtung zum kleinen Finger
-GRUND = {i: hl(MCP[i]) for i in MCP}
-for i, dy in ((2, -.003), (3, .000), (4, -.001), (5, -.003)): GRUND[i][1] += dy; GRUND[i][2] = -.001
-# Handteller: am Handgelenk, an den Fingern und am Daumen abgeschnitten
-eb = [((0, .010, 0), (0, -1, 0)), ((0, 0, .06), (0, 0, 1))]
-kn = nrm(np.array([GRUND[5][0] - GRUND[2][0], GRUND[5][1] - GRUND[2][1]])); 
-eb.append(((GRUND[3][0], GRUND[3][1] - .0135, 0), nrm((-kn[1] * sgn, kn[0] * sgn, 0))))
-eb.append((D1 - nrm(D2 - D1) * .010, nrm(D2 - D1)))
-teller = schnitt(hand, eb, dm=GRAPHIT); teller.m = [GRAPHIT] * len(teller.f)
-# nur der zusammenhängende Handteller (Fingerreste weg)
-def groesster(n):
-    par = list(range(len(n.v)))
-    def fd(a):
-        while par[a] != a: par[a] = par[par[a]]; a = par[a]
-        return a
-    for f in n.f:
-        for a in f[1:]: par[fd(a)] = fd(f[0])
-    from collections import Counter
-    c = Counter(fd(f[0]) for f in n.f); r = c.most_common(1)[0][0]
-    fs = [(f, m) for f, m in zip(n.f, n.m) if fd(f[0]) == r]; idx = sorted({i for f, _ in fs for i in f}); k = {a: b for b, a in enumerate(idx)}
-    return Netz(n.v[idx], [[k[i] for i in f] for f, _ in fs], [m for _, m in fs])
-teller = fase(groesster(teller), .0022)
-fl = [v for v in teller.v]; tb = BVHTree.FromPolygons(teller.v.tolist(), teller.f)
-mc = np.array([(GRUND[3][0] * .5 + GRUND[4][0] * .35), .062, 0]);
+# ================================================================== HAND (rechts): x zum Daumen, y zu den Fingern, z = Handfläche nach außen
+MCP = {i: P('r-finger-%d-1' % i) for i in (2, 3, 4, 5)}
+zh = nrm(np.cross(MCP[5] - MCP[2], nrm(MCP[3] - HAND))); zh = zh if zh[0] > 0 else -zh
+R_H = rahmen(HAND, MCP[3], zh); sgn = -1
+GRUND = {2: np.array([.0290, .0995, 0]), 3: np.array([.0060, .1025, 0]), 4: np.array([-.0165, .0985, 0]), 5: np.array([-.0375, .0895, 0])}   # Grundgelenke
+FI = {2: ([.0430, .0265, .0250], .0092), 3: ([.0465, .0295, .0255], .0095), 4: ([.0425, .0275, .0250], .0090), 5: ([.0335, .0205, .0225], .0080), 1: ([.0400, .0360, .0310], .0108)}
+def zweifarbig(reihen, hell=20., rille=.0010, np_=13, nd=19, spalt=3.2):
+    """Hülle aus zwei Schalen: Rücken hell, Innenseite dunkel, dazwischen eine feine Rille. reihen = Funktion je Winkel: Liste (y, a, b, cz, e)"""
+    g0 = hell; pal = np.linspace(g0 + spalt, 180 - g0 - spalt, np_); rue = np.linspace(180 - g0 + spalt, 360 + g0 - spalt, nd)
+    wk = list(pal) + [180 - g0 - spalt * .45, 180 - g0 + spalt * .45] + list(rue) + [360 + g0 - spalt * .45, 360 + g0 + spalt * .45]
+    tief = [0] * np_ + [1, 1] + [0] * nd + [1, 1]; sp = [GUMMI] * (np_ - 1) + [GRAPHIT] * 3 + [SCHALE] * (nd - 1) + [GRAPHIT] * 3; n = len(wk); v, f, ms = [], [], []
+    alle_ = [reihen(math.radians(w)) for w in wk]; k = len(alle_[0])
+    for w, t, z in zip(wk, tief, alle_):
+        c, s = math.cos(math.radians(w)), math.sin(math.radians(w))
+        for (y, a, b, cz, e, voll) in z: i = t * rille * voll; v.append(((a - i) * math.copysign(abs(c) ** (2 / e), c), y, cz + (b - i) * math.copysign(abs(s) ** (2 / e), s)))
+    for i in range(n):
+        for j in range(k - 1): f.append([i * k + j, i * k + j + 1, ((i + 1) % n) * k + j + 1, ((i + 1) % n) * k + j]); ms.append(GRAPHIT if alle_[0][j][5] * alle_[0][j + 1][5] == 0 else sp[i])
+    f += [[i * k for i in range(n)], [i * k + k - 1 for i in range(n)][::-1]]; ms += [GRAPHIT, GRAPHIT]; return Netz(v, f, ms)
+def glied(L, a0, a1, spitze=False, anfang=.34, ende=.34, schraeg=.42, tief=.93, zu=0.):
+    """ein Glied: Gelenkwalze im Ursprung (Achse x), Hülle zum nächsten Gelenk; innen kürzer, damit es beim Beugen nicht aneinanderstößt"""
+    r = .0016
+    def reihen(w):
+        s = max(0., math.sin(w)) ** 1.5; y0 = a0 * (anfang + schraeg * s); y1 = L if spitze else L - a1 * (ende + schraeg * s); z = []
+        z.append((y0 + .0006, a0 * .60 * (1 - zu), a0 * .60 * (1 - zu), 0, 2.3, 0))
+        for t in np.radians([0, 35, 70]): i = r * (1 - math.sin(t)); av = a0 * (1 - zu) - i; z.append((y0 + r * (1 - math.cos(t)), av, av * tief, 0, 2.4, 0 if t == 0 else 1))
+        if not spitze:
+            for t in (.12, .3, .5, .7, .88): a = (a0 + (a1 - a0) * t - a0 * .055 * math.sin(math.pi * t)) * (1 - zu * max(0, 1 - t / .55) ** 2); z.append((y0 + (y1 - y0) * t, a, a * tief, 0, 2.4, 1))
+            for t in np.radians([70, 35, 0]): i = r * (1 - math.sin(t)); z.append((y1 - r * (1 - math.cos(t)), a1 - i, (a1 - i) * tief, 0, 2.4, 0 if t == 0 else 1))
+            z.append((y1 - .0006, a1 * .60, a1 * .60, 0, 2.3, 0))
+        else:
+            for q in np.radians(np.linspace(8, 88, 13)):   # Kuppe
+                t = math.sin(q); w_ = math.cos(q) ** .80 if t > .5 else 1.; w_ = max(0, 1 - max(0, (t - .30) / .70) ** 2.6) ** .5
+                a = a0 * (1 - .07 * t) * w_; z.append((y0 + (L - y0) * t, max(a, 2e-4), max(a * tief * .97, 2e-4), a0 * .10 * t, 2.25, 1 if w_ > .35 else 0))
+        return z
+    return zweifarbig(reihen)
+def tastfeld(h, cy, rx, ry, NU=9, NV=30):   # leuchtendes Tastfeld auf der Fingerkuppe, auf die Hülle gelegt
+    b = BVHTree.FromPolygons(h.v.tolist(), h.f); gv, gf, gm = [], [], []; rr_ = [0.02, .20, .23, .52, .56, .72, .76, .94, 1.0][:NU]
+    for q in range(NV):
+        for rr in rr_:
+            w = 2 * math.pi * q / NV; x, y = rx * rr * math.cos(w), cy + ry * rr * math.sin(w); t = b.ray_cast(Vector((x, y, .1)), Vector((0, 0, -1))); gv.append((x, y, (t[0][2] if t[0] else 0) + (.00055 if rr < .95 else -.0004)))
+    for q in range(NV):
+        for p in range(NU - 1): gf.append([q * NU + p, q * NU + p + 1, ((q + 1) % NV) * NU + p + 1, ((q + 1) % NV) * NU + p]); gm.append(LICHT if rr_[p + 1] in (.20, .72) else GRAPHIT)
+    gf.append([q * NU for q in range(NV)][::-1]); gm.append(LICHT); return Netz(gv, gf, gm)
+# Handteller: heller Rücken, dunkle Innenfläche, oben folgt er den Grundgelenken
+gx = np.array([-.060, -.0375, -.0165, .0060, .0290, .050]); gy = np.array([.0745, .0895, .0985, .1025, .0995, .0925]) - .0035
+oben = lambda x: float(np.interp(x, gx, gy)); pk = np.polyfit(gx, gy, 4); oben = lambda x: float(np.polyval(pk, x))
+HT = weich([(0, -.0238, .0238, .0158, 0), (.25, -.0290, .0255, .0165, .0010), (.55, -.0420, .0320, .0165, .0020), (.85, -.0470, .0375, .0138, .0006), (1, -.0465, .0385, .0118, 0)], 16)
+def hr(w):
+    c, s = math.cos(w), math.sin(w); z = []; r = .0034; y0 = .0040
+    def zeile(t, i, y, voll):
+        q = [np.interp(t, [x[0] for x in HT], [x[k] for x in HT]) for k in range(1, 5)]; e = 2.5 + .9 * t; a, m_ = (q[1] - q[0]) / 2, (q[1] + q[0]) / 2; x = m_ + a * math.copysign(abs(c) ** (2 / e), c)
+        yo = oben(x) - .0045 * max(0, s) ** 1.5; return (y0 + (yo - y0) * t + y, a - i, q[2] - i, q[3], e, voll, m_)
+    z.append(zeile(0, .010, .0010, 0))
+    for t in np.radians([0, 30, 60, 90]): z.append(zeile(0, r * (1 - math.sin(t)), r * (1 - math.cos(t)), 0 if t == 0 else 1))
+    for t in np.linspace(.10, .93, 14): z.append(zeile(t, 0, 0, 1))
+    for t in np.radians([90, 60, 30, 0]): z.append(zeile(1, r * (1 - math.sin(t)), -r * (1 - math.cos(t)), 0 if t == 0 else 1))
+    z.append(zeile(1, .0085, -.0006, 0)); return z
+def mit_mitte(f):   # die Mitte des Handtellers wandert nach außen: x danach verschieben
+    q = f(0.); return [x[6] for x in q]
+mx_ = mit_mitte(hr); teller = zweifarbig(lambda w: [x[:6] for x in hr(w)], 24., .0011, 27, 33, 1.6); k_ = len(mx_)
+teller.v[:, 0] += np.tile(mx_, len(teller.v) // k_)
+tb = BVHTree.FromPolygons(teller.v.tolist(), teller.f)
 def treffer(x, y, von=1):
     h = tb.ray_cast(Vector((x, y, von * .1)), Vector((0, 0, -von))); return (np.array(h[0]), np.array(h[1])) if h[0] else (np.array([x, y, 0]), np.array([0, 0, von]))
-hp, hn = treffer(mc[0], mc[1])
+hp, hn = treffer(-.0035, .0600)
 def an(n, p, z):   # Drehkörper mit Achse y auf eine Fläche setzen
     z = nrm(z); x = nrm(np.cross([0, 1, 0], z)); y = np.cross(z, x); return n.tr(np.stack([x, z, -y], 1), p)
-emblem = [dreh([(.0225, -.007), (.0215, -.0012), (.0205, .0012), (.0195, .0022), (.0178, .0022), (.0178, .0010, METALL), (.0166, .0010, METALL), (.0166, .0020, LICHT), (.0148, .0020, LICHT), (.0148, .0006, METALL), (.0090, .0006, METALL), (.0090, .0020, GRAPHIT), (.0072, .0026, GRAPHIT), (.0066, .0026, GRAPHIT), (.0066, .0022, LICHT), (.0052, .0022, LICHT), (.0052, .0014, METALL), (0, .0014, METALL)], 64, GRAPHIT)]
-ht = [an(emblem[0], hp + hn * .0016, hn)]
-for i in (2, 3, 4, 5):   # Lagerböcke der Finger am Handteller
-    x, y = GRUND[i][0], GRUND[i][1]; a = {2: .0092, 3: .0095, 4: .0090, 5: .0079}[i]
-    for sx in (1, -1): ht.append(loft([(y - .026, a * .22, a * .85, 0, 3), (y - .004, a * .20, a * .80, 0, 3), (y + a * .5, a * .19, a * .62, 0, 2.6), (y + a * .72, a * .17, a * .30, 0, 2.2)], 16, METALL).tr(None, (x + sx * a * 1.30, 0, GRUND[i][2])))
-    ht.append(loft([(y - .030, a * 1.05, a * 1.0, 0, 3), (y - .0125, a * 1.12, a * .98, 0, 3), (y - .0112, a * 1.0, a * .86, 0, 3)], 24, GRAPHIT).tr(None, (x, 0, GRUND[i][2])))
-dy_ = nrm(D2 - D1); dz_ = nrm(np.cross(dy_, [0, 1, 0])); Rd = np.stack([np.cross(dy_, dz_), dy_, dz_], 1)
-ht.append(loft([(-.022, .0125, .0120, 0, 2.6), (-.0128, .0118, .0112, 0, 2.6), (-.0114, .0104, .0100, 0, 2.6)], 28, GRAPHIT).tr(Rd, D1))
-for i in (2, 3, 4, 5):   # Sehnen vom Handgelenk zu den Fingern, liegen auf der Handfläche und auf dem Handrücken
-    for seite in (1, -1):
-        pts = []
-        for t in (.16, .34, .52, .70, .88):
-            x = GRUND[i][0] * (.45 + .55 * t); y = .012 + (GRUND[i][1] - .022) * t
-            p, n_ = treffer(x, y, seite); pts.append(p + n_ * .0002)
-        if seite == 1: continue   # Handfläche bleibt ruhig, dort sitzt das Emblem
-        ht.append(rohr(pts, .0021, METALL, 8, 0, 22))
-dazu('handteller', 'hand', teller, .03, 40); dazu('hand_technik', 'hand', summe(ht), .02, 32)
-
-def fingerglied(L, a0, a1, tief, spitze=False, knick=.0):
-    """ein Fingerglied: Hülle aus Graphit mit Fase und heller Rückenplatte, unten das Gelenk (im Ursprung, Achse x)"""
-    g = gelenk(a0 * .98, a0 * 1.06, a0 * .16)
-    s0, s1 = a0 * 1.02, L - (0 if spitze else a1 * 1.16)
-    n = []
-    if not spitze:
-        st = [(s0, a0 * .78, a0 * .74 * tief, 0, 2.6), (s0 + .0008, a0 * .90, a0 * .88 * tief, 0, 2.6), (s0 + .0030, a0 * .97, a0 * .97 * tief, 0, 2.7)]
-        for t in (.25, .5, .75): st.append((s0 + (s1 - s0) * t, a0 + (a1 - a0) * t - a0 * .10 * math.sin(math.pi * t), (a0 + (a1 - a0) * t) * tief * (1 - .12 * math.sin(math.pi * t)), 0, 2.7))
-        st += [(s1 - .0030, a1 * .97, a1 * .97 * tief, 0, 2.7), (s1 - .0008, a1 * .90, a1 * .88 * tief, 0, 2.6), (s1, a1 * .78, a1 * .74 * tief, 0, 2.6)]
-        n.append(loft(st, 32, GRAPHIT))
-        # zwei Streben seitlich zum nächsten Gelenk
-        for sx in (1, -1):
-            n.append(rohr([(sx * a0 * .62, -a0 * .2, 0), (sx * a0 * .66, s0 + .004, 0)], a0 * .26, METALL, 10, 0, 4))
-            n.append(rohr([(sx * a1 * .60, s1 - .004, 0), (sx * a1 * .56, L - a1 * .2, 0)], a1 * .28, METALL, 10, 0, 4))
-        # Beugesehne auf der Innenseite
-        n.append(rohr([(0, s0 + .001, a0 * tief * .94), (0, (s0 + s1) / 2, (a0 + a1) / 2 * tief * .90), (0, s1 - .001, a1 * tief * .94)], a0 * .16, METALL, 8, 0, 14))
-    else:
-        st = [(s0, a0 * .78, a0 * .74 * tief, 0, 2.5), (s0 + .0008, a0 * .90, a0 * .88 * tief, 0, 2.5), (s0 + .0030, a0 * .98, a0 * .97 * tief, 0, 2.5)]
-        for t in np.linspace(.12, 1, 14):
-            w = math.sqrt(max(0, 1 - max(0, (t - .42) / .58) ** 2.3)); b = a0 * (1 - .06 * t)
-            st.append((s0 + (s1 - s0) * t, max(b * w, 1e-5), max(b * tief * w * .96, 1e-5), a0 * .05 * t, 2.35))
-        n.append(loft(st, 36, GRAPHIT))
-    return n, g
-FI = {2: ([.0415, .0285, .0290], .0092), 3: ([.0450, .0310, .0300], .0095), 4: ([.0420, .0295, .0295], .0090), 5: ([.0330, .0230, .0265], .0079), 1: ([.0370, .0325], .0104)}
+emblem = dreh([(.0215, -.004), (.0207, .0004), (.0198, .0012), (.0186, .0012), (.0182, .0004, METALL), (.0172, .0004, METALL), (.0170, .0010, LICHT), (.0152, .0010, LICHT), (.0150, .0004, METALL), (.0098, .0004, METALL), (.0094, .0014, GRAPHIT), (.0072, .0018, GRAPHIT), (.0068, .0014, LICHT), (.0052, .0014, LICHT), (.0050, .0008, METALL), (0, .0008, METALL)], 56, GRAPHIT)
+ht = [an(emblem, hp + hn * .0006, hn)]
+for i in (2, 3, 4, 5):   # Grundgelenke: Walze im Handteller, je eine Sehne auf dem Rücken
+    a = FI[i][1]; ht.append(gelenk(a * .93, a * 1.10, a * .14, 32).tr(None, GRUND[i]))
+D1 = np.array([.0235, .0300, .0040])   # Sattelgelenk des Daumens
+ht.append(dreh([(max(1e-7, .0150 * math.sin(t)), -.0150 * math.cos(t)) for t in np.linspace(0, math.pi, 15)], 28, GRAPHIT, 1, False).tr(None, D1))
+dazu('handteller', 'hand', teller, .03, 40); dazu('hand_technik', 'hand', summe(ht), .02, 36)
 for i, (Ls, a) in FI.items():
     for k, L in enumerate(Ls):
-        a0 = a * (1 - .07 * k); a1 = a * (1 - .07 * (k + 1)); sp = k == len(Ls) - 1
-        huelle, g = fingerglied(L, a0, a1, .94, sp)
-        if sp:   # leuchtendes Tastfeld auf der Fingerkuppe, aufgesetzt auf die Hülle
-            b = BVHTree.FromPolygons(huelle[0].v.tolist(), huelle[0].f)
-            gv, gf, gm = [], [], []; NU, NV = 20, 26; cy, ry, rx = L * .70, L * .205, a0 * .60
-            for q in range(NV):
-                for p in range(NU):
-                    rr = p / (NU - 1); w = 2 * math.pi * q / NV; x, y = rx * rr * math.cos(w), cy + ry * rr * math.sin(w)
-                    h = b.ray_cast(Vector((x, y, .1)), Vector((0, 0, -1))); z = h[0][2] if h[0] else 0
-                    hub = .0007 if rr < .93 else .0007 * (1 - (rr - .93) / .07) - .0004 * (rr - .93) / .07
-                    gv.append((x, y, z + hub))
-            for q in range(NV):
-                for p in range(NU - 1): gf.append([q * NU + p, q * NU + p + 1, ((q + 1) % NV) * NU + p + 1, ((q + 1) % NV) * NU + p]); r_ = (p + .5) / (NU - 1); gm.append(LICHT if .60 < r_ < .82 or r_ < .16 else GUMMI)
-            huelle.append(Netz(gv, gf, gm))
-        dazu('f%d%d' % (i, k + 1), 'f%d%d' % (i, k + 1), summe(huelle + [g]), .012, 34)
+        a0 = a * (1 - .065 * k); a1 = a * (1 - .065 * (k + 1)); sp = k == len(Ls) - 1; n_ = []
+        if i == 1 and k == 0: h = glied(L, .0152, .0112, False, -.30, .30, .20, .95, .42)   # Mittelhand des Daumens, kräftig
+        elif i == 1: h = glied(L, a0 * 1.06, a1 * 1.06, sp, .30, .30, .36, .94); n_ = [gelenk(a0 * .84, a0 * .96, a0 * .14, 28)]
+        else: h = glied(L, a0, a1, sp, .40 if k == 0 else .30, .30, .42 if k else .50); n_ = [gelenk(a0 * .82, a0 * .90, a0 * .14, 28)] if k else []
+        if sp: n_.append(tastfeld(h, L * .66, a0 * .56, L * .20))
+        dazu('f%d%d' % (i, k + 1), 'f%d%d' % (i, k + 1), summe([h] + n_), .012, 36)
 
 # ================================================================== Knoten (Drehpunkte, Ruhelage)
 def quat(R): q = Matrix(np.asarray(R).tolist()).to_quaternion(); return [q.x, q.y, q.z, q.w]
 KN = {'rumpf': dict(p=[0, 0, 0], q=[0, 0, 0, 1]), 'hals': dict(p=[0, 0, 0], q=[0, 0, 0, 1]), 'kopf': dict(p=KOPF.tolist(), q=[0, 0, 0, 1]), 'auge': dict(p=aug.tolist(), q=[0, 0, 0, 1]),
       'oberarm': dict(p=SCHULTER.tolist(), q=quat(R_OA), l=L_OA), 'unterarm': dict(p=ELLB.tolist(), q=quat(R_UA), l=L_UA), 'hand': dict(p=HAND.tolist(), q=quat(R_H))}
-mitteF = GRUND[3][0]
-for i in (2, 3, 4, 5): KN['f%d1' % i] = dict(p=GRUND[i].tolist(), spreiz=float(-(GRUND[i][0] - mitteF) * 2.6))
-yd = nrm(D2 - D1); zd = nrm(np.cross(np.cross(yd, D3 - D2 if np.linalg.norm(np.cross(yd, nrm(D3 - D2))) > .05 else np.array([0, 0, 1.])), yd))
-if zd[2] < -.2: zd = -zd
-KN['f11'] = dict(p=D1.tolist(), q=quat(rahmen(D1, D2, zd)))
+for i in (2, 3, 4, 5): KN['f%d1' % i] = dict(p=GRUND[i].tolist(), spreiz=float(-(GRUND[i][0] - GRUND[3][0]) * 2.6))
+KN['f11'] = dict(p=D1.tolist())
 for i, (Ls, a) in FI.items():
     for k in range(1, len(Ls)): KN['f%d%d' % (i, k + 1)] = dict(p=[0, Ls[k - 1], 0])
     KN['f%d%d' % (i, len(Ls))]['spitze'] = Ls[-1]
@@ -399,7 +408,7 @@ def fertig(n, winkel):
     key = np.column_stack([li, np.round(no * 60).astype(int), ecke_m]); u, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
     bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
     return co[li[first]], no[first], ecke_m[first], inv[ls]
-rs = np.random.RandomState(1); u1, u2 = rs.rand(40), rs.rand(40)
+rs = np.random.RandomState(1); n_ao = int(os.environ.get('AO', 40)); u1, u2 = rs.rand(n_ao), rs.rand(n_ao)
 HS = np.stack([np.sqrt(u1) * np.cos(2 * np.pi * u2), np.sqrt(u1) * np.sin(2 * np.pi * u2), np.sqrt(1 - u1)], 1)
 def ao(p, n, bvh, d):
     r = np.zeros(len(p))

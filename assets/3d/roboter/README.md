@@ -4,7 +4,7 @@ Der Roboter vor der Erde und hinter der Auswahl „Was führt Sie zu mir?“ (Wu
 
 ## Dateien
 
-- `roboter.bin` (850 KB, gzip) und `roboter.json`: das fertige Modell, rund 97.700 Punkte und 138.400 Dreiecke.
+- `roboter.bin` (797 KB, gzip) und `roboter.json`: das fertige Modell, rund 96.600 Punkte und 145.500 Dreiecke.
 - `bau/basis.py`, `bau/bau.py`: bauen beide Dateien neu.
 - `../roboter.js`: Material, Licht, Auftritt, Bewegung, Tippen. `../roboter-wahl.js`: Verbindung zur Seite (wann er steht, wohin er zeigt, Klick auf ein Anliegen, Textmaske).
 
