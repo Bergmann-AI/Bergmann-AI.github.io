@@ -209,22 +209,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: flex-end;
-  background: rgb(var(--schleier)); color: var(--held-ink);
-}
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
-  font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
-  font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
-  text-wrap: balance;
-}
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+
+
+
+
+
+
+
 .held__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
@@ -234,7 +225,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   background: #7fd694; vertical-align: 1px;
 }
 .held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
+
 .held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
@@ -378,9 +369,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  
+  
+  
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
   .held .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
@@ -428,7 +419,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    Tauchschule: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font: 700 27px/1 var(--font-display); letter-spacing: -0.03em; } .marke__zeichen { width: 32px; height: 32px; }
-.held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.55), rgb(var(--schleier) / 0) 26% 48%, rgb(var(--schleier) / 0.92) 90%); } .held__text { padding-bottom: 42px; } .held__titel { max-width: none; } .held__unten { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 40px; } .held__unten .held__lead { margin: 0; max-width: 46ch; font-size: clamp(18px, 1.450vw, 21px); } .held .held__unten .knoepfe { margin: 0; } .held .knopf--haupt { color: var(--accent-ink); }
+      .held .knopf--haupt { color: var(--accent-ink); }
 .tiefe { position: relative; isolation: isolate; scroll-margin-top: calc(var(--kopf-h) * -1); min-height: 100vh; min-height: 100svh; display: flex; background: #04222f; color: #fff; overflow: hidden; } .tiefe__bild, .tiefe__bild img, .tiefe__wasser, .tiefe__trueb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .tiefe__bild { z-index: -4; } .tiefe__wasser { z-index: -3; mix-blend-mode: multiply; } .tiefe__trueb { z-index: -2; background: linear-gradient(180deg, #0a5a7a, #03293f); } .tiefe::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(3 26 38 / 0.72), rgb(3 26 38 / 0) 30% 42%, rgb(3 26 38 / 0.94) 84%); } .tiefe__in { padding-block: 112px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; } .tiefe__titel { font: 700 clamp(26px, 2.700vw, 44px)/1.1 var(--font-display); letter-spacing: -0.03em; max-width: 14em; } .tiefe__unten { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 60px; align-items: end; } .tiefe__zahl output { display: block; min-width: 3.050em; font: 700 clamp(110px, 15vw, 270px)/0.78 var(--font-display); letter-spacing: -0.07em; font-variant-numeric: tabular-nums; white-space: nowrap; } .tiefe__werte { margin: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 50px; } .tiefe__werte dd { margin: 4px 0 0; font: 700 clamp(26px, 2.200vw, 36px)/1.1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; } .tiefe__regler { grid-column: 1 / -1; --rv: var(--accent); --rl: #6d97a5; --rk: var(--accent); --rg: #04222f; } .tiefe .wahl { justify-content: space-between; margin-top: 8px; } .tiefe .wahl button { background: rgb(4 34 47 / 0.8); color: #fff; border-color: #7ba4b1; } .tiefe .wahl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } @media (hover: hover) { .tiefe .wahl button:not([aria-pressed="true"]):hover { background: #0d5068; } } .tiefe :focus-visible { outline-color: #fff; }
 .kurse { scroll-margin-top: calc(var(--kopf-h) * -1); min-height: 100vh; min-height: 100svh; display: flex; background: linear-gradient(180deg, #e3f1e6 0, #9ccbb2 24%, #3f8a78 48%, #124f50 72%, #04222f 100%); } .kurse__in { display: flex; flex-direction: column; padding-block: 104px 0; } .kurse__titel { font: 700 clamp(26px, 2.700vw, 44px)/1.1 var(--font-display); letter-spacing: -0.03em; color: #04222f; } .leinen { flex: 1; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; } .leinen li { position: relative; display: flex; flex-direction: column; } .leinen i { flex: 0 0 calc(var(--t) * 0.68); width: 3px; margin-left: 26px; background: #04222f; } .leinen li:nth-child(n+3) i { background: linear-gradient(180deg, #04222f 50%, #ffffff 90%); } .leinen a { display: block; background: #fff; color: var(--ink); padding: 22px 24px 24px; border-radius: 8px; text-decoration: none; transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe); } .leinen a:active { transform: scale(0.98); } @media (hover: hover) { .leinen a:hover { background: var(--accent); color: var(--accent-ink); } } .leinen h3 { font: 700 clamp(22px, 1.750vw, 28px)/1.1 var(--font-display); letter-spacing: -0.03em; } .leine__zahl { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 0 10px; } .leine__zahl b { font: 700 clamp(38px, 3.500vw, 60px)/1 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; } .leine__zahl span { font-weight: 700; white-space: nowrap; }
 .weg { margin: 26px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 30px; } .weg h3 { font: 700 27px/1.1 var(--font-display); letter-spacing: -0.02em; padding-top: 14px; border-top: 2px solid #fff; } .weg p { margin-top: 8px; }
@@ -444,7 +435,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .termin { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 1000px) { .weg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .leinen { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 60px; } .leinen i { flex: 0 0 60px; } }
-@media (max-width: 760px) { .held__titel { font-size: 15.500vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .tiefe__in { padding-block: 84px calc(var(--leiste-h) + 16px); } .tiefe__unten { grid-template-columns: minmax(0, 1fr); gap: 14px; } .tiefe__zahl output { font-size: 31vw; } .tiefe__werte { justify-content: space-between; gap: 8px 16px; } .tiefe__werte dd { font-size: 21px; } .tiefe .wahl { gap: 6px; } .tiefe .wahl button { flex: 1 1 auto; min-height: 46px; padding: 0 10px; font-size: 16px; } .leine__zahl { margin: 8px 0; } }
+@media (max-width: 760px) {    .held .knopf--neben { flex: 1; } .tiefe__in { padding-block: 84px calc(var(--leiste-h) + 16px); } .tiefe__unten { grid-template-columns: minmax(0, 1fr); gap: 14px; } .tiefe__zahl output { font-size: 31vw; } .tiefe__werte { justify-content: space-between; gap: 8px 16px; } .tiefe__werte dd { font-size: 21px; } .tiefe .wahl { gap: 6px; } .tiefe .wahl button { flex: 1 1 auto; min-height: 46px; padding: 0 10px; font-size: 16px; } .leine__zahl { margin: 8px 0; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } .leinen { grid-template-columns: minmax(0, 1fr); } .leinen i { flex-basis: 34px; } }
 
 /* === EDEL === Farbwelt der Branche und ausgewaehlte Bausteine */
@@ -517,3 +508,78 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .termin .form { gap: 26px 32px; }
 
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 3 13 19;
+  --tg: 12.817cqi; --th: 18.00svh; --tk: 25.578cqi; --tkh: 10.00svh; --tz: 1.0; --fg: 30.301cqi; --boden: #c9e5ea;
+}
+
+.held.k-mitte .held__text { display: grid; justify-items: center; align-content: center; text-align: center; gap: 26px; container-type: inline-size; padding-bottom: calc(var(--kopf-h) + 10px); }
+.k-mitte .held__titel { line-height: var(--tz); text-wrap: balance; }
+.k-mitte .held__info { display: grid; justify-items: center; }
+.k-mitte .held__fakt, .k-mitte .knoepfe { justify-content: center; }
+.k-mitte .held__blende { background: rgb(var(--film-dunkel) / var(--dim, 0.52)); }
+@media (max-width: 900px) { .held.k-mitte .held__text { align-content: end; gap: 18px; padding-bottom: calc(var(--leiste-h) + 28px); } .k-mitte .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.3), rgb(var(--film-dunkel) / 0.35) 30%, rgb(var(--film-dunkel) / 0.86) 68%); } }
+
+.b-vorhang { --rund: 34px; }
+.b-vorhang .held { position: sticky; top: 0; z-index: 0; }
+.b-vorhang main > .held ~ * { position: relative; z-index: 1; }
+:where(.b-vorhang main > section:not(.held)) { background-color: var(--bg); }
+.b-vorhang main > .held + section { border-radius: var(--rund) var(--rund) 0 0; overflow: clip; }
+.b-vorhang .fuss { position: relative; z-index: 1; }
+@media (max-width: 900px) { .b-vorhang { --rund: 24px; } }
+@media (max-height: 560px) { .b-vorhang .held { position: relative; } }
+
+.fuss__gross { margin-top: 30px; overflow: hidden; container-type: inline-size; }
+.fuss__gross span { display: block; font-family: var(--font-display); font-weight: var(--titel-staerke); font-size: var(--fg); line-height: 0.92; letter-spacing: var(--titel-weite); white-space: nowrap; opacity: 0.94; }
+.fuss:has(.fuss__gross) { padding-bottom: calc(14px + var(--leiste-h)); }
+
+.film-feld > picture { position: static; }
+.film-feld .film__knopf { top: auto; bottom: 18px; right: 18px; }
+.voll__bild.film-feld:not(.ab__bild) { pointer-events: none; }
+.voll__bild.film-feld .film__knopf { pointer-events: auto; }
+.voll:not(.ab):has(.film-feld) .film__knopf { bottom: auto; top: 18px; }
+.held .knopf--neben { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.62); }
+@media (hover: hover) and (pointer: fine) { .held .knopf--neben:hover { background: #fff; color: #14161a; border-color: #fff; } }
+
+/* === ENDE KINO === */

@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-standard">
 <!--
   VORLAGE "Baumpflege" (Bergmann AI). Fantasie-Marke "Baumpflege Kronenwerk".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/kiefer-hoch-560.avif 560w, assets/img/kiefer-hoch-840.avif 840w, assets/img/kiefer-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/kiefer-hoch-840.webp"><source type="image/avif" srcset="assets/img/kiefer-1280.avif 1280w, assets/img/kiefer-1920.avif 1920w, assets/img/kiefer-2560.avif 2560w" sizes="100vw"><img src="assets/img/kiefer-1920.webp" width="2560" height="1440" alt="Baumpfleger hängt am Seil in einer hohen Kiefer vor blauem Himmel" style="background:#7887a5" fetchpriority="high" decoding="async"></picture>
+<section class="held k-marke" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-404.avif 404w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-404.webp 404w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w" sizes="100vw"><img src="assets/img/film-1280.webp" srcset="assets/img/film-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Hohe Bäume im Wald" style="background:#474c37" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Baumpflege in Bad Lippspringe</h1>
-    <div class="held__unten"><p class="held__lead">Wir klettern am Seil. Ihr Rasen bleibt heil, und es muss keine Hebebühne durch den Garten.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Baum anschauen lassen</a><a class="knopf knopf--neben" href="#krone">Krone schneiden</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Baumpflege in&nbsp;Bad Lippspringe</h1><div class="held__info"><p class="held__lead">Wir klettern am Seil. Ihr Rasen bleibt heil, und es muss keine Hebebühne durch den Garten.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Baum anschauen lassen</a><a class="knopf knopf--neben" href="#krone">Krone schneiden</a></div><p class="held__gross" aria-hidden="true">Kronenwerk</p></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="krone" id="krone" aria-labelledby="krone-t" data-krone>
@@ -83,13 +81,13 @@
 
 <section class="leist teil li-rand li-rechts" id="leistungen" aria-labelledby="leist-t">
   <div class="wrap leist__in">
-    <div class="li__text"><h2 class="titel" id="leist-t" data-zeigen>Leistungen</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Baumkontrolle<small>mit Protokoll für Versicherung und Stadt</small></dt><dd>ab 95 €</dd></div><div data-zeigen style="--i:1"><dt>Totholz entfernen<small>bevor es von allein kommt</small></dt><dd>ab 280 €</dd></div><div data-zeigen style="--i:2"><dt>Kronenschnitt<small>auslichten, einkürzen, vom Dach weg</small></dt><dd>ab 390 €</dd></div><div data-zeigen style="--i:3"><dt>Fällung<small>Stück für Stück, auch neben dem Haus</small></dt><dd>ab 650 €</dd></div><div data-zeigen style="--i:0"><dt>Stubben fräsen<small>bis 30 Zentimeter unter den Rasen</small></dt><dd>ab 120 €</dd></div></dl></div>
+    <div class="li__text"><h2 class="titel" id="leist-t" data-zeigen>Leistungen</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Baumkontrolle<small>mit Protokoll für Versicherung und Stadt</small></dt><dd>ab 95 €</dd></div><div data-zeigen style="--i:1"><dt>Totholz entfernen<small>bevor es von allein kommt</small></dt><dd>ab 280 €</dd></div><div data-zeigen style="--i:2"><dt>Kronenschnitt<small>auslichten, einkürzen, vom Dach weg</small></dt><dd>ab 390 €</dd></div><div data-zeigen style="--i:3"><dt>Fällung<small>Stück für Stück, auch neben dem Haus</small></dt><dd>ab 650 €</dd></div><div data-zeigen style="--i:0"><dt>Stubben fräsen<small>bis 30 Zentimeter unter den Rasen</small></dt><dd>ab 120 €</dd></div></dl></div>
     <div class="leist__bild li__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/schnitt-800.avif 800w, assets/img/schnitt-1200.avif 1200w, assets/img/schnitt-1800.avif 1800w" sizes="(max-width: 900px) 92vw, 50vw"><img src="assets/img/schnitt-1200.webp" width="1800" height="1351" alt="Kletterer schneidet Äste in einer kahlen Baumkrone" style="background:#7f7872" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
 <section class="voll" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/krone-hoch-560.avif 560w, assets/img/krone-hoch-840.avif 840w, assets/img/krone-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/krone-hoch-840.webp"><source type="image/avif" srcset="assets/img/krone-1280.avif 1280w, assets/img/krone-1920.avif 1920w, assets/img/krone-2560.avif 2560w" sizes="100vw"><img src="assets/img/krone-1920.webp" width="2560" height="1440" alt="Zwei Kletterer in der kahlen Krone eines großen Baums vor grauem Himmel" style="background:#908c8c" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/krone-hoch-560.avif 560w, assets/img/krone-hoch-840.avif 840w, assets/img/krone-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/krone-hoch-840.webp"><source type="image/avif" srcset="assets/img/krone-1280.avif 1280w, assets/img/krone-1920.avif 1920w, assets/img/krone-2560.avif 2560w" sizes="100vw"><img src="assets/img/krone-1920.webp" width="2560" height="1440" alt="Zwei Kletterer in der kahlen Krone eines großen Baums vor grauem Himmel" style="background:#908c8c" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So läuft es ab</h2>
     <ol class="weg"><li data-zeigen><h3>Anschauen</h3><p>Wir kommen vorbei, sehen uns Stamm, Wurzeln und Krone an und nennen einen Festpreis.</p></li><li data-zeigen style="--i:1"><h3>Nachfragen</h3><p>Manche Bäume stehen unter Schutz. Den Antrag bei der Stadt machen wir mit Ihnen zusammen.</p></li><li data-zeigen style="--i:2"><h3>Schneiden</h3><p>Am Abend ist geharkt. Holz und Hackschnitzel dürfen Sie behalten.</p></li></ol></div>
@@ -130,5 +128,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

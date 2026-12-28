@@ -405,3 +405,26 @@ fieldset.feld { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 }
 
 @media (max-width: 640px) { .nav__in > .btn { display: none; } }
+
+/* === FILM === ruhige Videos im Hintergrund, laufen ohne Ton und lassen sich anhalten */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms ease-out; pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.film__knopf { position: absolute; z-index: 3; right: var(--side); top: calc(var(--nav-h) + var(--util-h) + 14px); width: 44px; height: 44px; padding: 0; display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55); background: rgb(12 13 14 / 0.62); color: #fff; cursor: pointer; touch-action: manipulation; transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease-out; }
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: 100ms; }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(12 13 14 / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an, .film__knopf[data-steht] .film__aus { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.hero__bild > .film, .band__bild > .film { z-index: 0; }
+.hero__bild::after { z-index: 1; }
+.hero__text { max-width: none; }
+.hero__text .t-hero { font-size: clamp(56px, 10.6vw, 220px); line-height: .84; letter-spacing: -.035em; max-width: none; }
+.band { position: relative; grid-template-columns: 1fr; min-height: 100svh; align-items: end; overflow: hidden; isolation: isolate; }
+.band__bild { position: absolute; inset: 0; z-index: -1; aspect-ratio: auto; }
+.band__bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,13,14,.92) 0, rgba(12,13,14,.62) 40%, rgba(12,13,14,.1) 76%); }
+.band__bild > .film { z-index: 0; } .band__bild::after { z-index: 1; }
+.band .film__knopf { top: calc(var(--nav-h) + 20px); }
+.band__text .t-band { font-size: clamp(48px, 8.4vw, 170px); line-height: .88; letter-spacing: -.03em; }
+@media (max-width: 760px) { .hero__text .t-hero { font-size: clamp(48px, 15.4vw, 104px); } .band__text { padding-bottom: calc(var(--bar, 72px) + 40px); } }

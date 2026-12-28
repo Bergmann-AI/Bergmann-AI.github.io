@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-linie">
 <!--
   VORLAGE "Segelschule" (Bergmann AI). Fantasie-Marke "Segelschule Halbwind".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/boot-hoch-560.avif 560w, assets/img/boot-hoch-840.avif 840w, assets/img/boot-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/boot-hoch-840.webp"><source type="image/avif" srcset="assets/img/boot-1280.avif 1280w, assets/img/boot-1920.avif 1920w, assets/img/boot-2560.avif 2560w" sizes="100vw"><img src="assets/img/boot-1920.webp" width="2560" height="1440" alt="Segelboot mit einem Segel auf bewegtem Wasser unter grauem Himmel" style="background:#9eadaa" fetchpriority="high" decoding="async"></picture>
+<section class="held k-marke" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Segelboote auf dem Wasser am Abend" style="background:#79837d" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Segelschule am Dümmer</h1>
-    <div class="held__unten"><p class="held__lead">Nach einem Wochenende segeln Sie das erste Mal allein. Boot, Weste und Ölzeug bekommen Sie von uns.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#platz">Platz sichern</a><a class="knopf knopf--neben" href="#segeln">Gleich lossegeln</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Segelschule am&nbsp;Dümmer</h1><div class="held__info"><p class="held__lead">Nach einem Wochenende segeln Sie das erste Mal allein. Boot, Weste und Ölzeug bekommen Sie von uns.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#platz">Platz sichern</a><a class="knopf knopf--neben" href="#segeln">Gleich lossegeln</a></div><p class="held__gross" aria-hidden="true">Halbwind</p></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="see" id="segeln" aria-labelledby="see-t" data-see>
@@ -84,12 +82,12 @@
 <section class="kurse teil li-rand li-links" id="kurse" aria-labelledby="kurse-t">
   <div class="wrap kurse__in">
     <div class="kurse__bild li__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/schoner-800.avif 800w, assets/img/schoner-1200.avif 1200w, assets/img/schoner-1800.avif 1800w, assets/img/schoner-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 42vw"><img src="assets/img/schoner-1200.webp" width="2400" height="1800" alt="Weißes Segelschiff mit zwei Masten auf ruhigem Wasser" style="background:#5e7899" loading="lazy" decoding="async"></picture></div>
-    <div class="li__text"><h2 class="titel" id="kurse-t" data-zeigen>Kurse</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Schnuppertag<small>fünf Stunden, drei Leute je Boot</small></dt><dd>79 €</dd></div><div data-zeigen style="--i:1"><dt>Wochenendkurs<small>zwei Tage, danach segeln Sie allein</small></dt><dd>249 €</dd></div><div data-zeigen style="--i:2"><dt>Segelschein<small>fünf Tage Praxis, Theorie abends, ohne Prüfungsgebühr</small></dt><dd>449 €</dd></div><div data-zeigen style="--i:3"><dt>Kinderkurs<small>fünf Vormittage in den Ferien, ab acht Jahren</small></dt><dd>219 €</dd></div><div data-zeigen style="--i:0"><dt>Boot leihen<small>zwei Stunden, mit Schein oder nach unserem Kurs</small></dt><dd>38 €</dd></div></dl></div>
+    <div class="li__text"><h2 class="titel" id="kurse-t" data-zeigen>Kurse</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Schnuppertag<small>fünf Stunden, drei Leute je Boot</small></dt><dd>79 €</dd></div><div data-zeigen style="--i:1"><dt>Wochenendkurs<small>zwei Tage, danach segeln Sie allein</small></dt><dd>249 €</dd></div><div data-zeigen style="--i:2"><dt>Segelschein<small>fünf Tage Praxis, Theorie abends, ohne Prüfungsgebühr</small></dt><dd>449 €</dd></div><div data-zeigen style="--i:3"><dt>Kinderkurs<small>fünf Vormittage in den Ferien, ab acht Jahren</small></dt><dd>219 €</dd></div><div data-zeigen style="--i:0"><dt>Boot leihen<small>zwei Stunden, mit Schein oder nach unserem Kurs</small></dt><dd>38 €</dd></div></dl></div>
   </div>
 </section>
 
 <section class="voll" id="tag" aria-labelledby="tag-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/deck-hoch-560.avif 560w, assets/img/deck-hoch-840.avif 840w, assets/img/deck-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/deck-hoch-840.webp"><source type="image/avif" srcset="assets/img/deck-1280.avif 1280w, assets/img/deck-1920.avif 1920w, assets/img/deck-2560.avif 2560w" sizes="100vw"><img src="assets/img/deck-1920.webp" width="2560" height="1439" alt="Deck eines Segelboots bei Sonnenuntergang auf dem Wasser" style="background:#8d6952" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/deck-hoch-560.avif 560w, assets/img/deck-hoch-840.avif 840w, assets/img/deck-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/deck-hoch-840.webp"><source type="image/avif" srcset="assets/img/deck-1280.avif 1280w, assets/img/deck-1920.avif 1920w, assets/img/deck-2560.avif 2560w" sizes="100vw"><img src="assets/img/deck-1920.webp" width="2560" height="1439" alt="Deck eines Segelboots bei Sonnenuntergang auf dem Wasser" style="background:#8d6952" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="tag-t" data-zeigen>So läuft ein Schnuppertag</h2>
     <ol class="weg"><li data-zeigen><h3>9 Uhr</h3><p>Kaffee am Steg, Weste anpassen, Wetter ansehen.</p></li><li data-zeigen style="--i:1"><h3>10 Uhr</h3><p>Segel setzen und raus. Jeder ist nach zwanzig Minuten am Steuer.</p></li><li data-zeigen style="--i:2"><h3>12 Uhr</h3><p>Wenden, bis es klappt. Dann Halbwind, das macht am meisten Spaß.</p></li><li data-zeigen style="--i:3"><h3>14 Uhr</h3><p>Anlegen, Segel einpacken, Pommes. Bei Flaute bekommen Sie einen neuen Tag.</p></li></ol></div>
@@ -102,7 +100,7 @@
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="2 3 4 5"><dt>Di bis Fr</dt><dd>13–18 Uhr</dd></div><div data-tage="6 0"><dt>Wochenende</dt><dd>9–18 Uhr</dd></div><div data-tage="1"><dt>Montag</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Seestraße,+Lembruch+am+Dümmer" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="steg@halbwind.example" data-betreff="Kursplatz" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
       <fieldset class="feld feld--breit"><legend>Welcher Kurs?</legend><div class="chips"><label class="chip"><input type="radio" name="Kurs" value="Schnuppertag" checked><span>Schnuppertag</span></label><label class="chip"><input type="radio" name="Kurs" value="Wochenendkurs"><span>Wochenendkurs</span></label><label class="chip"><input type="radio" name="Kurs" value="Segelschein"><span>Segelschein</span></label><label class="chip"><input type="radio" name="Kurs" value="Kinderkurs"><span>Kinderkurs</span></label><label class="chip"><input type="radio" name="Kurs" value="Gutschein"><span>Gutschein</span></label></div></fieldset>
-      <div class="feld"><label for="f-wunschtag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-wunschtag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
       <div class="feld"><label for="f-personen">Personen <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-personen"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-personen" aria-live="polite"></p></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
@@ -129,5 +127,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

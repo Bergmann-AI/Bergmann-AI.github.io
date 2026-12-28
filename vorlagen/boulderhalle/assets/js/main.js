@@ -234,7 +234,20 @@
   }
 
   /* Route zeigen: vom Griff aus wird alles andere grau. Nochmal tippen bringt die Farben zurück */
+  /* Mitmach-Abschnitt: selbst startende Bewegungen warten, bis er zu sehen ist */
+  var SP = (function () {
+    var s = document.getElementById('ausprobieren'), w = window, q = [], z = 0;
+    var da = !s || !('IntersectionObserver' in w) || document.documentElement.classList.contains('statisch');
+    if (!da) new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); da = true; q.forEach(function (a) { if (!a.weg) a.n = a.r ? w.requestAnimationFrame(a.f) : w.setTimeout(a.f, a.ms); }); }, { threshold: 0.35 }).observe(s);
+    function spaeter(f, ms, r) { var a = { f: f, ms: ms, r: r, id: --z }; q.push(a); return a.id; }
+    return {
+      t: function (f, ms) { return da ? w.setTimeout(f, ms) : spaeter(f, ms); },
+      r: function (f) { return da ? w.requestAnimationFrame(f) : spaeter(f, 0, true); },
+      c: function (id) { if (id < 0) { var a = q[-id - 1]; a.weg = true; w.clearTimeout(a.n); } else w.clearTimeout(id); }
+    };
+  })();
   function routen() {
+    var setTimeout = SP.t, clearTimeout = SP.c, requestAnimationFrame = SP.r;
     var box = document.querySelector('[data-routen]');
     if (!box) return;
     var griffe = Array.prototype.slice.call(box.querySelectorAll('[data-ort]')), lagen = Array.prototype.slice.call(box.querySelectorAll('.route')), text = box.querySelector('[data-routentext]'), anfang = text.textContent, an = -1, oben = 1, beruehrt = false;
@@ -245,7 +258,7 @@
       var l = lagen[an], b = l.querySelector('img'); b.loading = 'eager';
       (b.decode ? b.decode().catch(function () {}) : Promise.resolve()).then(function () {
         if (an !== i) return;
-        l.style.transition = 'none'; l.classList.remove('ist-an'); l.style.setProperty('--ort', griffe[i].dataset.ort); l.style.zIndex = -1; l.parentNode.insertBefore(l, box.querySelector('.held__blende')); l.getBoundingClientRect(); l.style.transition = ''; l.classList.add('ist-an');
+        l.style.transition = 'none'; l.classList.remove('ist-an'); l.style.setProperty('--ort', griffe[i].dataset.ort); l.style.zIndex = -1; l.parentNode.insertBefore(l, box.querySelector('.spiel__blende')); l.getBoundingClientRect(); l.style.transition = ''; l.classList.add('ist-an');
         setTimeout(function () { if (an === i) lagen.forEach(function (z) { if (z !== l) z.classList.remove('ist-an'); }); }, 1100);
       });
       text.textContent = griffe[an].textContent + ': ' + griffe[an].dataset.text;

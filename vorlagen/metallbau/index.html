@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-linien n-standard">
 <!--
   VORLAGE "Metallbau" (Bergmann AI). Fantasie-Marke "Metallbau Nahtwerk".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/schweisser-hoch-560.avif 560w, assets/img/schweisser-hoch-840.avif 840w, assets/img/schweisser-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/schweisser-hoch-840.webp"><source type="image/avif" srcset="assets/img/schweisser-1280.avif 1280w, assets/img/schweisser-1920.avif 1920w, assets/img/schweisser-2560.avif 2560w" sizes="100vw"><img src="assets/img/schweisser-1920.webp" width="2560" height="1439" alt="Ein Schweißer mit Helm führt den Brenner, rechts sprühen Funken" style="background:#445764" fetchpriority="high" decoding="async"></picture>
+<section class="held k-oben" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-568.avif 568w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-568.webp 568w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1798.avif 1798w" sizes="100vw"><img src="assets/img/film-1798.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1798.webp 1798w" sizes="100vw" width="1798" height="1012" alt="Metall wird mit der Flamme erhitzt" style="background:#5f5b47" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Metallbau <br>in Ennigerloh</h1>
-    <div class="held__unten"><p class="held__lead">Geländer, Treppen und Tore nach Maß. Wir messen bei Ihnen, bauen in der Werkstatt und montieren selbst.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfragen">Aufmaß anfragen</a><a class="knopf knopf--neben" href="#gelaender">Geländer planen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Metallbau in&nbsp;Ennigerloh</h1><div class="held__info"><p class="held__lead">Geländer, Treppen und Tore nach Maß. Wir messen bei Ihnen, bauen in der Werkstatt und montieren selbst.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfragen">Aufmaß anfragen</a><a class="knopf knopf--neben" href="#gelaender">Geländer planen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="bau" id="gelaender" aria-labelledby="gelaender-t" data-gelaender>
@@ -113,6 +111,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Nahtwerk</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -121,5 +120,6 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
 </body>
 </html>

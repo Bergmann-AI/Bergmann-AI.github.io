@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-flach n-linie">
 <!--
   VORLAGE "Tonstudio" (Bergmann AI). Fantasie-Marke "Tonstudio Zweite Strophe".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/mikro-hoch-560.avif 560w, assets/img/mikro-hoch-840.avif 840w, assets/img/mikro-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/mikro-hoch-840.webp"><source type="image/avif" srcset="assets/img/mikro-1280.avif 1280w, assets/img/mikro-1920.avif 1920w, assets/img/mikro-2560.avif 2560w" sizes="100vw"><img src="assets/img/mikro-1920.webp" width="2560" height="1439" alt="Studiomikrofon mit Spinne und Popschutz in einem dunklen Raum" style="background:#20201b" fetchpriority="high" decoding="async"></picture>
+<section class="held k-oben" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Mikrofon im Gegenlicht" style="background:#836d52" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Tonstudio in Geseke</h1>
-    <div class="held__unten"><p class="held__lead">Für Bands, Stimmen und Podcasts. Eine Stunde mit Tonmeister kostet 65 €, der erste Kaffee ist drin.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#mischen">Selbst mischen</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Tonstudio in&nbsp;Geseke</h1><div class="held__info"><p class="held__lead">Für Bands, Stimmen und Podcasts. Eine Stunde mit Tonmeister kostet 65 €, der erste Kaffee ist drin.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Termin anfragen</a><a class="knopf knopf--neben" href="#mischen">Selbst mischen</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="misch" id="mischen" aria-labelledby="misch-t" data-misch>
@@ -76,13 +74,13 @@
 
 <section class="preise teil" id="preise" aria-labelledby="preise-t">
   <div class="wrap preise__in">
-    <div><h2 class="titel" id="preise-t" data-zeigen>Preise</h2><dl class="liste"><div data-zeigen style="--i:0"><dt>Stunde<small>mit Tonmeister, alle Mikrofone</small></dt><dd>65 €</dd></div><div data-zeigen style="--i:1"><dt>Studiotag<small>acht Stunden, bis fünf Leute</small></dt><dd>480 €</dd></div><div data-zeigen style="--i:2"><dt>Mischen<small>ein Lied, zwei Korrekturrunden</small></dt><dd>ab 220 €</dd></div><div data-zeigen style="--i:3"><dt>Mastern<small>fertig für Streaming und Vinyl</small></dt><dd>60 €</dd></div><div data-zeigen style="--i:0"><dt>Podcast<small>eine Folge, zwei Stimmen, geschnitten</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Geschenk<small>Zwei Stunden und ein fertiges Lied</small></dt><dd>189 €</dd></div></dl></div>
+    <div><h2 class="titel" id="preise-t" data-zeigen>Preise</h2><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Stunde<small>mit Tonmeister, alle Mikrofone</small></dt><dd>65 €</dd></div><div data-zeigen style="--i:1"><dt>Studiotag<small>acht Stunden, bis fünf Leute</small></dt><dd>480 €</dd></div><div data-zeigen style="--i:2"><dt>Mischen<small>ein Lied, zwei Korrekturrunden</small></dt><dd>ab 220 €</dd></div><div data-zeigen style="--i:3"><dt>Mastern<small>fertig für Streaming und Vinyl</small></dt><dd>60 €</dd></div><div data-zeigen style="--i:0"><dt>Podcast<small>eine Folge, zwei Stimmen, geschnitten</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Geschenk<small>Zwei Stunden und ein fertiges Lied</small></dt><dd>189 €</dd></div></dl></div>
     <div class="preise__bild"><picture class="foto"><source type="image/avif" srcset="assets/img/regie-800.avif 800w, assets/img/regie-1200.avif 1200w, assets/img/regie-1800.avif 1800w, assets/img/regie-2400.avif 2400w" sizes="(max-width: 900px) 92vw, 46vw"><img src="assets/img/regie-1200.webp" width="2400" height="1800" alt="Regieraum mit großen Lautsprechern, Mischpult und Holztisch" style="background:#70513c" loading="lazy" decoding="async"></picture></div>
   </div>
 </section>
 
 <section class="voll" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/pult-hoch-560.avif 560w, assets/img/pult-hoch-840.avif 840w, assets/img/pult-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/pult-hoch-840.webp"><source type="image/avif" srcset="assets/img/pult-1280.avif 1280w, assets/img/pult-1920.avif 1920w, assets/img/pult-2560.avif 2560w" sizes="100vw"><img src="assets/img/pult-1920.webp" width="2560" height="1440" alt="Schieberegler eines Mischpults in Schwarzweiß" style="background:#888888" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/pult-hoch-560.avif 560w, assets/img/pult-hoch-840.avif 840w, assets/img/pult-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/pult-hoch-840.webp"><source type="image/avif" srcset="assets/img/pult-1280.avif 1280w, assets/img/pult-1920.avif 1920w, assets/img/pult-2560.avif 2560w" sizes="100vw"><img src="assets/img/pult-1920.webp" width="2560" height="1440" alt="Schieberegler eines Mischpults in Schwarzweiß" style="background:#888888" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende" aria-hidden="true"></div>
   <div class="wrap voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Vom Proberaum zum fertigen Lied</h2>
     <ol class="weg"><li data-zeigen><h3>Vorhören</h3><p>Schicken Sie uns eine Handyaufnahme. Wir sagen, wie viele Stunden Sie brauchen.</p></li><li data-zeigen style="--i:1"><h3>Aufnehmen</h3><p>Zusammen oder nacheinander. Eine eingespielte Band schafft oft ein Lied am Tag.</p></li><li data-zeigen style="--i:2"><h3>Mischen</h3><p>Das machen wir allein. Sie hören zu Hause und im Auto und sagen, was fehlt.</p></li><li data-zeigen style="--i:3"><h3>Mitnehmen</h3><p>Alle Dateien gehören Ihnen, auch die einzelnen Spuren.</p></li></ol></div>
@@ -96,7 +94,7 @@
     <form class="form" data-form data-empfaenger="regie@zweite-strophe.example" data-betreff="Studiotermin" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
       <fieldset class="feld feld--breit"><legend>Was haben Sie vor?</legend><div class="chips"><label class="chip"><input type="radio" name="Vorhaben" value="Ein Lied" checked><span>Ein Lied</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Mehrere Lieder"><span>Mehrere Lieder</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Podcast"><span>Podcast</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Sprecher"><span>Sprecher</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Geschenk"><span>Geschenk</span></label></div></fieldset>
       <div class="feld"><label for="f-personen">Wie viele Leute? <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-personen"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-personen" aria-live="polite"></p></div>
-      <div class="feld"><label for="f-wunschtag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-wunschtag">Wunschtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-wunschtag" name="Wunschtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-wunschtag"></div><p class="fehler" id="e-f-wunschtag" aria-live="polite"></p></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
       <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
@@ -114,6 +112,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Zweite Strophe</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -122,5 +121,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

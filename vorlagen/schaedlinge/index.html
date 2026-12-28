@@ -18,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-standard">
 <!--
   VORLAGE "Schädlingsbekämpfung" (Bergmann AI). Fantasie-Marke "Schädlingsbekämpfung Lichtan".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -56,14 +56,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/wespe-hoch-560.avif 560w, assets/img/wespe-hoch-840.avif 840w, assets/img/wespe-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/wespe-hoch-840.webp"><source type="image/avif" srcset="assets/img/wespe-1280.avif 1280w, assets/img/wespe-1920.avif 1920w, assets/img/wespe-2560.avif 2560w" sizes="100vw"><img src="assets/img/wespe-1920.webp" width="2560" height="1440" alt="Wespe von vorn in warmem Licht" style="background:#976e3d" fetchpriority="high" decoding="async"></picture>
+<section class="held k-balken" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Ameisen laufen über Holz" style="background:#756253" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Kammerjäger in Lage</h1>
-    <div class="held__unten"><p class="held__lead">Festpreis am Telefon, bevor jemand losfährt. Wespen ab 149 €, meist am selben Tag. Auf Wunsch ohne Aufschrift am Auto.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Hilfe anfragen</a><a class="knopf knopf--neben" href="#licht">Welches Tier ist es?</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__band"><div class="wrap"><div class="held__mess"><h1 class="held__titel">Kammerjäger in&nbsp;Lage</h1></div><div><div class="held__info"><p class="held__lead">Festpreis am Telefon, bevor jemand losfährt. Wespen ab 149 €, meist am selben Tag. Auf Wunsch ohne Aufschrift am Auto.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Hilfe anfragen</a><a class="knopf knopf--neben" href="#licht">Welches Tier ist es?</a></div></div></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="nacht" id="licht" aria-labelledby="licht-t" data-nacht data-tiere='{"schabe": ["Laufen weg, sobald es hell wird", "Wer eine sieht, hat meist viele. Köder in die Ritzen, Kontrolle nach zwei und sechs Wochen.", "ab 180 €", "heute noch melden"], "ameise": ["Halten sich an ihre Straße", "Sprühen verteilt nur das Volk. Wir legen Köder auf die Straße, den Rest tragen sie selbst ins Nest.", "ab 120 €", "diese Woche reicht"], "wespe": ["Mögen die Lampe sogar", "Oft kann das Nest bleiben oder umziehen. Töten ohne Grund ist verboten, bei Hornissen braucht es eine Genehmigung.", "ab 149 €", "am selben Tag"], "maus": ["Passen durch jeden Spalt ab 6 mm", "Fallen stellen, Löcher finden, zumachen. Ohne das Zumachen kommen die nächsten.", "ab 190 €", "diese Woche"]}'>
@@ -78,7 +76,7 @@
 <section class="fest teil edel-dunkel ton-d" id="preise" aria-labelledby="preise-t">
   <div class="wrap">
     <h2 class="titel" id="preise-t" data-zeigen>Was es kostet</h2>
-    <div class="fest__in"><dl class="liste"><div data-zeigen style="--i:0"><dt>Wespennest umsiedeln<small>frei hängend, bis 3 m Höhe</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Ameisen im Haus<small>Köder und eine Kontrolle</small></dt><dd>120 €</dd></div><div data-zeigen style="--i:2"><dt>Mäuse oder Ratten<small>Fallen, drei Besuche, Löcher zu</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:3"><dt>Schaben<small>Köder, Kontrolle nach 2 und 6 Wochen</small></dt><dd>180 €</dd></div><div data-zeigen style="--i:0"><dt>Bettwanzen<small>je Zimmer, zwei Behandlungen</small></dt><dd>320 €</dd></div><div data-zeigen style="--i:1"><dt>Motten<small>Kleider oder Lebensmittel</small></dt><dd>130 €</dd></div></dl>
+    <div class="fest__in"><dl class="liste" data-merken><div data-zeigen style="--i:0"><dt>Wespennest umsiedeln<small>frei hängend, bis 3 m Höhe</small></dt><dd>149 €</dd></div><div data-zeigen style="--i:1"><dt>Ameisen im Haus<small>Köder und eine Kontrolle</small></dt><dd>120 €</dd></div><div data-zeigen style="--i:2"><dt>Mäuse oder Ratten<small>Fallen, drei Besuche, Löcher zu</small></dt><dd>190 €</dd></div><div data-zeigen style="--i:3"><dt>Schaben<small>Köder, Kontrolle nach 2 und 6 Wochen</small></dt><dd>180 €</dd></div><div data-zeigen style="--i:0"><dt>Bettwanzen<small>je Zimmer, zwei Behandlungen</small></dt><dd>320 €</dd></div><div data-zeigen style="--i:1"><dt>Motten<small>Kleider oder Lebensmittel</small></dt><dd>130 €</dd></div></dl>
     <div class="fest__gut"><h3 data-zeigen>Darauf können Sie bestehen</h3><ul><li data-zeigen style="--i:1">Der Preis steht vor der Fahrt fest, mit Anfahrt und Mehrwertsteuer.</li><li data-zeigen style="--i:2">Sie erfahren, welches Mittel wo liegt und wann Kinder und Tiere wieder ins Zimmer dürfen.</li><li data-zeigen style="--i:3">Kommt das Tier in vier Wochen wieder, kommen wir ohne neue Rechnung.</li></ul></div></div>
   </div>
 </section>
@@ -115,6 +113,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Lichtan</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -123,5 +122,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

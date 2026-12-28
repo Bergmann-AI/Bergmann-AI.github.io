@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-flach n-standard">
 <!--
   VORLAGE "Handyreparatur" (Bergmann AI). Fantasie-Marke "Handywerkstatt Heilglas".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/werkbank-hoch-560.avif 560w, assets/img/werkbank-hoch-840.avif 840w, assets/img/werkbank-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/werkbank-hoch-840.webp"><source type="image/avif" srcset="assets/img/werkbank-1280.avif 1280w, assets/img/werkbank-1920.avif 1920w, assets/img/werkbank-2560.avif 2560w" sizes="100vw"><img src="assets/img/werkbank-1920.webp" width="2560" height="1439" alt="Hände in schwarzen Handschuhen lösen das Display von einem geöffneten Smartphone" style="background:#484543" fetchpriority="high" decoding="async"></picture>
+<section class="held k-balken" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Handy in der Hand" style="background:#613f34" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Handyreparatur in Herford</h1>
-    <div class="held__unten"><p class="held__lead">Display meist in einer Stunde, Akku in dreißig Minuten. Ohne Termin, Sie können warten.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#preis">Preis ansehen</a><a class="knopf knopf--neben" href="#termin">So vorbeibringen</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__band"><div class="wrap"><div class="held__mess"><h1 class="held__titel">Handyreparatur in&nbsp;Herford</h1></div><div><div class="held__info"><p class="held__lead">Display meist in einer Stunde, Akku in dreißig Minuten. Ohne Termin, Sie können warten.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#preis">Preis ansehen</a><a class="knopf knopf--neben" href="#termin">So vorbeibringen</a></div></div></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="wert" id="preis" aria-labelledby="preis-t" data-wert-box data-teil="0" data-modelle='{"iPhone 12":[190,139,69,79,99,89],"iPhone 13":[280,169,79,89,119,99],"iPhone 14":[370,219,89,99,139,119],"iPhone 15":[470,299,117,109,159,139],"iPhone 16":[620,409,126,119,189,149],"Galaxy A54":[160,129,69,69,79,59],"Galaxy S22":[210,199,79,79,109,69],"Galaxy S23":[320,219,89,79,119,79],"Galaxy S24":[430,231,92,89,129,89],"Pixel 8":[300,209,89,89,119,89]}'>
@@ -81,7 +79,7 @@
 </section>
 
 <section class="voll ab ab-seite ab-rechts" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild ab__bild"><source type="image/avif" srcset="assets/img/zange-hoch-560.avif 560w, assets/img/zange-hoch-840.avif 840w, assets/img/zange-hoch-1080.avif 1080w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="assets/img/zange-hoch-840.webp" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/avif" srcset="assets/img/zange-1280.avif 1280w, assets/img/zange-1920.avif 1920w, assets/img/zange-2560.avif 2560w" sizes="100vw"><img src="assets/img/zange-1920.webp" width="2560" height="1440" alt="Hände in blauen Handschuhen arbeiten mit der Pinzette an einem geöffneten Smartphone" style="background:#a4b0b8" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild ab__bild film-feld"><picture><source type="image/avif" srcset="assets/img/zange-hoch-560.avif 560w, assets/img/zange-hoch-840.avif 840w, assets/img/zange-hoch-1080.avif 1080w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="assets/img/zange-hoch-840.webp" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/avif" srcset="assets/img/zange-1280.avif 1280w, assets/img/zange-1920.avif 1920w, assets/img/zange-2560.avif 2560w" sizes="100vw"><img src="assets/img/zange-1920.webp" width="2560" height="1440" alt="Hände in blauen Handschuhen arbeiten mit der Pinzette an einem geöffneten Smartphone" style="background:#a4b0b8" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende ab__blende" aria-hidden="true"></div>
   <div class="wrap ab__in voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>Ihre Fotos <br>bleiben Ihre</h2>
     <ol class="weg"><li data-zeigen><h3>Zeigen</h3><p>Wir prüfen am Tresen, was wirklich kaputt ist. Das kostet nichts.</p></li><li data-zeigen style="--i:1"><h3>Kein Code nötig</h3><p>Für Display, Akku und Buchse brauchen wir Ihren PIN nicht. Stellen Sie den Reparaturmodus an.</p></li><li data-zeigen style="--i:2"><h3>Warten</h3><p>Kaffee steht da. Das alte Teil bekommen Sie auf Wunsch mit.</p></li><li data-zeigen style="--i:3"><h3>Testen</h3><p>Touch, Ton, Kamera, Laden: Sie prüfen mit, bevor Sie zahlen. Zwölf Monate Garantie auf das neue Teil.</p></li></ol></div>
@@ -95,7 +93,7 @@
     <form class="form" data-form data-empfaenger="tresen@heilglas.example" data-betreff="Anfrage Handyreparatur" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schreiben zurück, ob das Teil da ist. Bis gleich in Herford." novalidate>
       <div class="feld"><label for="f-modell">Modell <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-modell" name="Modell" type="text" autocomplete="off" required data-pruefen data-leer="Bitte tragen Sie hier etwas ein." aria-describedby="e-f-modell"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-modell" aria-live="polite"></p></div>
       <div class="feld"><label for="f-schaden">Was ist kaputt?</label><select id="f-schaden" name="Schaden"><option>Display</option><option>Akku</option><option>Ladebuchse</option><option>Kamera</option><option>Rückglas</option><option>Wasser</option><option>Weiß ich nicht</option></select></div>
-      <div class="feld"><label for="f-datum">Wann kommen Sie?</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-datum">Wann kommen Sie?</label><div class="feld__zeile"><input data-tagwahl id="f-datum" name="Datum" type="date"></div></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Andere Nummer, falls Ihr Handy aus ist</label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" data-pruefen aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
@@ -113,6 +111,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Gebrauchtwerte, Dauer, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Heilglas</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -121,5 +120,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

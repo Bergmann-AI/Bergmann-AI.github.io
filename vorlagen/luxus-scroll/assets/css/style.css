@@ -821,3 +821,22 @@ fieldset.field > .chips { clear: both; }
 .is-handy .trip__note, .is-handy .ticket__seats { font-size: 14px; }
 .is-handy .finale__lead { font-size: 16px; }
 .is-handy .ticket__facts dt { font-size: 12px; }
+
+/* === FILM === ruhige Videos im Hintergrund, laufen ohne Ton und lassen sich anhalten */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms ease-out; pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.film__knopf { position: absolute; z-index: 3; right: clamp(18px, 3vw, 48px); top: auto; width: 44px; height: 44px; padding: 0; display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55); background: rgb(12 12 14 / 0.62); color: #fff; cursor: pointer; touch-action: manipulation; transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease-out; }
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: 100ms; }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(12 12 14 / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an, .film__knopf[data-steht] .film__aus { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.finale { padding-top: 0; }
+.finale__film { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; overflow: hidden; isolation: isolate; margin-bottom: 9vh; }
+.finale__film picture, .finale__film picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.finale__film > .film { z-index: -2; }
+.finale__film::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--dark) 0, rgb(12 12 14 / 0.58) 20%, rgb(12 12 14 / 0.6) 70%, var(--dark) 100%); }
+.finale__film .film__knopf { bottom: 13vh; }
+.finale__film .kicker { color: #fff; }

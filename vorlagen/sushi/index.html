@@ -12,8 +12,6 @@
   <link rel="preload" href="assets/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
@@ -25,7 +23,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="b-vorhang n-mitte">
 <!--
   VORLAGE "Sushi-Restaurant" (Bergmann AI). Fantasie-Marke "Tellerrand Sushi".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -59,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1439" alt="Hände schneiden ein Stück Lachs auf einem Holzbrett" style="background:#542d14" fetchpriority="high" decoding="async"></picture>
+<section class="held k-oben" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Sushi auf dem Laufband" style="background:#695344" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Running Sushi in&nbsp;Dortmund</h1>
-    <div class="held__reihe"><p class="held__lead">Platz nehmen, zugreifen, Teller stapeln. Vom Band ab 3,50 €, oder alles auch zum Mitnehmen.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a><a class="knopf knopf--neben" href="#band">Ans Band</a></div></div>
-  </div>
+  <div class="wrap held__text"><h1 class="held__titel">Running Sushi in&nbsp;Dortmund</h1><div class="held__info"><p class="held__lead">Platz nehmen, zugreifen, Teller stapeln. Vom Band ab 3,50 €, oder alles auch zum Mitnehmen.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#tisch">Tisch reservieren</a><a class="knopf knopf--neben" href="#band">Ans Band</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="band" id="band" aria-labelledby="band-t" data-band>
@@ -129,7 +125,7 @@
     </div>
     <form class="form" data-form data-empfaenger="tisch@tellerrand-sushi.example" data-betreff="Anfrage Tellerrand" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Der Tisch gilt, sobald wir ihn bestätigt haben." novalidate>
       <fieldset class="feld feld--breit"><legend>Was möchten Sie?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Tisch am Band" checked><span>Tisch am Band</span></label><label class="chip"><input type="radio" name="Anliegen" value="Tisch ohne Band"><span>Tisch ohne Band</span></label><label class="chip"><input type="radio" name="Anliegen" value="Mitnehmen"><span>Mitnehmen</span></label></div></fieldset>
-      <div class="feld"><label for="f-datum">Datum <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-datum">Datum <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-datum" name="Datum" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-datum"></div><p class="fehler" id="e-f-datum" aria-live="polite"></p></div>
       <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select></div>
       <div class="feld"><label for="f-personen">Personen</label><div class="feld__zeile"><input id="f-personen" name="Personen" type="number" inputmode="numeric"></div></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
@@ -148,6 +144,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Speisen, Preise, Öffnungszeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Tellerrand</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -156,6 +153,8 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 <script src="assets/js/edel.js" defer></script>
 </body>
 </html>

@@ -19,11 +19,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-standard">
 <!--
   VORLAGE "Hörakustiker" (Bergmann AI). Fantasie-Marke "Hörakustik Leisetritt".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -57,14 +57,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/profil-hoch-560.avif 560w, assets/img/profil-hoch-840.avif 840w, assets/img/profil-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/profil-hoch-840.webp"><source type="image/avif" srcset="assets/img/profil-1280.avif 1280w, assets/img/profil-1920.avif 1920w, assets/img/profil-2560.avif 2560w" sizes="100vw"><img src="assets/img/profil-1920.webp" width="2560" height="1440" alt="Ein Hörgerät wird am Ohr einer Frau angepasst" style="background:#b4a7a3" fetchpriority="high" decoding="async"></picture>
+<section class="held k-karte k-rechts" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Mensch mit Kopfhörern am Fenster" style="background:#676165" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Hörgeräte in Lübbecke</h1>
-    <div class="held__unten"><p class="held__lead">Der Hörtest kostet nichts. Danach tragen Sie Hörgeräte vier Wochen zur Probe, zu Hause, im Auto und beim Familienessen.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Hörtest vereinbaren</a><a class="knopf knopf--neben" href="#hoeren">Was fehlt Ihnen?</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__karte"><h1 class="held__titel">Hörgeräte in&nbsp;Lübbecke</h1><div class="held__info"><p class="held__lead">Der Hörtest kostet nichts. Danach tragen Sie Hörgeräte vier Wochen zur Probe, zu Hause, im Auto und beim Familienessen.</p><p class="held__fakt"><span data-heute>Mo, Di, Do, Fr 9–18 Uhr</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Hörtest vereinbaren</a><a class="knopf knopf--neben" href="#hoeren">Was fehlt Ihnen?</a></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="hoeren" id="hoeren" aria-labelledby="hoeren-t" data-hoeren>
@@ -78,7 +76,7 @@
 </section>
 
 <section class="voll ab ab-seite ton-g" id="test" aria-labelledby="test-t">
-  <picture class="voll__bild ab__bild"><source type="image/avif" srcset="assets/img/test-hoch-560.avif 560w, assets/img/test-hoch-840.avif 840w, assets/img/test-hoch-1080.avif 1080w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="assets/img/test-hoch-840.webp" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/avif" srcset="assets/img/test-1280.avif 1280w, assets/img/test-1920.avif 1920w, assets/img/test-2560.avif 2560w" sizes="100vw"><img src="assets/img/test-1920.webp" width="2560" height="1440" alt="Eine Hörakustikerin setzt einer Kundin Kopfhörer für den Hörtest auf" style="background:#928278" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild ab__bild film-feld"><picture><source type="image/avif" srcset="assets/img/test-hoch-560.avif 560w, assets/img/test-hoch-840.avif 840w, assets/img/test-hoch-1080.avif 1080w" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/webp" srcset="assets/img/test-hoch-840.webp" sizes="(max-width: 900px) 100vw, 50vw"><source type="image/avif" srcset="assets/img/test-1280.avif 1280w, assets/img/test-1920.avif 1920w, assets/img/test-2560.avif 2560w" sizes="100vw"><img src="assets/img/test-1920.webp" width="2560" height="1440" alt="Eine Hörakustikerin setzt einer Kundin Kopfhörer für den Hörtest auf" style="background:#928278" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende ab__blende" aria-hidden="true"></div>
   <div class="wrap ab__in voll__in"><h2 class="titel" id="test-t" data-zeigen>Der Hörtest <br>dauert zwanzig Minuten</h2>
     <ol class="weg"><li data-zeigen><h3>Töne</h3><p>Kopfhörer auf, Knopf drücken, sobald Sie etwas hören. Rechts wird rot gezeichnet, links blau.</p></li><li data-zeigen style="--i:1"><h3>Wörter</h3><p>Sie sprechen Wörter nach, erst in Ruhe, dann mit Lärm dazu.</p></li><li data-zeigen style="--i:2"><h3>Kurve lesen</h3><p>Wir erklären Ihre Hörkurve. Ist alles gut, gehen Sie ohne Hörgerät nach Hause.</p></li><li data-zeigen style="--i:3"><h3>Arzt</h3><p>Für die Kasse brauchen Sie einmal die Verordnung aus der HNO-Praxis.</p></li></ol></div>
@@ -104,7 +102,7 @@
     <div class="termin__zeiten" data-zeigen style="--i:2"><dl class="zeiten"><div data-tage="1 2 4 5"><dt>Mo, Di, Do, Fr</dt><dd>9–18 Uhr</dd></div><div data-tage="3"><dt>Mi</dt><dd>9–13 Uhr</dd></div><div data-tage="6 0"><dt>Sa, So</dt><dd>geschlossen</dd></div></dl><p><a class="textlink" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="textlink" href="https://www.google.com/maps/dir/?api=1&destination=Lange+Straße,+Lübbecke" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ort"/></svg>Route planen</a></p></div></div>
     <form class="form" data-form data-empfaenger="ohr@leisetritt.example" data-betreff="Anfrage Hörtest" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir schreiben Ihnen eine Uhrzeit zurück, telefonieren müssen Sie dafür nicht." novalidate>
       <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Anliegen" value="Hörtest" checked><span>Hörtest</span></label><label class="chip"><input type="radio" name="Anliegen" value="Hörgerät ausprobieren"><span>Hörgerät ausprobieren</span></label><label class="chip"><input type="radio" name="Anliegen" value="Mein Gerät pfeift"><span>Mein Gerät pfeift</span></label><label class="chip"><input type="radio" name="Anliegen" value="Gehörschutz"><span>Gehörschutz</span></label></div></fieldset>
-      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input id="f-datum" name="Datum" type="date"></div></div>
+      <div class="feld"><label for="f-datum">Wunschtag</label><div class="feld__zeile"><input data-tagwahl id="f-datum" name="Datum" type="date"></div></div>
       <div class="feld"><label for="f-zeit">Tageszeit</label><select id="f-zeit" name="Zeit"><option>Vormittag</option><option>Nachmittag</option><option>Egal</option></select></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-e-mail">E-Mail <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
@@ -132,5 +130,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

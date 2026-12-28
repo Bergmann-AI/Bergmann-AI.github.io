@@ -205,22 +205,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: flex-end;
-  background: rgb(var(--schleier)); color: var(--held-ink);
-}
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
-  font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
-  font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
-  text-wrap: balance;
-}
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+
+
+
+
+
+
+
 .held__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
@@ -230,7 +221,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   background: #7fd694; vertical-align: 1px;
 }
 .held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
+
 .held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
@@ -374,9 +365,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  
+  
+  
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
   .held .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
@@ -424,7 +415,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    IT-Service: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font: 850 25px/1 var(--font-display); letter-spacing: -0.04em; } .marke__zeichen { width: 32px; height: 32px; }
-.held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0.5), rgb(var(--schleier) / 0) 26% 48%, rgb(var(--schleier) / 0.92) 92%); } .held__text { padding-bottom: 42px; } .held__titel { max-width: none; } .held__unten { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 40px; } .held__unten .held__lead { margin: 0; max-width: 50ch; font-size: clamp(18px, 1.450vw, 21px); } .held .held__unten .knoepfe { margin: 0; } .held .knopf--haupt { color: var(--accent-ink); }
+      .held .knopf--haupt { color: var(--accent-ink); }
 .kabel { scroll-margin-top: calc(var(--kopf-h) * -1); position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: #0b1220; color: #fff; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .kabel__bild, .kabel__bild img, .kabel__lein { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .kabel__in { position: absolute; left: 50%; translate: -50% 0; bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; pointer-events: none; } .kabel__in button { pointer-events: auto; flex: none; } .kabel .titel { color: #fff; font-size: clamp(32px, 3.700vw, 62px); } .kabel__stand { margin-top: 6px; font-size: 20px; min-height: 1.5em; }
 .aus__in { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px clamp(30px, 5vw, 90px); align-items: center; } .aus__bild { background: var(--ink); border-radius: 6px; padding: clamp(10px, 1.200vw, 20px); } .aus__bild canvas { display: block; width: 100%; height: auto; } .aus h3 { font: 700 26px/1.15 var(--font-display); letter-spacing: -0.02em; } .aus .wahl { margin-top: 14px; } .aus__zahl { margin: 24px 0; min-height: 8.600em; } .aus__zahl strong { display: block; font: 850 clamp(46px, 5vw, 86px)/1 var(--font-display); letter-spacing: -0.045em; } .aus__zahl span { display: block; margin-top: 8px; max-width: 40ch; }
 .preis__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 110px); align-items: center; } .preis { --rv: var(--ink); --rl: #b7c1cf; --rk: var(--accent); --rg: #fff; } .preis__zeile { display: flex; justify-content: space-between; align-items: baseline; margin-top: 28px; font-weight: 500; } .preis__zeile b { font: 850 34px/1 var(--font-display); } .preis .wahl { margin-top: 14px; } .preis__summe { margin: 24px 0 16px; } .preis__summe strong { display: block; font: 850 clamp(56px, 6vw, 104px)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; } .drin { margin: 0 0 26px; padding: 0; list-style: none; } .drin li { padding: 10px 0; border-top: 1px solid var(--line); transition: opacity .25s, color .25s; } .nur-basis [data-nur] { text-decoration: line-through; color: var(--muted); }
@@ -442,7 +433,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (max-width: 1000px) { .weg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .aus__in, .preis__in { grid-template-columns: minmax(0, 1fr); } .aus__zahl { min-height: 0; } }
-@media (max-width: 760px) { .held__titel { font-size: 15.500vw; } .held__text { padding-bottom: calc(var(--leiste-h) + 18px); } .held .held__unten .knoepfe { width: 100%; } .held .knopf--neben { flex: 1; } .kabel__in { bottom: calc(var(--leiste-h) + 16px); flex-direction: column; align-items: stretch; gap: 14px; } .kabel__stand { font-size: 18px; min-height: 3em; } .kabel .titel { font-size: 8.400vw; } .aus .wahl button, .preis .wahl button { flex: 1 1 auto; } }
+@media (max-width: 760px) {    .held .knopf--neben { flex: 1; } .kabel__in { bottom: calc(var(--leiste-h) + 16px); flex-direction: column; align-items: stretch; gap: 14px; } .kabel__stand { font-size: 18px; min-height: 3em; } .kabel .titel { font-size: 8.400vw; } .aus .wahl button, .preis .wahl button { flex: 1 1 auto; } }
 @media (max-width: 560px) { .weg { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 
 .fotos { position: relative; isolation: isolate; overflow: hidden; background: rgb(var(--schleier)); } .fotos__b { position: absolute; inset: 0; } .fotos__b:first-child { z-index: 1; } .fotos__b picture { display: block; width: 100%; height: 100%; } .fotos__b img { width: 100%; height: 100%; object-fit: cover; }
@@ -513,3 +504,80 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 5 11 20;
+  --tg: 18.595cqi; --th: 23.96svh; --tk: 20.351cqi; --tkh: 18.75svh; --tz: 0.96; --boden: #d4e0ec;
+}
+
+.k-oben .held__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 0 48px; container-type: inline-size; }
+.held.k-oben .held__text { padding-top: calc(var(--kopf-h) + clamp(28px, 6vh, 64px)); }
+.k-oben .held__titel { grid-column: 1 / -1; line-height: var(--tz); padding-right: 60px; }
+.k-oben .held__info, .k-oben .knoepfe { border-top: 1px solid rgb(255 255 255 / 0.5); padding-top: 24px; margin-right: -48px; }
+.k-oben .held__info { padding-right: 48px; }
+.k-oben .knoepfe { margin-right: 0; align-content: start; }
+.k-oben .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.78), rgb(var(--film-dunkel) / 0.5) 42%, rgb(var(--film-dunkel) / 0.12) 62%, rgb(var(--film-dunkel) / 0.84) 90%); }
+@media (max-width: 760px) { .k-oben .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.8), rgb(var(--film-dunkel) / 0.5) 36%, rgb(var(--film-dunkel) / 0.22) 50%, rgb(var(--film-dunkel) / 0.8) 68%, rgb(var(--film-dunkel) / 0.92)); } }
+@media (max-width: 900px) {
+  .k-oben .held__text { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 0; }
+  .k-oben .held__titel { padding-right: 52px; }
+  .k-oben .held__info, .k-oben .knoepfe { margin-right: 0; padding-right: 0; }
+  .k-oben .knoepfe { border-top: 0; padding-top: 18px; }
+}
+
+.n-linie .kopf__in { height: 100%; }
+.n-linie .kopf:not(.ist-fest) { border-bottom-color: rgb(255 255 255 / 0.4); }
+
+.b-linien main > section:not(.held) + section { border-top: 1px solid var(--ink); }
+.b-linien .liste > div { border-bottom-color: var(--ink); }
+.b-linien .liste { border-top: 1px solid var(--ink); }
+
+.film-feld > picture { position: static; }
+.film-feld .film__knopf { top: auto; bottom: 18px; right: 18px; }
+.voll__bild.film-feld:not(.ab__bild) { pointer-events: none; }
+.voll__bild.film-feld .film__knopf { pointer-events: auto; }
+.voll:not(.ab):has(.film-feld) .film__knopf { bottom: auto; top: 18px; }
+.held .knopf--neben { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.62); }
+@media (hover: hover) and (pointer: fine) { .held .knopf--neben:hover { background: #fff; color: #14161a; border-color: #fff; } }
+
+/* === ENDE KINO === */

@@ -11,8 +11,6 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>
     /* Vor dem ersten Zeichnen: JS- und Bewegungsstatus setzen, damit nichts springt. */
@@ -20,11 +18,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-pille">
 <!--
   VORLAGE "Bäckerei und Café" (Bergmann AI). Fantasie-Marke "Bäckerei Krume".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -60,16 +58,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/held-hoch-560.avif 560w, assets/img/held-hoch-840.avif 840w, assets/img/held-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/held-hoch-840.webp"><source type="image/avif" srcset="assets/img/held-1280.avif 1280w, assets/img/held-1920.avif 1920w, assets/img/held-2560.avif 2560w" sizes="100vw"><img src="assets/img/held-1920.webp" width="2560" height="1440" alt="Frisch gebackene Sauerteigbrote auf dem Gitter" style="background:#72462b" fetchpriority="high" decoding="async"></picture>
+<section class="held k-rahmen" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-404.avif 404w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-404.webp 404w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w" sizes="100vw"><img src="assets/img/film-1280.webp" srcset="assets/img/film-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Teig wird mit Mehl bestäubt" style="background:#857969" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Bäckerei und Café <em>in Detmold</em></h1>
-    <div class="held__reihe">
-      <p class="held__fakt"><span data-heute>Täglich geöffnet</span><span class="held__trenner" aria-hidden="true"></span><span>Krumme Straße, Altstadt</span></p>
-      <div class="knoepfe"><a class="knopf knopf--haupt" href="#brote">Brot vorbestellen</a><a class="knopf knopf--neben" href="#fruehstueck">Frühstückskarte</a></div>
-    </div>
-  </div>
+  <div class="held__text"><div class="held__mess"><h1 class="held__titel">Bäckerei und&nbsp;Café <em>in&nbsp;Detmold</em></h1></div><div class="held__info"><p class="held__fakt"><span data-heute>Täglich geöffnet</span><span class="held__trenner" aria-hidden="true"></span><span>Krumme Straße, Altstadt</span></p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#brote">Brot vorbestellen</a><a class="knopf knopf--neben" href="#fruehstueck">Frühstückskarte</a></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="ofen" id="ofen" aria-labelledby="ofen-t">
@@ -133,7 +127,7 @@
 </section>
 
 <section class="besuch" id="besuch" aria-labelledby="besuch-t">
-  <picture class="besuch__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/bar-hoch-560.avif 560w, assets/img/bar-hoch-840.avif 840w, assets/img/bar-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/bar-hoch-840.webp"><source type="image/avif" srcset="assets/img/bar-1280.avif 1280w, assets/img/bar-1920.avif 1920w, assets/img/bar-2560.avif 2560w" sizes="100vw"><img src="assets/img/bar-1920.webp" width="2560" height="1440" alt="Kaffeetheke mit Siebträger, Regalen und warmen Lampen" style="background:#756d68" loading="lazy" decoding="async"></picture>
+  <div class="besuch__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/bar-hoch-560.avif 560w, assets/img/bar-hoch-840.avif 840w, assets/img/bar-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/bar-hoch-840.webp"><source type="image/avif" srcset="assets/img/bar-1280.avif 1280w, assets/img/bar-1920.avif 1920w, assets/img/bar-2560.avif 2560w" sizes="100vw"><img src="assets/img/bar-1920.webp" width="2560" height="1440" alt="Kaffeetheke mit Siebträger, Regalen und warmen Lampen" style="background:#756d68" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="wrap besuch__in">
     <div class="besuch__schild" data-zeigen>
       <h2 class="titel" id="besuch-t">Krumme Straße, <em>Altstadt</em></h2>
@@ -153,7 +147,7 @@
     </div>
     <form class="form" data-form data-empfaenger="bestellung@baeckerei-krume.example" data-betreff="Vorbestellung" data-danke="Ihre Bestellung ist fertig. Bitte jetzt im E-Mail-Programm absenden. Wir antworten, sobald sie notiert ist." novalidate>
       <div class="feld feld--breit"><label for="f-bestellung">Ihre Bestellung</label><textarea id="f-bestellung" name="Bestellung" rows="3" aria-describedby="h-f-bestellung"></textarea><p class="feld__hilfe" id="h-f-bestellung">Kommt aus der Brotliste. Torten und Wünsche einfach dazuschreiben.</p></div>
-      <div class="feld"><label for="f-abholtag">Abholtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-abholtag" name="Abholtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abholtag"></div><p class="fehler" id="e-f-abholtag" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-abholtag">Abholtag <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input data-tagwahl id="f-abholtag" name="Abholtag" type="date" required data-pruefen data-leer="Bitte tragen Sie Ihr Wunschdatum ein." aria-describedby="e-f-abholtag"></div><p class="fehler" id="e-f-abholtag" aria-live="polite"></p></div>
       <div class="feld"><label for="f-uhrzeit">Uhrzeit</label><select id="f-uhrzeit" name="Uhrzeit"><option>6 bis 9 Uhr</option><option>9 bis 12 Uhr</option><option>12 bis 15 Uhr</option><option>15 bis 18 Uhr</option></select></div>
       <div class="feld"><label for="f-name">Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
@@ -170,6 +164,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Zeiten, Gewichte und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Krume</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -178,5 +173,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

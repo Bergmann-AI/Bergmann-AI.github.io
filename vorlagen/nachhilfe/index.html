@@ -20,11 +20,11 @@
       var d = document.documentElement;
       d.classList.add('js');
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-      if (navigator.webdriver || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
+      if ((navigator.webdriver && !/[?&]effekt\b/.test(location.search)) || /[?&]statisch\b/.test(location.search)) d.classList.add('statisch');
     })();
   </script>
 </head>
-<body>
+<body class="b-rund n-standard">
 <!--
   VORLAGE "Nachhilfe und Lernstudio" (Bergmann AI). Fantasie-Marke "Lernstudio Groschen".
   Name, Preise, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
@@ -58,14 +58,12 @@
 </dialog>
 
 <main id="inhalt">
-<section class="held" id="top">
-  <picture class="held__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/hand-hoch-560.avif 560w, assets/img/hand-hoch-840.avif 840w, assets/img/hand-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/hand-hoch-840.webp"><source type="image/avif" srcset="assets/img/hand-1280.avif 1280w, assets/img/hand-1920.avif 1920w, assets/img/hand-2560.avif 2560w" sizes="100vw"><img src="assets/img/hand-1920.webp" width="2560" height="1440" alt="Hand schreibt mit Kreide eine Formel an die Tafel" style="background:#4c5c60" fetchpriority="high" decoding="async"></picture>
+<section class="held k-karte" id="top">
+  <picture class="held__bild"><source media="(max-width: 760px) and (orientation: portrait)" type="image/avif" srcset="assets/img/film-hoch-608.avif 608w" sizes="100vw"><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="assets/img/film-hoch-608.webp 608w" sizes="100vw"><source type="image/avif" srcset="assets/img/film-1280.avif 1280w, assets/img/film-1920.avif 1920w" sizes="100vw"><img src="assets/img/film-1920.webp" srcset="assets/img/film-1280.webp 1280w, assets/img/film-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Schülerin schreibt in ein Heft" style="background:#6c594f" fetchpriority="high" decoding="async"></picture>
+  <video class="film" data-film data-quer="assets/video/start.mp4" data-hoch="assets/video/start-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="held__blende" aria-hidden="true"></div>
-  <div class="wrap held__text">
-    <h1 class="held__titel">Nachhilfe in Barntrup</h1>
-    <div class="held__unten"><p class="held__lead">Mathe, Deutsch, Englisch und Physik ab Klasse 3. Ohne Vertragslaufzeit, die erste Stunde kostet nichts.</p>
-    <div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Probestunde buchen</a><a class="knopf knopf--neben" href="#kreide">An die Tafel</a></div></div>
-  </div>
+  <div class="held__text"><div class="held__karte"><h1 class="held__titel">Nachhilfe in&nbsp;Barntrup</h1><div class="held__info"><p class="held__lead">Mathe, Deutsch, Englisch und Physik ab Klasse 3. Ohne Vertragslaufzeit, die erste Stunde kostet nichts.</p></div><div class="knoepfe"><a class="knopf knopf--haupt" href="#termin">Probestunde buchen</a><a class="knopf knopf--neben" href="#kreide">An die Tafel</a></div></div></div>
+  <button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button>
 </section>
 
 <section class="kreide" id="kreide" aria-labelledby="kreide-t" data-kreide>
@@ -95,7 +93,7 @@
 </section>
 
 <section class="voll ab ab-band ton-d" id="ablauf" aria-labelledby="ablauf-t">
-  <picture class="voll__bild ab__bild"><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/junge-hoch-560.avif 560w, assets/img/junge-hoch-840.avif 840w, assets/img/junge-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/junge-hoch-840.webp"><source type="image/avif" srcset="assets/img/junge-1280.avif 1280w, assets/img/junge-1920.avif 1920w, assets/img/junge-2560.avif 2560w" sizes="100vw"><img src="assets/img/junge-1920.webp" width="2560" height="1440" alt="Kleiner Junge steht vor einer riesigen vollgeschriebenen Tafel" style="background:#4c5b5e" loading="lazy" decoding="async"></picture>
+  <div class="voll__bild ab__bild film-feld"><picture><source media="(max-width: 760px)" type="image/avif" srcset="assets/img/junge-hoch-560.avif 560w, assets/img/junge-hoch-840.avif 840w, assets/img/junge-hoch-1080.avif 1080w" sizes="100vw"><source media="(max-width: 760px)" type="image/webp" srcset="assets/img/junge-hoch-840.webp"><source type="image/avif" srcset="assets/img/junge-1280.avif 1280w, assets/img/junge-1920.avif 1920w, assets/img/junge-2560.avif 2560w" sizes="100vw"><img src="assets/img/junge-1920.webp" width="2560" height="1440" alt="Kleiner Junge steht vor einer riesigen vollgeschriebenen Tafel" style="background:#4c5b5e" loading="lazy" decoding="async"></picture><video class="film" data-film data-quer="assets/video/ablauf.mp4" data-hoch="assets/video/ablauf-hoch.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button class="film__knopf" type="button" data-film-knopf aria-label="Video anhalten"><svg aria-hidden="true" viewBox="0 0 16 16"><path class="film__aus" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/><path class="film__an" d="M4 2l10 6-10 6z"/></svg></button></div>
   <div class="voll__blende ab__blende" aria-hidden="true"></div>
   <div class="wrap ab__in voll__in"><h2 class="titel" id="ablauf-t" data-zeigen>So fangen wir an</h2>
     <ol class="weg"><li data-zeigen><h3>Zuhören</h3><p>Zehn Minuten mit Eltern und Kind. Heft und letzte Arbeit bitte mitbringen.</p></li><li data-zeigen style="--i:1"><h3>Lücke finden</h3><p>Oft liegt sie zwei Klassen zurück. In Mathe meist beim Bruchrechnen.</p></li><li data-zeigen style="--i:2"><h3>Üben</h3><p>Immer dieselbe Lehrkraft. Fehler sind erlaubt, dafür kommen alle her.</p></li><li data-zeigen style="--i:3"><h3>Aufhören</h3><p>Wenn es allein läuft, sagen wir das. Kündigen geht jeden Monat.</p></li></ol></div>
@@ -109,7 +107,7 @@
     <form class="form" data-form data-empfaenger="hallo@groschen.example" data-betreff="Probestunde" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
       <fieldset class="feld feld--breit"><legend>Welches Fach?</legend><div class="chips"><label class="chip"><input type="radio" name="Fach" value="Mathe" checked><span>Mathe</span></label><label class="chip"><input type="radio" name="Fach" value="Deutsch"><span>Deutsch</span></label><label class="chip"><input type="radio" name="Fach" value="Englisch"><span>Englisch</span></label><label class="chip"><input type="radio" name="Fach" value="Physik"><span>Physik</span></label><label class="chip"><input type="radio" name="Fach" value="Hausaufgaben"><span>Hausaufgaben</span></label></div></fieldset>
       <div class="feld"><label for="f-klasse">Welche Klasse?</label><div class="feld__zeile"><input id="f-klasse" name="Klasse" type="number" inputmode="numeric"></div></div>
-      <div class="feld"><label for="f-tag">Wunschtag</label><div class="feld__zeile"><input id="f-tag" name="Tag" type="date"></div></div>
+      <div class="feld"><label for="f-tag">Wunschtag</label><div class="feld__zeile"><input data-tagwahl id="f-tag" name="Tag" type="date"></div></div>
       <div class="feld"><label for="f-name">Ihr Name <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-f-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-telefon">Telefon <span class=pflicht>(nötig)</span></label><div class="feld__zeile"><input id="f-telefon" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-f-telefon"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-telefon" aria-live="polite"></p></div>
       <div class="feld"><label for="f-e-mail">E-Mail</label><div class="feld__zeile"><input id="f-e-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" data-pruefen aria-describedby="e-f-e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-f-e-mail" aria-live="polite"></p></div>
@@ -127,6 +125,7 @@
     <nav class="fuss__nav" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     <p class="fuss__klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Preise, Gruppengröße, Zeiten und Adresse sind Beispielwerte.</p>
   </div>
+  <div class="wrap fuss__gross" aria-hidden="true"><span>Groschen</span></div>
 </footer>
 
 <div class="handyleiste" data-handyleiste>
@@ -135,5 +134,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/extra.js" defer></script>
 </body>
 </html>

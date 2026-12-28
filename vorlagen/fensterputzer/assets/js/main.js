@@ -251,7 +251,20 @@
   function vergleichen() { var b = document.querySelector('.vergleich[data-wisch]'); if (b) wisch(b, 0, 62, 1900); }
 
   /* Schmutzige Scheibe: Staub wird gezeichnet, der Abzieher nimmt ihn mit. Zwei Bahnen laufen beim Laden von selbst. */
+  /* Mitmach-Abschnitt: selbst startende Bewegungen warten, bis er zu sehen ist */
+  var SP = (function () {
+    var s = document.getElementById('ausprobieren'), w = window, q = [], z = 0;
+    var da = !s || !('IntersectionObserver' in w) || document.documentElement.classList.contains('statisch');
+    if (!da) new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); da = true; q.forEach(function (a) { if (!a.weg) a.n = a.r ? w.requestAnimationFrame(a.f) : w.setTimeout(a.f, a.ms); }); }, { threshold: 0.35 }).observe(s);
+    function spaeter(f, ms, r) { var a = { f: f, ms: ms, r: r, id: --z }; q.push(a); return a.id; }
+    return {
+      t: function (f, ms) { return da ? w.setTimeout(f, ms) : spaeter(f, ms); },
+      r: function (f) { return da ? w.requestAnimationFrame(f) : spaeter(f, 0, true); },
+      c: function (id) { if (id < 0) { var a = q[-id - 1]; a.weg = true; w.clearTimeout(a.n); } else w.clearTimeout(id); }
+    };
+  })();
   function scheibe() {
+    var setTimeout = SP.t, clearTimeout = SP.c, requestAnimationFrame = SP.r;
     var box = document.querySelector('[data-scheibe]'), c = box && box.querySelector('canvas');
     if (!c || !c.getContext) return;
     var x = c.getContext('2d'), geraet = box.querySelector('.abzieher'), rest = box.querySelector('[data-rest]'), W = 0, H = 0, M = 0.6, breit = 0, letzte = null, winkel = 0, fertig = false, gewischt = false, probe = document.createElement('canvas'), still = navigator.webdriver || /[?&]statisch/.test(location.search), ruhig = still || window.matchMedia('(prefers-reduced-motion: reduce)').matches;

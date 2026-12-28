@@ -46,7 +46,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-feder: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.held, .kopf:not(.ist-fest), .farbe, .fuss { --focus: #ffffff; }
+ .kopf:not(.ist-fest), .farbe, .fuss { --focus: #ffffff; }
 body { font-size: 19px; }
 
 /* ---------- Grundlagen ---------- */
@@ -206,22 +206,13 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 }
 
 /* ---------- Einstieg: Foto im Vollbild ---------- */
-.held {
-  position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: flex-end;
-  background: rgb(var(--schleier)); color: var(--held-ink);
-}
-.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.held__bild { z-index: -2; }
-.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.held__text { position: relative; padding-top: calc(var(--kopf-h) + 40px); padding-bottom: clamp(56px, 9vh, 104px); }
-.held__titel {
-  font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall);
-  font-size: var(--held-gross); line-height: var(--titel-zeile); letter-spacing: var(--titel-weite);
-  text-wrap: balance;
-}
-.held__lead { margin-top: 24px; max-width: 40ch; font-size: clamp(17px, 1.35vw, 19px); }
+
+
+
+
+
+
+
 .held__fakt {
   margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
   font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums;
@@ -231,7 +222,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   background: #7fd694; vertical-align: 1px;
 }
 .held__trenner { width: 1px; height: 14px; background: currentColor; opacity: 0.45; }
-.held .knoepfe { margin-top: 30px; }
+
 .held .knopf--haupt { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .held .knopf--neben { border-color: color-mix(in oklab, var(--held-ink) 55%, transparent); color: var(--held-ink); background: rgb(var(--schleier) / 0.35); }
 @media (hover: hover) and (pointer: fine) {
@@ -375,9 +366,9 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   body { font-size: 16px; }
   .kopf__aktionen { display: none; }
   .menue-knopf { margin-left: auto; }
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
-  .held .knoepfe { margin-top: 22px; }
-  .held .knoepfe .knopf { flex: 1 1 100%; }
+  
+  
+  
   /* Der Haupt-Button steht am Handy schon in der Leiste unten */
   .held .knoepfe .knopf--haupt { display: none; }
   .teil--voll { min-height: 0; }
@@ -425,7 +416,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
    Siebdruck und Textildruck: eigene Abschnitte
    ===================================================================== */
 .marke__wort { font-size: 23px; letter-spacing: -0.03em; } .marke__zeichen { width: 28px; height: 28px; }
-.held__blende { background: linear-gradient(180deg, rgb(var(--schleier) / 0) 38%, rgb(var(--schleier) / 0.88) 86%); } .held__titel { max-width: 11ch; } .held__reihe { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 60px; margin-top: 20px; } .held__reihe .held__lead, .held__reihe .knoepfe { margin: 0; } .held__lead { max-width: 46ch; font-size: 20px; line-height: 1.35; }
+    
 
 .drucken { position: relative; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); min-height: 100vh; min-height: 100svh; background: #5cc3e2; color: var(--ink); } .drucken__text { padding: calc(var(--kopf-h) + 24px) clamp(28px, 4vw, 64px) 56px max(var(--rand), calc((100vw - var(--wrap)) / 2)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; } .drucken__text > p { margin-top: 18px; font-size: 20px; line-height: 1.35; max-width: 34ch; }
 .drucken ol { margin: 26px 0; display: flex; gap: 8px; } .drucken li { position: relative; width: 84px; height: 84px; display: grid; place-items: end start; padding: 8px; background: #fff; font-weight: 700; line-height: 1; overflow: hidden; isolation: isolate; } .drucken li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--f); transform: scaleY(0.2); transform-origin: top; transition: transform 500ms var(--ease-out); } .drucken li.ist-fertig::before { transform: none; } .drucken li.ist-dran { outline: 3px solid var(--ink); } .drucken li.ist-fertig:last-child { color: #fff; }
@@ -445,7 +436,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 @media (max-width: 900px) { .drucken, .preise, .motivteil, .termin { grid-template-columns: minmax(0, 1fr); } .drucken { min-height: 0; } .drucken__foto { min-height: 0; height: 92vw; max-height: 74vh; } .drucken__text { padding-block: 56px 32px; } .hemd { height: 118%; } }
 @media (max-width: 760px) {
-  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); } .held__reihe .knoepfe { width: 100%; } .held__reihe .knopf { flex: 1; } .farbe__zwei { grid-template-columns: minmax(0, 1fr); } .farbe__in { padding-block: 46vh 44px; } .staffel { height: 340px; gap: 5px; } .staffel button { padding: 10px 6px; font-size: 15px; } .preise .knopf { width: 100%; } .drucken__stand { min-height: 0; } .drucken .knopf--haupt { width: 100%; }
+     .farbe__zwei { grid-template-columns: minmax(0, 1fr); } .farbe__in { padding-block: 46vh 44px; } .staffel { height: 340px; gap: 5px; } .staffel button { padding: 10px 6px; font-size: 15px; } .preise .knopf { width: 100%; } .drucken__stand { min-height: 0; } .drucken .knopf--haupt { width: 100%; }
 }
 
 /* === EDEL === Farbwelt der Branche und ausgewaehlte Bausteine */
@@ -485,3 +476,73 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 @media (max-width: 900px) { .s-ganz .termin > .form { padding-top: 8px; } }
 
 /* === ENDE EDEL === */
+
+/* === KINO === Start mit Film im Vollbild, Aufbau je Vorlage */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--ease-out); pointer-events: none; }
+.film.laeuft { opacity: 1; }
+.held > .film { z-index: -2; }
+.film__knopf {
+  position: absolute; z-index: 3; right: var(--rand); top: calc(var(--kopf-h) + 14px); width: 44px; height: 44px; padding: 0;
+  display: none; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(var(--film-dunkel) / 0.62); color: #fff; cursor: pointer; touch-action: manipulation;
+  transition: transform var(--dur-feder) var(--ease-feder), background-color var(--dur-farbe) var(--ease-out);
+}
+.film__knopf.da { display: inline-flex; }
+.film__knopf:active { transform: scale(0.94); transition-duration: var(--dur-druck); }
+.film__knopf:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+@media (hover: hover) { .film__knopf:hover { background: rgb(var(--film-dunkel) / 0.95); } }
+.film__knopf svg { width: 16px; height: 16px; fill: currentColor; }
+.film__knopf .film__an { display: none; }
+.film__knopf[data-steht] .film__an { display: block; }
+.film__knopf[data-steht] .film__aus { display: none; }
+section:has(> .film) { isolation: isolate; }
+
+.held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 100vh; min-height: 100svh; background: rgb(var(--film-dunkel)); --held-ink: #fff; --schleier: var(--film-dunkel); color: #fff; }
+.held__bild, .held__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.held__bild { z-index: -2; }
+.held__blende { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.held__blende::after { content: ""; position: absolute; inset: 0; background: rgb(var(--film-dunkel) / var(--mehr, 0)); }
+.held__text { position: relative; padding: calc(var(--kopf-h) + 28px) 0 clamp(30px, 5vh, 52px); }
+.held__titel { font-family: var(--font-display); font-weight: var(--titel-staerke); text-transform: var(--titel-fall); letter-spacing: var(--titel-weite); line-height: var(--tz); text-wrap: balance; font-size: min(var(--tg), var(--th)); }
+.held__lead { max-width: 42ch; font-size: clamp(17px, 1.35vw, 19px); }
+.held .held__fakt { margin-top: 14px; }
+.held__fakt:first-child { margin-top: 0; }
+.kopf:not(.ist-fest) { --kopf-ink: #fff; --schleier: var(--film-dunkel); }
+body:not(.n-pille) .kopf:not(.ist-fest)::before { content: ""; opacity: 1; background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.84), rgb(var(--film-dunkel) / 0.56) 48%, rgb(var(--film-dunkel) / 0)); }
+@media (max-width: 900px) {
+  .held__text { padding-bottom: calc(var(--leiste-h) + 24px); }
+  .held__titel { font-size: min(var(--tk), var(--tkh)); }
+  .held__lead { font-size: 17px; }
+  .held .knoepfe { width: 100%; }
+  .held .knoepfe .knopf { flex: 1 1 auto; }
+}
+@media (max-width: 760px) { .held .knoepfe .knopf--haupt { display: none; } }
+:root {
+  --film-dunkel: 13 11 9;
+  --tg: 15.667cqi; --th: 26.04svh; --tk: 15.509cqi; --tkh: 17.71svh; --tz: 0.96; --fg: 12.467cqi; --boden: #e6dfc9;
+}
+
+.k-plakat .held__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px 48px; align-content: end; align-items: end; container-type: inline-size; }
+.k-plakat .held__titel { grid-column: 1 / -1; grid-row: 2; line-height: var(--tz); }
+.k-plakat .held__info { grid-row: 1; }
+.k-plakat .held__blende { background: linear-gradient(180deg, rgb(var(--film-dunkel) / 0.05) 14%, rgb(var(--film-dunkel) / 0.64) 46%, rgb(var(--film-dunkel) / 0.86)); }
+@media (max-width: 900px) {
+  .k-plakat .held__text { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .k-plakat .held__titel { grid-row: 1; }
+  .k-plakat .held__info { grid-row: 2; }
+}
+
+.n-linie .kopf__in { height: 100%; }
+.n-linie .kopf:not(.ist-fest) { border-bottom-color: rgb(255 255 255 / 0.4); }
+
+.b-linien main > section:not(.held) + section { border-top: 1px solid var(--ink); }
+.b-linien .liste > div { border-bottom-color: var(--ink); }
+.b-linien .liste { border-top: 1px solid var(--ink); }
+
+.fuss__gross { margin-top: 30px; overflow: hidden; container-type: inline-size; }
+.fuss__gross span { display: block; font-family: var(--font-display); font-weight: var(--titel-staerke); font-size: var(--fg); line-height: 0.92; letter-spacing: var(--titel-weite); white-space: nowrap; opacity: 0.94; }
+.fuss:has(.fuss__gross) { padding-bottom: calc(14px + var(--leiste-h)); }
+.held .knopf--neben { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.62); }
+@media (hover: hover) and (pointer: fine) { .held .knopf--neben:hover { background: #fff; color: #14161a; border-color: #fff; } }
+
+/* === ENDE KINO === */
