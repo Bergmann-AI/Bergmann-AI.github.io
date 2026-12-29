@@ -131,42 +131,57 @@ function baueArm(kn) {
   return { wurzel, N, finger, spitze, loese, erreiche, S0, S, E, get beuge() { return beuge; } };
 }
 
-/* ---------- Scheibe: Lichtring beim Berühren, feine Risse nach dem Schlag ---------- */
+/* ---------- Scheibe: gesprungenes Glas und Splitter nach dem Schlag, feiner Lichtring beim Tippen ---------- */
 function baueScheibe() {
-  const U = { t: { value: 9 }, st: { value: 1 }, farbe: { value: new THREE.Color(0.74, 0.87, 1) } };
-  const ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
-    uniforms: U, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+  // gibt nur Licht dazu und lässt die Deckung der Ebene stehen: sonst wäre die Erde dahinter schwarz
+  const nurLicht = { transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
+  const U = { t: { value: 9 }, st: { value: 1 } };
+  const ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ ...nurLicht, uniforms: U,
     vertexShader: 'varying vec2 q; void main(){ q=(uv-.5)*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform float t, st; uniform vec3 farbe; varying vec2 q;
-      void main(){ float r=length(q), a=0.;
-        for(int i=0;i<2;i++){ float u=t*1.25-float(i)*.16; float R=.94*(1.-exp(-3.2*max(u,0.))); float b=.010+.02*max(u,0.); a+=step(0.,u)*exp(-pow((r-R)/b,2.))*exp(-3.4*max(u,0.))*(i==0?1.:.5); }
-        a+=exp(-r*r*90.)*exp(-7.*t)*1.6;
-        gl_FragColor=vec4(farbe*a*st,1.); }`
+    fragmentShader: 'uniform float t, st; varying vec2 q; void main(){ float r=length(q), R=.94*(1.-exp(-3.2*t)), b=.008+.018*t; gl_FragColor=vec4(vec3(.92,.96,1.)*exp(-pow((r-R)/b,2.))*exp(-3.6*t)*st,0.); }'
   }));
-  // Risse: gezackte Linien vom Einschlag nach außen, als dünne Flächen (kein Flimmern)
-  let s = 11; const z = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const pos = [], weit = [];
-  const linie = (x, y, w, lang, dick, tiefe) => {
-    let r0 = 0; const n = 5 + Math.floor(z() * 5);
-    for (let i = 0; i < n; i++) {
-      const l = lang / n * (0.6 + z() * 0.8), w2 = w + (z() - 0.5) * 0.7, x2 = x + Math.cos(w2) * l, y2 = y + Math.sin(w2) * l;
-      const b0 = dick * (1 - i / n), b1 = dick * (1 - (i + 1) / n), nx = -Math.sin(w2), ny = Math.cos(w2), r1 = r0 + l;
-      pos.push(x + nx * b0, y + ny * b0, 0, x - nx * b0, y - ny * b0, 0, x2 + nx * b1, y2 + ny * b1, 0, x2 + nx * b1, y2 + ny * b1, 0, x - nx * b0, y - ny * b0, 0, x2 - nx * b1, y2 - ny * b1, 0);
-      const g = tiefe + r0, h = tiefe + r1; weit.push(g, g, h, h, g, h);
-      if (z() < 0.42 && dick > 0.0002) linie(x2, y2, w2 + (z() < 0.5 ? 1 : -1) * (0.5 + z() * 0.6), lang * 0.4, dick * 0.6, h);
-      x = x2; y = y2; r0 = r1;
-    }
+  // Sprünge wie in echtem Glas: vom Einschlag strahlenförmig nach außen, dazwischen Querbrüche; je nach Richtung fangen sie das Licht. Alles als dünne Flächen (kein Flimmern)
+  let s = 23; const z = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const pos = [], dat = [], quer = [], strahlen = [], WEITE = [0.009, 0.017, 0.030, 0.048, 0.074], CHANCE = [0.95, 0.85, 0.62, 0.42, 0.25];
+  const punkt = (P, r) => { for (let i = 1; i < P.length; i++) if (P[i][2] >= r) { const a = P[i - 1], b = P[i], u = (r - a[2]) / (b[2] - a[2]); return [mix(a[0], b[0], u), mix(a[1], b[1], u), r]; } return null; };
+  const strich = (a, b, d0, d1, stark = 1) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1e-6, nx = -dy / l, ny = dx / l, h = stark * (0.14 + 0.30 * z() + 0.95 * Math.abs((dx * 0.42 + dy * 0.91) / l) ** 9);
+    for (const [q, d, s] of [[a, d0, 1], [a, d0, -1], [b, d1, 1], [b, d1, 1], [a, d0, -1], [b, d1, -1]]) { pos.push(q[0], q[1], d); dat.push(q[2], h); quer.push(nx * s, ny * s, s); }   // z = halbe Breite, quer = Richtung zum Rand und Seite
   };
-  for (let i = 0; i < 9; i++) linie(0, 0, i / 9 * 6.283 + (z() - 0.5) * 0.5, 0.05 + z() * 0.10, 0.00055, 0);
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('weit', new THREE.Float32BufferAttribute(weit, 1));
-  const RU = { k: { value: 0 }, a: { value: 0 } };
-  const riss = new THREE.Mesh(g, new THREE.ShaderMaterial({
-    uniforms: RU, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide,
-    vertexShader: 'attribute float weit; varying float w; void main(){ w=weit; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: 'uniform float k, a; varying float w; void main(){ float s=step(w,k); gl_FragColor=vec4(vec3(.72,.87,1.)*(1.+1.4*exp(-pow((w-k)/.02,2.))),s*a*(1.-w*2.2)); }'
+  const sprung = (x, y, w, lang, r0, dick) => {   // eine Bruchlinie, fast gerade, mit kleinen Knicken; manche teilen sich
+    const P = [[x, y, r0]]; let r = 0;
+    while (r < lang) { const l = 0.006 + 0.016 * z(); w += (z() - 0.5) * 0.24; x += Math.cos(w) * l; y += Math.sin(w) * l; r += l; P.push([x, y, r0 + r]); }
+    for (let i = 1; i < P.length; i++) { const u = i / P.length; strich(P[i - 1], P[i], dick * (1 - 0.72 * (u - 1 / P.length)), dick * (1 - 0.72 * u)); if (u > 0.35 && z() < 0.24 && dick > 0.0003) sprung(P[i][0], P[i][1], w + (z() < 0.5 ? 1 : -1) * (0.30 + 0.35 * z()), lang * 0.38, P[i][2], dick * 0.6); }
+    return P;
+  };
+  const N = 15; for (let i = 0; i < N; i++) strahlen.push(sprung(0, 0, (i + (z() - 0.5) * 0.7) / N * 6.283, 0.035 + 0.135 * z() ** 1.5, 0, 0.00042));
+  const knoten = strahlen.map(P => WEITE.map(r => punkt(P, r * (0.84 + 0.32 * z()))));   // hier treffen die Querbrüche auf die Strahlen
+  for (let i = 0; i < N; i++) for (let j = 0; j < WEITE.length; j++) {
+    const a = knoten[i][j], b = knoten[(i + 1) % N][j]; if (!a || !b || z() > CHANCE[j]) continue;
+    const k = 0.94 + 0.10 * z(), m = [(a[0] + b[0]) / 2 * k, (a[1] + b[1]) / 2 * k, (a[2] + b[2]) / 2]; strich(a, m, 0.00026, 0.00022, 0.8); strich(m, b, 0.00022, 0.00026, 0.8);
+    const c = j ? knoten[i][j - 1] : [0, 0, 0], d = j ? knoten[(i + 1) % N][j - 1] : c, h = Math.max(0, z() - 0.35) * [0.34, 0.20, 0.12, 0.07, 0.04][j];   // die Scherbe dazwischen steht etwas schräg und spiegelt matt
+    if (c && d) { pos.push(...[c, a, m, c, m, d, d, m, b].flatMap(q => [q[0], q[1], 0])); for (const q of [c, a, m, c, m, d, d, m, b]) { dat.push(q[2], h); quer.push(0, 0, 0); } }
+  }
+  for (let i = 0; i < 26; i++) { const w = z() * 6.283, r = 0.005 * z(), l = 0.002 + 0.005 * z(), v = w + (z() - 0.5) * 2; strich([Math.cos(w) * r, Math.sin(w) * r, r], [Math.cos(w) * r + Math.cos(v) * l, Math.sin(w) * r + Math.sin(v) * l, r + l], 0.00030, 0.00016, 1.1); }   // die zermahlene Mitte
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('dat', new THREE.Float32BufferAttribute(dat, 2)); g.setAttribute('quer', new THREE.Float32BufferAttribute(quer, 3));
+  const RU = { k: { value: 0 }, a: { value: 0 }, t: { value: 9 }, px: { value: 1 } };
+  const riss = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...nurLicht, uniforms: RU,
+    // jede Linie wird mindestens ein Pixel breit gezeichnet und dafür schwächer, mit weichem Rand: So bleibt sie glatt statt gestrichelt
+    vertexShader: `attribute vec2 dat; attribute vec3 quer; uniform float px; varying vec2 d; varying vec2 e; void main(){
+      vec4 p=modelViewMatrix*vec4(position.xy,0.,1.); float m=-p.z/px, b=position.z/m, h=max(b,.5), s=abs(quer.z); d=vec2(dat.x,dat.y*mix(1.,min(1.,b*2.),s)); e=vec2(quer.z*(h+.6),mix(9.,h,s));
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position.xy+quer.xy*(h+.6)*m,0.,1.); }`,
+    fragmentShader: 'uniform float k, a; varying vec2 d, e; void main(){ gl_FragColor=vec4(vec3(.94,.97,1.)*d.y*step(d.x,k)*a*clamp(e.y+.5-abs(e.x),0.,1.),0.); }'
   }));
-  ring.renderOrder = 20; riss.renderOrder = 19; ring.visible = riss.visible = false; ring.frustumCulled = riss.frustumCulled = false;
-  return { ring, riss, U, RU };
+  // Splitter: kleine Scherben fliegen vom Einschlag weg, drehen sich und blitzen kurz auf
+  const vor = [], art = []; for (let i = 0; i < 64; i++) { const w = z() * 6.283, v = 0.12 + 0.75 * z() ** 2; vor.push(Math.cos(w) * v, Math.sin(w) * v + 0.22, 0.05 + 0.55 * z()); art.push(0.0010 + 0.0030 * z() ** 3, z() * 6.283, 9 + 26 * z()); }
+  const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(64 * 3), 3)); h.setAttribute('vor', new THREE.Float32BufferAttribute(vor, 3)); h.setAttribute('art', new THREE.Float32BufferAttribute(art, 3));
+  const splitter = new THREE.Points(h, new THREE.ShaderMaterial({ ...nurLicht, uniforms: RU,
+    vertexShader: 'attribute vec3 vor, art; uniform float t, px; varying vec2 d; void main(){ vec4 p=modelViewMatrix*vec4(vor*t*(1.-.35*t)+vec3(0.,-3.6*t*t,0.),1.); gl_Position=projectionMatrix*p; gl_PointSize=max(2.,art.x*px/-p.z); float w=art.y+art.z*t; d=vec2(w,(.10+.90*pow(abs(sin(w*.7)),8.))*(1.-smoothstep(.25,.75,t))); }',
+    fragmentShader: 'varying vec2 d; void main(){ vec2 q=gl_PointCoord-.5; q=vec2(cos(d.x)*q.x+sin(d.x)*q.y,cos(d.x)*q.y-sin(d.x)*q.x); gl_FragColor=vec4(vec3(.95,.97,1.)*d.y*(1.-smoothstep(.34,.48,abs(q.x)*2.4+abs(q.y))),0.); }'
+  }));
+  const sicht = new THREE.Vector4(); riss.onBeforeRender = splitter.onBeforeRender = (r, _, c) => { r.getCurrentViewport(sicht); RU.px.value = sicht.w / (2 * Math.tan(c.fov * Math.PI / 360)); };
+  [riss, splitter, ring].forEach((m, i) => { m.renderOrder = 19 + i; m.visible = m.frustumCulled = false; });
+  return { ring, riss, splitter, U, RU };
 }
 
 /* ====================================================================================================== */
@@ -184,7 +199,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const TAILLE = v3(0, 0.2, 0);
   let R = null, laedt = null, fertig = false;
 
-  const scheibe = baueScheibe(); scene.add(scheibe.ring, scheibe.riss);
+  const scheibe = baueScheibe(); scene.add(scheibe.ring, scheibe.riss, scheibe.splitter);
 
   /* ---------- Ausschnitt ---------- */
   const GLAS = 0.44, HOVER = 0.045;           // die Scheibe vor dem Roboter; der Finger schwebt kurz dahinter
@@ -277,7 +292,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     let tz = 0;
     if (tippT >= 0) {
       tippT += dt; tz = tippT < 0.09 ? -0.35 : tippT < 0.30 ? 1 : 0;
-      if (tippT > 0.21 && tippOk) { ringT = 0; aufScheibe(maus.x, maus.y, GLAS, scheibe.ring.position); scheibe.ring.scale.setScalar(0.30); scheibe.U.st.value = 1; tippOk(); tippOk = null; }
+      if (tippT > 0.21 && tippOk) { ringT = 0; aufScheibe(maus.x, maus.y, GLAS, scheibe.ring.position); scheibe.ring.scale.setScalar(0.30); scheibe.U.st.value = 0.8; tippOk(); tippOk = null; }
       if (tippT > 0.7) tippT = -1;
     }
     const tipp = zieh(F.tipp, tz, dt);
@@ -303,7 +318,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     U.uAugen.value = reduce ? 1 : an; U.uHell.value = hell * mix(0.35, 1, da);
     // Licht wie am Set: Er kommt als Schattenriss vor der Erde hoch (nur die Kanten leuchten), beim Aufwachen geht das Führungslicht an
     const f0 = reduce ? 1 : sstep(0.55, 1.6, A); [f0, 1, 1, mix(0.30, 1, f0)].forEach((k, i) => U.uGr.value[i].fromArray(GRUPPEN[i]).multiplyScalar(k));
-    U.uBlitz.value.set(einschlag.x, einschlag.y, einschlag.z - 0.03, geschlagen && rissT < 1.2 && !reduce ? 0.16 * Math.exp(-rissT * 6.5) : 0);
+    U.uBlitz.value.set(einschlag.x, einschlag.y, einschlag.z - 0.03, geschlagen && rissT < 1.2 && !reduce ? 0.035 * Math.exp(-rissT * 9) : 0);
     const fy = figur.rotation.y, kr = R.kopf.rotation, hoehe = clamp((figur.rotation.x + kr.x - 0.235) / 0.485, -1.15, 1.15);   // Haltung für das vorausberechnete Licht: Drehung und Neigung, erst Rumpf, dann Kopf
     U.uHalt.value[0].set(clamp(fy / 0.25, -0.75, 0.75) / 0.7, hoehe); U.uHalt.value[1].set(clamp((fy + kr.y) / 0.7, -1.15, 1.15), hoehe);
     U.uHoch.value.set(0, 1, 0).applyQuaternion(R.kopf.getWorldQuaternion(q3));
@@ -353,7 +368,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
           if (!geschlagen) { const n0 = hoch ? [-0.30, 0.18] : [-0.34, 0.20]; const m = WA.clone(); aufScheibe(n0[0], n0[1], GLAS, einschlag); WA.copy(m); }
           sp.copy(einschlag).applyMatrix4(inv); sp.addScaledVector(yA.set(0, 1, 0).applyQuaternion(q3), -0.098);
           WA.lerp(sp, schlag); q2.slerp(q3, schlag);
-          if (schlag > 0.97 && !geschlagen) { geschlagen = true; if (A < 3) { ringT = rissT = 0; scheibe.ring.position.copy(einschlag); scheibe.riss.position.copy(einschlag); scheibe.ring.scale.setScalar(0.75); scheibe.U.st.value = 1.3 * (1 - 0.75 * wahl); } }
+          if (schlag > 0.97 && !geschlagen) { geschlagen = true; if (A < 3) { rissT = 0; scheibe.riss.position.copy(einschlag); scheibe.splitter.position.copy(einschlag); } }
         }
         W.lerpVectors(WA, W, oeffnet); q2.slerp(Qh, oeffnet); Qh.copy(q2);
         if (oeffnet < 0.5) pol.set(mix(-0.55, -0.85, holt * (1 - oeffnet)), -1, mix(-0.25, -0.5, holt));
@@ -375,7 +390,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     /* Scheibe */
     ringT += dt; rissT += dt;
     scheibe.ring.visible = ringT < 2 && !reduce; scheibe.U.t.value = ringT;
-    scheibe.riss.visible = rissT < 4.5 && !reduce; scheibe.RU.k.value = rissT * 1.6; scheibe.RU.a.value = 0.85 * (1 - sstep(1.2, 4.2, rissT)) * (1 - sstep(0.1, 0.6, wahl));   // nie über den Texten der Auswahl
+    scheibe.riss.visible = rissT < 4.5 && !reduce; scheibe.RU.k.value = rissT * 5; scheibe.RU.t.value = rissT; scheibe.splitter.visible = rissT < 0.8 && !reduce && wahl < 0.6; scheibe.RU.a.value = (1 - sstep(1.2, 4.2, rissT)) * (1 - sstep(0.1, 0.6, wahl));   // nie über den Texten der Auswahl
     return true;
   }
 

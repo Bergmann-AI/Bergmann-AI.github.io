@@ -151,13 +151,13 @@ const LICHT = `
   vec3 mische(vec4 g){ return uGr[0]*g.x+uGr[1]*g.y+uGr[2]*g.z+uGr[3]*g.w; }`;
 
 const FUGE = `
-  vec3 gN, gpx, gpy, gr1, gr2; float gdet, gDunkel;
-  void vorbereiten(){ vec3 sx=dFdx(vW), sy=dFdy(vW); gpx=dFdx(vP); gpy=dFdy(vP); gr1=cross(sy,gN); gr2=cross(gN,sx); gdet=dot(sx,gr1); gdet=abs(gdet)<1e-14?1e-14:gdet; gDunkel=0.; }
+  vec3 gN, gpx, gpy, gr1, gr2; float gdet, gDunkel, gSicht;
+  void vorbereiten(){ vec3 sx=dFdx(vW), sy=dFdy(vW); gpx=dFdx(vP); gpy=dFdy(vP); gr1=cross(sy,gN); gr2=cross(gN,sx); gdet=dot(sx,gr1); gdet=abs(gdet)<1e-14?1e-14:gdet; gDunkel=0.; gSicht=smoothstep(.03,.20,dot(gN,normalize(cameraPosition-vW))); }   // gSicht: ganz streifend gesehen läuft eine Fuge aus, sonst flimmert sie am Umriss
   // Fuge zwischen zwei Platten: f = Abstand zur Linie, g = seine Ableitung im Modell, b = halbe Breite, rund = Kantenradius (Meter)
   void fuge(float f, vec3 g, float b, float rund, float maske){
-    vec2 s=vec2(dot(g,gpx),dot(g,gpy)); vec3 gr=(gr1*s.x+gr2*s.y)/gdet; float gl=max(length(gr),1e-4), d=f/gl, px=max(length(s)/gl,1e-6), ad=abs(d);
+    vec2 s=vec2(dot(g,gpx),dot(g,gpy)); vec3 gr=(gr1*s.x+gr2*s.y)/gdet; float gl=max(length(gr),1e-4), d=f/gl, px=max(length(s)/gl,1e-6), ad=abs(d); maske*=gSicht;
     gDunkel=max(gDunkel,maske*min(1.,b*2.2/px)*(1.-smoothstep(max(b-px*.7,0.),b+px*.7,ad)));
-    float t=clamp(1.-(ad-b)/rund,0.,1.); gN-=gr/gl*sign(d)*t*t*.85*maske*min(1.,rund/px);
+    float t=clamp(1.-(ad-b)/rund,0.,1.); gN-=gr/gl*clamp(d/(b+px*.75),-1.,1.)*t*t*.85*maske*min(1.,rund/px);   // weicher Übergang in der Mitte: Ein Pixel, das beide Kanten bedeckt, kippt gar nicht
   }
   // Rand einer Platte: d = Abstand (innen negativ), g = Ableitung; außerhalb ist es dunkel, die Kante ist gerundet
   void platte(float d, vec3 g, float rund){

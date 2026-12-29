@@ -388,29 +388,40 @@ function start() {
      that does not hold, it waits longer before the next try. With and without the robot are two different
      loads, each keeps its own step. The display's frame time is what frames take when they come in time (a
      low percentile of recent intervals). */
-  const STEPS = [[1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];
-  const load = () => ({ step: 0, at: 0, up: -1e9, wait: 8000 }), gov = { hist: [], now: null, robot: load(), earth: load(), off: /[?&]gov=0\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring
-  function setStep(k) {
-    const [e, r] = STEPS[k]; bloom.setQuality(e); bloom.setLayer(r);
-  }
+  const STEPS = [[1, 2], [1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];   // [earth, robot's layer]; step 0: the layer finer than the screen (bloom.js, fine), only for the robot on screens with big pixels
+  const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
+  function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); }   // without the robot his layer keeps its size: nothing is allocated when he comes back
+  if (/[?&]gov=fein\b/.test(location.search)) bloom.setLayer(2);
   function governor(now, ms, robotOn) {
     if (reduce || gov.off) return;
     const l = robotOn ? gov.robot : gov.earth, h = gov.hist;
-    if (l !== gov.now) { if (robotOn && !l.at) l.step = gov.earth.step; gov.now = l; l.at = now; h.length = 0; setStep(l.step); return; }
+    if (l !== gov.now) { if (robotOn && !l.at) l.step = gov.earth.step; gov.now = l; l.at = now; h.length = 0; setStep(l.step, robotOn); return; }
     if (ms > 250) { h.length = 0; return; }   // a hidden tab or a long task says nothing about the GPU
     h.push(ms); if (h.length > 60) h.shift();
     if (h.length < 24) return;
-    const s = h.slice().sort((a, b) => a - b), goal = l.step < 2 ? clamp(s[Math.floor(s.length * 0.15)], 6.9, 16.9) : 16.9;
+    const s = h.slice().sort((a, b) => a - b), goal = l.step < 3 ? clamp(s[Math.floor(s.length * 0.15)], 6.9, 16.9) : 16.9;
     const late = h.filter(x => x > goal * 1.4).length / h.length, med = s[s.length >> 1];
-    if (late > 0.25) {
+    if (late > (uploads.length || !robotReady && robot ? 0.6 : 0.25)) {   // while things still load, single late frames say little about the graphics chip
       if (l.step < STEPS.length - 1) l.step = Math.min(STEPS.length - 1, l.step + (med > goal * 2.2 ? 2 : 1));
       else if (late > 0.5 && DPR > 1.25) { DPR = DPR > 2 ? 2 : Math.max(1, DPR * 0.75); renderer.setPixelRatio(DPR); cw = 0; resize(); }   // the last resort: the canvas itself
       else return;
       if (now - l.up < 5000) l.wait = Math.min(120000, l.wait * 2.5);   // the last try upwards did not hold
-    } else if (late < 0.04 && h.length >= 60 && l.step > 0 && now - l.at > l.wait) { l.step--; l.up = now; }
+    } else if (late < 0.04 && h.length >= 60 && l.step > 1 && now - l.at > l.wait) { l.step--; l.up = now; }
+    else if (late < 0.04 && h.length >= 40 && l.step === 1 && l === gov.robot && now - l.at > (l.wait > 4000 ? l.wait : 1200) && bloom.fine > 1 && gpu.room(goal)) { l.step = 0; l.up = now; }
     else return;
-    l.at = now; h.length = 0; setStep(l.step);
+    l.at = now; h.length = 0; setStep(l.step, robotOn);
   }
+
+  // How long the graphics chip works on a frame, where the browser tells (Chrome, Edge). The finer layer is only tried when there is
+  // clearly room for it; where nothing is known it is simply tried, and the governor takes it back if frames come late.
+  const gpu = (() => {
+    const gl = renderer.getContext(), x = gl.getExtension('EXT_disjoint_timer_query_webgl2'), ms = []; let q = null, open = false;
+    return {
+      begin() { if (x && !q && ms.length < 12) { q = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, q); open = true; } },
+      end() { if (open) { gl.endQuery(x.TIME_ELAPSED_EXT); open = false; } else if (q && gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) { if (!gl.getParameter(x.GPU_DISJOINT_EXT)) ms.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(q); q = null; } },
+      room(goal) { if (!x) return true; if (ms.length < 12) return false; const m = ms.slice().sort((a, b) => a - b)[8]; return m * bloom.fine ** 2 < goal * 0.7; }
+    };
+  })();
 
   /* ================= ?fps: frame rate overlay for checking on a real device ================= */
   const meter = /[?&]fps\b/.test(location.search) ? (() => {
@@ -462,7 +473,9 @@ function start() {
       film.render(S, auto, T.value, live.texture, bloom.glow, live.width, live.height);
     } else {
       renderer.setRenderTarget(null); renderer.clear();
+      const probe = robotOn && gov.robot.step === 1 && robot.auftritt > 0.4; if (probe) gpu.begin();   // measured once he fills the picture
       bloom.render(scene, camera, null, robotOn ? robot : null);
+      if (probe) gpu.end();
     }
     if (++frames === 2) canvas.classList.add('is-ready');
     syncUi();

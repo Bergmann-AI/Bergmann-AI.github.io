@@ -72,7 +72,8 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
       void main(){
         ${layer ? 'vec3 c=texture2D(tSoft,vUv).rgb; if(uLens.x<1.) c=mix(texture2D(tScene,vUv).rgb,c,uLens.x);' : 'vec3 c=texture2D(tScene,vUv).rgb;'}
         ${layer ? `vec4 r=texture2D(tL,vUv);
-        if(uFein.z>0.){   // drawn smaller than the canvas: a light sharpening on the way up, held inside the neighbours' range
+        if(uFein.z<0.){ vec2 h=uFein.xy; r=(texture2D(tL,vUv+h)+texture2D(tL,vUv-h)+texture2D(tL,vUv+vec2(h.x,-h.y))+texture2D(tL,vUv+vec2(-h.x,h.y)))*.25; }   // drawn larger than the canvas: every pixel averages what lies under it
+        else if(uFein.z>0.){   // drawn smaller than the canvas: a light sharpening on the way up, held inside the neighbours' range
           vec4 a=texture2D(tL,vUv+vec2(uFein.x,0.)), b=texture2D(tL,vUv-vec2(uFein.x,0.)), d=texture2D(tL,vUv+vec2(0.,uFein.y)), e=texture2D(tL,vUv-vec2(0.,uFein.y));
           r=clamp(r+(r*4.-a-b-d-e)*uFein.z,min(r,min(min(a,b),min(d,e))),max(r,max(max(a,b),max(d,e))));
         }
@@ -107,10 +108,12 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     if (layerOn) sizeLayer();
   }
   // the layer may hold LAYER_MAX pixels (a 4K screen at 2x would need twice that, four samples each)
-  const LAYER_MAX = 6.5e6;
+  const LAYER_MAX = 6.5e6, FINE_MAX = 5.2e6;
+  // on a screen with big pixels (1x to 1.5x) the layer can be drawn finer than the canvas, up to 2x: edges, seams and highlights get smoother
+  const fine = () => { const k = Math.min(2 / renderer.getPixelRatio(), Math.sqrt(FINE_MAX / (size.x * size.y))); return k > 1.15 ? k : 1; };
   function sizeLayer() {
-    const k = layer * Math.min(1, Math.sqrt(LAYER_MAX / (size.x * size.y))), w = Math.max(1, Math.round(size.x * k)), h = Math.max(1, Math.round(size.y * k)); rtLayer.setSize(w, h); rtSoft.setSize(Math.max(1, Math.round(sw * FAR)), Math.max(1, Math.round(sh * FAR)));
-    compLayer.uniforms.uFein.value.set(1 / w, 1 / h, k < 0.99 ? 0.10 : 0); brightLayer.uniforms.px.value.set(0.25 / A[0].width, 0.25 / A[0].height);
+    const k = (layer > 1 ? fine() : layer) * Math.min(1, Math.sqrt(LAYER_MAX / (size.x * size.y))), w = Math.max(1, Math.round(size.x * k)), h = Math.max(1, Math.round(size.y * k)); rtLayer.setSize(w, h); rtSoft.setSize(Math.max(1, Math.round(sw * FAR)), Math.max(1, Math.round(sh * FAR)));
+    if (k > 1.01) compLayer.uniforms.uFein.value.set(0.25 / size.x, 0.25 / size.y, -1); else compLayer.uniforms.uFein.value.set(1 / w, 1 / h, k < 0.99 ? 0.10 : 0); brightLayer.uniforms.px.value.set(0.25 / A[0].width, 0.25 / A[0].height);
   }
   function alloc() { [rtScene, ...A, ...B].concat(layerOn ? [rtLayer, rtSoft] : []).forEach(r => renderer.initRenderTarget(r)); }
   function draw(mat, target) { quad.material = mat; renderer.setRenderTarget(target); renderer.render(pass, cam); }
@@ -125,6 +128,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     setQuality(q) { if (q === quality) return; quality = q; setSize(); alloc(); },
     // the robot's layer: allocated when it is needed (warmLayer), scale = share of the canvas resolution
     get layer() { return layer; },
+    get fine() { return fine(); },
     get layerRatio() { return renderer.getPixelRatio() * rtLayer.width / size.x; },
     setLayer(k) { if (k === layer) return; layer = k; if (layerOn) { sizeLayer(); renderer.initRenderTarget(rtLayer); } },
     warmLayer(mask) { layerOn = true; Object.assign(compLayer.uniforms, mask); sizeLayer(); renderer.initRenderTarget(rtLayer); renderer.initRenderTarget(rtSoft); },
