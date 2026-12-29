@@ -1,103 +1,154 @@
-/* Material und Licht des Roboters (Wunsch des Inhabers, 29.12.2026): weißer Klavierlack, schwarze Gelenke und Kabel, dazu
-   blaue Röntgen-Teile, durch deren Gitter man die Mechanik sieht.
+/* Material und Filmlicht des Roboters (Wunsch des Inhabers, 29.12.2026: „wie ein Roboter in Filmen“, ohne blaue Teile):
+   weißer Lack, dunkles Metall, Stahl, Gummi und Kabel, beleuchtet wie am Set.
 
-   Ein eigener schlanker Shader statt des großen Standardmaterials: Streulicht aus neun Zahlen (Kugelfunktionen), Spiegelung
-   aus einer kleinen Würfelkarte, keine Einzellichter. Je Bildpunkt fällt damit nur ein Texturzugriff an. Alle Teile eines
-   Netzes zeichnet ein einziger Aufruf; welcher Knochen einen Punkt bewegt und welches Material er hat, steht im Netz.
-   Fugen, Lidstrich, Iris, Kabelgeflecht und Gitter rechnet der Shader aus Abständen, darum sind sie in jeder Größe scharf.
-   Farben kommen als fertige Anzeigewerte heraus (wie in scene.js), Deckkraft vormultipliziert. */
+   Fünf Lampen in vier Gruppen: Führungslicht (große Lichtwand vorn links), Sonne (Kante hinten rechts), Erde (blaue Kante
+   hinten links) und Aufhellung. Weiche Schatten und das Licht, das zwischen den weißen Schalen hin und her springt, sind mit
+   Strahlen vorausberechnet (roboter/bau/licht.py) und stehen je Punkt im Modell: Der Shader rechnet nur noch, wie weit der
+   Schatten bei dieser Haltung reicht. Die Arme bewegen sich frei, sie tragen darum ihre Freiheit nach Richtung; was Arme und
+   Körper gegenseitig verdecken, kommt aus einfachen Kapseln dazu.
+   Spiegelungen lesen eine Würfelkarte derselben Lampen, je Verkleinerungsstufe breiter weichgezeichnet (rauere Flächen lesen
+   die kleineren); die vier Farbkanäle sind die vier Gruppen, darum wandert ein Schatten auch durch die Spiegelung.
+   Fugen, Lidstrich, Iris und Kabelgeflecht rechnet der Shader aus Abständen: scharf in jeder Größe.
+   Farben kommen als fertige Anzeigewerte heraus (wie in scene.js), mit einer Filmkurve (AgX). */
 import * as THREE from './three.module.min.js';
 
-/* ---------- Studio: Lichtflächen als Richtungen. Die Kamera schaut nach -z, links im Bild ist -x ---------- */
-const GRUND = [[0.026, 0.036, 0.062], [0.066, 0.080, 0.110], [0.20, 0.23, 0.28]];   // unten, Horizont, oben
-const FLAECHEN = [   // Richtung, halbe Breite und Höhe (Tangens), Weiche, Farbe, Stärke im Spiegelbild, Anteil am Streulicht, Sprossen
-  { d: [-0.66, 0.74, 0.70], b: 0.62, h: 0.42, w: 0.05, f: [1.00, 1.00, 1.00], k: 9.6, s: 1.00, p: [3, 2] },       // großes Hallenfenster vorn links oben
-  { d: [0.86, 0.30, 0.62], b: 0.26, h: 0.62, w: 0.04, f: [0.92, 0.96, 1.00], k: 2.7, s: 0.22, p: [2, 4] },        // Fensterreihe rechts
-  { d: [0.92, 0.38, -0.62], b: 0.30, h: 1.10, w: 0.10, f: [0.90, 0.95, 1.00], k: 11, s: 0.16, p: null },          // Morgenlicht hinter der Schulter
-  { d: [-0.95, 0.10, -0.50], b: 0.26, h: 1.20, w: 0.12, f: [0.36, 0.64, 1.00], k: 7.0, s: 0.40, p: null },        // blaue Kante, das Licht der Erde
-  { d: [0.10, 1.00, -0.12], b: 1.10, h: 0.20, w: 0.06, f: [0.96, 0.98, 1.00], k: 6.0, s: 0.60, p: [5, 1] }        // Lichtband oben
+/* ---------- Lampen: dieselben wie in roboter/bau/licht.py. Ort, Ziel, Breite, Höhe, Watt, Gruppe ---------- */
+const LAMPEN = [
+  { o: [-1.95, 1.75, 1.05], z: [0, 0.70, 0], b: 0.9, h: 0.9, w: 72, g: 0 },
+  { o: [1.25, 1.35, -1.25], z: [0, 0.70, 0], b: 0.35, h: 0.9, w: 130, g: 1 },
+  { o: [-1.3, 0.75, -1.25], z: [0, 0.62, 0], b: 0.8, h: 1.6, w: 40, g: 2 },
+  { o: [1.9, 0.9, 1.6], z: [0, 0.65, 0], b: 1.6, h: 1.6, w: 4, g: 3 },
+  { o: [0.1, 2.2, -0.2], z: [0, 0.8, 0], b: 1.6, h: 0.35, w: 12, g: 3 }
 ];
-const norm = a => { const l = Math.hypot(...a); return a.map(x => x / l); }, kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], punkt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-for (const l of FLAECHEN) { l.d = norm(l.d); l.u = norm(Math.abs(l.d[1]) > 0.95 ? kreuz([0, 0, -1], l.d) : kreuz([0, 1, 0], l.d)); l.v = kreuz(l.d, l.u); }
-const stufe = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-function strahlung(r) {   // für das Streulicht
-  const t = stufe(-1, 0, r[1]), o = stufe(0, 1, r[1]), c = GRUND[0].map((x, i) => x + (GRUND[1][i] - x) * t + (GRUND[2][i] - GRUND[1][i]) * o);
-  for (const l of FLAECHEN) {
-    const z = punkt(r, l.d); if (z < 0.05) continue;
-    const m = stufe(-l.w, l.w, l.b - Math.abs(punkt(r, l.u) / z)) * stufe(-l.w, l.w, l.h - Math.abs(punkt(r, l.v) / z)) * l.k * l.s;
-    for (let i = 0; i < 3; i++) c[i] += l.f[i] * m;
-  }
-  return c;
-}
-/* Streulicht: die Strahlung über die Kugel in neun Zahlen gefaltet */
-function streulicht() {
-  const N = 28, L = Array.from({ length: 9 }, () => [0, 0, 0]); let summe = 0;
-  for (let f = 0; f < 6; f++) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-    const a = (i + 0.5) / N * 2 - 1, b = (j + 0.5) / N * 2 - 1, q = [[1, a, b], [-1, a, b], [a, 1, b], [a, -1, b], [a, b, 1], [a, b, -1]][f], l2 = a * a + b * b + 1, dw = 4 / (N * N * l2 * Math.sqrt(l2)), [x, y, z] = norm(q), c = strahlung([x, y, z]);
-    const B = [0.282095, 0.488603 * y, 0.488603 * z, 0.488603 * x, 1.092548 * x * y, 1.092548 * y * z, 0.315392 * (3 * z * z - 1), 1.092548 * x * z, 0.546274 * (x * x - y * y)]; summe += dw;
-    for (let k = 0; k < 9; k++) for (let n = 0; n < 3; n++) L[k][n] += c[n] * B[k] * dw;
-  }
-  const A = [1, 2 / 3, 2 / 3, 2 / 3, 0.25, 0.25, 0.25, 0.25, 0.25], Y = [0.282095, 0.488603, 0.488603, 0.488603, 1.092548, 1.092548, 0.315392, 1.092548, 0.546274], s = 4 * Math.PI / summe;
-  return L.map((c, k) => new THREE.Vector3(...c.map(x => x * A[k] * Y[k] * s)));
-}
-/* Spiegelbild: dieselben Flächen als Würfelkarte mit Verkleinerungsstufen (rauere Flächen lesen die kleineren) */
+export const GRUPPEN = [[1.00, 0.975, 0.94], [1.00, 0.93, 0.84], [0.35, 0.60, 1.00], [0.84, 0.91, 1.00]];   // Farbe je Gruppe
+export const HIMMEL = [0.025, 0.041, 0.075];   // der dunkle Himmel ringsum (Bestrahlung)
+const MITTE = [0, 0.74, 0.05], RAUM = 2.1;   // von hier aus ist das Spiegelbild gezeichnet; so weit stehen die Lampen weg
+const minus = (a, b) => a.map((x, i) => x - b[i]), lang = a => Math.hypot(...a), norm = a => { const l = lang(a); return a.map(x => x / l); }, kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+for (const l of LAMPEN) { l.d = norm(minus(l.z, l.o)); l.u = norm(kreuz(l.d, Math.abs(l.d[1]) < 0.95 ? [0, 1, 0] : [0, 0, -1])); l.v = kreuz(l.u, l.d); l.L = l.w / (Math.PI * l.b * l.h); }
+const z4 = x => x.toFixed(5), vek = a => `vec3(${a.map(z4).join()})`;
+
+/* Spiegelbild: je Stufe die Lampen als weiche Rechtecke, Weichzeichnung = 1,25 Bildpunkte dieser Stufe */
 function spiegelbild(renderer, kante) {
-  const z = x => x.toFixed(4), v = a => `vec3(${a.map(z).join()})`;
-  const code = FLAECHEN.map(l => `{ float z=dot(r,${v(l.d)}); if(z>.05){ vec2 p=vec2(dot(r,${v(l.u)}),dot(r,${v(l.v)}))/z, q=vec2(${z(l.b)},${z(l.h)}), k=smoothstep(vec2(-${z(l.w)}),vec2(${z(l.w)}),q-abs(p));
-    float s=1.; ${l.p ? `vec2 g=abs(fract((p/q*.5+.5)*vec2(${z(l.p[0])},${z(l.p[1])}))-.5)/vec2(${z(l.p[0])},${z(l.p[1])})*2.*q; vec2 e=.5/vec2(${z(l.p[0])},${z(l.p[1])})*2.*q-g; s=mix(.10,1.,smoothstep(.012,.030,min(e.x,e.y)));` : ''} c+=${v(l.f)}*${z(l.k)}*k.x*k.y*s; } }`).join('\n');
-  const rt = new THREE.WebGLCubeRenderTarget(kante, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
-  const m = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), new THREE.ShaderMaterial({ side: THREE.BackSide, depthTest: false, depthWrite: false,
-    vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `varying vec3 d; void main(){ vec3 r=normalize(d), c=mix(${v(GRUND[0])},${v(GRUND[1])},smoothstep(-1.,0.,r.y)); c+=(${v(GRUND[2])}-${v(GRUND[1])})*smoothstep(0.,1.,r.y);\n${code}\n gl_FragColor=vec4(c,1.); }` }));
-  const s = new THREE.Scene(); s.add(m); const auto = renderer.autoClear; renderer.autoClear = true;
-  new THREE.CubeCamera(0.1, 10, rt).update(renderer, s); renderer.autoClear = auto; m.geometry.dispose(); m.material.dispose();
-  return rt;
+  const stufen = Math.log2(kante) + 1;   // alle bis 1 × 1: nur eine vollständige Reihe darf man einzeln bemalen
+  const rt = new THREE.WebGLCubeRenderTarget(kante, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, generateMipmaps: false, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
+  rt.texture.mipmaps = Array.from({ length: stufen }, () => ({})); rt.texture.colorSpace = THREE.NoColorSpace;
+  const teile = LAMPEN.map(l => {
+    const m = minus(l.o, MITTE), a = lang(m), d = norm(m), dreh = Math.abs(d[1]) < 0.95 ? [0, 1, 0] : [0, 0, -1], u = norm(kreuz(dreh, d)), v = kreuz(d, u);
+    return `{ float z=dot(r,${vek(d)}); if(z>.02){ vec2 p=vec2(dot(r,${vek(u)}),dot(r,${vek(v)}))/z, q=vec2(${z4(l.b / 2 / a)},${z4(l.h / 2 / a)}), w=vec2(s);
+      vec2 k=st((p+q)/w)-st((p-q)/w); vec2 t=p/max(q,w); float c=k.x*k.y*(1.10-.34*min(dot(t,t),1.4))*smoothstep(.02,.3,z); g.${'xyzw'[l.g]}+=c*${z4(l.L)}; } }`;
+  }).join('\n');
+  const U = { s: { value: 0 }, f: { value: 0 } }, quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, depthTest: false, depthWrite: false,
+    vertexShader: 'out vec2 p; void main(){ p=position.xy; gl_Position=vec4(position.xy,0.,1.); }',
+    fragmentShader: `precision highp float; in vec2 p; out vec4 aus; uniform float s; uniform int f; vec2 st(vec2 x){ return smoothstep(-1.,1.,x); }
+      void main(){ vec3 r=normalize(f==0?vec3(1.,-p.y,-p.x):f==1?vec3(-1.,-p.y,p.x):f==2?vec3(p.x,1.,p.y):f==3?vec3(p.x,-1.,-p.y):f==4?vec3(p.x,-p.y,1.):vec3(-p.x,-p.y,-1.)); vec4 g=vec4(0.);
+        ${teile}
+        g.w+=mix(.008,.050,smoothstep(-.7,1.,r.y));   // der dunkle Raum ringsum
+        aus=g; }` }));
+  quad.frustumCulled = false; const sz = new THREE.Scene(), cam = new THREE.Camera(); sz.add(quad); const vorher = renderer.getRenderTarget();
+  for (let l = 0; l < stufen; l++) {
+    const n = kante >> l; U.s.value = Math.PI / 2 / n * 1.25; rt.viewport.set(0, 0, n, n); rt.scissor.set(0, 0, n, n);
+    for (let f = 0; f < 6; f++) { U.f.value = f; renderer.setRenderTarget(rt, f, l); renderer.render(sz, cam); }
+  }
+  renderer.setRenderTarget(vorher); quad.geometry.dispose(); quad.material.dispose(); rt.stufen = stufen - 3; rt.weich0 = Math.PI / 2 / kante * 1.25; return rt;
 }
-export function studio(renderer, kante = 256) { const rt = spiegelbild(renderer, kante); return { textur: rt.texture, sh: streulicht(), dispose() { rt.dispose(); } }; }
+
+/* Feine Spuren: weiche Schlieren, Staub und winzige Wellen im Lack, damit nichts nach Computer aussieht. Kachelt ohne Naht. */
+function spuren() {
+  const N = 256, d = new Uint8Array(N * N * 4), rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(5);
+  const rausch = f => { const g = Array.from({ length: f * f }, rnd); return (x, y) => { x *= f; y *= f; const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (p, q) => g[(p % f) + (q % f) * f]; return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; }; };
+  const n = [3, 6, 12, 24, 48].map(rausch), w = [rausch(32), rausch(64)], H = new Float32Array(N * N), K = new Float32Array(N * N);
+  for (let i = 0; i < 90; i++) {   // Wischspuren und feine Kratzer: kurze Bögen
+    let x = rnd() * N, y = rnd() * N, a = rnd() * 6.283; const l = 14 + rnd() * 70, k = (rnd() - 0.5) * 0.03, s = 0.10 + rnd() * 0.28;
+    for (let t = 0; t < l; t += 0.5) { x += Math.cos(a) * 0.5; y += Math.sin(a) * 0.5; a += k; const p = ((Math.round(x) % N) + N) % N + (((Math.round(y) % N) + N) % N) * N; K[p] = Math.max(K[p], s * Math.sin(Math.PI * t / l)); }
+  }
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[i + j * N] = w[0](i / N, j / N) + 0.35 * w[1](i / N, j / N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const o = i + j * N, x = i / N, y = j / N, dx = H[(i + 1) % N + j * N] - H[(i + N - 1) % N + j * N], dy = H[i + ((j + 1) % N) * N] - H[i + ((j + N - 1) % N) * N];
+    const wolke = 0.5 * n[0](x, y) + 0.25 * n[1](x, y) + 0.13 * n[2](x, y) + 0.08 * n[3](x, y) + 0.04 * n[4](x, y), staub = rnd() > 0.9965 ? 1 : 0;
+    d.set([128 + dx * 220, 128 + dy * 220, Math.min(255, 255 * wolke), 255 * Math.min(1, K[o] + staub * 0.7)], o * 4);
+  }
+  const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+export function studio(renderer, kante = 256) {
+  const rt = spiegelbild(renderer, kante), t = spuren();
+  return { werte: { uEnv: { value: rt.texture }, uStufe: { value: new THREE.Vector3(rt.weich0, rt.stufen - 1, kante / (Math.PI / 2)) }, uSpur: { value: t } }, dispose() { rt.dispose(); t.dispose(); } };
+}
 
 /* ---------- Shader ---------- */
 const PUNKT = `
-  in vec2 aN; in vec4 aE; in vec2 aG;
+  in vec4 aP, aE, aL0, aL1, aL2, aB; in vec2 aN, aG;
   uniform vec3 uLo, uG; uniform mat4 uKn[KNOCHEN]; uniform float uHellK[KNOCHEN];
   uniform vec4 uKopfDreh; uniform vec3 uKopfPunkt; uniform float uLid, uFuss; uniform vec3 uFall;
-  invariant gl_Position;
-  out vec3 vP, vW, vN; out vec2 vG; out vec3 vE; flat out ivec2 vM;
+  uniform vec3 uGr[4]; uniform vec3 uUmg; uniform vec4 uBlitz; uniform vec4 uKaA[KAPSELN]; uniform vec3 uKaB[KAPSELN]; uniform int uKaN;
+  uniform vec2 uHalt[2]; uniform vec2 uRueck; uniform vec2 uGriff;
+  out vec3 vP, vW, vN, vL, vT; out vec4 vF; out vec2 vG; out vec4 vE; flat out ivec2 vM;
+  const vec4 LP[5]=vec4[5](${LAMPEN.map(l => `vec4(${l.o.map(z4).join()},${z4(Math.sqrt(l.b * l.h) * 0.52)})`).join()});   // Ort, halbe Größe
+  const vec4 LD[5]=vec4[5](${LAMPEN.map(l => `vec4(${l.d.map(z4).join()},${z4(l.L * l.b * l.h)})`).join()});                 // Richtung, Stärke
   vec3 qd(vec4 q, vec3 v){ return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v); }
+  float S(float t){ t=clamp(t,0.,1.); return t*t*(3.-2.*t); }
+  // Licht einer Lampe ohne Hindernisse; r = Richtung zu ihr, a = halber Winkel, unter dem sie zu sehen ist
+  float lampe(int i, vec3 P, vec3 N, out vec3 r, out float a){ r=LP[i].xyz-P; float d=length(r); r/=d; a=LP[i].w/d; float c=dot(N,r); c=c>a?c:c<-a?0.:(c+a)*(c+a)/(4.*a); return c*max(-dot(r,LD[i].xyz),0.)*LD[i].w/(d*d); }
+  // Anteil der Lampe, den eine Kapsel (Strecke A-B, Radius A.w) verdeckt
+  float deckt(vec3 P, vec3 r, float a, vec4 A, vec3 B){
+    vec3 ba=B-A.xyz, oa=A.xyz-P; float bb=dot(ba,ba), bd=dot(ba,r), bo=dot(ba,oa), od=dot(r,oa), n=bb-bd*bd, s=n>1e-7?clamp((bd*od-bo)/n,0.,1.):0., t=od+s*bd;
+    if(t<.02) return 0.; float b=length(oa+s*ba-t*r)/t, k=A.w/t; return (S(.5+.5*(b+k)/a)-S(.5+.5*(b-k)/a))*S(t*14.);
+  }
+  // wie sehr eine Kapsel den Punkt von der Umgebung abschirmt (weicher Kontaktschatten)
+  float schirmt(vec3 P, vec3 N, vec4 A, vec3 B){ vec3 ba=B-A.xyz, oa=A.xyz-P; vec3 q=oa+clamp(-dot(ba,oa)/max(dot(ba,ba),1e-7),0.,1.)*ba; float l=length(q); return clamp(dot(N,q)/l*.6+.4,0.,1.)*min(1.,A.w*A.w/(l*l)); }
   void main(){
-    vec3 p=uLo+position*uG, n=vec3(aN,1.-abs(aN.x)-abs(aN.y)); float t=max(-n.z,0.); n.x+=n.x>=0.?-t:t; n.y+=n.y>=0.?-t:t; n=normalize(n);
-    int k=int(aE.z+.5); vP=p; vG=aG/64.; float hell=uHellK[k];
+    int mk=int(aE.y+.5), m=mk&7, k=mk>>3; vec3 p=uLo+aP.xyz*uG, n=vec3(aN,1.-abs(aN.x)-abs(aN.y)); float t=max(-n.z,0.); n.x+=n.x>=0.?-t:t; n.y+=n.y>=0.?-t:t; n=normalize(n);
+    vP=p; vG=vec2(0.); vec3 tg=vec3(0.); if(m==3) vG=aG/64.; else if(aG.x+aG.y>0.){ vec2 e=(aG-32768.)/32767.; tg=vec3(e,1.-abs(e.x)-abs(e.y)); t=max(-tg.z,0.); tg.x+=tg.x>=0.?-t:t; tg.y+=tg.y>=0.?-t:t; }
+    float hell=uHellK[k]; mat4 M=uKn[k]; vec3 r; float a, u;
     #ifdef KOERPER
-    if(k==2) p.yz+=(aG/65535.-.5)*LIDMASS*uLid;                               // Lidschlag
-    if(k==1){ float w=smoothstep(.655,.748,p.y); vec4 q=normalize(vec4(uKopfDreh.xyz*w,mix(1.,uKopfDreh.w,w))); vec3 h=vec3(uKopfPunkt.x,min(p.y,uKopfPunkt.y),uKopfPunkt.z);
-      p=uKopfPunkt+qd(q,p-uKopfPunkt)+0.*h; n=qd(q,n); hell=mix(uHellK[0],uHellK[2],smoothstep(.65,.76,vP.y)); }   // der Hals dreht anteilig mit
+    if(k==2&&m==0){ p.yz+=(aG/65535.-.5)*LIDMASS*uLid; tg=vec3(0.); }          // Lidschlag
+    if(k==1){ float w=smoothstep(.655,.748,p.y); vec4 q=normalize(vec4(uKopfDreh.xyz*w,mix(1.,uKopfDreh.w,w)));
+      p=uKopfPunkt+qd(q,p-uKopfPunkt); n=qd(q,n); hell=mix(uHellK[0],uHellK[2],smoothstep(.65,.76,vP.y)); }   // der Hals dreht anteilig mit
+    vec4 w=M*vec4(p,1.); vec3 N=normalize(mat3(M)*n), P=w.xyz;
+    vec2 h=uHalt[k==0?0:k==1?0:1]; vec4 V=vec4(1.); vec4 E=vec4(0.); float ao=aE.w/255.;
+    if(k<3){ V.x=S(4.*(aL0.x+aL0.y*h.x+aL0.z*h.y)); V.y=S(4.*(aL1.x+aL1.y*h.x+aL1.z*h.y)); V.z=S(4.*(aL2.x+aL2.y*h.x+aL2.z*h.y)); V.w=max(aL0.w,0.); }
+    float vt=k<3?max(aL1.w,0.):.4, schirm=0.;
+    E.x=lampe(0,P,N,r,a); { float o=1.; for(int i=0;i<uKaN;i++){ o*=1.-deckt(P,r,a,uKaA[i],uKaB[i]); schirm=max(schirm,schirmt(P,N,uKaA[i],uKaB[i])); } V.x*=o; }
+    E.y=lampe(1,P,N,r,a); E.z=lampe(2,P,N,r,a); E.w=lampe(3,P,N,r,a); E*=V; E.w+=lampe(4,P,N,r,a)*vt;
+    ao*=1.-.85*schirm; vec2 b=k<3?vec2(h.x<0.?mix(aB.y,aB.x,min(-h.x*1.52,1.)):mix(aB.y,aB.z,min(h.x*1.52,1.)),aB.w):vec2(.1); b*=b*uRueck*(1.-.7*schirm); E.x+=b.x;
+    vL=uGr[0]*E.x+uGr[1]*E.y+uGr[2]*E.z+uGr[3]*E.w+(uGr[1]*.34+uGr[2]*.26+uGr[3]*.40)*b.y+uUmg*ao;
     #else
-    if(k==1) hell=mix(uHellK[0],uHellK[1],smoothstep(-.01,.16,p.y));          // vom Ellbogen zur Hand wird es heller
+    if(aE.z>.5){ float g=aE.z/255.; vec3 p2=k==0?p-vec3(0.,ARM1,0.):p-vec3(0.,ARM2,0.), n2=n; if(k==0){ p2.yz=vec2(BIEGC*p2.y+BIEGS*p2.z,BIEGC*p2.z-BIEGS*p2.y); n2.yz=vec2(BIEGC*n.y+BIEGS*n.z,BIEGC*n.z-BIEGS*n.y); }   // Schläuche hängen an zwei Knochen
+      vec4 q=mix(M*vec4(p,1.),uKn[k+1]*vec4(p2,1.),g); n=transpose(mat3(M))*mix(mat3(M)*n,mat3(uKn[k+1])*n2,g); p=(transpose(mat3(M))*(q.xyz-M[3].xyz)); }
+    vec4 w=M*vec4(p,1.); vec3 N=normalize(mat3(M)*n), P=w.xyz; float griff=k>2?uGriff.x:uGriff.y;
+    vec4 f=mix(aL0,aL1,griff)*4.; f.yzw=mat3(M)*f.yzw; float ao=mix(aE.x,aE.w,griff)/255.; vec4 V, E; vec4 o=vec4(1.); float schirm=0.;
+    E.x=lampe(0,P,N,r,a); V.x=S(f.x+dot(f.yzw,r)); if(k>1) for(int i=0;i<uKaN;i++) o.x*=1.-deckt(P,r,a,uKaA[i],uKaB[i]);
+    E.y=lampe(1,P,N,r,a); V.y=S(f.x+dot(f.yzw,r)); if(k>1) for(int i=0;i<uKaN;i++) o.y*=1.-deckt(P,r,a,uKaA[i],uKaB[i]);
+    E.z=lampe(2,P,N,r,a); V.z=S(f.x+dot(f.yzw,r)); if(k>1) for(int i=0;i<uKaN;i++){ o.z*=1.-deckt(P,r,a,uKaA[i],uKaB[i]); schirm=max(schirm,schirmt(P,N,uKaA[i],uKaB[i])); }
+    E.w=lampe(3,P,N,r,a); V.w=S(f.x+dot(f.yzw,r)); V*=o; ao*=1.-.7*schirm; E*=V; E.w+=lampe(4,P,N,r,a)*S(f.x+dot(f.yzw,r));
+    float zu=(1.-ao); vec3 grund=uGr[0]*.62*o.x+uGr[1]*.10+uGr[2]*.10+uGr[3]*.16;   // Licht von den Nachbarteilen: je enger, desto mehr weiße Flächen ringsum
+    vL=uGr[0]*E.x+uGr[1]*E.y+uGr[2]*E.z+uGr[3]*E.w+grund*zu*ao*1.15+uUmg*ao;
     #endif
-    vec4 w=uKn[k]*vec4(p,1.); vW=w.xyz; vN=mat3(uKn[k])*n; vM=ivec2(int(aE.y+.5),k);
-    hell*=mix(1.,smoothstep(.20,.46,w.y),uFuss);                               // nach unten verschwindet der Rumpf im Dunkeln
-    hell*=mix(uFall.z,1.,smoothstep(uFall.x,uFall.y,w.y));                     // hinter den Texten fällt das Licht von den Schultern nach unten ab
-    vE=vec3(aE.x/252.,aE.w/255.,hell);
+    if(uBlitz.w>0.){ vec3 d=uBlitz.xyz-P; float l=dot(d,d)+.004; vL+=vec3(.86,.93,1.)*max(dot(N,d)/sqrt(l)*.8+.2,0.)*uBlitz.w/l*ao; }   // der Schlag auf die Scheibe wirft kurz Licht zurück
+    vW=P; vN=N; vT=m==5?transpose(mat3(M))*(cameraPosition-P):mat3(M)*tg; vM=ivec2(m,k); vF=V;
+    hell*=mix(1.,smoothstep(.20,.46,P.y),uFuss);                               // nach unten verschwindet der Rumpf im Dunkeln
+    hell*=mix(uFall.z,1.,smoothstep(uFall.x,uFall.y,P.y));                     // hinter den Texten fällt das Licht von den Schultern nach unten ab
+    vE=vec4(ao,aP.w,hell,aE.z/255.);
     gl_Position=projectionMatrix*viewMatrix*w;
   }`;
 
 const LICHT = `
-  precision highp float; precision highp int;
-  in vec3 vP, vW, vN; in vec2 vG; in vec3 vE; flat in ivec2 vM; out vec4 aus;
-  uniform samplerCube uEnv; uniform vec3 uSH[9]; uniform float uHell, uAugen, uGlut, uLid; uniform vec3 uHoch; uniform vec4 uHand[2];
-  vec3 streu(vec3 n){ return max(uSH[0]+uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x+uSH[4]*(n.x*n.y)+uSH[5]*(n.y*n.z)+uSH[6]*(3.*n.z*n.z-1.)+uSH[7]*(n.x*n.z)+uSH[8]*(n.x*n.x-n.y*n.y),0.); }
-  vec3 anzeige(vec3 c){ c=c/(1.+c*.55)*1.18; return pow(max(c,0.),vec3(1./2.2)); }   // weiche Schulter, dann Anzeigewerte
+  precision highp float; precision highp int; precision highp samplerCube;
+  in vec3 vP, vW, vN, vL, vT; in vec4 vF; in vec2 vG; in vec4 vE; flat in ivec2 vM; out vec4 aus;
+  uniform samplerCube uEnv; uniform sampler2D uSpur; uniform vec3 uStufe, uGr[4]; uniform float uHell, uAugen, uLid; uniform vec3 uHoch;
+  // Filmkurve AgX (nach Troy Sobotka, Näherung von Benjamin Wrensch) mit etwas mehr Kontrast; Ergebnis sind Anzeigewerte
+  vec3 film(vec3 c){
+    c=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104)*c;
+    c=clamp((log2(max(c,1e-7))+12.47393)/16.5,0.,1.); vec3 x=c*c, y=x*x; c=15.5*y*x-40.14*y*c+31.96*y-6.868*x*c+.4298*x+.1191*c-.00232;
+    c=pow(max(c,0.),vec3(KONTRAST)); float l=dot(c,vec3(.2126,.7152,.0722)); c=l+(c-l)*SATT;
+    return clamp(mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*c,0.,1.);
+  }
   float korn(){ return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5; }
-  // Gitterlinien, eine Linie je ganzer Zahl; unter 3 Bildpunkten je Feld blenden sie aus statt zu flimmern
-  float gitter(vec2 g, vec2 fw, float breit){ vec2 d=abs(fract(g+.5)-.5)/max(fw,1e-5), l=1.-smoothstep(breit-.6,breit+.6,d); l*=1.-smoothstep(.16,.42,fw); return max(l.x,l.y); }`;
-
-/* Weiß, Schwarz, Kabel …; N kommt schon mit Fugen */
-const STOFF = `
-  vec3 beleuchte(vec3 N, vec3 V, vec3 farbe, float f0, float stumpf, float ao, float glanz){
-    float nv=clamp(dot(N,V),0.,1.), f=f0+(1.-f0)*pow(1.-nv,5.)*(1.-stumpf*.12);
-    vec3 sp=texture(uEnv,reflect(-V,N),stumpf).rgb*f*glanz;
-    vec3 schatten=mix(vec3(.42,.52,.72)*ao,vec3(1.),ao);                       // in den Fugen wird das Weiß kühl, nicht schwarz
-    return farbe*streu(N)*ao*schatten*(1.-f)+sp*mix(ao*ao,1.,.15);
-  }`;
+  // Spiegelung: die Lampen stehen im Raum, nicht im Unendlichen (Kugel um die Mitte); so weich wie die Fläche rau ist oder das Pixel breit
+  vec4 spiegel(vec3 R, float rau){
+    vec3 o=vW-${vek(MITTE)}; float b=dot(o,R), c=dot(o,o)-${z4(RAUM * RAUM)}; vec3 d=o+R*(-b+sqrt(max(b*b-c,0.)));
+    float w=max(2.2*rau*rau,max(length(dFdx(R)),length(dFdy(R)))*.8); return textureLod(uEnv,d,clamp(log2(w/uStufe.x),0.,uStufe.y));
+  }
+  vec3 mische(vec4 g){ return uGr[0]*g.x+uGr[1]*g.y+uGr[2]*g.z+uGr[3]*g.w; }`;
 
 const FUGE = `
   vec3 gN, gpx, gpy, gr1, gr2; float gdet, gDunkel;
@@ -118,12 +169,13 @@ const FUGE = `
 
 const VOLL = `
   void main(){
-    int m=vM.x, k=vM.y; float ao=vE.x; vec3 V=normalize(cameraPosition-vW); gN=normalize(vN); vorbereiten();
+    int m=vM.x, k=vM.y; float ao=vE.x, enge=vE.y*vE.y; vec3 V=normalize(cameraPosition-vW); gN=normalize(vN); vec3 N0=gN; vorbereiten();
     vec2 fw=fwidth(vG); float pix=max(length(gpx),length(gpy));
-    float oa=clamp(ao*1.10,0.,1.); vec3 glut=vec3(0.), farbe=vec3(.80,.815,.845); float f0=.045, stumpf=.8, glanz=1.;
+    // Grundwerte: Farbe, Rückstrahlung senkrecht, Rauheit, Klarlack darüber (Anteil, Rauheit)
+    vec3 farbe=vec3(.74,.745,.75), f0=vec3(.04), glut=vec3(0.), L=vL; float rau=.38, lack=1., lrau=.085, gebuerstet=0.;
     #ifdef KOERPER
     float x=abs(vP.x), sx=sign(vP.x), y=vP.y, z=vP.z;
-    if(k==0&&m==0&&vE.y>.5){                                                    // Kragen: kleines Mittelteil, links und rechts eine Platte
+    if(k==0&&m==0&&vE.w>.5){                                                    // Kragen: kleines Mittelteil, links und rechts eine Platte
       float l=x-(.0372+.17*(y-.595)), u=.5958+clamp((x-.030)/.016,0.,1.5)*.0026-y; vec3 gl=vec3(sx,-.17,0.); vec2 w1, w2;
       float d1=ecke(l+.0014,u,.0060,w1), d2=ecke(.0014-l,u,.0070,w2);
       if(d1<d2) platte(d1,gl*w1.x-vec3(0.,1.,0.)*w1.y,.0030); else platte(d2,-gl*w2.x-vec3(0.,1.,0.)*w2.y,.0030);
@@ -131,78 +183,83 @@ const VOLL = `
     if(k==2&&m==0){                                                             // Kopf
       float u=clamp((z-.047)/.075,.001,1.), wu=sqrt(u);                         // Fuge vom Ohr über den Kiefer zum Kinn
       fuge(y-.016+.044*wu*(1.5-.5*u),vec3(0.,1.,.44*(1.-u)/wu),.00030,.0013,smoothstep(.0505,.0565,z)*.8);
-      float fl=1.-clamp(dot(gN,V),0.,1.); stumpf=2.2+2.4*fl*fl;                 // zum Rand hin weicher, sonst zeichnet das Streiflicht jede kleine Welle nach
-      farbe=mix(farbe,vec3(.60,.585,.625),vE.y*.60); glanz=mix(1.,.75,vE.y);    // Lippen: nur ein Hauch dunkler
+      float fl=1.-clamp(dot(gN,V),0.,1.); lrau=.12+.16*fl*fl;                   // zum Rand hin weicher, sonst zeichnet das Streiflicht jede kleine Welle nach
+      farbe=mix(farbe,vec3(.56,.545,.585),vE.w*.60); lack=mix(1.,.6,vE.w);      // Lippen: nur ein Hauch dunkler
       // dunkler Lidstrich am Oberlid, nach außen kräftiger und über den Augenwinkel hinaus
-      float t=(x-LIDX.x)*LIDX.y, bogen=((((LIDA.w*t+LIDA.z)*t+LIDA.y)*t+LIDA.x)*t+LIDB.x), d=y-bogen, dick=mix(mix(.0014,.0046,smoothstep(LIDB.y,mix(LIDB.y,LIDB.z,.85),x)),.0010,uLid);   // beim Lidschlag dehnt sich das Lid, der Strich bleibt schmal
-      float strich=smoothstep(-.0018-pix,-.0018+pix,d)*(1.-smoothstep(dick-pix*.8,dick+pix*.8,d))*smoothstep(LIDB.y-.0006,LIDB.y+.0012,x)*(1.-smoothstep(LIDB.w-.0004-pix,LIDB.w+pix,x))*step(.09,z);
-      farbe=mix(farbe,vec3(.010,.011,.014),strich); glanz*=1.-.85*strich;
+      float t=(x-LIDX.x)*LIDX.y, bogen=((((LIDA.w*t+LIDA.z)*t+LIDA.y)*t+LIDA.x)*t+LIDB.x), d=y-bogen, dick=mix(mix(.0009,.0031,smoothstep(LIDB.y,mix(LIDB.y,LIDB.z,.80),x))*(1.-.80*smoothstep(mix(LIDB.y,LIDB.z,.92),LIDB.w,x)),.0009,uLid);   // beim Lidschlag dehnt sich das Lid, der Strich bleibt schmal
+      float strich=smoothstep(-.0016-pix,-.0016+pix,d)*(1.-smoothstep(dick-pix*.8,dick+pix*.8,d))*smoothstep(LIDB.y-.0006,LIDB.y+.0012,x)*(1.-smoothstep(LIDB.w-.0004-pix,LIDB.w+pix,x))*step(.09,z);
+      farbe=mix(farbe,vec3(.010,.011,.014),strich); lack*=1.-.85*strich;
     }
-    if(m==5){                                                                   // Auge: Lederhaut, silberblaue Iris mit dunklen Lamellen, helle Mitte
-      vec3 q=normalize(vP); float a=acos(clamp(q.z,-1.,1.)), w=atan(q.y,q.x), p=pix/length(vP)*1.1+.004, I=.41;
-      float iris=1.-smoothstep(I-p,I+p,a), r=clamp((a-.10)/(I-.10),0.,1.), faser=.86+.14*sin(w*61.+5.*sin(w*7.)+a*14.);
-      float lam=abs(fract(w*7./6.2832+a*1.1)-.5)*2., dunkel=smoothstep(-.10,.10,(.20+.62*r)-lam)*smoothstep(.10,.17,a);   // Lamellen, außen breiter
-      vec3 ir=mix(vec3(.62,.76,.86),vec3(.34,.52,.64),r)*faser; ir=mix(ir,vec3(.016,.030,.042),max(dunkel*.90,smoothstep(I-.085,I-.02,a)*.92));
-      float lidschatten=1.-.70*smoothstep(-.12,.22,dot(gN,uHoch));
-      farbe=mix(vec3(.70,.725,.765)*(1.-.30*smoothstep(.45,.95,a)),ir,iris)*lidschatten; oa=1.; f0=.05; stumpf=.6; glanz=1.35;
-      float kern=1.-smoothstep(.055,.135,a);
-      glut=(vec3(.86,.96,1.)*kern*1.00+ir*iris*.30*(1.-kern)+vec3(.06,.46,.62)*iris*smoothstep(.05,.24,q.y)*(1.-kern)*.62)*uAugen;
-      farbe*=mix(.35,1.,uAugen);
+    if(m==5){                                                                   // Auge: Lederhaut, gewölbte Hornhaut, dahinter die Iris (silberblau, mit Fasern) und eine Pupille wie ein kleines Objektiv
+      const float I=.41, SI=.3986; vec3 q=normalize(vP), S=normalize(vT); float R=length(vP), a=acos(clamp(q.z,-1.,1.)), p=pix/(R*SI)+.012;
+      vec3 d=refract(-S,q,.75); vec2 u=(vP.xy+d.xy*((R*.84-vP.z)/min(d.z,-.08)))/(R*SI); float r=length(u), w=atan(u.y,u.x), fern=1.-smoothstep(.10,.45,p*3.);   // der Blick bricht sich an der Hornhaut: Die Iris liegt wirklich dahinter
+      float f=.5+.5*sin(w*41.+2.6*sin(w*7.)+3.*r), g=.5+.5*sin(w*97.+2.*sin(w*13.)-5.*r), faser=mix(.5,f*.6+g*.4,fern*smoothstep(.30,.42,r));
+      vec3 ir=mix(vec3(.38,.50,.58),vec3(.13,.24,.34),smoothstep(.36,.95,r)); ir*=.55+.95*faser; ir+=vec3(.16,.17,.16)*(1.-smoothstep(.34,.52,r))*(.5+faser);
+      ir*=1.-.93*smoothstep(.76,1.02,r); float pup=1.-smoothstep(.33-p,.33+p,r); ir=mix(ir,vec3(.004,.005,.007),pup);
+      float iris=1.-smoothstep(I-p*.5,I+p*.5+.012,a);
+      float lid=1.-.82*smoothstep(-.20,.22,dot(gN,uHoch)); L*=lid;
+      farbe=mix(vec3(.60,.61,.63)*(1.-.45*smoothstep(.55,1.05,a)),ir,iris); rau=.35; lrau=.035; f0=vec3(.02);
+      float ring=exp(-pow((r-.345)/(.030+p),2.))+.35*exp(-pow((r-.17)/(.028+p),2.)); glut=(ir*.30*(1.-pup)+vec3(.42,.66,.86)*ring*.26)*iris*lid*uAugen; farbe*=mix(1.,mix(.45,1.,uAugen),iris);
+      float h=-.17*R*I*pow(min(a/I,1.),2.); vec2 s2=vec2(dFdx(h),dFdy(h)); gN-=(gr1*s2.x+gr2*s2.y)/gdet;
+    }
+    #else
+    if(m==0){
+      if(k==2){ float o=smoothstep(.0705,.0712,vP.y)*smoothstep(ARM2-.0554,ARM2-.0562,vP.y); fuge(vP.z-.0030,vec3(0.,0.,1.),.00024,.0011,o);          // Unterarm: Längsnaht links und rechts, Ringfugen oben und unten
+        fuge(vP.y-.0705,vec3(0.,1.,0.),.00050,.0012,1.); fuge(vP.y-ARM2+.0555,vec3(0.,1.,0.),.00050,.0012,1.); }
+      if(k==3&&vP.z<0.){ float u=vP.x+.0040-.06*(vP.y-.05); fuge(abs(u)-.0135,vec3(sign(u),-.06*sign(u),0.),.00030,.0010,smoothstep(.024,.027,vP.y)); }   // Handrücken: drei Platten
+      if(k>2&&vP.z>0.){                                                         // Griffflächen aus Gummi an Fingern und Handballen: d = Abstand zum Rand (innen negativ), g = Ableitung
+        float d=1.; vec3 g=vec3(0.); vec2 w;
+        if(k>3){ int i=k-4; vec4 q=PAD[i]; float e=1.;
+          if(i%3==2){ vec2 l=SPITZ[i/3]; float t=clamp((vP.y-l.x)/l.y,0.,1.); e=1./max((1.-.07*t)*sqrt(max(1.-pow(max(t-.3,0.)/.7,2.6),.02)),.2); }   // an der Fingerkuppe folgt der Rand dem Umriss
+          d=ecke(abs(vP.x)*e-q.y,abs(vP.y-q.x)-q.z,q.w,w); g=vec3(w.x*sign(vP.x)*e,w.y*sign(vP.y-q.x),0.);
+        } else {
+          for(int i=0;i<5;i++){ vec4 h=HP[i], f=HQ[i]; vec2 u=vP.xy-h.xy; u=vec2(f.z*u.x+f.y*u.y,f.z*u.y-f.y*u.x); float b=ecke(abs(u.x)-h.z*(1.-f.w*clamp(-u.y/h.w,0.,1.)),abs(u.y)-h.w,f.x,w); if(b<d){ d=b; vec2 a=w*sign(u); g=vec3(f.z*a.x-f.y*a.y,f.y*a.x+f.z*a.y,0.); } }
+          vec2 u=vP.xy-HMITTE; float l=length(u); fuge(l-.0151,vec3(u/l,0.),.00032,.0010,1.);   // Fuge um die Kamera in der Handfläche
+        }
+        float px=length(vec2(dot(g,gpx),dot(g,gpy))), in_=1.-clamp(d/max(px,1e-6)+.5,0.,1.);
+        if(in_>0.){ farbe=mix(farbe,vec3(.021,.022,.024),in_); rau=mix(rau,.56,in_); lack*=1.-in_; if(k>3){ float s=(k-4)%3==2?.0021:.0026; fuge((fract(vP.y/s)-.5)*s,vec3(0.,1.,0.),.00022,.00060,smoothstep(.0004,.0011,-d)); } }
+        fuge(d,g,.00034,.0010,1.);
+      }
     }
     #endif
-    if(m==1){ farbe=vec3(.020,.022,.026); stumpf=2.6; glanz=.95; }
-    else if(m==2){ farbe=vec3(.05); f0=.42; stumpf=3.; glanz=.8; }
+    if(m==1){ farbe=vec3(.018,.019,.022); rau=.34; lack=.55; lrau=.16; }        // schwarzer Kunststoff
+    else if(m==2){ farbe=vec3(0.); f0=vec3(.165,.170,.185); rau=.30; lack=0.; gebuerstet=.62; }   // dunkles Metall
+    else if(m==6){ farbe=vec3(0.); f0=vec3(.58,.585,.60); rau=.22; lack=0.; gebuerstet=.55; }     // Stahl
     else if(m==3){                                                              // Gummi, Geflecht der Kabel
-      farbe=vec3(.024,.025,.029); f0=.035; stumpf=3.6; glanz=.8;
+      farbe=vec3(.021,.022,.024); rau=.56; lack=0.; f0=vec3(.035);
       if(vG.x+vG.y>0.){                                                         // zwei Lagen Bänder, je zwei drüber und zwei drunter
         float da=1.-smoothstep(.22,.60,max(fw.x,fw.y)), a=vG.x+vG.y, b=vG.x-vG.y; bool oben=mod(floor(a)+floor(b),4.)<1.5; float f=oben?fract(a):fract(b), g=oben?b:a;
         float s=1.-pow(abs(f*2.-1.),2.5); s*=.86+.14*sin(f*25.1)*(1.-smoothstep(.04,.12,max(fw.x,fw.y))); s*=.74+.26*cos((fract(g*.5)-.5)*3.1416)*(oben?1.:.86);
-        farbe*=mix(1.,.30+1.45*s,da); glanz*=mix(1.,.25+1.35*s,da);
+        farbe*=mix(1.,.30+1.45*s,da); f0*=mix(1.,.25+1.35*s,da); rau=.46;
       }
     }
-    else if(m==4){ farbe=vec3(.36,.010,.016); stumpf=2.5; }
-    else if(m==7){ farbe=vec3(.007,.008,.010); f0=.085; stumpf=1.1; glanz=1.3; }
-    gN=normalize(gN); oa*=1.-.9*gDunkel; farbe*=1.-.93*gDunkel;
-    #ifdef KOERPER
-    for(int i=0;i<2;i++){ vec3 d=uHand[i].xyz-vW; float l=length(d); oa*=1.-.80*clamp(dot(gN,d)/l,0.,1.)*clamp(uHand[i].w*uHand[i].w/(l*l),0.,1.); }   // weicher Schatten der Hände
-    #endif
-    vec3 c;
-    if(m==6){                                                                   // Mechanik im Inneren der Röntgen-Teile
-      float nv=clamp(dot(gN,V),0.,1.), l=gitter(vG,fw,.55);
-      c=anzeige(vec3(.012,.042,.105)*streu(gN)*oa+texture(uEnv,reflect(-V,gN),3.).rgb*.030)+vec3(.08,.30,.64)*pow(1.-nv,2.4)*.70+vec3(.14,.42,.80)*l*.40; c*=pow(vE.z,.4545);
-    } else c=anzeige(beleuchte(gN,V,farbe,f0,stumpf,oa,glanz)*vE.z*uHell)+glut*pow(vE.z,.4545);
+    else if(m==4){ farbe=vec3(.42,.010,.015); rau=.35; lack=.6; lrau=.14; }      // rote Leitung
+    else if(m==7){ farbe=vec3(.005,.006,.007); rau=.2; lack=1.; lrau=.06; }      // schwarzes Glas
+    if(m!=5&&m!=3){                                                             // Gebrauchsspuren: der Lack ist nicht ganz eben, hier und da ein Wischer, etwas Staub. Von drei Seiten aufgelegt
+      vec3 w=abs(cross(gpx,gpy)); w=w*w; w*=w; w/=w.x+w.y+w.z+1e-30; vec3 q=vP*SPUR; vec4 s=vec4(0.); vec3 G=vec3(0.);
+      if(w.x>.02){ vec4 t=texture(uSpur,q.zy); s+=t*w.x; G.zy+=(t.rg-.502)*w.x; } if(w.y>.02){ vec4 t=texture(uSpur,q.xz+.37); s+=t*w.y; G.xz+=(t.rg-.502)*w.y; } if(w.z>.02){ vec4 t=texture(uSpur,q.xy+.71); s+=t*w.z; G.xy+=(t.rg-.502)*w.z; }
+      vec2 e=vec2(dot(G,gpx),dot(G,gpy)); gN-=(gr1*e.x+gr2*e.y)/gdet*(m==0?.022:.040);
+      float wolke=smoothstep(.46,.72,s.b); lrau+=.075*wolke+.10*s.a; rau+=.05*wolke+.12*s.a; lack*=1.-.22*s.a; farbe=mix(farbe,vec3(.36,.355,.34),s.a*(m==0?.05:.10));
+    }
+    gN=normalize(gN); { float w=dot(gN,V); if(w<0.) gN=normalize(gN-V*w*1.01); }
+    float nv=clamp(max(dot(gN,V),.7*fwidth(dot(N0,V))),1e-3,1.), dk=1.-.93*gDunkel;   // am Umriss nur so streifend, wie ein Pixel breit ist, sonst blitzen dort einzelne Punkte
+    farbe*=dk; L*=dk;
+    float glanz=0.; vec4 frei=vF*mix(.35,1.,smoothstep(0.,.55,enge)); frei.w*=ao; vec3 R=reflect(-V,gN), um=L*.16*(1.-ao);   // um: wo die Spiegelung verdeckt ist, spiegelt sich das beleuchtete Nachbarteil
+    vec3 Rb=R; if(gebuerstet>0.){ float tl=length(vT); if(tl>.2){ vec3 T=vT/tl, an=normalize(cross(cross(T,V),T)); an*=sign(dot(an,gN)); Rb=reflect(-V,normalize(mix(gN,an,gebuerstet*.5))); } }   // gedrehtes Metall zieht den Glanz quer zu den Rillen
+    if(m==5){ const vec3 D=normalize(vec3(-.40,.34,1.)), A=normalize(vec3(1.,0.,.40)), B=cross(D,A); float z=dot(R,D); vec2 q=abs(vec2(dot(R,A),dot(R,B)))/max(z,.1), w=vec2(fwidth(q.x),fwidth(q.y))+.02; vec2 t=1.-smoothstep(vec2(.15,.20)-w,vec2(.15,.20)+w,q); glanz=t.x*t.y*step(.1,z)*uGr[0].g; }   // Augenlicht: ein kleines Licht neben der Kamera, damit der Blick lebt
+    float gl=pow(1.-nv,5.); vec3 F=f0+(max(vec3(1.-rau),f0)-f0)*gl; float FL=lack*(.04+.96*gl);
+    vec3 c=farbe*L*.3183*(1.-FL)*(1.-F*.5)+(mische(spiegel(Rb,rau)*frei)+um)*F*(1.-FL)*dk;
+    if(lack>0.) c+=(mische(spiegel(R,lrau)*frei)+um)*FL*dk;
+    c=film((c+glanz*AUGENLICHT)*vE.z*uHell*BELICHTUNG)+glut*pow(vE.z,.4545);
     aus=vec4(c+korn()/255.,1.);
   }`;
 
-/* Röntgen-Teile. INNERES: alle Linien und Rückwände, addiert. HUELLE: die vorderste Fläche als blaues Glas; wo der
-   Anteil gegen 0 geht, wird daraus wieder der weiße Lack (weicher Übergang am Unterarm und am Handgelenk). */
-const ROENTGEN = `
-  void main(){
-    float x=vE.y, h=pow(vE.z,.4545)*uHell; vec2 fw=fwidth(vG); vec3 V=normalize(cameraPosition-vW), N=normalize(vN);
-    #ifdef INNERES
-    if(!gl_FrontFacing) N=-N;
-    float nv=clamp(dot(N,V),0.,1.), l=gitter(vG,fw,.5); vec3 c=gl_FrontFacing?vec3(.05,.16,.32)*l:vec3(.10,.30,.58)*l*.85+vec3(.012,.055,.13)+vec3(.05,.18,.36)*pow(1.-nv,3.);
-    aus=vec4(c*x*h*(vM.y==0?.72:1.),0.);
-    #else
-    float nv=clamp(dot(N,V),0.,1.), kante=pow(1.-nv,2.4), l=gitter(vG,fw,.62);
-    float kugel=vM.y==0?1.:0.;                                                  // die Schulterkugel ist tiefer blau als Hand und Unterarm
-    vec3 glas=mix(mix(vec3(.050,.215,.500),vec3(.016,.080,.225),kugel),vec3(.36,.70,1.),kante)*(.72+.42*min(dot(streu(N),vec3(.33)),1.4)); float deck=mix(mix(.46,.66,kugel),.90,kante);
-    vec3 sp=anzeige(texture(uEnv,reflect(-V,N),1.).rgb*(.05+.95*pow(1.-nv,5.))*.9); sp*=sp*1.15;
-    vec3 blau=glas*deck+vec3(.30,.62,.92)*l*mix(.62,.46,kugel)*(1.-kante*.6)+sp; float a=clamp(deck+l*.35+dot(sp,vec3(.33)),0.,1.);
-    blau+=vec3(.35,.75,1.)*uGlut*GLUT;                                          // die Fingerkuppe antwortet beim Tippen
-    float ao=clamp(vE.x*1.1,0.,1.); vec3 grund=vM.x==0?vec3(.80,.815,.845):vec3(.020,.022,.026); vec3 lack=x<.995?anzeige(beleuchte(N,V,grund,.045,vM.x==0?.8:2.4,ao,1.)*vE.z*uHell):vec3(0.);
-    float g=smoothstep(0.,1.,x); aus=vec4(mix(lack,blau*h,g)+korn()/255.*.8,mix(1.,a,g));
-    #endif
-  }`;
-
-/* U: gemeinsame Werte (Licht, Augen …), N: Werte dieses Netzes (Knochen, Helligkeit je Knochen, Fuß, Glut) */
+/* U: gemeinsame Werte (Licht, Augen …), N: Werte dieses Netzes (Knochen, Helligkeit je Knochen, Fuß …) */
 export function stoff(art, U, N, knochen, info) {
-  const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, ...N }, defines: { KNOCHEN: knochen, LIDMASS: info.lid.toFixed(4) }, vertexShader: PUNKT });
-  const z = a => a.map(x => x.toFixed(6)).join(), L = info.knoten._;
-  if (art === 'koerper') { m.defines.KOERPER = 1; m.defines.LIDX = `vec2(${z(L.lidx)})`; m.defines.LIDA = `vec4(${z(L.lida)})`; m.defines.LIDB = `vec4(${z(L.lidb)})`; }
-  if (art === 'koerper' || art === 'arm') m.fragmentShader = LICHT + STOFF + FUGE + VOLL;
-  else if (art === 'inneres') { m.defines.INNERES = 1; m.fragmentShader = LICHT + ROENTGEN; m.side = THREE.DoubleSide; Object.assign(m, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); }
-  else if (art === 'tiefe') { m.fragmentShader = 'precision mediump float; out vec4 aus; void main(){ aus=vec4(0.); }'; Object.assign(m, { transparent: true, colorWrite: false, depthWrite: true }); }
-  else if (art === 'huelle') { m.defines.GLUT = `(vM.y==${info.kuppe}?smoothstep(.35,1.,vP.y/${info.kuppeL.toFixed(4)}):0.)`; m.fragmentShader = LICHT + STOFF + ROENTGEN; Object.assign(m, { transparent: true, depthWrite: false, depthFunc: THREE.LessEqualDepth, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); }
+  const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, ...N }, vertexShader: PUNKT, fragmentShader: LICHT + FUGE + VOLL });
+  const z = a => a.map(x => x.toFixed(6)).join(), feld4 = l => `vec4[${l.length}](${l.map(a => `vec4(${z(a)})`).join()})`, L = info.knoten._, d = m.defines = { KNOCHEN: knochen, KAPSELN: 6, LIDMASS: info.lid.toFixed(4), SPUR: '7.7', KONTRAST: '1.18', SATT: '1.10', BELICHTUNG: '1.0', AUGENLICHT: '1.6' };
+  if (art === 'koerper') Object.assign(d, { KOERPER: 1, LIDX: `vec2(${z(L.lidx)})`, LIDA: `vec4(${z(L.lida)})`, LIDB: `vec4(${z(L.lidb)})` });
+  else Object.assign(d, { ARM1: info.knoten.oberarm.l.toFixed(6), ARM2: info.knoten.unterarm.l.toFixed(6), BIEGC: Math.cos(L.bieg).toFixed(6), BIEGS: Math.sin(L.bieg).toFixed(6), HMITTE: `vec2(${z(L.handmitte.slice(0, 2))})`,
+    PAD: feld4(L.pad), SPITZ: `vec2[5](${L.spitz.map(a => `vec2(${z(a)})`).join()})`, HP: feld4(L.polster.map(a => a.slice(0, 4))), HQ: feld4(L.polster.map(a => [a[4], Math.sin(a[5]), Math.cos(a[5]), a[6]])) });
   return m;
 }

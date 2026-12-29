@@ -20,9 +20,9 @@
    globe's internal resolution step by step when frames come late. ?fps shows the frame rate. */
 import * as THREE from './three.module.min.js';
 import { createFilm, FLIGHT } from './film.js';
-import { createBloom } from './bloom.js?v=3';
-import { createRobot } from './roboter.js?v=3';
-import { createStage } from './roboter-wahl.js?v=3';
+import { createBloom } from './bloom.js?v=4';
+import { createRobot } from './roboter.js?v=4';
+import { createStage } from './roboter-wahl.js?v=4';
 import { decode, canStream, stripUploader, compileAhead } from './gpu-upload.js';
 
 const canvas = document.getElementById('earth3d');
@@ -391,7 +391,7 @@ function start() {
   const STEPS = [[1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];
   const load = () => ({ step: 0, at: 0, up: -1e9, wait: 8000 }), gov = { hist: [], now: null, robot: load(), earth: load(), off: /[?&]gov=0\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring
   function setStep(k) {
-    const [e, r] = STEPS[k]; bloom.setQuality(e); bloom.setLayer(r); starDpr.value = bloom.pixelRatio;
+    const [e, r] = STEPS[k]; bloom.setQuality(e); bloom.setLayer(r);
   }
   function governor(now, ms, robotOn) {
     if (reduce || gov.off) return;
@@ -455,6 +455,7 @@ function start() {
     if (S < FLIGHT[1] && !film.ready && !reduce) { syncUi(); return; }   // the word comes first
     update3d(S, dt);
     robotOn = !!(robotReady && robot.update(dt, stage.zustand(S, vh)));
+    bloom.focus = robotOn ? robot.da : 0; starDpr.value = bloom.pixelRatio;   // the camera pulls its focus from the earth to the robot
     if (film.ready && !reduce && film.showing(S, auto)) {
       bloom.render(scene, camera, live);
       renderer.setRenderTarget(null); renderer.clear();

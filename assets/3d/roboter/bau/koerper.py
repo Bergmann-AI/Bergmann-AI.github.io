@@ -1,3 +1,5 @@
+"""Körper: Kopf, Hals, Rumpf. Ergebnis: zwischen/koerper.pkl"""
+from werkzeug import *
 
 # ================================================================== KOPF
 KOPF = np.array([0, .742, .012])
@@ -9,7 +11,7 @@ idx = sorted({i for f in kopf_f for i in f}); km = {a: b for b, a in enumerate(i
 kopf0 = Netz(Vk[idx], [[km[i] for i in f] for f in kopf_f], WEISS, np.column_stack([LID[idx][:, 1], LID[idx][:, 2], LIPPE[idx], np.zeros(len(idx))]))   # Lidschlag dy, dz; Lippen
 KSCHNITT = [((0, .7035, .125), nrm((0, -.175, -.040)))]   # unter dem Kinn, hinten höher; der Hals ist Technik
 kopf = mod(schnitt(subdiv(kopf0, 2), KSCHNITT), ('DECIMATE', dict(ratio=float(os.environ.get('KOPF', .24)))))   # wenige Dreiecke auf der Stirn, viele an Lidern und Lippen
-dazu('kopf', 'kopf', kopf, .1, 180)
+dazu('kopf', 'kopf', kopf, 180)
 kopf_fein = subdiv(kopf0, 3)   # nur für glatte Normalen: Spiegelungen im Lack verzeihen keine Kanten
 # Boden unter dem Kiefer
 kb, sb = math.cos(-.225), math.sin(-.225)
@@ -18,10 +20,10 @@ OHR = np.array([.0, .7870, .0330]); kopf_t = treffer(kopf_fein); OHR[0] = kopf_t
 def ohrscheibe(sx):   # dunkle runde Scheibe mit Stufen (Achse x)
     p = dreh([(.0335, -.012), (.0350, -.002), (.0366, .0006), (.0374, .0040), (.0374, .0104), (.0364, .0128), (.0338, .0140), (.0306, .0142), (.0299, .0126, GLANZ), (.0262, .0126, GLANZ), (.0254, .0146), (.0186, .0152), (.0179, .0138, GLANZ), (.0150, .0138, GLANZ), (.0143, .0154), (.0072, .0160), (.0066, .0148, GLANZ), (.0050, .0148, GLANZ), (.0044, .0160), (0, .0160)], 84, SCHWARZ, 0)
     return p.tr(np.diag([sx, 1, 1.]), OHR * [sx, 1, 1])
-dazu('kopf_technik', 'kopf', summe([ohrscheibe(1), ohrscheibe(-1), boden]), .05, 30)
+dazu('kopf_technik', 'kopf', summe([ohrscheibe(1), ohrscheibe(-1), boden]), 30)
 ey = [i for f, g in zip(F, G) if g == 'helper-r-eye' for i in f]; aug = V[ey].mean(0); ar = np.linalg.norm(V[ey] - aug, axis=1).mean()
 kugel = dreh([(max(1e-7, ar * math.sin(a)), -ar * math.cos(a)) for a in np.linspace(math.pi * .35, math.pi, 22)], 44, AUGE, 2, False)
-dazu('auge_r', 'auge_r', kugel.tr(None, aug), .012, 180); dazu('auge_l', 'auge_l', kugel.tr(None, aug * [-1, 1, 1]), .012, 180)
+dazu('auge_r', 'auge_r', kugel.tr(None, aug), 180); dazu('auge_l', 'auge_l', kugel.tr(None, aug * [-1, 1, 1]), 180)
 
 # ================================================================== HALS (dreht anteilig mit dem Kopf): Wirbelsäule, dicke Geflechtschläuche, feine rote Leitungen
 hals = []; WH = .0136
@@ -40,7 +42,7 @@ hals += paarweise([(.0368, .592, .0560), (.0372, .640, .0555), (.0362, .700, .05
 hals += paarweise([(.0700, .604, .0330), (.0705, .645, .0310), (.0670, .700, .0220), (.0580, .758, .0080)], .0021, ROT, 10, 26)
 hals += paarweise([(.0330, .592, .0600), (.0338, .645, .0580), (.0330, .705, .0530), (.0300, .758, .0450)], .0030, GUMMI, 12, 28)
 hals += paarweise([(.0400, .590, .0640), (.0405, .640, .0610), (.0395, .700, .0500), (.0360, .758, .0350)], .0036, GUMMI, 12, 40, None, .13)
-dazu('hals', 'hals', summe(hals), .035, 50)
+dazu('hals', 'hals', summe(hals), 50)
 
 # ================================================================== RUMPF
 # Die Körperform des Grundmodells wird rundherum abgetastet und geglättet: unten nach Winkel und Höhe, ab YS nach Winkel und Steigung
@@ -128,7 +130,6 @@ for p in innenrand: m_ = np.array([0, p[1], .012]); q = lambda k, dy: m_ + (p - 
 trichter = gitternetz(np.array(tr), SCHWARZ)
 # zwei schwarze runde Schrauben unter dem Schlüsselbein
 haut_f = treffer(schale_o); rt = []
-def senkschraube(R): return dreh([(R * 1.02, -.004), (R * 1.02, .0002), (R * .97, .0016), (R * .86, .0024), (R * .74, .0024), (R * .66, .0010, GLANZ), (R * .60, .0004, GLANZ), (R * .46, .0004, GLANZ), (R * .42, .0014), (R * .28, .0018), (R * .22, .0010, GLANZ), (0, .0008, GLANZ)], 56, SCHWARZ)
 for sx in (1, -1):
     p, n = haut_f((sx * .0470, .5765, .4), (0, 0, -1)); rt.append(an(senkschraube(.0084), p, n))
     p, n = haut_f((sx * .1330, .4560, .4), (0, 0, -1)); rt.append(an(schraube(.0030), p, n))
@@ -136,5 +137,15 @@ for sx in (1, -1):
 for sx in (1, -1):
     pf = dreh([(.0400, -.012), (.0520, -.008), (.0534, -.002), (.0534, .0008), (.0526, .0020), (.0506, .0020), (.0498, .0006), (.0490, -.006)], 80, SCHWARZ, 0, False)
     rt.append(pf.tr(np.diag([-sx, 1., 1.]), (-sx * .1660, SCHULTER[1], SCHULTER[2])))
-dazu('rumpf', 'rumpf', schale_o + bauch, .07, 50); dazu('kragen', 'rumpf', schale_k.x(1.), .07, 60)   # Röntgen-Byte 1 = Kragen (eigene Fugen im Shader)
-dazu('rumpf_technik', 'rumpf', summe([flanke, unterlage, trichter] + rt), .06, 40)
+dazu('rumpf', 'rumpf', schale_o + bauch, 50); dazu('kragen', 'rumpf', schale_k.x(1.), 60)   # Zusatzwert 1 = Kragen (eigene Fugen im Shader)
+dazu('rumpf_technik', 'rumpf', summe([flanke, unterlage, trichter] + rt), 40)
+
+# Lidrand oben (aus der Wimpernlinie des Grundmodells) als Kurve y(|x|) in Kopf-Koordinaten; der Shader zieht daran den dunklen Lidstrich
+wi_ = V[sorted({i for f, g in zip(F, G) if g == 'helper-r-eyelashes-2' for i in f})]; wx = -wi_[:, 0]; lx, ly = [], []
+for b in np.arange(.0175, .0440, .0019):
+    q = (wx >= b) & (wx < b + .0019)
+    if q.any(): j = np.argmin(np.where(q, wi_[:, 1], 9)); lx.append(wx[j]); ly.append(wi_[j, 1] - KOPF[1])
+ende = (max(lx) + .0040, ly[int(np.argmax(lx))] - .0016); lx_, ly_ = np.array(lx + [ende[0], ende[0], .0160]), np.array(ly + [ende[1], ende[1], ly[int(np.argmin(lx))] - .0012]); lc = np.polyfit((lx_ - .030) / .015, ly_, 4)
+print('Lid', np.round(np.c_[lx_, ly_, np.polyval(lc, (lx_ - .030) / .015)], 4).tolist())
+LIDMASS = .04
+speichere('koerper.pkl', {'rumpf': dict(p=[0, 0, 0]), 'hals': dict(p=[0, 0, 0]), 'kopf': dict(p=KOPF.tolist()), 'auge': dict(p=aug.tolist(), r=float(ar)), '_': dict(lidx=[.030, 1 / .015], lida=[lc[3], lc[2], lc[1], lc[0]], lidb=[lc[4], min(lx), max(lx), ende[0]])}, {'kopf': kopf_fein})

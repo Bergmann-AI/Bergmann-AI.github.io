@@ -1,15 +1,16 @@
-/* Der Roboter hinter der Auswahl „Was führt Sie zu mir?“ (Wunsch des Inhabers, 27.12.2026).
+/* Der Roboter hinter der Auswahl „Was führt Sie zu mir?“ (Wunsch des Inhabers, 27.12.2026; seit dem 29.12.2026 wie im
+   Kinofilm: weißer Lack, an den Gelenken dunkles Metall, Stahl und Kabel, keine blauen Teile).
    Er kommt vor der Erde hoch, hebt den Kopf, schlägt einmal gegen die Scheibe und öffnet die Hand. Danach
    folgen Blick, Kopf, Hand und Zeigefinger der Maus; tippe() lässt den Finger die Scheibe berühren.
 
    Eigenes Modell: Kopf- und Körperform aus dem Grundmodell von MakeHuman (CC0), alles Mechanische selbst
-   konstruiert (Bauskript und Quellen: assets/3d/roboter/README.md). roboter.bin enthält drei Netze (Körper, Arm, Röntgen-Teile des
-   Arms; Punkte 16 Bit, Normalen 12 Bit, Umgebungsschatten, Material und Knochen je Punkt, gzip), roboter.json die Drehpunkte.
-   Material und Licht: roboter-material.js. Neun Zeichenaufrufe für den ganzen Roboter: Körper, zwei Arme, je Arm drei für Röntgen.
+   konstruiert (Bauskript und Quellen: assets/3d/roboter/README.md). roboter.bin enthält zwei Netze (Körper, Arm):
+   Punkte 16 Bit, Normalen 12 Bit, Material und Knochen je Punkt und das vorausberechnete Filmlicht, gzip; roboter.json die
+   Drehpunkte. Material und Licht: roboter-material.js. Drei Zeichenaufrufe für den ganzen Roboter: Körper und zwei Arme.
    Maße in Metern. Der Roboter schaut nach +z zur Kamera; „rechts“ ist seine rechte Seite (vom Besucher aus links).
-   Die Farben werden wie in scene.js als fertige Anzeigewerte geschrieben; Werte über 1 leuchten im Bloom. */
+   Die Farben werden wie in scene.js als fertige Anzeigewerte geschrieben. */
 import * as THREE from './three.module.min.js';
-import { studio, stoff } from './roboter-material.js?v=3';
+import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=4';
 
 const { MathUtils: M, Vector3, Quaternion, Matrix4, Euler } = THREE;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -41,7 +42,7 @@ function mische(liste) {   // [[haltung, gewicht], …]
 /* ---------- Laden: gzip im Browser entpackt, dann in kleinen Happen gelesen, damit das Scrollen nicht stockt ---------- */
 const luft = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
 async function ladeModell() {
-  const url = n => new URL(`./roboter/${n}?v=3`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
+  const url = n => new URL(`./roboter/${n}?v=4`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
   const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
   const [info, bin] = await Promise.all([
     fetch(url('roboter.json')).then(ok).then(r => r.json()),
@@ -50,19 +51,24 @@ async function ladeModell() {
   const B = new Uint8Array(bin), netze = {}; let o = 0, t0 = performance.now();
   const pause = async () => { if (performance.now() - t0 > 4) { await luft(); t0 = performance.now(); } };
   for (const t of info.gruppen) {
-    const n = t.n, pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), ex = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), ix = new Uint32Array(t.i);
+    const n = t.n, pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), ex = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), rest = new Uint8Array(n * t.b), ix = new Uint32Array(t.i);
+    const licht = Array.from({ length: t.l / 4 }, () => new Int8Array(n * 4));
     // Unterschiede zum vorigen Wert aufsummieren; 16 Bit liegen als erst alle unteren, dann alle oberen Bytes
-    const zwei = (ziel, breit, k, f = 1) => { for (let i = 0, x = 0; i < n; i++) { x = (x + (B[o + i] | B[o + n + i] << 8)) & 65535; ziel[i * breit + k] = f === 1 ? x : (x << 16 >> 16) * f; } o += n * 2; };
-    const eins = (k, f, summe) => { for (let i = 0, x = 0; i < n; i++) { x = summe ? (x + B[o + i]) & 255 : B[o + i]; ex[i * 4 + k] = x * f; } o += n; };
-    for (let k = 0; k < 3; k++) { zwei(pos, 4, k); await pause(); }
-    for (let k = 0; k < 2; k++) { zwei(nor, 2, k, 16); await pause(); }
-    eins(0, 4, true); eins(1, 1, false); eins(2, 1, false); eins(3, 1, true); await pause();
-    for (let k = 0; k < 2; k++) { zwei(uv, 2, k); await pause(); }
+    const zwei = (ziel, breit, k, f = 1) => { for (let i = 0, x = 0; i < n; i++) { x = (x + (B[o + i] | B[o + n + i] << 8)) & 65535; ziel[i * breit + k] = f === 1 ? x : (x << 16 >> 16) * f; } o += n * 2; return pause(); };
+    const eins = (ziel, breit, k, summe = true) => { for (let i = 0, x = 0; i < n; i++) { x = summe ? (x + B[o + i]) & 255 : B[o + i]; ziel[i * breit + k] = x; } o += n; return pause(); };
+    for (let k = 0; k < 3; k++) await zwei(pos, 4, k);
+    for (let k = 0; k < 2; k++) await zwei(nor, 2, k, 16);
+    for (let k = 0; k < 4; k++) await eins(ex, 4, k, k !== 1);
+    for (let k = 0; k < 2; k++) await zwei(uv, 2, k);
+    for (let k = 0; k < t.l; k++) await eins(licht[k >> 2], 4, k & 3);
+    for (let k = 0; k < t.b; k++) await eins(rest, t.b, k);
+    for (let i = 0; i < n; i++) pos[i * 4 + 3] = 257 * (t.b > 1 ? ex[i * 4] : rest[i]);   // wie eng es am Punkt ist, fährt im vierten Platz mit
     for (let i = 0, h = 0; i < t.i; i++) { const x = h - (B[o + i] | B[o + t.i + i] << 8); ix[i] = x; if (x + 1 > h) h = x + 1; } o += t.i * 2; await pause();
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 4, true)); g.setAttribute('aN', new THREE.BufferAttribute(nor, 2, true));
-    g.setAttribute('aE', new THREE.BufferAttribute(ex, 4)); g.setAttribute('aG', new THREE.BufferAttribute(uv, 2)); g.setIndex(new THREE.BufferAttribute(ix, 1));
-    netze[t.name] = { g, lo: new THREE.Vector3(...t.lo), mass: new THREE.Vector3(...t.g), knochen: t.knochen };
+    const teile = { aP: new THREE.BufferAttribute(pos, 4, true), aN: new THREE.BufferAttribute(nor, 2, true), aE: new THREE.BufferAttribute(ex, 4), aG: new THREE.BufferAttribute(uv, 2) }, index = new THREE.BufferAttribute(ix, 1);
+    if (t.b > 1) teile.aB = new THREE.BufferAttribute(rest, t.b, true);
+    const netz = l => { const g = new THREE.BufferGeometry(); for (const k in teile) g.setAttribute(k, teile[k]); l.forEach((x, i) => g.setAttribute('aL' + i, new THREE.BufferAttribute(x, 4, true))); g.setIndex(index); return g; };
+    // der linke Arm teilt sich alles mit dem rechten, nur sein Licht ist ein eigenes
+    netze[t.name] = { g: t.name === 'arm' ? { r: netz(licht.slice(0, 2)), l: netz(licht.slice(2)) } : netz(licht), lo: new THREE.Vector3(...t.lo), mass: new THREE.Vector3(...t.g), knochen: t.knochen, info: t };
   }
   return { info, kn: info.knoten, netze };
 }
@@ -71,10 +77,10 @@ async function ladeModell() {
 function baueArm(kn) {
   const N = {}; const wurzel = new THREE.Group();
   const knoten = (name, eltern) => { const o = new THREE.Group(), k = kn[name]; o.position.fromArray(k.p); if (k.q) o.quaternion.fromArray(k.q); eltern.add(o); N[name] = o; return o; };
-  ['oberarm', 'unterarm', 'hand'].forEach(n => knoten(n, wurzel));
+  ['oberarm', 'ellbogen', 'unterarm', 'hand'].forEach(n => knoten(n, wurzel));
   for (const i of FINGER) { let e = N.hand; for (let k = 1; kn[`f${i}${k}`]; k++) e = knoten(`f${i}${k}`, e); }
   const S = v3(), d = v3(), E = v3(), p = v3(), x = v3(), y = v3(), z = v3(), R = new Matrix4(), hz = v3();
-  const e = new Euler(), D3 = [0, 1, 2].map(() => new Quaternion());
+  let beuge = 0; const e = new Euler(), D3 = [0, 1, 2].map(() => new Quaternion());
   function finger(h) {
     for (const i of [2, 3, 4, 5]) {
       N[`f${i}1`].quaternion.setFromEuler(e.set(h[i][0] * D2R, 0, kn[`f${i}1`].spreiz * h.spreiz, 'ZXY'));
@@ -118,15 +124,16 @@ function baueArm(kn) {
     p.negate();   // Beugeseite: vom Ellbogen weg
     lage(N.oberarm, S, E, p);
     hz.set(0, 0, 1).applyQuaternion(Q); hz.lerp(p, 0.25);   // der Unterarm dreht mit der Hand
-    lage(N.unterarm, E, W, hz);
+    lage(N.unterarm, E, W, hz); lage(N.ellbogen, E, W, p);   // das Ellbogengelenk selbst dreht nicht mit
+    beuge = Math.acos(clamp((l * l - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1));
     N.hand.position.copy(W); N.hand.quaternion.copy(Q);
   }
-  return { wurzel, N, finger, spitze, loese, erreiche, S0, get ellbogen() { return E; } };
+  return { wurzel, N, finger, spitze, loese, erreiche, S0, S, E, get beuge() { return beuge; } };
 }
 
 /* ---------- Scheibe: Lichtring beim Berühren, feine Risse nach dem Schlag ---------- */
 function baueScheibe() {
-  const U = { t: { value: 9 }, st: { value: 1 }, farbe: { value: new THREE.Color(0.25, 0.62, 1) } };
+  const U = { t: { value: 9 }, st: { value: 1 }, farbe: { value: new THREE.Color(0.74, 0.87, 1) } };
   const ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
     vertexShader: 'varying vec2 q; void main(){ q=(uv-.5)*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -134,7 +141,7 @@ function baueScheibe() {
       void main(){ float r=length(q), a=0.;
         for(int i=0;i<2;i++){ float u=t*1.25-float(i)*.16; float R=.94*(1.-exp(-3.2*max(u,0.))); float b=.010+.02*max(u,0.); a+=step(0.,u)*exp(-pow((r-R)/b,2.))*exp(-3.4*max(u,0.))*(i==0?1.:.5); }
         a+=exp(-r*r*90.)*exp(-7.*t)*1.6;
-        gl_FragColor=vec4(farbe*a*st*1.5,1.); }`
+        gl_FragColor=vec4(farbe*a*st,1.); }`
   }));
   // Risse: gezackte Linien vom Einschlag nach außen, als dünne Flächen (kein Flimmern)
   let s = 11; const z = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -165,12 +172,14 @@ function baueScheibe() {
 /* ====================================================================================================== */
 export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.05, 12);
-  const U = { uEnv: { value: null }, uSH: { value: [] }, uHell: { value: 1 }, uAugen: { value: 0 }, uLid: { value: 0 }, uHoch: { value: v3(0, 1, 0) }, uHand: { value: [new THREE.Vector4(), new THREE.Vector4()] },
-    uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() } };
+  const U = { uHell: { value: 1 }, uAugen: { value: 0 }, uLid: { value: 0 }, uHoch: { value: v3(0, 1, 0) }, uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() },
+    uGr: { value: GRUPPEN.map(f => v3(...f)) }, uUmg: { value: v3(...HIMMEL) }, uBlitz: { value: new THREE.Vector4() },   // Licht je Gruppe, dunkler Himmel ringsum, Widerschein des Schlags
+    uHalt: { value: [new THREE.Vector2(), new THREE.Vector2()] }, uRueck: { value: new THREE.Vector2(1, 1) } };
   const maskeU = { uMaske: { value: null }, uMaskeAlt: { value: null }, uText: { value: new THREE.Vector4(1, 0, 0, 1) } };   // die Textmaske wirkt beim Zusammensetzen (bloom.js)
-  // je Netz: Knochen, Helligkeit je Knochen, Fuß (unten im Dunkeln), Glut der Fingerkuppe
-  const werte = n => ({ uLo: { value: v3() }, uG: { value: v3() }, uKn: { value: [] }, uHellK: { value: new Float32Array(n).fill(1) }, uFuss: { value: 0 }, uGlut: { value: 0 }, uFall: { value: v3(0.3, 0.52, 1) } });
-  const WK = werte(5), A2 = { r: werte(18), l: werte(18) }; WK.uFuss.value = 1;
+  // je Netz: Knochen, Helligkeit je Knochen, Fuß (unten im Dunkeln), Kapseln, die Schatten darauf werfen, Griff (Handhaltung und Ellbogen für das Licht)
+  const KAPSELN = 6, werte = n => ({ uLo: { value: v3() }, uG: { value: v3() }, uKn: { value: [] }, uHellK: { value: new Float32Array(n).fill(1) }, uFuss: { value: 0 }, uFall: { value: v3(0.3, 0.52, 1) },
+    uKaA: { value: Array.from({ length: KAPSELN }, () => new THREE.Vector4()) }, uKaB: { value: Array.from({ length: KAPSELN }, () => v3()) }, uKaN: { value: 0 }, uGriff: { value: new THREE.Vector2() } });
+  const WK = werte(5), A2 = { r: werte(19), l: werte(19) }; WK.uFuss.value = 1;
   const figur = new THREE.Group(); scene.add(figur);   // Drehpunkt in der Taille
   const TAILLE = v3(0, 0.2, 0);
   let R = null, laedt = null, fertig = false;
@@ -189,7 +198,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const F = { kx: feder(0, 1.3), ky: feder(0, 1.3), ax: feder(0, 4), ay: feder(0, 4), rx: feder(0, 0.8), ry: feder(0, 0.8),
     da: feder(0, 0.55, 1), wahl: feder(0, 0.75), zeig: feder(0, 1.6), tipp: feder(0, 6.5, 0.8), hell: feder(1, 0.8), links: feder(0, 0.9) };
   let lidT = 1.5, lidZahl = 0, zeit = 0, auftritt = 0, geschlagen = false, ringT = 9, rissT = 9, tippT = -1, tippOk = null, maus = { x: -0.25, y: 0.1, an: false };
-  const einschlag = v3();
+  const einschlag = v3(), ZU = { offen: 0, ruhe: 0.4, zeigen: 1, faust: 1 }, BEUGE = [0, 1], DICK = [0.040, 0.033, 0.034];   // ZU: wie weit die Hand für das Licht geschlossen ist
   /* Zwei Arme, die Seitenmitte entscheidet: links davon zeigt seine rechte Hand, rechts davon seine linke (Wunsch des Inhabers).
      g = wie sehr der Arm der Maus folgt, x/y = sein eigenes Ziel; der andere Arm geht in Ruhe. MITTE: kleiner Spielraum gegen Flattern */
   const MITTE = 0.03, H = { r: { g: feder(1, 1.5), x: feder(-0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: -0.25, zy: 0.1 }, l: { g: feder(0, 1.5), x: feder(0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: 0.25, zy: 0.1 } };
@@ -221,22 +230,19 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   function lade() {
     if (laedt) return laedt;
     laedt = ladeModell().then(({ info, kn, netze }) => {
-      const env = studio(renderer, small ? 256 : 384); U.uEnv.value = env.textur; U.uSH.value = env.sh; U.uKopfPunkt.value.fromArray(kn.kopf.p);
-      info.kuppe = netze.arm.knochen.indexOf('f23'); info.kuppeL = kn.f23.spitze;
+      const env = studio(renderer, small ? 256 : 512); Object.assign(U, env.werte); U.uKopfPunkt.value.fromArray(kn.kopf.p); U.uRueck.value.set(netze.koerper.info.bk, netze.koerper.info.br);
       const innen = new THREE.Group(); innen.position.copy(TAILLE).negate(); figur.add(innen);
       const kopf = new THREE.Group(); kopf.position.fromArray(kn.kopf.p); innen.add(kopf);
       const augen = [1, -1].map(sx => { const g = new THREE.Group(); g.position.set(kn.auge.p[0] * sx - kn.kopf.p[0], kn.auge.p[1] - kn.kopf.p[1], kn.auge.p[2] - kn.kopf.p[2]); kopf.add(g); return g; });
       const rechts = baueArm(kn), links = baueArm(kn); innen.add(rechts.wurzel); links.wurzel.scale.x = -1; innen.add(links.wurzel);
       // ein Netz, ein Aufruf: die Knochen bewegt der Shader, das Objekt selbst steht still. Das linke ist gespiegelt, darum dreht sich dort der Umlaufsinn.
-      const zeichne = (name, art, w, kno, stufe, li) => {
-        const n = netze[name], W2 = { ...w, uLo: { value: n.lo }, uG: { value: n.mass } }, m = new THREE.Mesh(n.g, stoff(art, U, W2, kno.length, info));
+      const zeichne = (name, g, w, kno, stufe, li) => {
+        const n = netze[name], W2 = { ...w, uLo: { value: n.lo }, uG: { value: n.mass } }, m = new THREE.Mesh(g, stoff(name, U, W2, kno.length, info));
         w.uKn.value = kno; m.frustumCulled = false; m.renderOrder = stufe; if (li) m.scale.x = -1; m.updateMatrix(); m.matrixAutoUpdate = false; figur.add(m); return m;
       };
-      zeichne('koerper', 'koerper', WK, [innen, innen, kopf, ...augen].map(x => x.matrixWorld), 1);   // die Arme zuerst: was sie verdecken, muss der Körper nicht rechnen
-      for (const [n, arm] of [['r', rechts], ['l', links]]) {
-        const kno = netze.arm.knochen.map(k => arm.N[k].matrixWorld), li = n === 'l';
-        arm.netze = [['arm', 'arm', 0], ['arm_x', 'inneres', 2], ['arm_x', 'tiefe', 3], ['arm_x', 'huelle', 4]].map(([a, b, c]) => zeichne(a, b, A2[n], kno, c, li));
-      }
+      zeichne('koerper', netze.koerper.g, WK, [innen, innen, kopf, ...augen].map(x => x.matrixWorld), 1);   // die Arme zuerst: was sie verdecken, muss der Körper nicht rechnen
+      for (const [n, arm] of [['r', rechts], ['l', links]]) arm.netz = zeichne('arm', netze.arm.g[n], A2[n], netze.arm.knochen.map(k => arm.N[k].matrixWorld), 0, n === 'l');
+      BEUGE.splice(0, 2, ...info.beuge); rechts.kap = [v3(), v3(), v3(), v3()]; links.kap = [v3(), v3(), v3(), v3()];
       R = { kn, innen, kopf, augen, rechts, links, env, handmitte: v3().fromArray(kn._.handmitte) };
       fertig = true;
     });
@@ -294,7 +300,13 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     // Lidschlag: kurz zu, etwas langsamer auf; manchmal doppelt
     if (leben && zeit > lidT + 0.34) lidT = zeit + (lidZahl++ % 5 === 3 ? 0.05 : 2.6 + (lidZahl * 0.618 % 1) * 3.4);
     const lt = zeit - lidT; U.uLid.value = leben && lt > 0 ? sstep(0, 0.085, lt) * (1 - sstep(0.11, 0.30, lt)) : 0;
-    U.uAugen.value = reduce ? 1 : an; U.uHell.value = hell * mix(0.35, 1, da); U.uHoch.value.set(0, 1, 0).applyQuaternion(R.kopf.getWorldQuaternion(q3));
+    U.uAugen.value = reduce ? 1 : an; U.uHell.value = hell * mix(0.35, 1, da);
+    // Licht wie am Set: Er kommt als Schattenriss vor der Erde hoch (nur die Kanten leuchten), beim Aufwachen geht das Führungslicht an
+    const f0 = reduce ? 1 : sstep(0.55, 1.6, A); [f0, 1, 1, mix(0.30, 1, f0)].forEach((k, i) => U.uGr.value[i].fromArray(GRUPPEN[i]).multiplyScalar(k));
+    U.uBlitz.value.set(einschlag.x, einschlag.y, einschlag.z - 0.03, geschlagen && rissT < 1.2 && !reduce ? 0.16 * Math.exp(-rissT * 6.5) : 0);
+    const fy = figur.rotation.y, kr = R.kopf.rotation, hoehe = clamp((figur.rotation.x + kr.x - 0.235) / 0.485, -1.15, 1.15);   // Haltung für das vorausberechnete Licht: Drehung und Neigung, erst Rumpf, dann Kopf
+    U.uHalt.value[0].set(clamp(fy / 0.25, -0.75, 0.75) / 0.7, hoehe); U.uHalt.value[1].set(clamp((fy + kr.y) / 0.7, -1.15, 1.15), hoehe);
+    U.uHoch.value.set(0, 1, 0).applyQuaternion(R.kopf.getWorldQuaternion(q3));
     const hk = mix(1, z.kopf, wahl); WK.uHellK.value.set([mix(1, z.schulter, wahl), hk, hk, hk, hk]); WK.uFall.value.set(mix(0.30, 0.47, wahl), mix(0.52, 0.655, wahl), mix(0.07, z.koerper / z.schulter, wahl));   // das Licht fällt nach unten ab: im Einstieg erst unter der Brust, hinter den Karten schon ab den Schultern
     /* Welche Hand ist dran? */
     if (maus.x > MITTE) dran = 'l'; else if (maus.x < -MITTE) dran = 'r';
@@ -305,9 +317,9 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
       if (ist) { h.zx = maus.x; h.zy = maus.y; }
       const g = zieh(h.g, ist ? 1 : 0, dt * (tippT >= 0 && ist ? 2.4 : 1)), eile = tippT >= 0 && ist ? 1.5 : 1, mx = zieh(h.x, h.zx, dt * eile), my = zieh(h.y, h.zy, dt * eile), tp = ist ? tipp : 0;
       u.uHellK.value.fill(mix(1, mix(z.koerper, z.hand, g), wahl)); u.uHellK.value[0] = mix(1, mix(z.koerper, z.arm, g), wahl); u.uFuss.value = Math.max(clamp(1 - g) * wahl, 1 - sstep(0.55, 0.97, da));
-      u.uGlut.value = zeig * g * 0.18 + tp * 0.9;
       const oeffne = n === 'r' ? oeffnet : 1, hol_ = n === 'r' ? holt : 0, zz = zeig * g, off = Math.max(1e-4, oeffne * mix(li, 1, g));
-      arm.finger(mische([['faust', hol_ * (1 - oeffne) + 1e-4], ['ruhe', (1 - hol_) * (1 - oeffne) + oeffne * (1 - g) * (1 - li) + 1e-4], ['offen', off * (1 - zz)], ['zeigen', oeffne * zz + 1e-4]]));
+      const misch = [['faust', hol_ * (1 - oeffne) + 1e-4], ['ruhe', (1 - hol_) * (1 - oeffne) + oeffne * (1 - g) * (1 - li) + 1e-4], ['offen', off * (1 - zz)], ['zeigen', oeffne * zz + 1e-4]]; arm.finger(mische(misch));
+      let sum = 0, zu = 0; for (const [h2, w] of misch) { sum += w; zu += w * ZU[h2]; } u.uGriff.value.x = zu / sum;
 
       /* Ziel: der Punkt unter der Maus, auf der Scheibe (gerechnet in den Koordinaten des Arms, links gespiegelt) */
       arm.spitze(sp); sp.lerp(R.handmitte, 1 - zeig);
@@ -347,8 +359,17 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
         if (oeffnet < 0.5) pol.set(mix(-0.55, -0.85, holt * (1 - oeffnet)), -1, mix(-0.25, -0.5, holt));
       }
       arm.loese(W, Qh, pol);
-      const im = imBild(arm, sx, ort, Qh); for (const m of arm.netze) m.visible = im;
-      const hs = U.uHand.value[n === 'r' ? 0 : 1]; sp.copy(R.handmitte).applyQuaternion(Qh).add(W); sp.x *= sx; sp.applyMatrix4(ort); hs.set(sp.x, sp.y, sp.z, 0.062);   // für den weichen Schatten auf der Brust
+      u.uGriff.value.y = clamp((arm.beuge - BEUGE[0]) / (BEUGE[1] - BEUGE[0]));
+      arm.netz.visible = imBild(arm, sx, ort, Qh);
+      // Oberarm, Unterarm und Hand als Kapseln: So fallen ihre Schatten auf Körper, Kopf und den anderen Arm
+      const P = arm.kap; P[0].lerpVectors(arm.S, arm.E, 0.3); P[1].copy(arm.E); P[2].copy(W); P[3].set(0, 0.125, 0.006).applyQuaternion(Qh).add(W); for (const p of P) { p.x *= sx; p.applyMatrix4(ort); }
+      const k0 = n === 'r' ? 0 : 3; for (let i = 0; i < 3; i++) { WK.uKaA.value[k0 + i].set(P[i].x, P[i].y, P[i].z, DICK[i]); WK.uKaB.value[k0 + i].copy(P[i + 1]); }
+    }
+    WK.uKaN.value = 6;
+    for (const n of ['r', 'l']) {   // auf die Arme: Kopf, Brust und der andere Arm
+      const u = A2[n], a = (n === 'r' ? R.links : R.rechts).kap, set = (i, p, q, r) => { u.uKaA.value[i].set(p.x, p.y, p.z, r); u.uKaB.value[i].copy(q); };
+      set(0, sp.set(0, 0.093, 0.002).applyMatrix4(R.kopf.matrixWorld), o.set(0, 0.028, 0.040).applyMatrix4(R.kopf.matrixWorld), 0.074); set(1, sp.set(-0.075, 0.47, 0.020).applyMatrix4(ort), o.set(0.075, 0.47, 0.020).applyMatrix4(ort), 0.095);
+      for (let i = 0; i < 3; i++) set(2 + i, a[i], a[i + 1], DICK[i]); u.uKaN.value = 5;
     }
 
     /* Scheibe */
@@ -369,7 +390,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
 
   return {
     scene, camera, maske: maskeU, resize, lade, update, text, lage(a, b) { maskeU.uText.value.x = a; maskeU.uText.value.y = b; },
-    get ready() { return fertig; }, get da() { return F.da.x; }, get auftritt() { return auftritt; },
+    get ready() { return fertig; }, get da() { return F.da.x; }, get grain() { return reduce ? 1 : (zeit * 60 | 0) % 97 * 7.13; }, get auftritt() { return auftritt; },
     // Zeiger in Bildkoordinaten -1..1 (y nach oben)
     zeige(x, y) { maus.x = clamp(x, -1.05, 1.05); maus.y = clamp(y, -1.05, 1.05); maus.an = true; },
     // tippt an der Stelle; löst auf, sobald der Finger die Scheibe berührt (nie später als nach 0,4 s)

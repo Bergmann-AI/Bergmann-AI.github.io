@@ -1,17 +1,15 @@
-"""Baut den Roboter von Bergmann AI: Kopf- und Körperform aus dem MakeHuman-Grundmodell (CC0), alles Mechanische eigen konstruiert.
-Look seit 29.12.2026: weißer Klavierlack, schwarze Gelenke und Kabel, dazu blaue Röntgen-Teile (Schulterkugel, Ellbogen, Handgelenk,
-Hand), durch die man die Mechanik sieht.
-Ausgabe: roboter.bin + roboter.json. Drei Netze: koerper, arm, arm_x (Röntgen). Der Arm ist der rechte des Roboters (vom Betrachter
-aus links); der linke ist derselbe, gespiegelt. Jeder Punkt kennt seinen Knochen, darum genügt je Netz ein Zeichenaufruf."""
-import sys, json, math, os, gzip
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+"""Werkzeuge für den Roboter von Bergmann AI: Grundformen, Rohre, Schrauben, Teile sammeln und als saubere Dreiecke speichern.
+Kopf- und Körperform kommen aus dem MakeHuman-Grundmodell (CC0), alles Mechanische ist eigen konstruiert (koerper.py, arm.py).
+Look seit 29.12.2026: weißer Lack wie an einer Filmrequisite, darunter dunkles Metall, Stahl, Gummi und Kabel."""
+import sys, json, math, os, pickle
 import bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 from basis import *
+from feld import *
 
-WEISS, SCHWARZ, METALL, GUMMI, ROT, AUGE, INNEN, GLANZ = range(8)   # muss zu roboter-material.js passen
+WEISS, SCHWARZ, METALL, GUMMI, ROT, AUGE, STAHL, GLANZ = range(8)   # muss zu roboter-material.js passen
 V, F, G, J, LID, LIPPE = mensch()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -21,19 +19,18 @@ sst = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, flo
 
 # ------------------------------------------------------------------ Werkzeuge
 class Netz:
-    """Punkte, Flächen, Material je Fläche; a = je Punkt Gitter u, v, Röntgen-Anteil 0..1, Felder rundherum (0 = kein Umlauf)"""
-    def __init__(s, v, f, m=0, a=None):
+    """Punkte, Flächen, Material je Fläche; a = je Punkt Gitter u, v, Zusatz 0..1, Felder rundherum (0 = kein Umlauf); n = eigene Normalen (0 = aus den Flächen); d = Drehrichtung bei gedrehten Metallteilen"""
+    def __init__(s, v, f, m=0, a=None, n=None, d=None):
         s.v = np.asarray(v, float).reshape(-1, 3); s.f = [list(x) for x in f]; s.m = [m] * len(s.f) if np.isscalar(m) else list(m)
-        s.a = np.zeros((len(s.v), 4)) if a is None else np.asarray(a, float).reshape(-1, 4)
+        s.a = np.zeros((len(s.v), 4)) if a is None else np.asarray(a, float).reshape(-1, 4); s.n = np.zeros((len(s.v), 3)) if n is None else np.asarray(n, float).reshape(-1, 3); s.d = np.zeros((len(s.v), 3)) if d is None else np.asarray(d, float).reshape(-1, 3)
     def __add__(s, o):
-        n = len(s.v); return Netz(np.vstack([s.v, o.v]), s.f + [[i + n for i in f] for f in o.f], s.m + o.m, np.vstack([s.a, o.a]))
+        n = len(s.v); return Netz(np.vstack([s.v, o.v]), s.f + [[i + n for i in f] for f in o.f], s.m + o.m, np.vstack([s.a, o.a]), np.vstack([s.n, o.n]), np.vstack([s.d, o.d]))
     def tr(s, M=None, t=(0, 0, 0)):
-        v = s.v if M is None else s.v @ np.asarray(M, float).T
-        r = Netz(v + np.asarray(t), s.f, s.m, s.a)
-        if M is not None and np.linalg.det(M) < 0: r.f = [f[::-1] for f in r.f]
+        M_ = np.eye(3) if M is None else np.asarray(M, float); r = Netz(s.v @ M_.T + np.asarray(t), s.f, s.m, s.a, s.n @ M_.T, s.d @ M_.T)
+        if np.linalg.det(M_) < 0: r.f = [f[::-1] for f in r.f]
         return r
-    def x(s, k):   # Röntgen-Anteil: Zahl oder Funktion der Punkte
-        a = s.a.copy(); a[:, 2] = k(s.v) if callable(k) else k; return Netz(s.v, s.f, s.m, a)
+    def x(s, k):   # Zusatzwert: Zahl oder Funktion der Punkte
+        a = s.a.copy(); a[:, 2] = k(s.v) if callable(k) else k; return Netz(s.v, s.f, s.m, a, s.n, s.d)
 def summe(l):
     r = l[0]
     for x in l[1:]: r = r + x
@@ -41,7 +38,7 @@ def summe(l):
 def zu_obj(n):
     me = bpy.data.meshes.new('x'); me.from_pydata(n.v.tolist(), [], n.f)
     for i in range(8): me.materials.append(None)
-    me.polygons.foreach_set('material_index', n.m); at = me.attributes.new('g', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', n.a.astype('f4').ravel()); me.update()
+    me.polygons.foreach_set('material_index', n.m); at = me.attributes.new('g', 'FLOAT_COLOR', 'POINT'); at.data.foreach_set('color', n.a.astype('f4').ravel()); at = me.attributes.new('nn', 'FLOAT_VECTOR', 'POINT'); at.data.foreach_set('vector', n.n.astype('f4').ravel()); at = me.attributes.new('dr', 'FLOAT_VECTOR', 'POINT'); at.data.foreach_set('vector', n.d.astype('f4').ravel()); me.update()
     o = bpy.data.objects.new('x', me); sc.collection.objects.link(o); return o
 def lies(me):
     a = np.zeros(len(me.vertices) * 4, 'f4'); me.attributes['g'].data.foreach_get('color', a)
@@ -75,7 +72,7 @@ def dreh(profil, seg=48, m=0, achse=1, zu=True, gitter=None):
     if zu:
         if profil[0][0] > 1e-6: f.append([i * k for i in range(seg)][::-1]); ms.append(profil[0][2] if len(profil[0]) > 2 else m)
         if profil[-1][0] > 1e-6: f.append([i * k + k - 1 for i in range(seg)]); ms.append(profil[-1][2] if len(profil[-1]) > 2 else m)
-    n = Netz(v, f, ms, a)
+    n = Netz(v, f, ms, a, None, [(-math.sin(2 * math.pi * i / seg), 0, -math.cos(2 * math.pi * i / seg)) for i in range(seg) for j in range(k)])
     if achse == 0: n = n.tr([[0, 1, 0], [0, 0, 1], [1, 0, 0]])
     if achse == 2: n = n.tr([[0, 0, 1], [1, 0, 0], [0, 1, 0]])
     return n
@@ -137,8 +134,51 @@ def treffer(netz):   # Strahl auf ein Netz: gibt (Punkt, Normale)
     return f
 def schraube(r, m=SCHWARZ, tief=.0):   # flache runde Schraube mit Senkung, Achse y, Oberkante bei 0
     return dreh([(r, -.0022, m), (r, -.0002, m), (r * .92, .0004, m), (r * .70, .0004, m), (r * .62, -.0004, GLANZ), (r * .34, -.0004, GLANZ), (r * .28, .0001, m), (0, .0001, m)], 16, m)
+def inbus(r, h=.0016, m=STAHL):   # Zylinderkopfschraube mit Innensechskant, Achse y, sitzt bei 0 auf
+    k = r * .56; kopf_ = dreh([(r, -.002), (r, h - .0005), (r * .88, h), (k * 1.02, h), (k, h - .0002)], 20, m, 1, False); return kopf_ + dreh([(k, h - .0002), (k * .97, h - .0013), (0, h - .0013)], 6, GLANZ, 1, False)
+def senkschraube(R): return dreh([(R * 1.02, -.004), (R * 1.02, .0002), (R * .97, .0016), (R * .86, .0024), (R * .74, .0024), (R * .66, .0010, GLANZ), (R * .60, .0004, GLANZ), (R * .46, .0004, GLANZ), (R * .42, .0014), (R * .28, .0018), (R * .22, .0010, GLANZ), (0, .0008, GLANZ)], 56, SCHWARZ)
 def spiegel(n): return n.tr(np.diag([-1., 1, 1]))
 
 # ------------------------------------------------------------------ Teile sammeln
-TEILE = {}   # name -> (Netz, Knochen, AO-Reichweite, Glättwinkel, Gruppe)
-def dazu(name, knoten, n, ao=.1, winkel=32, gruppe=None): TEILE[name] = (n, knoten, ao, winkel, gruppe or ('koerper' if knoten in ('rumpf', 'hals', 'kopf', 'auge_r', 'auge_l') else 'arm'))
+TEILE = {}   # name -> (Netz, Knochen, Glättwinkel)
+def dazu(name, knoten, n, winkel=32): TEILE[name] = (n, knoten, winkel)
+
+# ------------------------------------------------------------------ Teile aus Abstandsfeldern (feld.py): erst sammeln, dann auf allen Kernen rechnen
+FELD = {}   # name -> (Feld, unten, oben, Raster, Dreiecke, Material)
+def feld(name, f, lo, hi, h, ziel, m, winkel=6., kurz=.0010, lang=9.): FELD[name] = (f, lo, hi, h, ziel, m, winkel, kurz, lang)   # winkel, kurz: wie genau die Normalen stimmen müssen und bis zu welcher Kantenlänge; lang: längere Kanten werden immer geteilt
+def _feld(k): f, lo, hi, h, ziel, m, winkel, kurz, lang = FELD[k]; return netz(f, lo, hi, h, ziel, winkel, kurz, lang)
+def felder():   # alle gesammelten Teile rechnen: name -> Netz
+    import multiprocessing as mp; ks = sorted(FELD, key=lambda k: -np.prod((np.array(FELD[k][2]) - FELD[k][1]) / FELD[k][3]))
+    with mp.get_context('fork').Pool(4) as pool: r = pool.map(_feld, ks, chunksize=1)
+    return {k: Netz(v, t.tolist(), FELD[k][5], None, n) for k, (v, t, n) in zip(ks, r)}
+
+# ------------------------------------------------------------------ Dreiecke, Normalen, je Ecke ein Punkt
+def quat(R): q = Matrix(np.asarray(R).tolist()).to_quaternion(); return [q.x, q.y, q.z, q.w]
+def normalen(n):
+    q = zu_obj(n); r = np.zeros(len(n.v) * 3); q.data.vertices.foreach_get('normal', r); md = q.data; bpy.data.objects.remove(q); bpy.data.meshes.remove(md); return r.reshape(-1, 3)
+def fertig(n, winkel, fein=None, gitter=True):
+    """Dreiecke, Normalen mit Kantenwinkel (oder die eigenen aus dem Abstandsfeld), Gitter über die Naht hinweg; gleiche Ecken werden ein Punkt.
+    fein = feinere Fassung, von der die Normalen kommen. Ergebnis: Punkte, Normalen, Material, Gitter/Zusatz, Dreiecke, Drehrichtung"""
+    o = zu_obj(n); me = o.data; bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:]); bmesh.ops.dissolve_degenerate(bm, dist=1e-6, edges=bm.edges[:]); bmesh.ops.triangulate(bm, faces=bm.faces[:]); bm.to_mesh(me); bm.free()
+    if winkel < 180: me.set_sharp_from_angle(angle=math.radians(winkel))
+    for p in me.polygons: p.use_smooth = True
+    me.update(); nv, nl, nf = len(me.vertices), len(me.loops), len(me.polygons)
+    def attr(k, breit, was): x = np.zeros(nv * breit, 'f4'); me.attributes[k].data.foreach_get(was, x); return x.reshape(-1, breit).astype(float)
+    co = np.zeros(nv * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); at, nn, dr = attr('g', 4, 'color'), attr('nn', 3, 'vector'), attr('dr', 3, 'vector')
+    li = np.zeros(nl, int); me.loops.foreach_get('vertex_index', li); no = np.zeros(nl * 3); me.corner_normals.foreach_get('vector', no); no = no.reshape(-1, 3)
+    mi = np.zeros(nf, int); me.polygons.foreach_get('material_index', mi); st = np.zeros(nf, int); me.polygons.foreach_get('loop_start', st); ls = st[:, None] + np.arange(3)
+    bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+    eigen = np.linalg.norm(nn, axis=1)[li] > .5; no[eigen] = nn[li][eigen]
+    em = np.zeros(nl, int); em[ls.ravel()] = np.repeat(mi, 3); U = at[li[ls], 0]; Pd = at[li[ls], 3].max(1)
+    if gitter and Pd.max() > 0:
+        pol = U < -900; U_ = np.where(pol, np.nan, U)
+        with np.errstate(all='ignore'):
+            um = (np.nanmax(U_, 1) - np.nanmin(U_, 1) > Pd / 2) & (Pd > 0); U_ = np.where(um[:, None] & (U_ < Pd[:, None] / 2), U_ + Pd[:, None], U_); mw = np.nanmean(U_, 1); U = np.where(np.isnan(U_), np.nan_to_num(mw)[:, None], U_)
+    eu = np.zeros(nl); eu[ls.ravel()] = U.ravel()
+    if fein is not None: fn = normalen(fein); kd = KDTree(len(fein.v)); [kd.insert(v, i) for i, v in enumerate(fein.v)]; kd.balance(); no = np.array([fn[kd.find(v)[1]] for v in co])[li]
+    key = np.column_stack([li, np.round(no * 60).astype(int), em, np.round(eu * 64).astype(int)]); u, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.ravel(); a = at[li[first]]; a[:, 0] = eu[first]
+    return co[li[first]], no[first], em[first], a, inv[ls], dr[li[first]]
+def speichere(datei, knoten, fein={}):   # fein: name -> feinere Fassung für die Normalen
+    r = {k: (kn,) + fertig(n, w, fein.get(k), k != 'kopf') for k, (n, kn, w) in TEILE.items()}
+    os.makedirs('zwischen', exist_ok=True); pickle.dump(dict(teile=r, knoten=knoten), open('zwischen/' + datei, 'wb')); print(datei, {k: (len(v[1]), len(v[5])) for k, v in r.items()}, sum(len(v[5]) for v in r.values()))
