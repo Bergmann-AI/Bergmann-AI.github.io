@@ -3,6 +3,7 @@
 # Rund eineinhalb Minuten auf vier Kernen. GROB=1 davor rechnet das Licht gröber (zum Probieren).
 set -e
 P=${1:-python3}; cd "$(dirname "$0")"
-$P koerper.py & $P arm.py & wait
+$P koerper.py & k=$!; $P arm.py & a=$!
+wait $k; wait $a   # bricht ab, wenn eines von beiden scheitert
 $P backen.py
 $P packen.py ..

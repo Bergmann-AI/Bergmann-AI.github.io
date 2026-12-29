@@ -4,7 +4,7 @@ Der Roboter vor der Erde und hinter der Auswahl „Was führt Sie zu mir?“ (Wu
 
 ## Dateien
 
-- `roboter.bin` (GRÖSSE, gzip) und `roboter.json`: das fertige Modell, rund PUNKTE Punkte und DREIECKE Dreiecke. Je Punkt steht darin auch, wie weit die Schatten der Filmlampen reichen.
+- `roboter.bin` (1,76 MB, gzip) und `roboter.json`: das fertige Modell, rund 107.000 Punkte und 160.000 Dreiecke. Je Punkt steht darin auch, wie weit die Schatten der Filmlampen reichen.
 - `../roboter.js`: Auftritt, Bewegung, Tippen. `../roboter-material.js`: Lack, Metall, Augen, Lampen, Spiegelungen. `../roboter-wahl.js`: Verbindung zur Seite (wann er steht, wohin er zeigt, Klick auf ein Anliegen, Textmaske). `../bloom.js`: setzt Roboter und Erde zusammen (Schärfe wie bei einer Filmkamera, Filmkorn, Abdunkeln hinter Texten).
 - `bau/`: baut Modell und Licht neu.
 

@@ -17,7 +17,8 @@
    one-frame lag); the canvas never changes size while scrolling (it is 100lvh, so a phone's address bar
    does not resize it); programs are compiled in parallel and render targets allocated ahead; the earth
    pictures are decoded off the main thread and uploaded in strips (gpu-upload.js); a governor lowers the
-   globe's internal resolution step by step when frames come late. ?fps shows the frame rate. */
+   internal resolution step by step when frames come late, the earth first, the robot's layer last.
+   ?fps shows the frame rate and both resolutions. */
 import * as THREE from './three.module.min.js';
 import { createFilm, FLIGHT } from './film.js';
 import { createBloom } from './bloom.js?v=4';
@@ -382,12 +383,13 @@ function start() {
   }
 
   /* ================= governor: as sharp as possible, as many frames as the screen shows =================
-     Everything starts at full resolution. When frames come late, the internal resolution goes down a step:
-     the earth gives way first, the robot's layer last. The first two steps also serve fast screens (120 Hz);
-     below that only 60 frames count, sharpness wins over more. After a calm stretch it tries one step up; if
-     that does not hold, it waits longer before the next try. With and without the robot are two different
-     loads, each keeps its own step. The display's frame time is what frames take when they come in time (a
-     low percentile of recent intervals). */
+     Everything starts at the full resolution of the screen (step 1). When frames come late, the internal
+     resolution goes down a step: the earth gives way first, the robot's layer last. Steps 0 to 2 also serve
+     fast screens (120 Hz); below that only 60 frames count, sharpness wins over more. After a calm stretch it
+     tries one step up; if that does not hold, it waits longer before the next try. Step 0 draws the robot's
+     layer finer than the screen: only where pixels are big and the graphics chip has clearly room for it.
+     With and without the robot are two different loads, each keeps its own step. The display's frame time is
+     what frames take when they come in time (a low percentile of recent intervals). */
   const STEPS = [[1, 2], [1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];   // [earth, robot's layer]; step 0: the layer finer than the screen (bloom.js, fine), only for the robot on screens with big pixels
   const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
   function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); }   // without the robot his layer keeps its size: nothing is allocated when he comes back

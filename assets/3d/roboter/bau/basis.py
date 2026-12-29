@@ -5,7 +5,7 @@ Q = 'https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makeh
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quelle', '')   # wird beim ersten Lauf geladen, nicht im Repo
 def hole(name, pfad):
     if not os.path.exists(D + name):
-        os.makedirs(D, exist_ok=True); urllib.request.urlretrieve(Q + pfad, D + name)
+        os.makedirs(D, exist_ok=True); neu = f'{D}{name}.{os.getpid()}'; urllib.request.urlretrieve(Q + pfad, neu); os.replace(neu, D + name)   # erst ganz laden, dann hinlegen
     return open(D + name)
 def lade():
     V, F, G, g = [], [], [], None
