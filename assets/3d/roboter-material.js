@@ -53,7 +53,7 @@ function spiegelbild(renderer, kante) {
 }
 
 /* Feine Spuren: weiche Schlieren, Staub und winzige Wellen im Lack, damit nichts nach Computer aussieht. Kachelt ohne Naht. */
-function spuren() {
+async function spuren(pause) {
   const N = 256, d = new Uint8Array(N * N * 4), rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(5);
   const rausch = f => { const g = Array.from({ length: f * f }, rnd); return (x, y) => { x *= f; y *= f; const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (p, q) => g[(p % f) + (q % f) * f]; return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; }; };
   const n = [3, 6, 12, 24, 48].map(rausch), w = [rausch(32), rausch(64)], H = new Float32Array(N * N), K = new Float32Array(N * N);
@@ -61,16 +61,16 @@ function spuren() {
     let x = rnd() * N, y = rnd() * N, a = rnd() * 6.283; const l = 14 + rnd() * 70, k = (rnd() - 0.5) * 0.03, s = 0.10 + rnd() * 0.28;
     for (let t = 0; t < l; t += 0.5) { x += Math.cos(a) * 0.5; y += Math.sin(a) * 0.5; a += k; const p = ((Math.round(x) % N) + N) % N + (((Math.round(y) % N) + N) % N) * N; K[p] = Math.max(K[p], s * Math.sin(Math.PI * t / l)); }
   }
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[i + j * N] = w[0](i / N, j / N) + 0.35 * w[1](i / N, j / N);
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  for (let j = 0; j < N; j++) { for (let i = 0; i < N; i++) H[i + j * N] = w[0](i / N, j / N) + 0.35 * w[1](i / N, j / N); if (j % 16 === 15) await pause(); }
+  for (let j = 0; j < N; j++) { if (j % 8 === 7) await pause(); for (let i = 0; i < N; i++) {
     const o = i + j * N, x = i / N, y = j / N, dx = H[(i + 1) % N + j * N] - H[(i + N - 1) % N + j * N], dy = H[i + ((j + 1) % N) * N] - H[i + ((j + N - 1) % N) * N];
     const wolke = 0.5 * n[0](x, y) + 0.25 * n[1](x, y) + 0.13 * n[2](x, y) + 0.08 * n[3](x, y) + 0.04 * n[4](x, y), staub = rnd() > 0.9965 ? 1 : 0;
     d.set([128 + dx * 220, 128 + dy * 220, Math.min(255, 255 * wolke), 255 * Math.min(1, K[o] + staub * 0.7)], o * 4);
-  }
+  } }
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
-export function studio(renderer, kante = 256) {
-  const rt = spiegelbild(renderer, kante), t = spuren();
+export async function studio(renderer, kante = 256, pause = () => {}) {
+  const t = await spuren(pause), rt = spiegelbild(renderer, kante);
   return { werte: { uEnv: { value: rt.texture }, uStufe: { value: new THREE.Vector3(rt.weich0, rt.stufen - 1, kante / (Math.PI / 2)) }, uSpur: { value: t } }, dispose() { rt.dispose(); t.dispose(); } };
 }
 
@@ -200,7 +200,7 @@ const VOLL = `
       float lid=1.-.82*smoothstep(-.20,.22,dot(gN,uHoch)); L*=lid;
       farbe=mix(vec3(.60,.61,.63)*(1.-.45*smoothstep(.55,1.05,a)),ir,iris); rau=.35; lrau=.035; f0=vec3(.02);
       float ring=exp(-pow((r-.345)/(.030+p),2.))+.35*exp(-pow((r-.17)/(.028+p),2.)); glut=(ir*.30*(1.-pup)+vec3(.42,.66,.86)*ring*.26)*iris*lid*uAugen; farbe*=mix(1.,mix(.45,1.,uAugen),iris);
-      float h=-.17*R*I*pow(min(a/I,1.),2.); vec2 s2=vec2(dFdx(h),dFdy(h)); gN-=(gr1*s2.x+gr2*s2.y)/gdet;
+      float b=a/I; vec3 g3=-.34*b*(1.-smoothstep(.72,1.06,b))/max(sin(a),.001)*vec3(q.xy*q.z,q.z*q.z-1.); vec2 s2=vec2(dot(g3,gpx),dot(g3,gpy)); gN-=(gr1*s2.x+gr2*s2.y)/gdet;   // die Hornhaut wölbt sich vor und läuft weich ins Weiße aus
     }
     #else
     if(m==0){
@@ -246,7 +246,9 @@ const VOLL = `
     farbe*=dk; L*=dk;
     float glanz=0.; vec4 frei=vF*mix(.35,1.,smoothstep(0.,.55,enge)); frei.w*=ao; vec3 R=reflect(-V,gN), um=L*.16*(1.-ao);   // um: wo die Spiegelung verdeckt ist, spiegelt sich das beleuchtete Nachbarteil
     vec3 Rb=R; if(gebuerstet>0.){ float tl=length(vT); if(tl>.2){ vec3 T=vT/tl, an=normalize(cross(cross(T,V),T)); an*=sign(dot(an,gN)); Rb=reflect(-V,normalize(mix(gN,an,gebuerstet*.5))); } }   // gedrehtes Metall zieht den Glanz quer zu den Rillen
-    if(m==5){ const vec3 D=normalize(vec3(-.40,.34,1.)), A=normalize(vec3(1.,0.,.40)), B=cross(D,A); float z=dot(R,D); vec2 q=abs(vec2(dot(R,A),dot(R,B)))/max(z,.1), w=vec2(fwidth(q.x),fwidth(q.y))+.02; vec2 t=1.-smoothstep(vec2(.15,.20)-w,vec2(.15,.20)+w,q); glanz=t.x*t.y*step(.1,z)*uGr[0].g; }   // Augenlicht: ein kleines Licht neben der Kamera, damit der Blick lebt
+    if(m==5){                                                                   // Augenlicht: ein kleines Fenster links oben neben der Pupille, damit der Blick lebt. Es wandert mit dem Blick nur halb so weit wie die Iris, wie im echten Auge
+      vec3 q=normalize(vP), S=normalize(vT); vec2 u=q.xy/max(q.z,.2)*1.83-vec2(-.155,.085)-.35*S.xy, w=fwidth(u)*.7+.012, t=1.-smoothstep(vec2(.062,.082)-w,vec2(.062,.082)+w,abs(u)); glanz=t.x*t.y*step(.2,q.z)*uGr[0].g;
+    }
     float gl=pow(1.-nv,5.); vec3 F=f0+(max(vec3(1.-rau),f0)-f0)*gl; float FL=lack*(.04+.96*gl);
     vec3 c=farbe*L*.3183*(1.-FL)*(1.-F*.5)+(mische(spiegel(Rb,rau)*frei)+um)*F*(1.-FL)*dk;
     if(lack>0.) c+=(mische(spiegel(R,lrau)*frei)+um)*FL*dk;

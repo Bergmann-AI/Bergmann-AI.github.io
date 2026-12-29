@@ -67,7 +67,7 @@ function start() {
   renderer.autoClear = false;
   // multisampling only where pixels are big enough to show stair steps (a desktop screen at 1x)
   const bloom = createBloom(renderer, small
-    ? { levels: 3, scale: 0.34, msaa: 0, strength: 0.7, threshold: 0.6, sceneScale: BG_DPR / DPR }
+    ? { levels: 3, scale: 0.34, msaa: 0, strength: 0.7, threshold: 0.6, sceneScale: BG_DPR / DPR, layerMsaa: DPR >= 2.5 ? 2 : 4 }   // at 3x two samples per pixel are enough for clean edges
     : { levels: 4, scale: 0.5, msaa: BG_DPR < 1.5 ? 4 : 0, strength: 0.85, threshold: 0.6, sceneScale: BG_DPR / DPR });
   const film = createFilm(renderer);
   // the robot in front of the earth; without DecompressionStream (old browsers) or on a data saver the page stays as it was

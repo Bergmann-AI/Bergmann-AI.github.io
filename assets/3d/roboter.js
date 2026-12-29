@@ -41,6 +41,7 @@ function mische(liste) {   // [[haltung, gewicht], …]
 
 /* ---------- Laden: gzip im Browser entpackt, dann in kleinen Happen gelesen, damit das Scrollen nicht stockt ---------- */
 const luft = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
+let t0 = 0; const pause = async () => { if (performance.now() - t0 > 4) { await luft(); t0 = performance.now(); } };
 async function ladeModell() {
   const url = n => new URL(`./roboter/${n}?v=4`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
   const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
@@ -48,8 +49,7 @@ async function ladeModell() {
     fetch(url('roboter.json')).then(ok).then(r => r.json()),
     fetch(url('roboter.bin')).then(ok).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
   ]);
-  const B = new Uint8Array(bin), netze = {}; let o = 0, t0 = performance.now();
-  const pause = async () => { if (performance.now() - t0 > 4) { await luft(); t0 = performance.now(); } };
+  const B = new Uint8Array(bin), netze = {}; let o = 0;
   for (const t of info.gruppen) {
     const n = t.n, pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), ex = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), rest = new Uint8Array(n * t.b), ix = new Uint32Array(t.i);
     const licht = Array.from({ length: t.l / 4 }, () => new Int8Array(n * 4));
@@ -244,8 +244,8 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
 
   function lade() {
     if (laedt) return laedt;
-    laedt = ladeModell().then(({ info, kn, netze }) => {
-      const env = studio(renderer, small ? 256 : 512); Object.assign(U, env.werte); U.uKopfPunkt.value.fromArray(kn.kopf.p); U.uRueck.value.set(netze.koerper.info.bk, netze.koerper.info.br);
+    laedt = ladeModell().then(async ({ info, kn, netze }) => {
+      const env = await studio(renderer, small ? 256 : 512, pause); Object.assign(U, env.werte); U.uKopfPunkt.value.fromArray(kn.kopf.p); U.uRueck.value.set(netze.koerper.info.bk, netze.koerper.info.br);
       const innen = new THREE.Group(); innen.position.copy(TAILLE).negate(); figur.add(innen);
       const kopf = new THREE.Group(); kopf.position.fromArray(kn.kopf.p); innen.add(kopf);
       const augen = [1, -1].map(sx => { const g = new THREE.Group(); g.position.set(kn.auge.p[0] * sx - kn.kopf.p[0], kn.auge.p[1] - kn.kopf.p[1], kn.auge.p[2] - kn.kopf.p[2]); kopf.add(g); return g; });
