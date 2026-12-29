@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bauunternehmen Versmold: Rohbau und Stahlbau – Kranich</title>
+  <meta name="description" content="Kranich baut in Versmold und Umgebung: Rohbau, Stahlbau und Tiefbau mit eigenen Leuten und eigenen Maschinen. Projekt online anfragen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e9eef2">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen entscheiden: Film mit 3D (film-an) oder ruhige Fassung mit Bildern. So springt nichts. */
+    (function () {
+      var d = document.documentElement, q = location.search, zwang = /[?&]effekt\b/.test(q);
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      if ((navigator.webdriver && !zwang) || /[?&]statisch\b/.test(q)) d.classList.add('statisch');
+      if (d.classList.contains('rm') || d.classList.contains('statisch') || (navigator.connection && navigator.connection.saveData)) return;
+      try { var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !zwang }); if (g) { d.classList.add('film-an'); var v = g.getExtension('WEBGL_lose_context'); if (v) v.loseContext(); } } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Bauunternehmen" (Bergmann AI). Fantasie-Marke "Kranich Bauunternehmung".
+  Name, Zahlen, Zeiten und Adresse sind Beispielwerte. Anpassen für einen Kunden: README.md.
+  Diese Datei wird von _werkzeuge/seite.py zusammengesetzt, darf aber auch direkt geändert werden.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+  <symbol id="i-schliessen" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+</svg>
+<a class="skip" href="#fuhrpark">Animation überspringen</a>
+
+<div class="auftakt" data-auftakt aria-hidden="true"><div class="auftakt__seil"><span class="logo" aria-hidden="true">KRAN<svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg>CH</span></div><p class="auftakt__stand"><span data-stand>0</span> %</p><span class="auftakt__balken"><i data-balken></i></span></div>
+
+<header class="kopf" data-kopf data-ton="hell">
+  <a class="kopf__marke" href="#start" aria-label="Kranich Bauunternehmung, zum Anfang der Seite"><span class="logo" aria-hidden="true">KRAN<svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg>CH</span></a>
+  <nav class="nav" aria-label="Hauptnavigation"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekt">Projekt</a></li><li><a href="#fuhrpark">Fuhrpark</a></li><li><a href="#ablauf">Ablauf</a></li></ul></nav>
+  <a class="knopf knopf--kopf" href="#anfrage">Projekt anfragen<span class="punkt"><svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
+  <button class="menue-knopf" type="button" aria-label="Menü öffnen" aria-haspopup="dialog" aria-controls="menue" aria-expanded="false" data-menue-auf><svg class="i" aria-hidden="true"><use href="#i-menue"/></svg></button>
+</header>
+<dialog class="menue" id="menue" aria-label="Menü" data-menue>
+  <div class="menue__kopf"><span class="logo" aria-hidden="true">KRAN<svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg>CH</span><button class="menue-knopf" type="button" aria-label="Menü schließen" data-menue-zu><svg class="i" aria-hidden="true"><use href="#i-schliessen"/></svg></button></div>
+  <nav aria-label="Menü"><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekt">Projekt</a></li><li><a href="#fuhrpark">Fuhrpark</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#anfrage">Projekt anfragen</a></li></ul></nav>
+</dialog>
+
+<main id="inhalt">
+<!-- ============ FILM: eine feste Bühne, der Rest folgt dem Scrollen (assets/js/film.js) ============ -->
+<div class="film" id="start" data-film>
+  <div class="buehne" data-buehne>
+    <div class="skyline" data-skyline aria-hidden="true"></div>
+    <canvas class="leinwand" data-leinwand data-big-scene aria-hidden="true"></canvas>
+
+    <section class="szene s-start" data-szene="start">
+      <picture class="ersatz ersatz--start"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/start-hoch.webp"><img src="assets/img/start.webp" width="1920" height="1080" alt="Ein oranger Kran hebt einen dunklen Container. Er bildet das I im Namen Kranich." fetchpriority="high"></picture>
+      <div class="s-start__text">
+        <h1>Bauunternehmen in Versmold für Rohbau, Stahlbau und Tiefbau</h1>
+        <div class="knoepfe"><a class="knopf knopf--haupt" href="#anfrage">Projekt anfragen<span class="punkt"><svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></span></a><a class="knopf knopf--text" href="#fuhrpark" data-ueberspringen>Animation überspringen</a></div>
+      </div>
+    </section>
+
+    <section class="szene s-band" id="leistungen" data-szene="band" aria-labelledby="leistungen-t">
+      <picture class="ersatz ersatz--lkw"><img src="assets/img/lkw-seite.webp" width="1920" height="760" alt="LKW von Kranich mit Container in der Seitenansicht" loading="lazy" decoding="async"></picture>
+      <div class="band" data-band><div class="band__zug" data-zug>
+        <div class="band__teil band__aussage"><h2 id="leistungen-t">Vom Aushub bis zum Dach baut ein Team.</h2><svg class="mass" viewBox="0 -14 320 232" role="img" aria-label="Zeichnung eines Stahlträgers HEB 300: 300 Millimeter hoch, 300 Millimeter breit"><path class="mass__koerper" d="M60 34H236V45.5H166.5A15 15 0 0 0 151.5 60.5V183.5A15 15 0 0 0 166.5 198.5H236V210H60V198.5H129.5A15 15 0 0 0 144.5 183.5V60.5A15 15 0 0 0 129.5 45.5H60Z"/><g class="mass__linie"><path d="M60 22V8M236 22V8M60 14H236M248 34H264M248 210H264M257 34V210"/><path d="M56 18l8-8M232 18l8-8M253 38l8-8M253 214l8-8"/></g><text x="148" y="9" text-anchor="middle" class="mass__zahl">300</text><text x="272" y="127" class="mass__zahl">300</text></svg><p>Tiefbau, Betonbau und Stahlbau kommen bei uns aus einer Hand. Sie haben einen Bauleiter als Ansprechpartner, vom ersten Termin bis zur Übergabe.</p></div>
+        <ul class="band__teil karten"><li class="karte karte--stahl"><svg viewBox="0 0 250 90" aria-hidden="true"><path d="M20 14H82V20H59.0A6 6 0 0 0 53.0 26V64A6 6 0 0 0 59.0 70H82V76H20V70H43.0A6 6 0 0 0 49.0 64V26A6 6 0 0 0 43.0 20H20Z"/><path d="M112 14h120M112 24h120M112 66h120M112 76h120M112 24v42M232 24v42M112 66l24-42 24 42 24-42 24 42 24-42"/></svg><h3>Stahlbau</h3><p>Hallen, Treppen und Balkone. Wir schweißen die Teile vor und setzen sie mit dem Kran.</p></li><li class="karte karte--beton"><svg viewBox="0 0 250 90" aria-hidden="true"><path d="M12 76h226M12 58h226M12 58v18M238 58v18"/><path d="M24 67h202" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="4"/><path d="M52 58V16h16v42M182 58V16h16v42M40 16h170"/><path d="M57 16v42M63 16v42M187 16v42M193 16v42"/></svg><h3>Betonbau</h3><p>Fundamente, Decken und Wände. Wir schalen, bewehren und betonieren selbst.</p></li><li class="karte karte--tief"><svg viewBox="0 0 250 90" aria-hidden="true"><path d="M8 18h62l26 58h64l26-58h56"/><circle cx="128" cy="58" r="15"/><circle cx="128" cy="58" r="10"/><path d="M20 28l10 0M38 36l12 0M204 28h12M190 40h12M224 40h10"/></svg><h3>Tiefbau</h3><p>Baugruben, Kanäle und Leitungen. Wir heben aus, verlegen und verfüllen.</p></li></ul>
+        <div class="band__teil band__zahlen"><h2>Das steht hinter Kranich.</h2><dl class="werte"><div><dt>Leute im Team</dt><dd data-zahl="38">38</dd></div><div><dt>eigene Maschinen</dt><dd data-zahl="17">17</dd></div><div><dt>Bauleiter je Projekt</dt><dd>1</dd></div></dl><p class="klein">Beispielwerte</p></div>
+        <div class="band__teil band__frage"><h2>Was sollen wir für Sie bauen?</h2><a class="knopf knopf--haupt" href="#anfrage">Projekt anfragen<span class="punkt"><svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></span></a></div>
+      </div><div class="worte" data-worte aria-hidden="true"><span class="">Stahlbau</span><svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg><span class="hohl">Betonbau</span><svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg><span class="">Tiefbau</span><svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg><span class="hohl">Rohbau</span><svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg><span class="">Hallenbau</span></div></div>
+    </section>
+
+    <section class="szene s-haus" id="projekt" data-szene="haus" aria-labelledby="projekt-t">
+      <picture class="ersatz ersatz--voll"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/film/haus-hoch.webp"><img src="assets/img/film/haus.webp" width="2048" height="1153" alt="Wohnhaus mit acht Etagen am Abend, in vielen Fenstern brennt Licht" loading=lazy decoding="async"></picture>
+      <div class="s-haus__text"><h2 id="projekt-t">Vom leeren Platz zum Haus mit 8 Etagen</h2><p>Erst wächst der Rohbau, Etage für Etage. Dann kommt die Fassade. Zuletzt geht das Licht an.</p></div>
+      <div class="s-haus__stand"><p class="tag"><span>Tag</span> <b data-tag>540</b></p><ol class="stufen"><li class="ist-da" data-stufe>Platz räumen</li><li class="ist-da" data-stufe>Rohbau</li><li class="ist-da" data-stufe>Fassade</li><li class="ist-da" data-stufe>Übergabe</li></ol><p class="klein">Beispiel für einen Bauablauf</p></div>
+      <p class="ki">Bilder mit KI erstellt</p>
+    </section>
+
+    <section class="szene s-zimmer" data-szene="zimmer" aria-labelledby="zimmer-t">
+      <picture class="ersatz ersatz--voll"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/film/zimmer-hoch.webp"><img src="assets/img/film/zimmer.webp" width="1920" height="1081" alt="Fertiges, helles Wohnzimmer mit Küche, Holzboden und großen Fenstern" loading=lazy decoding="async"></picture>
+      <div class="tafel"><h2 id="zimmer-t">Fertig ist es, wenn Sie einziehen können.</h2><p>Zur Übergabe gehen wir jeden Raum mit Ihnen durch. Was noch fehlt, steht mit Termin im Protokoll.</p></div>
+      <p class="ki">Bild mit KI erstellt</p>
+    </section>
+
+    <section class="szene s-plakat" data-szene="plakat" aria-labelledby="plakat-t">
+      <div class="plakat__grund" data-grund><div class="plakat__haus" aria-hidden="true"></div></div>
+      <div class="plakat__orange" data-orange aria-hidden="true"></div>
+      <div class="plakat__text" data-plakattext><h2 id="plakat-t">Wir bewegen <span>Tonnen.</span></h2><dl class="werte werte--klein"><div><dt>Einsatzgewicht</dt><dd>18 t</dd></div><div><dt>Schaufel</dt><dd>3,2 m³</dd></div><div><dt>Hubhöhe</dt><dd>4,1 m</dd></div></dl><p class="klein">Beispielwerte für einen Radlader</p></div>
+      <img class="lader" data-lader src="assets/img/lader-1600.webp" srcset="assets/img/lader-900.webp 900w, assets/img/lader-1600.webp 1600w, assets/img/lader-2000.webp 2000w" sizes="(max-aspect-ratio: 4/5) 118vw, 66vw" width="2000" height="1000" alt="Oranger Radlader mit angehobener, voller Schaufel" loading="lazy" decoding="async">
+    </section>
+  </div>
+</div>
+
+<!-- ============ NORMALE SEITE ============ -->
+<section class="fuhrpark" id="fuhrpark" aria-labelledby="fuhrpark-t">
+  <div class="fuhrpark__kopf"><h2 class="plakatschrift" id="fuhrpark-t">Nichts gemietet. <span>Alles eigen.</span></h2><p>LKW, Kran und Radlader gehören uns. Darum hängt Ihr Termin nicht an einem Verleiher.</p></div>
+  <div class="fuhrpark__bild"><img src="assets/img/lkw-1600.webp" srcset="assets/img/lkw-900.webp 900w, assets/img/lkw-1600.webp 1600w, assets/img/lkw-2200.webp 2200w" sizes="(max-width: 760px) 118vw, 78vw" width="2200" height="1188" alt="Dunkler Sattelzug mit Container, orange Streifen und dem Schriftzug Kranich" loading="lazy" decoding="async"></div>
+  <dl class="fuhrpark__werte" data-zeigen><div><dt>LKW</dt><dd>6</dd></div><div><dt>Krane</dt><dd>2</dd></div><div><dt>Bagger und Lader</dt><dd>9</dd></div><div><dt>Leute, die sie fahren</dt><dd class="orange">14</dd></div></dl>
+  <p class="klein fuhrpark__hinweis">Beispielwerte</p>
+</section>
+
+<section class="ablauf" id="ablauf" aria-labelledby="ablauf-t">
+  <div class="ablauf__gross"><p class="riese"><span class="riese__zahl">214</span> <span class="riese__text">Bauten haben wir übergeben <span class="klein">(Beispielwert)</span></span></p></div>
+  <div class="ablauf__rest"><h2 id="ablauf-t">So kommt Ihrer dazu.</h2>
+  <ol class="schritte"><li data-zeigen><h3>Termin vor Ort</h3><p>Wir sehen uns Grundstück oder Gebäude an und klären, was Sie brauchen.</p></li><li data-zeigen><h3>Angebot</h3><p>Sie bekommen jede Leistung einzeln mit Preis.</p></li><li data-zeigen><h3>Bauzeitplan</h3><p>Darin steht, welches Gewerk wann kommt.</p></li><li data-zeigen><h3>Bau</h3><p>Ihr Bauleiter meldet sich mit Fotos vom Stand.</p></li><li data-zeigen><h3>Übergabe</h3><p>Wir gehen alles gemeinsam durch und schreiben ein Protokoll.</p></li></ol></div>
+</section>
+
+<section class="gewerke" id="gewerke" aria-label="Betonbau und Stahlbau" data-gewerke>
+  <div class="gewerke__fest"><div class="gewerke__zug" data-gewerkezug>
+    <article class="tafelbild tafelbild--beton"><h2 class="plakatschrift">Beton<wbr>bau</h2><div class="duo" aria-hidden="true"></div><div class="tafelbild__info"><p>Wir betonieren vor Ort, von der Bodenplatte bis zur letzten Decke.</p><ul><li>Bodenplatten und Fundamente</li><li>Decken und Wände</li><li>Treppen und Keller</li></ul></div></article>
+    <article class="tafelbild tafelbild--stahl"><svg class="kranlinie" viewBox="70 40 850 960" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><path d="M235.0 210.0L235.0 1000.0M265.0 210.0L265.0 1000.0M235.0 210.0L265.0 240.0M235.0 210.0L265.0 210.0M265.0 240.0L235.0 270.0M235.0 240.0L265.0 240.0M235.0 270.0L265.0 300.0M235.0 270.0L265.0 270.0M265.0 300.0L235.0 330.0M235.0 300.0L265.0 300.0M235.0 330.0L265.0 360.0M235.0 330.0L265.0 330.0M265.0 360.0L235.0 390.0M235.0 360.0L265.0 360.0M235.0 390.0L265.0 420.0M235.0 390.0L265.0 390.0M265.0 420.0L235.0 450.0M235.0 420.0L265.0 420.0M235.0 450.0L265.0 480.0M235.0 450.0L265.0 450.0M265.0 480.0L235.0 510.0M235.0 480.0L265.0 480.0M235.0 510.0L265.0 540.0M235.0 510.0L265.0 510.0M265.0 540.0L235.0 570.0M235.0 540.0L265.0 540.0M235.0 570.0L265.0 600.0M235.0 570.0L265.0 570.0M265.0 600.0L235.0 630.0M235.0 600.0L265.0 600.0M235.0 630.0L265.0 660.0M235.0 630.0L265.0 630.0M265.0 660.0L235.0 690.0M235.0 660.0L265.0 660.0M235.0 690.0L265.0 720.0M235.0 690.0L265.0 690.0M265.0 720.0L235.0 750.0M235.0 720.0L265.0 720.0M235.0 750.0L265.0 780.0M235.0 750.0L265.0 750.0M265.0 780.0L235.0 810.0M235.0 780.0L265.0 780.0M235.0 810.0L265.0 840.0M235.0 810.0L265.0 810.0M265.0 840.0L235.0 870.0M235.0 840.0L265.0 840.0M235.0 870.0L265.0 900.0M235.0 870.0L265.0 870.0M265.0 900.0L235.0 930.0M235.0 900.0L265.0 900.0M235.0 930.0L265.0 960.0M235.0 930.0L265.0 930.0M265.0 960.0L235.0 990.0M235.0 960.0L265.0 960.0M235.0 990.0L265.0 1020.0M235.0 990.0L265.0 990.0M80.0 196.0L900.0 196.0M100.0 176.0L878.0 172.0L900.0 196.0M265.0 196.0L278.0 172.0L291.0 196.0M291.0 196.0L304.0 172.0L317.0 196.0M317.0 196.0L330.0 172.0L343.0 196.0M343.0 196.0L356.0 172.0L369.0 196.0M369.0 196.0L382.0 172.0L395.0 196.0M395.0 196.0L408.0 172.0L421.0 196.0M421.0 196.0L434.0 172.0L447.0 196.0M447.0 196.0L460.0 172.0L473.0 196.0M473.0 196.0L486.0 172.0L499.0 196.0M499.0 196.0L512.0 172.0L525.0 196.0M525.0 196.0L538.0 172.0L551.0 196.0M551.0 196.0L564.0 172.0L577.0 196.0M577.0 196.0L590.0 172.0L603.0 196.0M603.0 196.0L616.0 172.0L629.0 196.0M629.0 196.0L642.0 172.0L655.0 196.0M655.0 196.0L668.0 172.0L681.0 196.0M681.0 196.0L694.0 172.0L707.0 196.0M707.0 196.0L720.0 172.0L733.0 196.0M733.0 196.0L746.0 172.0L759.0 196.0M759.0 196.0L772.0 172.0L785.0 196.0M785.0 196.0L798.0 172.0L811.0 196.0M811.0 196.0L824.0 172.0L837.0 196.0M837.0 196.0L850.0 172.0L863.0 196.0M863.0 196.0L876.0 172.0L889.0 196.0M235.0 196.0L222.0 176.0L209.0 196.0M209.0 196.0L196.0 176.0L183.0 196.0M183.0 196.0L170.0 176.0L157.0 196.0M157.0 196.0L144.0 176.0L131.0 196.0M131.0 196.0L118.0 176.0L105.0 196.0M105.0 196.0L92.0 176.0L79.0 196.0M235.0 210.0L235.0 196.0L250.0 60.0L265.0 196.0L265.0 210.0M241.0 120.0L259.0 120.0M238.0 150.0L262.0 150.0M250.0 60.0L640.0 172.0M250.0 60.0L430.0 172.0M250.0 60.0L110.0 176.0M82.0 196.0L82.0 254.0L140.0 254.0L140.0 196.0M111.0 196.0L111.0 254.0M265.0 212.0L299.0 212.0L303.0 252.0L265.0 252.0"/></svg><div class="tafelbild__traeger" aria-hidden="true"><span class="seil"></span><svg class="mass" viewBox="0 -14 320 232" ><path class="mass__koerper" d="M60 34H236V45.5H166.5A15 15 0 0 0 151.5 60.5V183.5A15 15 0 0 0 166.5 198.5H236V210H60V198.5H129.5A15 15 0 0 0 144.5 183.5V60.5A15 15 0 0 0 129.5 45.5H60Z"/><g class="mass__linie"><path d="M60 22V8M236 22V8M60 14H236M248 34H264M248 210H264M257 34V210"/><path d="M56 18l8-8M232 18l8-8M253 38l8-8M253 214l8-8"/></g><text x="148" y="9" text-anchor="middle" class="mass__zahl">300</text><text x="272" y="127" class="mass__zahl">300</text></svg></div><div class="tafelbild__info"><h2 class="plakatschrift">Stahl<wbr>bau</h2><p>Wir fertigen die Teile vor. Auf der Baustelle setzt sie der Kran.</p><ul><li>Hallen und Dächer</li><li>Balkone und Treppen</li><li>Träger für Umbauten</li></ul></div></article>
+  </div></div>
+</section>
+
+<section class="ruf" id="anfrage" aria-labelledby="ruf-t">
+  <div class="ruf__oben"><h2 class="plakatschrift" id="ruf-t">Was bauen wir für Sie?</h2><div class="ruf__haken"><img src="assets/img/haken.webp" width="560" height="1100" alt="" loading="lazy" decoding="async"><a class="schild" href="#formular">Projekt anfragen<span class="punkt"><svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></span></a></div></div>
+  <div class="ruf__unten" id="formular">
+    <div class="ruf__daten"><h3>Schreiben Sie uns kurz, worum es geht.</h3><p>Danach rufen wir Sie an und machen einen Termin vor Ort aus.</p><p class="daten"><a href="tel:+490000000000">Anrufen</a><br><a href="mailto:bau@kranich.example">bau@kranich.example</a></p><p class="daten">Büro: Mo–Do 7–16 Uhr, Fr 7–13 Uhr<br>Ravensberger Straße, Versmold</p></div>
+    <form class="form" data-form data-empfaenger="bau@kranich.example" data-betreff="Projektanfrage" data-danke="Ihre Anfrage ist fertig. Bitte jetzt im E-Mail-Programm absenden." novalidate>
+      <fieldset class="feld feld--breit"><legend>Was möchten Sie bauen?</legend><div class="chips"><label class="chip"><input type="radio" name="Vorhaben" value="Neubau" checked><span>Neubau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Anbau"><span>Anbau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Halle"><span>Halle</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Tiefbau"><span>Tiefbau</span></label><label class="chip"><input type="radio" name="Vorhaben" value="Etwas anderes"><span>Etwas anderes</span></label></div></fieldset>
+      <div class="feld"><label for="f-ort">Ort der Baustelle <span class="pflicht">(nötig)</span></label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="address-level2" required data-pruefen data-leer="Bitte tragen Sie den Ort ein." aria-describedby="e-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-ort" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-name">Name <span class="pflicht">(nötig)</span></label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-name" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-tel">Telefon <span class="pflicht">(nötig)</span></label><div class="feld__zeile"><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-tel"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-tel" aria-live="polite"></p></div>
+      <div class="feld"><label for="f-mail">E-Mail <span class="pflicht">(nötig)</span></label><div class="feld__zeile"><input id="f-mail" name="E-Mail" type="email" autocomplete="email" inputmode="email" required data-pruefen data-leer="Bitte tragen Sie Ihre E-Mail-Adresse ein." aria-describedby="e-mail"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-mail" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-text">Worum geht es?</label><textarea id="f-text" name="Nachricht" rows="3"></textarea></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Projekt anfragen<span class="punkt"><svg class="i" aria-hidden="true"><use href="#i-pfeil"/></svg></span></button><p class="form__hinweis">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div><div class="form__danke" role="status" data-danke></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <a href="#start" class="kopf__marke" aria-label="Kranich Bauunternehmung, zum Anfang der Seite"><span class="logo" aria-hidden="true">KRAN<svg viewBox="0 0 20 30"><path d="M0 0H20V6.4H14.2A1.9 1.9 0 0 0 13.4 8.3V21.7A1.9 1.9 0 0 0 14.2 23.6H20V30H0V23.6H5.8A1.9 1.9 0 0 0 6.6 21.7V8.3A1.9 1.9 0 0 0 5.8 6.4H0Z"/></svg>CH</span></a>
+  <p>Kranich Bauunternehmung, Ravensberger Straße, Versmold</p>
+  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  <p class="klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Zahlen, Bürozeiten und Adresse sind Beispielwerte. Haus und Zimmer sind mit KI erstellt, Kran, LKW und Radlader am Computer gebaut.</p>
+</footer>
+
+<div class="handyleiste" data-handyleiste><a class="knopf knopf--neben" href="tel:+490000000000"><svg class="i" aria-hidden="true"><use href="#i-telefon"/></svg>Anrufen</a><a class="knopf knopf--haupt" href="#anfrage">Projekt anfragen</a></div>
+
+<script src="assets/js/main.js" defer></script>
+<script type="module" src="assets/js/film.js"></script>
+</body>
+</html>
