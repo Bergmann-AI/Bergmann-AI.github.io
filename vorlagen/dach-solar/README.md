@@ -20,10 +20,13 @@ Für diese Seite wurden keine Fotos und keine Videos gebraucht. Haus, Zimmer, Zi
 | 9 | Dachplaner | Maße, Neigung und Richtung einstellen. Die Zeichnung zeigt Module, Leistung und Sonnenlauf |
 | 10 | Nach dem Sturm | Fünf Schritte, wenn Ziegel im Garten liegen |
 | 11 | Ablauf | Fünf Schritte entlang der Dachlinie |
-| 12 | Fragen | Sieben Antworten |
+| 12 | Fragen | Sieben Antworten, die erste ist aufgeklappt. Darunter öffnet „Frage stellen“ den Chat |
 | 13 | Anfrage | Mit jeder Angabe geht im Haus ein Licht an (Ende) |
 
-Dazu kommt der Chat-Assistent unten rechts. Er antwortet mit festen Texten aus der Seite. Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“, und der Film hat einen eigenen Hochformat-Ausschnitt.
+Am Rechner füllt jeder Abschnitt genau einen Bildschirm.
+
+Dazu kommt der Chat-Assistent unten rechts. Er antwortet mit festen Texten aus der Seite. Am Handy ist er nur während des Films zu sehen, danach würde er Text verdecken. Dort öffnet ihn der Knopf bei den Fragen.
+Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt.
 
 **Schalter hinter der Adresse:** `?statisch` zeigt alles als normale Seite mit Bildern (für Screenshots), `?effekt` erzwingt den Film im Test-Browser. In der Browser-Konsole springt `__film.setze(4.6)` an eine Stelle des Films.
 Bei „Bewegung reduzieren“, im Datensparmodus und ohne 3D-Technik im Browser kommt automatisch die Fassung mit Bildern.
@@ -78,6 +81,10 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 | `film.js` | verbindet Scrollen, Szene und Texte |
 | `planer.js` | Dachplaner mit Zeichnung und Sonnenlauf |
 | `main.js`, `berater.js` | Menü, Formular, Chat |
+
+**Nur einen Buchstaben oder ein Bauteil ändern:** `python -I haus.py teil <arbeitsordner> buchstabe_m,sparren` baut nur die genannten Teile neu. Das gebackene Licht der übrigen Teile bleibt dabei gültig. Danach `gltfpack` und die Standbilder neu laufen lassen.
+
+**Zwei kleine Tricks im ersten Bild**, damit man sie nicht für Fehler hält: Die Sonne ist dort gedreht, damit sie sich in den Solarzellen des L spiegelt (`dreh`). Und die hinteren Balken des A liegen im Schatten des ersten, sonst flimmert es (`tiefe`). Beides klingt ab, sobald der Film losgeht.
 
 Die Dachneigung im Modell ist 52 Grad. Das ist der Breitengrad von Werther. Deshalb steht die Sonne am 20. März mittags genau senkrecht auf dem Dach. Bei einem anderen Ort Uhrzeit und Text in der Szene „Sonne“ anpassen.
 

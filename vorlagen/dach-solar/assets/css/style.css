@@ -37,7 +37,7 @@
   /* Zeichnung im Dachplaner */
   --z-holz: #cd945c; --z-ziegel: #c9614a; --z-fuge: var(--accent); --z-modul: #1b2740; --z-raster: #6d7f9d; --z-glas: #cfe0ea; --z-fenster: #56616e; --z-tuer: #8d6f55;
   /* Maße */
-  --rand: clamp(20px, 4.4vw, 88px);
+  --rand: clamp(20px, 4.45vw, 88px);
   --kopf-h: 76px;
   --leiste: 0px;
   --takt: 1;                /* Bildschirmhöhen je Filmschritt */
@@ -54,7 +54,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding: calc(var(--kopf-h) + 12px) 0 calc(var(--leiste) + 16px); -webkit-text-size-adjust: 100%; scrollbar-color: var(--rand-leise) var(--bg); }
-html.springt { scroll-behavior: auto; }
+html.springt { scroll-behavior: auto; overflow-anchor: none; }
 body { margin: 0; background: linear-gradient(var(--himmel), var(--dunst) 30svh, var(--nebel) 52svh) no-repeat 0 0 / 100% 100svh, var(--nebel); color: var(--ink); font: 400 18px/1.5 var(--schrift); padding-bottom: var(--leiste); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
 body.lesen { background: var(--bg); }
 h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
@@ -109,7 +109,9 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .kopf[data-ton="nacht"]::before { background: rgb(19 26 41 / .996); border-color: transparent; }      /* knapp unter voll deckend: sonst schneiden manche Browser die feste 3D-Fläche dahinter falsch zu */
 .kopf[data-ton="nacht"] :focus-visible, .kopf[data-ton="dunkel"] :focus-visible { outline-color: var(--auf-nacht); }
 .kopf__marke { justify-self: start; display: block; padding: 10px 0; transition: opacity 260ms ease-out, visibility 0s; }
-.logo { height: 26px; width: auto; fill: currentColor; }
+.logo { height: 26px; width: auto; overflow: visible; fill: currentColor; }
+.logo__amsel { transform-box: fill-box; transform-origin: 46% 100%; transition: transform 420ms var(--feder); }
+@media (hover: hover) { .kopf__marke:hover .logo__amsel { transform: translateY(-3px) rotate(-7deg); } }      /* die Amsel hüpft kurz auf */
 .nav ul { display: flex; gap: clamp(20px, 2.4vw, 40px); }
 .nav a { position: relative; display: block; padding: 10px 0; font-size: 17px; font-weight: 550; text-decoration: none; white-space: nowrap; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 220ms var(--ease); }
@@ -160,6 +162,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .ersatz img, .hausbild img { width: 100%; height: 100%; object-fit: cover; }
 .s-ziegel .ersatz img { object-position: 22% 50%; }      /* der fliegende Ziegel hält Abstand zur Überschrift */
 .s-sonne .ersatz img { object-position: 76% 50%; }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .s-sonne .ersatz img { object-position: 26% 50%; } .s-sonne .szene__text h2 { max-width: 5.8em; } }      /* fast quadratisch: Text und Dach nebeneinander */
 .film-an .ersatz, .film-an .hausbild { display: none; }
 
 main { position: relative; z-index: 2; display: block; }
@@ -308,7 +311,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .planer__bild { min-width: 0; }
 .planer__oben { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; }
 .planer__zahl { font-size: clamp(22px, 1.9vw, 30px); line-height: 1; letter-spacing: -.01em; }
-.planer__zahl strong { margin-right: .06em; font-size: clamp(44px, 4.7vw, 80px); font-weight: 650; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.planer__zahl strong { margin-right: .06em; font-size: clamp(40px, 4.1vw, 70px); font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .planer__bild > svg { width: 100%; height: auto; max-height: max(360px, 100svh - 490px); min-height: 300px; margin: 8px 0 10px; overflow: visible; }
 .planer__sonne { max-width: 92ch; min-height: 1.5em; }
 .tag { padding: 9px 16px; font-size: 16px; font-weight: 550; line-height: 1.3; white-space: nowrap; }
@@ -346,7 +349,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .sturm__tafel .klein { margin-top: 18px; }
 
 /* ---------- Ablauf: fünf Schritte unter der Dachlinie */
-.ablauf { --o: 84px; --h: clamp(500px, 100svh - 180px, 940px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
+.ablauf { --o: 84px; --h: clamp(500px, 100svh - 204px, 940px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
 .ablauf__dach { position: absolute; left: 0; right: 0; top: var(--o); width: 100%; height: var(--h); }
 .ablauf__dach .wand { fill: var(--wand); }
 .ablauf__dach .kante { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -410,7 +413,7 @@ html:not(.js) .fragen__chat { display: none; }      /* der Chat braucht JavaScri
 .chip:active span { transform: scale(.97); transition: transform 100ms ease-out; }
 .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--auf-nacht); }
 .chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
-@media (hover: hover) { .chip:hover input:not(:checked) + span { border-color: var(--ink); } }
+@media (hover: hover) { .chip:hover input:not(:checked) + span { border-color: var(--ink); background: var(--wand); } }
 .form__ende { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 4px; }
 .form__ende .klein { flex: 1 1 230px; }
 .form__danke:empty { display: none; }
@@ -426,7 +429,7 @@ html:not(.js) .fragen__chat { display: none; }      /* der Chat braucht JavaScri
 .fuss .leise, .fuss .klein { color: var(--auf-nacht-2); }
 .fuss .klein { grid-column: 1 / -1; padding: 20px max(0px, 100% - 92ch) 0 0; border-top: 1px solid var(--line-nacht); }
 .fuss :focus-visible { outline-color: var(--auf-nacht); }
-@media (hover: hover) { .fuss a:hover { color: var(--auf-nacht); } }
+@media (hover: hover) { .fuss a:hover { color: var(--auf-nacht); text-decoration-thickness: 2px; } }
 .handyleiste { display: none; }
 .recht__kopf { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--rand); border-bottom: 1px solid var(--line); }
 .recht { z-index: auto; max-width: 760px; margin: 0 auto; padding: 48px 20px 120px; }

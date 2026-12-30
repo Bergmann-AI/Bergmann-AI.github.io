@@ -46,8 +46,10 @@ async function film() {
   /* Ohne 3D weiter: dieselbe Stelle in der ruhigen Fassung zeigen */
   function zurueck(grund) {
     console.warn('Film aus:', grund); const jetzt = scrollY < fenster[0].unten ? Object.keys(ZEIT).filter(n => ZEIT[n][0] <= u).pop() : null;
-    html.classList.remove('film-an', 'wartet'); html.classList.add('no-3d'); aus = true; stand.classList.remove('weg'); $$('[data-szene] *, [data-szene]').forEach(e => { e.style.opacity = e.style.transform = ''; });
-    if (jetzt && jetzt !== 'start') { html.classList.add('springt'); sz[jetzt].scrollIntoView(); html.classList.remove('springt'); } ohneFilm();
+    const halt = jetzt ? null : lagen.filter(l => l.oben <= scrollY + H / 2).pop()?.el, vorher = halt ? halt.getBoundingClientRect().top : 0;
+    html.classList.add('springt'); html.classList.remove('film-an', 'wartet'); html.classList.add('no-3d'); aus = true; stand.classList.remove('weg'); $$('[data-szene] *, [data-szene]').forEach(e => { e.style.opacity = e.style.transform = ''; });
+    if (jetzt && jetzt !== 'start') sz[jetzt].scrollIntoView(); else if (halt) scrollBy(0, halt.getBoundingClientRect().top - vorher);
+    html.classList.remove('springt'); ohneFilm();
   }
 
   /* ----- Maße */
@@ -72,7 +74,8 @@ async function film() {
     }
     schichten.forEach(([e, t]) => { const an = u > t; if (e._an !== an) { e._an = an; e.classList.toggle('da', an); } });
     if (S && u > 2.5 && u < 4) { const n = S.fertigeZiegel(u); if (zaehler._n !== n) { zaehler._n = n; zaehler.textContent = n.toLocaleString('de-DE'); } }
-    zeige(zeitBox, weich(.5, .8, u) * (1 - weich(6.66, 6.78, u))); const om = u < .34; if (kopf._om !== om) { kopf._om = om; kopf.classList.toggle('ohne-marke', om); }
+    zeige(zeitBox, weich(.5, .8, u) * (1 - weich(6.66, 6.78, u)) * (1 - weich(2.2, 2.32, u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u))));      // ganz nah am Dach wäre die Uhr nicht lesbar
+    const om = u < .34; if (kopf._om !== om) { kopf._om = om; kopf.classList.toggle('ohne-marke', om); }
     imHaus = u > ZEIT.haus[0]; dicht = wahl ? 'SEL'.includes(wahl) : u > (hoch ? 1.6 : 2.24) && u < 3.84; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
   }
   /* Kleiner Sonnenbogen mit Uhrzeit: läuft mit der Sonne in der Szene */
@@ -103,10 +106,10 @@ async function film() {
   const abendBild = () => ({ ...D.ABEND, kam: D.ABEND[art], an: [...licht, 0, 0] });
 
   /* ----- Schleife: läuft nur, solange sich etwas bewegt */
-  let u = 0, zeit = 0, wach = 10, laeuft = false, bereit = false, alt = 0, gemalt = null, langsam = 0, bilder = 0, letztes = null, uTexte = -1;
+  let u = 0, zeit = 0, wach = 10, laeuft = false, bereit = false, alt = 0, gemalt = null, langsam = 0, bilder = 0, summe = 0, letztes = null, uTexte = -1; const zwang = /[?&]effekt\b/.test(location.search);
   function takt(t) {
     if (aus) { laeuft = false; return; }
-    const echt = alt ? t - alt : 16, dt = Math.min(.05, echt / 1000); alt = t;
+    const echt = alt ? t - alt : 16, dt = Math.min(.08, echt / 1000); alt = t;
     const ziel = klemm(lage(), 0, SCHLUSS + 1); u += (ziel - u) * (1 - Math.exp(-dt * 7.5)); if (Math.abs(ziel - u) < .0004) u = ziel;
     if (u !== uTexte) { szenen(u); uTexte = u; if (wahl && (u < ENDE - .12 || scrollY > fenster[0].unten)) document.dispatchEvent(new CustomEvent('haus:zurueck')); }
     let bewegt = u !== ziel;
@@ -118,11 +121,14 @@ async function film() {
       else if (f.art === 'sturm') { if (sicht) { malen = bewegt = true; wach = Math.max(wach, 1.7); } if (malen) z = sturmBild(f); }
       else { let l = false; licht.forEach((x, i) => { if (x !== lichtZiel[i]) { const n = x + (lichtZiel[i] - x) * (1 - Math.exp(-dt * 6)); licht[i] = Math.abs(lichtZiel[i] - n) < .004 ? lichtZiel[i] : n; l = true; } }); if (l) { malen = bewegt = true; } if (malen) z = abendBild(); }
       zeit += dt * weich(0, 1.6, wach);                    // Nebel, Wolken und Buchstaben kommen sanft zur Ruhe
-      if (malen) { S.zeichne(z, zeit); if (f.art !== 'film') gemalt = -1; if (echt < 200) { bilder++; if (echt > 26) langsam++; } }
+      if (malen) { S.zeichne(z, zeit); if (f.art !== 'film') gemalt = -1; if (echt < 1000) { bilder++; summe += echt; if (echt > 26) langsam++; } }
       if (f.art === 'film') setzePunkte();
       if (sicht && wach > 0) bewegt = true;
-      /* Kommt das Gerät nicht mit, sinkt in einer ruhigen Minute die Auflösung der Szene. Die Schrift bleibt scharf. */
-      if (u === ziel && fahrt >= 1 && bilder > 45) { if (langsam / bilder > .45 && dichte > 1) { dichte = Math.max(1, dichte - .35); groesse(); bewegt = true; } bilder = langsam = 0; }
+      /* Kommt das Gerät nicht mit, sinkt in einer ruhigen Minute die Auflösung der Szene. Die Schrift bleibt scharf.
+         Bei gleichmäßigen 30 Bildern (Stromsparmodus) bleibt die Szene scharf genug. Unter 9 Bildern je Sekunde übernimmt die Fassung mit Bildern. */
+      if (u === ziel && fahrt >= 1 && (bilder > 45 || summe > 2500 && bilder > 8)) {
+        const je = summe / bilder, boden = je > 40 ? 1 : hoch ? 1.5 : 1.25; if (langsam / bilder > .45 && dichte > boden) { dichte = Math.max(boden, je > 90 ? 1 : dichte - .35); groesse(); bewegt = true; }
+        else if (je > 110 && dichte <= 1 && !zwang) { zurueck('Gerät zu langsam'); laeuft = false; return; } bilder = langsam = summe = 0; }
     }
     kopfTon();
     if (bewegt) requestAnimationFrame(takt); else { laeuft = false; alt = 0; }

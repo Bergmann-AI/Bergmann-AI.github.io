@@ -12,12 +12,14 @@ def symbol(n):
     q = lies('../../geruest/index.html'); a = q.index(f'<symbol id="{n}"'); return q[a:q.index('</symbol>', a) + 9]
 i = lambda n, k='': f'<svg class="i{" " + k if k else ""}" aria-hidden="true"><use href="#i-{n}"/></svg>'
 logo_svg = lies('logo.svg').strip(); LOGO_B, LOGO_H = logo_svg.split('viewBox="')[1].split('"')[0].split()[2:4]
-LOGO = f'<svg class="logo" viewBox="0 -0.6 {LOGO_B} 31.2" aria-hidden="true"><use href="#logo"/></svg>'
+LOGO = f'<svg class="logo" viewBox="0 -0.6 {LOGO_B} 31.2" aria-hidden="true"><use href="#logo"/><use class="logo__amsel" href="#logo-amsel"/></svg>'
+LOGO_WORT, LOGO_AMSEL = (lambda a, b: (a, '<g' + b))(*logo_svg.split('>', 1)[1].rsplit('</svg>', 1)[0].split('<g', 1))      # die Amsel ist ein eigenes Teil, damit sie hüpfen kann
 SPRITE = '<svg class="sprite" aria-hidden="true" focusable="false">\n' + ''.join('  ' + symbol(n) + '\n' for n in ('i-haken', 'i-menue', 'i-schliessen', 'i-telefon')) + f'''  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-  <symbol id="logo" viewBox="0 -0.6 {LOGO_B} 31.2">{logo_svg.split('>', 1)[1].rsplit('</svg>', 1)[0]}</symbol>
+  <g id="logo">{LOGO_WORT}</g>
+  <g id="logo-amsel">{LOGO_AMSEL}</g>
 </svg>'''
 
 # ---------------------------------------------------------------- Bilder (aus derselben 3D-Szene aufgenommen: _werkzeuge/bilder.py)
@@ -295,7 +297,7 @@ html = f'''<!doctype html>
 </html>
 '''
 vogel = logo_svg[logo_svg.index('<g '):logo_svg.index('</g>') + 4]; vogel = '<g>' + vogel.split('>', 1)[1]
-html = html.replace('  <symbol id="logo"', f'  <symbol id="vogel" viewBox="0 0 100 62">{vogel}</symbol>\n  <symbol id="logo"')
+html = html.replace('  <g id="logo">', f'  <symbol id="vogel" viewBox="0 0 100 62">{vogel}</symbol>\n  <g id="logo">')
 open(ZIEL + '/index.html', 'w', encoding='utf-8').write(html); print('index.html', len(html.encode()) // 1024, 'KB')
 
 # ---------------------------------------------------------------- Impressum und Datenschutz
