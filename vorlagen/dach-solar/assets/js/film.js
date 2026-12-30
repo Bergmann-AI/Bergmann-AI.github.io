@@ -6,11 +6,11 @@
 const html = document.documentElement, $ = (s, w = document) => w.querySelector(s), $$ = (s, w = document) => [...w.querySelectorAll(s)];
 const klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), weich = (a, b, x) => { const t = klemm((x - a) / (b - a)); return t * t * (3 - 2 * t); }, misch = (a, b, t) => a + (b - a) * t;
 const ENDE = 6.85, SCHLUSS = 7.85;                       // ab ENDE steht das Haus still und lässt sich antippen, ab SCHLUSS schiebt sich der Dachplaner darüber
-const kopf = $('[data-kopf]'), filmteil = $('[data-film]');
+const kopf = $('[data-kopf]'), filmteil = $('[data-film]'), dunst = $('[data-schleier]');
 
 /* ---------- Kopf: Schriftfarbe und Grund richten sich nach dem, was gerade darunter liegt */
 const BALKEN = { hell: '#a5b2be', dunkel: '#1b2333', fest: '#f4efe7', nacht: '#131a29' }, balken = $('meta[name="theme-color"]'), punkteMenue = $$('.nav a');
-let filmTon = 'hell', imHaus = false, dicht = false, KH = 76, lagen = [], szenenLagen = [];
+let filmTon = 'hell', imHaus = false, dicht = false, gewaehlt = null, KH = 76, lagen = [], szenenLagen = [];
 function merkeLagen() {
   const o = e => e.getBoundingClientRect().top + scrollY; KH = kopf.offsetHeight;
   lagen = $$('main > section, .fuss').map(el => ({ el, oben: o(el), tafel: el.dataset.fenster ? o($('.tafel', el)) : null }));
@@ -26,9 +26,11 @@ function kopfTon() {
   if (fest) ton = ton === 'dunkel' || ton === 'nacht' ? 'nacht' : 'fest';
   if (kopf.dataset.ton !== ton) { kopf.dataset.ton = ton; balken.content = BALKEN[ton]; }
   if (kopf._fest !== fest) { kopf._fest = fest; kopf.classList.toggle('ist-fest', fest); }
-  if (kopf._schl !== schleier) { kopf._schl = schleier; kopf.classList.toggle('mit-schleier', schleier); }
-  if (kopf._ort !== ort) { kopf._ort = ort; kopf.classList.toggle('am-ziel', ort === '#anfrage'); punkteMenue.forEach(a => a.getAttribute('href') === ort ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+  const zweit = !!gewaehlt && ort === '#leistungen' || ort === '#dachplaner' || ort === '#sturm'; if (kopf._zweit !== zweit) { kopf._zweit = zweit; kopf.classList.toggle('zweite-wahl', zweit); }      // steht dort schon ein Haupt-Knopf, tritt der im Kopf zurück
+  const an = schleier ? (ton === 'dunkel' ? 'dunkel' : 'hell') : ''; if (dunst._an !== an) { dunst._an = an; dunst.dataset.an = an; }
+  if (kopf._ort !== ort) { kopf._ort = ort; kopf.dataset.ort = ort.slice(1); kopf.classList.toggle('am-ziel', ort === '#anfrage'); punkteMenue.forEach(a => a.getAttribute('href') === ort ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
 }
+document.addEventListener('haus:wahl', e => { gewaehlt = e.detail || null; if (!html.classList.contains('film-an')) kopfTon(); });
 const ohneFilm = () => { merkeLagen(); kopfTon(); };
 addEventListener('scroll', () => { if (!html.classList.contains('film-an')) kopfTon(); }, { passive: true });
 
@@ -68,17 +70,17 @@ async function film() {
     schichten.forEach(([e, t]) => { const an = u > t; if (e._an !== an) { e._an = an; e.classList.toggle('da', an); } });
     if (S && u > 2.5 && u < 4) { const n = S.fertigeZiegel(u); if (zaehler._n !== n) { zaehler._n = n; zaehler.textContent = n.toLocaleString('de-DE'); } }
     zeige(zeitBox, weich(.5, .8, u) * (1 - weich(6.66, 6.78, u))); const om = u < .34; if (kopf._om !== om) { kopf._om = om; kopf.classList.toggle('ohne-marke', om); }
-    imHaus = u > ZEIT.haus[0]; dicht = (u > 2.2 && u < 3.12) || !!wahl; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
+    imHaus = u > ZEIT.haus[0]; dicht = wahl ? 'SEL'.includes(wahl) : u > (hoch ? 1.6 : 2.24) && u < 3.84; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
   }
   /* Kleiner Sonnenbogen mit Uhrzeit: läuft mit der Sonne in der Szene */
   function uhr(h) {
     const m = Math.round(h * 60), t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); if (uhrText._t !== t) { uhrText._t = t; uhrText.textContent = t; }
     const p = (h - 6.45) / (18.62 - 6.45), w = Math.PI * p; sonne.setAttribute('cx', (60 - 54 * Math.cos(w)).toFixed(1)); sonne.setAttribute('cy', (46 - 36 * Math.sin(w)).toFixed(1)); sonne.style.opacity = klemm(Math.min(p, 1 - p) * 30 + .2);
-    const nacht = h > 18.46; filmTon = nacht ? 'dunkel' : 'hell'; if (zeitBox._n !== nacht) { zeitBox._n = nacht; zeitBox.classList.toggle('ist-nacht', nacht); }
+    const nacht = h > 18.46; filmTon = nacht || wahl === 'S' ? 'dunkel' : 'hell'; if (zeitBox._n !== nacht) { zeitBox._n = nacht; zeitBox.classList.toggle('ist-nacht', nacht); }
   }
 
   /* ----- Das Haus zum Antippen: fünf Stellen, zu denen die Kamera fährt */
-  const ORTE = { A: [-5.3, 6.3, 0], M: [-4.4, 8.75, .8], S: [-4.6, 4.2, 3.4], E: [3.5, 4.75, 3.0], L: [.7, 6.45, 1.6] };
+  const ORTE = { A: [-5.3, 6.3, 0], M: [-4.4, 8.75, .8], S: [-4.6, 4.2, 3.4], E: [3.75, 3.35, 4.1], L: [.7, 6.45, 1.6] };
   const knoepfe = Object.keys(ORTE).map(b => { const e = document.createElement('button'), [x, y, z] = ORTE[b]; e.type = 'button'; e.className = 'punkt'; e.tabIndex = -1; e.textContent = b; e.addEventListener('click', () => $('#k-' + b).click()); punkte.append(e); return [e, { x, y, z }]; });
   let wahl = null, von = null, fahrt = 1, dauer = 1.5, gezeigt = null;                      // fahrt 0 bis 1: Übergang von "von" zum neuen Ziel
   document.addEventListener('haus:wahl', e => { const n = e.detail || null; if (n === wahl) return; dauer = n === 'A' || wahl === 'A' ? 2.3 : 1.5; wahl = n; uTexte = -1; if (gezeigt) { von = { ...gezeigt, kam: [...gezeigt.kam], nebel: [...gezeigt.nebel], an: [...gezeigt.an] }; fahrt = 0; } los(); });
@@ -159,6 +161,6 @@ async function film() {
   await enthuellt; if (aus) return; bereit = true; gemalt = null; uTexte = -1; leinwand.classList.add('da'); los(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   fertig = true; stand.classList.add('weg'); lader.classList.remove('da'); html.classList.remove('wartet');
   /* Für Aufnahmen und Prüfungen: feste Stelle zeigen */
-  window.__film = { S, D, get u() { return u; }, get fenster() { return fenster; }, setze(x) { hin(x * k * H); u = klemm(x, 0, SCHLUSS + 1); gemalt = null; szenen(u); uTexte = u; wach = 0; const z = buch(Math.min(u, ENDE)); S.zeichne(z, 2); uhr(z.uhr); gezeigt = z; gemalt = Math.min(u, ENDE); letztes = fenster[0]; setzePunkte(); kopfTon(); }, fertig: () => fahrt >= 1 && !laeuft };
+  window.__film = { S, D, get u() { return u; }, get fenster() { return fenster; }, setze(x) { hin(x * k * H); u = klemm(x, 0, SCHLUSS + 1); gemalt = null; szenen(u); uTexte = u; wach = 0; const z = buch(Math.min(u, ENDE)); S.zeichne(z, 2); uhr(z.uhr); gezeigt = z; gemalt = Math.min(u, ENDE); letztes = fenster[0]; setzePunkte(); kopfTon(); }, fertig: () => fahrt >= 1 && !laeuft, ankommen() { fahrt = 1; gemalt = null; uTexte = -1; los(); } };
 }
 if (html.classList.contains('film-an')) film(); else { ohneFilm(); new ResizeObserver(ohneFilm).observe($('main')); }

@@ -78,7 +78,7 @@
     function V(x, z, b, h, k) { return F([P(x, 0, z), P(x + b, 0, z), P(x + b, 0, z + h), P(x, 0, z + h)], k); }
     function T(p, t, a, k) { return '<text class="' + (k || 'z-text') + '" x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" text-anchor="' + (a || 'middle') + '">' + t + '</text>'; }
     function L(p, q, k) { return '<path class="' + k + '" d="M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + '"/>'; }
-    var klein = bild.clientWidth && bild.clientWidth < 560; bild.classList.toggle('z-klein', !!klein);
+    var skala = bild.clientWidth ? Math.min(bild.clientWidth / W, bild.clientHeight / H) : .72, zs = Math.max(20, Math.min(38, 14.6 / skala)), klein = zs > 30; bild.style.setProperty('--zs', zs.toFixed(1) + 'px');      // Schrift: auf dem Bildschirm nie unter 14 px
     var a = '', i, W0 = .35;                                                    // Dachüberstand am Giebel
 
     /* Himmel */
@@ -88,18 +88,19 @@
       a += '<path class="z-bogen' + (an ? ' ist-an' : '') + '" d="' + d + '"/>';
       if (an) { var g = '', offen = false; la.punkte.forEach(function (p) { if (p[2]) { g += (offen ? 'L' : 'M') + zx(p[0]).toFixed(1) + ' ' + zy(p[1]).toFixed(1); offen = true; } else offen = false; }); if (g) { var so = sonne(tag, la.wann / 60); a += '<path class="z-sonne" d="' + g + '"/><circle class="z-scheibe" r="15" cx="' + zx(la.wann / 60).toFixed(1) + '" cy="' + zy(so.grad).toFixed(1) + '"/>'; } }
     });
-    a += '<path class="z-horizont" d="M44 ' + HB + 'H' + (W - 44) + '"/>'; for (i = 6; i <= 21; i += klein ? 6 : 3) a += '<path class="z-horizont" d="M' + zx(i).toFixed(1) + ' ' + HB + 'v6"/>' + T([zx(i), HB + (klein ? 38 : 27)], i + ' Uhr');
+    a += '<path class="z-horizont" d="M44 ' + HB + 'H' + (W - 44) + '"/>'; for (i = 6; i <= 21; i += klein ? 6 : 3) a += '<path class="z-horizont" d="M' + zx(i).toFixed(1) + ' ' + HB + 'v6"/>' + T([zx(i), HB + zs + 6], i + ' Uhr');
 
     /* Haus: Giebelwand rechts, Vorderwand, Dach, darauf Fenster und Module */
     var dick = .22, hinten = innen + UEBER, unten = WAND - UEBER * si / c;
+    a += F([P(-W0, -.45, 0), P(l + W0 + .5, -.45, 0), P(l + W0 + .5, innen + .45, 0), P(-W0, innen + .45, 0)], 'z-boden');
     a += F([P(l, 0, 0), P(l, innen, 0), P(l, innen, WAND), P(l, innen / 2, first - .12), P(l, 0, WAND)], 'z-giebel') + F([P(l, innen * .5 - .6, 0 + WAND + .35), P(l, innen * .5 + .6, WAND + .35), P(l, innen * .5 + .6, WAND + 1.5), P(l, innen * .5 - .6, WAND + 1.5)], 'z-loch');
     a += F([P(0, 0, 0), P(l, 0, 0), P(l, 0, WAND), P(0, 0, WAND)], 'z-wand') + V(l * .46, 0, 1.05, 2.12, 'z-tuer'); [.12, .28, .68, .84].forEach(function (f) { a += V(l * f - .1, .9, Math.min(1.25, l * .1), 1.2, 'z-loch'); });
-    a += F([D(l + W0, 0), D(l + W0, s), P(l + W0, hinten, unten), P(l + W0, hinten, unten - dick), D(l + W0, s, -dick / c), D(l + W0, 0, -dick)], 'z-wand');      // Ortgang: Kante der beiden Dachhälften
+    a += F([D(l + W0, 0), D(l + W0, s), P(l + W0, hinten, unten), P(l + W0, hinten, unten - dick), D(l + W0, s, -dick / c), D(l + W0, 0, -dick)], 'z-ortgang');      // Ortgang: Kante der beiden Dachhälften
     a += R(-W0, 0, l + 2 * W0, s, 'z-dach'); var reihen = ''; for (i = .345; i < s - .1; i += .345) { var p = D(-W0, i), q = D(l + W0, i); reihen += 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } a += '<path class="z-reihe" d="' + reihen + '"/>';
     fenster.forEach(function (f) { a += R(f.x, f.y, FENSTER.b, FENSTER.h, 'z-glas', .06); });
     module.forEach(function (m, j) { var neu = j >= vorher && vorher; a += R(m[0], m[1], m[2], m[3], 'z-modul' + (neu ? ' neu' : ''), .1).replace('"/>', '"' + (neu ? ' style="animation-delay:' + (j - vorher) * 22 + 'ms"' : '') + '/>'); });
     /* Maße wie auf einer Bauzeichnung */
-    var u1 = P(-W0, -.9, 0), u2 = P(l + W0, -.9, 0), m1 = P(l / 2, -.9, 0); a += L(u1, u2, 'z-horizont') + L([u1[0], u1[1] - 6], [u1[0], u1[1] + 6], 'z-horizont') + L([u2[0], u2[1] - 6], [u2[0], u2[1] + 6], 'z-horizont') + T([m1[0] - 14, m1[1] + (klein ? 40 : 28)], meter(l), 'middle', 'z-tag');
+    var u1 = P(-W0, -.9, 0), u2 = P(l + W0, -.9, 0), m1 = P(l / 2, -.9, 0); a += L(u1, u2, 'z-horizont') + L([u1[0], u1[1] - 6], [u1[0], u1[1] + 6], 'z-horizont') + L([u2[0], u2[1] - 6], [u2[0], u2[1] + 6], 'z-horizont') + T([m1[0] - 14, m1[1] + zs + 8], meter(l), 'middle', 'z-tag');
     var s1 = D(-W0 - .5, 0), s2 = D(-W0 - .5, s), sm = D(-W0 - .8, s / 2); a += L(s1, s2, 'z-horizont') + L([s1[0] - 6, s1[1]], [s1[0] + 6, s1[1]], 'z-horizont') + L([s2[0] - 6, s2[1]], [s2[0] + 6, s2[1]], 'z-horizont') + T(sm, meter(s), 'end', 'z-tag');
     bild.innerHTML = a; vorher = module.length;
     return { l: l, s: s, n: n, module: module.length, richtung: $('input[name="richtung"]:checked').dataset.name };

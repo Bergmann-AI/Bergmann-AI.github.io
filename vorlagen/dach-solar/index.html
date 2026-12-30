@@ -50,6 +50,7 @@
 
 <div class="standbild" data-standbild><picture><source media="(max-aspect-ratio: 1/2)" type="image/avif" srcset="assets/img/film/start-e-588.avif 588w, assets/img/film/start-e-1176.avif 1176w" sizes="100vw"><source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="assets/img/film/start-d-600.avif 600w, assets/img/film/start-d-1200.avif 1200w" sizes="100vw"><source media="(max-aspect-ratio: 5/4)" type="image/avif" srcset="assets/img/film/start-c-820.avif 820w, assets/img/film/start-c-1640.avif 1640w" sizes="100vw"><source media="(max-aspect-ratio: 8/5)" type="image/avif" srcset="assets/img/film/start-b-1250.avif 1250w, assets/img/film/start-b-2500.avif 2500w" sizes="100vw"><source type="image/avif" srcset="assets/img/film/start-a-1440.avif 1440w, assets/img/film/start-a-2160.avif 2160w, assets/img/film/start-a-2880.avif 2880w" sizes="100vw"><source media="(max-aspect-ratio: 1/2)" srcset="assets/img/film/start-e-1176.webp"><source media="(max-aspect-ratio: 4/5)" srcset="assets/img/film/start-d-1200.webp"><source media="(max-aspect-ratio: 5/4)" srcset="assets/img/film/start-c-1640.webp"><source media="(max-aspect-ratio: 8/5)" srcset="assets/img/film/start-b-2500.webp"><img src="assets/img/film/start-a-1440.webp" width="1440" height="900" alt="Der Name AMSEL im Morgennebel, gebaut aus Dachstuhl, Blech, Fallrohr, Dachziegeln und Solarzellen." fetchpriority="high" decoding="async"></picture></div>
 <canvas class="leinwand" data-leinwand data-big-scene aria-hidden="true"></canvas>
+<div class="schleier" data-schleier aria-hidden="true"></div>
 <div class="lader" data-lader aria-hidden="true"><svg viewBox="0 0 120 84"><path class="lader__dach" d="M8 78 60 10l52 68"/><g data-reihen></g></svg></div>
 
 <header class="kopf ohne-marke" data-kopf data-ton="hell">
@@ -179,7 +180,7 @@
       <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips"><label class="chip"><input type="radio" name="Thema" value="Aufbau: Dachstuhl und Dämmung"><span>Dachstuhl, Dämmung</span></label><label class="chip"><input type="radio" name="Thema" value="Metall: Rinne, Fallrohr und Kamin"><span>Rinne, Kamin</span></label><label class="chip"><input type="radio" name="Thema" value="Sturmschaden"><span>Sturmschaden</span></label><label class="chip"><input type="radio" name="Thema" value="Eindeckung: neue Ziegel"><span>Neue Ziegel</span></label><label class="chip"><input type="radio" name="Thema" value="Licht: Solar und Dachfenster"><span>Solar, Dachfenster</span></label><label class="chip"><input type="radio" name="Thema" value="noch offen"><span>Weiß ich noch nicht</span></label></div></fieldset>
       <div class="feld"><label for="f-name">Ihr Name</label><div class="feld__zeile"><input id="f-name" name="Name" type="text" autocomplete="name" required data-pruefen data-leer="Bitte tragen Sie Ihren Namen ein." aria-describedby="e-name"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-name" aria-live="polite"></p></div>
       <div class="feld"><label for="f-tel">Telefon</label><div class="feld__zeile"><input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required data-pruefen data-leer="Bitte tragen Sie Ihre Telefonnummer ein." aria-describedby="e-tel"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-tel" aria-live="polite"></p></div>
-      <div class="feld"><label for="f-ort">Ort des Hauses</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="address-level2" required data-pruefen data-leer="Bitte tragen Sie den Ort ein." aria-describedby="e-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-ort" aria-live="polite"></p></div>
+      <div class="feld feld--breit"><label for="f-ort">Ort des Hauses</label><div class="feld__zeile"><input id="f-ort" name="Ort" type="text" autocomplete="address-level2" required data-pruefen data-leer="Bitte tragen Sie den Ort ein." aria-describedby="e-ort"><svg class="i feld__haken" aria-hidden="true"><use href="#i-haken"/></svg></div><p class="fehler" id="e-ort" aria-live="polite"></p></div>
       <div class="feld feld--breit"><label for="f-text">Was ist Ihnen aufgefallen? <span class="leise">(wenn Sie mögen)</span></label><textarea id="f-text" name="Nachricht" rows="3"></textarea></div>
       <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="klein">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div>
       <div class="form__danke" role="status" data-danke></div>
@@ -230,7 +231,10 @@
     "abgedeckt",
     "versicherung",
     "hagel",
-    "unwetter"
+    "unwetter",
+    "notdienst",
+    "notfall",
+    "dringend"
    ],
    "ereignis": "thema",
    "wert": "Sturmschaden",
@@ -261,7 +265,10 @@
     "wasser",
     "fleck",
     "leck",
-    "schimmel"
+    "schimmel",
+    "regnet",
+    "reinregnet",
+    "durchregnet"
    ],
    "antwort": "Stellen Sie etwas unter und machen Sie ein Foto von der Stelle. Oft sind es einzelne Ziegel, die Rinne oder der Anschluss am Kamin. Das sehen wir vor Ort.",
    "aktionen": [
@@ -288,7 +295,9 @@
     "speicher",
     "sonne",
     "kwp",
-    "balkonkraft"
+    "balkonkraft",
+    "wie gross",
+    "wie viele"
    ],
    "ereignis": "thema",
    "wert": "Licht: Solar und Dachfenster",
@@ -361,7 +370,9 @@
     "gesetz",
     "heiss",
     "kalt",
-    "waerme"
+    "waermedaemm",
+    "waermeschutz",
+    "waermeverlust"
    ],
    "antwort": "Wird mehr als ein Zehntel der Dachfläche erneuert, verlangt das Gesetz meistens auch eine Dämmung. Es gibt Ausnahmen, zum Beispiel für Denkmäler. Was für Ihr Haus gilt, sagen wir Ihnen beim Termin.",
    "aktionen": [
@@ -380,6 +391,7 @@
    "frage": "Was kostet das?",
    "stichworte": [
     "kost",
+    "was kostet",
     "preis",
     "teuer",
     "euro",
@@ -521,6 +533,66 @@
     "undicht"
    ]
   },
+  "heizung": {
+   "frage": "Heizung und Wärmepumpe",
+   "stichworte": [
+    "waermepumpe",
+    "waermep",
+    "heizung",
+    "heizungen",
+    "wallbox",
+    "klimaanlage",
+    "elektriker"
+   ],
+   "antwort": "Dazu steht nichts auf dieser Seite. Ich schreibe Ihre Frage in die Anfrage, dann antwortet Ihnen Amsel selbst.",
+   "aktionen": [
+    {
+     "text": "Frage mitschicken",
+     "springen": "#anfrage",
+     "fokus": "#f-name",
+     "frage": true
+    }
+   ],
+   "weiter": [
+    "solar",
+    "altes_dach"
+   ]
+  },
+  "hallo": {
+   "frage": "Guten Tag",
+   "stichworte": [
+    "hallo",
+    "moin",
+    "guten tag",
+    "guten morgen",
+    "guten abend",
+    "hi"
+   ],
+   "antwort": "Guten Tag. Worum geht es bei Ihrem Dach?",
+   "weiter": [
+    "sturm",
+    "undicht",
+    "solar",
+    "kosten"
+   ]
+  },
+  "danke": {
+   "frage": "Danke",
+   "stichworte": [
+    "danke",
+    "vielen dank",
+    "tschuess",
+    "super"
+   ],
+   "antwort": "Gern. Wenn noch etwas ist, schreiben Sie einfach hier hinein.",
+   "aktionen": [
+    {
+     "text": "Zur Anfrage",
+     "springen": "#anfrage",
+     "fokus": "#f-name"
+    }
+   ]
+  },
   "kontakt": {
    "frage": "Wie erreiche ich Sie?",
    "stichworte": [
@@ -532,9 +604,14 @@
     "adresse",
     "erreich",
     "mensch",
-    "wo sind"
+    "wo sind",
+    "offen",
+    "geoeffnet",
+    "oeffnungszeit",
+    "buero",
+    "samstag"
    ],
-   "antwort": "Am schnellsten über die Anfrage auf dieser Seite. Unser Büro ist in Werther (Westf.).",
+   "antwort": "Am schnellsten über die Anfrage auf dieser Seite. Unser Büro ist in Werther (Westf.). Die Zeiten stehen ganz unten auf der Seite.",
    "aktionen": [
     {
      "text": "Zur Anfrage",

@@ -119,7 +119,7 @@
       });
       location.href = 'mailto:' + f.dataset.empfaenger + '?subject=' + encodeURIComponent(f.dataset.betreff) + '&body=' + encodeURIComponent(zeilen.join('\n'));
       [0, 1, 2, 3, 4, 5].forEach(function (nr, i) { setTimeout(function () { licht(nr, true); }, i * 110); });
-      danke.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-haken"/></svg><p></p>'; danke.lastChild.textContent = f.dataset.danke;
+      danke.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-haken"/></svg><p></p>'; danke.lastChild.textContent = f.dataset.danke; danke.scrollIntoView({ block: 'nearest', behavior: weniger ? 'auto' : 'smooth' });
     });
 
     /* Knöpfe auf der Seite, die das Formular vorbereiten */
