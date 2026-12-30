@@ -595,7 +595,7 @@ main > section[data-welt] .section-head, footer.closing[data-welt] .section-head
 /* the figures can be touched (assets/3d/griff.js): a sideways swipe turns them, up and down still scrolls the page */
 .mit-roboter [data-welt], .mit-roboter #intro, .mit-roboter #start { touch-action: pan-y pinch-zoom; }
 .mit-roboter #intro, .mit-roboter #start { cursor: grab; }   /* in the opening the earth itself turns under the hand (scene.js) */
-.mit-roboter #start :is(h1, .btn-row) { cursor: auto; }
+.mit-roboter #start :is(h1, p) { cursor: auto; }
 .mit-roboter.erde-gefasst, .mit-roboter.erde-gefasst * { cursor: grabbing !important; }
 .griff-tipp { position: fixed; z-index: 1; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .griff-tipp > div { position: absolute; display: flex; align-items: center; gap: 9px; white-space: nowrap; color: var(--p-ink); font-size: 14px; line-height: 20px; text-shadow: 0 0 10px #02040b, 0 0 4px #02040b; opacity: 0; transform: translate(-50%, calc(-100% + 6px)); transition: opacity .3s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }

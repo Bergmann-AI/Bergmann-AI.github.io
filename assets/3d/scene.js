@@ -561,7 +561,8 @@ function start() {
     robot, welten, get robotReady() { return robotReady; },
     get S() { return S; }, get target() { return target; }, get ready() { return ready; }, get uploading() { return uploads.length; }, get quality() { return bloom.quality; }, get layer() { return bloom.layerRatio; }, get step() { return gov.now ? gov.now.step : 0; }, get fadeIn() { return EU.uReady.value; },
     set: s => { target = S = prox.s = s; if (sTo) sTo(s, s); },
-    snap: () => { readScroll(); S = prox.s = target; if (sTo) sTo(target, target); }
+    snap: () => { readScroll(); S = prox.s = target; if (sTo) sTo(target, target); },
+    erde: () => earth.rotation.y
   };
 }
 

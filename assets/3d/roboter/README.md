@@ -4,7 +4,7 @@ Der Roboter vor der Erde und hinter der Auswahl „Was führt Sie zu mir?“ (Wu
 
 ## Dateien
 
-- `roboter.bin` (1,76 MB, gzip) und `roboter.json`: das fertige Modell, rund 107.000 Punkte und 160.000 Dreiecke. Je Punkt steht darin auch, wie weit die Schatten der Filmlampen reichen.
+- `roboter.bin` (1,32 MB, gzip) und `roboter.json`: das fertige Modell, rund 107.000 Punkte und 160.000 Dreiecke. Je Punkt steht darin auch, wie weit die Schatten der Filmlampen reichen.
 - `../roboter.js`: Auftritt, Bewegung, Tippen. `../roboter-material.js`: Lack, Metall, Augen, Lampen, Spiegelungen. `../roboter-wahl.js`: Verbindung zur Seite (wann er steht, wohin er zeigt, Klick auf ein Anliegen, Textmaske). `../bloom.js`: setzt Roboter und Erde zusammen (Schärfe wie bei einer Filmkamera, Filmkorn, Abdunkeln hinter Texten).
 - `bau/`: baut Modell und Licht neu.
 
@@ -28,7 +28,7 @@ Die Lampen stehen zweimal: in `bau/licht.py` (für die Schatten) und oben in `..
 Braucht Python 3.13 mit `bpy` (Blender als Paket), `numpy`, `scikit-image`, `fast-simplification` und `embreex`. Beim ersten Lauf lädt `basis.py` die MakeHuman-Dateien nach `bau/quelle/` (nicht im Repo, wie auch `bau/zwischen/`).
 
 ```
-python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy numpy scikit-image fast-simplification embreex
+python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy numpy scikit-image fast-simplification embreex zopfli
 sh assets/3d/roboter/bau/baue.sh /tmp/bl/bin/python
 ```
 

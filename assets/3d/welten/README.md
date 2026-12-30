@@ -11,7 +11,7 @@ Hinter jedem Bereich der Startseite steht eine eigene 3D-Welt (Wunsch des Inhabe
 | Angebote und Preise | `waage` | Balkenwaage mit Gewichten und Krone | man geht um sie herum | die angeklickte Schale senkt sich, die Gewichte hüpfen, die Krone dreht sich in der Luft |
 | Abschluss | `uhr` | Uhrwerk mit der Erde darin, zeigt die echte Uhrzeit | die Zeit läuft mit der Hand vor und zurück | das Räderwerk schnurrt los, die Erde dreht sich mit |
 
-Der Bereich Websites behält die Wolken-Bühne des Inhabers. In der Ansicht „Website“ stehen die Figuren vor seinen lila Abendwolken.
+Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `scene.js`). Der Bereich Websites behält die Wolken-Bühne des Inhabers. In der Ansicht „Website“ stehen die Figuren vor seinen lila Abendwolken.
 
 ## Dateien
 

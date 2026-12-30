@@ -49,6 +49,7 @@ export const WELTEN = {
         if(k==KN_RIEGEL) p.xy+=e*(s-RR-LL);                                    // der Riegel gleitet nach innen
         else { vec2 a=RR*vec2(cos(w+uZug),sin(w+uZug)), d=(s*e-a)/LL; float u=dot(p.xy,e)-RR, v=e.x*p.y-e.y*p.x; p.xy=a+d*u+vec2(-d.y,d.x)*v; u=dot(n.xy,e); v=e.x*n.y-e.y*n.x; n.xy=d*u+vec2(-d.y,d.x)*v; } } }   // der Lenker hängt zwischen Drehring und Riegel`,
       licht: `if(P.z>-.23){ V.y*=uOffen; B.y*=.15+.85*uOffen; } if(vM==13) V.y*=.09;                       // solange die Tür zu ist, kommt von innen kein Licht heraus
+        if(int(aE.w+.5)==KN_MITTE&&dot(N,M[2].xyz)<-.3){ V.y*=.26; B.y*=.6; B.x+=.12; }   // die Rückseite der Tür steht dicht vor der Lampe im Raum
         if(int(aE.w+.5)==KN_BRIEF){ float k=smoothstep(-.30,.85,P.z); V=mix(vec4(.4,1.,.2,.5),vec4(.8,.35,.8,1.),k); B=vec4(.06,.10*(1.-k),.02,.06); ao=1.; E.x+=2.4*k*(.30+.70*max(dot(N,normalize(uKam+vec3(-.7,.9,0.)-P)),0.)); }   // der Brief fliegt: Licht von vorn begleitet ihn bis dicht vor die Kamera`,
       eigen: `if(m==4&&vW.z<-.5){ farbe=vec3(.34,.215,.095); f0*=.30; rau=.5; }   // die Schließfächer: mattes Messing
       ${UMSCHLAG}
@@ -197,7 +198,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
         tief.push(o.position);
       }
       // Die roten Kugeln des Besuchers: Sie fallen von oben genau zwischen zwei andere, nehmen den Weg, den die Weiche gerade stellt, und springen unten in der Kurve ab
-      const rot = z.reduce ? [] : S.rot || (S.rot = [0, 1, 2].map(i => ({ k: K['x' + i], b: null, v: ach.clone(), d: ach.clone(), n: 0 }))), EIN = 1.02, AUS = .48;
+      const rot = z.reduce ? [] : S.rot || (S.rot = [0, 1, 2, 3, 4].map(i => ({ k: K['x' + i], b: null, v: ach.clone(), d: ach.clone(), n: 0 }))), EIN = 1.02, AUS = .48;
       for (const x of rot) {
         const o = x.k; if (x.b === null) continue; const u = t - x.b, ab = d[0] + d[x.s ? 2 : 1] + AUS;                      // u: Zeit seit dem Anfang der Bahn
         if (u < EIN) { lies('M', EIN, o.position); const f = EIN - u; o.position.y += 4.905 * f * f; o.quaternion.identity(); tief.push(o.position); }
@@ -205,15 +206,15 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
           let r = u; q2.identity(); for (const [w, l] of S.wege[x.s]) { if (r < l || w === 'C') { lies(w, r, o.position); o.quaternion.copy(q1).multiply(q2); break; } r -= l; q2.premultiply(S.Q[w][S.Q[w].length - 1]); }
           const h = u - EIN; if (h < .62) o.position.y += Math.max(0, h < .26 ? 1.27 * h - 4.905 * h * h : h < .42 ? .78 * (h - .26) - 4.905 * (h - .26) * (h - .26) : 0) * .8;   // zwei kleine Nachsprünge
           x.n = 0; tief.push(o.position);
-        } else {                                                                                                          // frei: auf die Platte, über die Kante, auf den Besucher zu
+        } else {                                                                                                          // frei: auf die Platte, über die vordere Kante, auf den Besucher zu
           if (!x.n) { x.n = 1; lies('C', AUS - .02, o.position); x.v.copy(o.position); lies('C', AUS, o.position); x.v.subVectors(o.position, x.v).multiplyScalar(50); x.v.y = 0; }
           const p = o.position, n = Math.max(1, Math.ceil(z.dt / .006)), h = z.dt / n;
           for (let i = 0; i < n; i++) {
             const auf = Math.abs(p.x - .04) < .596 && Math.abs(p.z - .01) < .306, grund = (auf ? .0415 : .0005) + I.rb; x.v.y -= 9.81 * h; p.addScaledVector(x.v, h);
-            if (p.y < grund && p.y > grund - .02) { p.y = grund; if (x.v.y < -.25) { x.v.y *= -.42; if (x.n < 2) { x.n = 2; x.v.x *= .5; x.v.z *= .5; } } else x.v.y = 0; const c = W.kamera.position, a = (c.x - p.x) * clamp((p.z - .2) / .5), b = c.z - p.z, l = Math.hypot(a, b) || 1, w = Math.min(1, h * 2.5); x.v.x += (a / l * .85 - x.v.x) * w; x.v.z += (b / l * .85 - x.v.z) * w; }
+            if (p.y < grund && p.y > grund - .02) { p.y = grund; if (x.v.y < -.25) { x.v.y *= -.42; if (x.n < 2) { x.n = 2; x.v.x *= .35; x.v.z *= .35; } } else x.v.y = 0; const c = W.kamera.position, drauf = p.z < .36, a = (drauf ? .40 : c.x * .75) - p.x, b = (drauf ? .40 : c.z * .8) - p.z, k = (drauf ? .55 : .95) / (Math.hypot(a, b) || 1), w = Math.min(1, h * 3); x.v.x += (a * k - x.v.x) * w; x.v.z += (b * k - x.v.z) * w; }
             const l = Math.hypot(x.v.x, x.v.z); if (l > 1e-4) { x.d.set(x.v.z / l, 0, -x.v.x / l); o.quaternion.premultiply(q2.setFromAxisAngle(x.d, l * h / I.rb)); }
           }
-          tief.push(p); if (p.z > W.kamera.position.z - .2 || p.y < -.5) { x.b = null; o.position.set(0, -17, 0); }
+          tief.push(p); if (p.z > .5 && x.d.copy(p).project(W.kamera).y < -1.1) { x.b = null; o.position.set(0, -17, 0); }           // unten aus dem Bild: frei für die nächste
         }
       }
       K.schnecke.rotation.y = -mod(t / T, 1) * 2 * Math.PI; K.ritzel.rotation.y = mod(t / T * 34 / 11, 1) * 2 * Math.PI;
