@@ -102,7 +102,7 @@
     /* Maße wie auf einer Bauzeichnung */
     var u1 = P(-W0, -.9, 0), u2 = P(l + W0, -.9, 0), m1 = P(l / 2, -.9, 0); a += L(u1, u2, 'z-horizont') + L([u1[0], u1[1] - 6], [u1[0], u1[1] + 6], 'z-horizont') + L([u2[0], u2[1] - 6], [u2[0], u2[1] + 6], 'z-horizont') + T([m1[0] - 14, m1[1] + zs + 8], meter(l), 'middle', 'z-tag');
     var s1 = D(-W0 - .5, 0), s2 = D(-W0 - .5, s), sm = D(-W0 - .8, s / 2); a += L(s1, s2, 'z-horizont') + L([s1[0] - 6, s1[1]], [s1[0] + 6, s1[1]], 'z-horizont') + L([s2[0] - 6, s2[1]], [s2[0] + 6, s2[1]], 'z-horizont') + T(sm, meter(s), 'end', 'z-tag');
-    bild.innerHTML = a; vorher = module.length;
+    bild.innerHTML = a; vorher = module.length; box.style.setProperty('--bild-h', bild.parentNode.offsetHeight + 'px');      // am Handy bleibt die Zeichnung oben stehen: Regler mit Fokus rutschen darunter hervor
     return { l: l, s: s, n: n, module: module.length, richtung: $('input[name="richtung"]:checked').dataset.name };
   }
 

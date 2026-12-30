@@ -1,10 +1,11 @@
 """Alle Bauteile des Hauses. Jede Funktion baut ein Teil an seinem Platz (feste Teile) oder am Ursprung (Teile, die oft vorkommen)."""
 from helfer import *
 
-FARBEN = dict(holz=(214, 176, 128), holz_dunkel=(170, 128, 86), eiche=(150, 108, 68), stein=(226, 219, 207), putz=(236, 231, 222), ziegel=(172, 74, 46), zink=(146, 152, 157), zink_dunkel=(84, 90, 96), daemmung=(178, 146, 98), bahn=(74, 82, 92),
+FARBEN = dict(holz=(214, 176, 128), holz_dunkel=(170, 128, 86), eiche=(150, 108, 68), stein=(226, 219, 207), putz=(236, 231, 222), ziegel=(172, 74, 46), zink=(146, 152, 157), zink_dunkel=(84, 90, 96), kantblech=(120, 132, 142), daemmung=(178, 146, 98), bahn=(74, 82, 92),
               rahmen=(38, 38, 40), glas=(12, 15, 19), modulrahmen=(18, 19, 22), pv=(10, 13, 22), beton=(176, 172, 165), schornstein=(150, 82, 58), erde=(104, 82, 62), rinde=(66, 56, 48), feder=(16, 16, 18), schnabel=(238, 152, 28), dunkel=(10, 10, 11))
 def materialien():
-    for n, f in FARBEN.items(): mat(n, f, metal={'zink': .85, 'zink_dunkel': .7}.get(n, 0.), rough={'zink': .42, 'zink_dunkel': .5, 'glas': .04, 'pv': .08, 'modulrahmen': .35, 'rahmen': .4, 'feder': .45, 'schnabel': .4, 'ziegel': .72}.get(n, .8))
+    for n, f in FARBEN.items():
+        if n not in M: mat(n, f, metal={'zink': .85, 'zink_dunkel': .7, 'kantblech': .8}.get(n, 0.), rough={'zink': .42, 'zink_dunkel': .5, 'kantblech': .4, 'glas': .04, 'pv': .08, 'modulrahmen': .35, 'rahmen': .4, 'feder': .45, 'schnabel': .4, 'ziegel': .72}.get(n, .8))
 
 # ---------------------------------------------------------------- Dachziegel (Hohlfalzziegel)
 def pchip(x, y, xi):
@@ -68,7 +69,7 @@ ZK = 5.20                                                  # Mitte des Kehlbalke
 def sparrenpaar(name='sparren', bev=.004):
     P = []
     for s in (1, -1):
-        zo = lambda y: ZR-abs(y)*TT; zu = lambda y: zo(y)-SPH/CT; pts = [(0.0015, zu(0)), (0.0015, zo(0)), (YE, zo(YE)), (YE, zo(YE)-.15), (YE-.10, zu(YE-.10)+.0)]
+        zo = lambda y: ZR-abs(y)*TT; zu = lambda y: zo(y)-SPH/CT; pts = [(-.002, zu(0)), (-.002, zo(0)), (YE, zo(YE)), (YE, zo(YE)-.15), (YE-.10, zu(YE-.10)+.0)]
         o = prisma([(-s*y, z) for y, z in pts], 'yz', -SPB/2, SPB/2, 'holz', bev, 1); P.append(uv_meter(o, (0, s*CT, ST), (s*1.7, .3*s)))
     for x0, x1 in ((-.085, -.0405), (.0405, .085)):        # Kehlbalken als Zange, zwei Bohlen
         yk = lambda z: (ZR-z)/TT; z0, z1 = ZK-.09, ZK+.09; o = prisma([(-yk(z0)+.06, z0), (yk(z0)-.06, z0), (yk(z1)-.06, z1), (-yk(z1)+.06, z1)], 'yz', x0, x1, 'holz', bev, 1); P.append(uv_meter(o, (0, 1, 0), (.9+x0*9, 2.1)))
@@ -219,17 +220,23 @@ def schienen():
     return fuege(P, 'schienen')
 
 # ---------------------------------------------------------------- Buchstaben (lokal: x rechts, z hoch, vorn = -y, Grundlinie z = 0)
+def kantblech(A0, B0, B1, A1, y, t=.005, m='kantblech'):
+    """Blechstreifen wie ein Firstblech: Knick in der Mitte, Ränder umgelegt. A0-A1 und B0-B1 sind die langen Kanten (x, z), y ist die Rückseite."""
+    PR = [(0, 0), (0, -.015), (.060, -.015), (.082, -.004), (.5, -.036), (.918, -.004), (.940, -.015), (1, -.015), (1, 0)]; zw = lambda p, q, k: (p[0]+(q[0]-p[0])*k, p[1]+(q[1]-p[1])*k)
+    bm = bmesh.new(); E = [[bm.verts.new((u, y+d, v)) for (u, v), d in ((zw(p, q, k), d) for k, d in PR)] for p, q in ((A0, B0), (A1, B1))]; n = len(PR)
+    for i in range(n): j = (i+1) % n; bm.faces.new((E[0][i], E[0][j], E[1][j], E[1][i]))
+    bm.faces.new(E[0]); bm.faces.new(E[1][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return neu('kantblech', bm, m, 24, .0012, 1)
 def buchstabe_m(H=1.1, breit=1.24, staerke=.205):
     w, B = staerke*H, breit*H; a = .5
     for _ in range(60): f = lambda a: ((H-w*tan(a/2))*tan(a)+w+H*tan(a))/2-B/2; a -= f(a)/((f(a+1e-4)-f(a))/1e-4)
-    zl = H-w*tan(a/2); x1, x2 = zl*tan(a), w+H*tan(a); t, dl = .005, .046; P = []; sp = lambda pts: [(B-x, z) for x, z in pts[::-1]]
-    leg, dia = [(0, 0), (w, 0), (w, H), (0, zl)], [(0, zl), (x1, 0), (x2, 0), (w, H)]
-    for pts, y in ((leg, 0.), (dia, -dl), (sp(dia), 0.), (sp(leg), -dl)): P.append(prisma(pts, 'xz', y-t/2, y+t/2, 'zink_dunkel', .0015, 1))
+    zl = H-w*tan(a/2); x1, x2 = zl*tan(a), w+H*tan(a); t, dl = .005, .046; P = []
+    leg, dia = ((0, 0), (w, 0), (w, H), (0, zl)), ((x1, 0), (x2, 0), (w, H), (0, zl)); sp = lambda q: tuple((B-x, z) for x, z in (q[1], q[0], q[3], q[2]))
+    for q, y in ((leg, 0.), (dia, -dl), (sp(dia), 0.), (sp(leg), -dl)): P.append(kantblech(*q, y+t/2))
     def falz(p, q, aus):                                     # halbrunde Falzkante zwischen den Lagen
         p, q = Vector((p[0], 0, p[1])), Vector((q[0], 0, q[1])); A = Vector((aus[0], 0, aus[1])).normalized(); ra, ri = dl/2+t/2, dl/2-t/2; bm = bmesh.new(); m = Vector((0, -dl/2, 0)); n = 10; R = []
         for k in range(n+1): th = -pi/2+pi*k/n; R.append([bm.verts.new(e+m+A*(r*cos(th))+Vector((0, r*sin(th), 0))) for e in (p, q) for r in (ra, ri)])
         for u, v in zip(R[:-1], R[1:]): bm.faces.new((u[0], v[0], v[2], u[2])); bm.faces.new((u[1], u[3], v[3], v[1])); bm.faces.new((u[0], u[1], v[1], v[0])); bm.faces.new((u[2], v[2], v[3], u[3]))
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); P.append(neu('falz', bm, 'zink_dunkel', 50))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); P.append(neu('falz', bm, 'kantblech', 50))
     nr = (-sin(a/2), cos(a/2)); falz((0, zl), (w, H), nr); falz((B-w, H), (B, zl), (-nr[0], nr[1])); falz((x1, 0), (x2, 0), (0, -1)); o = fuege(P, 'buchstabe_m'); return uv_meter(o, (0, 0, 1)), B
 def buchstabe_s(H=.62, d=.128, breit=.96):
     B = breit*H; q = (H-d)/4; xl, xr = d/2+q, B-d/2-q; z1, z2, z3 = d/2, H/2, H-d/2; L = [(B-.02, 0, z3), (xl, 0, z3)]+[(xl-q*sin(t), 0, z2+q+q*cos(t)) for t in np.linspace(0, pi, 25)][1:]+[(xr, 0, z2)]+[(xr+q*sin(t), 0, z1+q+q*cos(t)) for t in np.linspace(0, pi, 25)][1:]+[(.02, 0, z1)]

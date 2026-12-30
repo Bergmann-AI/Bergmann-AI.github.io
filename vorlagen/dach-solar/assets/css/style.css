@@ -11,7 +11,8 @@
   /* Farben nach Aufgabe */
   --bg: #f4efe7;            /* Grund, Ton des Morgennebels */
   --wand: #e6dfd3;          /* zweite Fläche: die Giebelwand */
-  --hell: #fdf9f4;          /* Tafeln und Eingabefelder */
+  --hell: #fdf9f4;          /* Tafeln */
+  --feld: #ffffff;          /* Eingabefelder und Auswahl: noch eine Stufe heller als die Tafel */
   --line: #d6cfc3;
   --rand-feld: #877e71;     /* Rand von Eingabefeldern, 3:1 */
   --rand-leise: #b9af9f;    /* Hilfslinien, leere Schiene vom Regler */
@@ -32,7 +33,7 @@
   --error: #9a1e1d;
   --success: #0e7c39;
   /* Himmel und Nebel im ersten Bild (gleiche Farben wie in der 3D-Szene) */
-  --himmel: #a5b2be; --dunst: #cbc6c1; --nebel: #e8e2d8;
+  --himmel: #9aadc7; --dunst: #c8c5c5; --nebel: #eae4d9;
   /* Zeichnung im Dachplaner */
   --z-holz: #cd945c; --z-ziegel: #c9614a; --z-fuge: var(--accent); --z-modul: #1b2740; --z-raster: #6d7f9d; --z-glas: #cfe0ea; --z-fenster: #56616e; --z-tuer: #8d6f55;
   /* Maße */
@@ -64,13 +65,15 @@ img, svg, canvas { display: block; max-width: 100%; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 h1, h2 { font-weight: 650; letter-spacing: -.032em; line-height: 1.02; text-wrap: balance; }
-h2 { font-size: clamp(34px, 4.1vw, 66px); }
+h2 { font-size: clamp(34px, 4.3vw, 72px); }
+.tafel h2 { font-size: clamp(28px, 2.6vw, 42px); letter-spacing: -.026em; line-height: 1.08; }
 h3 { font-size: 22px; font-weight: 650; line-height: 1.2; letter-spacing: -.012em; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-.klein { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.klein { font-size: 16px; line-height: 1.45; color: var(--muted); }
+.planer__klein, .sturm__tafel .klein, .form__ende .klein { color: var(--ink); }
 .leise { font-weight: 400; color: var(--muted); }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; width: 0; height: 0; }
@@ -78,7 +81,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .skip:focus { top: 12px; }
 .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .textlink { color: var(--link); font-weight: 600; text-decoration: underline; }
-@media (hover: hover) { .textlink:hover { color: var(--marke-800); } }
+@media (hover: hover) { .textlink:hover { color: var(--marke-800); text-decoration-thickness: 2px; } .klein a:hover { color: var(--link); text-decoration-thickness: 2px; } }
 
 /* ---------- Knöpfe */
 .knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 1px solid var(--focus); border-radius: 6px; font-weight: 650; font-size: 17px; line-height: 1.15; text-decoration: none; white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: transform 260ms var(--feder), background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out; }
@@ -155,6 +158,8 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 /* ---------- Bilder der ruhigen Fassung (ohne 3D). Mit Film werden sie nicht geladen. */
 .ersatz { display: block; position: absolute; inset: 0; z-index: -1; }
 .ersatz img, .hausbild img { width: 100%; height: 100%; object-fit: cover; }
+.s-ziegel .ersatz img { object-position: 22% 50%; }      /* der fliegende Ziegel hält Abstand zur Überschrift */
+.s-sonne .ersatz img { object-position: 76% 50%; }
 .film-an .ersatz, .film-an .hausbild { display: none; }
 
 main { position: relative; z-index: 2; display: block; }
@@ -173,12 +178,12 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .film-an .s-start { opacity: 1; }
 .film-an .szene.ist-an a, .film-an .szene.ist-an button, .film-an .szene.ist-an .tafel { pointer-events: auto; }
 .szene__text { position: relative; width: min(35vw, 620px); }
-.szene__text h2 { font-size: clamp(36px, 4.5vw, 74px); }
 .szene__text p { max-width: 34ch; margin-top: 20px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; }
 /* Morgendunst hinter dem Text: nur dort, wo Haus und Text sich nahe kommen (Hochformat und schmale Querformate) */
 @media (max-aspect-ratio: 3/2) {
   .szene__text::before { content: ""; position: absolute; z-index: -1; inset: -18vh -14vw -18vh calc(-1 * var(--rand)); background: radial-gradient(closest-side at 38% 50%, rgb(244 239 231 / .8), rgb(244 239 231 / .5) 55%, rgb(244 239 231 / 0)); }
   .s-amsel .szene__text::before { background: none; }
+  .s-sonne .szene__text p { max-width: min(34ch, 26vw); }
   .szene[data-ton="dunkel"] .szene__text::before { background: radial-gradient(closest-side at 38% 50%, rgb(19 26 41 / .5), rgb(19 26 41 / .3) 55%, rgb(19 26 41 / 0)); }
 }
 
@@ -215,7 +220,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 /* Fünf Buchstaben */
 .haus { align-self: start; width: clamp(390px, 33vw, 520px); margin: calc(var(--kopf-h) + 24px) 0 40px; }
 .film-an .haus { position: absolute; left: var(--rand); top: calc(var(--kopf-h) + 6px); margin: 0; }
-.haus h2 { font-size: clamp(24px, 2vw, 30px); letter-spacing: -.022em; line-height: 1.1; margin-bottom: 14px; }
+.haus h2 { margin-bottom: 16px; }
 .wort { position: relative; }
 .wort__zeile { border-top: 1px solid var(--line); }
 .wort__knopf { display: flex; align-items: center; width: 100%; min-height: 52px; padding: 5px 0; border: 0; background: none; text-align: left; font-size: 27px; font-weight: 650; letter-spacing: -.028em; line-height: 1; transition: transform 260ms var(--feder); }
@@ -226,14 +231,15 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .wort__marke.da { opacity: 1; }
 .wort__knopf > span { position: relative; z-index: 1; }
 .wort__knopf[aria-expanded="true"] .wort__ziegel { background: transparent; color: var(--accent-ink); }
+.wort__rest { flex: 0 0 4.72em; }
 .wort__kurz { display: none; }
-.wort__titel { margin-left: auto; padding-left: 14px; font-size: 15px; font-weight: 450; letter-spacing: 0; line-height: 1.2; color: var(--muted); text-align: right; }
+.wort__titel { flex: 1; padding-left: 10px; font-size: 16px; font-weight: 450; letter-spacing: 0; line-height: 1.2; color: var(--muted); }
 @media (hover: hover) { .wort__knopf:hover .wort__rest { color: var(--link); } }
 .wort__inhalt { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 320ms var(--ease), opacity 160ms ease-out, visibility 0s 320ms; }
 .wort__zeile.ist-offen .wort__inhalt { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 320ms var(--ease), opacity 240ms ease-out 90ms, visibility 0s; }
 .wort__innen { overflow: hidden; min-height: 0; }
 .wort dl { padding-top: 4px; }
-.wort dt { font-size: 15px; line-height: 1.3; color: var(--muted); }
+.wort dt { font-size: 16px; line-height: 1.3; color: var(--muted); }
 .wort dd { margin-bottom: 10px; font-size: 17px; line-height: 1.4; }
 .wort__weiter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 6px 0 18px; font-size: 16px; }
 .wort__weiter .knopf { min-height: 46px; padding: 0 20px; font-size: 16px; }
@@ -259,10 +265,10 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .fuss { --kante: var(--nacht); }
 
 /* ---------- Dachplaner */
-.planer { min-height: 104lvh; padding: clamp(80px, 11.5vh, 136px) var(--rand) clamp(64px, 9vh, 112px); background: var(--bg); display: grid; grid-template-columns: minmax(300px, 350px) minmax(0, 1fr); gap: 24px clamp(40px, 5.5vw, 104px); align-items: start; align-content: center; }
+.planer { min-height: 100svh; padding: calc(var(--kopf-h) + 16px) var(--rand) clamp(48px, 6.6vh, 96px); background: var(--bg); display: grid; grid-template-columns: minmax(300px, 350px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px clamp(40px, 5.5vw, 104px); align-items: start; align-content: center; }
 .planer__kopf { grid-column: 1 / -1; margin-bottom: 6px; }
 .planer__kopf p { margin-top: 10px; }
-.planer__regler { display: grid; gap: clamp(14px, 2.3vh, 24px); }
+.planer__regler { grid-row: 2 / span 2; display: grid; gap: clamp(14px, 1.9vh, 26px); }
 .regler { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
 .regler label, .planer legend, .anzahl > span { font-size: 17px; font-weight: 600; }
 .regler output, .kompass output { font-weight: 650; color: var(--link); font-variant-numeric: tabular-nums; }
@@ -286,7 +292,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .kompass { display: grid; grid-template-columns: 1fr auto; align-items: center; }
 .kompass legend { float: left; max-width: 9.5em; margin: 0; }
 .kompass__rose { --r: 58px; position: relative; width: 164px; height: 164px; border-radius: 50%; border: 1px solid var(--rand-feld); background: var(--hell); }
-.richtung { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px; border-radius: 50%; cursor: pointer; touch-action: manipulation; font-size: 15px; font-weight: 550; transform: rotate(var(--w)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--w))); transition: color 180ms ease-out; z-index: 1; }
+.richtung { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px; border-radius: 50%; cursor: pointer; touch-action: manipulation; font-size: 16px; font-weight: 550; transform: rotate(var(--w)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--w))); transition: color 180ms ease-out; z-index: 1; }
 .richtung input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .richtung:has(input:checked) { color: var(--accent-ink); }
 .richtung:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -303,10 +309,10 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .planer__oben { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; }
 .planer__zahl { font-size: clamp(22px, 1.9vw, 30px); line-height: 1; letter-spacing: -.01em; }
 .planer__zahl strong { margin-right: .06em; font-size: clamp(44px, 4.7vw, 80px); font-weight: 650; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-.planer__bild > svg { width: 100%; height: auto; max-height: max(420px, 100svh - 468px); min-height: 300px; margin: 8px 0 10px; overflow: visible; }
-.planer__sonne { max-width: 62ch; min-height: 3em; }
+.planer__bild > svg { width: 100%; height: auto; max-height: max(360px, 100svh - 490px); min-height: 300px; margin: 8px 0 10px; overflow: visible; }
+.planer__sonne { max-width: 92ch; min-height: 1.5em; }
 .tag { padding: 9px 16px; font-size: 16px; font-weight: 550; line-height: 1.3; white-space: nowrap; }
-.planer__klein { grid-column: 1 / -1; max-width: 96ch; }
+.planer__klein { grid-column: 2; max-width: 92ch; }
 /* Zeichnung */
 /* --zs setzt planer.js: Die Schrift bleibt auf dem Bildschirm immer gleich groß, egal wie klein die Zeichnung ist */
 .z-text { font: 500 var(--zs, 20px) var(--schrift); fill: var(--muted); }
@@ -332,9 +338,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 /* ---------- Fenster zur 3D-Szene: Sturm und Anfrage */
 .fenster { position: relative; z-index: 0; min-height: 100svh; padding: calc(var(--kopf-h) + 20px) var(--rand) clamp(56px, 9vh, 110px); display: grid; align-items: center; overflow: clip; }
 .js:not(.film-an) .fenster, html:not(.js) .fenster { background: var(--nacht); }
-.sturm { min-height: 116svh; }
 .sturm__tafel { width: clamp(400px, 37vw, 580px); }
-.sturm__tafel h2, .anfrage__tafel h2 { font-size: clamp(30px, 2.9vw, 46px); }
 .hilfe { counter-reset: h; margin: 22px 0 24px; }
 .hilfe li { counter-increment: h; position: relative; padding: 11px 0 11px 44px; border-top: 1px solid var(--line); line-height: 1.42; }
 .hilfe li::before { content: counter(h); position: absolute; left: 0; top: 9px; display: grid; place-items: center; width: 27px; height: 31px; padding-bottom: 2px; border-radius: 2px 2px 50% 50% / 2px 2px 8px 8px; background: var(--marke-100); color: var(--marke-700); font-size: 16px; font-weight: 650; line-height: 1; }
@@ -342,20 +346,23 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .sturm__tafel .klein { margin-top: 18px; }
 
 /* ---------- Ablauf: fünf Schritte unter der Dachlinie */
-.ablauf { --o: 84px; --h: clamp(500px, 68svh, 720px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
+.ablauf { --o: 84px; --h: clamp(500px, 100svh - 180px, 940px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
 .ablauf__dach { position: absolute; left: 0; right: 0; top: var(--o); width: 100%; height: var(--h); }
 .ablauf__dach .wand { fill: var(--wand); }
 .ablauf__dach .kante { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .ablauf__vogel { position: absolute; left: 84.03%; top: calc(var(--o) + var(--h) * .1194); width: clamp(76px, 7.4vw, 124px); transform: translate(-54%, -97%) scaleX(-1); color: var(--ink); fill: currentColor; }
 .ablauf h2 { position: absolute; left: var(--rand); top: calc(var(--o) + 28px); max-width: 7.2em; }
-.schritte { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); min-height: calc(var(--o) + var(--h) + 96px); padding-bottom: 24px; }
+.schritte { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); min-height: calc(var(--o) + var(--h) + 96px); padding-bottom: 40px; }
 .schritte li { padding: 0 24px 0 0; margin-top: calc(var(--o) + var(--h) * var(--y) + 34px); }
 .schritte h3 { font-size: clamp(22px, 1.9vw, 28px); margin-bottom: 8px; }
 .schritte p { font-size: 17px; line-height: 1.45; }
 
 /* ---------- Fragen */
-.fragen { position: relative; background: var(--wand); padding: clamp(100px, 13vh, 150px) var(--rand) clamp(96px, 14vh, 160px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 7vw; align-items: start; }
+.fragen { position: relative; min-height: 100svh; background: var(--wand); padding: calc(var(--kopf-h) + 20px) var(--rand) clamp(64px, 9vh, 120px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 7vw; align-items: start; align-content: center; }
 .fragen h2 { max-width: 8em; }
+.fragen__chat { margin-top: 36px; }
+.fragen__chat p { margin-bottom: 14px; }
+html:not(.js) .fragen__chat { display: none; }      /* der Chat braucht JavaScript */
 .frage { border-top: 1px solid var(--rand-leise); }
 .frage:last-child { border-bottom: 1px solid var(--rand-leise); }
 .frage summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 0; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.008em; cursor: pointer; list-style: none; touch-action: manipulation; transition: color 180ms ease-out; }
@@ -372,8 +379,9 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 }
 
 /* ---------- Anfrage */
+.anfrage { padding-bottom: clamp(36px, 4.4vh, 96px); }
 .anfrage__tafel { width: clamp(440px, 40vw, 640px); padding-bottom: 54px; }
-.anfrage__kopf { display: flex; align-items: start; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.anfrage__kopf { display: flex; align-items: start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
 .anfrage__kopf p { margin-top: 10px; }
 .hauschen { display: none; flex: none; width: 78px; margin-top: 2px; }
 .js:not(.film-an) .hauschen { display: block; }
@@ -386,19 +394,19 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .form__danke { scroll-margin-bottom: 40px; }
 .feld label:not(.chip), .feld legend { display: block; margin-bottom: 7px; font-size: 16px; font-weight: 600; }
 .feld__zeile { position: relative; }
-.feld input:not([type="radio"]), .feld textarea { width: 100%; min-height: 52px; padding: 12px 42px 12px 14px; border: 1px solid var(--rand-feld); border-radius: 6px; background: #fff; font-size: 17px; line-height: 1.4; caret-color: var(--accent); transition: border-color 180ms ease-out; }
+.feld input:not([type="radio"]), .feld textarea { width: 100%; min-height: 52px; padding: 12px 42px 12px 14px; border: 1px solid var(--rand-feld); border-radius: 6px; background: var(--feld); font-size: 17px; line-height: 1.4; caret-color: var(--accent); transition: border-color 180ms ease-out; }
 .feld textarea { display: block; padding-right: 14px; resize: vertical; }
 .feld input:focus, .feld textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
 .feld__haken { position: absolute; right: 13px; top: 16px; color: var(--success); opacity: 0; transition: opacity 180ms ease-out; pointer-events: none; }
 .feld.gueltig .feld__haken { opacity: 1; }
 .feld.gueltig input { border-color: var(--success); }
 .feld.ungueltig input { border-color: var(--error); }
-.fehler { font-size: 15px; line-height: 1.35; color: var(--error); }
+.fehler { font-size: 16px; line-height: 1.35; color: var(--error); }
 .fehler:not(:empty) { margin-top: 6px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; touch-action: manipulation; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.chip span { display: block; padding: 10px 15px; border: 1px solid var(--rand-feld); border-radius: 6px; background: #fff; font-size: 16px; font-weight: 550; line-height: 1.25; transition: transform 260ms var(--feder), background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out; }
+.chip span { display: block; padding: 10px 15px; border: 1px solid var(--rand-feld); border-radius: 6px; background: var(--feld); font-size: 16px; font-weight: 550; line-height: 1.25; transition: transform 260ms var(--feder), background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out; }
 .chip:active span { transform: scale(.97); transition: transform 100ms ease-out; }
 .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--auf-nacht); }
 .chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -406,7 +414,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .form__ende { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 4px; }
 .form__ende .klein { flex: 1 1 230px; }
 .form__danke:empty { display: none; }
-.form__danke { display: flex; gap: 12px; padding: 16px 18px; border: 1px solid var(--success); border-radius: 6px; background: #fff; animation: danke 300ms var(--ease); }
+.form__danke { display: flex; gap: 12px; padding: 16px 18px; border: 1px solid var(--success); border-radius: 6px; background: var(--feld); animation: danke 300ms var(--ease); }
 .form__danke .i { width: 24px; height: 24px; color: var(--success); }
 @keyframes danke { from { opacity: 0; transform: translateY(8px); } }
 
@@ -426,22 +434,31 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .recht h2 { font-size: 23px; line-height: 1.2; letter-spacing: -.015em; margin: 34px 0 8px; }
 .lesen .fuss { grid-template-columns: 1fr auto auto; }
 
-/* ---------- Chat-Knopf: gleiche Ecken wie alle Knöpfe, im ersten Bild noch weg */
-body .berater-btn { border-radius: 6px; --berater-btn-line: rgb(244 236 224 / .28); transition: transform 260ms var(--feder), opacity 240ms ease-out, visibility 0s; }
-body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
+/* ---------- Chat-Knopf: gleiche Ecken wie alle Knöpfe, im ersten Bild noch weg. Bei den Fragen steht er im Abschnitt selbst. */
+body .berater-btn { border-radius: 6px; border-color: var(--link); background: color-mix(in srgb, var(--accent) 14%, var(--hell)); color: var(--marke-700); font-size: 17px; font-weight: 650; box-shadow: 0 14px 30px -18px rgb(29 20 10 / .5); transition: transform 260ms var(--feder), background-color 180ms ease-out, color 180ms ease-out, opacity 240ms ease-out, visibility 0s; }
+body .berater-btn:focus-visible { background: var(--accent); color: var(--accent-ink); }
+@media (hover: hover) { body .berater-btn:hover { filter: none; background: var(--accent); color: var(--accent-ink); } }
+body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
 
 /* ---------- Einblenden beim Hineinscrollen */
 .js:not(.statisch):not(.rm) [data-zeigen] { opacity: 0; transform: translateY(14px); transition: opacity 360ms ease-out, transform 460ms var(--ease); transition-delay: calc(var(--n, 0) * 90ms); }
 .js:not(.statisch):not(.rm) [data-zeigen].da { opacity: 1; transform: none; }
 
 /* ---------- Schmaler Bildschirm */
+@media (max-width: 1300px) {
+  body:has(.kopf[data-ort="dachplaner"]) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }      /* dort würde er den Satz unter der Zeichnung verdecken */
+}
 @media (max-width: 1080px) {
-  .kopf { grid-template-columns: 1fr auto; }
-  .nav, .knopf--kopf { display: none; }
+  .kopf { grid-template-columns: 1fr auto auto; gap: 12px; }
+  .nav { display: none; }
   .menue-knopf { display: grid; justify-self: end; }
   .planer { grid-template-columns: 1fr; }
+  .planer__regler { grid-row: auto; }
   .planer__bild { grid-row: 2; }
+  .planer__klein { grid-column: 1; }
   .fragen { grid-template-columns: 1fr; }
+  .fragen__links { display: contents; }
+  .fragen__chat { order: 1; margin-top: 0; }
   .fragen h2 { max-width: 12em; }
   .fuss { grid-template-columns: 1fr 1fr; }
   .fuss .kopf__marke { grid-column: 1 / -1; }
@@ -460,12 +477,14 @@ body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition:
   :root { --kopf-h: 64px; --leiste: calc(69px + env(safe-area-inset-bottom)); --berater-x: 14px; --berater-y: calc(var(--leiste) + 12px); }
   body { font-size: 17px; }
   .logo { height: 23px; }
-  .s-start .knoepfe { display: none; }              /* beide Knöpfe stehen schon in der Leiste */
+  .knopf--kopf, .s-start .knoepfe { display: none; }              /* beide Knöpfe stehen schon in der Leiste */
+  .s-start .s-start__rest p { margin-bottom: 0; }
   .form { grid-template-columns: 1fr; }
   .form__ende .knopf { width: 100%; }
   .fuss { padding-top: 48px; gap: 22px; }
-  .handyleiste { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; position: fixed; inset: auto 0 0; z-index: 45; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgb(253 249 244 / .996); border-top: 1px solid var(--line); transition: transform 260ms var(--ease), opacity 200ms ease-out; }      /* nicht ganz deckend: sonst lassen manche Browser den verdeckten Teil der Leinwand weg */
+  .handyleiste { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; position: fixed; inset: auto 0 0; z-index: 45; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgb(253 249 244 / .996); border-top: 1px solid var(--line); transition: transform 260ms var(--ease), opacity 200ms ease-out, background-color 260ms ease-out, border-color 260ms ease-out; }      /* nicht ganz deckend: sonst lassen manche Browser den verdeckten Teil der Leinwand weg */
   .handyleiste .knopf { min-height: 48px; padding: 0 12px; font-size: 16px; }
+  body:has(.kopf.ohne-marke) .handyleiste { background: rgb(253 249 244 / 0); border-top-color: transparent; }      /* im ersten Bild liegen die beiden Knöpfe direkt auf dem Nebel */
   .handyleiste.ist-weg, .berater-offen .handyleiste { transform: translateY(110%); opacity: 0; pointer-events: none; }
 }
 
@@ -475,16 +494,16 @@ body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition:
   .standbild img { object-position: 50% 39%; }
   .szene { align-items: end; padding-bottom: calc(var(--leiste) + 30px); }
   .szene__text { width: 100%; }
-  .szene__text h2 { font-size: clamp(33px, 9vw, 62px); }
-  .szene__text p { margin-top: 12px; font-size: 18px; max-width: min(36ch, 100% - 72px); }      /* rechts unten sitzt der Chat-Knopf */
+  h2, .tafel h2 { font-size: clamp(33px, 9vw, 60px); letter-spacing: -.032em; line-height: 1.04; }
+  .szene__text p, .s-sonne .szene__text p { margin-top: 12px; font-size: 18px; max-width: min(36ch, 100% - 72px); }      /* rechts unten sitzt der Chat-Knopf */
   .szene__text::before { inset: -64px calc(-1 * var(--rand)) -240px; background: linear-gradient(rgb(232 226 216 / 0), rgb(232 226 216 / .86) 64px, rgb(232 226 216 / .94)); }
   .szene[data-ton="dunkel"] .szene__text::before { background: linear-gradient(rgb(19 26 41 / 0), rgb(19 26 41 / .74) 64px, rgb(19 26 41 / .9)); }
   .film-an .schleier { height: calc(var(--kopf-h) + 96px); }
-  body:has(.kopf[data-ort="leistungen"]) .berater-btn, body:has(.kopf[data-ort="dachplaner"]) .berater-btn, body:has(.kopf[data-ort="anfrage"]) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }      /* dort würde er Bedienung verdecken */
+  body:has(.kopf:is([data-ort="leistungen"], [data-ort="dachplaner"], [data-ort="sturm"], [data-ort="ablauf"], [data-ort="anfrage"])) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }      /* dort würde er Text oder Bedienung verdecken. Bei den Fragen steht er im Abschnitt. */
   .s-start__text { grid-template-columns: 1fr; gap: 14px; padding-bottom: 6px; }
   .s-start h1 { font-size: clamp(36px, 10vw, 68px); }
   .s-start__rest { justify-self: start; }
-  .s-start__rest p { margin-bottom: 0; }
+  .s-start__rest p { margin-bottom: 20px; }
   .schichten { margin-top: 16px; }
   .schichten li { padding: 9px 0; font-size: 16px; line-height: 1.36; }
   .schichten li:last-child { padding-right: 72px; }
@@ -495,17 +514,17 @@ body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition:
 
   /* Buchstaben als Reihe, darunter der Text */
   .tafel { padding: 22px 20px 40px; }
-  .haus, .film-an .haus { position: absolute; left: 0; right: 0; top: auto; bottom: 0; width: auto; margin: 0; padding: 18px 20px calc(var(--leiste) + 14px); border-radius: 14px 14px 0 0; }
+  .haus, .film-an .haus { position: absolute; left: 0; right: 0; top: auto; bottom: 0; width: auto; margin: 0; padding: 18px var(--rand) max(calc(var(--leiste) + 14px), 28px); border-radius: 14px 14px 0 0; }
   .film-an .haus::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 120px; background: inherit; }      /* falls die Adressleiste verschwindet */
-  .haus h2 { font-size: 21px; margin-bottom: 12px; }
-  .wort { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .haus h2 { font-size: clamp(21px, 6.2vw, 36px); letter-spacing: -.022em; margin-bottom: 14px; }
+  .wort { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; }
   .wort__zeile { display: contents; }
   .wort__zeile h3 { grid-row: 1; }
   .wort__knopf { flex-direction: column; min-height: 0; padding: 0; font-size: 28px; }
   .wort__ziegel, .wort__marke { width: 50px; height: 56px; border-radius: 2px 2px 50% 50% / 2px 2px 14px 14px; }
   .wort__ziegel { margin: 0; }
   .wort__rest, .wort__titel { display: none; }
-  .wort__kurz { display: block; margin-top: 7px; font-size: 14px; font-weight: 550; letter-spacing: -.01em; }
+  .wort__kurz { display: block; margin-top: 7px; font-size: min(16px, 4.1vw); font-weight: 550; letter-spacing: -.012em; }
   .wort__inhalt { grid-row: 2; grid-column: 1 / -1; transition: none; }
   .wort__zeile:not(.ist-offen) .wort__inhalt { display: none; }
   .wort__zeile.ist-offen .wort__inhalt { animation: blatt 260ms var(--ease); }
@@ -515,20 +534,21 @@ body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition:
   .wort__weiter { padding: 4px 0 6px; }
   .punkt { width: 30px; height: 35px; margin: -18px 0 0 -15px; font-size: 18px; }
 
-  .planer { padding-top: 72px; gap: 26px; }
+  .planer { padding-top: calc(var(--kopf-h) + 12px); gap: 26px; }
   .planer__bild { position: sticky; top: var(--kopf-h); z-index: 2; margin: 0 calc(-1 * var(--rand)); padding: 4px var(--rand) 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .planer__bild > svg { width: 100%; height: min(34svh, 64vw); min-height: 0; margin: 0 auto 8px; }
-  .planer__zahl strong { font-size: 40px; }
+  .planer__regler :is(input, button, a) { scroll-margin-top: var(--bild-h, 440px); }
+  .planer__zahl strong { font-size: 34px; }
   .planer__zahl { font-size: 19px; }
-  .planer__sonne { font-size: 15px; line-height: 1.35; min-height: 2.7em; }
+  .planer__sonne { font-size: 16px; line-height: 1.35; min-height: 2.7em; }
   .planer__oben { gap: 8px; }
   .tage { flex: 1 1 100%; }
-  .tag { padding: 7px 4px; font-size: 15px; }
+  .tag { padding: 7px 4px; font-size: 16px; }
   .planer__kopf { margin-bottom: 0; }
 
   .fenster { display: block; min-height: 0; padding: 50svh 0 0; }
   .sturm__tafel, .anfrage__tafel { width: 100%; padding: 28px var(--rand) 56px; border-radius: 14px 14px 0 0; box-shadow: none; }
-  .sturm__tafel h2, .anfrage__tafel h2 { font-size: clamp(30px, 8.4vw, 56px); }
+  .sturm__tafel .knopf { flex: 1; max-width: 420px; }
   .film-an .hauschen { display: block; }
   .ersatz { height: 100svh; }
   .szene > .ersatz { height: auto; }
@@ -537,12 +557,13 @@ body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition:
   .haus.hat-wahl h2 { display: none; }
   .wort__ziegel, .wort__marke { height: 48px; }
   .wort dd { font-size: 15.5px; line-height: 1.34; margin-bottom: 5px; }
-  .wort dt { font-size: 14px; }
+  .wort dt { font-size: 15px; }
 }
 /* niedriges Querformat (kleiner Laptop, Handy quer) */
 @media (min-aspect-ratio: 4/5) and (max-height: 780px) {
   :root { --kopf-h: 62px; }
   .tafel { padding: 22px 28px 48px; }
+  .tafel h2 { font-size: 28px; }
   .haus h2 { margin-bottom: 8px; }
   .wort__knopf { min-height: 45px; font-size: 24px; }
   .wort__ziegel, .wort__marke { width: 32px; height: 37px; }
@@ -550,7 +571,36 @@ body:has(.ohne-marke) .berater-btn { opacity: 0; visibility: hidden; transition:
   .hilfe li { padding-block: 8px; }
 }
 @media (min-aspect-ratio: 4/5) and (max-height: 540px) {
-  .film-an .haus { width: 46vw; max-height: calc(100svh - var(--kopf-h) - 12px); overflow-y: auto; border-radius: 4px; padding-bottom: 20px; }
+  /* Quer ist die Leiste unten zu hoch. Dafür steht der Termin-Knopf im Kopf. */
+  :root { --leiste: 0px; --berater-x: 16px; --berater-y: 14px; }
+  .handyleiste { display: none; }
+  .knopf--kopf { display: inline-flex; }
+  .s-start .knoepfe { display: flex; }
+  body:has(.kopf:is([data-ort="leistungen"], [data-ort="dachplaner"], [data-ort="sturm"], [data-ort="ablauf"], [data-ort="anfrage"])) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
+  .film-an .haus { width: 46vw; max-height: calc(100svh - var(--kopf-h) - var(--leiste) - 12px); overflow-y: auto; border-radius: 4px; padding-bottom: 20px; }
+  .szene { padding-top: calc(var(--kopf-h) - 12px); padding-bottom: calc(var(--leiste) + 6px); }
   .szene__text { width: 44vw; }
+  h2, .tafel h2 { font-size: 30px; }
+  .szene__text p { margin-top: 12px; font-size: 17px; line-height: 1.4; }
+  .s-sonne .szene__text { width: 36vw; }
+  .s-sonne .szene__text p { max-width: 32vw; }
+  .zaehler { font-size: 72px !important; }
+  .schichten { margin-top: 12px; }
+  .schichten li { padding: 5px 0; font-size: 15px; line-height: 1.3; }
+  .film-an .tageszeit { display: none; }
+  .s-start__text { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-bottom: 24px; }
+  .s-start h1 { font-size: 32px; }
+  .s-start__rest { max-width: 330px; }
+  .s-start .s-start__rest p { margin-bottom: 14px; font-size: 17px; line-height: 1.35; }
+  .s-start .knoepfe { flex-wrap: nowrap; }
+  .s-start .knopf { min-height: 46px; padding: 0 20px; font-size: 16px; }
+  /* Regler links, Zeichnung bleibt rechts stehen */
+  .planer { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.55fr); gap: 20px 32px; padding-top: calc(var(--kopf-h) + 14px); }
+  .planer__klein { grid-column: 1 / -1; }
+  .planer__bild { grid-row: auto; position: sticky; top: calc(var(--kopf-h) + 8px); }
+  .planer__bild > svg { min-height: 0; max-height: calc(100svh - var(--kopf-h) - var(--leiste) - 128px); margin-top: 2px; }
+  .planer__zahl strong { font-size: 38px; }
+  .planer__zahl { font-size: 19px; }
+  .tag { padding: 7px 10px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0s !important; animation: none !important; } }

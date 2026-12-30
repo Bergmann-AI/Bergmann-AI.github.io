@@ -26,19 +26,22 @@ const FENSTER = { // Fenster: Zimmer, Blickpunkt, Richtung, Platz im Bild (x, y,
   w: ['wohnen', [-4.79, -1.15, 1.18], [1, 0, 0], [0, 0, 1024], 0], s1: ['wohnen', [-3.45, -3.39, 1.15], [0, 1, 0], [0, 1024, 512], 0], s2: ['kueche', [.2, -3.39, 1.63], [0, 1, 0], [1024, 0, 768], 1], s3: ['kueche', [3.45, -3.39, 1.33], [0, 1, 0], [512, 1024, 512], 1],
   g: ['schlafen', [-4.79, 0, 4.07], [1, 0, 0], [1024, 768, 768], 2], d1: ['bad', null, null, [1792, 0, 256], 3], d2: ['kind', null, null, [1792, 256, 256], 4], o: ['diele', [4.79, 1.72, 1.12], [-1, 0, 0], [1792, 512, 256], 5] };
 const zu3 = ([x, y, z]) => new T.Vector3(x, z, -y);                      // Blender → three
-const _a = new T.Matrix4(), _b = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(1, 1, 1), _v = new T.Vector3(), NULL = new T.Matrix4().makeScale(0, 0, 0);
+const _a = new T.Matrix4(), _b = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(1, 1, 1), _v = new T.Vector3(), NULL = new T.Matrix4().makeScale(0, 0, 0), HOCHACHSE = new T.Vector3(0, 1, 0);
 function dachM(x, s, d, se = 1, ziel = new T.Matrix4()) { return ziel.set(se, 0, 0, x * se, 0, CT, -ST, Z0 + s * ST + d * CT, 0, se * ST, se * CT, se * (YE - s * CT + d * ST), 0, 0, 0, 1); }
 const dreh = (x, y, z) => _b.makeRotationFromEuler(_e.set(x, y, z));
 
 /* ---------------------------------------------------------------- das Wort: Wo steht welcher Buchstabe, damit es vom Startpunkt aus passt? */
 export const WORT = { A: [8.5, AHOCH], M: [1.364, 1.1], S: [.595, .62], E: [1.6, 1.8], L: [1.512, 1.884] };
 /* Das A ist der ganze Dachstuhl, genau von vorn gesehen. Die Kamera steht darum auf der Achse des Hauses, das Bild ist nur nach rechts verschoben.
-   M, S, E und L stehen so weit weg, dass sie in echter Größe gleich hoch wirken wie das A (am Handy steht die zweite Zeile als kleines Modell nah vor der Kamera). */
+   M, S, E und L stehen so weit weg, dass sie in echter Größe gleich hoch wirken wie das A (am Handy steht die zweite Zeile als kleines Modell nah vor der Kamera).
+   Die Kamera steht etwas höher als die Füße der Buchstaben: So tauchen sie unten in den Nebel ein. dreh stellt die Sonne für den Anfang so, dass sie sich im L spiegelt. */
+const TIEF = .17;
 export function wortLage(seite, hoch) {
   const oeff = hoch ? 46 : 40, f = 1 / Math.tan(oeff / 2 * RAD), br = k => WORT[k][0] / WORT[k][1], zeilen = hoch ? [['A', .08, 'M'], ['S', .19, 'E', .2, 'L']] : [['A', .06, 'M', .2, 'S', .19, 'E', .2, 'L']], weit = z => z.reduce((a, q) => a + (typeof q === 'string' ? br(q) : q), 0);
-  const max = Math.max(...zeilen.map(weit)), h = (hoch ? .86 : Math.min(.80, .27 / seite * max)) * seite / max, orte = {}; let vx = 0; // h: Buchstabenhöhe als Anteil der Bildhöhe
-  zeilen.forEach((z, r) => { let x = -weit(hoch ? zeilen[1] : z) / 2; z.forEach(q => { if (typeof q !== 'string') { x += q; return; } const b = br(q), klein = hoch && r === 1, d = klein ? 1.9 : WORT[q][1] * f / (2 * h), ndc = (x + b / 2) * h * 2 / seite; if (q === 'A') vx = ndc; orte[q] = { d, s: klein ? d * 2 * h / f / WORT[q][1] : 1, x: (ndc - vx) * seite * d / f, y: -r * 1.27 * 2 * h * d / f }; x += b; }); });
-  return { oeff, h, vx, orte, zeilen: zeilen.length, kam: [DL / 2 - .04 + orte.A.d, AFUSS, 0], abstand: orte.A.d, breite: weit(zeilen[zeilen.length - 1]) * h / seite };
+  const max = Math.max(...zeilen.map(weit)), h = (hoch ? .86 : Math.min(.80, .27 / seite * max)) * seite / max, orte = {}; const auge = AFUSS + TIEF * AHOCH; let vx = 0; // h: Buchstabenhöhe als Anteil der Bildhöhe
+  zeilen.forEach((z, r) => { let x = -weit(hoch ? zeilen[1] : z) / 2; z.forEach(q => { if (typeof q !== 'string') { x += q; return; } const b = br(q), klein = hoch && r === 1, d = klein ? 1.9 : WORT[q][1] * f / (2 * h), ndc = (x + b / 2) * h * 2 / seite; if (q === 'A') vx = ndc; orte[q] = { d, s: klein ? d * 2 * h / f / WORT[q][1] : 1, x: (ndc - vx) * seite * d / f, y: auge - (TIEF + r * 1.27) * 2 * h * d / f }; x += b; }); });
+  const l = orte.L, stiel = (l.x + (.2 - WORT.L[0] / 2) * l.s) / l.d;
+  return { oeff, h, vx, orte, dreh: hoch ? 42 : 5.1 + Math.atan(stiel) / RAD, tief: TIEF * 2 * h, zeilen: zeilen.length, kam: [DL / 2 - .04 + orte.A.d, auge, 0], abstand: orte.A.d, breite: weit(zeilen[zeilen.length - 1]) * h / seite };
 }
 
 export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde = () => { } }) {
@@ -76,7 +79,8 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   const sonne = new T.DirectionalLight(0xffffff, 1), gs = sparsam ? 1536 : 2048; sonne.castShadow = true; sonne.shadow.mapSize.set(gs, gs); sonne.shadow.radius = sparsam ? 2 : 3; S.add(sonne, sonne.target);
   /* ---- Haus */
   const uHoch = { value: 99 }, offen = { value: 1 }, fest = [teil('waende', { hoch: uHoch, offen }), teil('decke'), teil('fenster', { hoch: uHoch })], pfetten = teil('pfetten'), schalung = teil('schalung'), rinne = teil('rinne'), schornstein = teil('schornstein'), dachfenster = teil('dachfenster'), schienen = teil('schienen');
-  const sparren = viele('sparren', SPARREN), daemm = viele('daemmung', 144), konter = viele('konter', SPARREN * 2), latten = viele('latte', REIHEN * 2), first = viele('firstziegel', 29), firstEnde = viele('firstende', 2), module = viele('modul', 14);
+  const uTiefe = { value: new T.Vector2(0, DL / 2) };      // Am Anfang stehen die hinteren Sparren im Schatten des ersten: So liest sich der Dachstuhl als A
+  const sparren = viele('sparren', SPARREN, { tiefe: uTiefe }), daemm = viele('daemmung', 144), konter = viele('konter', SPARREN * 2), latten = viele('latte', REIHEN * 2), first = viele('firstziegel', 29), firstEnde = viele('firstende', 2), module = viele('modul', 14);
   /* Fenster: Blick in echte Zimmer (Rundbild je Fenster, auf die Zimmerwände geworfen) */
   const namen = Object.keys(FENSTER), F = { k0: [], k1: [], ort: [], fwd: [], rechts: [], auf: [], platz: [], an: [] };
   for (const n of namen) { let [raum, ort, ri, [x, y, g], an] = FENSTER[n]; const R = RAUM[raum]; F.k0.push(new T.Vector3(R[0], R[4], -R[3])); F.k1.push(new T.Vector3(R[1], R[5], -R[2])); let o, f; if (ort) { o = zu3(ort); f = zu3(ri); } else { const m = dachM(FX[n === 'd1' ? 0 : 1], FS + FH / 2, -.12); o = new T.Vector3().setFromMatrixPosition(m); f = new T.Vector3(0, -CT, -ST); }
@@ -109,7 +113,8 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   const bahnG = new T.PlaneGeometry(1, 1, 24, 1); bahnG.rotateX(-Math.PI / 2); bahnG.translate(.5, 0, -.5); bahnG.setAttribute('uvA', bahnG.attributes.uv.clone()); const rolleG = new T.CylinderGeometry(1, 1, 1, 40, 1); rolleG.rotateX(Math.PI / 2); rolleG.translate(0, 0, -.5); rolleG.setAttribute('uvA', rolleG.attributes.uv.clone());
   const bahnen = []; for (const se of [1, -1]) for (let i = 0; i < 5; i++) { const s = -.02 + i * 1.38, b = Math.min(1.5, SL + .02 - s), m = new T.Mesh(bahnG, stoff('bahn', { doppelt: 1 })), ro = new T.Mesh(rolleG, stoff('bahn', { doppelt: 1 })); [m, ro].forEach(o => { o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; S.add(o); }); bahnen.push({ m, ro, s, b, se, i }); }
   /* ---- Buchstaben M, S, E, L */
-  const bM = teil('buchstabe_m', { doppelt: 1 }, false), bS = teil('buchstabe_s', { doppelt: 1 }, false), bL = teil('buchstabe_l', { grob: 1 }), bE = new T.Group(), eL = teil('e_latten'), eZ = viele('ziegel_nah', 25); bE.add(eL, eZ); S.add(bE); const E_ORT = []; for (let z = 0; z < 5; z++) for (let c = 0; c < (z % 2 ? 2 : 7); c++) E_ORT.push([c * DX, z * DS, rnd(), rnd(), rnd()]);
+  const fuss = name => ({ name, value: new T.Vector3(0, 1, .2) }), FUSS = { M: fuss('M'), S: fuss('S'), E: fuss('E'), L: fuss('L') };      // (Höhe des Nebels, Buchstabenhöhe, wie weit die Schwaden reichen)
+  const bM = teil('buchstabe_m', { doppelt: 1, fein: .16, fuss: FUSS.M }, false), bS = teil('buchstabe_s', { doppelt: 1, fein: .35, fuss: FUSS.S }, false), bL = teil('buchstabe_l', { grob: 1, fuss: FUSS.L }), bE = new T.Group(), eL = teil('e_latten', { fuss: FUSS.E }), eZ = viele('ziegel_nah', 25, { fuss: FUSS.E }); bE.add(eL, eZ); S.add(bE); const E_ORT = []; for (let z = 0; z < 5; z++) for (let c = 0; c < (z % 2 ? 2 : 7); c++) E_ORT.push([c * DX, z * DS, rnd(), rnd(), rnd()]);
   /* ---- Amsel */
   const sitzt = teil('amsel'), fliegt = new T.Group(), rumpf = teil('amsel_rumpf'), fl = teil('amsel_fluegel_l', { doppelt: 1 }), fr = teil('amsel_fluegel_r', { doppelt: 1 }); fliegt.add(rumpf, fl, fr); S.add(fliegt); const AST = new T.Vector3(KX, 9.578, .52);
   /* ---- Regen: schräge Streifen in einem Kasten, der mit der Kamera wandert (nur bei Sturm) */
@@ -125,7 +130,7 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   const neuGebaut = (k, ...w) => { const s = w.map(x => x.toFixed(4)).join(); if (alt[k] === s) return false; alt[k] = s; alt.schatten = ''; return true; };
   function stelleWort(u, zeit) {
     const p = linear(...BAU.wort, u), da = p < 1; [bM, bS, bL, bE].forEach(g => { g.visible = da; }); if (!da) return; const e = p * p; alt.schatten = '';
-    const setz = (g, k, hub, dr, seit) => { const o = lage.orte[k], [b, h] = WORT[k], x = lage.kam[0] - o.d; g.rotation.set(dr[0] * e, Math.PI / 2 + dr[1] * e, dr[2] * e + Math.sin(zeit * .5 + o.d) * .0022 * (1 - p)); g.scale.setScalar(o.s); g.position.set(x, AFUSS + o.y + (Math.sin(zeit * .6 + o.d * 2) * .0035 * h + hub * e) * o.s, -o.x + b * o.s / 2 - seit * e * o.s); };
+    const setz = (g, k, hub, dr, seit) => { const o = lage.orte[k], [b, h] = WORT[k], x = lage.kam[0] - o.d; g.rotation.set(dr[0] * e, Math.PI / 2 + dr[1] * e, dr[2] * e + Math.sin(zeit * .5 + o.d) * .0022 * (1 - p)); g.scale.setScalar(o.s); FUSS[k].value.set(o.y, h * o.s, .22); g.position.set(x, o.y + (Math.sin(zeit * .6 + o.d * 2) * .0035 * h + hub * e) * o.s, -o.x + b * o.s / 2 - seit * e * o.s); };
     setz(bM, 'M', -1.6, [.3, .7, -.35], 2.2); setz(bS, 'S', -1.1, [-.5, .9, .8], 1.4); setz(bL, 'L', -2.6, [.2, -.6, -.25], 3.6); setz(bE, 'E', -.6, [0, .1, 0], 1.8);
     E_ORT.forEach(([x, y, a, b, c], i) => { const t = klemm(p * 1.9 - a * .55 - (i === 24 ? 0 : .06)), g = t * t; _a.makeTranslation(x + (b - .5) * 1.4 * g, y - g * (1.2 + a * 2.6), .045 + g * (c * 1.6)).multiply(dreh(Math.PI / 2 + g * (a * 5 - 1), g * (b - .5) * 4, g * (c - .5) * 5)); eZ.setze(i, _a); }); eZ.fertig(); eL.visible = p < .6; eL.position.y = -e * 6;
   }
@@ -153,7 +158,7 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   function schattenFeld(k) { const halb = klemm(k[3] * .62, 1.9, 9.4), t = klemm((halb - 3) / 6); mitte.set(misch(k[0], 0, t), misch(k[1], 3.9, t), misch(k[2], 0, t)); const c = sonne.shadow.camera; c.left = c.bottom = -halb; c.right = c.top = halb; c.near = 1; c.far = 90; c.updateProjectionMatrix(); sonne.position.copy(mitte).addScaledVector(L.uSonne.value, 45); sonne.target.position.copy(mitte); sonne.target.updateMatrixWorld(); sonne.shadow.bias = -.00012 - halb * .00002; sonne.shadow.normalBias = .006 + halb * .0022; }
   /** z: { bau, uhr, kam: [Ziel xyz, Abstand, Winkel, Höhe, Öffnung, Versatz x, y], nebel: [Höhe, Weichheit, Dichte, Dunst], an: [8], vogel, wolken, glimm, sturm } */
   function zeichne(z, zeit = 0) {
-    stelleUhr(z.uhr); stelleWetter(z.sturm || 0); regen.visible = L.uSturm.value > .02; const k = z.kam, w = k[4] * RAD, h = k[5] * RAD; K.fov = k[6]; K.aspect = seite; K.position.set(k[0] + Math.sin(w) * Math.cos(h) * k[3], k[1] + Math.sin(h) * k[3], k[2] + Math.cos(w) * Math.cos(h) * k[3]); K.up.set(0, 1, 0); K.lookAt(k[0], k[1], k[2]); K.updateProjectionMatrix(); K.projectionMatrix.elements[8] = -k[7]; K.projectionMatrix.elements[9] = -k[8]; K.projectionMatrixInverse.copy(K.projectionMatrix).invert();
+    stelleUhr(z.uhr); if (z.dreh) L.uSonne.value.applyAxisAngle(HOCHACHSE, z.dreh * RAD); uTiefe.value.x = z.tiefe || 0; stelleWetter(z.sturm || 0); regen.visible = L.uSturm.value > .02; const k = z.kam, w = k[4] * RAD, h = k[5] * RAD; K.fov = k[6]; K.aspect = seite; K.position.set(k[0] + Math.sin(w) * Math.cos(h) * k[3], k[1] + Math.sin(h) * k[3], k[2] + Math.cos(w) * Math.cos(h) * k[3]); K.up.set(0, 1, 0); K.lookAt(k[0], k[1], k[2]); K.updateProjectionMatrix(); K.projectionMatrix.elements[8] = -k[7]; K.projectionMatrix.elements[9] = -k[8]; K.projectionMatrixInverse.copy(K.projectionMatrix).invert();
     L.uNebel.value.set(...z.nebel); L.uZeit.value = zeit; L.uWolken.value = z.wolken || 0; L.uAn.value.set(z.an); L.uSterne.value = weich(18.72, 19.0, z.uhr); L.uGlimm.value = z.glimm || 0; L.uTagInnen.value = .05 + .10 * klemm(L.uSonne.value.y * 3); scheine.forEach(o => { o.visible = L.uGlimm.value > .002; });
     sonne.color.copy(L.uSonneF.value); sonne.visible = L.uSonne.value.y > -.01 && L.uSonneF.value.r > .01; sonne.intensity = klemm(L.uSonne.value.y * 40 + .4);
     stelleWort(z.bau, zeit); stelleBau(z.bau); stelleVogel(z.vogel || 0, zeit); kuppel.position.copy(K.position);

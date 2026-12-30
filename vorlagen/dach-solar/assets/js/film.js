@@ -9,7 +9,7 @@ const ENDE = 6.85, SCHLUSS = 7.85;                       // ab ENDE steht das Ha
 const kopf = $('[data-kopf]'), filmteil = $('[data-film]'), dunst = $('[data-schleier]');
 
 /* ---------- Kopf: Schriftfarbe und Grund richten sich nach dem, was gerade darunter liegt */
-const BALKEN = { hell: '#a5b2be', dunkel: '#1b2333', fest: '#f4efe7', nacht: '#131a29' }, balken = $('meta[name="theme-color"]'), punkteMenue = $$('.nav a');
+const BALKEN = { hell: '#9aadc7', dunkel: '#1b2333', fest: '#f4efe7', nacht: '#131a29' }, balken = $('meta[name="theme-color"]'), punkteMenue = $$('.nav a');
 let filmTon = 'hell', imHaus = false, dicht = false, gewaehlt = null, KH = 76, lagen = [], szenenLagen = [];
 function merkeLagen() {
   const o = e => e.getBoundingClientRect().top + scrollY; KH = kopf.offsetHeight;
@@ -17,11 +17,14 @@ function merkeLagen() {
   szenenLagen = $$('[data-szene]').map(el => [el, o(el)]);
 }
 function kopfTon() {
-  const film = html.classList.contains('film-an'), y = scrollY + KH / 2; let l = lagen[0]; for (const x of lagen) if (x.oben <= y) l = x;
-  let ton = l.el.dataset.ton, fest = ton === 'fest' || ton === 'nacht', ort = '#' + l.el.id, schleier = false;
+  /* y: was gerade unter dem Kopf liegt (Farbe). mitte: was den Bildschirm füllt (Menüpunkt, Chat-Knopf). */
+  const film = html.classList.contains('film-an'), y = scrollY + KH / 2, mitte = scrollY + innerHeight * .4, bei = p => { let l = lagen[0]; for (const x of lagen) if (x.oben <= p) l = x; return l; }, l = bei(y), m = bei(mitte);
+  let ton = l.el.dataset.ton, fest = ton === 'fest' || ton === 'nacht', ort = '#' + m.el.id, schleier = false;
+  if (m.el === filmteil) { if (film) { if (imHaus) ort = '#leistungen'; } else for (const [e, t] of szenenLagen) if (t <= mitte) ort = '#' + e.id; }
+  if (!film) kopf.classList.toggle('ohne-marke', scrollY < innerHeight * .6);                                                    // am Anfang steht der Name groß im Bild
   if (l.el === filmteil) {
-    if (film) { ton = filmTon; schleier = dicht; if (imHaus) ort = '#leistungen'; }
-    else { for (const [e, t] of szenenLagen) if (t <= y) { ton = e.dataset.ton; ort = '#' + e.id; } fest = scrollY > 24; kopf.classList.toggle('ohne-marke', scrollY < innerHeight * .6); }      // am Anfang steht der Name groß im Bild
+    if (film) { ton = filmTon; schleier = dicht; }
+    else { for (const [e, t] of szenenLagen) if (t <= y) ton = e.dataset.ton; fest = scrollY > 24; }
   } else if (l.tafel != null) { fest = l.tafel < scrollY + KH + 6; schleier = !fest; }                                            // die Tafel läuft unter den Kopf
   if (fest) ton = ton === 'dunkel' || ton === 'nacht' ? 'nacht' : 'fest';
   if (kopf.dataset.ton !== ton) { kopf.dataset.ton = ton; balken.content = BALKEN[ton]; }
@@ -134,7 +137,7 @@ async function film() {
 
   /* ----- Sprünge: Im Film werden höchstens 1,6 Szenen abgespielt, weite Wege auf der Seite springen */
   const STELLE = { start: 0, leistungen: ENDE + .35 };
-  const hin = y => { html.classList.add('springt'); scrollTo(0, y); html.classList.remove('springt'); };
+  const hin = y => { html.classList.add('springt'); void html.offsetHeight; scrollTo(0, y); html.classList.remove('springt'); };      // offsetHeight: Chrome übernimmt die Klasse sonst beim Sprung an den Anfang nicht
   function springe(n) { const z = STELLE[n]; hin(z * k * H + (z ? 1 : 0)); if (Math.abs(z - u) > 1.6) u = z + (u > z ? 1.1 : -1.1); wach = Math.max(wach, 3); los(); }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return; const n = a.getAttribute('href').slice(1);

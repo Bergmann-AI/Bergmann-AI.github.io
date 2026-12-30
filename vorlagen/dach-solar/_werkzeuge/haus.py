@@ -1,5 +1,6 @@
 """Setzt das Haus zusammen, rechnet weiche Schatten und schreibt die Dateien für die Website.
   python -I haus.py modell  <arbeitsordner>              baut alles und speichert modell.blend und modell_roh.glb
+  python -I haus.py teil    <arbeitsordner> buchstabe_m,sparren  baut nur einzelne Teile neu (das gerechnete Licht der Wände bleibt gültig)
   python -I haus.py backen  <arbeitsordner> ao|eg|og  <samples>    Licht auf den Wänden (Atlas)
   python -I haus.py boden   <arbeitsordner> ao|wohnen|kueche|og <samples>   Licht auf dem Boden (von oben)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +25,21 @@ def ecke_ao(ziel, helfer, sm=48, d=.12):
     nur(ziel); bpy.ops.object.bake(type='AO'); a = np.empty(len(me.vertices)*4, np.float32); ca.data.foreach_get('color', a); a = a.reshape(-1, 4)[:, 0]; uv = me.uv_layers.get('AO') or me.uv_layers.new(name='AO')
     for i, l in enumerate(me.loops): uv.data[i].uv = (float(a[l.vertex_index]),)*2
     me.color_attributes.remove(me.color_attributes['ao']); SC.render.bake.target = 'IMAGE_TEXTURES'; return float(a.mean())
-if TUN == 'modell':
+def ausgeben():
+    O = bpy.data.objects
+    bpy.ops.wm.save_as_mainfile(filepath=OUT+'modell.blend')
+    for n, k in GROSS.items(): O[n].data.transform(Matrix.Scale(k, 4))
+    for o in O:
+        if o.type == 'MESH':
+            ls = o.data.uv_layers; namen = [l.name for l in ls]; assert namen[0] == 'UVMap' or 'glas' in o.name, (o.name, namen)
+            print(f"{o.name:18s}{sum(len(p.vertices)-2 for p in o.data.polygons):7d}  {namen}  {[m.name for m in o.data.materials]}")
+    bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=OUT+'modell_roh.glb', export_format='GLB', export_yup=True, export_apply=True, export_materials='EXPORT', export_animations=False, export_cameras=False, export_lights=False)
+if TUN == 'teil':
+    bpy.ops.wm.open_mainfile(filepath=OUT+'modell.blend'); O = bpy.data.objects; M.update({m.name: m for m in bpy.data.materials}); materialien()
+    for n in sys.argv[3].split(','):
+        me = O[n].data; bpy.data.objects.remove(O[n]); bpy.data.meshes.remove(me); globals()[{'sparren': 'sparrenpaar'}.get(n, n)](); o = O[n]; u = o.data.uv_layers.new(name='AO'); u.data.foreach_set('uv', np.ones(len(u.data)*2, np.float32)); o.data.uv_layers.active = o.data.uv_layers['UVMap']
+    ausgeben()
+elif TUN == 'modell':
     neustart(); SC = bpy.context.scene; materialien(); L = waende(); fuege(L[:3], 'waende'); f1, g1 = fensterteile(OEFF, 'fenster'); f2, g2 = fensterteile(OEFF_GIEBEL, 'fenster_giebel'); fuege([f1, f2], 'fenster')
     dachstuhl_fest(); schalung(); rinne(); schornstein(); dachfenster(); schienen()
     # Teile, die oft vorkommen (am Ursprung)
@@ -55,13 +70,7 @@ if TUN == 'modell':
         if o.type == 'MESH' and 'AO' not in o.data.uv_layers:
             u = o.data.uv_layers.new(name='AO'); u.data.foreach_set('uv', np.ones(len(u.data)*2, np.float32))
         if o.type == 'MESH': o.data.uv_layers.active = o.data.uv_layers['UVMap'] if 'UVMap' in o.data.uv_layers else o.data.uv_layers[0]
-    bpy.ops.wm.save_as_mainfile(filepath=OUT+'modell.blend')
-    for n, k in GROSS.items(): O[n].data.transform(Matrix.Scale(k, 4))
-    for o in O:
-        if o.type == 'MESH': 
-            ls = o.data.uv_layers; namen = [l.name for l in ls]; assert namen[0] == 'UVMap' or 'glas' in o.name, (o.name, namen)
-            print(f"{o.name:18s}{sum(len(p.vertices)-2 for p in o.data.polygons):7d}  {namen}  {[m.name for m in o.data.materials]}")
-    bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=OUT+'modell_roh.glb', export_format='GLB', export_yup=True, export_apply=True, export_materials='EXPORT', export_animations=False, export_cameras=False, export_lights=False)
+    ausgeben()
 else:
     WAS, SM = sys.argv[3], int(sys.argv[4]); bpy.ops.wm.open_mainfile(filepath=OUT+'modell.blend'); SC = bpy.context.scene; O = bpy.data.objects; SC.render.engine = 'CYCLES'; SC.cycles.samples = SM; SC.render.threads_mode = 'FIXED'; SC.render.threads = int(os.environ.get('FAEDEN', '4'))
     for m in bpy.data.materials: M[m.name] = m

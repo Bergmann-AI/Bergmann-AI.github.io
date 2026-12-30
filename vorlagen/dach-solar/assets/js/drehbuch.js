@@ -15,14 +15,14 @@ const WEG = {
     [5.06, -1.7, 8.4, .5, 11, 48, 17, 42, 0, .18], [5.38, -4.24, 9.55, .52, 2.9, 89, -2.5, 38, 0, .02], [5.68, -4.24, 9.55, .52, 2.6, 93.2, -3, 38, 0, .02], [6.20, -1.2, 5.7, 0, 27, 6, 9, 44, 0, .28], [6.80, -.2, 4.4, 0, 36, -47, 7.5, 43, 0, .32], [7.8, -.2, 4.4, 0, 36, -47, 7.5, 43, 0, .32]],
 };
 const UHR = spur([[0, 7.0], [.35, 7.02], [1.2, 8.3], [2.3, 9.7], [3.6, 11.5], [4.5, 12.567], [4.74, 12.567], [5.06, 16.6], [5.38, 18.12], [5.68, 18.24], [6.20, 18.66], [6.80, 18.97], [7.8, 19.0]]);
-const NEBEL = spur([[0, 2.36, .12, 1.2, .0012], [.40, 2.30, .13, 1.2, .0014], [.80, 1.5, .28, .55, .0035], [1.25, -.4, .5, .28, .0035], [1.7, -2.5, .6, .0, .0035], [4.8, -2.5, .6, .0, .0035], [6.8, -2.5, .6, 0, .004], [7.8, -2.5, .6, 0, .004]]);
+const NEBEL = spur([[0, 3.12, .12, 1.2, .0012], [.40, 3.02, .13, 1.2, .0014], [.80, 1.5, .28, .55, .0035], [1.25, -.4, .5, .28, .0035], [1.7, -2.5, .6, .0, .0035], [4.8, -2.5, .6, .0, .0035], [6.8, -2.5, .6, 0, .004], [7.8, -2.5, .6, 0, .004]]);
 /* Wann geht wo das Licht an: Wohnen, Küche, Schlafzimmer, Bad, Kinderzimmer, Diele */
 const LICHT = [6.22, 6.38, 6.52, 6.62, 6.70, 6.58];
 const KLAR = [-2.5, .6, 0, .0035];
 
 export function drehbuch(hoch, lage) {
-  const f = lage.oeff, start = [lage.kam[0] - lage.abstand, lage.kam[1], 0, lage.abstand, 90, 0, f, lage.vx, hoch ? .22 : -.02], weg = spur([[0, ...start], [.26, start[0], start[1], 0, lage.abstand * .985, 90, 0, f, lage.vx, start[8]], ...WEG[hoch ? 'hoch' : 'quer']]);
-  return u => { const uhr = UHR(u)[0], an = LICHT.map(l => weich(l, l + .05, u)); return { bau: u, uhr, kam: weg(u), nebel: NEBEL(u), an: [...an, 0, 0], vogel: klemm((u - 5.20) / .30), wolken: weich(3.2, 4.1, u) * (1 - .55 * weich(5.8, 6.5, u)) * .8, glimm: weich(18.5, 18.9, uhr) * .26, sturm: 0 }; };
+  const f = lage.oeff, start = [lage.kam[0] - lage.abstand, lage.kam[1], 0, lage.abstand, 90, 0, f, lage.vx, (hoch ? .22 : -.02) + lage.tief], weg = spur([[0, ...start], [.26, start[0], start[1], 0, lage.abstand * .985, 90, 0, f, lage.vx, start[8]], ...WEG[hoch ? 'hoch' : 'quer']]);
+  return u => { const uhr = UHR(u)[0], an = LICHT.map(l => weich(l, l + .05, u)); return { bau: u, uhr, kam: weg(u), nebel: NEBEL(u), dreh: lage.dreh * (1 - weich(.30, 1.05, u)), tiefe: 1 - weich(.30, .85, u), an: [...an, 0, 0], vogel: klemm((u - 5.20) / .30), wolken: weich(3.2, 4.1, u) * (1 - .55 * weich(5.8, 6.5, u)) * .8, glimm: weich(18.5, 18.9, uhr) * .26, sturm: 0 }; };
 }
 const ruhig = { nebel: KLAR, an: [0, 0, 0, 0, 0, 0, 0, 0], vogel: 1, wolken: .6, glimm: 0, sturm: 0 };
 /* Die fünf Buchstaben zum Antippen: Bauzustand, Uhrzeit, Wetter und Kamera je Leistung.

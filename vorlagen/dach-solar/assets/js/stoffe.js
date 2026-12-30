@@ -6,7 +6,7 @@ const farbe = (h, k = 1) => new T.Color(h).multiplyScalar(k);           // sRGB-
 /* ---------------------------------------------------------------- Tageslauf: Uhrzeit → Farben (20. März, Werther) */
 const TAG = [ // Uhr, Zenit, Horizont (Schattenseite), Horizont (Sonnenseite), Gürtel gegenüber der Sonne, Glut um die Sonne, Boden, Nebel, Sonnenlicht
   [6.4, ['#5a7f9c'], ['#cdbba2'], ['#ffcd94'], ['#6b4a2c', .4], ['#ff9f55', .35], ['#8f8a80'], ['#d9d0c3'], ['#ff9a5a', .8]],
-  [7.0, ['#7ba3c2'], ['#ecdcc8'], ['#ffe3b8'], ['#6b4a2c', .42], ['#ffb676', .32], ['#b9b3a8'], ['#f1ebe1'], ['#ffbd84', 3.3]],
+  [7.0, ['#4b93cf'], ['#f5e4cc'], ['#ffd592'], ['#000000'], ['#ffb06a', .5], ['#b9b3a8'], ['#f5eee3'], ['#ffbd84', 3.3]],
   [8.6, ['#649dc4'], ['#e4e3da'], ['#fff0d6'], ['#000000'], ['#ffdcb0', .22], ['#c6c0b4'], ['#f3f0e9'], ['#ffdfba', 4.5]],
   [12.567, ['#4a8cc2'], ['#dbe6ec'], ['#edf2f2'], ['#000000'], ['#fff2d8', .24], ['#cdc7bc'], ['#f2f2ee'], ['#fff3e2', 4.5]],
   [16.0, ['#5590be'], ['#dfe2dc'], ['#fbebcb'], ['#000000'], ['#ffdfa8', .28], ['#c5bdb0'], ['#f0ece2'], ['#ffe2b8', 4.4]],
@@ -74,10 +74,10 @@ vec4 nebel(vec3 p) {
   vec3 v = p - cameraPosition; float l = length(v); vec3 d = v / l; float a = cameraPosition.y, h = uNebel.x, w = 0., weit = 0.;
   if (uNebel.z > .001) {
     float te = d.y < -.0005 ? (h - a) / d.y : 9e3; vec2 e = cameraPosition.xz + d.xz * clamp(te, 0., 60.);
-    float n1 = texture2D(tRausch, e * .021 + uZeit * vec2(.0016, .0007)).r, n2 = texture2D(tRausch, (e + uSonne.xz * 1.6) * .021 + uZeit * vec2(.0016, .0007)).r, nah = exp(-clamp(te, 0., 200.) * .03); h += (n1 - .5) * .5 * nah; w = (n1 - n2) * nah; weit = 1. - exp(-max(min(te, l * 1.2) - 14., 0.) * .013);
+    float n1 = texture2D(tRausch, e * .021 + uZeit * vec2(.0016, .0007)).r, n2 = texture2D(tRausch, (e + uSonne.xz * 1.6) * .021 + uZeit * vec2(.0016, .0007)).r, n3 = texture2D(tRausch, e * .083 + uZeit * vec2(-.0021, .0014)).g, n4 = texture2D(tRausch, (e + uSonne.xz * .45) * .083 + uZeit * vec2(-.0021, .0014)).g, nah = exp(-clamp(te, 0., 200.) * .03); h += (n1 - .5) * .5 * nah; w = (n1 - n2) * nah + (n3 - n4) * .45 * nah * nah; weit = 1. - exp(-max(min(te, l * 1.2) - 14., 0.) * .013);
   }
   float s = uNebel.y, dy = p.y - a, tau = abs(dy) < .004 ? l / (1. + exp(clamp((a - h) / s, -40., 40.))) : l * s * (sp((h - a) / s) - sp((h - p.y) / s)) / dy;
-  float k = max(dot(d, uSonne), 0.); vec3 c = uNebelF * (1. + w * 1.1) + uGlut * pow(k, 5.) * .5;
+  float k = max(dot(d, uSonne), 0.); vec3 c = uNebelF * (1. + w * vec3(1.9, 1.45, 1.0)) + uGlut * pow(k, 5.) * .5;
   float t1 = max(tau, 0.) * uNebel.z, dunst = 1. - exp(-max(l - 12., 0.) * uNebel.w); vec3 fern = himmel(normalize(vec3(d.x, max(d.y, 0.) + .012, d.z)), .25);
   c = mix(c, fern, weit); float f = 1. - exp(-t1); return vec4(mix(fern, c, f / max(f + dunst - f * dunst, 1e-4)), f + dunst - f * dunst);
 }
@@ -105,25 +105,25 @@ vec3 ziegelNormale(vec3 n, float t) { float g = 1. - t; vec3 v = vec3(n.x, -n.z,
 export const BILD = { holz: { value: null }, klinker: { value: null }, ton: { value: null }, faser: { value: null }, atlas: { value: null }, boden: { value: null }, bodenAO: { value: null } };
 const S = { // Name: hell, dunkel, Bild, Wiederholungen je Meter, Rauheit, Metall
   holz: ['#e2b983', '#9b6436', 'holz', [.5, 2], .74, 0], eiche: ['#b98a5c', '#6d4527', 'holz', [.5, 2], .6, 0], stein: ['#e9e2d6', '#a8988a', 'klinker', [1, 1], .93, 0], ziegel: ['#b65f42', '#7c3b28', 'ton', [2.2, 2.2], .68, 0],
-  rolle: ['#5b3529', '#46281f', 'ton', [1, 1], .8, 0], zink: ['#a7aeb4', '#8b939a', 'ton', [1.7, 1.7], .42, .62], zink_dunkel: ['#626b74', '#505961', 'ton', [1.7, 1.7], .60, .25], daemmung: ['#dcb984', '#8d6a40', 'faser', [2, 2], .96, 0], bahn: ['#5d6b7c', '#3f4b59', 'faser', [2, 2], .62, 0],
+  rolle: ['#5b3529', '#46281f', 'ton', [1, 1], .8, 0], zink: ['#a7aeb4', '#8b939a', 'ton', [1.7, 1.7], .42, .62], zink_dunkel: ['#626b74', '#505961', 'ton', [1.7, 1.7], .60, .25], kantblech: ['#93a4b4', '#788b9d', 'ton', [1.3, 1.3], .36, .70], daemmung: ['#dcb984', '#8d6a40', 'faser', [2, 2], .96, 0], bahn: ['#5d6b7c', '#3f4b59', 'faser', [2, 2], .62, 0],
   rahmen: ['#2b2b2d', '#1f1f21', 'ton', [2, 2], .42, 0], modulrahmen: ['#191a1d', '#101114', 'ton', [2, 2], .34, .4], beton: ['#c9c4bb', '#a7a29a', 'ton', [1, 1], .9, 0], dunkel: ['#101011', '#0b0b0c', 'ton', [1, 1], .8, 0],
   feder: ['#1b1b1e', '#0d0d0f', 'faser', [9, 9], .40, 0], schnabel: ['#f3a02c', '#d97a12', 'ton', [9, 9], .42, 0], rinde: ['#5a4a40', '#33291f', 'ton', [9, 9], .7, 0], glas: ['#07080a', '#07080a', 'ton', [1, 1], .06, 0], pv: ['#0d1220', '#0a0e19', 'ton', [1, 1], .045, 0], platte: ['#d0c9bd', '#bfb7ab', 'ton', [.9, .9], .86, 0], boden: ['#d8d3c9', '#cec8bd', 'ton', [.35, .35], .94, 0],
 };
 const zwischen = new Map();
 /** Baut eine Oberfläche. opt: ziegel (Flug im Shader), atlas ("wand": gebackenes Licht), ecke (Schatten je Eckpunkt), doppelt */
 export function stoff(name, opt = {}) {
-  const schl = name + JSON.stringify(opt, (k, v) => k === 'hoch' || k === 'offen' ? 1 : v); if (zwischen.has(schl)) return zwischen.get(schl);
+  const schl = name + JSON.stringify(opt, (k, v) => k === 'hoch' || k === 'offen' ? 1 : k === 'fuss' ? v.name : k === 'tiefe' ? 1 : v); if (zwischen.has(schl)) return zwischen.get(schl);
   const [a, b, bild, m, rau, met] = S[name], mat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: rau, metalness: met, side: opt.doppelt ? T.DoubleSide : T.FrontSide, dithering: true });
-  const U = { uA: { value: farbe(a) }, uB: { value: farbe(b) }, uMass: { value: new T.Vector2(...m) }, tBild: BILD[bild], uWelle: opt.ziegel?.welle || { value: 99 }, uFlug: { value: 1.7 }, uBoe: L.uSturm, uUhr: L.uZeit, uAOaus: opt.offen || { value: 1 }, uFein: { value: opt.fein ?? 1 }, uHoch: opt.hoch || { value: 99 } }; mat.userData.U = U;
+  const U = { uA: { value: farbe(a) }, uB: { value: farbe(b) }, uMass: { value: new T.Vector2(...m) }, tBild: BILD[bild], uWelle: opt.ziegel?.welle || { value: 99 }, uFlug: { value: 1.7 }, uBoe: L.uSturm, uUhr: L.uZeit, uAOaus: opt.offen || { value: 1 }, uFein: { value: opt.fein ?? 1 }, uHoch: opt.hoch || { value: 99 }, uFuss: opt.fuss || { value: new T.Vector3() }, uTiefe: opt.tiefe || { value: new T.Vector2() } }; mat.userData.U = U; if (opt.fuss) mat.transparent = true;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, L, U, { tAtlas: BILD.atlas, tBoden: BILD.boden, tBodenAO: BILD.bodenAO });
-    const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.grob ? '#define GROB\n' : '');
+    const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.tiefe ? '#define TIEFE\n' : '') + (opt.grob ? '#define GROB\n' : '') + (opt.fuss ? '#define FUSS\n' : '');
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${def}attribute vec2 uvA; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon;\n#ifdef ZIEGEL\n${ZIEGEL}\n#endif`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n#ifdef ZIEGEL\nfloat zt = ziegelZeit(); objectNormal = ziegelNormale(objectNormal, zt);\n#endif`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvM = uv; vL = uvA; vTon = 0.;\n#ifdef ZIEGEL\ntransformed = ziegelOrt(transformed, zt); vTon = aZuf.w; vM += aZuf.xy * 7.; vL = mix(vec2(1.), uvA, zt * zt);\n#endif`)
       .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 wq = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nwq = instanceMatrix * wq; vTon = fract(sin(dot(instanceMatrix[3].xyz, vec3(12.98, 78.23, 37.7))) * 4375.85); vM += vec2(vTon * 3.7, vTon * 1.9);\n#endif\nvWelt = (modelMatrix * wq).xyz;`);
     s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#ifdef HOCH\n{ float reihe = floor(vWelt.y * 12.), stein = floor(vM.x * 4. + .5 * mod(reihe, 2.)); if (vWelt.y > uHoch + (fract(sin(stein * 12.9 + reihe * 78.2) * 437.5) - .5) * .30) discard; }\n#endif').replace('#include <common>', `#include <common>\n${def}${HIMMEL}
-uniform vec3 uA, uB; uniform vec2 uMass; uniform sampler2D tBild, tAtlas, tBoden, tBodenAO; uniform float uAn[8], uAOaus, uFein, uHoch; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon; float ao = 1.; vec3 lampe = vec3(0.); float gGlatt = 0.;
+uniform vec3 uA, uB; uniform vec2 uMass; uniform sampler2D tBild, tAtlas, tBoden, tBodenAO; uniform float uAn[8], uAOaus, uFein, uHoch; uniform vec3 uFuss; uniform vec2 uTiefe; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon; float ao = 1.; vec3 lampe = vec3(0.); float gGlatt = 0.;
 const vec3 WARM = vec3(1., .56, .24);
 float linie(float x, float b) { float w = fwidth(x) * .9 + 1e-5, d = abs(x); return clamp((b + w * .5 - d) / w, 0., 1.) * min(1., b * 2. / w + .15); }`)
       .replace('#include <map_fragment>', `
@@ -173,10 +173,13 @@ ao = mix(1., ao, uAOaus); diffuseColor.rgb = grund * (1. - .30 * uSturm);`)
 ; iblIrradiance += PI * himmelMatt(inverseTransformDirection(normal, viewMatrix)); }
 #endif`)
       .replace('#include <aomap_fragment>', `reflectedLight.indirectDiffuse *= ao; reflectedLight.directDiffuse *= mix(1., clamp(ao * 1.6, 0., 1.), .45); reflectedLight.indirectSpecular *= mix(1., clamp(ao * 1.25 - .1, 0., 1.), .9);
+#ifdef TIEFE
+{ float ti = uTiefe.x * smoothstep(.10, .45, uTiefe.y - vWelt.x); reflectedLight.directDiffuse *= 1. - .94 * ti; reflectedLight.directSpecular *= 1. - ti; reflectedLight.indirectDiffuse *= 1. - .30 * ti; }
+#endif
 #ifdef PV
 reflectedLight.directSpecular *= .05;
 #endif`)
-      .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n{ vec4 ne = nebel(vWelt); gl_FragColor.rgb = mix(gl_FragColor.rgb, ne.rgb, ne.a);\n#ifdef BODEN\nfloat fe = smoothstep(16., 62., length(vWelt.xz)); vec3 dd = normalize(vWelt - cameraPosition); gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(himmel(normalize(vec3(dd.x, .012, dd.z)), .25), ne.rgb, ne.a), fe);\n#endif\n}`);
+      .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n{ vec4 ne = nebel(vWelt); gl_FragColor.rgb = mix(gl_FragColor.rgb, ne.rgb, ne.a);\n#ifdef BODEN\nfloat fe = smoothstep(16., 62., length(vWelt.xz)); vec3 dd = normalize(vWelt - cameraPosition); gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(himmel(normalize(vec3(dd.x, .012, dd.z)), .25), ne.rgb, ne.a), fe);\n#endif\n#ifdef FUSS\nvec2 fq = vec2(vWelt.z, vWelt.y - uFuss.x) / uFuss.y; float fr = texture2D(tRausch, fq * vec2(.11, .20) + uZeit * vec2(.011, .004)).r * .65 + texture2D(tRausch, fq * vec2(.31, .52) - uZeit * vec2(.007, .005)).g * .35; gl_FragColor.a *= smoothstep(.02, uFuss.z, fq.y + (fr - .5) * .30);\n#endif\n}`);
     if (opt.nach) opt.nach(s);
   };
   mat.customProgramCacheKey = () => 'dach-' + schl; zwischen.set(schl, mat); return mat;

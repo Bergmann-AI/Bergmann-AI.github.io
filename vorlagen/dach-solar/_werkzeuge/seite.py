@@ -15,6 +15,7 @@ logo_svg = lies('logo.svg').strip(); LOGO_B, LOGO_H = logo_svg.split('viewBox="'
 LOGO = f'<svg class="logo" viewBox="0 -0.6 {LOGO_B} 31.2" aria-hidden="true"><use href="#logo"/></svg>'
 SPRITE = '<svg class="sprite" aria-hidden="true" focusable="false">\n' + ''.join('  ' + symbol(n) + '\n' for n in ('i-haken', 'i-menue', 'i-schliessen', 'i-telefon')) + f'''  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="logo" viewBox="0 -0.6 {LOGO_B} 31.2">{logo_svg.split('>', 1)[1].rsplit('</svg>', 1)[0]}</symbol>
 </svg>'''
@@ -24,7 +25,7 @@ QUER, HOCH = (1280, 1920, 2560), (780, 1170)
 def bild(n, alt='', klasse='ersatz', wichtig=False):
     s = lambda k, w, e: ', '.join(f'assets/img/film/{n}{k}-{b}.{e} {b}w' for b in w)
     return (f'<picture class="{klasse}"><source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="{s("-hoch", HOCH, "avif")}" sizes="100vw"><source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="assets/img/film/{n}-hoch-{HOCH[0]}.webp">'
-            f'<source type="image/avif" srcset="{s("", QUER, "avif")}" sizes="100vw"><img src="assets/img/film/{n}-{QUER[0]}.webp" width="1600" height="1000" alt="{alt}"{"" if wichtig else " loading=lazy"} decoding="async"></picture>')
+            f'<source type="image/avif" srcset="{s("", QUER, "avif")}" sizes="max(100vw, 178vh)"><img src="assets/img/film/{n}-{QUER[0]}.webp" width="1600" height="1000" alt="{alt}"{"" if wichtig else " loading=lazy"} decoding="async"></picture>')
 # Das Standbild des Schriftzugs gibt es in fünf Seitenverhältnissen. So liegt es genau auf dem 3D-Bild, und niemand sieht den Wechsel.
 START = [('e', '(max-aspect-ratio: 1/2)', (588, 1176)), ('d', '(max-aspect-ratio: 4/5)', (600, 1200)), ('c', '(max-aspect-ratio: 5/4)', (820, 1640)), ('b', '(max-aspect-ratio: 8/5)', (1250, 2500)), ('a', None, (1440, 2160, 2880))]
 startbild = '<picture>' + ''.join(f'<source{f" media={chr(34)}{m}{chr(34)}" if m else ""} type="image/avif" srcset="{", ".join(f"assets/img/film/start-{k}-{b}.avif {b}w" for b in w)}" sizes="100vw">' for k, m, w in START) + ''.join(f'<source media="{m}" srcset="assets/img/film/start-{k}-{w[-1]}.webp">' for k, m, w in START if m) + f'<img src="assets/img/film/start-a-1440.webp" width="1440" height="900" alt="Der Name AMSEL im Morgennebel, gebaut aus Dachstuhl, Blech, Fallrohr, Dachziegeln und Solarzellen." fetchpriority="high" decoding="async"></picture>'
@@ -57,11 +58,11 @@ def szene(n, ton, h2, inhalt, alt, mehr=''):
       <div class="szene__text"><h2>{h2}</h2>{inhalt}</div>{mehr}
     </div>'''
 film = (szene('holz', 'hell', 'Das A war von Anfang an ein Dachstuhl.', '<p>Er trägt alles, was jetzt kommt.</p>', 'Ein Haus ohne Dach. Der hölzerne Dachstuhl steht frei.')
-        + szene('schichten', 'hell', 'Dann kommt, was später niemand mehr sieht.', '<ol class="schichten">' + ''.join(f'<li data-schicht><strong>{a}</strong> {b}</li>' for a, b in SCHICHTEN) + '</ol>', 'Der Dachstuhl mit Dämmung, Unterdeckbahn und Latten.')
+        + szene('schichten', 'hell', 'Vier Schichten, die später niemand mehr sieht.', '<ol class="schichten">' + ''.join(f'<li data-schicht><strong>{a}</strong> {b}</li>' for a, b in SCHICHTEN) + '</ol>', 'Der Dachstuhl mit Dämmung, Unterdeckbahn und Latten.')
         + szene('ziegel', 'hell', 'Ziegel für Ziegel.', '<p class="zaehler" aria-label="1.963 Ziegel"><span data-zaehler aria-hidden="true">1.963</span></p><p>So viele liegen auf diesem Haus. Der erste kam aus dem E.</p>', 'Reihe für Reihe rote Dachziegel auf dem Haus.')
-        + szene('sonne', 'hell', 'Und oben drauf die Sonne.', '<p>Am 20. März um 12:34 Uhr steht sie in Werther genau senkrecht auf diesem Dach. Strom macht es auch an allen anderen Tagen, sobald es hell ist.</p>', 'Das fertige Dach mit vierzehn Solarmodulen in der Mittagssonne.')
+        + szene('sonne', 'hell', 'Oben macht die Sonne Strom.', '<p>Am 20. März um 12:34 Uhr steht sie in Werther genau senkrecht auf diesem Dach. Strom kommt auch an allen anderen Tagen, sobald es hell ist.</p>', 'Das fertige Dach mit vierzehn Solarmodulen in der Mittagssonne.')
         + szene('amsel', 'hell', 'Abends gehört das Dach der Amsel.', '<p>Sie singt am liebsten vom höchsten Punkt.</p>', 'Eine Amsel sitzt auf dem Schornstein vor der tief stehenden Sonne.')
-        + szene('abend', 'dunkel', 'Feierabend.', '<p>Der Speicher hat den Strom vom Mittag aufgehoben. Jetzt macht er das Licht an.</p>', 'Das Haus am Abend. In den Fenstern brennt Licht.'))
+        + szene('abend', 'dunkel', 'Feierabend.<br>Das Licht kommt vom&nbsp;Dach.', '<p>Der Speicher hat den Strom vom Mittag aufgehoben. Jetzt macht er das Licht an.</p>', 'Das Haus am Abend. In den Fenstern brennt Licht.'))
 
 # ---------------------------------------------------------------- Ablauf und Fragen
 ABLAUF = [('Melden', 'Sie rufen an oder schreiben, was Ihnen aufgefallen ist. Ein Foto hilft.'), ('Nachsehen', 'Wir steigen aufs Dach, messen und schauen auch unter die Ziegel.'), ('Angebot', 'Darin steht jede Arbeit einzeln mit Preis. Was noch warten kann, steht dabei.'), ('Dach', 'Wir öffnen morgens nur so viel, wie wir bis zum Abend wieder dicht haben.'), ('Übergabe', 'Sie bekommen Fotos von den Stellen, die später niemand mehr sieht.')]
@@ -83,7 +84,7 @@ FRAGEN = [
     ('daemmen', 'Muss ich beim Neudecken dämmen?', 'Oft ja. Wird mehr als ein Zehntel der Dachfläche erneuert, verlangt das Gesetz meistens auch eine Dämmung. Es gibt Ausnahmen, zum Beispiel für Denkmäler. Beim Termin sagen wir Ihnen, was für Ihr Haus gilt.'),
     ('dauer', 'Wie lange dauert das?', 'Das hängt von der Größe, der Dämmung und dem Wetter ab. Wann wir anfangen und mit wie vielen Tagen wir rechnen, steht im Angebot.'),
 ]
-fragen = ''.join(f'<details class="frage" id="frage-{k}" name="fragen"><summary>{f}{i("plus")}</summary><div class="frage__antwort"><p>{a}</p></div></details>' for k, f, a in FRAGEN)
+fragen = ''.join(f'<details class="frage" id="frage-{k}" name="fragen"{" open" if n == 0 else ""}><summary>{f}{i("plus")}</summary><div class="frage__antwort"><p>{a}</p></div></details>' for n, (k, f, a) in enumerate(FRAGEN))
 HILFE = [('Abstand halten.', 'Lose Ziegel können noch fallen. Holen Sie Kinder und Auto von der Hauswand weg.'), ('Nicht selbst aufs Dach.', 'Nasse Ziegel sind glatt wie Eis.'), ('Von unten fotografieren.', 'Das Dach, die Ziegel im Garten, feuchte Stellen im Haus.'), ('Versicherung anrufen.', 'Viele Verträge zahlen ab Windstärke 8. Fragen Sie, was Sie vor der Reparatur einreichen müssen.'), ('Uns anrufen.', 'Wir decken das Loch ab, damit der Schaden nicht größer wird.')]
 hilfe = ''.join(f'<li><strong>{a}</strong> {b}</li>' for a, b in HILFE)
 
@@ -107,7 +108,7 @@ regler = lambda k, l, mi, ma, st, v, e: f'<div class="regler"><label for="p-{k}"
 A = lambda text, springen, **m: {'text': text, 'springen': springen, **m}
 anfrage = A('Zur Anfrage', '#anfrage', fokus='#f-name')
 CHAT = {
-    'name': 'Amsel-Assistent', 'knopf': 'Frage stellen', 'untertitel': 'Automatischer Assistent, keine KI', 'untertitel_ki': 'KI-Assistent',
+    'name': 'Amsel-Assistent', 'knopf': 'Frage stellen', 'eigener_knopf': True, 'untertitel': 'Automatischer Assistent, keine KI', 'untertitel_ki': 'KI-Assistent',
     'begruessung': 'Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich antworte mit den Angaben, die hier stehen. Alles andere gebe ich an Amsel weiter.',
     'begruessung_ki': 'Guten Tag. Ich bin ein KI-Assistent. Ich beantworte Fragen zu Dach und Solar. Was ich nicht sicher weiß, gebe ich an Amsel weiter.',
     'hinweis': 'Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.', 'hinweis_ki': 'Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.',
@@ -146,7 +147,7 @@ html = f'''<!doctype html>
   <title>{TITEL}</title>
   <meta name="description" content="{TEXT}">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#a5b2be">
+  <meta name="theme-color" content="#9aadc7">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
@@ -218,14 +219,14 @@ html = f'''<!doctype html>
 
 <section class="planer" id="dachplaner" aria-labelledby="planer-t" data-planer data-ton="fest">
   <div class="planer__kopf"><h2 id="planer-t">Wie viele Solarmodule passen auf Ihr Dach?</h2><p>Stellen Sie Ihr Haus ein. Die Zeichnung rechnet mit.</p></div>
-  <form class="planer__regler" onsubmit="return false">
+  <div class="planer__regler" role="group" aria-label="Maße und Lage des Dachs">
     {regler("l", "Länge der Dachseite", 6, 16, .5, 11, "m")}
     {regler("s", "Von der Rinne bis zum First", 4, 9, .25, 6.5, "m")}
     <fieldset class="neigungen"><legend>Neigung</legend><div class="gleitet" data-gleitet>{neigung}</div></fieldset>
     <fieldset class="kompass"><legend>Diese Seite zeigt nach <output data-richtung>Süden</output></legend><div class="kompass__rose">{kompass}<span class="kompass__zeiger" data-zeiger aria-hidden="true"></span></div></fieldset>
     <div class="anzahl"><span id="p-f-t">Dachfenster</span><div><button type="button" data-weniger aria-label="Ein Dachfenster weniger">{i("minus")}</button><output id="p-f" aria-labelledby="p-f-t" aria-live="polite">1</output><button type="button" data-mehr aria-label="Ein Dachfenster mehr">{i("plus")}</button></div></div>
     <a class="knopf knopf--haupt" href="#anfrage" data-masse>Mit diesen Maßen anfragen</a>
-  </form>
+  </div>
   <div class="planer__bild">
     <div class="planer__oben"><p class="planer__zahl" id="planer-e" role="status"><strong data-module>25</strong> Module, <strong data-kwp>11,0</strong> kWp</p>
       <fieldset class="tage"><legend class="nur-vorlesen">Tag für den Sonnenlauf</legend><div class="gleitet" data-gleitet>{tage}</div></fieldset></div>
@@ -246,12 +247,13 @@ html = f'''<!doctype html>
 <section class="ablauf" id="ablauf" aria-labelledby="ablauf-t" data-ton="fest">
   {dachlinie}
   <svg class="ablauf__vogel" viewBox="0 0 100 62" aria-hidden="true"><use href="#vogel"/></svg>
-  <h2 id="ablauf-t">Fünf Schritte bis zum First</h2>
+  <h2 id="ablauf-t">Vom Anruf bis zum fertigen Dach</h2>
   <ol class="schritte">{ablauf}</ol>
 </section>
 
 <section class="fragen" id="fragen" aria-labelledby="fragen-t" data-ton="fest">
-  <h2 id="fragen-t">Gut zu wissen, bevor das Gerüst steht</h2>
+  <div class="fragen__links"><h2 id="fragen-t">Fragen, bevor das Gerüst steht</h2>
+    <div class="fragen__chat"><p>Ihre Frage ist nicht dabei?</p><button class="knopf knopf--neben" type="button" data-berater-open>{i("chat")}Frage stellen</button></div></div>
   <div class="fragen__liste">{fragen}</div>
 </section>
 
@@ -263,7 +265,7 @@ html = f'''<!doctype html>
       {feld("name", "Name", "Ihr Name", "text", "name", "Bitte tragen Sie Ihren Namen ein.")}
       {feld("tel", "Telefon", "Telefon", "tel", "tel", "Bitte tragen Sie Ihre Telefonnummer ein.")}
       {feld("ort", "Ort", "Ort des Hauses", "text", "address-level2", "Bitte tragen Sie den Ort ein.", breit=" feld--breit")}
-      <div class="feld feld--breit"><label for="f-text">Was ist Ihnen aufgefallen? <span class="leise">(wenn Sie mögen)</span></label><textarea id="f-text" name="Nachricht" rows="3"></textarea></div>
+      <div class="feld feld--breit"><label for="f-text">Was ist Ihnen aufgefallen? <span class="leise">(wenn Sie mögen)</span></label><textarea id="f-text" name="Nachricht" rows="2"></textarea></div>
       <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="klein">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div>
       <div class="form__danke" role="status" data-danke></div>
     </form>
@@ -324,6 +326,7 @@ def recht(datei, titel, inhalt):
   <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   <p class="klein vorlage-hinweis">Vorlage von Bergmann AI. Name und Adresse sind Beispielwerte.</p>
 </footer>
+<div class="handyleiste"><a class="knopf knopf--neben" href="{TEL}">{i("telefon")}Anrufen</a><a class="knopf knopf--haupt" href="index.html#anfrage">Termin anfragen</a></div>
 </body>
 </html>
 '''
