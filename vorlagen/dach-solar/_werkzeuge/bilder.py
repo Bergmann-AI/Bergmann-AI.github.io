@@ -11,7 +11,7 @@ from PIL import Image
 
 HIER = os.path.dirname(os.path.abspath(__file__)); ZIEL = os.path.join(HIER, '..', 'assets', 'img')
 QUER, HOCH = (1280, 1920, 2560), (780, 1170)
-START = {'a': (1440, 2160, 2880), 'b': (1250, 2500), 'c': (820, 1640), 'd': (600, 1200), 'e': (588, 1176)}
+START = {'w': (1800, 2700, 4050), 'a': (1440, 2160, 2880), 'b': (1250, 2500), 'c': (820, 1640), 'd': (600, 1200), 'e': (588, 1176)}
 AVIF, WEBP, START_AVIF = 66, 80, 76          # das Startbild geht weich ins 3D-Bild über, deshalb feiner
 
 def klein(b, breite): return b if b.width == breite else b.resize((breite, round(b.height * breite / b.width)), Image.LANCZOS)
@@ -22,7 +22,7 @@ def mache(datei):
     n = os.path.splitext(os.path.basename(datei))[0]; b = Image.open(datei).convert('RGB')
     if n == 'vorschau': klein(b, 1200).save(os.path.join(ZIEL, 'vorschau.jpg'), quality=88, optimize=True, progressive=True)
     elif n.startswith('start-'):
-        w = START[n[-1]]; [avif(b, n, x, START_AVIF) for x in w]; webp(b, n, w[0] if n[-1] == 'a' else w[-1], 86)
+        w = START[n[-1]]; [avif(b, n, x, START_AVIF) for x in w]; webp(b, n, w[0] if len(w) == 3 else w[-1], 86)
     else:
         w = HOCH if n.endswith('-hoch') else QUER; [avif(b, n, x, AVIF) for x in w]; webp(b, n, w[0])
     return n
