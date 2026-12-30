@@ -587,6 +587,12 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .szene__text p { margin-top: 12px; font-size: 17px; line-height: 1.4; }
   .s-sonne .szene__text { width: 36vw; }
   .s-sonne .szene__text p { max-width: 32vw; }
+  .s-ziegel .szene__text p, .s-abend .szene__text p { max-width: 31vw; }      /* Abstand zum Haus */
+  .s-schichten h2, .haus h2 { font-size: 26px; }
+  /* Fünf Arbeiten auf einen Blick, ohne in der Tafel zu scrollen. Was dahintersteckt, zeigt das Antippen. */
+  .wort__titel { display: none; }
+  .wort__knopf { min-height: 38px; font-size: 21px; }
+  .wort__ziegel, .wort__marke { width: 28px; height: 32px; }
   .zaehler { font-size: 72px !important; }
   .schichten { margin-top: 12px; }
   .schichten li { padding: 5px 0; font-size: 15px; line-height: 1.3; }
