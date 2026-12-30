@@ -101,7 +101,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       const auf = sstep(0, 1, e.auf); w.himmel(himmel); if (k.himmel) k.himmel(w, himmel);
       w.U.uHell.value = s.hell * (himmel ? 1 : auf) * (k.hell || 1); w.U.uZeit.value = zeit; w.blick(s, cw / ch); w.licht(mx, my, reduce ? 0 : k.hand === undefined ? 0.4 : k.hand); w.spiegel(e.sp = e.sp === undefined ? +!sparsam : e.sp + (!sparsam - e.sp) * Math.min(1, dt * 2)); w.stelle();
       feld.w = w; feld.klar = s.klar; feld.da = auf; erg.liste.push(feld);
-      if (griff) griff.melde({ b, x: (s.x + 1) / 2 * cw, y: (1 - s.y) / 2 * ch, w: s.h * ch * k.breite / 2, h: s.h * ch / 2, klar: s.klar, da: auf, steht: o <= 1 && b.q < 0.03, unten: b.feld.u });
+      if (griff) griff.melde({ b, x: (s.x + 1) / 2 * cw, y: (1 - s.y) / 2 * ch, w: s.h * ch * k.breite / 2, h: s.h * ch / 2, klar: s.klar, da: auf, steht: o <= 1 && b.q < 0.03, nah: o > -0.16 * ch, unten: b.feld.u + Math.min(0, o) });
     }
     // die Reihe ist nach Seite sortiert: der obere Bereich zuerst
     if (griff) griff.ende(dt);

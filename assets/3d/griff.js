@@ -43,18 +43,18 @@ export function createGriff({ tipp }) {
   }, { passive: true });
   addEventListener('pointercancel', ende, { passive: true }); addEventListener('blur', ende);
 
-  /* Ein Hinweis, bis jemand eine Figur angefasst hat: am Laptop klein neben dem Mauszeiger, sobald er auf einer Figur steht, am Handy unter der Figur (höchstens zweimal) */
+  /* Ein Hinweis unter der Figur, bis jemand eine angefasst hat: am Laptop, sobald die Maus auf ihr steht, am Handy von selbst (höchstens zweimal).
+     Nicht am Mauszeiger: Dort läge der Text auf weißem Lack und wäre nicht zu lesen. Er läuft mit der Seite mit, damit er nie auf einen Text trifft */
   let zeile = null, bei = null, wartet = 0, wieOft = 0, schon = false;
   function benutzt() { schon = true; }
   function hinweis(dt) {
-    const f = schon ? null : maus ? (hand && !zug ? figuren.find(f => f.b === hand) : null) : figuren.find(f => f.klar > 0.92 && f.da > 0.99 && f.steht); wartet = f ? wartet + dt : 0;
+    const f = schon ? null : maus ? (hand && !zug ? figuren.find(f => f.b === hand && f.nah) : null) : figuren.find(f => f.klar > 0.92 && f.da > 0.99 && f.steht); wartet = f ? wartet + dt : 0;
     if (bei && (!f || f.b !== bei || wartet > 9)) { zeile.classList.remove('ist-da'); bei = null; }
     if (f && !bei && wartet > (maus ? 0.25 : 1.6) && wartet < 8 && (maus || wieOft < 2)) {
       if (!zeile) { zeile = document.createElement('div'); zeile.className = 'griff-tipp'; zeile.setAttribute('aria-hidden', 'true'); zeile.innerHTML = '<div>' + PFEIL + '<span></span></div>'; document.body.appendChild(zeile); zeile.getBoundingClientRect(); }
-      zeile.querySelector('span').textContent = maus ? 'Ziehen oder klicken' : 'Anfassen erlaubt: wischen oder tippen'; zeile.classList.toggle('am-zeiger', maus); bei = f.b; wieOft++; zeile.classList.add('ist-da');
-      if (!maus) zeile.style.transform = `translate3d(${Math.round(f.x)}px, ${Math.round(f.unten)}px, 0)`;
+      zeile.querySelector('span').textContent = maus ? 'Ziehen oder klicken' : 'Anfassen erlaubt: wischen oder tippen'; bei = f.b; wieOft++; zeile.classList.add('ist-da');
     }
-    if (bei && maus) zeile.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+    if (bei) zeile.style.transform = `translate3d(${Math.round(f.x)}px, ${Math.round(f.unten)}px, 0)`;
   }
 
   return {

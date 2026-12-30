@@ -598,11 +598,10 @@ main > section[data-welt] .section-head, footer.closing[data-welt] .section-head
 .mit-roboter #intro, .mit-roboter #start { cursor: grab; }   /* in the opening the earth itself turns under the hand (scene.js) */
 .mit-roboter #start :is(h1, p) { cursor: auto; }
 .mit-roboter.erde-gefasst, .mit-roboter.erde-gefasst * { cursor: grabbing !important; }
+/* the hint under a figure: only text, no box (look of the page, owner 17.11.2026) */
 .griff-tipp { position: fixed; z-index: 1; left: 0; top: 0; pointer-events: none; will-change: transform; }
 .griff-tipp > div { position: absolute; display: flex; align-items: center; gap: 9px; white-space: nowrap; color: var(--p-ink); font-size: 14px; line-height: 20px; text-shadow: 0 0 10px #02040b, 0 0 4px #02040b; opacity: 0; transform: translate(-50%, calc(-100% + 6px)); transition: opacity .3s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
 .griff-tipp.ist-da > div { opacity: 1; transform: translate(-50%, -100%); }
-.griff-tipp.am-zeiger > div { text-shadow: 0 0 2px #02040b, 0 0 5px #02040b, 0 0 10px #02040b, 0 0 18px #02040b; transform: translate(18px, 14px); }   /* only text, no box (look of the page, owner 17.11.2026) */
-.griff-tipp.am-zeiger.ist-da > div { transform: translate(18px, 20px); }
 .griff-tipp svg { width: 22px; height: 22px; fill: none; stroke: url(#blau-24); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .griff-tipp { display: none; } }
 /* no 3D (old device, data saver, a world that fails to load): a still of the same scene stands there, fetched only then */
