@@ -158,6 +158,22 @@ export function baueFigur({ info, kn, netze }, U, WK, A2, figur) {
   return { kn, innen, kopf, augen, rechts, links, handmitte: v3().fromArray(kn._.handmitte), beuge: info.beuge };
 }
 
+// Oberarm, Unterarm und Hand als Kapseln: So fallen ihre Schatten auf Körper, Kopf und den anderen Arm. W, Qh: Handgelenk und Handlage im Arm, ort: Rumpf im Raum
+const DICK = [0.040, 0.033, 0.034], _a = v3(), _b = v3();
+export function armKapseln(R, WK, n, W, Qh, ort) {
+  const arm = n === 'r' ? R.rechts : R.links, sx = n === 'r' ? 1 : -1, P = arm.kap, k0 = n === 'r' ? 0 : 3;
+  P[0].lerpVectors(arm.S, arm.E, 0.3); P[1].copy(arm.E); P[2].copy(W); P[3].set(0, 0.125, 0.006).applyQuaternion(Qh).add(W); for (const p of P) { p.x *= sx; p.applyMatrix4(ort); }
+  for (let i = 0; i < 3; i++) { WK.uKaA.value[k0 + i].set(P[i].x, P[i].y, P[i].z, DICK[i]); WK.uKaB.value[k0 + i].copy(P[i + 1]); }
+}
+export function koerperKapseln(R, WK, A2, ort) {   // auf die Arme: Kopf, Brust und der andere Arm
+  WK.uKaN.value = 6;
+  for (const n of ['r', 'l']) {
+    const u = A2[n], a = (n === 'r' ? R.links : R.rechts).kap, set = (i, p, q, r) => { u.uKaA.value[i].set(p.x, p.y, p.z, r); u.uKaB.value[i].copy(q); };
+    set(0, _a.set(0, 0.093, 0.002).applyMatrix4(R.kopf.matrixWorld), _b.set(0, 0.028, 0.040).applyMatrix4(R.kopf.matrixWorld), 0.074); set(1, _a.set(-0.075, 0.47, 0.020).applyMatrix4(ort), _b.set(0.075, 0.47, 0.020).applyMatrix4(ort), 0.095);
+    for (let i = 0; i < 3; i++) set(2 + i, a[i], a[i + 1], DICK[i]); u.uKaN.value = 5;
+  }
+}
+
 /* ---------- Scheibe: gesprungenes Glas und Splitter nach dem Schlag, feiner Lichtring beim Tippen ---------- */
 function baueScheibe() {
   // gibt nur Licht dazu und lässt die Deckung der Ebene stehen: sonst wäre die Erde dahinter schwarz
@@ -234,7 +250,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const F = { kx: feder(0, 1.3), ky: feder(0, 1.3), ax: feder(0, 4), ay: feder(0, 4), rx: feder(0, 0.8), ry: feder(0, 0.8),
     da: feder(0, 0.55, 1), wahl: feder(0, 0.75), zeig: feder(0, 1.6), tipp: feder(0, 6.5, 0.8), hell: feder(1, 0.8), links: feder(0, 0.9) };
   let lidT = 1.5, lidZahl = 0, zeit = 0, auftritt = 0, geschlagen = false, ringT = 9, rissT = 9, tippT = -1, tippOk = null, maus = { x: -0.25, y: 0.1, an: false };
-  const einschlag = v3(), ZU = { offen: 0, ruhe: 0.4, zeigen: 1, faust: 1 }, BEUGE = [0, 1], DICK = [0.040, 0.033, 0.034];   // ZU: wie weit die Hand für das Licht geschlossen ist
+  const einschlag = v3(), ZU = { offen: 0, ruhe: 0.4, zeigen: 1, faust: 1 }, BEUGE = [0, 1];   // ZU: wie weit die Hand für das Licht geschlossen ist
   /* Zwei Arme, die Seitenmitte entscheidet: links davon zeigt seine rechte Hand, rechts davon seine linke (Wunsch des Inhabers).
      g = wie sehr der Arm der Maus folgt, x/y = sein eigenes Ziel; der andere Arm geht in Ruhe. MITTE: kleiner Spielraum gegen Flattern */
   const MITTE = 0.03, H = { r: { g: feder(1, 1.5), x: feder(-0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: -0.25, zy: 0.1 }, l: { g: feder(0, 1.5), x: feder(0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: 0.25, zy: 0.1 } };
@@ -385,16 +401,9 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
       arm.loese(W, Qh, pol);
       u.uGriff.value.y = clamp((arm.beuge - BEUGE[0]) / (BEUGE[1] - BEUGE[0]));
       arm.netz.visible = imBild(arm, sx, ort, Qh);
-      // Oberarm, Unterarm und Hand als Kapseln: So fallen ihre Schatten auf Körper, Kopf und den anderen Arm
-      const P = arm.kap; P[0].lerpVectors(arm.S, arm.E, 0.3); P[1].copy(arm.E); P[2].copy(W); P[3].set(0, 0.125, 0.006).applyQuaternion(Qh).add(W); for (const p of P) { p.x *= sx; p.applyMatrix4(ort); }
-      const k0 = n === 'r' ? 0 : 3; for (let i = 0; i < 3; i++) { WK.uKaA.value[k0 + i].set(P[i].x, P[i].y, P[i].z, DICK[i]); WK.uKaB.value[k0 + i].copy(P[i + 1]); }
+      armKapseln(R, WK, n, W, Qh, ort);
     }
-    WK.uKaN.value = 6;
-    for (const n of ['r', 'l']) {   // auf die Arme: Kopf, Brust und der andere Arm
-      const u = A2[n], a = (n === 'r' ? R.links : R.rechts).kap, set = (i, p, q, r) => { u.uKaA.value[i].set(p.x, p.y, p.z, r); u.uKaB.value[i].copy(q); };
-      set(0, sp.set(0, 0.093, 0.002).applyMatrix4(R.kopf.matrixWorld), o.set(0, 0.028, 0.040).applyMatrix4(R.kopf.matrixWorld), 0.074); set(1, sp.set(-0.075, 0.47, 0.020).applyMatrix4(ort), o.set(0.075, 0.47, 0.020).applyMatrix4(ort), 0.095);
-      for (let i = 0; i < 3; i++) set(2 + i, a[i], a[i + 1], DICK[i]); u.uKaN.value = 5;
-    }
+    koerperKapseln(R, WK, A2, ort);
 
     /* Scheibe */
     ringT += dt; rissT += dt;

@@ -53,7 +53,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   function lade(n) {
     if (!WELTEN[n] || fertig.has(n)) return; const e = { w: null, stand: 'laedt', auf: 0 }; fertig.set(n, e);
     kette = kette.then(() => new Promise(warte)).then(() => createWelt(renderer, n, { small, ...WELTEN[n].opt })).then(async w => {
-      if (WELTEN[n].nach) WELTEN[n].nach(w, teile);
+      if (WELTEN[n].nach) await WELTEN[n].nach(w, { ...teile, renderer, small });
       bloom.warmLayer(); await Promise.all([compileAhead(renderer, w.vorn, w.kamera), compileAhead(renderer, w.hinten, w.kamera), bloom.warm()]); firstUse(w.stoffe); firstUse(bloom.materials);
       const rt = new THREE.WebGLRenderTarget(4, 4); w.stelle();
       for (const s of [w.vorn, w.hinten]) for (const m of s.children.slice()) { await new Promise(requestAnimationFrame); const vorher = s.children.map(x => x.visible); s.children.forEach(x => { x.visible = x === m; }); renderer.setRenderTarget(rt); renderer.render(s, w.kamera); renderer.setRenderTarget(null); s.children.forEach((x, i) => { x.visible = vorher[i]; }); }

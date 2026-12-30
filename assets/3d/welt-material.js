@@ -59,14 +59,17 @@ const punkt = l => `
   //VOR
   void main(){
     vM=int(aE.y+.5); vec3 p=uLo+aP*uG, n=okta(aN); mat4 M=uKn[int(aE.w+.5)]; vP=p;
+    #ifdef KAPSELN
+    int kap=uKaN;                                                              // so viele Kapseln werfen Schatten auf diesen Punkt
+    #endif
     //BEWEGT
     vec4 w=M*vec4(p,1.); vec3 N=normalize(mat3(M)*n), P=w.xyz, r; float a, ao=aE.x/255.; vec4 E=vec4(0.), V=aV, B=aB*aB*uBs;
     #ifdef KAPSELN
-    float schirm=0.; for(int j=0;j<uKaN;j++) schirm=max(schirm,schirmt(P,N,uKaA[j],uKaB[j])); ao*=1.-.8*schirm; B*=1.-.7*schirm;
+    float schirm=0.; for(int j=0;j<kap;j++) schirm=max(schirm,schirmt(P,N,uKaA[j],uKaB[j])); ao*=1.-.8*schirm; B*=1.-.7*schirm;
     #endif
     for(int i=0;i<LAMPEN;i++){ float e=lampe(i,P,N,r,a);
       #ifdef KAPSELN
-      if(LD[i].w>1.) for(int j=0;j<uKaN;j++) e*=1.-deckt(P,r,a,uKaA[j],uKaB[j]);
+      if(LD[i].w>1.) for(int j=0;j<kap;j++) e*=1.-deckt(P,r,a,uKaA[j],uKaB[j]);
       #endif
       E[LG[i]]+=e; }
     //LICHT

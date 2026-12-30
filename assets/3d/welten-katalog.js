@@ -87,6 +87,32 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
       K.hand.quaternion.setFromAxisAngle(s.laengs, s.g.dreh * w); K.hand.rotateOnAxis(s.flach, Math.sin(u * 8.5 - .7) * w * 15 * R);
     }
   },
+  /* Büro: der große Roboter sitzt nachts am Schreibtisch, liest Briefe, zeigt sie dem Besucher und sortiert sie ein (roboter-buero.js) */
+  buero: {
+    breite: 1.12, hell: 1.05,
+    opt: { mitte: [0, .5, .2], ziel: [.02, .475, .15], hoehe: 1.0, kapseln: 5, wand: [.16, .74, .95, .56], holz: 1, eigen: {
+      bewegt: `{ int k=int(aE.w+.5); if(k==KN_BRIEF_A||k==KN_BRIEF_B) kap=min(kap,4); }`,   // der Brief wirft keinen Schatten auf sich selbst
+      licht: `{ int k=int(aE.w+.5); if(k==KN_BRIEF_A||k==KN_BRIEF_B){                          // der Brief wandert: sein Licht hängt nur davon ab, ob er noch im Ständer oder schon im Kasten steckt
+          vec3 h=P-vec3(-.358,.192,.392), q=P-vec3(.378,.178,.405); float u=1.-smoothstep(.13,.20,length(h.xz)), s=1.-smoothstep(.12,.17,length(q.xz)), f=mix(1.,.30+.70*smoothstep(.0,.095,h.y),u)*mix(1.,smoothstep(.142,.159,q.y),s);
+          V=vec4(1.,.9,.9,1.)*f; B=vec4(.10,.04,.02,.05)*f; ao=(1.-.8*schirm)*f; vec3 r2; float a2; for(int i=0;i<LAMPEN;i++) E[LG[i]]+=.16*lampe(i,P,-N,r2,a2); } }   // Papier lässt etwas Gegenlicht durch`,
+      eigen: `if(vW.z<-.8){ vec2 q=(vW.xy-uWand.xy)/uWand.zw; if(m!=18) dk*=.04+.96*exp(-dot(q,q)); if(m==10) farbe=vec3(.070,.036,.020); if(m==11){ farbe=vec3(.046,.012,.011); f0=vec3(.04); rau=.5; } if(m==21) farbe=vec3(.016,.032,.022); if(m==15) farbe=vec3(.26,.21,.15); if(m==9) farbe*=.7; if(m==5) f0*=.50; }   // Bücher
+      else if(m==9||m==21){ dk*=(.04+.96*exp(-pow(abs(vW.x-.06)/.70,4.)))*smoothstep(-.10,.15,vW.y); if(m==9&&N.y>.9){ lack*=.42; lrau=.30; } }   // der Tisch läuft an den Seiten und nach unten ins Dunkel
+      if(m==17){ farbe=vec3(.31,.205,.115); lack=0.; rau=.8; }                                       // braune Umschläge
+      if(m==16){ lack=.45; lrau=.30; farbe=vec3(.30,.010,.012); }                                    // Siegellack
+      if(m==19){ farbe=vec3(.001,.022,.011); f0=vec3(.04); rau=.5; geb=0.; lack=1.; lrau=.035; vec3 d=(vW-vec3(.589,.452,.250))*vec3(.80,1.55,1.); float u=clamp(dot(N,V),0.,1.); glut=vec3(.040,.500,.240)*exp(-dot(d,d)/.0078)*(.22+.78*u*u)*min(uHell,1.); }   // Lampenschirm: grünes Glas, innen brennt Licht
+      if(m==21&&vW.z>0.){ vec2 q=abs(vW.xz-vec2(.01,.545))-vec2(.294,.164); float d=abs(max(q.x,q.y)), p=max(length(vec2(dFdx(vW.x),dFdy(vW.x))),length(vec2(dFdx(vW.z),dFdy(vW.z)))), k=smoothstep(.0012+p*.7,.0012-p*.7,d)*min(1.,.0024/p); farbe*=1.-k; f0=mix(f0,MS[5].rgb*.8,k); lack*=1.-k; rau=mix(rau,.24,k); }   // Goldlinie im Leder
+      if(m==8&&x>.85){ farbe=MF[8].rgb*(.94+.10*texture(uSpur,vP.xy*7.).b); if(vP.z>0.){                // Umschlag: Klappe und Nähte
+        float ax=sqrt(vP.x*vP.x+.00005), d=dot(vec2(-.612,.791),vec2(ax,vP.y)-vec2(.093,.064)), e=dot(vec2(.590,.807),vec2(ax,vP.y)-vec2(.093,-.064)), p=fwidth(d)+1e-6, u=1.-smoothstep(-p*.6,p*.6,d);
+        farbe*=1.-.34*u*exp(min(d,0.)/.0032); farbe*=1.+.05*(1.-u)*exp(-max(d,0.)/.0010); farbe*=1.-.16*u*smoothstep(.00035+p*.7,.00035-p*.7,abs(e))*min(1.,.0007/p); farbe*=1.-.05*u*step(e,0.); } }
+      if(m==8&&x>.25&&x<.35&&N.y>.6){ vec2 q=vP.xz; float p=max(length(vec2(dFdx(q.y),dFdy(q.y))),1e-6), z=(q.y+.062)/.0098, n=floor(z), l=fract(sin(n*37.7)*917.3), k=smoothstep(.0011+p*.6,.0011-p*.6,abs(fract(z)-.5)*.0098)*step(0.,n)*step(n,11.)*step(-.066,q.x)*step(q.x,.066-.050*l*step(.45,l))*min(1.,.0022/p);
+        k=max(k,smoothstep(.0007+p*.6,.0007-p*.6,abs(q.y-.092))*step(.002,q.x)*step(q.x,.070)*min(1.,.0014/p)); farbe=mix(MF[8].rgb,vec3(.10,.10,.11),k*.72); }   // das vorbereitete Blatt mit der Zeile für die Unterschrift` } },
+    blicke: {
+      quer: [{ az: -13, el: 9 }, { az: -27, el: 12, k: 1.4, hell: .5, y: -.1 }, { az: -36, el: 10, k: 1.6, hell: .45, y: -.1 }],
+      hoch: [{ az: -12, el: 9 }, { az: -24, el: 11, k: 1.8, x: 0, y: -.1, hell: .40 }, { az: -36, el: 9, k: 2.0, x: 0, y: -.1, hell: .38 }]
+    },
+    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=5'); W.robo = await createSortierer(renderer, W, { small }); },
+    bewege(W, z) { W.robo.bewege(z); }
+  },
   /* Abschluss „… wo Sie Zeit sparen“: die Erde in einem Uhrwerk, die Zeiger zeigen die echte Uhrzeit des Besuchers */
   uhr: {
     breite: 1.06, hell: 1.35,

@@ -101,7 +101,7 @@ class Welt:
     def packe(s, aus):
         info = []; buf = b''; weg = s.nah < .012; ges = [0, 0]
         for name, an in (('vorn', 1), ('hinten', 0)):
-            t = s.t[(s.vorn[s.t[:, 0]] == an) & ~weg[s.t].all(1)]
+            t = s.t[(s.vorn[s.t[:, 0]] == an) & ~(weg[s.t].all(1) & (np.linalg.norm(s.v[s.t] - s.v[s.t[:, [1, 2, 0]]], axis=2).max(1) < .006))]   # lange Dreiecke bleiben: Ihre Ecken können verdeckt sein, die Mitte nicht
             if not len(t): continue
             us, t = np.unique(t, return_inverse=True); t = ordne(t.reshape(-1, 3), len(us)); _, first = np.unique(t.ravel(), return_index=True); o = t.ravel()[np.sort(first)]; neu = np.empty(len(us), int); neu[o] = np.arange(len(us)); us = us[o]; t = neu[t]
             v = s.v[us]; lo, hi = v.min(0), v.max(0); q = np.round((v - lo) / np.maximum(hi - lo, 1e-9) * 65535).astype(int); n = okta(s.n[us], 2047); kn = sorted(set(s.k[us])); bone = np.array([kn.index(k) if k in kn else 0 for k in range(len(s.kname))]); D = s.d[us]; l = np.linalg.norm(D, axis=1) > .5; g = np.where(l[:, None], okta(np.where(l[:, None], D, [[0, 0, 1.]]), 32767) + 32768, 0)
