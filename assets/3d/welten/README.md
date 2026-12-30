@@ -35,7 +35,7 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 ## Regeln, damit es flüssig und lesbar bleibt
 
 - Ein einziges Bildfeld für die ganze Seite, höchstens zwei Welten gleichzeitig, je Welt drei bis fünf Zeichenaufrufe. Schatten und zurückgeworfenes Licht sind vorausberechnet.
-- Kommen Bilder zu spät, sinkt zuerst die Auflösung des Hintergrunds, dann die der Figur (`governor` in `scene.js`). Zum Nachsehen am Gerät: `/?fps`.
+- Kommen Bilder zu spät, sinkt zuerst die Auflösung des Hintergrunds, dann die der Figur (`governor` in `scene.js`). Auf den zwei niedrigsten Stufen fällt auch ihr Spiegelbild im Boden weg (`sparen` in `welten.js`): Das spart fast die Hälfte der Punkte. Zum Nachsehen am Gerät: `/?fps`.
 - Lesen geht vor: Neben oder über der Überschrift hat die Figur freien Platz, danach läuft der Text darüber und das Licht wird kleiner. Auf Text, Knöpfen und Links greift das Anfassen nicht, hoch und runter wischen scrollt immer.
 - „Weniger Bewegung“ am Gerät eingestellt: Alles steht still, nichts zum Anfassen.
 

@@ -4,7 +4,7 @@
    Der Brief führt: Seine Bahn ist vorgegeben, die Hände greifen ihn am oberen Rand (vier Finger vorn, Daumen hinten), Arme und Ellbogen folgen.
    Maße in Metern, Winkel in Grad; +x ist vom Besucher aus rechts. */
 import * as THREE from './three.module.min.js';
-import { holeModell, holeStudio, baueFigur, netzwerte, grundwerte, mische, armKapseln, koerperKapseln, HALTUNG, TAILLE } from './roboter.js?v=5';
+import { holeModell, holeStudio, baueFigur, netzwerte, grundwerte, mische, armKapseln, koerperKapseln, HALTUNG, TAILLE } from './roboter.js?v=6';
 
 const { Vector3, Quaternion, Matrix4, Euler } = THREE, D2R = Math.PI / 180;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;

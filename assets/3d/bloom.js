@@ -16,7 +16,7 @@
    the picture falls to black. In the view "Website" the owner's evening clouds are the backdrop: they stay a sharp picture
    in the page, the canvas over them is see-through (compSky): figures with their coverage, light added, shade behind text. */
 import * as THREE from './three.module.min.js';
-import { compileAhead } from './gpu-upload.js?v=5';
+import { compileAhead } from './gpu-upload.js?v=6';
 
 export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, strength = 0.85, threshold = 0.5, sceneScale = 1, layerMsaa = 4 } = {}) {
   const tri = new THREE.BufferGeometry();

@@ -20,12 +20,12 @@
    internal resolution step by step when frames come late, the earth first, the robot's layer last.
    ?fps shows the frame rate and both resolutions. */
 import * as THREE from './three.module.min.js';
-import { createFilm, FLIGHT } from './film.js?v=5';
-import { createBloom } from './bloom.js?v=5';
-import { createRobot, holeDaten } from './roboter.js?v=5';
-import { createStage } from './roboter-wahl.js?v=5';
-import { createWelten } from './welten.js?v=5';
-import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=5';
+import { createFilm, FLIGHT } from './film.js?v=6';
+import { createBloom } from './bloom.js?v=6';
+import { createRobot, holeDaten } from './roboter.js?v=6';
+import { createStage } from './roboter-wahl.js?v=6';
+import { createWelten } from './welten.js?v=6';
+import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=6';
 
 const canvas = document.getElementById('earth3d');
 const intro = document.getElementById('intro');

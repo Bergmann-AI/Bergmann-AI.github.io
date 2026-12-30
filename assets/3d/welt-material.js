@@ -6,7 +6,7 @@
    In der Ansicht „Website“ stehen die Figuren vor den lila Abendwolken des Inhabers (uHimmel): Der Raum fällt weg, die Wolken spiegeln sich
    in Metall und Lack und liegen als Spiegelbild im Boden, der nach außen im Himmel verschwindet. */
 import * as THREE from './three.module.min.js';
-import { FILM, z4, vek } from './filmlicht.js?v=5';
+import { FILM, z4, vek } from './filmlicht.js?v=6';
 
 /* ---------- Materialien, Reihenfolge wie in welten/bau/form.py ----------
    Farbe (Streulicht), Rauheit | Rückstrahlung senkrecht, Bürstung | Klarlack, Rauheit des Lacks, Gebrauchsspuren */

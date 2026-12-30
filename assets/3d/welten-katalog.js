@@ -153,7 +153,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
       quer: [{ az: -13, el: 9 }, { az: -27, el: 12, k: 1.4, hell: .44, y: -.1 }, { az: -36, el: 10, k: 1.6, hell: .40, y: -.1 }],
       hoch: [{ az: -12, el: 9 }, { az: -24, el: 11, k: 1.8, x: 0, y: -.1, hell: .36 }, { az: -36, el: 9, k: 2.0, x: 0, y: -.1, hell: .34 }]
     },
-    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=5'); W.robo = await createSortierer(renderer, W, { small }); },
+    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=6'); W.robo = await createSortierer(renderer, W, { small }); },
     bewege(W, z) {
       const s = W.stand || (W.stand = { an: 1, soll: 1, aus: 0, ruf: 9, wo: null, warm: W.U.uGr.value[1].clone() }); s.ruf += z.dt;
       // Lampe: glimmt kurz nach, beim Einschalten flackert sie einmal; bleibt sie aus, macht er sie nach ein paar Sekunden wieder an
@@ -259,6 +259,8 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
       W.kn.gross_a.rotation.z = z.t * .035 + zug * .12 * R; W.kn.gross_b.rotation.z = -z.t * .045 - zug * .15 * R;
       W.erde.dreh(.6 + (z.reduce ? 0 : z.t * .05) + g * 2.2 * R + D.erde, W.kamera, W.U.uHell.value);
     },
+    // Maus oder Tastatur auf „Nachricht schreiben“: Das Räderwerk holt schon einmal Schwung
+    tun(W) { const D = W.stand; if (D && Math.abs(D.lauf.v) < 260) { D.lauf.v += 300; D.ev += 1.5; } },
     // Tipp: Das Räderwerk schnurrt los und pendelt sich wieder ein, die Erde dreht sich mit
     tipp(W, z) { const D = W.stand; if (!D) return; const s = z.daneben('welt', [-.45, .5, 0]) < z.daneben('welt', [.45, .5, 0]) ? -1 : 1; D.lauf.v += 520 * s; D.ev += 2.6 * s; }
   }

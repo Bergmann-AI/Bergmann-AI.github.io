@@ -10,7 +10,7 @@
    Maße in Metern. Der Roboter schaut nach +z zur Kamera; „rechts“ ist seine rechte Seite (vom Besucher aus links).
    Die Farben werden wie in scene.js als fertige Anzeigewerte geschrieben. */
 import * as THREE from './three.module.min.js';
-import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=5';
+import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=6';
 
 const { MathUtils: M, Vector3, Quaternion, Matrix4, Euler } = THREE;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -48,7 +48,7 @@ export const holeStudio = (renderer, small) => buehne || (buehne = studio(render
 // nur die Dateien: scene.js holt sie schon, während die Erde noch in den Grafikspeicher wandert
 let daten = null;
 export function holeDaten() {
-  const url = n => new URL(`./roboter/${n}?v=5`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
+  const url = n => new URL(`./roboter/${n}?v=6`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
   const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
   return daten || (daten = Promise.all([
     fetch(url('roboter.json')).then(ok).then(r => r.json()),

@@ -7,11 +7,11 @@
      die Figuren stehen auf einem dunklen Spiegel über den Wolken, hinter Text legt die Leinwand Schatten.
    Was in den Welten steht und wie es sich bewegt: welten-katalog.js. Anfassen, drehen, antippen: griff.js. Laden und Zeichnen: welt.js. Jede Welt lädt erst kurz bevor man sie sieht. */
 import * as THREE from './three.module.min.js';
-import { createWelt, WOLKEN } from './welt.js?v=5';
-import { WELTEN } from './welten-katalog.js?v=5';
-import { zeilenIn, maleMaske } from './textmaske.js?v=5';
-import { compileAhead } from './gpu-upload.js?v=5';
-import { createGriff } from './griff.js?v=5';
+import { createWelt, WOLKEN } from './welt.js?v=6';
+import { WELTEN } from './welten-katalog.js?v=6';
+import { zeilenIn, maleMaske } from './textmaske.js?v=6';
+import { compileAhead } from './gpu-upload.js?v=6';
+import { createGriff } from './griff.js?v=6';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const warte = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 700 }) : f => setTimeout(f, 60);
@@ -27,6 +27,11 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   const welt = n => { const e = fertig.get(n); return e && e.w && e.stand === 'da' ? e.w : null; };
   const griff = reduce ? null : createGriff({ tipp(b, x, y) { const w = welt(b.welt), k = WELTEN[b.welt], px = x / cw * 2 - 1, py = 1 - y / ch * 2; if (w && k.tipp) k.tipp(w, { px, py, daneben: (kn, p) => w.daneben(kn, p, px, py) }); } });
   if (!reduce) document.addEventListener('welt-tun', e => { const w = welt(e.detail.welt), k = WELTEN[e.detail.welt]; if (w && k.tun) k.tun(w, e.detail.was); });   // Knöpfe der Seite, die etwas in der Welt auslösen (index.html)
+  // Knöpfe mit data-welt-tun="uhr": Ihre Welt antwortet schon, wenn Maus oder Tastatur darauf stehen (nicht am Handy: dort öffnet der Tipp gleich den Dialog)
+  if (!reduce) for (const el of document.querySelectorAll('[data-welt-tun]')) {
+    const n = el.dataset.weltTun, los = () => { const w = welt(n); if (w && WELTEN[n].tun) WELTEN[n].tun(w, 'zeigt'); };
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') los(); }); el.addEventListener('focus', () => { if (el.matches(':focus-visible')) los(); });
+  }
 
   const name = b => (root.dataset.weg && b.el.dataset['welt' + root.dataset.weg[0].toUpperCase() + root.dataset.weg.slice(1)]) || b.el.dataset.welt;
   function messe() {

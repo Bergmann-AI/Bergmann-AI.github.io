@@ -2,9 +2,9 @@
    und „hinten“ (der Raum dahinter, unscharf wie bei einer Filmkamera). Jedes Netz ist ein Zeichenaufruf, bewegliche Teile bewegt der
    Shader über Knochen. Steht die Figur auf einer glänzenden Fläche, wird sie ein zweites Mal gespiegelt in die unscharfe Ebene gezeichnet. */
 import * as THREE from './three.module.min.js';
-import { spiegelbild, spuren, minus, lang } from './filmlicht.js?v=5';
-import { weltStoff, himmelsBoden } from './welt-material.js?v=5';
-import { decode } from './gpu-upload.js?v=5';
+import { spiegelbild, spuren, minus, lang } from './filmlicht.js?v=6';
+import { weltStoff, himmelsBoden } from './welt-material.js?v=6';
+import { decode } from './gpu-upload.js?v=6';
 
 const luft = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
 let t0 = 0; export const pause = async () => { if (performance.now() - t0 > 4) { await luft(); t0 = performance.now(); } };   // in kleinen Happen, damit das Scrollen nicht stockt
@@ -13,14 +13,14 @@ let spurBild = null;   // die Gebrauchsspuren teilen sich alle Welten
    passe() rechnet um, welche Stelle des Bildes wo im Fenster steht (object-fit: cover, mit dem langsamen Zug aus dem CSS) */
 export const WOLKEN = (() => {
   const t = new THREE.DataTexture(new Uint8Array([140, 95, 130, 255]), 1, 1); t.needsUpdate = true; const w = { tex: { value: t }, pass: { value: new THREE.Vector4(.5, .5, .5, .5) }, hoch: null, da: null,
-    hole() { const hoch = matchMedia('(max-aspect-ratio: 7/10)').matches; if (w.hoch === hoch) return w.da; w.hoch = hoch; return w.da = decode(new URL(`./welten/wolken-${hoch ? 'hoch' : 'quer'}.webp?v=5`, import.meta.url).href).then(b => { const n = new THREE.Texture(b); n.colorSpace = THREE.NoColorSpace; n.flipY = false; n.wrapS = n.wrapT = THREE.MirroredRepeatWrapping; n.generateMipmaps = true; n.minFilter = THREE.LinearMipmapLinearFilter; n.needsUpdate = true; w.tex.value.dispose(); w.tex.value = n; }).catch(() => {}); },
+    hole() { const hoch = matchMedia('(max-aspect-ratio: 7/10)').matches; if (w.hoch === hoch) return w.da; w.hoch = hoch; return w.da = decode(new URL(`./welten/wolken-${hoch ? 'hoch' : 'quer'}.webp?v=6`, import.meta.url).href).then(b => { const n = new THREE.Texture(b); n.colorSpace = THREE.NoColorSpace; n.flipY = false; n.wrapS = n.wrapT = THREE.MirroredRepeatWrapping; n.generateMipmaps = true; n.minFilter = THREE.LinearMipmapLinearFilter; n.needsUpdate = true; w.tex.value.dispose(); w.tex.value = n; }).catch(() => {}); },
     passe(b, h) { const a = w.hoch ? 941 / 1672 : 1672 / 941, f = b / h, x = f > a ? 1 : f / a, y = f > a ? a / f : 1; w.pass.value.set(x / 2, -y / 2, .5, .5); } };   // die Zeilen liegen von oben nach unten im Speicher
   return w;
 })();
 const D2R = Math.PI / 180;
 
 export async function ladeModell(name) {
-  const url = n => new URL(`./welten/${n}?v=5`, import.meta.url).href, ok = r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r; };
+  const url = n => new URL(`./welten/${n}?v=6`, import.meta.url).href, ok = r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r; };
   const [info, bin] = await Promise.all([fetch(url(name + '.json')).then(ok).then(r => r.json()), fetch(url(name + '.bin')).then(ok).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]);
   const B = new Uint8Array(bin), netze = {}; let o = 0;
   for (const g of info.gruppen) {

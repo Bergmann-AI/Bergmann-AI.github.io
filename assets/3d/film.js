@@ -10,7 +10,7 @@
    "Bergmann" over "AI" for phones. R = fine distance (+-8 texels), G = coarse distance (+-64 texels),
    0.5 on the outline, larger inside. The flight goes into a stem of "AI". */
 import * as THREE from './three.module.min.js';
-import { decodeBest, canStream, compileAhead } from './gpu-upload.js?v=5';
+import { decodeBest, canStream, compileAhead } from './gpu-upload.js?v=6';
 
 function clamp(x, a = 0, b = 1) { return Math.min(b, Math.max(a, x)); }
 function sstep(a, b, x) { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
