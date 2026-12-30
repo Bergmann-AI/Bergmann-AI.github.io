@@ -157,6 +157,7 @@ html = f'''<!doctype html>
   <meta property="og:description" content="{TEXT}">
   <meta property="og:image" content="https://bergmann-ai.github.io/vorlagen/dach-solar/assets/img/vorschau.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/berater.css">
@@ -312,6 +313,7 @@ def recht(datei, titel, inhalt):
   <meta name="theme-color" content="#f4efe7">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="lesen">

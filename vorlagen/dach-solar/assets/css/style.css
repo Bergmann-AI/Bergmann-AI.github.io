@@ -192,9 +192,9 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 
 /* Start */
 .s-start { align-items: end; }
-.s-start__text { width: 100%; padding-bottom: clamp(36px, 8.4svh, 92px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 24px 5vw; align-items: end; }
+.s-start__text { width: 100%; padding-bottom: clamp(36px, 8.4svh, 92px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, calc(100% / 3 - 16px)); gap: 24px; align-items: end; }      /* zweite Spalte auf der 9. von 12 Linien */
 .s-start h1 { font-size: clamp(36px, 4.7vw, 82px); max-width: 11.5em; }
-.s-start__rest { justify-self: end; max-width: 400px; }
+.s-start__rest { max-width: 400px; }
 .s-start__rest p { margin-bottom: 24px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.42; }
 
 /* Schichten */
@@ -268,7 +268,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .fuss { --kante: var(--nacht); }
 
 /* ---------- Dachplaner */
-.planer { min-height: 100svh; padding: calc(var(--kopf-h) + 16px) var(--rand) clamp(48px, 6.6vh, 96px); background: var(--bg); display: grid; grid-template-columns: minmax(300px, 350px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px clamp(40px, 5.5vw, 104px); align-items: start; align-content: center; }
+.planer { min-height: 100svh; padding: calc(var(--kopf-h) + 16px) var(--rand) clamp(48px, 6.6vh, 96px); background: var(--bg); --sp: clamp(40px, 5.5vw, 104px); display: grid; grid-template-columns: calc(100% / 3 + 8px - var(--sp)) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 20px var(--sp); align-items: start; align-content: center; }
 .planer__kopf { grid-column: 1 / -1; margin-bottom: 6px; }
 .planer__kopf p { margin-top: 10px; }
 .planer__regler { grid-row: 2 / span 2; display: grid; gap: clamp(14px, 1.9vh, 26px); }
@@ -349,7 +349,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .sturm__tafel .klein { margin-top: 18px; }
 
 /* ---------- Ablauf: fünf Schritte unter der Dachlinie */
-.ablauf { --o: 84px; --h: clamp(500px, 100svh - 204px, 940px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
+.ablauf { --o: 84px; --h: clamp(500px, 100svh - 180px, 940px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
 .ablauf__dach { position: absolute; left: 0; right: 0; top: var(--o); width: 100%; height: var(--h); }
 .ablauf__dach .wand { fill: var(--wand); }
 .ablauf__dach .kante { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -361,7 +361,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .schritte p { font-size: 17px; line-height: 1.45; }
 
 /* ---------- Fragen */
-.fragen { position: relative; min-height: 100svh; background: var(--wand); padding: calc(var(--kopf-h) + 20px) var(--rand) clamp(64px, 9vh, 120px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 7vw; align-items: start; align-content: center; }
+.fragen { position: relative; min-height: 100svh; background: var(--wand); padding: calc(var(--kopf-h) + 20px) var(--rand) clamp(64px, 9vh, 120px); display: grid; grid-template-columns: calc(100% * 5 / 12 + 10px - 7vw) minmax(0, 1fr); gap: 32px 7vw; align-items: start; align-content: center; }
 .fragen h2 { max-width: 8em; }
 .fragen__chat { margin-top: 36px; }
 .fragen__chat p { margin-bottom: 14px; }

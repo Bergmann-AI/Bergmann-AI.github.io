@@ -82,7 +82,9 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 | `planer.js` | Dachplaner mit Zeichnung und Sonnenlauf |
 | `main.js`, `berater.js` | Menü, Formular, Chat |
 
-**Nur einen Buchstaben oder ein Bauteil ändern:** `python -I haus.py teil <arbeitsordner> buchstabe_m,sparren` baut nur die genannten Teile neu. Das gebackene Licht der übrigen Teile bleibt dabei gültig. Danach `gltfpack` und die Standbilder neu laufen lassen.
+**Nur einen Buchstaben oder ein Bauteil ändern:** `python -I haus.py teil <arbeitsordner> buchstabe_m,sparren` baut nur die genannten Teile neu. Das gebackene Licht der übrigen Teile bleibt dabei gültig. Danach `gltfpack -cc -kn -km -kv -vp 16 -vtf -vn 10` und die Standbilder neu laufen lassen.
+
+**Standbilder am besten mit `xvfb-run -a` aufnehmen** (steht oben in `standbilder.cjs`). Ohne das kann der eingebaute Software-Grafiktreiber einzelne falsche Pünktchen ins Bild setzen. Auf echten Geräten gibt es sie nicht.
 
 **Zwei kleine Tricks im ersten Bild**, damit man sie nicht für Fehler hält: Die Sonne ist dort gedreht, damit sie sich in den Solarzellen des L spiegelt (`dreh`). Und die hinteren Balken des A liegen im Schatten des ersten, sonst flimmert es (`tiefe`). Beides klingt ab, sobald der Film losgeht.
 

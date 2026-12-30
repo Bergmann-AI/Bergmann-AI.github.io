@@ -34,31 +34,43 @@ def ausgeben():
             ls = o.data.uv_layers; namen = [l.name for l in ls]; assert namen[0] == 'UVMap' or 'glas' in o.name, (o.name, namen)
             print(f"{o.name:18s}{sum(len(p.vertices)-2 for p in o.data.polygons):7d}  {namen}  {[m.name for m in o.data.materials]}")
     bpy.ops.object.select_all(action='SELECT'); bpy.ops.export_scene.gltf(filepath=OUT+'modell_roh.glb', export_format='GLB', export_yup=True, export_apply=True, export_materials='EXPORT', export_animations=False, export_cameras=False, export_lights=False)
+def ziegel_schatten(namen):
+    """weiche Schatten der Ziegel: jeweils die Mitte einer kleinen Fläche rechnen"""
+    O = bpy.data.objects
+    for n in namen:
+        H = []
+        for r in (-1, 0, 1):
+            for c in (-1, 0, 1):
+                if (r, c) == (0, 0) or (n.endswith('_l') and c < 0) or (n.endswith('_r') and c > 0): continue
+                h = bpy.data.objects.new('h', O['ziegel_fern'].data); h.matrix_world = Matrix.Translation((c*DX, r*DS, 0)); bpy.context.scene.collection.objects.link(h); H.append(h)
+        H.append(kiste(-1, 1, -1, 1, -.07, -.05, 'dunkel', 0)); bpy.context.view_layer.update(); print(n, 'Schatten', round(ecke_ao(O[n], H), 3))
+        for h in H: bpy.data.objects.remove(h)
+    for o in O: o.hide_render = False
+ZIEGEL = {'ziegel_nah': lambda: ziegel(U_NAH, name='ziegel_nah'), 'ziegel_fern': lambda: ziegel(U_FERN, rundung=False, name='ziegel_fern'), 'ziegel_l': lambda: ziegel(U_RAND, rundung=False, name='ziegel_l', kante='l'), 'ziegel_r': lambda: ziegel(U_FERN, rundung=False, name='ziegel_r', kante='r'),
+  'ziegel_gross': lambda: ziegel(np.linspace(0, .25, 45), V=[0, .02, .05, .1, .15, .2, .25, .3, .33, .34]+[.344+i*.003 for i in range(14)]+[.39, .40, .41, ZL], hero=True, name='ziegel_gross')}
 if TUN == 'teil':
     bpy.ops.wm.open_mainfile(filepath=OUT+'modell.blend'); O = bpy.data.objects; M.update({m.name: m for m in bpy.data.materials}); materialien()
     for n in sys.argv[3].split(','):
-        me = O[n].data; bpy.data.objects.remove(O[n]); bpy.data.meshes.remove(me); globals()[{'sparren': 'sparrenpaar'}.get(n, n)](); o = O[n]; u = o.data.uv_layers.new(name='AO'); u.data.foreach_set('uv', np.ones(len(u.data)*2, np.float32)); o.data.uv_layers.active = o.data.uv_layers['UVMap']
+        licht = np.ones(len(O[n].data.loops)*2, np.float32); O[n].data.uv_layers['AO'].data.foreach_get('uv', licht)
+        for q in (n, 'glas_d1', 'glas_d2') if n == 'dachfenster' else (n,): me = O[q].data; bpy.data.objects.remove(O[q]); bpy.data.meshes.remove(me)
+        ZIEGEL.get(n, globals().get({'sparren': 'sparrenpaar'}.get(n, n)))()
+        for o in [O[q] for q in ((n, 'glas_d1', 'glas_d2') if n == 'dachfenster' else (n,))]:
+            if 'UVMap' not in o.data.uv_layers: o.data.uv_layers.new(name='UVMap')
+            u = o.data.uv_layers.new(name='AO'); gleich = o.name in ATLAS and len(licht) == len(u.data)*2; assert gleich or o.name not in ATLAS, n+': Form hat sich geändert, Licht neu backen'
+            u.data.foreach_set('uv', licht if gleich else np.ones(len(u.data)*2, np.float32)); o.data.uv_layers.active = o.data.uv_layers['UVMap']      # gleiche Form: gerechnetes Licht bleibt
+        if n in ZIEGEL: ziegel_schatten([n]); O[n].data.uv_layers.active = O[n].data.uv_layers['UVMap']
     ausgeben()
 elif TUN == 'modell':
     neustart(); SC = bpy.context.scene; materialien(); L = waende(); fuege(L[:3], 'waende'); f1, g1 = fensterteile(OEFF, 'fenster'); f2, g2 = fensterteile(OEFF_GIEBEL, 'fenster_giebel'); fuege([f1, f2], 'fenster')
     dachstuhl_fest(); schalung(); rinne(); schornstein(); dachfenster(); schienen()
     # Teile, die oft vorkommen (am Ursprung)
     sparrenpaar(); daemmplatte(); latten(); modul(); N = 25
-    ziegel(U_NAH, name='ziegel_nah'); ziegel(U_FERN, rundung=False, name='ziegel_fern'); ziegel(U_FERN, rundung=False, name='ziegel_l', kante='l'); ziegel(U_FERN, rundung=False, name='ziegel_r', kante='r')
-    ziegel(np.linspace(0, .25, 45), V=[0, .02, .05, .1, .15, .2, .25, .3, .33, .34]+[.344+i*.003 for i in range(14)]+[.39, .40, .41, ZL], hero=True, name='ziegel_gross'); firstziegel(); firstziegel('firstende', ende=True)
+    [f() for f in ZIEGEL.values()]; firstziegel(); firstziegel('firstende', ende=True)
     buchstabe_m(); buchstabe_s(); buchstabe_l(); e_latten(); amsel(); amsel_flug()
     O = bpy.data.objects
     for o in O:
         if o.type == 'MESH' and 'UVMap' not in o.data.uv_layers: o.data.uv_layers.new(name='UVMap')
-    # weiche Schatten der Ziegel: Mitte einer kleinen Fläche rechnen
-    for n in ('ziegel_nah', 'ziegel_fern', 'ziegel_l', 'ziegel_r', 'ziegel_gross'):
-        H = []
-        for r in (-1, 0, 1):
-            for c in (-1, 0, 1):
-                if (r, c) == (0, 0) or (n.endswith('_l') and c < 0) or (n.endswith('_r') and c > 0): continue
-                h = bpy.data.objects.new('h', O['ziegel_fern'].data); h.matrix_world = Matrix.Translation((c*DX, r*DS, 0)); SC.collection.objects.link(h); H.append(h)
-        H.append(kiste(-1, 1, -1, 1, -.07, -.05, 'dunkel', 0)); bpy.context.view_layer.update(); print(n, 'Schatten', round(ecke_ao(O[n], H), 3))
-        for h in H: bpy.data.objects.remove(h)
+    ziegel_schatten(ZIEGEL)
     print('Amsel', round(ecke_ao(O['amsel'], [], 48, .06), 3)); [ecke_ao(O[n], [O['amsel_rumpf'], O['amsel_fluegel_l'], O['amsel_fluegel_r']], 32, .06) for n in ('amsel_rumpf', 'amsel_fluegel_l', 'amsel_fluegel_r')]
     # Sparren unterteilen, damit der Verlauf nach innen dunkler werden kann
     for o in O: o.hide_render = False

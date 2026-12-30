@@ -1,7 +1,8 @@
 /* Nimmt alle Standbilder der Seite aus der 3D-Szene auf: Startbild, Szenen, Leistungen und Vorschaubild.
-     NODE_PATH=$(npm root -g) node _werkzeuge/standbilder.cjs <ausgabe-ordner> [haus,abend,…]
+     NODE_PATH=$(npm root -g) xvfb-run -a node _werkzeuge/standbilder.cjs <ausgabe-ordner> [haus,abend,…]
    Danach:  python3 _werkzeuge/bilder.py <ausgabe-ordner>   (macht daraus die Dateien in assets/img)
-   Braucht Node und Playwright. Gerechnet wird auf dem Prozessor, ein Bild dauert etwa 3 bis 7 Sekunden. */
+   Braucht Node und Playwright. Gerechnet wird auf dem Prozessor, ein Bild dauert etwa 3 bis 7 Sekunden.
+   Mit xvfb-run rechnet der Grafiktreiber Mesa. Ohne (SwiftShader) können an Kanten, die man genau von der Seite sieht, einzelne falsche Pünktchen durchscheinen. */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const [, , ziel, nur] = process.argv; if (!ziel) { console.error('Aufruf: node standbilder.cjs <ausgabe-ordner> [name,name]'); process.exit(1); }
 const WURZEL = path.join(__dirname, '..'), ART = { '.js': 'text/javascript', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
@@ -30,7 +31,8 @@ try { const s = await baue(c, { hoch, sparsam: false, pfad: 'assets/3d/' });
   const server = http.createServer((q, a) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { a.writeHead(200, { 'content-type': 'text/html' }); return a.end(SEITE); }
     const f = path.join(WURZEL, path.normalize(u)); fs.readFile(f, (e, d) => { a.writeHead(e ? 404 : 200, { 'content-type': ART[path.extname(f)] || 'application/octet-stream' }); a.end(e ? '' : d); }); });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch({ args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const mesa = process.platform === 'linux' && !!process.env.DISPLAY, browser = await chromium.launch(mesa ? { headless: false, env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: '1', GALLIUM_DRIVER: 'llvmpipe' }, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=gl', '--disable-gpu-sandbox', '--ignore-gpu-blocklist'] }
+    : { args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   for (const hoch of [0, 1]) {
     const teil = auftrag.filter(a => a.hoch === hoch); if (!teil.length) continue;
     const s = await browser.newPage({ viewport: hoch ? { width: 390, height: 844 } : { width: 1440, height: 900 } });

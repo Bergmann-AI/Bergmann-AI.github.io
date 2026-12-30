@@ -63,7 +63,7 @@ async function film() {
   const lage = () => scrollY / (k * H);
 
   /* ----- Texte über der Szene: Einblenden von, bis, Ausblenden von, bis */
-  const ZEIT = { start: [-2, -1, .10, .34], holz: [.86, 1.02, 1.26, 1.40], schichten: [1.38, 1.52, 2.18, 2.30], ziegel: [3.04, 3.18, 3.68, 3.80], sonne: [3.96, 4.12, 4.80, 4.92], amsel: [5.20, 5.36, 5.78, 5.90], abend: [6.10, 6.26, 6.70, 6.80], haus: [6.72, 6.90, 99, 100] };
+  const ZEIT = { start: [-2, -1, .10, .34], holz: [.86, 1.02, 1.26, 1.40], schichten: [1.38, 1.52, 2.18, 2.30], ziegel: [3.04, 3.18, 3.72, 3.83], sonne: [3.86, 4.01, 4.80, 4.92], amsel: [5.20, 5.36, 5.78, 5.90], abend: [6.10, 6.26, 6.64, 6.74], haus: [6.75, 6.92, 99, 100] };
   const sz = {}, inhalt = {}; $$('[data-szene]').forEach(e => { sz[e.dataset.szene] = e; inhalt[e.dataset.szene] = $('.szene__text, .s-start__text, .tafel', e); });
   const schichten = $$('[data-schicht]').map((e, i) => [e, [1.44, 1.58, 1.80, 1.96][i]]), zaehler = $('[data-zaehler]'), zeitBox = $('[data-tageszeit]'), sonne = $('[data-sonne]'), uhrText = $('[data-uhr]'), punkte = $('[data-punkte]');
   const setz = (e, t) => { if (e._t !== t) { e._t = t; e.style.transform = t; } }, zeige = (e, a) => { a = a < .004 ? 0 : a > .996 ? 1 : a; if (e._a !== a) { e._a = a; e.style.opacity = a; } };

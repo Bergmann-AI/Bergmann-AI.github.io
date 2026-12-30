@@ -117,17 +117,24 @@ export function stoff(name, opt = {}) {
   const U = { uA: { value: farbe(a) }, uB: { value: farbe(b) }, uMass: { value: new T.Vector2(...m) }, tBild: BILD[bild], uWelle: opt.ziegel?.welle || { value: 99 }, uFlug: { value: 1.7 }, uBoe: L.uSturm, uUhr: L.uZeit, uAOaus: opt.offen || { value: 1 }, uFein: { value: opt.fein ?? 1 }, uHoch: opt.hoch || { value: 99 }, uFuss: opt.fuss || { value: new T.Vector3() }, uTiefe: opt.tiefe || { value: new T.Vector2() } }; mat.userData.U = U; if (opt.fuss) mat.transparent = true;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, L, U, { tAtlas: BILD.atlas, tBoden: BILD.boden, tBodenAO: BILD.bodenAO });
-    const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.tiefe ? '#define TIEFE\n' : '') + (opt.grob ? '#define GROB\n' : '') + (opt.fuss ? '#define FUSS\n' : '');
-    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${def}attribute vec2 uvA; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon;\n#ifdef ZIEGEL\n${ZIEGEL}\n#endif`)
+    const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'daemmung' ? '#define FASER\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.tiefe ? '#define TIEFE\n' : '') + (opt.grob ? '#define GROB\n' : '') + (opt.fuss ? '#define FUSS\n' : '');
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${def}attribute vec2 uvA; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon; float wurf(float n) { n = fract((n + 1.) * .1031); n *= n + 33.33; n *= n + n; return fract(n); }\n#ifdef ZIEGEL\n${ZIEGEL}\n#endif`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n#ifdef ZIEGEL\nfloat zt = ziegelZeit(); objectNormal = ziegelNormale(objectNormal, zt);\n#endif`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvM = uv; vL = uvA; vTon = 0.;\n#ifdef ZIEGEL\ntransformed = ziegelOrt(transformed, zt); vTon = aZuf.w; vM += aZuf.xy * 7.; vL = mix(vec2(1.), uvA, zt * zt);\n#endif`)
-      .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 wq = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nwq = instanceMatrix * wq; vTon = fract(sin(dot(instanceMatrix[3].xyz, vec3(12.98, 78.23, 37.7))) * 4375.85); vM += vec2(vTon * 3.7, vTon * 1.9);\n#endif\nvWelt = (modelMatrix * wq).xyz;`);
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvM = uv; vL = uvA; vTon = 0.;\n#ifdef ZIEGEL\ntransformed = ziegelOrt(transformed, zt); vTon = aZuf.w; vM += aZuf.xy * 7.; vL = mix(vec2(1.), uvA, zt * zt);\n#endif\n#ifdef BAHN\nvL = vec2(1.); if (uvA.x < 0.) { vL = vec2(0., uv.y * length(modelMatrix[2].xyz)); vM.x *= length(modelMatrix[0].xyz) / 11.25; vM += vec2(.37, .61) * floor(modelMatrix[3].y * 2. + .5); }\n#endif`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 wq = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nwq = instanceMatrix * wq; vTon = wurf(float(gl_InstanceID));\n#ifndef PV\nvM += vec2(vTon * 3.7, wurf(vTon * 97.) * 1.9);\n#endif\n#endif\nvWelt = (modelMatrix * wq).xyz;`);
     s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#ifdef HOCH\n{ float reihe = floor(vWelt.y * 12.), stein = floor(vM.x * 4. + .5 * mod(reihe, 2.)); if (vWelt.y > uHoch + (fract(sin(stein * 12.9 + reihe * 78.2) * 437.5) - .5) * .30) discard; }\n#endif').replace('#include <common>', `#include <common>\n${def}${HIMMEL}
 uniform vec3 uA, uB; uniform vec2 uMass; uniform sampler2D tBild, tAtlas, tBoden, tBodenAO; uniform float uAn[8], uAOaus, uFein, uHoch; uniform vec3 uFuss; uniform vec2 uTiefe; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon; float ao = 1.; vec3 lampe = vec3(0.); float gGlatt = 0.;
 const vec3 WARM = vec3(1., .56, .24);
 float linie(float x, float b) { float w = fwidth(x) * .9 + 1e-5, d = abs(x); return clamp((b + w * .5 - d) / w, 0., 1.) * min(1., b * 2. / w + .15); }`)
       .replace('#include <map_fragment>', `
-vec2 mUV = vM * uMass; vec3 tb = texture2D(tBild, mUV).rgb; vec3 grund = mix(uA, uB, clamp(tb.b * 1.15, 0., 1.));
+vec2 mUV = vM * uMass; vec3 tb = texture2D(tBild, mUV).rgb;
+#ifdef FASER
+tb.b = .55 + (tb.b - .55) * .5 + (texture2D(tBild, mat2(.8, .6, -.6, .8) * mUV * .23).b - .55) * .45;   // zwei Maßstäbe: Das Fleckenmuster wiederholt sich nicht sichtbar
+#endif
+vec3 grund = mix(uA, uB, clamp(tb.b * 1.15, 0., 1.));
+#ifdef BAHN
+if (vL.x < .5) { grund *= mix(.66, 1., smoothstep(0., .02, vL.y)); grund = mix(grund, vec3(.38, .45, .52), linie(vL.y - 1.352, .0035) * smoothstep(.40, .46, abs(fract(vWelt.x * 5.) - .5) + .16) * .9); }   // Überlappung und Markierungslinie
+#endif
 #ifdef ZIEGEL
 grund *= .95 + .10 * vTon; grund = mix(grund, grund * vec3(.88, .84, .83), step(.94, fract(vTon * 13.7)) * .7);
 #endif

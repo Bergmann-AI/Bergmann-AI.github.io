@@ -50,6 +50,7 @@ def ziegel(U, V=(0., ZL), rundung=True, hero=False, name='ziegel', kante=None):
     return uv_meter(o, (0, 1, 0))
 U_NAH = [0, .005, .013, .024, .040, .056, .070, .085, .102, .125, .165, .205, .225, .238, .250]
 U_FERN = [0, .012, .040, .068, .102, .165, .228]
+U_RAND = [0, .012, .040, .068, .102, .165, .205, .225, .238, .250]   # Ortgangziegel links: reicht unter den Nachbarn, damit kein Schlitz bleibt
 def firstziegel(name='firstziegel', n=7, ende=False):
     """Firstziegel, lokal: x am First entlang (0 bis .43), Scheitel bei z = 0"""
     P0 = [Vector((-.128, -.128*TT-.004)), Vector((0, .012)), Vector((.128, -.128*TT-.004))]; r = .075; a, b = (P0[0]-P0[1]).normalized(), (P0[2]-P0[1]).normalized(); p, q = P0[1]+a*r, P0[1]+b*r
@@ -190,9 +191,9 @@ def dachfenster():
     for fx in FX:
         mx = dachmatrix(fx, FS, 0); d0, d1 = .06, .205; b, h = FB, FH; Q = []
         for a, c, e, f in ((-b/2, -b/2+.055, 0, h), (b/2-.055, b/2, 0, h), (-b/2, b/2, 0, .075), (-b/2, b/2, h-.10, h)): Q.append(kiste(a, c, e, f, d0, d1, 'rahmen', .008, 2))
-        Q.append(kiste(-b/2-.008, b/2+.008, h-.12, h+.03, d1-.02, d1+.014, 'rahmen', .008, 2)); Q.append(kiste(-.20, .20, h-.105, h-.085, d1+.012, d1+.022, 'zink', .003, 1)); dd = D_LATTE+.072
+        Q.append(kiste(-b/2-.008, b/2+.008, h-.12, h+.03, d1-.02, d1+.014, 'rahmen', .008, 2)); Q.append(kiste(-.20, .20, h-.105, h-.085, d1+.012, d1+.022, 'zink', .003, 1)); dd = D_LATTE+.084           # knapp über den Ziegelrücken
         for a, c, e, f in ((-b/2-.13, -b/2, -.05, h+.12), (b/2, b/2+.13, -.05, h+.12), (-b/2-.13, b/2+.13, h, h+.14)): Q.append(kiste(a, c, e, f, dd-.003, dd, 'rahmen', 0))
-        for a, c in ((-b/2-.13, -b/2-.12), (b/2+.12, b/2+.13)): Q.append(kiste(a, c, -.05, h+.14, dd, dd+.014, 'rahmen', .002, 1))
+        for a, c in ((-b/2-.13, -b/2-.12), (b/2+.12, b/2+.13)): Q.append(kiste(a, c, -.05, h+.14, dd-.034, dd+.014, 'rahmen', .002, 1))   # Abkantung, die bis auf die Ziegel reicht
         Q.append(kiste(-b/2-.13, b/2+.13, -.26, .01, dd-.004, dd+.003, 'zink_dunkel', .003, 1)); P += [lege(q, mx) for q in Q]
         bm = bmesh.new(); V = [bm.verts.new(p) for p in ((-b/2+.05, .07, d1-.022), (b/2-.05, .07, d1-.022), (b/2-.05, h-.10, d1-.022), (-b/2+.05, h-.10, d1-.022))]; bm.faces.new(V); G.append(lege(neu('g', bm, 'glas'), mx))
         bm = bmesh.new(); V = [bm.verts.new(p) for p in ((-b/2+.05, .07, d0), (b/2-.05, .07, d0), (b/2-.05, h-.10, d0), (-b/2+.05, h-.10, d0))]; bm.faces.new(V); P.append(lege(neu('g', bm, 'dunkel'), mx))
