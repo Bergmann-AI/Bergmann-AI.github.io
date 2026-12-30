@@ -224,6 +224,16 @@
     new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) kick(); else rest(); }, { rootMargin: '150% 0px' }).observe(sky);
   } else kick();
 
+  // ---------------------------------------------------------------- Bilder erst holen, wenn sie gebraucht werden (loading="Lazy" im HTML)
+  // Steuert jemand die Karte „Website“ oder „Ganze Seite“ an, kommen sie schon in diesem Moment
+  function holeBilder(auchLila) {
+    var l = Array.prototype.slice.call(sky.querySelectorAll('img')); if (auchLila) l = l.concat(Array.prototype.slice.call(document.querySelectorAll('.lila-bg img')));
+    l.forEach(function (b) { b.loading = 'eager'; });
+  }
+  ['pointerover', 'focusin', 'touchstart'].forEach(function (art) {
+    document.addEventListener(art, function (e) { var k = e.target.closest && e.target.closest('[data-weg-wahl="website"], [data-weg-alles]'); if (k) holeBilder(k.hasAttribute('data-weg-wahl')); }, { passive: true });
+  });
+
   // ---------------------------------------------------------------- Bedienung
   function step(dir) {
     var i = clamp(nearest(snaps, uT) + dir, 0, snaps.length - 1);

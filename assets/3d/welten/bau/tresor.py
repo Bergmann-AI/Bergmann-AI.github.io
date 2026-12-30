@@ -1,6 +1,7 @@
 """Vertrauen „Worauf Sie sich verlassen können“: eine runde Tresortür. Der Schlüssel dreht, das Handrad läuft, 24 Riegel ziehen sich zurück,
 die Tür schwingt auf, aus dem Raum mit den Schließfächern fällt warmes Licht. Riegel und Lenker bewegt der Shader (welten-katalog.js, tresor)."""
 from welt import *
+from brief import brief
 Y = .54; M_ = np.array([0, Y, 0]); HX, HZ = .535, .050                       # Mitte der Tür, Achse des Scharniers
 W_ = Welt('tresor', [
     dict(o=(-1.55, 1.95, 1.95), z=(0, .5, .1), b=1.1, h=1.0, w=84, g=0),       # Führungslicht vorn links oben
@@ -71,5 +72,7 @@ W_.dazu(platte(rechteck(3.4, 1.7, 0, 0, (.2, .85)), (), .01, 0, SCHWARZ, 1, hint
 # Boden
 W_.dazu(platte(rechteck(5.2, 2.6, 0, 0), (), .001, 0, BODEN, 1, hinten=False).an((0, -.001, 1.06), rx(-90)), ebene='hinten', fein=.40, eng=.05)
 W_.dazu(platte(rechteck(3.4, 1.5, 0, 0), (), .001, 0, GUMMI, 1, hinten=False).an((0, 0, -.99), rx(-90)), ebene='hinten', fein=.40, eng=.06)
+# der freigegebene Brief: liegt beim Backen frei vor der Tür, Ort und Größe setzt welten-katalog.js
+W_.knoten('brief', (0, .60, 1.5)); W_.dazu(brief, 'brief', fein=.05, eng=.012, winkel=40, schatten=False)
 W_.stellungen = [dict(tuer=ry(a), rad=rz(b), drehring=rz(5), schluessel=rz(90)) for a, b in ((34, 0), (22, 14), (28, 31), (40, 20), (47, 8), (56, 37))]
 if __name__ == '__main__': W_.backe(int(os.environ.get('PUNKTE', 112000)), weit=.14, M=192).packe(sys.argv[1])

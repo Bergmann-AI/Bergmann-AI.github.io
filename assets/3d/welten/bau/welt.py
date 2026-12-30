@@ -97,22 +97,29 @@ class Welt:
         P, N = s.stelle(s.stellungen[0]); s.E = np.zeros((len(P), 4))
         for l in s.L: s.E[:, l['g']] += s.V[:, l['g']] * lampe(l, P, N)
         s.E[s.m == LEUCHTE] = 0; r1, = s.rechne('zurueck', alle, M=M // 2); s.E += r1; s.B, s.ao, s.nah = s.rechne('zurueck_ao', alle, M=M, weit=weit); print('  Licht', round(time.time() - t0, 1), 's', flush=True); return s
+    def glaette(s, x, n):   # das Rauschen der Lichtstrahlen glätten, nur zwischen Nachbarn mit fast gleicher Richtung
+        e = s.t[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2); a, b = np.concatenate([e, e[:, ::-1]]).T; w = np.clip(((s.n[a] * s.n[b]).sum(1) - .9) / .1, 0, 1); su = np.bincount(a, w, minlength=len(s.v)) + 1.; x = x.reshape(len(s.v), -1)
+        for _ in range(n): x = np.stack([(x[:, k] + np.bincount(a, w * x[b, k], minlength=len(s.v))) / su for k in range(x.shape[1])], 1)
+        return x
     # ---------------------------------------------------------------- Verpacken
     def packe(s, aus):
-        info = []; buf = b''; weg = s.nah < .012; ges = [0, 0]
+        info = []; buf = b''; weg = s.nah < .012; ges = [0, 0]; s.B, s.ao = s.glaette(s.B, 3), s.glaette(s.ao, 1)[:, 0]
         for name, an in (('vorn', 1), ('hinten', 0)):
             t = s.t[(s.vorn[s.t[:, 0]] == an) & ~(weg[s.t].all(1) & (np.linalg.norm(s.v[s.t] - s.v[s.t[:, [1, 2, 0]]], axis=2).max(1) < .006))]   # lange Dreiecke bleiben: Ihre Ecken können verdeckt sein, die Mitte nicht
             if not len(t): continue
             us, t = np.unique(t, return_inverse=True); t = ordne(t.reshape(-1, 3), len(us)); _, first = np.unique(t.ravel(), return_index=True); o = t.ravel()[np.sort(first)]; neu = np.empty(len(us), int); neu[o] = np.arange(len(us)); us = us[o]; t = neu[t]
-            v = s.v[us]; lo, hi = v.min(0), v.max(0); q = np.round((v - lo) / np.maximum(hi - lo, 1e-9) * 65535).astype(int); n = okta(s.n[us], 2047); kn = sorted(set(s.k[us])); bone = np.array([kn.index(k) if k in kn else 0 for k in range(len(s.kname))]); D = s.d[us]; l = np.linalg.norm(D, axis=1) > .5; g = np.where(l[:, None], okta(np.where(l[:, None], D, [[0, 0, 1.]]), 32767) + 32768, 0)
-            bs = np.maximum(np.quantile(s.B[us], .9995, axis=0), 1e-6); w8 = lambda x: np.clip(np.round(x * 255), 0, 255).astype(int); st = []
-            st += [b16(q[:, i]) for i in range(3)] + [b16(n[:, i]) for i in range(2)] + [b8(w8(s.ao[us])), (s.m[us] + 0).astype('u1').tobytes(), b8(w8(s.x[us])), bone[s.k[us]].astype('u1').tobytes()] + [b8(w8(s.V[us, i])) for i in range(4)] + [b8(w8(np.sqrt(np.clip(s.B[us, i] / bs[i], 0, 1)))) for i in range(4)] + [b16(g[:, i]) for i in range(2)]
+            v = s.v[us]; lo, hi = v.min(0), v.max(0); q = np.round((v - lo) / np.maximum(hi - lo, 1e-9) * 16383).astype(int) * 4; n = okta(s.n[us], 2047); kn = sorted(set(s.k[us])); bone = np.array([kn.index(k) if k in kn else 0 for k in range(len(s.kname))]); D = s.d[us]; l = np.linalg.norm(D, axis=1) > .5; g = np.where(l[:, None], okta(np.where(l[:, None], D, [[0, 0, 1.]]), 511) * 64 + 32768, 0)
+            bs = np.maximum(np.quantile(s.B[us], .9995, axis=0), 1e-6); w8 = lambda x, k=255, f=1: np.clip(np.round(x * k), 0, k).astype(int) * f; st = []   # weniger Stufen: gepackt ein Drittel kleiner, zu sehen ist davon nichts
+            st += [b16(q[:, i]) for i in range(3)] + [b16(n[:, i]) for i in range(2)] + [b8(w8(s.ao[us], 85, 3)), (s.m[us] + 0).astype('u1').tobytes(), b8(w8(s.x[us])), bone[s.k[us]].astype('u1').tobytes()] + [b8(w8(s.V[us, i], 127, 2)) for i in range(4)] + [b8(w8(np.sqrt(np.clip(s.B[us, i] / bs[i], 0, 1)), 63, 4)) for i in range(4)] + [b16(g[:, i]) for i in range(2)]
             hoch = np.maximum.accumulate(np.concatenate([[-1], t.ravel()[:-1]])) + 1; ix = (hoch - t.ravel()).astype('<u4').view('u1').reshape(-1, 4); st += [ix[:, i].tobytes() for i in range(3)]; buf += b''.join(st); ges[0] += len(us); ges[1] += len(t)
-            info.append(dict(name=name, n=len(us), i=int(t.size), lo=np.round(lo, 6).tolist(), g=np.round(hi - lo, 6).tolist(), bs=np.round(bs, 6).tolist(), kn=[int(k) for k in kn]))
+            info.append(dict(name=name, n=len(us), i=int(t.size), lo=np.round(lo, 6).tolist(), g=np.round((hi - lo) * 65535 / 65532, 6).tolist(), bs=np.round(bs * (255 / 252) ** 2, 6).tolist(), kn=[int(k) for k in kn]))
         kn = [dict(n=n, e=s.kname.index(e) if e else -1, p=np.round(p, 6).tolist(), **({} if np.allclose(R, np.eye(3)) else dict(q=np.round(quat(R), 6).tolist()))) for n, (e, p, R) in s.kn.items()]
         lampen = [dict(o=np.round(l['o'], 5).tolist(), d=np.round(l['d'], 6).tolist(), u=np.round(l['u'], 6).tolist(), v=np.round(l['v'], 6).tolist(), b=l['b'], h=l['h'], g=l['g'], L=round(l['L'], 5)) for l in s.L]
-        json.dump(dict(knoten=kn, lampen=lampen, farben=[list(f) for f in s.farben], himmel=list(s.himmel), boden=s.boden, gruppen=info, **s.mehr), open(f'{aus}/{s.name}.json', 'w'), separators=(',', ':'), default=float); gz = gzip.compress(buf, 9, mtime=0); open(f'{aus}/{s.name}.bin', 'wb').write(gz); print(s.name, ges[0], 'Punkte', ges[1], 'Dreiecke', len(gz) // 1000, 'KB', {i['name']: i['i'] // 3 for i in info}, flush=True)
+        json.dump(dict(knoten=kn, lampen=lampen, farben=[list(f) for f in s.farben], himmel=list(s.himmel), boden=s.boden, gruppen=info, **s.mehr), open(f'{aus}/{s.name}.json', 'w'), separators=(',', ':'), default=float); gz = presse(buf); open(f'{aus}/{s.name}.bin', 'wb').write(gz); print(s.name, ges[0], 'Punkte', ges[1], 'Dreiecke', len(gz) // 1000, 'KB', {i['name']: i['i'] // 3 for i in info}, flush=True)
 
+def presse(b):   # gzip, das jeder Browser auspackt; mit zopfli (pip install zopfli) noch etwas kleiner
+    try: import zopfli.gzip as z; return z.compress(b, numiterations=int(os.environ.get('RUNDEN', 5)), blocksplittingmax=40)
+    except ImportError: return gzip.compress(b, 9, mtime=0)
 def lampe(l, p, n):   # Bestrahlung ohne Hindernisse, dieselbe Formel wie im Shader
     r = l['o'] - p; d = np.linalg.norm(r, axis=1); r = r / d[:, None]; a = math.sqrt(l['b'] * l['h']) * .52 / d; c = (r * n).sum(1); c = np.where(c > a, c, np.where(c < -a, 0, (c + a) ** 2 / (4 * a))); return c * np.maximum(-(r @ l['d']), 0) * l['L'] * l['b'] * l['h'] / d ** 2
 def _szene(st):

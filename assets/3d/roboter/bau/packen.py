@@ -36,9 +36,11 @@ def ordne(t, n):
         f = b
     return t[O]
 s8 = lambda x: np.clip(np.round(np.asarray(x) / GRENZE * 127), -127, 127).astype(int)   # Schwellen -4..4
-w8 = lambda x, g: np.clip(np.round(np.sqrt(np.clip(np.asarray(x) / g, 0, 1)) * 255), 0, 255).astype(int)   # Wurzel: genauer im Dunkeln
+PS, WS, DS, R1, R2, BS = [float(x) for x in os.environ.get('STUFEN', '40e-6,4,8,4,2,4').split(',')]   # weniger Stufen: Orte auf 0,04 mm, Schatten und Licht grob gestuft; gepackt ein Drittel kleiner, zu sehen ist davon nichts
+stufig = lambda x, s=BS, m=255: np.clip(np.round(np.asarray(x) * m / s) * s, 0, m - m % s).astype(int)
+w8 = lambda x, g: stufig(np.sqrt(np.clip(np.asarray(x) / g, 0, 1)))   # Wurzel: genauer im Dunkeln
 def schwelle(x, t, m):   # Nachbarn angleichen; dunkle Teile brauchen weniger Stufen
-    q = s8(ruhig(x, t, 3)); return np.where((m == WEISS)[:, None], np.clip(np.round(q / 2) * 2, -127, 127), np.clip(np.round(q / 5) * 5, -127, 127)).astype(int)
+    q = np.clip(ruhig(x, t, int(R1)) / GRENZE * 127, -127, 127); s = np.where(m == WEISS, WS, DS)[:, None]; return np.where(np.round(q / s) * s > 127, np.round(q / s) * s - s, np.where(np.round(q / s) * s < -127, np.round(q / s) * s + s, np.round(q / s) * s)).astype(int)
 def buendel(teile, wer):   # Teile aneinanderhängen: Knochen, Punkte …, Nummer des ersten Punkts
     o = 0; r = []
     for name, (kn, p, n, m, a, t, d) in teile.items():
@@ -46,6 +48,9 @@ def buendel(teile, wer):   # Teile aneinanderhängen: Knochen, Punkte …, Numme
         o += len(p)
     return r
 def richtung8(d): e = okta(np.where(np.linalg.norm(d, axis=1)[:, None] > .5, d, [[0, 0, 1.]]), 32767) + 32768; return np.where(np.linalg.norm(d, axis=1)[:, None] > .5, e, 0)   # Drehrichtung (gebürstetes Metall), 0 = keine
+def presse(b):   # gzip, das jeder Browser auspackt; mit zopfli (pip install zopfli) noch etwas kleiner
+    try: import zopfli.gzip as z; return z.compress(b, numiterations=int(os.environ.get('RUNDEN', 5)), blocksplittingmax=40)
+    except ImportError: return gzip.compress(b, 9, mtime=0)
 gruppen = []; X = []
 # ------------------------------------------------------------------ Körper: K, S, B je drei Schwellen, F und T fest, Umgebung, zurückgeworfenes Licht
 k = L['koerper']; bk = float(np.quantile(k['BK'], .9995)); br = float(np.quantile(k['BR'], .9995))
@@ -54,7 +59,7 @@ for name, kn, p, n, m, a, t, d, i in buendel(K['teile'], lambda n, k: True):
     if auge: p = p - AUG * [1 if kn == 'auge_r' else -1, 1, 1]
     elif kn == 'kopf': p = p - KP
     lid = kn == 'kopf' and name == 'kopf'; uv = np.round((a[:, :2] / LIDMASS + .5) * 65535) if lid else np.where((m == GUMMI)[:, None], np.round(a[:, :2] * 64), richtung8(d))
-    v = dict(p=p, n=n, t=t, e=np.stack([w8(k['C'][i], 1), m + 8 * KNOCHEN['koerper'].index(kn), np.round(np.clip(a[:, 2], 0, 1) * 255), np.round(np.clip(k['H'][i], 0, 1) * 255)], 1), uv=uv,
+    v = dict(p=p, n=n, t=t, e=np.stack([w8(k['C'][i], 1), m + 8 * KNOCHEN['koerper'].index(kn), np.round(np.clip(a[:, 2], 0, 1) * 255), stufig(np.clip(k['H'][i], 0, 1))], 1), uv=uv,
              l=np.concatenate([s8(np.column_stack([k['K'][i], 0 * k['F'][i]])), s8(np.column_stack([k['S'][i], 0 * k['F'][i]])), s8(np.column_stack([k['B'][i], 0 * k['F'][i]]))], 1), b=np.column_stack([w8(k['BK'][i], bk), w8(k['BR'][i], br)]))
     v['l'][:, 3] = np.round(k['F'][i] * 127); v['l'][:, 7] = np.round(k['T'][i] * 127)
     if not auge: weg = (k['HM'][i] < .014) | (n[:, 2] < (-.80 if kn == 'kopf' else -.42)); v['t'] = t[~weg[t].all(1)]   # Rückseiten sieht niemand
@@ -64,7 +69,7 @@ gruppen.append(('koerper', X, {'bk': bk, 'br': br}))
 fa = L['arm']; X = []
 for name, kn, p, n, m, a, t, d, i in buendel(A['teile'], lambda n, k: True):
     (r0, l0, h0, c0), (r1, l1, h1, c1) = ([x[i] for x in f] for f in fa); uv = np.where((m == GUMMI)[:, None], np.round(a[:, :2] * 64), richtung8(d)); weg = np.maximum(h0, h1) < .012
-    X.append(dict(name=name, p=p, n=n, t=t[~weg[t].all(1)], e=np.stack([np.round(np.clip(h0, 0, 1) * 255), m + 8 * KNOCHEN['arm'].index(kn), np.round(np.clip(a[:, 2], 0, 1) * 255), np.round(np.clip(h1, 0, 1) * 255)], 1), uv=uv, l=schwelle(np.column_stack([r0, r1, l0, l1]), t, m), b=w8(np.minimum(c0, c1), 1)[:, None]))
+    X.append(dict(name=name, p=p, n=n, t=t[~weg[t].all(1)], e=np.stack([stufig(ruhig(np.clip(h0, 0, 1)[:, None], t, int(R2))[:, 0]), m + 8 * KNOCHEN['arm'].index(kn), np.round(np.clip(a[:, 2], 0, 1) * 255), stufig(ruhig(np.clip(h1, 0, 1)[:, None], t, int(R2))[:, 0])], 1), uv=uv, l=schwelle(np.column_stack([r0, r1, l0, l1]), t, m), b=w8(ruhig(np.minimum(c0, c1)[:, None], t, int(R2))[:, 0], 1)[:, None]))
 gruppen.append(('arm', X, {}))
 # ------------------------------------------------------------------ Ausgabe
 def b16(x): x = (np.diff(np.asarray(x).astype(int), prepend=0) & 65535).astype('<u2').view('u1').reshape(-1, 2); return x[:, 0].tobytes() + x[:, 1].tobytes()
@@ -78,9 +83,9 @@ for name, X, zusatz in gruppen:
         if len(t) == 0: continue
         us, t = np.unique(t, return_inverse=True); t = t.reshape(-1, 3); v = {k: w[us] for k, w in v.items() if k != 't'}
         t = ordne(t, len(us)); _, first = np.unique(t.ravel(), return_index=True); ordn = t.ravel()[np.sort(first)]; neu = np.empty(len(us), int); neu[ordn] = np.arange(len(us)); v = {k: w[ordn] for k, w in v.items()}; v['t'] = neu[t] + o; o += len(us); Y.append(v)
-    v = {k: np.concatenate([y[k] for y in Y]) for k in Y[0]}; t = v['t']; p = v['p']; lo, hi = p.min(0), p.max(0); q = np.round((p - lo) / (hi - lo) * 65535).astype(int); n = okta(v['n']); hoch = np.maximum.accumulate(np.concatenate([[-1], t.ravel()[:-1]])) + 1; ab = hoch - t.ravel(); assert ab.min() >= 0 and ab.max() < 65536 and v['uv'].min() >= 0 and v['uv'].max() < 65536
+    v = {k: np.concatenate([y[k] for y in Y]) for k in Y[0]}; t = v['t']; p = v['p']; lo, hi = p.min(0), p.max(0); mass = hi - lo; je = np.ceil(mass / PS); mal = 2 ** np.floor(np.log2(65535 / je)); q = (np.round((p - lo) / mass * je) * mal).astype(int); n = okta(v['n']); hoch = np.maximum.accumulate(np.concatenate([[-1], t.ravel()[:-1]])) + 1; ab = hoch - t.ravel(); assert ab.min() >= 0 and ab.max() < 65536 and v['uv'].min() >= 0 and v['uv'].max() < 65536
     st = [('Punkte', b''.join(b16(q[:, j]) for j in range(3))), ('Normalen', b''.join(b16(n[:, j]) for j in range(2))), ('Merkmale', b''.join(b8(v['e'][:, j]) if j != 1 else v['e'][:, 1].astype('u1').tobytes() for j in range(4))), ('Gitter', b''.join(b16(v['uv'][:, j]) for j in range(2))), ('Licht', b''.join(b8(v['l'][:, j]) for j in range(v['l'].shape[1]))), ('Rest', b''.join(b8(v['b'][:, j]) for j in range(v['b'].shape[1])))]
     ix = np.zeros(t.size, int); ix[:] = ab; x = ix.astype('<u2').view('u1').reshape(-1, 2); st.append(('Dreiecke', x[:, 0].tobytes() + x[:, 1].tobytes())); buf += b''.join(s for _, s in st); sp[name] = {k: len(gzip.compress(s, 6)) // 1000 for k, s in st}
-    info.append(dict(name=name, n=len(p), i=int(t.size), l=int(v['l'].shape[1]), b=int(v['b'].shape[1]), lo=np.round(lo, 6).tolist(), g=np.round(hi - lo, 6).tolist(), knochen=KNOCHEN[name], **zusatz)); summe[0] += len(p); summe[1] += len(t); print(name, len(p), 'Punkte', len(t), 'Dreiecke', sp[name], 'KB')
+    info.append(dict(name=name, n=len(p), i=int(t.size), l=int(v['l'].shape[1]), b=int(v['b'].shape[1]), lo=np.round(lo, 6).tolist(), g=np.round(mass * 65535 / (je * mal), 7).tolist(), knochen=KNOCHEN[name], **zusatz)); summe[0] += len(p); summe[1] += len(t); print(name, len(p), 'Punkte', len(t), 'Dreiecke', sp[name], 'KB')
 aus = sys.argv[1]; json.dump(dict(knoten=KN, lid=LIDMASS, beuge=L['beuge'], grenze=GRENZE, gruppen=info), open(aus + '/roboter.json', 'w'), separators=(',', ':'), default=float)
-gz = gzip.compress(buf, 9, mtime=0); open(aus + '/roboter.bin', 'wb').write(gz); print('Punkte', summe[0], 'Dreiecke', summe[1], 'Bytes', len(buf), 'gz', len(gz), round(time.time() - t0, 1), 's')
+gz = presse(buf); open(aus + '/roboter.bin', 'wb').write(gz); print('Punkte', summe[0], 'Dreiecke', summe[1], 'Bytes', len(buf), 'gz', len(gz), round(time.time() - t0, 1), 's')

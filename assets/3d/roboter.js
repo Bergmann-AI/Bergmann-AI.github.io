@@ -45,13 +45,18 @@ let t0 = 0; const pause = async () => { if (performance.now() - t0 > 4) { await 
 let modell = null, buehne = null;
 export const holeModell = () => modell || (modell = ladeModell());   // der Roboter bei der Auswahl und der am Schreibtisch (roboter-buero.js) teilen sich Netz und Spiegelbild
 export const holeStudio = (renderer, small) => buehne || (buehne = studio(renderer, small ? 256 : 512, pause));
-async function ladeModell() {
+// nur die Dateien: scene.js holt sie schon, während die Erde noch in den Grafikspeicher wandert
+let daten = null;
+export function holeDaten() {
   const url = n => new URL(`./roboter/${n}?v=5`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
   const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
-  const [info, bin] = await Promise.all([
+  return daten || (daten = Promise.all([
     fetch(url('roboter.json')).then(ok).then(r => r.json()),
     fetch(url('roboter.bin')).then(ok).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-  ]);
+  ]));
+}
+async function ladeModell() {
+  const [info, bin] = await holeDaten();
   const B = new Uint8Array(bin), netze = {}; let o = 0;
   for (const t of info.gruppen) {
     const n = t.n, pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), ex = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), rest = new Uint8Array(n * t.b), ix = new Uint32Array(t.i);

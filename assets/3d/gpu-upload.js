@@ -1,5 +1,5 @@
 /* Big pictures onto the GPU without a stall.
-   decode(): fetch + createImageBitmap, so the picture is decoded off the main thread.
+   decode(): fetch + createImageBitmap, so the picture is decoded off the main thread. decodeBest(): the smaller AVIF, else the WebP.
    stripUploader(): the decoded picture goes into immutable texture storage (full mip chain) in
    horizontal strips, one per step() (call once per frame), and the mip levels are built on the GPU at
    the end. A 4096 x 2048 picture then costs a few short uploads instead of one long freeze.
@@ -20,6 +20,12 @@ export function compileAhead(renderer, scene, camera) {
 
 export function decode(url) {
   return fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => createImageBitmap(b, BITMAP));
+}
+// the same picture lies there twice: .avif (half the bytes, karten.py) and .webp for browsers that do not know AVIF
+let avif = true;
+export function decodeBest(base) {
+  const webp = () => decode(base + '.webp');
+  return avif ? decode(base + '.avif').catch(() => { avif = false; return webp(); }) : webp();
 }
 
 export function stripUploader(renderer, bitmap, { rows = 128, repeatS = false, aniso = 1 } = {}) {

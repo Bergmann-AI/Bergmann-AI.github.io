@@ -16,7 +16,7 @@
    the picture falls to black. In the view "Website" the owner's evening clouds are the backdrop: they stay a sharp picture
    in the page, the canvas over them is see-through (compSky): figures with their coverage, light added, shade behind text. */
 import * as THREE from './three.module.min.js';
-import { compileAhead } from './gpu-upload.js';
+import { compileAhead } from './gpu-upload.js?v=5';
 
 export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, strength = 0.85, threshold = 0.5, sceneScale = 1, layerMsaa = 4 } = {}) {
   const tri = new THREE.BufferGeometry();
@@ -205,16 +205,16 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     // draws the scene with its bloom to the screen, or into target (for the intro's letters)
     // over: { scene, camera } drawn into the layer on top (the robot)
     // welten: { liste: [{ w, unten, oben, maske, a, b }], erde, naht: [y, y], breit } the worlds in view, each cut to its part of the screen (0 = bottom, 1 = top)
-    //   himmel: see-through over the page's clouds; then an entry may come without a world (w null: only its text's shade). kante: lower edge of a stage above the first section, 9 without
+    //   an entry may come without a world while that is still loading (w null): a dark room. himmel: see-through over the page's clouds, there it is only its text's shade. kante: lower edge of a stage above the first section, 9 without
     render(scene, camera, target = null, over = null, welten = null) {
       const lay = over || welten, k = lay ? far : 1, w = Math.round(sw * k), h = Math.round(sh * k), teil = (rt, t, b, y) => { const u = Math.round(t.unten * y); rt.scissorTest = true; rt.scissor.set(0, u, b, Math.round(t.oben * y) - u); renderer.setRenderTarget(rt); renderer.clear(); };
       const sky = !!(welten && welten.himmel); if (sky) renderer.setClearColor(0x000000, 0);
-      rtScene.viewport.set(0, 0, w, h); rtScene.scissorTest = false; renderer.setRenderTarget(rtScene); renderer.clear(); if (!welten || welten.erde) renderer.render(scene, camera);
-      if (welten) for (const t of welten.liste) if (t.w) { teil(rtScene, t, w, h); renderer.render(t.w.hinten, t.w.kamera); }
+      rtScene.viewport.set(0, 0, w, h); rtScene.scissorTest = false; renderer.setRenderTarget(rtScene); renderer.clear(); if (!welten || welten.erde) renderer.render(scene, camera); else if (!welten.voll) renderer.render(nichts, cam);   // even an empty picture has to be resolved, or the last frame stays
+      if (welten) for (const t of welten.liste) if (t.w || !sky) { teil(rtScene, t, w, h); renderer.render(t.w ? t.w.hinten : nichts, t.w ? t.w.kamera : cam); }
       if (lay) {
         rtLayer.scissorTest = false; renderer.setRenderTarget(rtLayer); renderer.setClearColor(0x000000, 0); renderer.clear(); if (over) renderer.render(over.scene, over.camera);
         if (welten) {
-          let da = 0; for (const t of welten.liste) if (t.w) { teil(rtLayer, t, rtLayer.width, rtLayer.height); renderer.render(t.w.vorn, t.w.kamera); da += t.oben - t.unten; }
+          let da = 0; for (const t of welten.liste) if (t.w || !sky) { teil(rtLayer, t, rtLayer.width, rtLayer.height); renderer.render(t.w ? t.w.vorn : nichts, t.w ? t.w.kamera : cam); da += t.oben - t.unten; }
           // the multisampled picture is only resolved inside the cut; without this the parts no world covers would keep the last frame
           if (!over && da < 0.999) { rtLayer.scissorTest = false; renderer.setRenderTarget(rtLayer); renderer.render(nichts, cam); }
         }

@@ -156,6 +156,7 @@ def station(name, weg, C, n, T, t, i):
     return p
 station('tor1', 'M', wegM, nM, T0, tM, iM(x=.110, y=.92)); station('tor2', 'M', wegM, nM, T0, tM, iM(x=.330, y=.86)); station('tor3', 'C', wegC, RC[1], RC[0], tC, iC(x=.110, y=.18)); station('tor4', 'A', wegA, RA[1], RA[0], tA, iA(x=.030, y=.31))
 # ------------------------------------------------------------------ Kugeln
+for k in range(3): W_.knoten(f'x{k}', (0, -1 - N - k, 0)); W_.dazu(kugel(RB, 26, RUBIN).wert(1.), f'x{k}', fein=.5, schatten=False)   # die losgeschickten Kugeln des Besuchers
 for k in range(N): W_.knoten(f'b{k}', (0, -1 - k, 0)); W_.dazu(kugel(RB, 26, GOLD if k % 2 else CHROM).wert(1.), f'b{k}', fein=.5, schatten=False)
 # ------------------------------------------------------------------ Grundplatte, Boden, Wand
 W_.dazu(platte(rechteck(1.200, .620, .075, 10, (.040, .010)), [rechteck(1.12, .54, .03, 3, (.040, .010))], .0140, .0030, SCHWARZ, 3, hinten=False).an((0, 0, 0), rx(-90)), fein=.10, eng=.02, winkel=40)

@@ -10,7 +10,7 @@
    "Bergmann" over "AI" for phones. R = fine distance (+-8 texels), G = coarse distance (+-64 texels),
    0.5 on the outline, larger inside. The flight goes into a stem of "AI". */
 import * as THREE from './three.module.min.js';
-import { decode, canStream, compileAhead } from './gpu-upload.js';
+import { decodeBest, canStream, compileAhead } from './gpu-upload.js?v=5';
 
 function clamp(x, a = 0, b = 1) { return Math.min(b, Math.max(a, x)); }
 function sstep(a, b, x) { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -73,9 +73,9 @@ export function createFilm(renderer) {
 
   /* ---------- the word: decoded off the main thread (ImageBitmap); without that, an <img> decoded ahead ---------- */
   const load = (file, cb) => {
-    const url = new URL(`./film/${file}.webp`, import.meta.url).href;
-    const viaImg = () => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => cb(im)); im.src = url; };
-    if (canStream) decode(url).then(cb, viaImg); else viaImg();
+    const base = new URL(`./film/${file}`, import.meta.url).href;
+    const viaImg = () => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => cb(im)); im.src = base + '.webp'; };
+    if (canStream) decodeBest(base).then(cb, viaImg); else viaImg();
   };
   let word = null, wordTex = null, wordImg = null, name = '', aspect = 1.6;
   function use(n) {

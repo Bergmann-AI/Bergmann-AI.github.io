@@ -10,7 +10,7 @@ import * as THREE from './three.module.min.js';
 import { createWelt, WOLKEN } from './welt.js?v=5';
 import { WELTEN } from './welten-katalog.js?v=5';
 import { zeilenIn, maleMaske } from './textmaske.js?v=5';
-import { compileAhead } from './gpu-upload.js';
+import { compileAhead } from './gpu-upload.js?v=5';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const warte = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 700 }) : f => setTimeout(f, 60);
@@ -73,7 +73,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   }
 
   const erg = { liste: [], erde: false, naht: [-9, -9], breit: NAHT, voll: false, grain: 0, himmel: false, bereit: false };
-  function bild(dt, himmel = false) {   // himmel: vor den Abendwolken; dann bekommt auch ein Bereich ohne geladene Welt seinen Schatten hinter dem Text
+  function bild(dt, himmel = false) {   // himmel: vor den Abendwolken; auch ein Bereich ohne geladene Welt hat dort seinen Schatten hinter dem Text
     if (neu) messe(); if (!reduce) zeit += dt; const y = scrollY, jetzt = performance.now(); tempo += ((y - y0) / ch / Math.max(dt, 0.004) - tempo) * Math.min(1, dt * 8); y0 = y;
     if (!maus) { zx = Math.sin(zeit * 0.31) * 0.55; zy = 0.25 + Math.sin(zeit * 0.23) * 0.35; } const g = 1 - Math.exp(-dt * 3.2); mx += (zx - mx) * g; my += (zy - my) * g;
     erg.liste = []; erg.naht = [-9, -9]; erg.himmel = himmel; let deckt = 0, z = 0; const da = []; if (himmel) { WOLKEN.hole(); bloom.warmSky(); WOLKEN.passe(cw, ch); }
@@ -85,7 +85,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       const o = b.oben - y, u = b.ende - y, unten = 1 - Math.min(u, ch) / ch, oben = 1 - Math.max(o, 0) / ch; deckt += oben - unten;
       if (o > 1 && z < 2) erg.naht[z++] = oben; if (u < ch - 1 && z < 2 && !da.some(c => Math.abs(c.oben - b.ende) < 2)) erg.naht[z++] = unten;
       const e = fertig.get(b.welt), k = WELTEN[b.welt], gl = 0.5 * ch / b.mh, feld = { w: null, unten, oben, klar: 1, maske: b.bild, a: gl, b: 1 - (0.5 * ch + y - b.oben) / b.mh, da: 0, kopf: [1 - o / ch, ...b.kopfOrt] }; if (erg.liste.length > 1) continue;
-      if (!e || !e.w) { if (himmel) erg.liste.push(feld); continue; }
+      if (!e || !e.w) { erg.liste.push(feld); continue; }   // noch nicht geladen: dort steht ein dunkler Raum, bis die Welt aufblendet
       const w = e.w, n = (b.ende - b.oben) / ch, q = Math.max(0, -o / ch); b.q = b.gesehen && !reduce ? b.q + (q - b.q) * (1 - Math.exp(-dt * 7)) : q; b.gesehen = true; e.auf = Math.min(1, e.auf + (reduce ? 1 : dt / 1.1));
       const s = blick(b, k, b.q, n), zug = reduce ? 0 : o > 0 ? o * ZUG : u < ch ? (u - ch) * ZUG : 0; s.y -= 2 * zug / ch; if (!reduce) { s.az += mx * (k.schwenk || 3.5); s.el -= my * (k.schwenk || 3.5) * 0.45; }
       if (k.bewege) k.bewege(w, { t: zeit, dt, q: b.q, n, ein: clamp(1 - o / ch), mx, my, maus, tempo: reduce ? 0 : tempo, reduce, blick: s, hoch: !b.seite });
@@ -95,7 +95,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
     }
     // die Reihe ist nach Seite sortiert: der obere Bereich zuerst
     erg.kante = da.length && da[0].oben - y > 1 ? 1 - (da[0].oben - y) / ch : 9;
-    erg.bereit = da.every(b => b.bild); erg.erde = !himmel && y < erdeEnde; erg.voll = deckt > 0.999; erg.grain = reduce ? 1 : (zeit * 60 % 61) * 1.7; return erg.liste.length || (da.length && !erg.erde) ? erg : null;
+    erg.bereit = da.every(b => b.bild); erg.erde = !himmel && y < erdeEnde; erg.voll = deckt > 0.999; erg.grain = reduce ? 1 : (zeit * 60 % 61) * 1.7; return erg.liste.length ? erg : null;
   }
   // wer eine Karte der Auswahl ansteuert, bekommt die erste Welt dieser Ansicht schon geladen
   const ERSTE = { chatbot: 'helfer', buero: 'buero', n8n: 'bahn', preise: 'waage', umsehen: 'tresor', website: 'waage' };

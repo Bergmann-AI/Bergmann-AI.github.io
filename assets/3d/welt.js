@@ -4,7 +4,7 @@
 import * as THREE from './three.module.min.js';
 import { spiegelbild, spuren, minus, lang } from './filmlicht.js?v=5';
 import { weltStoff, himmelsBoden } from './welt-material.js?v=5';
-import { decode } from './gpu-upload.js';
+import { decode } from './gpu-upload.js?v=5';
 
 const luft = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
 let t0 = 0; export const pause = async () => { if (performance.now() - t0 > 4) { await luft(); t0 = performance.now(); } };   // in kleinen Happen, damit das Scrollen nicht stockt

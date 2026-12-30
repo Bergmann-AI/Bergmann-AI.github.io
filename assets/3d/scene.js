@@ -20,12 +20,12 @@
    internal resolution step by step when frames come late, the earth first, the robot's layer last.
    ?fps shows the frame rate and both resolutions. */
 import * as THREE from './three.module.min.js';
-import { createFilm, FLIGHT } from './film.js';
+import { createFilm, FLIGHT } from './film.js?v=5';
 import { createBloom } from './bloom.js?v=5';
-import { createRobot } from './roboter.js?v=5';
+import { createRobot, holeDaten } from './roboter.js?v=5';
 import { createStage } from './roboter-wahl.js?v=5';
 import { createWelten } from './welten.js?v=5';
-import { decode, canStream, stripUploader, compileAhead } from './gpu-upload.js';
+import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=5';
 
 const canvas = document.getElementById('earth3d');
 const intro = document.getElementById('intro');
@@ -288,7 +288,7 @@ function start() {
       camera.aspect = aspect; camera.fov = fovV; camera.updateProjectionMatrix();
       // the film fills the screen under the opaque header
       const top = nav ? Math.min(nav.offsetHeight, h * 0.2) : 0;
-      film.use(aspect < 0.95 ? 'two' : 'one');
+      if (!reduce) film.use(aspect < 0.95 ? 'two' : 'one');   // without motion there is no intro, so no word
       film.setAspect(w / (h - top), top / h);
       evalShots();
       if (robot) robot.resize(aspect);
@@ -324,7 +324,7 @@ function start() {
   // thread and uploaded a strip per frame (see frame()); until then the letters show their glass alone
   const uploads = [], earthTex = [];
   const maps = [['day', 'tDay'], ['night', 'tNight'], ['clouds', 'tClouds']];
-  const mapUrl = n => new URL(`./earth-${n}-${small ? '2k' : '4k'}.webp`, import.meta.url).href;
+  const mapUrl = n => new URL(`./earth-${n}-${small ? '2k' : '4k'}`, import.meta.url).href;   // without the ending: .avif, else .webp
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   let ready = false, readyAt = 0;
   const isReady = () => { ready = true; readyAt = performance.now(); loadRobot(); };
@@ -351,13 +351,14 @@ function start() {
     uploads.forEach(u => u.dispose()); uploads.length = 0;
     let left = maps.length;
     maps.forEach(([n, key]) => {
-      const tex = new THREE.TextureLoader().load(mapUrl(n), () => { renderer.initTexture(tex); if (--left === 0) isReady(); });
+      const tex = new THREE.TextureLoader().load(mapUrl(n) + '.webp', () => { renderer.initTexture(tex); if (--left === 0) isReady(); });
       tex.colorSpace = THREE.NoColorSpace; tex.flipY = false; tex.anisotropy = aniso; tex.wrapS = THREE.RepeatWrapping;
       EU[key].value = tex; earthTex.push(tex);
     });
   }
   if (!canStream) viaLoader();
-  else Promise.all(maps.map(([n]) => decode(mapUrl(n)))).then(bitmaps => {
+  else Promise.all(maps.map(([n]) => decodeBest(mapUrl(n)))).then(bitmaps => {
+    if (robot) holeDaten().catch(() => {});   // the line is free now: the robot's files come while the earth goes up to the graphics chip (an error shows in loadRobot)
     bitmaps.forEach((b, i) => { const up = stripUploader(renderer, b, { rows: small ? 128 : 96, repeatS: true, aniso }); EU[maps[i][1]].value = up.texture; uploads.push(up); earthTex.push(up); });
   }, viaLoader);
 

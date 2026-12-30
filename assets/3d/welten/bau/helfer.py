@@ -105,9 +105,10 @@ frage = rohr(fz_, .0085, 14, GOLD) + kugel(.0108, 24, GOLD).an((0, -.0610, 0)); 
 W_.dazu(frage.mal((1, 1, .62)).an((.004, SY + .006, .0070)), 'schild', fein=.05, winkel=60); W_.dazu(haken.mal((1, 1, .62)).an((.004, SY, .0070)).an(R=ry(180)), 'schild', fein=.05, winkel=60)
 # ------------------------------------------------------------------ Boden, dahinter hängen viele Fragen im Dunkeln
 W_.dazu(dreh([(0, -.0005), (.05, -.0005), (.10, -.0005), (.18, -.0005), (.28, -.0005), (.42, -.0005), (.62, -.0005), (.95, -.0005), (1.5, -.0005), (2.6, -.0005)], 48, BODEN), winkel=20, fein=.40, eng=.012)
-bl = platte(blase(.300, .216, .062), (), .014, .002, CREME, 1).an((0, 0, -.007)) + frage.stoff(MESSING).mal((1, 1, .62)).an((.004, .006, .0080))
-for x, y, z, r, s in ((-1.05, 1.02, -.95, 14, 1.15), (-.62, .74, -1.65, -10, 1.0), (-.18, 1.24, -1.35, -16, 1.1), (.74, 1.30, -1.10, 12, 1.2), (1.18, .80, -1.55, -14, 1.1), (.36, .92, -2.10, 8, 1.0), (-1.55, .66, -1.50, 18, 1.1), (1.75, 1.18, -1.90, 6, 1.2), (-1.95, 1.22, -2.2, -8, 1.2)):
-    W_.dazu(bl.mal(s).an((x, y, z), ry(r) @ rz(r * .3)), ebene='hinten', fein=.12, eng=.05, winkel=50); W_.dazu(rohr(np.array([(x + .02, y + .11 * s, z), (x + .02, 2.6, z)]), .0045, 6, METALL, kappe=False), ebene='hinten', fein=.6, winkel=80)
+bl = platte(blase(.300, .216, .062), (), .014, .002, CREME, 1).an((0, 0, -.007)) + frage.stoff(MESSING).mal((1, 1, .62)).an((.004, .006, .0080)) + haken.stoff(MESSING).mal((1, 1, .62)).an((.004, 0, .0080)).an(R=ry(180))
+FRAGEN = ((-1.05, 1.02, -.95, 14, 1.15), (-.62, .74, -1.65, -10, 1.0), (-.18, 1.24, -1.35, -16, 1.1), (.74, 1.30, -1.10, 12, 1.2), (1.18, .80, -1.55, -14, 1.1), (.36, .92, -2.10, 8, 1.0), (-1.55, .66, -1.50, 18, 1.1), (1.75, 1.18, -1.90, 6, 1.2), (-1.95, 1.22, -2.2, -8, 1.2))
+for i, (x, y, z, r, s) in enumerate(FRAGEN):
+    W_.knoten(f'f{i}', (x + .02, y, z)); W_.dazu(bl.mal(s).an((-.02, 0, 0), ry(r) @ rz(r * .3)), f'f{i}', ebene='hinten', fein=.12, eng=.05, winkel=50); W_.dazu(rohr(np.array([(x + .02, y + .11 * s, z), (x + .02, 2.6, z)]), .0045, 6, METALL, kappe=False), ebene='hinten', fein=.6, winkel=80)
 lo, lu = rx(-52), rx(58)
-W_.stellungen = [dict(lido_l=lo, lido_r=lo, lidu_l=lu, lidu_r=lu, rad=Q @ ry(w) @ Q.T, kopf=ry(k), schild=ry(z)) for w, k, z in ((0, 0, 0), (17, 9, 6), (31, -9, 180), (49, 5, 174))]
+W_.stellungen = [dict(lido_l=lo, lido_r=lo, lidu_l=lu, lidu_r=lu, rad=Q @ ry(w) @ Q.T, kopf=ry(k), schild=ry(z), **{f'f{i}': ry(z) for i in range(len(FRAGEN))}) for w, k, z in ((0, 0, 0), (17, 9, 6), (31, -9, 180), (49, 5, 174))]
 if __name__ == '__main__': W_.backe(int(os.environ.get('PUNKTE', 90000)), weit=.14, M=192).packe(sys.argv[1])

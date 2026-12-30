@@ -60,7 +60,7 @@ for kn in ('schale_l', 'schale_r'):
     W_.dazu(dreh(prof, 80, MESSING, .02, 2), kn, fein=.05, winkel=50)
 def gewicht(r, h): return dreh([(0, 0), (r, 0, r * .10), (r, h, r * .14), (r * .42, h + r * .06, r * .10), (r * .30, h + r * .26, r * .12), (r * .52, h + r * .46, r * .20), (r * .50, h + r * .66, r * .22), (0, h + r * .74)], 40, STAHL, n=3)
 boden_ = lambda x, z: np.interp(math.hypot(x, z), [0, .050, .099, .127], [T - .0245, T - .0215, T - .0112, T - .0012])
-for x, z, r, h in ((-.030, -.028, .0330, .056), (.046, -.012, .0250, .042), (-.012, .050, .0190, .030), (.036, .046, .0140, .021), (.066, .030, .0100, .015)): W_.dazu(gewicht(r, h).an((x, max(boden_(x, z), boden_(x + math.copysign(r, x), z)) - .0012, z)), 'schale_l', fein=.03)
+for i, (x, z, r, h) in enumerate(((-.030, -.028, .0330, .056), (.046, -.012, .0250, .042), (-.012, .050, .0190, .030), (.036, .046, .0140, .021), (.066, .030, .0100, .015))): W_.knoten(f'gew{i}', (x, max(boden_(x, z), boden_(x + math.copysign(r, x), z)) - .0012, z), 'schale_l'); W_.dazu(gewicht(r, h), f'gew{i}', fein=.03)
 # ------------------------------------------------------------------ Krone: Reif mit acht Zacken, Kugeln auf den Spitzen
 def krone(R0=.066, H=.034, Z=.050, n=8, d=.0030, seg=208):
     w = np.arange(seg) * 2 * math.pi / seg; f = np.abs(((w * n / (2 * math.pi)) % 1) - .5) * 2; oben = H + Z * f ** 1.45 * np.where((np.arange(seg) * n // seg + (((np.arange(seg) * n / seg) % 1) > .5)) % 2 == 0, 1., .66)   # hohe und niedrige Zacken im Wechsel
@@ -73,7 +73,8 @@ def krone(R0=.066, H=.034, Z=.050, n=8, d=.0030, seg=208):
     kug = [kugel(.0062 if i % 2 == 0 else .0046, 18, GOLD).an((r_(y) * math.cos(a), y + .0040, -r_(y) * math.sin(a))) for i, (a, y) in enumerate(sp)]
     return g, sum(kug), dreh([(R0 - .003, -.001), (R0 + .0040, -.001, .0014), (R0 + .0048, .0045, .002), (R0 + .0030, .0085, .0012), (R0 + .0012, .0095)], 96, GOLD, n=3), dreh([(R0 + .0008, H * .62), (R0 + .0034, H * .66, .0010), (R0 + .0034, H * .80, .0010), (R0 + .0008, H * .84)], 96, GOLD, n=2), sum(kugel(.0030, 10, GOLD).an(((R0 + .0024) * math.cos(a), H * .39, -(R0 + .0024) * math.sin(a))) for a in np.arange(28) * 2 * math.pi / 28)
 kr = rx(-7) @ ry(11)
-for i, t in enumerate(krone()): W_.dazu(t.an((.004, T - .0150, .004), kr), 'schale_r', fein=.03, winkel=(40, 60, 48, 48, 85)[i])
+W_.knoten('krone', (.004, T - .0150, .004), 'schale_r', kr)
+for i, t in enumerate(krone()): W_.dazu(t, 'krone', fein=.03, winkel=(40, 60, 48, 48, 85)[i])
 # ------------------------------------------------------------------ Wand hinter der Waage: senkrechte Lamellen, von unten warm gestreift
 for i in range(-19, 20): W_.dazu(platte(rechteck(.094, 3.0), (), .05, .012, WARMWAND, 1, hinten=False).an((i * .118, 1.502, -1.66)), fein=.42, eng=.2, ebene='hinten', winkel=60)
 W_.dazu(platte(rechteck(5.2, 3., 0), (), .01, 0, SCHWARZ, 1, hinten=False).an((0, 1.502, -1.70)), fein=.8, eng=.3, ebene='hinten')

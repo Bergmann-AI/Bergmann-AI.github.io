@@ -20,10 +20,29 @@
 (function () { try { var gl = document.createElement('canvas').getContext('webgl2'); if (gl) { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return; } } catch (e) {} document.documentElement.classList.add('no-3d'); })();
 /* Der Roboter (assets/3d/roboter.js) kommt nur, wo er laufen kann; die Klasse hält ihm vor dem ersten Zeichnen seinen Platz frei. */
 (function () { var d = document.documentElement, c = navigator.connection; if (!d.classList.contains('no-3d') && typeof DecompressionStream === 'function' && !(c && c.saveData)) d.classList.add('mit-roboter'); })();</script>
+<script>/* Schriftzug und Erde schon holen, während der Code noch lädt: scene.js nimmt genau diese Dateien (dieselben Bedingungen wie dort, „small“ und film.use) */
+(function () { if (document.documentElement.classList.contains('no-3d')) return; var m = function (q) { return matchMedia(q).matches; }, k = m('(max-width: 700px), (pointer: coarse)') ? '2k' : '4k';
+  var l = ['earth-day-' + k, 'earth-night-' + k, 'earth-clouds-' + k]; if (!m('(prefers-reduced-motion: reduce)')) l.unshift('film/word-' + (m('(max-aspect-ratio: 949/1000)') ? 'two' : 'one'));
+  l.forEach(function (n, i) { var e = document.createElement('link'); e.rel = 'preload'; e.as = 'fetch'; e.type = 'image/avif'; e.crossOrigin = 'anonymous'; e.fetchPriority = i || l.length < 4 ? 'low' : 'auto'; e.href = 'assets/3d/' + n + '.avif'; document.head.appendChild(e); }); })();</script>
 <link rel="icon" href="logo.webp" type="image/webp">
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/system.css">
+<!-- der Code der 3D-Szene auf einen Schlag statt Datei für Datei (Nummern wie in scene.js) -->
+<link rel="modulepreload" href="assets/3d/scene.js?v=5">
+<link rel="modulepreload" href="assets/3d/three.module.min.js">
+<link rel="modulepreload" href="assets/3d/film.js?v=5">
+<link rel="modulepreload" href="assets/3d/bloom.js?v=5">
+<link rel="modulepreload" href="assets/3d/gpu-upload.js?v=5">
+<link rel="modulepreload" href="assets/3d/roboter.js?v=5">
+<link rel="modulepreload" href="assets/3d/roboter-material.js?v=5">
+<link rel="modulepreload" href="assets/3d/roboter-wahl.js?v=5">
+<link rel="modulepreload" href="assets/3d/filmlicht.js?v=5">
+<link rel="modulepreload" href="assets/3d/textmaske.js?v=5">
+<link rel="modulepreload" href="assets/3d/welten.js?v=5">
+<link rel="modulepreload" href="assets/3d/welt.js?v=5">
+<link rel="modulepreload" href="assets/3d/welt-material.js?v=5">
+<link rel="modulepreload" href="assets/3d/welten-katalog.js?v=5">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
@@ -647,7 +666,8 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 <body>
 <svg class="verlauf-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="blau-24" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="21" y2="0"><stop offset="0" stop-color="#3b92f7"/><stop offset="1" stop-color="#0faefc"/></linearGradient><linearGradient id="blau-12" gradientUnits="userSpaceOnUse" x1="1.5" y1="0" x2="10.5" y2="0"><stop offset="0" stop-color="#3b92f7"/><stop offset="1" stop-color="#0faefc"/></linearGradient></defs></svg>
 <!-- Ansicht „Website“: unter der Wolken-Szene stehen die übrigen Abschnitte vor den lila Abendwolken des Inhabers statt vor der Erde (13.12.2026) -->
-<div class="lila-bg" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" decoding="async"></picture></div>
+<!-- loading="Lazy" mit großem L: assets/system.js stellt sonst nach dem Laden alle Bilder auf „sofort“, auch die verborgenen Bereiche -->
+<div class="lila-bg" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" loading="Lazy" decoding="async"></picture></div>
 <canvas id="earth3d" class="earth3d" aria-hidden="true"></canvas>
 <div class="earth3d-veil" aria-hidden="true"></div>
 <!-- type: software (AI service studio with its own software)
@@ -765,17 +785,17 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
       <div class="sky__stage">
         <p class="sr-only">Drei Website-Vorlagen als kurze Videos, je am Laptop und am Handy: für einen Privatjet-Anbieter, eine Getränkemarke und einen Solarbetrieb.</p>
         <div class="sky__media" aria-hidden="true">
-          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img class="sky__bg" src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img class="sky__bg" src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="Lazy" decoding="async"></picture>
         </div>
         <div class="sky__band" aria-hidden="true">
-        <div class="sky__panel sky__panel--quer" data-k="jet"><img class="sky__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-laptop.mp4"></video></div>
-        <div class="sky__panel sky__panel--hoch" data-k="jet"><img class="sky__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-handy.mp4"></video></div>
-        <div class="sky__panel sky__panel--quer" data-k="getraenk"><img class="sky__poster" src="assets/img/vorlagen/getraenk-laptop-600.webp" srcset="assets/img/vorlagen/getraenk-laptop-600.webp 600w, assets/img/vorlagen/getraenk-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/getraenk-laptop.mp4"></video></div>
-        <div class="sky__panel sky__panel--hoch" data-k="getraenk"><img class="sky__poster" src="assets/img/vorlagen/getraenk-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/getraenk-handy.mp4"></video></div>
-        <div class="sky__panel sky__panel--quer" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-laptop-600.webp" srcset="assets/img/vorlagen/solar-laptop-600.webp 600w, assets/img/vorlagen/solar-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-laptop.mp4"></video></div>
-        <div class="sky__panel sky__panel--hoch" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-handy-390.webp" alt="" width="390" height="844" loading="lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-handy.mp4"></video></div>
+        <div class="sky__panel sky__panel--quer" data-k="jet"><img class="sky__poster" src="assets/img/vorlagen/jet-laptop-600.webp" srcset="assets/img/vorlagen/jet-laptop-600.webp 600w, assets/img/vorlagen/jet-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="Lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-laptop.mp4"></video></div>
+        <div class="sky__panel sky__panel--hoch" data-k="jet"><img class="sky__poster" src="assets/img/vorlagen/jet-handy-390.webp" alt="" width="390" height="844" loading="Lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/jet-handy.mp4"></video></div>
+        <div class="sky__panel sky__panel--quer" data-k="getraenk"><img class="sky__poster" src="assets/img/vorlagen/getraenk-laptop-600.webp" srcset="assets/img/vorlagen/getraenk-laptop-600.webp 600w, assets/img/vorlagen/getraenk-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="Lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/getraenk-laptop.mp4"></video></div>
+        <div class="sky__panel sky__panel--hoch" data-k="getraenk"><img class="sky__poster" src="assets/img/vorlagen/getraenk-handy-390.webp" alt="" width="390" height="844" loading="Lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/getraenk-handy.mp4"></video></div>
+        <div class="sky__panel sky__panel--quer" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-laptop-600.webp" srcset="assets/img/vorlagen/solar-laptop-600.webp 600w, assets/img/vorlagen/solar-laptop-1200.webp 1200w" sizes="(max-width: 760px) 460px, 660px" alt="" width="600" height="375" loading="Lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-laptop.mp4"></video></div>
+        <div class="sky__panel sky__panel--hoch" data-k="solar"><img class="sky__poster" src="assets/img/vorlagen/solar-handy-390.webp" alt="" width="390" height="844" loading="Lazy" decoding="async"><video class="sky__film" muted playsinline loop preload="none" tabindex="-1" data-src="assets/video/vorlagen/solar-handy.mp4"></video></div>
         </div>
-        <div class="sky__front" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
+        <div class="sky__front" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/wolken-hoch-720.webp 720w, assets/img/himmel/wolken-hoch-1440.webp 1440w" sizes="100vw"><img src="assets/img/himmel/wolken-1600.webp" srcset="assets/img/himmel/wolken-1600.webp 1600w, assets/img/himmel/wolken-2560.webp 2560w" sizes="100vw" alt="" width="1600" height="900" loading="Lazy" decoding="async"></picture></div>
         <div class="sky__shade" aria-hidden="true"></div>
         <div class="sky__ui">
           <div class="wrap sky__wrap">
