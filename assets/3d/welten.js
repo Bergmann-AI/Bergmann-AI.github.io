@@ -3,9 +3,11 @@
    - Auftakt: Neben der Überschrift (Handy: darüber) ist Platz frei, dort steht die Figur ganz und hell.
    - Danach läuft der Text darüber: Die Kamera geht langsam näher heran, das Licht wird kleiner, hinter Buchstaben bleibt es dunkel (textmaske.js).
    - Wo zwei Bereiche aneinanderstoßen, fällt das Bild weich ins Schwarze.
+   - Ansicht „Website“ (himmel): Dahinter liegen die lila Abendwolken des Inhabers als scharfes Bild der Seite. Die Leinwand ist dann durchsichtig,
+     die Figuren stehen auf einem dunklen Spiegel über den Wolken, hinter Text legt die Leinwand Schatten.
    Was in den Welten steht und wie es sich bewegt: welten-katalog.js. Laden und Zeichnen: welt.js. Jede Welt lädt erst kurz bevor man sie sieht. */
 import * as THREE from './three.module.min.js';
-import { createWelt } from './welt.js?v=5';
+import { createWelt, WOLKEN } from './welt.js?v=5';
 import { WELTEN } from './welten-katalog.js?v=5';
 import { zeilenIn, maleMaske } from './textmaske.js?v=5';
 import { compileAhead } from './gpu-upload.js';
@@ -30,7 +32,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       // der freie Platz im Auftakt: rechts neben der Überschrift oder darüber (dann, wenn dort oben Luft gelassen ist)
       const z = zeilenIn(b.kopf), rechts = Math.max(0, ...z.map(l => l[0] + l[2])), kopfOben = Math.min(...z.map(l => l[1])) - b.oben, seite = cw / ch > 0.95 && rechts < cw * 0.64;
       b.feld = seite ? { l: Math.max(rechts + 20, cw * 0.44), r: cw - Math.max(12, cw * 0.02), o: kopfzeile + ch * 0.015, u: Math.min(ch * 0.95, b.kopf.getBoundingClientRect().bottom + y - b.oben + ch * 0.02) } : { l: 0, r: cw, o: kopfzeile + 6, u: Math.max(kopfzeile + 120, kopfOben - 10) };
-      b.seite = seite; b.mAlt = true;
+      b.seite = seite; b.mAlt = true; const kopfUnten = Math.max(0, ...z.map(l => l[1] + l[3])) - b.oben; b.kopfOrt = [seite ? b.feld.u / ch : kopfOben / ch, (kopfOben + kopfUnten) / 2 / ch, seite ? rechts / cw * 1.32 : 0];   // für den Schatten über den Abendwolken
     }
     reihe = bereiche.filter(b => b.an).sort((a, b) => a.oben - b.oben);
     erdeEnde = Math.max(0, ...['start', 'wegwahl'].map(i => document.getElementById(i)).filter(e => e && e.getClientRects().length).map(e => e.getBoundingClientRect().bottom + y));
@@ -51,7 +53,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   // Laden: Modell, Programme, dann eine Probe in ein winziges Bild, ein Netz je Bild, damit das Scrollen nicht stockt
   let kette = Promise.resolve();
   function lade(n) {
-    if (!WELTEN[n] || fertig.has(n)) return; const e = { w: null, stand: 'laedt', auf: 0 }; fertig.set(n, e);
+    if (!WELTEN[n] || fertig.has(n)) return; const e = { w: null, stand: 'laedt', auf: 0 }; fertig.set(n, e); if (root.dataset.weg === 'website') { WOLKEN.hole(); bloom.warmSky(); }
     kette = kette.then(() => new Promise(warte)).then(() => createWelt(renderer, n, { small, ...WELTEN[n].opt })).then(async w => {
       if (WELTEN[n].nach) await WELTEN[n].nach(w, { ...teile, renderer, small });
       bloom.warmLayer(); await Promise.all([compileAhead(renderer, w.vorn, w.kamera), compileAhead(renderer, w.hinten, w.kamera), bloom.warm()]); firstUse(w.stoffe); firstUse(bloom.materials);
@@ -70,11 +72,11 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
     aus.h = h0 * Math.exp(mix(mix(Math.log(erst.k), Math.log(m.k), a), Math.log(z.k), t)); return aus;
   }
 
-  const erg = { liste: [], erde: false, naht: [-9, -9], breit: NAHT, voll: false, grain: 0 };
-  function bild(dt) {
+  const erg = { liste: [], erde: false, naht: [-9, -9], breit: NAHT, voll: false, grain: 0, himmel: false, bereit: false };
+  function bild(dt, himmel = false) {   // himmel: vor den Abendwolken; dann bekommt auch ein Bereich ohne geladene Welt seinen Schatten hinter dem Text
     if (neu) messe(); zeit += dt; const y = scrollY, jetzt = performance.now(); tempo += ((y - y0) / ch / Math.max(dt, 0.004) - tempo) * Math.min(1, dt * 8); y0 = y;
     if (!maus) { zx = Math.sin(zeit * 0.31) * 0.55; zy = 0.25 + Math.sin(zeit * 0.23) * 0.35; } const g = 1 - Math.exp(-dt * 3.2); mx += (zx - mx) * g; my += (zy - my) * g;
-    erg.liste = []; erg.naht = [-9, -9]; let deckt = 0, z = 0; const da = [];
+    erg.liste = []; erg.naht = [-9, -9]; erg.himmel = himmel; let deckt = 0, z = 0; const da = []; if (himmel) { WOLKEN.hole(); bloom.warmSky(); WOLKEN.passe(cw, ch); }
     for (const b of reihe) {
       const o = b.oben - y, u = b.ende - y; if (o < ch * 2.4 && u > -ch * 0.6) lade(b.welt); if (u <= 1 || o >= ch - 1) continue; da.push(b);
       if (b.mAlt && jetzt - b.mZeit > 250) maskiere(b, jetzt);
@@ -82,18 +84,20 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
     for (const b of da) {
       const o = b.oben - y, u = b.ende - y, unten = 1 - Math.min(u, ch) / ch, oben = 1 - Math.max(o, 0) / ch; deckt += oben - unten;
       if (o > 1 && z < 2) erg.naht[z++] = oben; if (u < ch - 1 && z < 2 && !da.some(c => Math.abs(c.oben - b.ende) < 2)) erg.naht[z++] = unten;
-      const e = fertig.get(b.welt), k = WELTEN[b.welt]; if (!e || !e.w || erg.liste.length > 1) continue;
+      const e = fertig.get(b.welt), k = WELTEN[b.welt], gl = 0.5 * ch / b.mh, feld = { w: null, unten, oben, klar: 1, maske: b.bild, a: gl, b: 1 - (0.5 * ch + y - b.oben) / b.mh, da: 0, kopf: [1 - o / ch, ...b.kopfOrt] }; if (erg.liste.length > 1) continue;
+      if (!e || !e.w) { if (himmel) erg.liste.push(feld); continue; }
       const w = e.w, n = (b.ende - b.oben) / ch, q = Math.max(0, -o / ch); b.q = b.gesehen ? b.q + (q - b.q) * (1 - Math.exp(-dt * 7)) : q; b.gesehen = true; e.auf = Math.min(1, e.auf + (reduce ? 1 : dt / 1.1));
       const s = blick(b, k, b.q, n), zug = reduce ? 0 : o > 0 ? o * ZUG : u < ch ? (u - ch) * ZUG : 0; s.y -= 2 * zug / ch; if (!reduce) { s.az += mx * (k.schwenk || 3.5); s.el -= my * (k.schwenk || 3.5) * 0.45; }
       if (k.bewege) k.bewege(w, { t: zeit, dt, q: b.q, n, ein: clamp(1 - o / ch), mx, my, maus, tempo: reduce ? 0 : tempo, reduce, blick: s, hoch: !b.seite });
-      w.U.uHell.value = s.hell * sstep(0, 1, e.auf) * (k.hell || 1); w.U.uZeit.value = zeit; w.blick(s, cw / ch); w.licht(mx, my, reduce ? 0 : k.hand === undefined ? 0.4 : k.hand); w.stelle();
-      const gl = 0.5 * ch / b.mh; erg.liste.push({ w, unten, oben, klar: s.klar, maske: b.bild, a: gl, b: 1 - (0.5 * ch + y - b.oben) / b.mh });
+      const auf = sstep(0, 1, e.auf); w.himmel(himmel); if (k.himmel) k.himmel(w, himmel);
+      w.U.uHell.value = s.hell * (himmel ? 1 : auf) * (k.hell || 1); w.U.uZeit.value = zeit; w.blick(s, cw / ch); w.licht(mx, my, reduce ? 0 : k.hand === undefined ? 0.4 : k.hand); w.stelle();
+      feld.w = w; feld.klar = s.klar; feld.da = auf; erg.liste.push(feld);
     }
     // die Reihe ist nach Seite sortiert: der obere Bereich zuerst
-    erg.erde = y < erdeEnde; erg.voll = deckt > 0.999; erg.grain = (zeit * 60 % 61) * 1.7; return erg.liste.length || (da.length && !erg.erde) ? erg : null;
+    erg.bereit = da.every(b => b.bild); erg.erde = !himmel && y < erdeEnde; erg.voll = deckt > 0.999; erg.grain = (zeit * 60 % 61) * 1.7; return erg.liste.length || (da.length && !erg.erde) ? erg : null;
   }
   // wer eine Karte der Auswahl ansteuert, bekommt die erste Welt dieser Ansicht schon geladen
-  const ERSTE = { chatbot: 'helfer', buero: 'buero', n8n: 'bahn', preise: 'waage', umsehen: 'tresor' };
+  const ERSTE = { chatbot: 'helfer', buero: 'buero', n8n: 'bahn', preise: 'waage', umsehen: 'tresor', website: 'waage' };
   for (const art of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(art, e => { const k = e.target.closest && e.target.closest('[data-weg-wahl]'); if (k && ERSTE[k.dataset.wegWahl]) lade(ERSTE[k.dataset.wegWahl]); }, { passive: true });
   return { messe: spaeter, bild, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
 }

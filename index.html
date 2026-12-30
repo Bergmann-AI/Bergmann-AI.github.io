@@ -458,7 +458,12 @@ body { background: #02040b; }
 html[data-weg="website"] .lila-bg { display: block; }
 html.lila-on .lila-bg { opacity: 1; }
 .lila-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.lila-bg::after { content: ""; position: absolute; inset: 0; background: rgb(2 4 11 / var(--lila-dunkel, .72)); }
+.lila-bg::after { content: ""; position: absolute; inset: 0; background: #02040b; opacity: .72; transition: opacity .9s var(--ease-out); }
+/* 30.12.2026: vor den Wolken stehen die 3D-Figuren (scene.js). Die Leinwand ist dort durchsichtig und legt selbst Schatten hinter den Text,
+   darum dürfen die Wolken sonst heller leuchten. Ohne 3D bleibt alles wie vorher. */
+html.lila-3d .lila-bg::after { opacity: .34; }
+html.lila-on .earth3d { background: none; transition: none; }
+html.lila-on .earth3d:not(.ist-himmel) { visibility: hidden; }
 .no-3d body { background: #02040b url(assets/img/hero-earth-1600.webp) center top / cover fixed no-repeat; }
 .hero--space { background: transparent !important; }
 .hero--space::after { display: none; }
@@ -618,10 +623,10 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 </head>
 <body>
 <svg class="verlauf-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="blau-24" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="21" y2="0"><stop offset="0" stop-color="#3b92f7"/><stop offset="1" stop-color="#0faefc"/></linearGradient><linearGradient id="blau-12" gradientUnits="userSpaceOnUse" x1="1.5" y1="0" x2="10.5" y2="0"><stop offset="0" stop-color="#3b92f7"/><stop offset="1" stop-color="#0faefc"/></linearGradient></defs></svg>
-<canvas id="earth3d" class="earth3d" aria-hidden="true"></canvas>
-<div class="earth3d-veil" aria-hidden="true"></div>
 <!-- Ansicht „Website“: unter der Wolken-Szene stehen die übrigen Abschnitte vor den lila Abendwolken des Inhabers statt vor der Erde (13.12.2026) -->
 <div class="lila-bg" aria-hidden="true"><picture><source media="(max-aspect-ratio: 7/10)" srcset="assets/img/himmel/lila-hoch-940.webp 940w, assets/img/himmel/lila-hoch-1880.webp 1880w" sizes="100vw"><img src="assets/img/himmel/lila-1672.webp" srcset="assets/img/himmel/lila-1672.webp 1672w, assets/img/himmel/lila-3344.webp 3344w" sizes="100vw" alt="" width="1672" height="941" decoding="async"></picture></div>
+<canvas id="earth3d" class="earth3d" aria-hidden="true"></canvas>
+<div class="earth3d-veil" aria-hidden="true"></div>
 <!-- type: software (AI service studio with its own software)
      deal: hero collage, nav nav-centre, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark: client logo
      moments: none; effect: none (the network map is the page's own diagram world) -->

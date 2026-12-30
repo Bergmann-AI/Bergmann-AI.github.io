@@ -8,7 +8,7 @@ export const WELTEN = {
   /* Preise: Präzisionswaage, links Gewichte, rechts die Krone der Premium-Angebote */
   waage: {
     breite: 1.12, hell: 1.2,
-    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, wand: [.05, .95, .95, 1.0], spiegeltiefe: 5.5, eigen: { eigen: `
+    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, wand: [.05, .95, .95, 1.0], spiegeltiefe: 5.5, himmel: { rund: [0, 0, .30, 1.25] }, eigen: { weg: `(vM==18||vM==1)&&P.z<-1.5`, eigen: `
     if(m==17){ vec2 q=vec2(vP.x,.86-vP.y); float w=atan(q.x,q.y)*57.29578, r=length(q), n=floor(w+.5), d=abs(w-n)*.0174533*r, f=length(vec2(dFdx(w),dFdy(w)))*.0174533*r, g=max(length(vec2(dFdx(r),dFdy(r))),1e-6);
       bool gross=mod(abs(n)+.1,5.)<.5; float o=gross?.546:.532, b=gross?.00062:.00040, k=smoothstep(b+f*.7,b-f*.7,d)*smoothstep(-g,g,r-.514)*smoothstep(-g,g,o-r)*step(abs(n),8.5); k*=min(1.,b*2./max(f,1e-6));
       k=max(k,smoothstep(.0004+g,.0004-g,abs(r-.514))*step(abs(w),8.2)); farbe=mix(farbe,n==0.?vec3(.30,.02,.015):vec3(.012),k*.95); }   // Teilstriche auf dem Emailschild` } },
@@ -26,13 +26,15 @@ export const WELTEN = {
   /* Vertrauen: eine Tresortür. Beim Heranscrollen dreht der Schlüssel, das Handrad läuft, 24 Riegel fahren ein, die Tür schwingt auf */
   tresor: {
     breite: 1.16, hell: 1.15,
-    opt: { mitte: [0, .54, 0], ziel: [.02, .515, .04], hoehe: 1.06, wand: [.05, .62, .80, .75], pool: [.05, .1, .45, 1.5], spiegeltiefe: 4, werte: { uZug: 0, uOffen: 0 }, eigen: {
+    opt: { mitte: [0, .54, 0], ziel: [.02, .515, .04], hoehe: 1.06, wand: [.05, .62, .80, .75], pool: [.05, .1, .45, 1.5], spiegeltiefe: 4, himmel: { rund: [.05, .05, .35, 1.35] }, werte: { uZug: 0, uOffen: 0 }, eigen: {
+      weg: `vM==20`,
       vor: `const float RR=.232, LL=.060, T24=.26179939; float strecke(){ float s=RR*sin(uZug); return RR*cos(uZug)+sqrt(LL*LL-s*s); }`,
       bewegt: `{ int k=int(aE.w+.5); if(k==KN_RIEGEL||k==KN_LENKER){ float w=floor(atan(p.y,p.x)/T24+.5)*T24, s=strecke(); vec2 e=vec2(cos(w),sin(w));
         if(k==KN_RIEGEL) p.xy+=e*(s-RR-LL);                                    // der Riegel gleitet nach innen
         else { vec2 a=RR*vec2(cos(w+uZug),sin(w+uZug)), d=(s*e-a)/LL; float u=dot(p.xy,e)-RR, v=e.x*p.y-e.y*p.x; p.xy=a+d*u+vec2(-d.y,d.x)*v; u=dot(n.xy,e); v=e.x*n.y-e.y*n.x; n.xy=d*u+vec2(-d.y,d.x)*v; } } }   // der Lenker hängt zwischen Drehring und Riegel`,
       licht: `if(P.z>-.23){ V.y*=uOffen; B.y*=.15+.85*uOffen; } if(vM==13) V.y*=.09;                       // solange die Tür zu ist, kommt von innen kein Licht heraus`,
-      eigen: `if(m==4&&vW.z<-.5){ farbe=vec3(.34,.215,.095); f0*=.30; rau=.5; }   // die Schließfächer: mattes Messing` } },
+      eigen: `if(m==4&&vW.z<-.5){ farbe=vec3(.34,.215,.095); f0*=.30; rau=.5; }   // die Schließfächer: mattes Messing
+      if(uHimmel>0.&&uHinten>0.&&vW.z<-.2){ vec3 d=vW-uKam; vec2 q=(uKam+d*((-.10-uKam.z)/d.z)).xy-vec2(0.,.54); if(dot(q,q)>.24) discard; }   // ohne Wand sieht man den Raum nur durch die Öffnung` } },
     blicke: {
       quer: [{ az: -8, el: 5 }, { az: -24, el: 7, k: 1.35, hell: .55 }, { az: -34, el: 6, k: 1.5, hell: .5 }],
       hoch: [{ az: -9, el: 5 }, { az: -26, el: 7, k: 1.7, x: 0, y: .05, hell: .42 }, { az: -36, el: 6, k: 1.9, x: 0, y: 0, hell: .4 }]
@@ -48,10 +50,10 @@ export const WELTEN = {
      Augen, Kopf und Körper folgen der Maus nacheinander wie bei einem Lebewesen, die Lider blinzeln, das Rad hält ihn im Gleichgewicht */
   helfer: {
     breite: .98, hell: 1.2,
-    opt: { mitte: [0, .55, 0], ziel: [.09, .53, .03], hoehe: 1.12, pool: [0, 0, .7, 2.3], spiegeltiefe: 4.5, werte: { uPup: 0, uLidO: -.7, uLidU: .9 }, eigen: {
+    opt: { mitte: [0, .55, 0], ziel: [.09, .53, .03], hoehe: 1.12, pool: [0, 0, .7, 2.3], spiegeltiefe: 4.5, himmel: { rund: [0, 0, .22, 1.2] }, werte: { uPup: 0, uLidO: -.7, uLidU: .9 }, eigen: {
       vor: `out vec3 vS;`, licht: `vS=vM==7?(uKam-P)*mat3(M):vec3(0.,0.,1.); { int k=int(aE.w+.5); if(k==KN_LIDO_L||k==KN_LIDO_R||k==KN_LIDU_L||k==KN_LIDU_R){                    // die Lider: Licht wie auf der Stirn, zum Ring hin wird es dunkel
           float w=k==KN_LIDO_L||k==KN_LIDO_R?uLidO:uLidU, t=smoothstep(.010,.050,p.y*sin(w)+p.z*cos(w)); V=vec4(.78,.30,.30,.80)*t; B=vec4(.10,.03,.03,.10)*t; ao=.25+.75*t; } }
-        if(P.z<-.6&&vM!=13){ V*=vec4(.10,.035,.05,.30); B*=.16; }   // die vielen Fragen hinten bleiben im Dunkeln`, hilfen: `in vec3 vS;`,
+        if(P.z<-.6&&vM!=13){ V*=uHimmel>0.?vec4(.16,.10,.16,.20):vec4(.10,.035,.05,.30); B*=.16; if(uHimmel>0.) ao*=.38; }   // die vielen Fragen hinten bleiben im Dunkeln`, hilfen: `in vec3 vS;`,
       eigen: `if(m==13) farbe=vec3(.042);
       if(m==7){ ao=1.; L*=.55;                                                 // Auge: gewölbtes Glas, dahinter liegt die Iris aus Bernstein und eine Pupille wie ein kleines Objektiv
         const float R=.0520; vec3 q=normalize(vP), S=normalize(vS), d=refract(-S,q,.70); vec2 u=(vP.xy+d.xy*((R*.62-vP.z)/min(d.z,-.10)))/(R*.86);
@@ -157,15 +159,16 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
   /* Abschluss „… wo Sie Zeit sparen“: die Erde in einem Uhrwerk, die Zeiger zeigen die echte Uhrzeit des Besuchers */
   uhr: {
     breite: 1.06, hell: 1.35,
-    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0 },
+    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0, eigen: { licht: `if(uHimmel>0.&&uHinten>0.){ V*=.25; B*=.4; ao*=.55; }` } },   // vor den Abendwolken bleiben die großen Räder dunkel
     blicke: {
       quer: [{ az: -24, el: 7 }, { az: -34, el: 12, k: 1.12, hell: .7, klar: .6 }, { az: -34, el: 12, k: 1.12, hell: .7 }],
       hoch: [{ az: -22, el: 7 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }]
     },
     nach(W, { erde, sterne }) {
       W.erde = erde(.262, [-.93, .40, -.02]); W.erde.gruppe.position.set(...W.opt.mitte);   // die Sonne steht weit links: rechts ist Nacht, dort leuchten die Städte
-      W.erde.gruppe.rotation.z = -23.4 * Math.PI / 180; W.vorn.add(W.erde.gruppe); W.hinten.add(sterne(700));
+      W.erde.gruppe.rotation.z = -23.4 * Math.PI / 180; W.vorn.add(W.erde.gruppe); W.hinten.add(W.sterne = sterne(700));
     },
+    himmel(W, an) { W.sterne.visible = !an; },   // vor den Abendwolken keine Sterne
     bewege(W, z) {
       const j = new Date(), s = j.getSeconds() + j.getMilliseconds() / 1000, min = j.getMinutes() + s / 60, h = j.getHours() % 12 + min / 60, R = Math.PI / 180;
       // Sekundentakt: der Kranz rückt je Sekunde einen Zahn weiter, federt kurz nach

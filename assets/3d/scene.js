@@ -37,7 +37,7 @@ const small = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
 function fail() {
   if (root.classList.contains('no-3d')) return;
   const y = scrollY, h = intro && intro.offsetParent ? intro.offsetHeight : 0;
-  root.classList.add('no-3d');
+  root.classList.add('no-3d'); root.classList.remove('lila-3d');
   if (h && y > 0) scrollTo(0, Math.max(0, y - h));
 }
 
@@ -456,12 +456,14 @@ function start() {
     };
   })() : null;
 
-  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, robotOn = false, weltOn = false;
+  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, overClouds = false, robotOn = false, weltOn = false;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) last = performance.now(); });
   function frame(now) {
     if (!visible) return;
     // the sky stage of the websites (assets/himmel) fills the whole screen: nothing of the globe shows, nothing is drawn
-    if (root.classList.contains('sky-cover') || root.classList.contains('lila-on')) { covered = true; return; }
+    // view "Website" below that stage: the owner's evening clouds are the backdrop, a picture of the page; the canvas over them is see-through
+    const lila = root.classList.contains('lila-on');
+    if (root.classList.contains('sky-cover') || lila && !welten) { covered = true; return; }
     if (covered) { covered = false; last = now; }
     const ms = now - last;
     const dt = Math.min(0.05, ms / 1000); last = now;
@@ -471,6 +473,15 @@ function start() {
     if (uploads.length && uploads[0].step()) { uploads.shift(); if (!uploads.length) isReady(); }
     else if (uploads.length && uploads[0].failed) viaLoader();
     if (!reduce) T.value += dt;
+    EU.uReady.value = readyAt ? sstep(0, 700, performance.now() - readyAt) : 0;   // the earth fades in over real time once the maps are up
+    if (lila) {
+      const W = welten.bild(dt, true); robotOn = false; weltOn = !!(W && W.liste.length); bloom.focus = 1; renderer.setRenderTarget(null);
+      if (weltOn) bloom.render(null, null, null, null, W); else { renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.setClearColor(0x02040b, 1); }
+      if (!overClouds) { overClouds = true; canvas.classList.add('is-ready', 'ist-himmel'); }
+      if (W && W.bereit) root.classList.add('lila-3d');   // from here on the canvas lays the shade behind the text, the clouds may shine (index.html)
+      return;
+    }
+    if (overClouds) { overClouds = false; canvas.classList.remove('ist-himmel'); root.classList.remove('lila-3d'); }
     if (!born && film.ready) born = now;   // the word arrives once it is loaded
     auto = reduce ? 1 : born ? sstep(80, 1900, now - born) : 0;
     if (sTo) S = prox.s;
@@ -482,7 +493,6 @@ function start() {
     // every frame is drawn: the globe turns and follows the scroll at the display's full rate. While
     // the word shows, the globe goes into a texture first and the word is laid over it.
     if (S < FLIGHT[1] && !film.ready && !reduce) { syncUi(); return; }   // the word comes first
-    EU.uReady.value = readyAt ? sstep(0, 700, performance.now() - readyAt) : 0;   // the earth fades in over real time once the maps are up
     const film_ = film.ready && !reduce && film.showing(S, auto), W = welten && !film_ ? welten.bild(dt) : null;   // the worlds of the sections in view
     if (!W || W.erde) update3d(S, dt);
     robotOn = !!(robotReady && !(W && W.voll) && robot.update(dt, stage.zustand(S, vh)));
@@ -536,7 +546,7 @@ function start() {
 // no-3d steht schon, wenn die Prüfung im <head> kein WebGL2 fand: dann gar nicht erst versuchen
 if (!root.classList.contains('no-3d')) {
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });   // see-through only over the clouds of the view "Website", everywhere else every pixel is solid
   } catch (e) { fail(); }
 }
 if (renderer) { try { start(); } catch (e) { console.error(e); fail(); } }
