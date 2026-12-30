@@ -553,6 +553,17 @@ main > section#wegwahl { height: auto !important; min-height: 0; padding-top: cl
   .mit-roboter main > section.hero--space { min-height: 46vh; min-height: 46svh; }   /* the face needs room above the question: the way there stays short */
   .mit-roboter .wegwahl .section-head { min-height: 0; padding-top: 30vh; padding-top: 30svh; margin-bottom: var(--s-6); }
 }
+/* ---------- 3D worlds behind the sections (owner, 30.12.2026) ----------
+   the opening of a section leaves room for its figure: beside the heading on a laptop, above it on a phone (assets/3d/welten.js measures it) */
+main > section.section[data-welt], footer.closing[data-welt] { padding-top: 0; height: auto !important; min-height: 100vh; min-height: 100svh; }
+main > section[data-welt] > .wrap, footer.closing[data-welt] > .wrap { height: auto; }
+footer.closing[data-welt] > .wrap { display: block; }
+footer.closing[data-welt] .closing__links { margin-top: var(--s-8); }
+main > section[data-welt] .section-head, footer.closing[data-welt] .section-head--split { padding-top: calc(var(--nav) + 38vh); padding-top: calc(var(--nav) + 38svh); }
+@media (min-width: 900px) and (min-aspect-ratio: 96/100) {
+  main > section[data-welt] .section-head { width: 47%; min-height: 80vh; min-height: 80svh; padding-top: var(--nav); align-content: center; margin-bottom: var(--s-6); }
+  footer.closing[data-welt] .section-head--split { width: 47%; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding-top: var(--nav); display: grid !important; grid-template-columns: 1fr !important; align-content: center; justify-items: start; gap: var(--s-6); }
+}
 /* the n8n view: one line under the office heading, only there */
 .buero__einzeln { color: var(--p-muted); }
 /* in a view, the offer that fits it best comes first */
@@ -672,7 +683,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
     </div>
   </section>
 
-  <section class="section" id="vertrauen" aria-labelledby="vertrauen-h" data-baustein="vertrauen" data-baustein-name="Worauf Sie sich verlassen können">
+  <section class="section" id="vertrauen" data-welt="tresor" aria-labelledby="vertrauen-h" data-baustein="vertrauen" data-baustein-name="Worauf Sie sich verlassen können">
     <div class="wrap">
       <div class="section-head"><h2 id="vertrauen-h" data-reveal="lines">Worauf Sie sich verlassen können</h2></div>
       <div class="grid trust">
@@ -764,7 +775,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
   </section>
 
 
-  <section class="section" id="preise" aria-labelledby="preise-h" data-baustein="preise" data-baustein-name="Angebote und Preise">
+  <section class="section" id="preise" data-welt="waage" aria-labelledby="preise-h" data-baustein="preise" data-baustein-name="Angebote und Preise">
     <div class="wrap">
       <div class="section-head">
         <h2 id="preise-h" data-reveal="lines">Angebote und Preise. <span class="muted">Den Endpreis kennen Sie, bevor es losgeht.</span></h2>
@@ -790,7 +801,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
     </div>
   </section>
 
-  <section class="section" id="fragen" aria-labelledby="fragen-h" data-baustein="fragen" data-baustein-name="Häufige Fragen">
+  <section class="section" id="fragen" data-welt="helfer" aria-labelledby="fragen-h" data-baustein="fragen" data-baustein-name="Häufige Fragen">
     <div class="wrap">
       <div class="section-head"><h2 id="fragen-h" data-reveal="lines">Häufige Fragen</h2></div>
       <div class="faq" data-reveal-group>
@@ -812,7 +823,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h" data-adaptiv-nach-tor>
+<footer class="footer closing" id="contact" data-welt="uhr" aria-labelledby="close-h" data-adaptiv-nach-tor>
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
@@ -1387,7 +1398,7 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 <script type="module" src="assets/layout/layout.js"></script>
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="assets/3d/scene.js?v=4"></script>
+<script type="module" src="assets/3d/scene.js?v=5"></script>
 <script defer src="assets/himmel/himmel.js?v=2"></script>
 </body>
 </html>

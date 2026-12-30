@@ -2,6 +2,8 @@
    Anliegen tippt, das der Besucher wählt. Die Auswahl selbst bleibt in assets/adaptiv/adaptiv.js: Der Klick wird
    nur kurz angehalten (höchstens 0,4 s), bis der Finger die Scheibe berührt, dann läuft er unverändert weiter.
    Am Handy gibt es keine Maus: Dort zeigt er auf die Karte, die gerade in der Mitte des Bildschirms steht. */
+import { zeilenIn, maleMaske } from './textmaske.js?v=5';
+
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 // Helligkeit hinter den Texten der Auswahl: Kopf und Schultern im Licht, die Brust tritt zurück
@@ -14,20 +16,6 @@ export function createStage({ canvas, robot, reduce }) {
   const einstieg = { x: 0, y: 0.34, h: 0.33 }, platz = { x: 0.4, y: 0.45, h: 0.3 };   // wo der Kopf steht: im Einstieg und bei der Auswahl
   const karten = wahl ? [...wahl.querySelectorAll('[data-weg-wahl]')] : [];
   let cw = 1, ch = 1, wahlTop = 0, wahlEnde = 0, mitMaus = false, tastatur = null, tippt = null, karteAn = null;
-
-  // alle Textzeilen eines Bereichs: links, oben (auf der Seite, dort wo sie nach dem Einblenden stehen), Breite, Höhe, schon eingeblendet?
-  function zeilenIn(t) {
-    const z = [], r = document.createRange(), g = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), weg = new Map(); let n;
-    while ((n = g.nextNode())) {
-      if (!n.data.trim()) continue;
-      const wort = n.parentElement.closest('.rw'), e = n.parentElement.closest('[data-reveal]');
-      if (e && !weg.has(e)) weg.set(e, parseFloat((getComputedStyle(e).translate || '').split(' ')[1]) || 0);
-      const an = !e || e.classList.contains('is-in'), dy = scrollY - (e ? weg.get(e) : 0);
-      if (!wort) r.selectNodeContents(n);
-      for (const b of wort ? [wort.getBoundingClientRect()] : r.getClientRects()) if (b.width > 2) z.push([b.left, b.top + dy, b.width, b.height, an]);
-    }
-    return z;
-  }
 
   function messe() {
     messen();
@@ -52,7 +40,7 @@ export function createStage({ canvas, robot, reduce }) {
   /* Textmaske: jede eingeblendete Textzeile vom Seitenkopf bis zum Ende der Auswahl als weicher heller Fleck, klein gezeichnet.
      Gemessen wird nur, wenn sich am Text etwas geändert haben kann (Größe, Schrift geladen, eingeblendet), nicht im Takt der Bilder.
      Kommt Text dazu, blendet die neue Maske über die alte (roboter.js): So wird die Brust erst dunkel, wenn dort wirklich Text steht. */
-  const lein = document.createElement('canvas'), KL = 6; let m0 = 0, mh = 1, stand = '', geprueft = 0, alt = true;
+  const lein = document.createElement('canvas'); let m0 = 0, mh = 1, stand = '', geprueft = 0, alt = true;
   const messen = () => { alt = true; };
   if (window.ResizeObserver) { const w = new ResizeObserver(messen); [start, wahl, kopfzeile, ...karten].forEach(t => t && w.observe(t)); }
   if (document.fonts) { document.fonts.ready.then(messen); document.fonts.addEventListener('loadingdone', messen); }
@@ -67,15 +55,7 @@ export function createStage({ canvas, robot, reduce }) {
     // der Ausschnitt gilt für alle Zeilen, auch die noch verborgenen: Nur wenn er gleich bleibt, passen alte und neue Maske übereinander
     const a0 = Math.round(Math.min(...alle.map(z => z[1])) / 8) * 8 - 60, ah = Math.round(Math.max(...alle.map(z => z[1] + z[3])) / 8) * 8 + 60 - a0, gleich = a0 === m0 && ah === mh;
     m0 = a0; mh = ah;
-    lein.width = Math.ceil(cw / KL); lein.height = Math.min(2048, Math.ceil(mh / KL));
-    const c = lein.getContext('2d'), fy = lein.height / mh, weg = lein.width + 50;
-    c.fillStyle = '#000'; c.fillRect(0, 0, lein.width, lein.height); c.shadowOffsetX = weg; c.globalCompositeOperation = 'lighter';
-    // Rot eng um die Zeile, Grün weit und weich um den ganzen Textblock; nur der weiche Schatten ist zu sehen
-    // große Schrift bekommt einen größeren, weicheren Hof
-    for (const [farbe, weich, dx, dy] of [['#f00', 22, 9, 3], ['#0f0', 84, 30, 16]]) {
-      c.fillStyle = c.shadowColor = farbe;
-      for (const [x, y, b, h] of zeilen) { const g = clamp(h / 44, 1, 2); c.shadowBlur = weich * g / KL; c.fillRect((x - dx * g) / KL - weg, (y - dy - m0) * fy, (b + 2 * dx * g) / KL, (h + 2 * dy) * fy); }
-    }
+    maleMaske(lein, zeilen, m0, mh, cw);
     robot.text(lein, gleich);
   }
   const zeige = (x, y) => robot.zeige(x / cw * 2 - 1, 1 - y / ch * 2);

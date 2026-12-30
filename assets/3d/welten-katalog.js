@@ -1,0 +1,113 @@
+/* Was in den 3D-Welten steht: Ausschnitt, Kamera und Bewegung je Bereich. Die Modelle entstehen in welten/bau/<name>.py.
+   blicke: [Auftakt, hinter dem Text, Ende]; az und el in Grad, k = Größe gegenüber dem Auftakt, x und y = Mitte der Figur im Bild (-1..1), hell = Licht.
+   quer = Überschrift links, Figur rechts; hoch = Figur über der Überschrift (Handy). */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const feder = (z, ziel, w, d, dt) => { const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n; for (let i = 0; i < n; i++) { z.v += (w * w * (ziel - z.x) - 2 * d * w * z.v) * h; z.x += z.v * h; } return z.x; };   // schwingt ein
+
+export const WELTEN = {
+  /* Preise: Präzisionswaage, links Gewichte, rechts die Krone der Premium-Angebote */
+  waage: {
+    breite: 1.12, hell: 1.2,
+    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, wand: [.05, .95, .95, 1.0], spiegeltiefe: 5.5, eigen: { eigen: `
+    if(m==17){ vec2 q=vec2(vP.x,.86-vP.y); float w=atan(q.x,q.y)*57.29578, r=length(q), n=floor(w+.5), d=abs(w-n)*.0174533*r, f=length(vec2(dFdx(w),dFdy(w)))*.0174533*r, g=max(length(vec2(dFdx(r),dFdy(r))),1e-6);
+      bool gross=mod(abs(n)+.1,5.)<.5; float o=gross?.546:.532, b=gross?.00062:.00040, k=smoothstep(b+f*.7,b-f*.7,d)*smoothstep(-g,g,r-.514)*smoothstep(-g,g,o-r)*step(abs(n),8.5); k*=min(1.,b*2./max(f,1e-6));
+      k=max(k,smoothstep(.0004+g,.0004-g,abs(r-.514))*step(abs(w),8.2)); farbe=mix(farbe,n==0.?vec3(.30,.02,.015):vec3(.012),k*.95); }   // Teilstriche auf dem Emailschild` } },
+    blicke: {
+      quer: [{ az: -16, el: 6 }, { az: -36, el: 9, k: 1.45, hell: .55 }, { az: -58, el: 4, k: 1.7, hell: .5 }],
+      hoch: [{ az: -16, el: 6 }, { az: -32, el: 8, k: 1.9, x: 0, y: .05, hell: .5 }, { az: -60, el: 5, k: 2.3, x: 0, y: 0, hell: .45 }]
+    },
+    bewege(W, z) {
+      const s = W.stand || (W.stand = { b: { x: .11, v: 0 }, l: { x: 0, v: 0 }, r: { x: 0, v: 0 } });
+      if (z.reduce) s.b.x = .035;
+      else { s.b.v += clamp(z.tempo, -4, 4) * z.dt * .22; feder(s.b, .10 * (1 - sstep(.0, .75, z.q)) + z.mx * .016, 1.9, .16, z.dt); s.b.x = clamp(s.b.x, -.16, .16); feder(s.l, -s.b.v * .10, 5.1, .10, z.dt); feder(s.r, -s.b.v * .10, 5.1, .10, z.dt); }
+      W.kn.balken.rotation.z = s.b.x; W.kn.schale_l.rotation.z = -s.b.x + s.l.x; W.kn.schale_r.rotation.z = -s.b.x + s.r.x;
+    }
+  },
+  /* Vertrauen: eine Tresortür. Beim Heranscrollen dreht der Schlüssel, das Handrad läuft, 24 Riegel fahren ein, die Tür schwingt auf */
+  tresor: {
+    breite: 1.16, hell: 1.15,
+    opt: { mitte: [0, .54, 0], ziel: [.02, .515, .04], hoehe: 1.06, wand: [.05, .62, .80, .75], pool: [.05, .1, .45, 1.5], spiegeltiefe: 4, werte: { uZug: 0, uOffen: 0 }, eigen: {
+      vor: `const float RR=.232, LL=.060, T24=.26179939; float strecke(){ float s=RR*sin(uZug); return RR*cos(uZug)+sqrt(LL*LL-s*s); }`,
+      bewegt: `{ int k=int(aE.w+.5); if(k==KN_RIEGEL||k==KN_LENKER){ float w=floor(atan(p.y,p.x)/T24+.5)*T24, s=strecke(); vec2 e=vec2(cos(w),sin(w));
+        if(k==KN_RIEGEL) p.xy+=e*(s-RR-LL);                                    // der Riegel gleitet nach innen
+        else { vec2 a=RR*vec2(cos(w+uZug),sin(w+uZug)), d=(s*e-a)/LL; float u=dot(p.xy,e)-RR, v=e.x*p.y-e.y*p.x; p.xy=a+d*u+vec2(-d.y,d.x)*v; u=dot(n.xy,e); v=e.x*n.y-e.y*n.x; n.xy=d*u+vec2(-d.y,d.x)*v; } } }   // der Lenker hängt zwischen Drehring und Riegel`,
+      licht: `if(P.z>-.23){ V.y*=uOffen; B.y*=.15+.85*uOffen; } if(vM==13) V.y*=.09;                       // solange die Tür zu ist, kommt von innen kein Licht heraus`,
+      eigen: `if(m==4&&vW.z<-.5){ farbe=vec3(.34,.215,.095); f0*=.30; rau=.5; }   // die Schließfächer: mattes Messing` } },
+    blicke: {
+      quer: [{ az: -8, el: 5 }, { az: -24, el: 7, k: 1.35, hell: .55 }, { az: -34, el: 6, k: 1.5, hell: .5 }],
+      hoch: [{ az: -9, el: 5 }, { az: -26, el: 7, k: 1.7, x: 0, y: .05, hell: .42 }, { az: -36, el: 6, k: 1.9, x: 0, y: 0, hell: .4 }]
+    },
+    bewege(W, z) {
+      const s = W.stand || (W.stand = { a: 0 }), R = Math.PI / 180, ziel = clamp((z.ein - .30) / .55); if (z.reduce) s.a = 1; else s.a += clamp(ziel - s.a, -.42 * z.dt, .42 * z.dt);
+      const a = s.a, zug = sstep(.16, .62, a), auf = sstep(.56, 1, a) * 30 + 26 * sstep(0, 1.1, z.q) + (z.reduce ? 0 : z.mx * 1.2);
+      W.kn.schluessel.rotation.z = -sstep(0, .17, a) * 90 * R; W.kn.rad.rotation.z = -sstep(.12, .70, a) * 405 * R; W.kn.drehring.rotation.z = zug * 13 * R; W.U.uZug.value = zug * 13 * R;
+      W.kn.tuer.rotation.y = Math.max(0, auf * sstep(.56, .70, a)) * R; W.U.uOffen.value = sstep(2, 24, auf * sstep(.56, .70, a));
+    }
+  },
+  /* Häufige Fragen: ein kleiner Helfer auf einem Rad. Er winkt, schaut hoch zu seinem Schild und dreht es vom Fragezeichen zum Haken.
+     Augen, Kopf und Körper folgen der Maus nacheinander wie bei einem Lebewesen, die Lider blinzeln, das Rad hält ihn im Gleichgewicht */
+  helfer: {
+    breite: .98, hell: 1.2,
+    opt: { mitte: [0, .55, 0], ziel: [.09, .53, .03], hoehe: 1.12, pool: [0, 0, .7, 2.3], spiegeltiefe: 4.5, werte: { uPup: 0, uLidO: -.7, uLidU: .9 }, eigen: {
+      vor: `out vec3 vS;`, licht: `vS=vM==7?(uKam-P)*mat3(M):vec3(0.,0.,1.); { int k=int(aE.w+.5); if(k==KN_LIDO_L||k==KN_LIDO_R||k==KN_LIDU_L||k==KN_LIDU_R){                    // die Lider: Licht wie auf der Stirn, zum Ring hin wird es dunkel
+          float w=k==KN_LIDO_L||k==KN_LIDO_R?uLidO:uLidU, t=smoothstep(.010,.050,p.y*sin(w)+p.z*cos(w)); V=vec4(.78,.30,.30,.80)*t; B=vec4(.10,.03,.03,.10)*t; ao=.25+.75*t; } }
+        if(P.z<-.6&&vM!=13){ V*=vec4(.10,.035,.05,.30); B*=.16; }   // die vielen Fragen hinten bleiben im Dunkeln`, hilfen: `in vec3 vS;`,
+      eigen: `if(m==13) farbe=vec3(.042);
+      if(m==7){ ao=1.; L*=.55;                                                 // Auge: gewölbtes Glas, dahinter liegt die Iris aus Bernstein und eine Pupille wie ein kleines Objektiv
+        const float R=.0520; vec3 q=normalize(vP), S=normalize(vS), d=refract(-S,q,.70); vec2 u=(vP.xy+d.xy*((R*.62-vP.z)/min(d.z,-.10)))/(R*.86);
+        float r=length(u), p=fwidth(r)*.7+.004, w=atan(u.y,u.x), fern=1.-smoothstep(.03,.12,p), pu=.53+uPup;
+        float f=.5+.5*sin(w*47.+2.2*sin(w*9.)+4.*r), g=.5+.5*sin(w*113.+1.7*sin(w*17.)-6.*r), faser=mix(.5,f*.55+g*.45,fern);
+        vec3 ir=mix(vec3(.62,.36,.11),vec3(.24,.10,.028),smoothstep(pu,.92,r))*(.50+.95*faser)+vec3(.30,.20,.08)*(1.-smoothstep(pu,pu+.16,r))*(.4+faser); ir*=1.-.92*smoothstep(.80,.94,r);
+        float pup=1.-smoothstep(pu-p,pu+p,r), rand=smoothstep(.94-p,.94+p,r), ring=.6*exp(-pow((r-.31)/(.014+p),2.))+.4*exp(-pow((r-.18)/(.012+p),2.));
+        farbe=mix(mix(ir,vec3(.003),pup),vec3(.010)*(.6+.8*step(.5,fract(r*9.))),rand)+vec3(.09,.075,.055)*ring*pup; rau=.4; glut=ir*(1.-pup)*(1.-rand)*.055*min(uHell,1.); }` } },
+    blicke: {
+      quer: [{ az: -15, el: 5 }, { az: -30, el: 8, k: 1.5, hell: .55, y: -.12 }, { az: -40, el: 6, k: 1.7, hell: .5, y: -.12 }],
+      hoch: [{ az: -14, el: 5 }, { az: -28, el: 7, k: 1.9, x: -.1, y: -.05, hell: .42 }, { az: -40, el: 5, k: 2.2, x: -.1, y: -.05, hell: .4 }]
+    },
+    bewege(W, z) {
+      const R = Math.PI / 180, K = W.kn, f = () => ({ x: 0, v: 0 });
+      const s = W.stand || (W.stand = { t: 0, zu: 0, bl: 1, gier: f(), kg: f(), kn: f(), kr: f(), ag: 0, an: 0, dreh: f(), arm: f(), froh: 0, g: W.info.gruss, null: K.arm.quaternion.clone(), gruss: K.arm.quaternion.clone().fromArray(W.info.gruss.arm), achse: K.arm.position.clone().fromArray(W.info.gruss.achse), laengs: K.arm.position.clone().fromArray(W.info.gruss.laengs), flach: K.arm.position.clone().fromArray(W.info.gruss.flach), p: K.koerper.position.clone(), alt: z.t });
+      if (z.t - s.alt > .6 || z.ein < .12) { s.t = 0; s.dreh.x = s.dreh.v = 0; } s.alt = z.t; if (z.ein > .55) s.t += z.dt;
+      const t = z.reduce ? 9 : s.t, wink = sstep(.5, 1.0, t) * (1 - sstep(2.3, 2.9, t)), hoch = sstep(3.1, 3.4, t) * (1 - sstep(4.35, 4.7, t)), nick = t > 4.8 && t < 6 ? Math.sin((t - 4.8) / 1.2 * Math.PI * 2) * Math.sin((t - 4.8) / 1.2 * Math.PI) : 0;
+      // wohin er schaut: zum Besucher (Kamera), der Maus nach, und einmal hoch zum Schild
+      const b = z.blick, folg = z.reduce ? 0 : 1 - hoch, zg = b.az + clamp((z.mx - b.x) * 34, -46, 40) * folg * (z.maus ? 1 : .35) + hoch * (62 - b.az), zn = clamp((b.y + .34 - z.my) * 22, -16, 20) * folg * (z.maus ? 1 : .35) - 3 - hoch * 24;
+      if (z.reduce) { s.gier.x = b.az * .6; s.kg.x = b.az * .4; s.kn.x = -2; s.dreh.x = 1; }
+      else { feder(s.gier, clamp(zg, -60, 45) * .38, 2.2, .85, z.dt); feder(s.kg, clamp(zg - s.gier.x, -48, 48), 6.2, .78, z.dt); feder(s.kn, zn + nick * 9, 7, .75, z.dt); feder(s.kr, (t < 3 ? -7 * sstep(.2, .9, t) : 5 * hoch) + s.kg.v * .02, 4, .6, z.dt); feder(s.dreh, t > 3.55 ? 1 : 0, 6.5, .52, z.dt); feder(s.arm, wink, 7, .7, z.dt); }
+      const ag = clamp(zg - s.gier.x - s.kg.x, -15, 15), an = clamp(zn - s.kn.x, -11, 11), k = 1 - Math.exp(-z.dt * 26); s.ag += (ag - s.ag) * k; s.an += (an - s.an) * k;   // die Augen sind zuerst da, der Kopf zieht nach
+      // Gleichgewicht: das Rad rollt ein Stück vor und zurück, der Körper hält gegen
+      const u = z.reduce ? 0 : z.t, roll = Math.sin(u * 1.3) * .011 + Math.sin(u * .77 + 1) * .008, lehn = -Math.sin(u * 1.3 + .5) * .9 - s.kn.v * .012, g = s.gier.x * R;
+      s.p.set(Math.sin(g) * roll, .165, Math.cos(g) * roll); K.koerper.position.copy(s.p); K.rad.position.copy(s.p); K.koerper.rotation.set(lehn * R, g, Math.sin(u * .9) * .7 * R - s.gier.v * .02 * R, 'YXZ'); K.rad.rotation.set(roll / .165, g, 0, 'YXZ');
+      K.kopf.rotation.set(s.kn.x * R, s.kg.x * R, s.kr.x * R, 'YXZ'); for (const n of ['l', 'r']) K['auge_' + n].rotation.set(s.an * R, s.ag * R, 0, 'YXZ');
+      // Lidschlag; freut er sich, kommen die unteren Lider hoch
+      s.bl -= z.dt; if (s.bl < 0) { s.zu = .26; s.bl = Math.random() < .16 ? .3 : 2.4 + Math.random() * 3.6; } s.zu = Math.max(0, s.zu - z.dt); const zu = z.reduce ? 0 : s.zu > .19 ? (.26 - s.zu) / .07 : sstep(0, .16, s.zu); s.froh += ((t > 4.2 ? 1 : 0) - s.froh) * (1 - Math.exp(-z.dt * 6));
+      const lo = -45 + s.an * .7 - 9 * hoch - 4 * s.froh, lu = 60 + s.an * .25 - 15 * s.froh; for (const n of ['l', 'r']) { K['lido_' + n].rotation.set((lo + (10 - lo) * zu) * R, (n === 'l' ? -6 : 6) * R, (n === 'l' ? 5 : -5) * (1 - zu) * R, 'YXZ'); K['lidu_' + n].rotation.set((lu + (10 - lu) * zu) * R, (n === 'l' ? -6 : 6) * R, 0, 'YXZ'); } W.U.uPup.value = .03 * s.froh - .02 * hoch; W.U.uLidO.value = (lo + (10 - lo) * zu) * R; W.U.uLidU.value = (lu + (10 - lu) * zu) * R;
+      // Schild und Arme
+      K.schild.rotation.y = (s.dreh.x * 180 + Math.sin(u * .8) * 2.5) * R; K.schildarm.rotation.set((-lehn * .6 + Math.sin(u * 1.1) * .8) * R, 0, 0);
+const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions(s.null, s.gruss, w); K.arm.rotateOnAxis(s.achse, Math.sin(u * 1.2) * 2 * R); K.unterarm.quaternion.setFromAxisAngle(s.achse, s.g.beuge * w + (sw * 11 + Math.sin(u * 1.2 + .8) * 3 * (1 - w)) * R);
+      K.hand.quaternion.setFromAxisAngle(s.laengs, s.g.dreh * w); K.hand.rotateOnAxis(s.flach, Math.sin(u * 8.5 - .7) * w * 15 * R);
+    }
+  },
+  /* Abschluss „… wo Sie Zeit sparen“: die Erde in einem Uhrwerk, die Zeiger zeigen die echte Uhrzeit des Besuchers */
+  uhr: {
+    breite: 1.06, hell: 1.35,
+    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0 },
+    blicke: {
+      quer: [{ az: -24, el: 7 }, { az: -34, el: 12, k: 1.12, hell: .7, klar: .6 }, { az: -34, el: 12, k: 1.12, hell: .7 }],
+      hoch: [{ az: -22, el: 7 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }]
+    },
+    nach(W, { erde, sterne }) {
+      W.erde = erde(.262, [-.93, .40, -.02]); W.erde.gruppe.position.set(...W.opt.mitte);   // die Sonne steht weit links: rechts ist Nacht, dort leuchten die Städte
+      W.erde.gruppe.rotation.z = -23.4 * Math.PI / 180; W.vorn.add(W.erde.gruppe); W.hinten.add(sterne(700));
+    },
+    bewege(W, z) {
+      const j = new Date(), s = j.getSeconds() + j.getMilliseconds() / 1000, min = j.getMinutes() + s / 60, h = j.getHours() % 12 + min / 60, R = Math.PI / 180;
+      // Sekundentakt: der Kranz rückt je Sekunde einen Zahn weiter, federt kurz nach
+      const n = Math.floor(s), f = s - n, r = z.reduce ? 0 : 1 - Math.exp(-f * 16) * Math.cos(f * 38), takt = (j.getHours() * 3600 + j.getMinutes() * 60 + n + r) % 86400 * 2.5;
+      for (const x of W.info.raeder) W.kn[x.k].rotation.z = (x.w + x.u * takt) % 360 * R;
+      W.kn.stunde.rotation.z = -h * 30 * R; W.kn.minute.rotation.z = -min * 6 * R; W.kn.kugel.rotation.z = -(z.reduce ? n : s) * 6 * R;
+      W.kn.unruh.rotation.z = z.reduce ? .4 : Math.sin(s * Math.PI * 2) * 2.3;
+      W.kn.gross_a.rotation.z = z.t * .035; W.kn.gross_b.rotation.z = -z.t * .045;
+      W.erde.dreh(.6 + (z.reduce ? 0 : z.t * .05), W.kamera, W.U.uHell.value);
+    }
+  }
+};

@@ -21,9 +21,10 @@
    ?fps shows the frame rate and both resolutions. */
 import * as THREE from './three.module.min.js';
 import { createFilm, FLIGHT } from './film.js';
-import { createBloom } from './bloom.js?v=4';
-import { createRobot } from './roboter.js?v=4';
-import { createStage } from './roboter-wahl.js?v=4';
+import { createBloom } from './bloom.js?v=5';
+import { createRobot } from './roboter.js?v=5';
+import { createStage } from './roboter-wahl.js?v=5';
+import { createWelten } from './welten.js?v=5';
 import { decode, canStream, stripUploader, compileAhead } from './gpu-upload.js';
 
 const canvas = document.getElementById('earth3d');
@@ -74,6 +75,7 @@ function start() {
   // the robot in front of the earth; without DecompressionStream (old browsers) or on a data saver the page stays as it was
   const robot = root.classList.contains('mit-roboter') ? createRobot(renderer, { small, reduce }) : null;
   const stage = robot && createStage({ canvas, robot, reduce });
+  let welten = null;
   film.warm();
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 400);
@@ -168,6 +170,18 @@ function start() {
   }));
   earthTilt.add(atmo);
 
+  // the same earth, small, for a world behind a section (welten-katalog.js, uhr): own sun, drawn into the sharp layer, so its air must not touch the layer's coverage
+  function kleineErde(r, licht) {
+    const sun = { value: new THREE.Vector3(...licht).normalize() }, hell = { value: 1 }, kam = { value: new THREE.Vector3() }, mitte = { value: new THREE.Vector3() }, gruppe = new THREE.Group();
+    const m = earth.material.clone(); m.uniforms = { ...EU, sunDir: sun, uLights: { value: 1.25 }, uDay: hell }; const k = new THREE.Mesh(earth.geometry, m); k.scale.setScalar(r);
+    const a = atmo.material.clone(); a.uniforms = { sunDir: sun, uC: mitte, uReady: EU.uReady, uDay: hell, uR: { value: r } };
+    a.fragmentShader = a.fragmentShader.replace('uniform float uReady;', 'uniform float uReady, uDay, uR;').replace('max(b-1.,0.)', 'max(b/uR-1.,0.)*.55').replace('*dens*uReady', '*dens*uReady*uDay');
+    Object.assign(a, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
+    const l = new THREE.Mesh(atmo.geometry, a); l.scale.setScalar(r * 1.06); l.renderOrder = 2; gruppe.add(k, l); [k, l].forEach(x => { x.frustumCulled = false; });
+    return { gruppe, stoffe: [m, a], dreh(w, kamera, h) { k.rotation.y = w; hell.value = h; gruppe.updateMatrixWorld(true); gruppe.getWorldPosition(mitte.value); } };
+  }
+  const sterne = n => { const g = sky.children[0].geometry.clone(); g.setDrawRange(0, n); const p = new THREE.Points(g, sky.children[0].material); p.scale.setScalar(.3); p.frustumCulled = false; p.renderOrder = -9; return p; };
+
   /* ================= sun: soft glare beyond the limb and a star burst on it ================= */
   function spriteTex(draw) { const c = document.createElement('canvas'); c.width = c.height = 512; draw(c.getContext('2d'), 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; return t; }
   const glare = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -227,6 +241,7 @@ function start() {
     if (on) { introTop = intro.getBoundingClientRect().top + scrollY; introLen = Math.max(1, intro.offsetHeight - vh); }
     else { introTop = 0; introLen = 0; }
     if (stage) stage.messe();
+    if (welten) welten.messe();
   }
   function readScroll() {
     if (reduce) { target = 11; return; }
@@ -291,6 +306,8 @@ function start() {
   // a program's first use reads back its uniforms and attributes (a wait on the GPU): done here as well
   const firstUse = list => list.forEach(m => { const p = renderer.properties.get(m).currentProgram; if (p) { p.getUniforms(); p.getAttributes(); } });
   const mats = o => { const m = []; o.traverse(x => { if (x.material) m.push(x.material); }); return m; };
+  // the 3D worlds behind the sections (welten.js): each loads shortly before its section comes into view
+  if (document.querySelector('[data-welt]')) welten = createWelten({ renderer, canvas, bloom, small, reduce, firstUse, teile: { erde: kleineErde, sterne }, fehler: e => { if (/[?&]debug\b/.test(location.search)) console.error(e); } });
   idle(() => {
     update3d(10.6, 0);
     compileAhead(renderer, scene, camera).then(() => {
@@ -374,7 +391,6 @@ function start() {
     EU.uDay.value = 1 - 0.35 * depth;
     bgSpin += dt * 0.032 * (reduce ? 0 : 1);   // the earth turns all the time
     earth.rotation.y = 3.5 + bgSpin + T.value * 0.004;
-    EU.uReady.value = readyAt ? sstep(0, 700, performance.now() - readyAt) : 0;   // fades in over real time once the maps are up
     shotAt(g);
     camera.position.copy(camPos); camera.up.copy(camU); camera.lookAt(look.copy(camPos).add(camF));
     camera.updateMatrixWorld();
@@ -391,12 +407,12 @@ function start() {
      With and without the robot are two different loads, each keeps its own step. The display's frame time is
      what frames take when they come in time (a low percentile of recent intervals). */
   const STEPS = [[1, 2], [1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];   // [earth, robot's layer]; step 0: the layer finer than the screen (bloom.js, fine), only for the robot on screens with big pixels
-  const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
+  const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), welt: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
   function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); }   // without the robot his layer keeps its size: nothing is allocated when he comes back
   if (/[?&]gov=fein\b/.test(location.search)) bloom.setLayer(2);
-  function governor(now, ms, robotOn) {
+  function governor(now, ms, robotOn, weltOn) {
     if (reduce || gov.off) return;
-    const l = robotOn ? gov.robot : gov.earth, h = gov.hist;
+    const l = weltOn ? gov.welt : robotOn ? gov.robot : gov.earth, h = gov.hist;
     if (l !== gov.now) { if (robotOn && !l.at) l.step = gov.earth.step; gov.now = l; l.at = now; h.length = 0; setStep(l.step, robotOn); return; }
     if (ms > 250) { h.length = 0; return; }   // a hidden tab or a long task says nothing about the GPU
     h.push(ms); if (h.length > 60) h.shift();
@@ -409,7 +425,7 @@ function start() {
       else return;
       if (now - l.up < 5000) l.wait = Math.min(120000, l.wait * 2.5);   // the last try upwards did not hold
     } else if (late < 0.04 && h.length >= 60 && l.step > 1 && now - l.at > l.wait) { l.step--; l.up = now; }
-    else if (late < 0.04 && h.length >= 40 && l.step === 1 && l === gov.robot && now - l.at > (l.wait > 4000 ? l.wait : 1200) && bloom.fine > 1 && gpu.room(goal)) { l.step = 0; l.up = now; }
+    else if (late < 0.04 && h.length >= 40 && l.step === 1 && l !== gov.earth && now - l.at > (l.wait > 4000 ? l.wait : 1200) && bloom.fine > 1 && gpu.room(goal)) { l.step = 0; l.up = now; }
     else return;
     l.at = now; h.length = 0; setStep(l.step, robotOn);
   }
@@ -440,7 +456,7 @@ function start() {
     };
   })() : null;
 
-  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, robotOn = false;
+  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, robotOn = false, weltOn = false;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) last = performance.now(); });
   function frame(now) {
     if (!visible) return;
@@ -450,7 +466,7 @@ function start() {
     const ms = now - last;
     const dt = Math.min(0.05, ms / 1000); last = now;
     if (meter) meter(now);
-    governor(now, ms, robotOn);
+    governor(now, ms, robotOn || weltOn, weltOn);
     // the earth pictures go up a strip per frame, one picture after the other
     if (uploads.length && uploads[0].step()) { uploads.shift(); if (!uploads.length) isReady(); }
     else if (uploads.length && uploads[0].failed) viaLoader();
@@ -466,17 +482,20 @@ function start() {
     // every frame is drawn: the globe turns and follows the scroll at the display's full rate. While
     // the word shows, the globe goes into a texture first and the word is laid over it.
     if (S < FLIGHT[1] && !film.ready && !reduce) { syncUi(); return; }   // the word comes first
-    update3d(S, dt);
-    robotOn = !!(robotReady && robot.update(dt, stage.zustand(S, vh)));
-    bloom.focus = robotOn ? robot.da : 0; starDpr.value = bloom.pixelRatio;   // the camera pulls its focus from the earth to the robot
-    if (film.ready && !reduce && film.showing(S, auto)) {
+    EU.uReady.value = readyAt ? sstep(0, 700, performance.now() - readyAt) : 0;   // the earth fades in over real time once the maps are up
+    const film_ = film.ready && !reduce && film.showing(S, auto), W = welten && !film_ ? welten.bild(dt) : null;   // the worlds of the sections in view
+    if (!W || W.erde) update3d(S, dt);
+    robotOn = !!(robotReady && !(W && W.voll) && robot.update(dt, stage.zustand(S, vh)));
+    weltOn = !!(W && W.liste.length);
+    bloom.focus = weltOn ? 1 : robotOn ? robot.da : 0; starDpr.value = bloom.pixelRatio;   // the camera pulls its focus from the earth to the robot
+    if (film_) {
       bloom.render(scene, camera, live);
       renderer.setRenderTarget(null); renderer.clear();
       film.render(S, auto, T.value, live.texture, bloom.glow, live.width, live.height);
     } else {
       renderer.setRenderTarget(null); renderer.clear();
       const probe = robotOn && gov.robot.step === 1 && robot.auftritt > 0.4; if (probe) gpu.begin();   // measured once he fills the picture
-      bloom.render(scene, camera, null, robotOn ? robot : null);
+      bloom.render(scene, camera, null, robotOn ? robot : null, W);
       if (probe) gpu.end();
     }
     if (++frames === 2) canvas.classList.add('is-ready');
@@ -503,10 +522,11 @@ function start() {
     scene.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { if (x.map) x.map.dispose(); x.dispose(); }); });
     earthTex.forEach(t => t.dispose());
     if (robot) robot.dispose();
+    if (welten) welten.dispose();
     film.dispose(); bloom.dispose(); live.dispose(); renderer.dispose();
   });
   window.__scene = {
-    robot, get robotReady() { return robotReady; },
+    robot, welten, get robotReady() { return robotReady; },
     get S() { return S; }, get target() { return target; }, get ready() { return ready; }, get uploading() { return uploads.length; }, get quality() { return bloom.quality; }, get layer() { return bloom.layerRatio; }, get step() { return gov.now ? gov.now.step : 0; }, get fadeIn() { return EU.uReady.value; },
     set: s => { target = S = prox.s = s; if (sTo) sTo(s, s); },
     snap: () => { readScroll(); S = prox.s = target; if (sTo) sTo(target, target); }
