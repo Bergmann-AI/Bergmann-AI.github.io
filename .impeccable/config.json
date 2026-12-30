@@ -463,6 +463,18 @@
         "value": "archivo",
         "createdAt": "2026-12-22T19:00:00.000Z",
         "reason": "Vorlage vorlagen/autohaus hat eine eigene Welt wie burger/parfum/luxus-scroll; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "familjen grotesk",
+        "createdAt": "2026-12-30T12:37:39.204Z",
+        "reason": "Agent: Vorlage vorlagen/dach-solar hat eine eigene Schriftwelt (Fantasie-Marke Amsel); DESIGN.md im Repo beschreibt nur die Bergmann-AI-Seite"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "amsel ersatz",
+        "createdAt": "2026-12-30T12:37:39.215Z",
+        "reason": "Agent: Ersatzschrift (local Arial mit angepassten Maßen) der Vorlage vorlagen/dach-solar, verhindert Springen beim Laden; DESIGN.md beschreibt nur die Bergmann-AI-Seite"
       }
     ]
   },
