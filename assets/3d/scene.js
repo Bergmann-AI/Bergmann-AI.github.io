@@ -74,7 +74,7 @@ function start() {
   const film = createFilm(renderer);
   // the robot in front of the earth; without DecompressionStream (old browsers) or on a data saver the page stays as it was
   const robot = root.classList.contains('mit-roboter') ? createRobot(renderer, { small, reduce }) : null;
-  const stage = robot && createStage({ canvas, robot, reduce });
+  const stage = robot && createStage({ canvas, robot, reduce }); if (robot) bloom.schrift(robot.maske);
   let welten = null;
   film.warm();
   const scene = new THREE.Scene();
@@ -332,7 +332,7 @@ function start() {
   let robotAsked = false;
   function loadRobot() {
     if (!robot || robotAsked) return; robotAsked = true;
-    idle(() => robot.lade().then(() => { bloom.warmLayer(robot.maske); return Promise.all([compileAhead(renderer, robot.scene, robot.camera), bloom.warm()]); }).then(async () => {
+    idle(() => robot.lade().then(() => { bloom.warmLayer(); return Promise.all([compileAhead(renderer, robot.scene, robot.camera), bloom.warm()]); }).then(async () => {
       firstUse(robot.materialien()); firstUse(bloom.materials);
       // the dress rehearsal, one mesh per frame: the buffers go up in small portions
       const rt = new THREE.WebGLRenderTarget(4, 4), parts = []; robot.scene.traverse(o => { if (o.isMesh) parts.push([o, o.visible, o.frustumCulled]); });
@@ -520,6 +520,7 @@ function start() {
     if (inWorld !== !!(W && !W.erde)) { inWorld = !inWorld; canvas.classList.toggle('ist-welt', inWorld); }   // for assets/himmel/himmel.js: only the earth steps back when the stage of the websites comes in
     if (!W || W.erde) update3d(S, dt);
     robotOn = !!(robotReady && !(W && W.voll) && robot.update(dt, stage.zustand(S, vh)));
+    if (stage && !robotOn && !film_ && (!W || W.erde)) stage.schatten(scrollY, dt);   // the earth alone behind the choice: its text keeps its shade
     weltOn = !!(W && W.liste.length);
     bloom.focus = weltOn ? 1 : robotOn ? robot.da : 0; starDpr.value = bloom.pixelRatio;   // the camera pulls its focus from the earth to the robot
     if (film_) {

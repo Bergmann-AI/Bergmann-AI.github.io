@@ -85,8 +85,11 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     fragmentShader: `uniform sampler2D tA, tC; uniform float w, wc; varying vec2 vUv;
       void main(){ gl_FragColor=vec4(texture2D(tA,vUv).rgb*w+texture2D(tC,vUv).rgb*wc,1.); }`
   });
-  const withLayer = `uniform sampler2D tL, tSoft, uMaske, uMaskeAlt, uMaskeA, uMaskeB; uniform vec4 uText, uFeldA, uFeldB; uniform vec3 uNaht; uniform vec2 uKlar; uniform vec3 uFein; uniform vec2 uLens, uSoft;
+  const text = `uniform sampler2D uMaske, uMaskeAlt; uniform vec4 uText;
       float grenze(float l, float g, float t){ l/=g; l*=l; return mix(1.,pow(1.+l*l,-.25),t); }
+      vec2 schrift(){ if(uText.z<=0.) return vec2(0.); vec2 o=vec2(vUv.x,(vUv.y*2.-1.)*uText.x+uText.y), t=texture2D(uMaske,o).rg; return uText.w<1.?mix(texture2D(uMaskeAlt,o).rg,t,uText.w*uText.w*(3.-2.*uText.w)):t; }   // where text stands: tight at the letters, wide around the block
+      `;
+  const withLayer = `${text}uniform sampler2D tL, tSoft, uMaskeA, uMaskeB; uniform vec4 uFeldA, uFeldB; uniform vec3 uNaht; uniform vec2 uKlar; uniform vec3 uFein; uniform vec2 uLens, uSoft;
       vec4 weich(vec2 u){   // the small soft picture enlarged with a smooth curve (cubic, in four reads), so no pixel grid shows
         vec2 p=u*uSoft-.5, f=fract(p), g=1.-f, a=g*g*g/6., b=(4.-6.*f*f+3.*f*f*f)/6., d=f*f*f/6., m=a+b, n=1.-m, i=p-f, v=(i-.5+b/m)/uSoft, w=(i+1.5+d/n)/uSoft;
         return (texture2D(tSoft,v)*m.x+texture2D(tSoft,vec2(w.x,v.y))*n.x)*m.y+(texture2D(tSoft,vec2(v.x,w.y))*m.x+texture2D(tSoft,w)*n.x)*n.y; }`;
@@ -96,7 +99,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
           r=clamp(r+(r*4.-a-b-d-e)*uFein.z,min(r,min(min(a,b),min(d,e))),max(r,max(max(a,b),max(d,e))));
         }`;
   const compShader = layer => `uniform sampler2D tScene, tGlow; uniform float strength, fade; varying vec2 vUv;
-      ${layer ? withLayer : ''}
+      ${layer ? withLayer : text}
       void main(){
         ${layer ? `vec4 r=texture2D(tL,vUv);
         ${lesen}
@@ -106,14 +109,15 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
         float y=vUv.y*2.-1.; vec2 t=vec2(0.); bool welt=(vUv.y>uFeldA.z&&vUv.y<uFeldA.w)||(vUv.y>uFeldB.z&&vUv.y<uFeldB.w);
         if(vUv.y>uFeldA.z&&vUv.y<uFeldA.w) t=texture2D(uMaskeA,vec2(vUv.x,y*uFeldA.x+uFeldA.y)).rg;        // a section with its own world: its own mask
         else if(vUv.y>uFeldB.z&&vUv.y<uFeldB.w) t=texture2D(uMaskeB,vec2(vUv.x,y*uFeldB.x+uFeldB.y)).rg;
-        else if(uText.z>0.){ vec2 o=vec2(vUv.x,y*uText.x+uText.y); t=texture2D(uMaske,o).rg; if(uText.w<1.) t=mix(texture2D(uMaskeAlt,o).rg,t,uText.w*uText.w*(3.-2.*uText.w)); }
+        else t=schrift();
         t=min(vec2(1.),t*vec2(1.55,1.18)); float l=dot(r.rgb,vec3(.25,.65,.10));
         r.rgb*=grenze(l,.34,t.y); l=dot(r.rgb,vec3(.25,.65,.10)); r.rgb*=grenze(l,.18,t.x);
         c=c*(1.-r.a)+r.rgb;` : 'vec3 c=texture2D(tScene,vUv).rgb;'}
         c+=texture2D(tGlow,vUv).rgb*strength;
         ${layer ? `if(welt){ l=dot(c,vec3(.25,.65,.10)); c*=grenze(l,.30,t.y); }   // a world behind a block of text: the whole block lies in soft shade, so no edge shows around the lines
-        l=dot(c,vec3(.25,.65,.10)); c*=grenze(l,.25,t.x);   // city lights and the bright rim of the globe stay behind the letters too
-        c*=min(smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.x)),smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.y)));   // where two sections meet` : ''}
+        l=dot(c,vec3(.25,.65,.10)); c*=grenze(l,welt?.25:.20,t.x);   // city lights and the bright rim of the globe stay behind the letters too
+        c*=min(smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.x)),smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.y)));   // where two sections meet`
+        : 'if(uText.z>0.) c*=grenze(dot(c,vec3(.25,.65,.10)),.20,min(1.,schrift().r*1.55));   // the globe alone: its bright rim stays behind the letters'}
         vec3 x=max(c-.8,0.); c=c-x+.22*(1.-exp(-x/.22));
         vec2 q=vUv-.5; c*=1.-.28*dot(q,q);
         c=mix(vec3(.008,.016,.043),c,fade);
@@ -145,8 +149,8 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
         gl_FragColor=c;
       }`;
   const leer = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); leer.needsUpdate = true;   // no text
-  const comp = new THREE.ShaderMaterial({ ...base, uniforms: { tScene: { value: rtScene.texture }, tGlow: { value: null }, strength: { value: strength }, fade: { value: 1 } }, fragmentShader: compShader(false) });
-  const compLayer = new THREE.ShaderMaterial({ ...base, uniforms: { ...comp.uniforms, tL: { value: rtLayer.texture }, tSoft: { value: rtSoft.texture }, uSoft: { value: new THREE.Vector2(1, 1) }, uLens: { value: new THREE.Vector2() }, uFein: { value: new THREE.Vector3() }, uMaske: { value: leer }, uMaskeAlt: { value: leer }, uText: { value: new THREE.Vector4(1, 0, 0, 1) },
+  const comp = new THREE.ShaderMaterial({ ...base, uniforms: { tScene: { value: rtScene.texture }, tGlow: { value: null }, strength: { value: strength }, fade: { value: 1 }, uMaske: { value: leer }, uMaskeAlt: { value: leer }, uText: { value: new THREE.Vector4(1, 0, 0, 1) } }, fragmentShader: compShader(false) });
+  const compLayer = new THREE.ShaderMaterial({ ...base, uniforms: { ...comp.uniforms, tL: { value: rtLayer.texture }, tSoft: { value: rtSoft.texture }, uSoft: { value: new THREE.Vector2(1, 1) }, uLens: { value: new THREE.Vector2() }, uFein: { value: new THREE.Vector3() },
     uMaskeA: { value: leer }, uMaskeB: { value: leer }, uFeldA: { value: new THREE.Vector4(1, 0, 9, 9) }, uFeldB: { value: new THREE.Vector4(1, 0, 9, 9) }, uNaht: { value: new THREE.Vector3(-9, -9, 0.1) }, uKlar: halfLayer.uniforms.uKlar }, fragmentShader: compShader(true) });
   halfLayer.uniforms.uFeldA = compLayer.uniforms.uFeldA; halfLayer.uniforms.uFeldB = compLayer.uniforms.uFeldB;
   const compSky = new THREE.ShaderMaterial({ ...base, uniforms: { ...compLayer.uniforms, uDa: { value: new THREE.Vector2() }, uKopfA: { value: new THREE.Vector4() }, uKopfB: { value: new THREE.Vector4() }, uKante: { value: 9 } }, fragmentShader: skyShader }); let skyOn = false;
@@ -188,7 +192,8 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     get fine() { return fine(); },
     get layerRatio() { return renderer.getPixelRatio() * rtLayer.width / size.x; },
     setLayer(k) { if (k === layer) return; layer = k; if (layerOn) { sizeLayer(); renderer.initRenderTarget(rtLayer); } },
-    warmLayer(mask) { if (mask) Object.assign(compLayer.uniforms, mask); if (layerOn) return; layerOn = true; sizeLayer(); [rtLayer, rtHalf, rtSoft].forEach(r => renderer.initRenderTarget(r)); },
+    schrift(mask) { Object.assign(comp.uniforms, mask); Object.assign(compLayer.uniforms, mask); },   // where text stands over the earth and the robot (roboter-wahl.js)
+    warmLayer() { if (layerOn) return; layerOn = true; sizeLayer(); [rtLayer, rtHalf, rtSoft].forEach(r => renderer.initRenderTarget(r)); },
     // the focus: 0 on the globe, 1 on the robot. Once the globe is soft it is drawn with fewer pixels (a smaller part of the same target: nothing is allocated on the way)
     set focus(f) { focus = Math.min(1, Math.max(0, f)); far = focus >= 0.25 ? FAR : 1; },
     // the see-through composite is only compiled where the clouds are the backdrop (view "Website")
@@ -208,6 +213,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     //   an entry may come without a world while that is still loading (w null): a dark room. himmel: see-through over the page's clouds, there it is only its text's shade. kante: lower edge of a stage above the first section, 9 without
     render(scene, camera, target = null, over = null, welten = null) {
       const lay = over || welten, k = lay ? far : 1, w = Math.round(sw * k), h = Math.round(sh * k), teil = (rt, t, b, y) => { const u = Math.round(t.unten * y); rt.scissorTest = true; rt.scissor.set(0, u, b, Math.round(t.oben * y) - u); renderer.setRenderTarget(rt); renderer.clear(); };
+      const schrift = comp.uniforms.uMaske.value; comp.uniforms.uText.value.z = !target && (over || !welten || welten.erde) && schrift && schrift !== leer ? 1 : 0;
       const sky = !!(welten && welten.himmel); if (sky) renderer.setClearColor(0x000000, 0);
       rtScene.viewport.set(0, 0, w, h); rtScene.scissorTest = false; renderer.setRenderTarget(rtScene); renderer.clear(); if (!welten || welten.erde) renderer.render(scene, camera); else if (!welten.voll) renderer.render(nichts, cam);   // even an empty picture has to be resolved, or the last frame stays
       if (welten) for (const t of welten.liste) if (t.w || !sky) { teil(rtScene, t, w, h); renderer.render(t.w ? t.w.hinten : nichts, t.w ? t.w.kamera : cam); }
@@ -219,7 +225,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
           if (!over && da < 0.999) { rtLayer.scissorTest = false; renderer.setRenderTarget(rtLayer); renderer.render(nichts, cam); }
         }
         renderer.setClearColor(clear, 1); rtScene.scissorTest = rtLayer.scissorTest = false;
-        const u = compLayer.uniforms, l = welten ? welten.liste : []; u.uText.value.z = over && u.uMaske.value !== leer ? 1 : 0;
+        const u = compLayer.uniforms, l = welten ? welten.liste : [];
         for (const [i, m, f] of [[0, u.uMaskeA, u.uFeldA], [1, u.uMaskeB, u.uFeldB]]) { const t = l[i]; if (t) { m.value = t.maske || leer; f.value.set(t.a, t.b, t.unten, t.oben); } else f.value.set(1, 0, 9, 9); }
         u.uKlar.value.set(l[0] ? l[0].klar : 1, l[1] ? l[1].klar : 1); const weg = l.some(t => t.klar < 0.999);
         if (sky && l[0]) { const v = compSky.uniforms, z = l[1] || l[0]; v.uDa.value.set(l[0].da, z.da); v.uKopfA.value.set(...l[0].kopf); v.uKopfB.value.set(...z.kopf); v.uKante.value = welten.kante; }

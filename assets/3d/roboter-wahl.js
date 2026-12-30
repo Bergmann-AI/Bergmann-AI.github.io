@@ -58,6 +58,8 @@ export function createStage({ canvas, robot, reduce }) {
     maleMaske(lein, zeilen, m0, mh, cw);
     robot.text(lein, gleich);
   }
+  // die Maske an ihre Stelle rücken. scene.js ruft das auch, wenn hinter der Auswahl nur die Erde steht (der Roboter lädt noch oder ist schon gegangen)
+  function schatten(y, dt) { maske(performance.now()); robot.lage(0.5 * ch / mh, 1 - (0.5 * ch + y - m0) / mh, dt); }
   const zeige = (x, y) => robot.zeige(x / cw * 2 - 1, 1 - y / ch * 2);
   // Zielpunkt auf einer Karte: beim Anfang des Titels, damit der Finger den Text nicht verdeckt
   function kartenPunkt(k) { const b = (k.querySelector('.weg__titel') || k).getBoundingClientRect(); return [Math.min(b.right + 26, b.left + b.width * 0.5 + 90), b.top + b.height * 0.55]; }
@@ -83,14 +85,14 @@ export function createStage({ canvas, robot, reduce }) {
   }, true);
 
   return {
-    messe,
+    messe, schatten,
     // Zustand für dieses Bild; S ist der Zeitwert der Seite (scene.js)
     zustand(S, vh) {
       const y = scrollY, rest = wahlEnde - y;
       const w = wahlTop === Infinity ? 0 : 1 - sstep(0.30, 0.86, (wahlTop - y) / vh);
       // ohne Bewegung steht er nur hinter der Auswahl, nicht hinter der Überschrift
       const da = S > 8.2 && rest > vh * 0.30 && (!reduce || w > 0.6);
-      if (da) { maske(performance.now()); robot.lage(0.5 * ch / mh, 1 - (0.5 * ch + y - m0) / mh); }
+      if (da) schatten(y);
       // Handy: laufen die Karten über das Gesicht, tritt es zurück
       const ueber = cw / ch < 0.95 ? sstep(0.02, 0.30, (y - wahlTop + (nav ? nav.offsetHeight : 0)) / vh) : 0;
       // niedrige Bildschirme: scrollt die Auswahl weiter, geht er ein Stück mit nach oben

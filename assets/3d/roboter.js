@@ -427,7 +427,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   }
 
   return {
-    scene, camera, maske: maskeU, resize, lade, update, text, lage(a, b) { maskeU.uText.value.x = a; maskeU.uText.value.y = b; },
+    scene, camera, maske: maskeU, resize, lade, update, text, lage(a, b, dt = 0) { const u = maskeU.uText.value; u.x = a; u.y = b; u.w = Math.min(1, u.w + dt / 0.3); },   // dt: nur wenn er selbst nicht läuft (update)
     get ready() { return fertig; }, get da() { return F.da.x; }, get grain() { return reduce ? 1 : (zeit * 60 | 0) % 97 * 7.13; }, get auftritt() { return auftritt; },
     // Zeiger in Bildkoordinaten -1..1 (y nach oben)
     zeige(x, y) { maus.x = clamp(x, -1.05, 1.05); maus.y = clamp(y, -1.05, 1.05); maus.an = true; },

@@ -28,7 +28,7 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 | `welt.js` | ein Modell laden und zeichnen |
 | `welt-material.js`, `filmlicht.js` | Messing, Stahl, Lack, Holz, Papier; Lampen, Spiegelungen, Filmkurve |
 | `roboter-buero.js` | der große Roboter am Schreibtisch |
-| `textmaske.js` | hält das Bild hinter Buchstaben dunkel, damit Text lesbar bleibt |
+| `textmaske.js` | hält das Bild hinter Buchstaben dunkel, damit Text lesbar bleibt: in den Welten, hinter dem Roboter und vor der Erde allein, solange er noch lädt |
 | `bloom.js` | setzt alles zusammen: Figur scharf, Raum dahinter weich, Filmkorn |
 | `karten.py` | verpackt Erdkarten und Schriftzug als AVIF |
 
