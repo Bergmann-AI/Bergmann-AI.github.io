@@ -429,7 +429,7 @@ function start() {
      what frames take when they come in time (a low percentile of recent intervals). */
   const STEPS = [[1, 2], [1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];   // [earth, robot's layer]; step 0: the layer finer than the screen (bloom.js, fine), only for the robot on screens with big pixels
   const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), welt: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
-  function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); }   // without the robot his layer keeps its size: nothing is allocated when he comes back
+  function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); if (welten) welten.sparen(k > 4); }   // without the robot his layer keeps its size: nothing is allocated when he comes back; on the two lowest steps the figures lose their reflection in the floor
   if (/[?&]gov=fein\b/.test(location.search)) bloom.setLayer(2);
   function governor(now, ms, robotOn, weltOn) {
     if (reduce || gov.off) return;
@@ -444,7 +444,7 @@ function start() {
       if (l.step < STEPS.length - 1) l.step = Math.min(STEPS.length - 1, l.step + (med > goal * 2.2 ? 2 : 1));
       else if (late > 0.5 && DPR > 1.25) { DPR = DPR > 2 ? 2 : Math.max(1, DPR * 0.75); renderer.setPixelRatio(DPR); cw = 0; resize(); }   // the last resort: the canvas itself
       else return;
-      if (now - l.up < 5000) l.wait = Math.min(120000, l.wait * 2.5);   // the last try upwards did not hold
+      if (now - l.up < 5000) { l.wait = Math.min(120000, l.wait * 2.5); l.up = -1e9; }   // the last try upwards did not hold
     } else if (late < 0.04 && h.length >= 60 && l.step > 1 && now - l.at > l.wait) { l.step--; l.up = now; }
     else if (late < 0.04 && h.length >= 40 && l.step === 1 && l !== gov.earth && now - l.at > (l.wait > 4000 ? l.wait : 1200) && bloom.fine > 1 && gpu.room(goal)) { l.step = 0; l.up = now; }
     else return;

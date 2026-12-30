@@ -618,9 +618,9 @@ html[data-weg="website"] #fragen { --bh: url(assets/3d/welten/bild/helfer-wolken
 html[data-weg="website"] #contact { --bh: url(assets/3d/welten/bild/uhr-wolken-hoch.webp); --bq: url(assets/3d/welten/bild/uhr-wolken-quer.webp); }
 html:not(.mit-roboter) [data-welt], html.no-3d [data-welt], [data-welt].ohne-welt { isolation: isolate; background: #02040b !important; }
 html[data-weg="website"] [data-welt] { background: none !important; }
-html:not(.mit-roboter) [data-welt]::before, html.no-3d [data-welt]::before, [data-welt].ohne-welt::before { --hoch: calc(var(--nav) + 43vh); --rand: calc(50% - var(--hoch) * .4643);
+html:not(.mit-roboter) [data-welt]::before, html.no-3d [data-welt]::before, [data-welt].ohne-welt::before { --hoch: calc(var(--nav) + 43vh); --rand: calc(50% - var(--hoch) * .4643); --saum: calc(var(--rand) + 28px + max(0px, var(--rand)) * .4);   /* the sides fade out, wider where there is room (tablet) */
   content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: var(--hoch); pointer-events: none;
-  background: linear-gradient(90deg, #02040b var(--rand), rgb(2 4 11 / 0) calc(var(--rand) + 28px), rgb(2 4 11 / 0) calc(100% - var(--rand) - 28px), #02040b calc(100% - var(--rand))), var(--bh) center top / auto 100% no-repeat;
+  background: linear-gradient(90deg, #02040b var(--rand), rgb(2 4 11 / 0) var(--saum), rgb(2 4 11 / 0) calc(100% - var(--saum)), #02040b calc(100% - var(--rand))), var(--bh) center top / auto 100% no-repeat;
   -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 84%, rgb(0 0 0 / 0)); mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 84%, rgb(0 0 0 / 0)); }
 html[data-weg="website"] [data-welt]::before { background: var(--bh) center top / auto 100% no-repeat !important; -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 74%, rgb(0 0 0 / 0) 92%) !important; mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 74%, rgb(0 0 0 / 0) 92%) !important; }
 @media (min-width: 900px) and (min-aspect-ratio: 96/100), (min-width: 640px) and (max-height: 500px) {

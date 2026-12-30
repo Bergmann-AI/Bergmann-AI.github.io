@@ -141,7 +141,7 @@ const bild = (mitte, raum) => `
       vec3 h=uHand.xyz-vW; float d2=dot(h,h), k=uHand.w/(d2+.02)*ao; h/=sqrt(d2); c+=uHandF*farbe*max(dot(N,h),0.)*k*.3183*(1.-FL);
       float q=lack>0.?lrau:rau, s=min(.5/(q*q*q*q+.0008),260.); c+=uHandF*(lack>0.?vec3(FL):F)*s*.1592*exp(-s*(1.-dot(lack>0.?R:Rb,h)))*k*dk;
     }
-    float tief=uSpiegel>0.?exp(-max(vW.y-uGrund,0.)*SPIEGELTIEFE):1.; if(uHimmel<=0.) c*=tief;                    // im matten Boden verliert sich das Spiegelbild mit der Höhe
+    float tief=uSpiegel>0.?uSpiegel*exp(-max(vW.y-uGrund,0.)*SPIEGELTIEFE):1.; if(uHimmel<=0.) c*=tief;                    // im matten Boden verliert sich das Spiegelbild mit der Höhe
     c=film(c*uHell*BELICHTUNG)+glut; if(m==12) c=film(uLeucht*(.35+.65*x)*uHell);
     if(m==13){ deckung=uHimmel>0.?boden(vW.xz):1.-smoothstep(uPool.z,uPool.w,length(vW.xz-uPool.xy)); c*=deckung; deckung*=1.-pow(clamp(.045+.90*pow(1.-nv,4.),0.,1.),.45); }   // Boden: läuft weich aus, darunter scheint das Spiegelbild
     if(uHimmel>0.&&uSpiegel>0.){ vec2 f=mix(uKam.xz,vW.xz,(uGrund-uKam.y)/(vW.y-uKam.y)); deckung=boden(f); c=mix(himmel(vO),c,tief)*deckung; }   // über den Wolken: dahinter liegt der Himmel im Boden

@@ -79,6 +79,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
     aus.h = h0 * Math.exp(mix(mix(Math.log(erst.k), Math.log(m.k), a), Math.log(z.k), t)); return aus;
   }
 
+  let sparsam = false;   // langsames Gerät: ohne Spiegelbild im Boden (governor in scene.js)
   const erg = { liste: [], erde: false, naht: [-9, -9], breit: NAHT, voll: false, grain: 0, himmel: false, bereit: false };
   function bild(dt, himmel = false) {   // himmel: vor den Abendwolken; auch ein Bereich ohne geladene Welt hat dort seinen Schatten hinter dem Text
     if (neu) messe(); if (!reduce) zeit += dt; const y = scrollY, jetzt = performance.now(); tempo += ((y - y0) / ch / Math.max(dt, 0.004) - tempo) * Math.min(1, dt * 8); y0 = y;
@@ -98,7 +99,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       if (!reduce) { s.az += mx * (k.schwenk || 3.5) - g.x * (k.dreht || 1); s.el = Math.max(1.5, s.el - my * (k.schwenk || 3.5) * 0.45 + g.y); w.raum(-g.x * (k.dreht || 1) * 0.72); }
       if (k.bewege) k.bewege(w, { t: zeit, dt, q: b.q, n, ein: clamp(1 - o / ch), mx, my, maus, tempo: reduce ? 0 : tempo, reduce, blick: s, hoch: !b.seite, griff: g, gelesen: b.marken.length ? b.marken.filter(m => m < -o / ch + 0.66).length / b.marken.length : 0 });
       const auf = sstep(0, 1, e.auf); w.himmel(himmel); if (k.himmel) k.himmel(w, himmel);
-      w.U.uHell.value = s.hell * (himmel ? 1 : auf) * (k.hell || 1); w.U.uZeit.value = zeit; w.blick(s, cw / ch); w.licht(mx, my, reduce ? 0 : k.hand === undefined ? 0.4 : k.hand); w.stelle();
+      w.U.uHell.value = s.hell * (himmel ? 1 : auf) * (k.hell || 1); w.U.uZeit.value = zeit; w.blick(s, cw / ch); w.licht(mx, my, reduce ? 0 : k.hand === undefined ? 0.4 : k.hand); w.spiegel(e.sp = e.sp === undefined ? +!sparsam : e.sp + (!sparsam - e.sp) * Math.min(1, dt * 2)); w.stelle();
       feld.w = w; feld.klar = s.klar; feld.da = auf; erg.liste.push(feld);
       if (griff) griff.melde({ b, x: (s.x + 1) / 2 * cw, y: (1 - s.y) / 2 * ch, w: s.h * ch * k.breite / 2, h: s.h * ch / 2, klar: s.klar, da: auf, steht: o <= 1 && b.q < 0.03, unten: b.feld.u });
     }
@@ -110,5 +111,5 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   // wer eine Karte der Auswahl ansteuert, bekommt die erste Welt dieser Ansicht schon geladen
   const ERSTE = { chatbot: 'helfer', buero: 'buero', n8n: 'bahn', preise: 'waage', umsehen: 'tresor', website: 'waage' };
   for (const art of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(art, e => { const k = e.target.closest && e.target.closest('[data-weg-wahl]'); if (k && ERSTE[k.dataset.wegWahl]) lade(ERSTE[k.dataset.wegWahl]); }, { passive: true });
-  return { messe: spaeter, bild, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, griff, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
+  return { messe: spaeter, bild, sparen(an) { sparsam = an; }, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, griff, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
 }

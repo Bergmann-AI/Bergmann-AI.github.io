@@ -59,10 +59,11 @@ export async function createWelt(renderer, name, { small = false, eigen, kapseln
   };
   if (netze.vorn) netz('vorn', vorn, false);
   if (netze.hinten) netz('hinten', hinten, false).renderOrder = 1;
-  if (info.boden !== null) for (const g of Object.keys(netze)) netz(g, hinten, true);
+  let spiegelFigur = null; if (info.boden !== null) for (const g of Object.keys(netze)) { const m = netz(g, hinten, true); if (g === 'vorn') spiegelFigur = m; }
   const Z = v3(ziel), licht = [info.farben, (himmel.farben || [[1.0, .91, .82], [1.70, 1.0, .64], [.74, .74, 1.42], [.92, .84, .98]])].map(l => l.map(v3)), um = [v3(info.himmel), v3(himmel.um || [.060, .040, .062])]; let spiegelBoden = null;
   return {
     name, info, opt, kn, U, vorn, hinten, kamera, stoffe, ziel: Z, hoehe,
+    spiegel(k) { const m = spiegelFigur; if (m) { m.visible = k > .01; m.material.uniforms.uSpiegel.value = Math.max(.01, k); } },   // Stärke des Spiegelbilds der Figur im Boden; 0 spart fast die Hälfte der Punkte (langsame Geräte), der Hintergrund spiegelt sich weiter
     /* az, el: Blickrichtung in Grad; h: Höhe der Figur im Bild (Anteil), x, y: wohin ihre Mitte rückt (-1..1) */
     blick({ az = 0, el = 8, h = .7, x = 0, y = 0, fov = 26, rolle = 0 }, aspekt) {
       const a = az * D2R, e = el * D2R, d = hoehe / (h * 2 * Math.tan(fov * D2R / 2)); kamera.fov = fov; kamera.aspect = aspekt; kamera.updateProjectionMatrix(); kamera.projectionMatrix.elements[8] = -x; kamera.projectionMatrix.elements[9] = -y; kamera.projectionMatrixInverse.copy(kamera.projectionMatrix).invert();
