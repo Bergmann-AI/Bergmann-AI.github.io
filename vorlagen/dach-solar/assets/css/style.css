@@ -199,7 +199,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 
 /* Schichten */
 .schichten { margin-top: 28px; }
-.schichten li { padding: 13px 0; border-top: 1px solid rgb(29 26 21 / .24); font-size: 17px; line-height: 1.42; color: var(--ink); text-wrap: balance; }
+.schichten li { padding: 13px max(0px, calc(100% - 26em)) 13px 0; border-top: 1px solid rgb(29 26 21 / .24); font-size: 17px; line-height: 1.42; color: var(--ink); text-wrap: balance; }
 .schichten li:last-child { border-bottom: 1px solid rgb(29 26 21 / .24); }
 .schichten strong { font-weight: 650; }
 .film-an .schichten li { opacity: 0; transform: translateY(12px); transition: opacity 280ms ease-out, transform 380ms var(--ease); }
@@ -595,7 +595,7 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .wort__ziegel, .wort__marke { width: 28px; height: 32px; }
   .zaehler { font-size: 72px !important; }
   .schichten { margin-top: 12px; }
-  .schichten li { padding: 5px 0; font-size: 15px; line-height: 1.3; }
+  .schichten li { padding-block: 5px; font-size: 15px; line-height: 1.3; }
   .film-an .tageszeit { display: none; }
   .s-start__text { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-bottom: 24px; }
   .s-start h1 { font-size: 32px; }
