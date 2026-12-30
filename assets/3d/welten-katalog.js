@@ -75,13 +75,13 @@ export const WELTEN = {
       const b = z.blick, folg = z.reduce ? 0 : 1 - hoch, zg = b.az + clamp((z.mx - b.x) * 34, -46, 40) * folg * (z.maus ? 1 : .35) + hoch * (62 - b.az), zn = clamp((b.y + .34 - z.my) * 22, -16, 20) * folg * (z.maus ? 1 : .35) - 3 - hoch * 24;
       if (z.reduce) { s.gier.x = b.az * .6; s.kg.x = b.az * .4; s.kn.x = -2; s.dreh.x = 1; }
       else { feder(s.gier, clamp(zg, -60, 45) * .38, 2.2, .85, z.dt); feder(s.kg, clamp(zg - s.gier.x, -48, 48), 6.2, .78, z.dt); feder(s.kn, zn + nick * 9, 7, .75, z.dt); feder(s.kr, (t < 3 ? -7 * sstep(.2, .9, t) : 5 * hoch) + s.kg.v * .02, 4, .6, z.dt); feder(s.dreh, t > 3.55 ? 1 : 0, 6.5, .52, z.dt); feder(s.arm, wink, 7, .7, z.dt); }
-      const ag = clamp(zg - s.gier.x - s.kg.x, -15, 15), an = clamp(zn - s.kn.x, -11, 11), k = 1 - Math.exp(-z.dt * 26); s.ag += (ag - s.ag) * k; s.an += (an - s.an) * k;   // die Augen sind zuerst da, der Kopf zieht nach
+      const ag = clamp(zg - s.gier.x - s.kg.x, -15, 15), an = clamp(zn - s.kn.x, -11, 11), k = z.reduce ? 1 : 1 - Math.exp(-z.dt * 26); s.ag += (ag - s.ag) * k; s.an += (an - s.an) * k;   // die Augen sind zuerst da, der Kopf zieht nach
       // Gleichgewicht: das Rad rollt ein Stück vor und zurück, der Körper hält gegen
       const u = z.reduce ? 0 : z.t, roll = Math.sin(u * 1.3) * .011 + Math.sin(u * .77 + 1) * .008, lehn = -Math.sin(u * 1.3 + .5) * .9 - s.kn.v * .012, g = s.gier.x * R;
       s.p.set(Math.sin(g) * roll, .165, Math.cos(g) * roll); K.koerper.position.copy(s.p); K.rad.position.copy(s.p); K.koerper.rotation.set(lehn * R, g, Math.sin(u * .9) * .7 * R - s.gier.v * .02 * R, 'YXZ'); K.rad.rotation.set(roll / .165, g, 0, 'YXZ');
       K.kopf.rotation.set(s.kn.x * R, s.kg.x * R, s.kr.x * R, 'YXZ'); for (const n of ['l', 'r']) K['auge_' + n].rotation.set(s.an * R, s.ag * R, 0, 'YXZ');
       // Lidschlag; freut er sich, kommen die unteren Lider hoch
-      s.bl -= z.dt; if (s.bl < 0) { s.zu = .26; s.bl = Math.random() < .16 ? .3 : 2.4 + Math.random() * 3.6; } s.zu = Math.max(0, s.zu - z.dt); const zu = z.reduce ? 0 : s.zu > .19 ? (.26 - s.zu) / .07 : sstep(0, .16, s.zu); s.froh += ((t > 4.2 ? 1 : 0) - s.froh) * (1 - Math.exp(-z.dt * 6));
+      s.bl -= z.dt; if (s.bl < 0) { s.zu = .26; s.bl = Math.random() < .16 ? .3 : 2.4 + Math.random() * 3.6; } s.zu = Math.max(0, s.zu - z.dt); const zu = z.reduce ? 0 : s.zu > .19 ? (.26 - s.zu) / .07 : sstep(0, .16, s.zu); s.froh += ((t > 4.2 ? 1 : 0) - s.froh) * (z.reduce ? 1 : 1 - Math.exp(-z.dt * 6));
       const lo = -45 + s.an * .7 - 9 * hoch - 4 * s.froh, lu = 60 + s.an * .25 - 15 * s.froh; for (const n of ['l', 'r']) { K['lido_' + n].rotation.set((lo + (10 - lo) * zu) * R, (n === 'l' ? -6 : 6) * R, (n === 'l' ? 5 : -5) * (1 - zu) * R, 'YXZ'); K['lidu_' + n].rotation.set((lu + (10 - lu) * zu) * R, (n === 'l' ? -6 : 6) * R, 0, 'YXZ'); } W.U.uPup.value = .03 * s.froh - .02 * hoch; W.U.uLidO.value = (lo + (10 - lo) * zu) * R; W.U.uLidU.value = (lu + (10 - lu) * zu) * R;
       // Schild und Arme
       K.schild.rotation.y = (s.dreh.x * 180 + Math.sin(u * .8) * 2.5) * R; K.schildarm.rotation.set((-lehn * .6 + Math.sin(u * 1.1) * .8) * R, 0, 0);
@@ -171,7 +171,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
     },
     himmel(W, an) { W.sterne.visible = !an; },   // vor den Abendwolken keine Sterne
     bewege(W, z) {
-      const j = new Date(), s = j.getSeconds() + j.getMilliseconds() / 1000, min = j.getMinutes() + s / 60, h = j.getHours() % 12 + min / 60, R = Math.PI / 180;
+      const j = new Date(), s = z.reduce ? 0 : j.getSeconds() + j.getMilliseconds() / 1000, min = j.getMinutes() + s / 60, h = j.getHours() % 12 + min / 60, R = Math.PI / 180;
       // Sekundentakt: der Kranz rückt je Sekunde einen Zahn weiter, federt kurz nach
       const n = Math.floor(s), f = s - n, r = z.reduce ? 0 : 1 - Math.exp(-f * 16) * Math.cos(f * 38), takt = (j.getHours() * 3600 + j.getMinutes() * 60 + n + r) % 86400 * 2.5;
       for (const x of W.info.raeder) W.kn[x.k].rotation.z = (x.w + x.u * takt) % 360 * R;

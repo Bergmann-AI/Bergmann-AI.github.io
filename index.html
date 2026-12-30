@@ -346,6 +346,7 @@ html:not(.js) .sky__film, html:not(.js) .sky__ctl { display: none; }
     rgb(2 4 11 / .08) calc(var(--sky-cap, 78%) - 11%), rgb(2 4 11 / .24) calc(var(--sky-cap, 78%) - 7%), rgb(2 4 11 / .4) calc(var(--sky-cap, 78%) - 3%),
     rgb(2 4 11 / .5) var(--sky-cap, 78%), rgb(2 4 11 / .62)); }
 .sky__shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(2 4 11 / 0) 25%, #02040b 92%); opacity: var(--sky-tail, 0); }
+.sky__shade::before { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to bottom, rgb(2 4 11 / 0), rgb(2 4 11 / .5) 45%, rgb(2 4 11 / .86) 74%, #02040b 97%); opacity: var(--sky-fuss, 0); }
 /* words and controls */
 .sky__ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .sky__wrap { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--s-6);

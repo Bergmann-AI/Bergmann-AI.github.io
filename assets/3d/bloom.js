@@ -138,7 +138,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
         l=dot(c.rgb,vec3(.25,.65,.10)); c.rgb*=grenze(l,.30,t.y); l=dot(c.rgb,vec3(.25,.65,.10)); c.rgb*=grenze(l,.22,t.x);
         c*=min(smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.x)),smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.y)))*(a?uDa.x:b?uDa.y:0.);
         vec3 x=max(c.rgb-.8,0.); c.rgb=c.rgb-x+.22*(1.-exp(-x/.22)); vec2 q=vUv-.5; c.rgb*=1.-.28*dot(q,q);
-        float d=mix(schatten(uKopfB),schatten(uKopfA),smoothstep(uFeldA.z-.22,uFeldA.z+.22,vUv.y)), frei=1.-clamp(c.a,0.,1.); c.rgb*=1.-.8*d*(1.-uKlar.x*uKlar.y); d=.64*(1.-(1.-d/.64)*(1.-eng*.85)); d=1.-(1.-d)*(1.-.92*pow(1.-smoothstep(0.,.34,uKante-vUv.y),1.6));   // under the stage of the websites the clouds come out of the dark
+        float d=mix(schatten(uKopfB),schatten(uKopfA),smoothstep(uFeldA.z-.22,uFeldA.z+.22,vUv.y)), frei=1.-clamp(c.a,0.,1.); c.rgb*=1.-.8*d*(1.-uKlar.x*uKlar.y); d=.64*(1.-(1.-d/.64)*(1.-eng*.85)); float kante=pow(1.-smoothstep(0.,.34,uKante-vUv.y),1.6); d=1.-(1.-d)*(1.-kante); c.rgb*=1.-.94*kante;   // under the stage of the websites the clouds come out of the dark
        
         c.rgb+=frei*d*vec3(.008,.016,.043); c.a=1.-frei*(1.-d);
         c.rgb+=((fract(sin(dot(gl_FragCoord.xy+uLens.y,vec2(12.9898,78.233)))*43758.5453)-.5)*.020+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.)*(1.-frei);

@@ -206,6 +206,8 @@
     var p2 = -prog * W * 0.024;
     if (Math.abs(p2 - pan) > 0.05) { pan = p2; stage.style.setProperty('--sky-pan', pan.toFixed(2) + 'px'); }
     stage.style.setProperty('--sky-tail', tail.toFixed(3));
+    // ohne Fahrt (Handy, weniger Bewegung) wird nur der Fuß dunkel, sobald die Bühne nach oben geht: keine Kante zum nächsten Bereich
+    stage.style.setProperty('--sky-fuss', mode === 'scroll' ? 0 : clamp(-s.top / (vh * 0.22), 0, 1).toFixed(3));
     render();
     caption();
     films_(seenPart > 0.05);
