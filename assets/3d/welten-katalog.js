@@ -113,6 +113,47 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
     async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=5'); W.robo = await createSortierer(renderer, W, { small }); },
     bewege(W, z) { W.robo.bewege(z); }
   },
+  /* n8n: eine Kugelbahn, die von selbst läuft. Die Schnecke hebt Kugeln hoch, die Weiche sortiert Stahl nach rechts und Gold nach links, unten kommen beide zusammen.
+     Wege und Zeiten sind vorausberechnet (welten/bau/bahn.py), hier wird nur abgelesen, wo jede Kugel gerade ist */
+  bahn: {
+    breite: 1.14, hell: 1.15,
+    opt: { mitte: [.04, .5, 0], ziel: [.045, .485, 0], hoehe: 1.06, kapseln: 5, holz: 1, wand: [.10, .62, .95, .80], pool: [.05, 0, .55, 1.7], spiegeltiefe: 4.5, eigen: {
+      bewegt: `{ int k=int(aE.w+.5); if(k>=KN_B0&&k<=KN_B15) kap=0; }`,        // eine Kugel wirft keinen Schatten auf sich selbst
+      licht: `{ int k=int(aE.w+.5); if(k>=KN_B0&&k<=KN_B15){ V=vec4(1.); B=vec4(.05); ao=1.; } } if(P.z<-1.) V.yz*=0.;   // die Kantenlichter treffen die Wand nicht`,
+      eigen: `if(x>.9&&(m==11||m==5)){                                                 // in den polierten Kugeln spiegelt sich die Grundplatte und das weiche Licht im Raum
+          vec3 r=reflect(-V,N); float t=(vW.y-.04)/max(-r.y,.02); vec2 q=vW.xz+r.xz*t-vec2(.04,.01); float drin=r.y<0.?smoothstep(.62,.54,abs(q.x))*smoothstep(.34,.26,abs(q.y)):0.;
+          glut=f0*min(uHell,1.2)*(vec3(.150,.070,.036)*drin*(1.-.55*smoothstep(.0,.5,t))+vec3(.050,.058,.070)*smoothstep(-.05,.75,r.y)+vec3(.020,.022,.026)); }
+        if(m==9) dk*=.62;` } },
+    blicke: {
+      quer: [{ az: -17, el: 9 }, { az: -34, el: 13, k: 1.35, hell: .36 }, { az: -50, el: 9, k: 1.5, hell: .34 }],
+      hoch: [{ az: -17, el: 9 }, { az: -32, el: 12, k: 1.8, x: 0, y: -.05, hell: .31 }, { az: -48, el: 8, k: 2.0, x: 0, y: -.05, hell: .30 }]
+    },
+    nach(W) {
+      const I = W.info, w = I.wege, zahl = W.kn.b0.quaternion.clone().identity(), v = W.kn.b0.position.clone(), a = v.clone(), n = v.clone(), g = v.clone(), RE = Math.sqrt((I.rb + .0029) ** 2 - .0108 ** 2);
+      const drall = p => { const k = p.length / 3, q = [zahl.clone()], P = i => { i = clamp(i, 0, k - 1) * 3; return v.set(p[i], p[i + 1], p[i + 2]).clone(); };   // Rollen: Drehung bis zu jedem Zeitpunkt
+        for (let i = 1; i < k; i++) { const x = P(i - 1), y = P(i), d = y.clone().sub(x), s = d.length(); n.copy(P(i + 1)).add(P(i - 2)).sub(x).sub(y).multiplyScalar(I.je * I.je / 2); n.y += 9.81; g.copy(d).normalize(); n.addScaledVector(g, -n.dot(g)).normalize(); a.crossVectors(n, g); q.push((s > 1e-6 ? zahl.clone().setFromAxisAngle(a, s / RE) : zahl.clone()).multiply(q[i - 1])); } return q; };
+      const Q = {}; for (const k in w) Q[k] = drall(w[k]); const d = I.zeiten, L = zahl.clone().setFromAxisAngle(v.set(0, 0, -1), (I.heber[3] - I.heber[2]) / RE);
+      W.bahn = { wege: [[['M', d[0]], ['A', d[1]], ['C', d[3]]], [['M', d[0]], ['B', d[2]], ['C', d[3]]]], Q, L, runde: [0, 1].map(s => ['M', s ? 'B' : 'A', 'C'].reduce((q, k) => Q[k][Q[k].length - 1].clone().multiply(q), L.clone())), dauer: I.n * I.takt, tor: Object.fromEntries(I.tore.map(o => [o.n, W.kn[o.n].quaternion.clone()])) };
+    },
+    bewege(W, z) {
+      const I = W.info, S = W.bahn, K = W.kn, T = I.takt, t = z.reduce ? 6.2 : z.t, R = Math.PI / 180, mod = (x, m) => ((x % m) + m) % m, q1 = S.q1 || (S.q1 = S.L.clone()), q2 = S.q2 || (S.q2 = S.L.clone()), ach = S.ach || (S.ach = K.b0.position.clone().set(0, 0, -1)), H = I.hebezeit, d = I.zeiten, tief = [];
+      const lies = (w, u, p) => { const a = I.wege[w], n = a.length / 3, x = clamp(u * I.je, 0, n - 1.001), i = Math.floor(x), f = x - i, c = [0, 1, 2].map(k => { const g = j => a[clamp(j, 0, n - 1) * 3 + k], p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2); return .5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (3 * p1 - p0 - 3 * p2 + p3) * f * f * f); }); p.set(c[0], c[1], c[2]); return q1.copy(S.Q[w][i]).slerp(S.Q[w][Math.min(n - 1, i + 1)], f); };
+      for (let k = 0; k < I.n; k++) {
+        const o = K['b' + k], ges = t + k * T; let u = mod(ges, S.dauer); const rund = Math.floor(ges / S.dauer), s = k % 2; o.quaternion.identity();
+        if (u < H) { o.position.set(I.heber[0], I.heber[2] + (I.heber[3] - I.heber[2]) * u / H, I.heber[1]); o.quaternion.setFromAxisAngle(ach, (I.heber[3] - I.heber[2]) * u / H / .0162); }
+        else { u -= H; q2.copy(S.L); for (const [w, l] of S.wege[s]) { if (u < l || w === 'C') { lies(w, u, o.position); o.quaternion.copy(q1).multiply(q2); break; } u -= l; q2.premultiply(S.Q[w][S.Q[w].length - 1]); } }
+        q1.copy(S.runde[s]); const wi = 2 * Math.acos(clamp(q1.w, -1, 1)), si = Math.sqrt(Math.max(1e-9, 1 - q1.w * q1.w)); q2.setFromAxisAngle(S.ax || (S.ax = ach.clone()), 0); S.ax.set(q1.x / si, q1.y / si, q1.z / si); q2.setFromAxisAngle(S.ax, mod(wi * (rund % 64), 2 * Math.PI)); o.quaternion.multiply(q2);
+        tief.push(o.position);
+      }
+      K.schnecke.rotation.y = -mod(t / T, 1) * 2 * Math.PI; K.ritzel.rotation.y = mod(t / T * 34 / 11, 1) * 2 * Math.PI;
+      // die Weiche springt um, sobald die Kugel durch ist
+      const f = (t - H - I.weiche.t[0]) / T, i = Math.floor(f), nun = (f - i) * T - I.weiche.t[1] - .12, sw = mod(i, 2) ? -1 : 1, x = nun > 0 ? 1 - Math.exp(-9 * nun) * (Math.cos(17 * nun) + .53 * Math.sin(17 * nun)) : 0; K.weiche.rotation.y = sw * (1 - 2 * x) * I.weiche.w * R;
+      // die Klappen an den Stationen: Die Kugel schiebt sie hoch, danach schwingen sie aus
+      for (const o of I.tore) { const ab = H + o.t + (o.w === 'M' ? 0 : d[0]) + (o.w === 'C' ? d[1] : 0), takt = o.w === 'A' || o.w === 'B' ? 2 * T : T; let u = mod(t - ab - (o.w === 'B' ? T : 0), takt); if (u > takt - .12) u -= takt; const s = u * .42; let w = 0;
+        if (s < .0177) { const D = Math.hypot(s, .0262); w = Math.max(0, Math.atan2(s, .0262) + Math.asin(Math.min(1, .0172 / D))); } else { const v = u - .042; w = 1.17 * Math.exp(-2.6 * v) * Math.cos(21 * v); } K[o.n].quaternion.copy(S.tor[o.n]).multiply(q1.setFromAxisAngle(S.quer || (S.quer = ach.clone().set(1, 0, 0)), -w)); }
+      tief.sort((a, b) => a.y - b.y); for (let j = 0; j < 5; j++) { const p = tief[j]; W.U.uKaA.value[j].set(p.x, p.y, p.z, I.rb); W.U.uKaB.value[j].copy(p); } W.U.uKaN.value = 5;
+    }
+  },
   /* Abschluss „… wo Sie Zeit sparen“: die Erde in einem Uhrwerk, die Zeiger zeigen die echte Uhrzeit des Besuchers */
   uhr: {
     breite: 1.06, hell: 1.35,
