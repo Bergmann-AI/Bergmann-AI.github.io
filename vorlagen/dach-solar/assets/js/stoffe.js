@@ -18,7 +18,7 @@ const TAG = [ // Uhr, Zenit, Horizont (Schattenseite), Horizont (Sonnenseite), G
 ].map(([u, ...f]) => [u, f.map(a => farbe(...a))]);
 export const L = {
   uSonne: { value: new T.Vector3(0, .6, .8) }, uZenit: { value: new T.Color() }, uHoriz: { value: new T.Color() }, uWarm: { value: new T.Color() }, uGuertel: { value: new T.Color() }, uGlut: { value: new T.Color() }, uBodenF: { value: new T.Color() }, uNebelF: { value: new T.Color() }, uSonneF: { value: new T.Color() },
-  uNebel: { value: new T.Vector4(-9, .12, 0, 0) }, uZeit: { value: 0 }, uWolken: { value: 0 }, tRausch: { value: null }, uAn: { value: new Float32Array(8) }, uTagInnen: { value: .1 }, uGlimm: { value: 0 }, uMatt: { value: .5 }, uSterne: { value: 0 },
+  uNebel: { value: new T.Vector4(-9, .12, 0, 0) }, uZeit: { value: 0 }, uWolken: { value: 0 }, tRausch: { value: null }, uAn: { value: new Float32Array(8) }, uTagInnen: { value: .1 }, uGlimm: { value: 0 }, uMatt: { value: .5 }, uSterne: { value: 0 }, uSturm: { value: 0 },
 };
 /* Wie stark das weiche Himmelslicht ist: tags wenig (klare Schatten), abends alles */
 const MATT = [[6.4, .85], [7, .66], [8.6, .50], [12.567, .46], [16, .50], [17.6, .56], [18.3, .74], [18.62, .98], [18.95, 1.12], [19.4, 1.25]];
@@ -32,6 +32,12 @@ export function stelleUhr(uhr) {
   L.uSonne.value.set(-Math.sin(w), Math.cos(w) * .61566, Math.cos(w) * .78801);
   return L.uSonne.value;
 }
+/* Sturm: dichte graue Decke statt Sonne. s = 0 (schönes Wetter) bis 1 */
+const STURM = ['#4a555f', '#87919a', '#929a9e', '#000000', '#000000', '#5f6466', '#7f8990', '#000000'].map(h => farbe(h));
+export function stelleWetter(s) {
+  L.uSturm.value = s; if (s <= 0) return; const k = Math.min(1, s * 1.25);
+  REIHE.forEach((n, i) => L[n].value.lerp(STURM[i], k)); L.uMatt.value += (.86 - L.uMatt.value) * k;
+}
 export function rauschBild(n = 128) {                                    // kachelbares Wolkenrauschen, vor Ort gerechnet
   const w = new Float32Array(n * n), w2 = new Float32Array(n * n), z = s => { let a = s; return () => (a = (a * 16807) % 2147483647) / 2147483647; };
   const lage = (ziel, start, seed) => { for (let o = 0, g = start, k = 1; g < n; o++, g *= 2, k *= .55) { const r = z(seed + o * 77), p = Float32Array.from({ length: g * g }, r), s = n / g;
@@ -43,7 +49,7 @@ export function rauschBild(n = 128) {                                    // kach
 
 /* ---------------------------------------------------------------- Himmel und Nebel (GLSL) */
 export const HIMMEL = /* glsl */`
-uniform vec3 uSonne, uSonneF, uZenit, uHoriz, uWarm, uGuertel, uGlut, uBodenF, uNebelF; uniform vec4 uNebel; uniform float uZeit, uWolken, uMatt; uniform sampler2D tRausch;
+uniform vec3 uSonne, uSonneF, uZenit, uHoriz, uWarm, uGuertel, uGlut, uBodenF, uNebelF; uniform vec4 uNebel; uniform float uZeit, uWolken, uMatt, uSturm; uniform sampler2D tRausch;
 vec3 himmel(vec3 d, float r) {
   float y = max(d.y, 0.), lh = length(d.xz) + 1e-4, k = max(dot(d, uSonne), 0.);
   float az = .5 + .5 * dot(d.xz / lh, uSonne.xz / (length(uSonne.xz) + 1e-4)); az = mix(.45, az, smoothstep(0., .5, lh) * (1. - .55 * r));
@@ -53,7 +59,7 @@ vec3 himmel(vec3 d, float r) {
   float nah = max(0., 1. - 4. * r); c += uGlut * (pow(k, mix(8., 3., r)) * .42 + pow(k, mix(110., 5., r)) * .55 * max(nah, smoothstep(.25, .6, r))) + uGlut.r * vec3(1., .74, .38) * (pow(k, 240.) * .55 + pow(k, 1800.) * .9) * nah;
   return c;
 }
-float wolken(vec3 d) { vec2 p = d.xz / (max(d.y, 0.) + .16) * vec2(.150, .034) + vec2(uZeit * .0006, .37); float n = texture2D(tRausch, p).r * .62 + texture2D(tRausch, p * vec2(2.7, 3.9) + .21).g * .38; return smoothstep(.47, .74, n) * smoothstep(.015, .10, d.y) * (1. - .5 * smoothstep(.35, .9, d.y)); }
+float wolken(vec3 d) { vec2 p = d.xz / (max(d.y, 0.) + .16) * vec2(.150, .034) + vec2(uZeit * (.0006 + .010 * uSturm), .37); float n = texture2D(tRausch, p).r * .62 + texture2D(tRausch, p * vec2(2.7, 3.9) + .21 + vec2(uZeit * .006 * uSturm, 0.)).g * .38; return smoothstep(.47 - .13 * uSturm, .74 - .06 * uSturm, n) * smoothstep(.015, .10, d.y) * (1. - .5 * smoothstep(.35, .9, d.y)); }
 vec3 himmelGlanz(vec3 d, float r) {                                       // was sich in einer Fläche spiegelt
   float w = .015 + .55 * r; vec3 c = himmel(d, r); if (uWolken > .001 && r < .35) c = mix(c, uHoriz * .55 + uWarm * .55, wolken(d) * uWolken);
   return mix(c, uBodenF, smoothstep(w, -w, d.y));
@@ -80,15 +86,20 @@ float korn(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .005
 /* ---------------------------------------------------------------- Dach: Umrechnung und Ziegelflug (GLSL) */
 export const CT = Math.cos(52 * Math.PI / 180), ST = Math.sin(52 * Math.PI / 180), TT = Math.tan(52 * Math.PI / 180), YE = 4.25, ZR = 3.45 + 3.8 * TT, Z0 = ZR - YE * TT, SL = YE / CT;
 const ZIEGEL = /* glsl */`
-attribute vec4 aOrt; attribute vec4 aZuf; uniform float uWelle; uniform float uFlug;
+attribute vec4 aOrt; attribute vec4 aZuf; uniform float uWelle, uFlug, uBoe, uUhr;
 vec3 aufDach(vec3 q, float se) { return vec3(q.x * se, ${Z0.toFixed(5)} + q.y * ${ST.toFixed(6)} + q.z * ${CT.toFixed(6)}, se * (${YE.toFixed(3)} - q.y * ${CT.toFixed(6)} + q.z * ${ST.toFixed(6)})); }
 vec3 dachRichtung(vec3 q, float se) { return vec3(q.x * se, q.y * ${ST.toFixed(6)} + q.z * ${CT.toFixed(6)}, se * (-q.y * ${CT.toFixed(6)} + q.z * ${ST.toFixed(6)})); }
 mat3 drehZ(vec3 z, float g) { float a = g * (.5 + z.x * 1.5), b = g * (z.y - .5) * 1.8, c = g * (z.z - .5) * 1.2; float sa = sin(a), ca = cos(a), sb = sin(b), cb = cos(b), sc = sin(c), cc = cos(c);
   return mat3(1., 0., 0., 0., ca, sa, 0., -sa, ca) * mat3(cb, 0., -sb, 0., 1., 0., sb, 0., cb) * mat3(cc, sc, 0., -sc, cc, 0., 0., 0., 1.); }
 float ziegelZeit() { return clamp((uWelle - aOrt.w) / uFlug, 0., 1.); }
-vec3 ziegelOrt(vec3 p, float t) { vec3 q = vec3(p.x, -p.z, p.y), m = vec3(.1125, .2, .02); float g = 1. - t, e = g * g * g; q = drehZ(aZuf.xyz, e) * (q - m) + m;
-  q += vec3(aOrt.x + e * (aZuf.w - .5) * 1.4, aOrt.y - e * (.9 + aZuf.x), .1 + e * (1.5 + aZuf.y * 1.6) + .012 * sin(min(t * 1.02, 1.) * 9.42) * g); return t <= 0. ? vec3(0., -80., 0.) : aufDach(q, aOrt.z); }
-vec3 ziegelNormale(vec3 n, float t) { float g = 1. - t; return dachRichtung(drehZ(aZuf.xyz, g * g * g) * vec3(n.x, -n.z, n.y), aOrt.z); }
+/* Sturm (uBoe): Am Ortgang im Westen heben sich einzelne Ziegel, ein paar reißt die Böe weg. Liefert (Hebewinkel, Flug 0 bis 1) */
+vec2 boe() { if (uBoe < .001 || aOrt.z < 0.) return vec2(0.); float ecke = smoothstep(-1.9, -4.9, aOrt.x) * smoothstep(5.4, 2.4, aOrt.y), a = fract(aZuf.x * 7.31 + aZuf.z * 3.7), b = fract(aZuf.y * 5.17 + aZuf.w * 9.1);
+  float weg = step(a, .085 * ecke), los = step(a, .34 * ecke) * (1. - weg); float s = sin(uUhr * (7. + b * 5.) + a * 90.) * sin(uUhr * 1.3 + b * 7.);
+  return vec2(los * uBoe * (.05 + .26 * max(s, 0.) * max(s, 0.) + .06 * b), weg * clamp(uBoe * 1.7 - b * .7, 0., 1.)); }
+vec3 ziegelOrt(vec3 p, float t) { vec3 q = vec3(p.x, -p.z, p.y), m = vec3(.1125, .2, .02); float g = 1. - t, e = g * g * g; vec2 bo = boe(); if (bo.x > 0.) { float cb = cos(bo.x), sb = sin(bo.x); vec2 yz = q.yz - vec2(.39, 0.); q.yz = vec2(yz.x * cb + yz.y * sb, -yz.x * sb + yz.y * cb) + vec2(.39, 0.); } float fg = bo.y * bo.y; if (fg > 0.) q = drehZ(aZuf.zxy, fg * 9.) * (q - m) + m + fg * vec3(9., 3.5 * aZuf.y - 1., 2.6 + 3. * aZuf.x);
+  q = drehZ(aZuf.xyz, e) * (q - m) + m;
+  q += vec3(aOrt.x + e * (aZuf.w - .5) * 1.4, aOrt.y - e * (.9 + aZuf.x), .1 + e * (1.5 + aZuf.y * 1.6) + .012 * sin(min(t * 1.02, 1.) * 9.42) * g); return t <= 0. || bo.y >= 1. ? vec3(0., -80., 0.) : aufDach(q, aOrt.z); }
+vec3 ziegelNormale(vec3 n, float t) { float g = 1. - t; vec3 v = vec3(n.x, -n.z, n.y); vec2 bo = boe(); if (bo.x > 0.) { float cb = cos(bo.x), sb = sin(bo.x); v.yz = vec2(v.y * cb + v.z * sb, -v.y * sb + v.z * cb); } return dachRichtung(drehZ(aZuf.xyz, g * g * g) * drehZ(aZuf.zxy, bo.y * bo.y * 9.) * v, aOrt.z); }
 `;
 /* ---------------------------------------------------------------- Oberflächen */
 export const BILD = { holz: { value: null }, klinker: { value: null }, ton: { value: null }, faser: { value: null }, atlas: { value: null }, boden: { value: null }, bodenAO: { value: null } };
@@ -103,7 +114,7 @@ const zwischen = new Map();
 export function stoff(name, opt = {}) {
   const schl = name + JSON.stringify(opt, (k, v) => k === 'hoch' || k === 'offen' ? 1 : v); if (zwischen.has(schl)) return zwischen.get(schl);
   const [a, b, bild, m, rau, met] = S[name], mat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: rau, metalness: met, side: opt.doppelt ? T.DoubleSide : T.FrontSide, dithering: true });
-  const U = { uA: { value: farbe(a) }, uB: { value: farbe(b) }, uMass: { value: new T.Vector2(...m) }, tBild: BILD[bild], uWelle: opt.ziegel?.welle || { value: 99 }, uFlug: { value: 1.7 }, uAOaus: opt.offen || { value: 1 }, uFein: { value: opt.fein ?? 1 }, uHoch: opt.hoch || { value: 99 } }; mat.userData.U = U;
+  const U = { uA: { value: farbe(a) }, uB: { value: farbe(b) }, uMass: { value: new T.Vector2(...m) }, tBild: BILD[bild], uWelle: opt.ziegel?.welle || { value: 99 }, uFlug: { value: 1.7 }, uBoe: L.uSturm, uUhr: L.uZeit, uAOaus: opt.offen || { value: 1 }, uFein: { value: opt.fein ?? 1 }, uHoch: opt.hoch || { value: 99 } }; mat.userData.U = U;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, L, U, { tAtlas: BILD.atlas, tBoden: BILD.boden, tBodenAO: BILD.bodenAO });
     const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.grob ? '#define GROB\n' : '');
@@ -142,8 +153,8 @@ vec2 bUV = vWelt.xz / 36. + .5; float innen = step(abs(bUV.x - .5), .5) * step(a
 #ifdef ECKE
 ao = vL.x;
 #endif
-ao = mix(1., ao, uAOaus); diffuseColor.rgb = grund;`)
-      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (tb.b - .4) * .25 * (1. - gGlatt), .04, 1.);`)
+ao = mix(1., ao, uAOaus); diffuseColor.rgb = grund * (1. - .30 * uSturm);`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (tb.b - .4) * .25 * (1. - gGlatt), .04, 1.) * (1. - .52 * uSturm * (1. - gGlatt));`)
       .replace('#include <normal_fragment_maps>', `
 { vec2 nn = (tb.rg * 2. - 1.) * uFein;
 #ifdef PV
@@ -173,7 +184,7 @@ reflectedLight.directSpecular *= .05;
 /** Tiefenbild der Ziegel (für den Schatten) mit demselben Flug wie im Bild */
 export function ziegelTiefe(welle) {
   const m = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide });
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, { uWelle: welle, uFlug: { value: 1.7 } }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + ZIEGEL).replace('#include <begin_vertex>', 'vec3 transformed = ziegelOrt(position, ziegelZeit());'); };
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, { uWelle: welle, uFlug: { value: 1.7 }, uBoe: L.uSturm, uUhr: L.uZeit }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + ZIEGEL).replace('#include <begin_vertex>', 'vec3 transformed = ziegelOrt(position, ziegelZeit());'); };
   m.customProgramCacheKey = () => 'dach-tiefe'; return m;
 }
 export const bildschirm = /* glsl */`\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\ngl_FragColor.rgb += korn(gl_FragCoord.xy) / 255.;`;
