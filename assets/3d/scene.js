@@ -490,9 +490,11 @@ function start() {
     const dt = Math.min(0.05, ms / 1000); last = now;
     if (meter) meter(now);
     governor(now, ms, robotOn || weltOn, weltOn);
-    // the earth pictures go up a strip per frame, one picture after the other
-    if (uploads.length && uploads[0].step()) { uploads.shift(); if (!uploads.length) isReady(); }
-    else if (uploads.length && uploads[0].failed) viaLoader();
+    // the earth pictures go up in strips, one picture after the other: one strip per 8 ms the frame has taken (120 Hz one, 60 Hz two, slower screens four)
+    for (let n = clamp(Math.round(ms / 8.3), 1, 4); n > 0 && uploads.length; n--) {
+      if (uploads[0].step()) { uploads.shift(); if (!uploads.length) isReady(); break; }
+      if (uploads[0].failed) { viaLoader(); break; }
+    }
     if (!reduce) T.value += dt;
     EU.uReady.value = readyAt ? sstep(0, 700, performance.now() - readyAt) : 0;   // the earth fades in over real time once the maps are up
     if (lila) {

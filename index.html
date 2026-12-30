@@ -23,7 +23,8 @@
 <script>/* Schriftzug und Erde schon holen, während der Code noch lädt: scene.js nimmt genau diese Dateien (dieselben Bedingungen wie dort, „small“ und film.use) */
 (function () { if (document.documentElement.classList.contains('no-3d')) return; var m = function (q) { return matchMedia(q).matches; }, k = m('(max-width: 700px), (pointer: coarse)') ? '2k' : '4k';
   var l = ['earth-day-' + k, 'earth-night-' + k, 'earth-clouds-' + k]; if (!m('(prefers-reduced-motion: reduce)')) l.unshift('film/word-' + (m('(max-aspect-ratio: 949/1000)') ? 'two' : 'one'));
-  l.forEach(function (n, i) { var e = document.createElement('link'); e.rel = 'preload'; e.as = 'fetch'; e.type = 'image/avif'; e.crossOrigin = 'anonymous'; e.fetchPriority = i || l.length < 4 ? 'low' : 'auto'; e.href = 'assets/3d/' + n + '.avif'; document.head.appendChild(e); }); })();</script>
+  /* Nicht mit <link rel=preload>: Chrome bricht es ab, wenn der Code das Bild abholt, während es noch lädt, und lädt dann alles doppelt */
+  var v = window.vorab = {}; if (typeof fetch === 'function') l.forEach(function (n, i) { (v[n] = fetch('assets/3d/' + n + '.avif', { priority: i || l.length < 4 ? 'low' : 'auto' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })).catch(function () {}); }); })();</script>
 <link rel="icon" href="logo.webp" type="image/webp">
 <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
