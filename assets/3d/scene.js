@@ -307,7 +307,7 @@ function start() {
   const firstUse = list => list.forEach(m => { const p = renderer.properties.get(m).currentProgram; if (p) { p.getUniforms(); p.getAttributes(); } });
   const mats = o => { const m = []; o.traverse(x => { if (x.material) m.push(x.material); }); return m; };
   // the 3D worlds behind the sections (welten.js): each loads shortly before its section comes into view
-  if (document.querySelector('[data-welt]')) welten = createWelten({ renderer, canvas, bloom, small, reduce, firstUse, teile: { erde: kleineErde, sterne }, fehler: e => { if (/[?&]debug\b/.test(location.search)) console.error(e); } });
+  if (robot && document.querySelector('[data-welt]')) welten = createWelten({ renderer, canvas, bloom, small, reduce, firstUse, teile: { erde: kleineErde, sterne }, fehler: e => { if (/[?&]debug\b/.test(location.search)) console.error(e); } });
   idle(() => {
     update3d(10.6, 0);
     compileAhead(renderer, scene, camera).then(() => {
@@ -456,7 +456,7 @@ function start() {
     };
   })() : null;
 
-  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, overClouds = false, robotOn = false, weltOn = false;
+  let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, overClouds = false, inWorld = false, robotOn = false, weltOn = false;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) last = performance.now(); });
   function frame(now) {
     if (!visible) return;
@@ -494,6 +494,7 @@ function start() {
     // the word shows, the globe goes into a texture first and the word is laid over it.
     if (S < FLIGHT[1] && !film.ready && !reduce) { syncUi(); return; }   // the word comes first
     const film_ = film.ready && !reduce && film.showing(S, auto), W = welten && !film_ ? welten.bild(dt) : null;   // the worlds of the sections in view
+    if (inWorld !== !!(W && !W.erde)) { inWorld = !inWorld; canvas.classList.toggle('ist-welt', inWorld); }   // for assets/himmel/himmel.js: only the earth steps back when the stage of the websites comes in
     if (!W || W.erde) update3d(S, dt);
     robotOn = !!(robotReady && !(W && W.voll) && robot.update(dt, stage.zustand(S, vh)));
     weltOn = !!(W && W.liste.length);

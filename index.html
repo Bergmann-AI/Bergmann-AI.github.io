@@ -569,6 +569,28 @@ main > section[data-welt] .section-head, footer.closing[data-welt] .section-head
   main > section[data-welt] .section-head { width: 47%; min-height: 80vh; min-height: 80svh; padding-top: var(--nav); align-content: center; margin-bottom: var(--s-6); }
   footer.closing[data-welt] .section-head--split { width: 47%; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding-top: var(--nav); display: grid !important; grid-template-columns: 1fr !important; align-content: center; justify-items: start; gap: var(--s-6); }
 }
+/* no 3D (old device, data saver, a world that fails to load): a still of the same scene stands there, fetched only then */
+#vertrauen { --bh: url(assets/3d/welten/bild/tresor-hoch.webp); --bq: url(assets/3d/welten/bild/tresor-quer.webp); }
+#buero { --bh: url(assets/3d/welten/bild/buero-hoch.webp); --bq: url(assets/3d/welten/bild/buero-quer.webp); }
+html[data-weg="n8n"] #buero { --bh: url(assets/3d/welten/bild/bahn-hoch.webp); --bq: url(assets/3d/welten/bild/bahn-quer.webp); }
+#preise { --bh: url(assets/3d/welten/bild/waage-hoch.webp); --bq: url(assets/3d/welten/bild/waage-quer.webp); }
+#fragen { --bh: url(assets/3d/welten/bild/helfer-hoch.webp); --bq: url(assets/3d/welten/bild/helfer-quer.webp); }
+#contact { --bh: url(assets/3d/welten/bild/uhr-hoch.webp); --bq: url(assets/3d/welten/bild/uhr-quer.webp); }
+html[data-weg="website"] #vertrauen { --bh: url(assets/3d/welten/bild/tresor-wolken-hoch.webp); --bq: url(assets/3d/welten/bild/tresor-wolken-quer.webp); }
+html[data-weg="website"] #preise { --bh: url(assets/3d/welten/bild/waage-wolken-hoch.webp); --bq: url(assets/3d/welten/bild/waage-wolken-quer.webp); }
+html[data-weg="website"] #fragen { --bh: url(assets/3d/welten/bild/helfer-wolken-hoch.webp); --bq: url(assets/3d/welten/bild/helfer-wolken-quer.webp); }
+html[data-weg="website"] #contact { --bh: url(assets/3d/welten/bild/uhr-wolken-hoch.webp); --bq: url(assets/3d/welten/bild/uhr-wolken-quer.webp); }
+html:not(.mit-roboter) [data-welt], html.no-3d [data-welt], [data-welt].ohne-welt { isolation: isolate; background: #02040b !important; }
+html[data-weg="website"] [data-welt] { background: none !important; }
+html:not(.mit-roboter) [data-welt]::before, html.no-3d [data-welt]::before, [data-welt].ohne-welt::before { --hoch: calc(var(--nav) + 43vh); --rand: calc(50% - var(--hoch) * .4643);
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: var(--hoch); pointer-events: none;
+  background: linear-gradient(90deg, #02040b var(--rand), rgb(2 4 11 / 0) calc(var(--rand) + 28px), rgb(2 4 11 / 0) calc(100% - var(--rand) - 28px), #02040b calc(100% - var(--rand))), var(--bh) center top / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 84%, rgb(0 0 0 / 0)); mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 84%, rgb(0 0 0 / 0)); }
+html[data-weg="website"] [data-welt]::before { background: var(--bh) center top / auto 100% no-repeat !important; -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 74%, rgb(0 0 0 / 0) 92%) !important; mask-image: linear-gradient(rgb(0 0 0 / 0), #000 12%, #000 74%, rgb(0 0 0 / 0) 92%) !important; }
+@media (min-width: 900px) and (min-aspect-ratio: 96/100) {
+  html:not(.mit-roboter) [data-welt]::before, html.no-3d [data-welt]::before, [data-welt].ohne-welt::before { height: 100vh; height: 100svh; background: var(--bq) right center / cover no-repeat; }
+  html[data-weg="website"] [data-welt]::before { background: var(--bq) right center / cover no-repeat !important; }
+}
 /* the n8n view: one line under the office heading, only there */
 .buero__einzeln { color: var(--p-muted); }
 /* in a view, the offer that fits it best comes first */
@@ -1404,6 +1426,6 @@ html.sky-on .adaptiv-toast.an { opacity: 0; visibility: hidden; transition: opac
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script type="module" src="assets/3d/scene.js?v=5"></script>
-<script defer src="assets/himmel/himmel.js?v=2"></script>
+<script defer src="assets/himmel/himmel.js?v=3"></script>
 </body>
 </html>

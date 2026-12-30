@@ -124,7 +124,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
   // the see-through picture over the owner's clouds: colour with its coverage already multiplied in. uDa: how far each figure has appeared.
   // The shade behind text belongs to the section and travels with it: uKopf = top of the section on the screen, where its text starts below the figure, middle and right edge of a heading beside the figure
   // (distances in screen heights from the section's top); beside the figure a wide soft oval, below it the whole width. No boxes around lines
-  const skyShader = `uniform sampler2D tGlow; uniform float strength; uniform vec2 uDa; uniform vec4 uKopfA, uKopfB; varying vec2 vUv;
+  const skyShader = `uniform sampler2D tGlow; uniform float strength; uniform vec2 uDa; uniform vec4 uKopfA, uKopfB; uniform float uKante; varying vec2 vUv;
       ${withLayer}
       const float DUNKEL=.52;
       float schatten(vec4 k){ float s=k.x-vUv.y, u=1.-smoothstep(k.y-.17,k.y+.11,s); if(k.w>0.){ vec2 o=vec2(vUv.x/k.w,(s-k.z)/.5); u*=1.-.9*pow(1.-smoothstep(0.,1.,dot(o,o)),1.4); } return DUNKEL*(1.-u); }
@@ -138,7 +138,8 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
         l=dot(c.rgb,vec3(.25,.65,.10)); c.rgb*=grenze(l,.30,t.y); l=dot(c.rgb,vec3(.25,.65,.10)); c.rgb*=grenze(l,.22,t.x);
         c*=min(smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.x)),smoothstep(0.,uNaht.z,abs(vUv.y-uNaht.y)))*(a?uDa.x:b?uDa.y:0.);
         vec3 x=max(c.rgb-.8,0.); c.rgb=c.rgb-x+.22*(1.-exp(-x/.22)); vec2 q=vUv-.5; c.rgb*=1.-.28*dot(q,q);
-        float d=mix(schatten(uKopfB),schatten(uKopfA),smoothstep(uFeldA.z-.22,uFeldA.z+.22,vUv.y)), frei=1.-clamp(c.a,0.,1.); c.rgb*=1.-.8*d*(1.-uKlar.x*uKlar.y); d=.64*(1.-(1.-d/.64)*(1.-eng*.85));
+        float d=mix(schatten(uKopfB),schatten(uKopfA),smoothstep(uFeldA.z-.22,uFeldA.z+.22,vUv.y)), frei=1.-clamp(c.a,0.,1.); c.rgb*=1.-.8*d*(1.-uKlar.x*uKlar.y); d=.64*(1.-(1.-d/.64)*(1.-eng*.85)); d=1.-(1.-d)*(1.-.92*pow(1.-smoothstep(0.,.34,uKante-vUv.y),1.6));   // under the stage of the websites the clouds come out of the dark
+       
         c.rgb+=frei*d*vec3(.008,.016,.043); c.a=1.-frei*(1.-d);
         c.rgb+=((fract(sin(dot(gl_FragCoord.xy+uLens.y,vec2(12.9898,78.233)))*43758.5453)-.5)*.020+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.)*(1.-frei);
         gl_FragColor=c;
@@ -148,7 +149,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
   const compLayer = new THREE.ShaderMaterial({ ...base, uniforms: { ...comp.uniforms, tL: { value: rtLayer.texture }, tSoft: { value: rtSoft.texture }, uSoft: { value: new THREE.Vector2(1, 1) }, uLens: { value: new THREE.Vector2() }, uFein: { value: new THREE.Vector3() }, uMaske: { value: leer }, uMaskeAlt: { value: leer }, uText: { value: new THREE.Vector4(1, 0, 0, 1) },
     uMaskeA: { value: leer }, uMaskeB: { value: leer }, uFeldA: { value: new THREE.Vector4(1, 0, 9, 9) }, uFeldB: { value: new THREE.Vector4(1, 0, 9, 9) }, uNaht: { value: new THREE.Vector3(-9, -9, 0.1) }, uKlar: halfLayer.uniforms.uKlar }, fragmentShader: compShader(true) });
   halfLayer.uniforms.uFeldA = compLayer.uniforms.uFeldA; halfLayer.uniforms.uFeldB = compLayer.uniforms.uFeldB;
-  const compSky = new THREE.ShaderMaterial({ ...base, uniforms: { ...compLayer.uniforms, uDa: { value: new THREE.Vector2() }, uKopfA: { value: new THREE.Vector4() }, uKopfB: { value: new THREE.Vector4() } }, fragmentShader: skyShader }); let skyOn = false;
+  const compSky = new THREE.ShaderMaterial({ ...base, uniforms: { ...compLayer.uniforms, uDa: { value: new THREE.Vector2() }, uKopfA: { value: new THREE.Vector4() }, uKopfB: { value: new THREE.Vector4() }, uKante: { value: 9 } }, fragmentShader: skyShader }); let skyOn = false;
   const all = [bright, brightLayer, half, halfLayer, soft, blur, up, comp, compLayer];
 
   const size = new THREE.Vector2(), clear = renderer.getClearColor(new THREE.Color());
@@ -204,7 +205,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
     // draws the scene with its bloom to the screen, or into target (for the intro's letters)
     // over: { scene, camera } drawn into the layer on top (the robot)
     // welten: { liste: [{ w, unten, oben, maske, a, b }], erde, naht: [y, y], breit } the worlds in view, each cut to its part of the screen (0 = bottom, 1 = top)
-    //   himmel: see-through over the page's clouds; then an entry may come without a world (w null: only its text's shade)
+    //   himmel: see-through over the page's clouds; then an entry may come without a world (w null: only its text's shade). kante: lower edge of a stage above the first section, 9 without
     render(scene, camera, target = null, over = null, welten = null) {
       const lay = over || welten, k = lay ? far : 1, w = Math.round(sw * k), h = Math.round(sh * k), teil = (rt, t, b, y) => { const u = Math.round(t.unten * y); rt.scissorTest = true; rt.scissor.set(0, u, b, Math.round(t.oben * y) - u); renderer.setRenderTarget(rt); renderer.clear(); };
       const sky = !!(welten && welten.himmel); if (sky) renderer.setClearColor(0x000000, 0);
@@ -221,7 +222,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
         const u = compLayer.uniforms, l = welten ? welten.liste : []; u.uText.value.z = over && u.uMaske.value !== leer ? 1 : 0;
         for (const [i, m, f] of [[0, u.uMaskeA, u.uFeldA], [1, u.uMaskeB, u.uFeldB]]) { const t = l[i]; if (t) { m.value = t.maske || leer; f.value.set(t.a, t.b, t.unten, t.oben); } else f.value.set(1, 0, 9, 9); }
         u.uKlar.value.set(l[0] ? l[0].klar : 1, l[1] ? l[1].klar : 1); const weg = l.some(t => t.klar < 0.999);
-        if (sky && l[0]) { const v = compSky.uniforms, z = l[1] || l[0]; v.uDa.value.set(l[0].da, z.da); v.uKopfA.value.set(...l[0].kopf); v.uKopfB.value.set(...z.kopf); }
+        if (sky && l[0]) { const v = compSky.uniforms, z = l[1] || l[0]; v.uDa.value.set(l[0].da, z.da); v.uKopfA.value.set(...l[0].kopf); v.uKopfB.value.set(...z.kopf); v.uKante.value = welten.kante; }
         u.uNaht.value.set(welten ? welten.naht[0] : -9, welten ? welten.naht[1] : -9, welten ? welten.breit : 0.1);
         half.uniforms.k.value = w / sw; draw(weg ? halfLayer : half, rtHalf); soft.uniforms.r.value.set(sh / sw, 1).multiplyScalar(0.0062 * focus); draw(soft, rtSoft); u.uLens.value.set(Math.min(1, focus * 4), lay.grain || 0);
       }

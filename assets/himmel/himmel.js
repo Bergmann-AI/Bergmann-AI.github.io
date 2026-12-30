@@ -192,9 +192,11 @@
     var covers = Math.max(0, Math.min(s.bottom, vh) - Math.max(s.top, 0)) / vh;
     // der Hinweis der Ansichten (unten links) träte vor den Bildtext: solange die Bühne fast alles füllt, wartet er
     root.classList.toggle('sky-on', covers > 0.6);
+    // (die 3D-Welten der Bereiche und die Figuren vor den lila Wolken bleiben voll da; die Klassen setzt assets/3d/scene.js)
     if (earth) {
+      var welt = earth.classList.contains('ist-himmel') || earth.classList.contains('ist-welt');
       earth.style.transition = 'none';
-      earth.style.opacity = (1 - clamp((covers - 0.12) / 0.55, 0, 1)).toFixed(3);
+      earth.style.opacity = welt ? '' : (1 - clamp((covers - 0.12) / 0.55, 0, 1)).toFixed(3);
     }
     if (!dragging) {
       var k = mode === 'still' ? 1 : 1 - Math.exp(-dt * (mode === 'scroll' ? 10 : 8));

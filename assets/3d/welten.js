@@ -60,7 +60,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       const rt = new THREE.WebGLRenderTarget(4, 4); w.stelle();
       for (const s of [w.vorn, w.hinten]) for (const m of s.children.slice()) { await new Promise(requestAnimationFrame); const vorher = s.children.map(x => x.visible); s.children.forEach(x => { x.visible = x === m; }); renderer.setRenderTarget(rt); renderer.render(s, w.kamera); renderer.setRenderTarget(null); s.children.forEach((x, i) => { x.visible = vorher[i]; }); }
       rt.dispose(); e.w = w; e.stand = 'da';
-    }).catch(f => { e.stand = 'fehlt'; fehler(f); });
+    }).catch(f => { e.stand = 'fehlt'; bereiche.forEach(b => b.el.classList.toggle('ohne-welt', b.welt === n || b.el.classList.contains('ohne-welt'))); fehler(f); });   // dann steht dort das Standbild (index.html)
   }
 
   // Kamera: Auftakt -> hinter dem Text -> Ende des Bereichs. Größen und Orte in Anteilen des Bildes
@@ -94,6 +94,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       feld.w = w; feld.klar = s.klar; feld.da = auf; erg.liste.push(feld);
     }
     // die Reihe ist nach Seite sortiert: der obere Bereich zuerst
+    erg.kante = da.length && da[0].oben - y > 1 ? 1 - (da[0].oben - y) / ch : 9;
     erg.bereit = da.every(b => b.bild); erg.erde = !himmel && y < erdeEnde; erg.voll = deckt > 0.999; erg.grain = (zeit * 60 % 61) * 1.7; return erg.liste.length || (da.length && !erg.erde) ? erg : null;
   }
   // wer eine Karte der Auswahl ansteuert, bekommt die erste Welt dieser Ansicht schon geladen
