@@ -84,7 +84,7 @@ export async function createSortierer(renderer, W3, { small = false } = {}) {
   let zeit = 0, runde = 0, lidT = 1.2, lidN = 0, alt = -9;
   const pol = v3(), P1 = lage(), P2 = lage(), blatt = v3();
   function bewege(z) {
-    const dt = z.reduce ? 0 : z.dt; if (z.t - alt > 1.5) { zeit = 0; lidT = z.t + 1.2; } alt = z.t; if (z.ein > 0.25) zeit += dt; while (zeit >= DAUER) { zeit -= DAUER; runde++; }
+    const dt = z.reduce ? 0 : z.dt; if (z.t - alt > 1.5) { zeit = 0; lidT = z.t + 1.2; } alt = z.t; const ruf = z.anruf || 0; if (z.ein > 0.25) zeit += dt * (1 - ruf); while (zeit >= DAUER) { zeit -= DAUER; runde++; }
     const t = z.reduce ? REDUZIERT : zeit, n = runde % 3, spalt = info.kasten.spalt[[1, 0, 2][n]], dran = runde % 2 ? 'b' : 'a', dann = runde % 2 ? 'a' : 'b', leben = z.reduce ? 0 : 1, atem = Math.sin(z.t * 1.3) * leben;
 
     /* Körper: dreht sich dorthin, wo gearbeitet wird, und beugt sich etwas vor */
@@ -103,12 +103,13 @@ export async function createSortierer(renderer, W3, { small = false } = {}) {
     }
 
     /* Kopf und Augen: die Augen sind zuerst da, der Kopf zieht nach. Beim Lesen wandern sie über die Zeilen, dann schaut er den Besucher an */
-    const lies = sst(2.3, 2.6, t) * (1 - sst(3.45, 3.7, t)), dich = sst(3.5, 3.75, t) * (1 - sst(5.05, 5.35, t)), holt = 1 - sst(0.85, 1.2, t) + sst(7.25, 7.6, t);
+    const lies = sst(2.3, 2.6, t) * (1 - sst(3.45, 3.7, t)), dich = Math.max(ruf, sst(3.5, 3.75, t) * (1 - sst(5.05, 5.35, t))),   // ruf: Der Besucher hat ihn angetippt, er hält inne und schaut auf
+      holt = 1 - sst(0.85, 1.2, t) + sst(7.25, 7.6, t);
     kam.copy(W3.kamera.position); if (z.maus && leben) { t1.set(1, 0, 0).applyQuaternion(W3.kamera.quaternion); t2.set(0, 1, 0).applyQuaternion(W3.kamera.quaternion); const d = kam.distanceTo(t3.set(0, 0.8, 0)) * 0.30; kam.lerp(t3.set(0, 0.8, 0.2), 0.55).addScaledVector(t1, (z.mx - z.blick.x) * d).addScaledVector(t2, (z.my - z.blick.y - 0.35) * d * 0.7); }
     const zeile = Math.floor((t - 2.55) / 0.30), wo = clamp((t - 2.55) / 0.30 - zeile); blatt.set(mix(-0.045, 0.045, Math.floor(wo * 4) / 3) * lies, (0.022 - 0.014 * clamp(zeile, 0, 3)) * lies, 0).applyQuaternion(P1.q).add(P1.p);
     auge.copy(blatt); if (holt > 0) auge.lerp(t1.copy(VORN.p).setY(VORN.p.y + 0.03), clamp(holt)); auge.lerp(kam, dich);
     const ka_ = z.reduce ? 1 : 1 - Math.exp(-dt * 17), kk = z.reduce ? 1 : 1 - Math.exp(-dt * 5.5); zielA.lerp(auge, ka_); zielK.lerp(auge, kk);
-    t1.copy(zielK).applyMatrix4(inv).sub(R.kopf.position); const gier = clamp(Math.atan2(t1.x, Math.max(t1.z, 0.12)), -0.62, 0.62), nick = clamp(-Math.atan2(t1.y - 0.06, Math.hypot(t1.x, t1.z)), -0.35, 0.62), ja = t > 4.15 && t < 4.95 ? Math.sin((t - 4.15) / 0.8 * Math.PI * 2) * Math.sin((t - 4.15) / 0.8 * Math.PI) * 0.085 * leben : 0;
+    t1.copy(zielK).applyMatrix4(inv).sub(R.kopf.position); const gier = clamp(Math.atan2(t1.x, Math.max(t1.z, 0.12)), -0.62, 0.62), nick = clamp(-Math.atan2(t1.y - 0.06, Math.hypot(t1.x, t1.z)), -0.35, 0.62), ja = t > 4.15 && t < 4.95 ? Math.sin((t - 4.15) / 0.8 * Math.PI * 2) * Math.sin((t - 4.15) / 0.8 * Math.PI) * 0.085 * leben : ruf > 0 && z.ruf > 0.7 && z.ruf < 1.5 ? Math.sin((z.ruf - 0.7) / 0.8 * Math.PI * 2) * Math.sin((z.ruf - 0.7) / 0.8 * Math.PI) * 0.085 : 0;
     const g = z.reduce ? gier : zieh(F.gier, gier, 1.6, 0.9, dt), nk = z.reduce ? nick : zieh(F.nick, nick + ja, 2.1, 0.85, dt);
     R.kopf.rotation.set(nk * 0.74 + atem * 0.005, g * 0.80, -g * 0.10 + dich * 0.035, 'YXZ'); R.kopf.updateMatrixWorld(true); const kq = R.kopf.quaternion; U.uKopfDreh.value.set(kq.x, kq.y, kq.z, kq.w);
     let runter = 0; for (const a of R.augen) { t1.copy(zielA); a.parent.worldToLocal(t1).sub(a.position); const p = clamp(-Math.atan2(t1.y, t1.z), -0.30, 0.40); runter = Math.max(runter, p); a.rotation.set(p, clamp(Math.atan2(t1.x, t1.z), -0.45, 0.45), 0, 'YXZ'); }

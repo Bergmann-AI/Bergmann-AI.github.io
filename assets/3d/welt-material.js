@@ -40,7 +40,7 @@ const TAFEL = `const vec4 MF[${STOFFE.length}]=vec4[](${STOFFE.map(s => v4(s[0],
 
 const punkt = l => `
   in vec3 aP; in vec4 aE, aV, aB; in vec2 aN, aG;
-  uniform vec3 uLo, uG; uniform mat4 uKn[KNOCHEN]; uniform vec4 uBs; uniform vec3 uGr[4], uTon, uUmg, uKam; uniform float uSpiegel, uGrund, uHimmel, uHinten;
+  uniform vec3 uLo, uG; uniform mat4 uKn[KNOCHEN]; uniform vec4 uBs; uniform vec3 uGr[4], uTon, uUmg, uKam; uniform float uSpiegel, uGrund, uHimmel, uHinten; uniform vec4 uRaum;
   #ifdef KAPSELN
   uniform vec4 uKaA[KAPSELN]; uniform vec3 uKaB[KAPSELN]; uniform int uKaN;
   #endif
@@ -79,6 +79,7 @@ const punkt = l => `
     vW=P; vN=N; vF=V; vE=vec2(ao,aE.z/255.); vT=aG.x+aG.y>0.?mat3(M)*okta((aG-32768.)/32767.):vec3(0.);
     bool weg=vM==13&&uSpiegel>0.; if(uHimmel>0.) weg=weg||vM==13&&uHinten>0.//WEG
     ;
+    if(uRaum.w!=0.&&uHinten>0.&&vM!=13&&P.z<uRaum.z){ vec2 q=w.xz-uRaum.xy; float c=cos(uRaum.w), s=sin(uRaum.w); w.xz=uRaum.xy+vec2(c*q.x+s*q.y,c*q.y-s*q.x); }   // dreht jemand die Figur, geht die Rückwand ein Stück mit: So sieht man nie, wo sie aufhört
     if(uSpiegel>0.) w.y=2.*uGrund-w.y;                                         // das Spiegelbild unter der Bodenfläche (ohne den Boden selbst)
     gl_Position=projectionMatrix*viewMatrix*w; vO=gl_Position.xyw; if(weg) gl_Position=vec4(2.,2.,2.,1.);
   }`;

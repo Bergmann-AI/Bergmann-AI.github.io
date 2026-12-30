@@ -5,12 +5,13 @@
    - Wo zwei Bereiche aneinanderstoßen, fällt das Bild weich ins Schwarze.
    - Ansicht „Website“ (himmel): Dahinter liegen die lila Abendwolken des Inhabers als scharfes Bild der Seite. Die Leinwand ist dann durchsichtig,
      die Figuren stehen auf einem dunklen Spiegel über den Wolken, hinter Text legt die Leinwand Schatten.
-   Was in den Welten steht und wie es sich bewegt: welten-katalog.js. Laden und Zeichnen: welt.js. Jede Welt lädt erst kurz bevor man sie sieht. */
+   Was in den Welten steht und wie es sich bewegt: welten-katalog.js. Anfassen, drehen, antippen: griff.js. Laden und Zeichnen: welt.js. Jede Welt lädt erst kurz bevor man sie sieht. */
 import * as THREE from './three.module.min.js';
 import { createWelt, WOLKEN } from './welt.js?v=5';
 import { WELTEN } from './welten-katalog.js?v=5';
 import { zeilenIn, maleMaske } from './textmaske.js?v=5';
 import { compileAhead } from './gpu-upload.js?v=5';
+import { createGriff } from './griff.js?v=5';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const warte = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 700 }) : f => setTimeout(f, 60);
@@ -22,6 +23,11 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   const fertig = new Map();   // Name -> { w, stand: 'laedt' | 'da' | 'fehlt', auf }
   let cw = 1, ch = 1, reihe = [], erdeEnde = 0, zeit = 0, mx = 0, my = 0, zx = 0, zy = 0, maus = false, neu = true, y0 = scrollY, tempo = 0;
 
+  // Anfassen: ein Tipp auf die Figur geht an ihre Welt (px, py: Ort im Bild, -1..1; daneben: so weit geht er an einem Teil vorbei, in Metern)
+  const welt = n => { const e = fertig.get(n); return e && e.w && e.stand === 'da' ? e.w : null; };
+  const griff = reduce ? null : createGriff({ tipp(b, x, y) { const w = welt(b.welt), k = WELTEN[b.welt], px = x / cw * 2 - 1, py = 1 - y / ch * 2; if (w && k.tipp) k.tipp(w, { px, py, daneben: (kn, p) => w.daneben(kn, p, px, py) }); } });
+  if (!reduce) document.addEventListener('welt-tun', e => { const w = welt(e.detail.welt), k = WELTEN[e.detail.welt]; if (w && k.tun) k.tun(w, e.detail.was); });   // Knöpfe der Seite, die etwas in der Welt auslösen (index.html)
+
   const name = b => (root.dataset.weg && b.el.dataset['welt' + root.dataset.weg[0].toUpperCase() + root.dataset.weg.slice(1)]) || b.el.dataset.welt;
   function messe() {
     neu = false; cw = canvas.clientWidth || innerWidth; ch = canvas.clientHeight || innerHeight; const y = scrollY, kopfzeile = nav ? nav.offsetHeight : 0;
@@ -32,6 +38,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       // der freie Platz im Auftakt: rechts neben der Überschrift oder darüber (dann, wenn dort oben Luft gelassen ist)
       const z = zeilenIn(b.kopf), rechts = Math.max(0, ...z.map(l => l[0] + l[2])), kopfOben = Math.min(...z.map(l => l[1])) - b.oben, seite = cw / ch > 0.95 && rechts < cw * 0.64;
       b.feld = seite ? { l: Math.max(rechts + 20, cw * 0.44), r: cw - Math.max(12, cw * 0.02), o: kopfzeile + ch * 0.015, u: Math.min(ch * 0.95, b.kopf.getBoundingClientRect().bottom + y - b.oben + ch * 0.02) } : { l: 0, r: cw, o: kopfzeile + 6, u: Math.max(kopfzeile + 120, kopfOben - 10) };
+      b.marken = [...b.el.querySelectorAll('.faq__item')].map(m => (m.getBoundingClientRect().top + y - b.oben) / ch);   // welche Fragen schon gelesen sind
       b.seite = seite; b.mAlt = true; const kopfUnten = Math.max(0, ...z.map(l => l[1] + l[3])) - b.oben; b.kopfOrt = [seite ? b.feld.u / ch : kopfOben / ch, (kopfOben + kopfUnten) / 2 / ch, seite ? rechts / cw * 1.32 : 0];   // für den Schatten über den Abendwolken
     }
     reihe = bereiche.filter(b => b.an).sort((a, b) => a.oben - b.oben);
@@ -76,7 +83,7 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   function bild(dt, himmel = false) {   // himmel: vor den Abendwolken; auch ein Bereich ohne geladene Welt hat dort seinen Schatten hinter dem Text
     if (neu) messe(); if (!reduce) zeit += dt; const y = scrollY, jetzt = performance.now(); tempo += ((y - y0) / ch / Math.max(dt, 0.004) - tempo) * Math.min(1, dt * 8); y0 = y;
     if (!maus) { zx = Math.sin(zeit * 0.31) * 0.55; zy = 0.25 + Math.sin(zeit * 0.23) * 0.35; } const g = 1 - Math.exp(-dt * 3.2); mx += (zx - mx) * g; my += (zy - my) * g;
-    erg.liste = []; erg.naht = [-9, -9]; erg.himmel = himmel; let deckt = 0, z = 0; const da = []; if (himmel) { WOLKEN.hole(); bloom.warmSky(); WOLKEN.passe(cw, ch); }
+    if (griff) griff.beginn(); erg.liste = []; erg.naht = [-9, -9]; erg.himmel = himmel; let deckt = 0, z = 0; const da = []; if (himmel) { WOLKEN.hole(); bloom.warmSky(); WOLKEN.passe(cw, ch); }
     for (const b of reihe) {
       const o = b.oben - y, u = b.ende - y; if (o < ch * 2.4 && u > -ch * 0.6) lade(b.welt); if (u <= 1 || o >= ch - 1) continue; da.push(b);
       if (b.mAlt && jetzt - b.mZeit > 250) maskiere(b, jetzt);
@@ -87,18 +94,21 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
       const e = fertig.get(b.welt), k = WELTEN[b.welt], gl = 0.5 * ch / b.mh, feld = { w: null, unten, oben, klar: 1, maske: b.bild, a: gl, b: 1 - (0.5 * ch + y - b.oben) / b.mh, da: 0, kopf: [1 - o / ch, ...b.kopfOrt] }; if (erg.liste.length > 1) continue;
       if (!e || !e.w) { erg.liste.push(feld); continue; }   // noch nicht geladen: dort steht ein dunkler Raum, bis die Welt aufblendet
       const w = e.w, n = (b.ende - b.oben) / ch, q = Math.max(0, -o / ch); b.q = b.gesehen && !reduce ? b.q + (q - b.q) * (1 - Math.exp(-dt * 7)) : q; b.gesehen = true; e.auf = Math.min(1, e.auf + (reduce ? 1 : dt / 1.1));
-      const s = blick(b, k, b.q, n), zug = reduce ? 0 : o > 0 ? o * ZUG : u < ch ? (u - ch) * ZUG : 0; s.y -= 2 * zug / ch; if (!reduce) { s.az += mx * (k.schwenk || 3.5); s.el -= my * (k.schwenk || 3.5) * 0.45; }
-      if (k.bewege) k.bewege(w, { t: zeit, dt, q: b.q, n, ein: clamp(1 - o / ch), mx, my, maus, tempo: reduce ? 0 : tempo, reduce, blick: s, hoch: !b.seite });
+      const s = blick(b, k, b.q, n), zug = reduce ? 0 : o > 0 ? o * ZUG : u < ch ? (u - ch) * ZUG : 0; s.y -= 2 * zug / ch; const g = griff ? griff.schritt(b, dt) : null;
+      if (!reduce) { s.az += mx * (k.schwenk || 3.5) - g.x * (k.dreht || 1); s.el = Math.max(1.5, s.el - my * (k.schwenk || 3.5) * 0.45 + g.y); w.raum(-g.x * (k.dreht || 1) * 0.72); }
+      if (k.bewege) k.bewege(w, { t: zeit, dt, q: b.q, n, ein: clamp(1 - o / ch), mx, my, maus, tempo: reduce ? 0 : tempo, reduce, blick: s, hoch: !b.seite, griff: g, gelesen: b.marken.length ? b.marken.filter(m => m < -o / ch + 0.66).length / b.marken.length : 0 });
       const auf = sstep(0, 1, e.auf); w.himmel(himmel); if (k.himmel) k.himmel(w, himmel);
       w.U.uHell.value = s.hell * (himmel ? 1 : auf) * (k.hell || 1); w.U.uZeit.value = zeit; w.blick(s, cw / ch); w.licht(mx, my, reduce ? 0 : k.hand === undefined ? 0.4 : k.hand); w.stelle();
       feld.w = w; feld.klar = s.klar; feld.da = auf; erg.liste.push(feld);
+      if (griff) griff.melde({ b, x: (s.x + 1) / 2 * cw, y: (1 - s.y) / 2 * ch, w: s.h * ch * k.breite / 2, h: s.h * ch / 2, klar: s.klar, da: auf, steht: o <= 1 && b.q < 0.03, unten: b.feld.u });
     }
     // die Reihe ist nach Seite sortiert: der obere Bereich zuerst
+    if (griff) griff.ende(dt);
     erg.kante = da.length && da[0].oben - y > 1 ? 1 - (da[0].oben - y) / ch : 9;
     erg.bereit = da.every(b => b.bild); erg.erde = !himmel && y < erdeEnde; erg.voll = deckt > 0.999; erg.grain = reduce ? 1 : (zeit * 60 % 61) * 1.7; return erg.liste.length ? erg : null;
   }
   // wer eine Karte der Auswahl ansteuert, bekommt die erste Welt dieser Ansicht schon geladen
   const ERSTE = { chatbot: 'helfer', buero: 'buero', n8n: 'bahn', preise: 'waage', umsehen: 'tresor', website: 'waage' };
   for (const art of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(art, e => { const k = e.target.closest && e.target.closest('[data-weg-wahl]'); if (k && ERSTE[k.dataset.wegWahl]) lade(ERSTE[k.dataset.wegWahl]); }, { passive: true });
-  return { messe: spaeter, bild, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
+  return { messe: spaeter, bild, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, griff, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
 }

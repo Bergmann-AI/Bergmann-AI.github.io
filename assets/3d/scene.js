@@ -385,7 +385,27 @@ function start() {
     glare.visible = burst.visible = gain > 0.01;
   }
 
+  /* A hand on the globe (owner, 30.12.2026: „hier und da mal paar 3D-Funktionen“): In the opening a sideways drag, or a swipe on a phone,
+     turns the earth under the hand; let go, it runs on and settles. Up and down still scrolls, text and buttons stay what they are */
+  const hand = { id: -1, x: 0, y: 0, dx: 0, on: false, v: 0 };
+  if (!reduce) {
+    const free = t => t && t.closest && t.closest('#intro, #start') && !t.closest('a, button, h1, p'), off = () => { hand.id = -1; if (hand.on) { hand.on = false; root.classList.remove('erde-gefasst'); } };
+    addEventListener('pointerdown', e => { if (e.isPrimary && e.button <= 0 && free(e.target)) { hand.id = e.pointerId; hand.x = e.clientX; hand.y = e.clientY; hand.v = hand.dx = 0; } }, { passive: true });
+    addEventListener('mousedown', e => { if (e.button === 0 && free(e.target)) e.preventDefault(); });   // no text is marked while the globe is held
+    addEventListener('pointermove', e => {
+      if (e.pointerId !== hand.id) return;
+      if (!hand.on) { const a = Math.abs(e.clientX - hand.x), b = Math.abs(e.clientY - hand.y); if (Math.max(a, b) < 6) return; if (a < b) return off(); hand.on = true; hand.x = e.clientX; root.classList.add('erde-gefasst'); }
+      hand.dx += e.clientX - hand.x; hand.x = e.clientX;
+    }, { passive: true });
+    for (const t of ['pointerup', 'pointercancel', 'blur']) addEventListener(t, off, { passive: true });
+  }
+  function handOn(dt) {
+    if (hand.on) { const w = hand.dx * (camera.position.distanceTo(EC) - 1) * 2 * Math.tan(fovV * D2R / 2) / ch; hand.dx = 0; bgSpin += w; hand.v += (clamp(w / Math.max(dt, 0.004), -3, 3) - hand.v) * 0.35; }   // the ground under the pointer moves as far as the pointer
+    else if (hand.v) { bgSpin += hand.v * dt; hand.v *= Math.exp(-dt * 1.2); if (Math.abs(hand.v) < 0.003) hand.v = 0; }
+  }
+
   function update3d(s, dt) {
+    handOn(dt);
     const g = film.progress(s);   // the camera follows the flight: from the horizon back to the hero picture
     depth += (depthT - depth) * Math.min(1, dt * 3);
     EU.uLights.value = mix(1.1, 0.75, g) * (1 - 0.45 * depth);

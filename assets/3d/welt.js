@@ -40,13 +40,13 @@ export async function ladeModell(name) {
   return { info, netze };
 }
 
-/* platz: { x, y } Mitte der Figur im Bild (-1..1), h Höhe der Figur (Anteil der Bildhöhe) */
-export async function createWelt(renderer, name, { small = false, eigen, kapseln, mitte = [0, .5, 0], ziel = mitte, hoehe = 1, holz, spur, belichtung, spiegeltiefe, umgebung, wand, pool, werte = {}, leucht = [1, .72, .42], himmel = {}, ...rest } = {}) {
+/* wandab: Was hinter dieser Tiefe (z) steht, ist Rückwand und geht beim Drehen der Figur ein Stück mit (raum) */
+export async function createWelt(renderer, name, { small = false, eigen, kapseln, mitte = [0, .5, 0], ziel = mitte, hoehe = 1, holz, spur, belichtung, spiegeltiefe, umgebung, wand, wandab = -99, pool, werte = {}, leucht = [1, .72, .42], himmel = {}, ...rest } = {}) {
   const opt = { mitte, ziel, hoehe, ...rest };
   const { info, netze } = await ladeModell(name); if (!spurBild) spurBild = await spuren(pause);
   const kante = 256, raum = info.lampen.reduce((s, l) => s + lang(minus(l.o, mitte)), 0) / info.lampen.length, env = spiegelbild(renderer, kante, info.lampen, mitte, umgebung);
   const v3 = a => new THREE.Vector3(...a), U = { uGr: { value: info.farben.map(v3) }, uTon: { value: v3(info.rueckton) }, uUmg: { value: v3(info.himmel) }, uEnv: { value: env.texture }, uStufe: { value: new THREE.Vector3(env.weich0, env.stufen - 1, 0) }, uSpur: { value: spurBild },
-    uLeucht: { value: v3(leucht) }, uHandF: { value: v3([1, .96, .90]) }, uHand: { value: new THREE.Vector4(0, 1, 2, 0) }, uPool: { value: new THREE.Vector4(...(pool || [0, 0, 9, 10])) }, uWand: { value: new THREE.Vector4(...(wand || [0, 1, 99, 99])) }, uHell: { value: 1 }, uZeit: { value: 0 }, uKlar: { value: 1 }, uGrund: { value: info.boden || 0 },
+    uLeucht: { value: v3(leucht) }, uHandF: { value: v3([1, .96, .90]) }, uHand: { value: new THREE.Vector4(0, 1, 2, 0) }, uPool: { value: new THREE.Vector4(...(pool || [0, 0, 9, 10])) }, uWand: { value: new THREE.Vector4(...(wand || [0, 1, 99, 99])) }, uRaum: { value: new THREE.Vector4(ziel[0], ziel[2], wandab, 0) }, uHell: { value: 1 }, uZeit: { value: 0 }, uKlar: { value: 1 }, uGrund: { value: info.boden || 0 },
     uHimmel: { value: 0 }, uWolken: WOLKEN.tex, uPass: WOLKEN.pass, uLinie: { value: 0 }, uGlanz: { value: .66 }, uRund: { value: new THREE.Vector4(...(himmel.rund || [0, 0, .25, 1.5])) } };
   for (const k in werte) U[k] = { value: werte[k] };
   if (kapseln) Object.assign(U, { uKaA: { value: Array.from({ length: kapseln }, () => new THREE.Vector4()) }, uKaB: { value: Array.from({ length: kapseln }, () => new THREE.Vector3()) }, uKaN: { value: 0 } });
@@ -76,6 +76,9 @@ export async function createWelt(renderer, name, { small = false, eigen, kapseln
     },
     // das Handlicht: eine kleine Lampe vor der Figur, dort wo die Maus steht
     licht(mx, my, k) { const a = kamera.aspect, t = Math.tan(kamera.fov * D2R / 2), p = kamera.projectionMatrix.elements, d = ort.distanceTo(Z) - hoehe * 0.55; ort2.set((mx + p[8]) * a * t * d, (my + p[9]) * t * d, -d).applyMatrix4(kamera.matrixWorld); U.uHand.value.set(ort2.x, ort2.y, ort2.z, k * hoehe * hoehe); },
+    // so weit geht ein Klick (px, py: -1..1) an einem Punkt eines Teils vorbei, in Metern
+    daneben(k, p, px, py) { ort2.set(...p).applyMatrix4(kn[k].matrixWorld).applyMatrix4(kamera.matrixWorldInverse); const z = -ort2.z * Math.tan(kamera.fov * D2R / 2), e = kamera.projectionMatrix.elements; return Math.hypot((px + e[8]) * kamera.aspect * z - ort2.x, (py + e[9]) * z - ort2.y); },
+    raum(grad) { U.uRaum.value.w = grad * D2R; },
     stelle() { gelenke.updateMatrixWorld(true); },
     dispose() { env.dispose(); for (const k in netze) netze[k].b.dispose(); stoffe.forEach(s => s.dispose()); }
   };
