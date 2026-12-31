@@ -162,11 +162,11 @@ for k in range(N): W_.knoten(f'b{k}', (0, -1 - k, 0)); W_.dazu(kugel(RB, 26, GOL
 W_.dazu(platte(rechteck(1.200, .620, .075, 10, (.040, .010)), [rechteck(1.12, .54, .03, 3, (.040, .010))], .0140, .0030, SCHWARZ, 3, hinten=False).an((0, 0, 0), rx(-90)), fein=.10, eng=.02, winkel=40)
 W_.dazu(platte(rechteck(1.170, .590, .062, 14, (.040, .010)), [rechteck(1.060, .480, .02, 3, (.040, .010))], SOCKEL - .0135, .0050, HOLZ, 4, hinten=False).an((0, .0135, 0), rx(-90)), fein=.12, eng=.02, winkel=40)
 def gitter(b, t, nx, nz, m): u, v = np.linspace(-b / 2, b / 2, nx), np.linspace(-t / 2, t / 2, nz); X, Z = [a.ravel() for a in np.meshgrid(u, v, indexing='ij')]; i, j = np.meshgrid(np.arange(nx - 1), np.arange(nz - 1), indexing='ij'); return Netz(np.stack([X, 0 * X, Z], 1), viereck(np.stack([i * nz + j, i * nz + j + 1, (i + 1) * nz + j + 1, (i + 1) * nz + j], -1).reshape(-1, 4)), m)
-W_.dazu(gitter(1.068, .488, 46, 22, HOLZ).an((.040, SOCKEL - .0001, -.010)), fein=.06, eng=.008, winkel=40)
+W_.dazu(gitter(1.068, .488, 78, 36, HOLZ).an((.040, SOCKEL - .0001, -.010)), fein=.06, eng=.06, winkel=40); W_.karte((-.545, .625), (-.305, .285), (SOCKEL - .0005, SOCKEL + .0012))      # Schatten der Bahn auf dem Holz: ein eigenes Lichtbild
 W_.dazu(platte(rechteck(1.0680, .4880, .024, 6, (.040, .010)), [rechteck(1.0590, .4790, .0195, 6, (.040, .010))], .0007, .0002, MESSING, 1, hinten=False).an((0, SOCKEL - .0001, 0), rx(-90)), fein=.10, eng=.03, winkel=40)
-W_.dazu(dreh([(0, -.0005), (.05, -.0005), (.10, -.0005), (.18, -.0005), (.28, -.0005), (.42, -.0005), (.62, -.0005), (.95, -.0005), (1.5, -.0005), (2.6, -.0005)], 56, BODEN).an((.04, 0, 0)), winkel=20, fein=.40, eng=.014)
+W_.dazu(dreh([(r, -.0005) for r in (2.6, 1.5, .95, .62, .42, .28, .18, .10, .05, 0)], 56, BODEN).an((.04, 0, 0)), winkel=20, fein=.40, eng=.014)
 W_.dazu(gitter(3.6, 2.4, 25, 17, BETON).an((.05, 1.19, -1.25), F), fein=.20, eng=.030, ebene='hinten')
 W_.stellungen = [{}] + [{'schnecke': ry(a)} for a in (90, 180, 270)]
 r4 = lambda C, t: np.round(takt(C, t), 4).ravel().tolist()
 W_.mehr.update(n=N, takt=round(TAU, 5), je=JE, rb=RB, heber=[KX, TZ, Y0, Y1], hebezeit=round(HT * TAU, 4), wart=WART, wege=dict(M=r4(wegM, tM), A=r4(wegA, tA), B=r4(wegB, tB), C=r4(wegC, tC)), zeiten=[round(float(t[-1]), 4) for t in (tM, tA, tB, tC)], weiche=dict(w=WW, t=[round(float(tM[-1]), 4), round(float(np.interp(WL, np.arange(len(wegA)) * .004, tA)), 4)]), tore=tore)
-if __name__ == '__main__': W_.backe(int(os.environ.get('PUNKTE', 112000)), weit=.12, M=192).packe(sys.argv[1])
+if __name__ == '__main__': W_.backe(int(os.environ.get('PUNKTE', 112000)), weit=.12, M=192).feld(900000, ohne=('b', 'x')).packe(sys.argv[1])

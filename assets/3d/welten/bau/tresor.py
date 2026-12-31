@@ -19,13 +19,13 @@ W_.knoten('tuer', M_ + [HX, 0, HZ]); W_.knoten('mitte', D, 'tuer'); W_.knoten('r
 W_.dazu(dreh([(.374, -.250), (.374, -.158, .002), (.386, -.156, .002), (.386, -.100, .002), (.399, -.098, .002), (.399, -.045, .002), (.413, -.043, .002), (.413, -.004, .004), (.420, .002, .003), (.489, .002, .005), (.500, -.010, .004), (.500, -.060)][::-1], 144, STAHL, n=1).an(M_, F), fein=.06, eng=.006, winkel=35)
 W_.dazu(dreh([(.4545, .0024), (.4605, .0024)][::-1], 144, SCHWARZ).an(M_, F), fein=.05)   # feine Nut im Rahmen
 for i in range(24): W_.dazu(inbus(.0105, .85, METALL, 16, 1).an(M_ + P(.4775, 360 / 24 * (i + .5), .002)), fein=.05, winkel=50)
-for i in range(N): w = 360 / N * i; W_.dazu(dreh([(.0170, .0022), (.0215, .0022), (.0215, 0)], 14, MESSING).an(M_ + P(.4118, w, -.026), zu(-P(1, w))), fein=.05); W_.dazu(dreh([(0, -.001), (.0172, -.001)], 12, SCHWARZ).an(M_ + P(.4124, w, -.026), zu(-P(1, w))), fein=.05)
+for i in range(N): w = 360 / N * i; W_.dazu(dreh([(.0215, 0), (.0215, .0022), (.0170, .0022), (.0170, -.0010)], 14, MESSING).an(M_ + P(.4118, w, -.026), zu(-P(1, w))), fein=.05); W_.dazu(dreh([(.0172, -.001), (0, -.001)], 12, SCHWARZ).an(M_ + P(.4124, w, -.026), zu(-P(1, w))), fein=.05)
 # ------------------------------------------------------------------ Tür: Flansch, Stufen, offener Kanal mit den Riegeln
 def tuer(netz, kn='mitte', **k): W_.dazu(netz, kn, **k)
 tuer(dreh([(.3560, -.088), (.3560, .0060, .002), (.3620, .0125, .003), (.4020, .0125, .003), (.4080, .0060, .003), (.4080, -.0400, .002), (.3940, -.0420, .002), (.3940, -.0960, .002), (.3810, -.0980, .002), (.3810, -.1540, .004), (.3700, -.1600)][::-1], 144, STAHL, n=1).an(R=F), fein=.06, eng=.006, winkel=35); tuer(dreh([(0, -.1690), (.0420, -.1690, .003), (.0460, -.1500, .002), (.1900, -.1500), (.1900, -.1545, .0015), (.2010, -.1545, .0015), (.2010, -.1500), (.2960, -.1500, .003), (.3030, -.1600, .003), (.3700, -.1600)], 96, STAHL, n=1).an(R=F), fein=.030, eng=.012, winkel=30)   # Rückseite: weit offen oder gedreht sieht man sie
 for i in range(12): tuer(inbus(.0095, .8, METALL, 14, 1).an(P(.3365, 30 * i + 15, -.1600), ry(180)), fein=.05, winkel=50); tuer(platte(rechteck(.0200, .0860, .0040, 2), (), .0080, .0020, STAHL, 1, hinten=False).an((0, 0, 0), ry(180)).an(P(.2480, 30 * i, -.1500), rz(30 * i)), fein=.030, winkel=40)
-tuer(dreh([(.2450, -.0880), (.3560, -.0880)][::-1], 128, METALL).an(R=F), fein=.035, eng=.007)                                          # Boden des Kanals
-tuer(dreh([(.3180, -.0880), (.3180, -.0060, .002), (.3340, -.0060, .002), (.3340, -.0880)], 144, MESSING, n=2).an(R=F), fein=.04, eng=.006, winkel=32)   # Führungsring, durch ihn laufen die Riegel
+tuer(dreh([(.3560, -.0880), (.2030, -.0880)], 144, METALL).an(R=F).wert(.4), fein=.035, eng=.007)                                          # Boden des Kanals, mit Perlschliff (x = .4, welt-material.js)
+tuer(dreh([(.3340, -.0880), (.3340, -.0060, .002), (.3180, -.0060, .002), (.3180, -.0880)], 144, MESSING, n=2).an(R=F), fein=.04, eng=.006, winkel=32)   # Führungsring, durch ihn laufen die Riegel
 for i in range(N):
     w = 360 / N * i; tuer(platte(rechteck(.0230, .0420, .0040, 2), (), .0060, .0014, MESSING, 1, hinten=False).an((0, 0, -.003)).an(P(.3260, w, -.0030), rz(w)), fein=.05); tuer(dreh([(.0036, 0), (.0031, .0022), (0, .0028)], 8, STAHL).an(R=F).an(P(.3260, w, -.0002) + rz(w) @ np.array([0, .0148, 0])), fein=.05, winkel=40); tuer(dreh([(.0036, 0), (.0031, .0022), (0, .0028)], 8, STAHL).an(R=F).an(P(.3260, w, -.0002) - rz(w) @ np.array([0, .0148, 0])), fein=.05, winkel=40)
     tuer(inbus(.0080, .75, METALL, 14, 1).an(P(.3820, w + 7.5, .0125)), fein=.05, winkel=50)
@@ -41,6 +41,7 @@ W_.dazu(platte(zahnkranz(96, .2475, .0062, .36, .62, -1), [kreis(.2060, 96)] + [
 for i in range(N): W_.dazu(dreh([(0, -.018), (.0056, -.018), (.0056, -.0070, .001), (.0030, -.0062), (0, -.0062)], 14, STAHL, n=2).an(P(RR, 360 / N * i), F), 'drehring', fein=.05)
 # Mittelplatte: gedrehter Stahl mit Stufe, polierter Fase und Nieten
 tuer(dreh([(.2040, -.088), (.2040, .0100, .002), (.1965, .0170, .003), (.1500, .0170, .002), (.1470, .0205, .001), (.0560, .0205)], 144, STAHL, n=2).an(R=F), fein=.04, eng=.006, winkel=30)
+tuer(dreh([(.1940, .0172), (.1522, .0172)], 144, STAHL).an(R=F).wert(.4), fein=.04, eng=.006)   # polierter Ring mit Perlschliff
 for i in range(16): tuer(dreh([(.0062, .0165), (.0062, .0195, .0022), (0, .0205)], 16, MESSING, n=3).an(P(.1735, 360 / 16 * (i + .5)), F), fein=.05, winkel=60)
 tuer(dreh([(.0560, .0200), (.0560, .0420, .003), (.0440, .0480, .003), (.0440, .0700)], 64, METALL, n=2).an(R=F), fein=.04, winkel=32); tuer(dreh([(.0600, .0200), (.0600, .0260, .0016), (.0550, .0275, .001)], 64, GOLD, n=2).an(R=F), fein=.05, winkel=32)
 # ------------------------------------------------------------------ Handrad mit acht Griffen, wie am Steuer eines Schiffs
@@ -56,14 +57,18 @@ k_ = k_ + platte(r_, [kreis(.0088, 18, (0, .0375))], .0056, .0014, GOLD, 2).an((
 # ------------------------------------------------------------------ Scharnier: Säule, zwei schwere Arme quer über die Tür
 W_.dazu(dreh([(.0250, -.300), (.0250, .300)], 32, CHROM).an(M_ + [HX, 0, HZ]), fein=.12, eng=.012)
 for y in (-.315, .315): W_.dazu(dreh([(0, -.022), (.0330, -.022, .004), (.0330, .022, .004), (.012, .024, .002), (.0100, .030, .003), (0, .031)] if y > 0 else [(0, -.022), (.0330, -.022, .004), (.0330, .022, .004), (0, .022)], 32, STAHL, n=2).an(M_ + [HX, y, HZ]), fein=.05, winkel=32)
-for y in (-.245, 0, .245): W_.dazu(dreh([(.0250, -.036), (.0420, -.036, .004), (.0420, .036, .004), (.0250, .036)], 44, STAHL, n=2).an(M_ + [HX, y, HZ]), fein=.05, eng=.008, winkel=32); W_.dazu(kasten(.070, .066, .046, .005, STAHL, .008, 2).an(M_ + [HX - .012, y, .010]).buerste((0, 1, 0)), fein=.05, eng=.008, winkel=30)
+for y in (-.245, 0, .245): W_.dazu(dreh([(.0250, -.036), (.0420, -.036, .004), (.0420, .036, .004), (.0250, .036)], 44, STAHL, n=2).an(M_ + [HX, y, HZ]), fein=.05, eng=.008, winkel=32); W_.dazu(platte(rechteck(.062, .066, .010, 4), (), .066, .0030, STAHL, 2, hinten=False).buerste((0, 1, 0)).an(M_ + [HX, y, -.028]), fein=.05, eng=.008, winkel=30)
+W_.dazu(platte(rechteck(.1080, .7600, .0220, 5), (), .0190, .0032, METALL, 2, hinten=False, m_fase=CHROM).buerste((0, 1, 0)).an(M_ + [HX + .0060, 0, -.0420]), fein=.05, eng=.010, winkel=30)   # Grundplatte, in der Wand verankert
+for y in (-.350, -.1225, .1225, .350):
+    for x in ((-.034, .034) if abs(y) < .3 else (0,)): W_.dazu(inbus(.0112, .8, STAHL, 16, 2).an(M_ + [HX + .0060 + x, y, -.0230]), fein=.05, winkel=45)
 for s in (1, -1):
     y = .1225 * s; tuer(dreh([(.0250, -.054), (.0405, -.054, .004), (.0405, .054, .004), (.0250, .054)], 44, METALL, n=2).an((HX, y, HZ)), fein=.05, eng=.008, winkel=32)
     a = np.array(rund([(HX, y - .046, .02), (HX, y + .046, .02), (.3950, y + .040 - .004 * s, .06), (.2620, y + .021 - .022 * s, .020), (.2620, y - .021 - .022 * s, .020), (.3950, y - .040 - .004 * s, .06)], 0, 5, True)); tuer(platte(a, (), .0300, .0040, STAHL, 2).buerste((1, 0, 0)).an((0, 0, .0215)), fein=.05, eng=.006, winkel=30)
     for x, d in ((.3000, 0), (.3700, .017), (.3700, -.017), (.4400, .022), (.4400, -.022)): tuer(inbus(.0098, .8, METALL, 24, 2).an((x, y + d - .010 * s * (x < .4), .0515)), fein=.05, winkel=40)
     for r in (-.030, .030): tuer(dreh([(.0405, r - .004), (.0425, r - .004, .0008), (.0425, r + .004), (.0405, r + .004)], 36, MESSING).an((HX, y, HZ)), fein=.05)
 # ------------------------------------------------------------------ Wand aus Beton mit Stahlplatten, dahinter der Raum mit den Schließfächern
-B = 2.6; w_ = platte(rechteck(2 * B, 2.6, 0, 0, (0, 1.3)), [kreis(.492, 72, (0, Y))], .22, 0, BETON, 1, hinten=False).an((0, 0, -.262)); W_.dazu(w_, ebene='hinten', fein=.40, eng=.05)
+B = 2.6; w = np.arange(120) * 2 * math.pi / 120; netz_ = np.vstack([np.stack([r * np.cos(w + j * math.pi / 120), Y + r * np.sin(w + j * math.pi / 120)], 1) for j, r in enumerate((.498, .506, .517, .531, .549, .572, .602, .642))] + [q[np.hypot(q[:, 0], q[:, 1] - Y) > .70] for q in [np.stack(np.meshgrid(np.arange(-2.5, 2.51, .16), np.arange(.08, 2.6, .16)), -1).reshape(-1, 2)]]); netz_ = netz_[netz_[:, 1] > .015]   # feine Ringe um den Rahmen: Sein Schatten auf der Wand ist rund und weich
+W_.dazu(platte(rechteck(2 * B, 2.6, 0, 0, (0, 1.3)), [kreis(.492, 120, (0, Y))], .22, 0, BETON, 1, hinten=False, raster=netz_).an((0, 0, -.262)), ebene='hinten', fein=.40, eng=.03)
 for x in (-1.62, -.88, .88, 1.62): W_.dazu(kasten(.012, 2.6, .004, 0, BETON, 0, 1).an((x, 1.3, -.041)), ebene='hinten', fein=.4)
 W_.dazu(sum(dreh([(.013, 0), (.010, .008), (0, .010)], 8, BETON).an((x + d, .10 + .24 * i, -.041), F) for x in (-1.62, -.88, .88, 1.62) for d in (-.035, .035) for i in range(9)), ebene='hinten', fein=.1, winkel=60)
 bx, by = .200, .135; fach = platte(rechteck(bx - .010, by - .010, 0, 0), (), .016, .005, MESSING, 1, hinten=False).buerste((1, 0, 0)); kn_ = dreh([(.011, .002), (0, .007)], 8, GOLD).an(R=F)
@@ -75,5 +80,12 @@ W_.dazu(platte(rechteck(5.2, 2.6, 0, 0), (), .001, 0, BODEN, 1, hinten=False).an
 W_.dazu(platte(rechteck(3.4, 1.5, 0, 0), (), .001, 0, GUMMI, 1, hinten=False).an((0, 0, -.99), rx(-90)), ebene='hinten', fein=.40, eng=.06)
 # der freigegebene Brief: liegt beim Backen frei vor der Tür, Ort und Größe setzt welten-katalog.js
 W_.knoten('brief', (0, .60, 1.5)); W_.dazu(brief, 'brief', fein=.05, eng=.012, winkel=40, schatten=False)
-W_.stellungen = [dict(tuer=ry(a), rad=rz(b), drehring=rz(5), schluessel=rz(90)) for a, b in ((34, 0), (22, 14), (28, 31), (40, 20), (47, 8), (56, 37))]
-if __name__ == '__main__': W_.backe(int(os.environ.get('PUNKTE', 112000)), weit=.14, M=192).packe(sys.argv[1])
+ZUG = math.radians(13)   # offene Tür: Der Drehring steht 13° weiter, die Riegel sind eingefahren (dieselbe Rechnung wie im Shader, welten-katalog.js)
+def zug_(teil):
+    def f(v, n):
+        w = np.round(np.arctan2(v[:, 1], v[:, 0]) / (2 * math.pi / N)) * (2 * math.pi / N); e = np.stack([np.cos(w), np.sin(w)], 1); q = np.stack([-e[:, 1], e[:, 0]], 1); s_ = RR * math.cos(ZUG) + math.sqrt(LL ** 2 - (RR * math.sin(ZUG)) ** 2); v, n = v.copy(), n.copy()
+        if teil == 'riegel': v[:, :2] += e * (s_ - RR - LL); return v, n
+        a = RR * np.stack([np.cos(w + ZUG), np.sin(w + ZUG)], 1); d = (s_ * e - a) / LL; dq = np.stack([-d[:, 1], d[:, 0]], 1); u, k = (v[:, :2] * e).sum(1) - RR, (v[:, :2] * q).sum(1); v[:, :2] = a + d * u[:, None] + dq * k[:, None]; u, k = (n[:, :2] * e).sum(1), (n[:, :2] * q).sum(1); n[:, :2] = d * u[:, None] + dq * k[:, None]; return v, n
+    return f
+W_.stellungen = [dict(tuer=ry(a), rad=rz(b), drehring=rz(13), schluessel=rz(90), formt=dict(riegel=zug_('riegel'), lenker=zug_('lenker'))) for a, b in ((34, 0), (22, 14), (28, 31), (40, 20), (47, 8), (56, 37))]
+if __name__ == '__main__': W_.backe(int(os.environ.get('PUNKTE', 112000)), weit=.14, M=192).feld(ohne=('brief',)).packe(sys.argv[1])

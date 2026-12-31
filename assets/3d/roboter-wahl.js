@@ -2,7 +2,7 @@
    Anliegen tippt, das der Besucher wählt. Die Auswahl selbst bleibt in assets/adaptiv/adaptiv.js: Der Klick wird
    nur kurz angehalten (höchstens 0,4 s), bis der Finger die Scheibe berührt, dann läuft er unverändert weiter.
    Am Handy gibt es keine Maus: Dort zeigt er auf die Karte, die gerade in der Mitte des Bildschirms steht. */
-import { zeilenIn, maleMaske } from './textmaske.js?v=6';
+import { zeilenIn, maleMaske } from './textmaske.js?v=7';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };

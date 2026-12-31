@@ -17,8 +17,11 @@ export const WELTEN = {
   /* Preise: Präzisionswaage, links Gewichte, rechts die Krone der Premium-Angebote */
   waage: {
     breite: 1.12, hell: 1.2,
-    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, wand: [.05, .95, .95, 1.0], wandab: -1.5, spiegeltiefe: 5.5, himmel: { rund: [0, 0, .30, 1.25] }, eigen: { weg: `(vM==18||vM==1)&&P.z<-1.5`, eigen: `
-    if(m==17){ vec2 q=vec2(vP.x,.86-vP.y); float w=atan(q.x,q.y)*57.29578, r=length(q), n=floor(w+.5), d=abs(w-n)*.0174533*r, f=length(vec2(dFdx(w),dFdy(w)))*.0174533*r, g=max(length(vec2(dFdx(r),dFdy(r))),1e-6);
+    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, holz: 1.6, maserung: true, dreht: ['krone', 'gew'], wand: [.05, .95, .95, 1.0], wandab: -1.5, pool: [0, -.5, .7, 1.75], spiegeltiefe: 5.5, himmel: { rund: [0, 0, .30, 1.25] }, eigen: { weg: `(vM==18||vM==1)&&P.z<-1.5`, eigen: `
+    if(m==13){ spur=0.; offen*=vec4(.20,0.,0.,.10)*fern(); }   // der Boden spiegelt die Lampen nur schwach
+    if(m==16){ farbe=mix(vec3(.34,.006,.018),vec3(.050,.001,.004),smoothstep(.30,.95,x)); f0=vec3(.077); }
+    if(m==7){ farbe=x>.7?vec3(.46,.55,.26):vec3(.13,.25,.030); }   // Dosenlibelle: grüne Flüssigkeit, helle Blase
+    if(m==17&&vP.z>.02&&vP.y<.5&&vP.y>.2){ vec2 q=vec2(vP.x,.86-vP.y); float w=atan(q.x,q.y)*57.29578, r=length(q), n=floor(w+.5), d=abs(w-n)*.0174533*r, f=length(vec2(dFdx(w),dFdy(w)))*.0174533*r, g=max(length(vec2(dFdx(r),dFdy(r))),1e-6);
       bool gross=mod(abs(n)+.1,5.)<.5; float o=gross?.546:.532, b=gross?.00062:.00040, k=smoothstep(b+f*.7,b-f*.7,d)*smoothstep(-g,g,r-.514)*smoothstep(-g,g,o-r)*step(abs(n),8.5); k*=min(1.,b*2./max(f,1e-6));
       k=max(k,smoothstep(.0004+g,.0004-g,abs(r-.514))*step(abs(w),8.2)); farbe=mix(farbe,n==0.?vec3(.30,.02,.015):vec3(.012),k*.95); }   // Teilstriche auf dem Emailschild` } },
     blicke: {
@@ -42,7 +45,7 @@ export const WELTEN = {
   /* Vertrauen: eine Tresortür. Beim Heranscrollen dreht der Schlüssel, das Handrad läuft, 24 Riegel fahren ein, die Tür schwingt auf */
   tresor: {
     breite: 1.16, hell: 1.15,
-    opt: { mitte: [0, .54, 0], ziel: [.02, .515, .04], hoehe: 1.06, wand: [.05, .62, .80, .75], pool: [.05, .1, .45, 1.5], spiegeltiefe: 4, himmel: { rund: [.05, .05, .35, 1.35] }, werte: { uZug: 0, uOffen: 0 }, eigen: {
+    opt: { mitte: [0, .54, 0], ziel: [.02, .515, .04], hoehe: 1.06, vorab: true, schliff: .0165, dreht: ['rad', 'schluessel', 'brief'], wand: [.05, .62, .80, .75], pool: [.05, -.12, .30, .98], spiegeltiefe: 4, himmel: { rund: [.05, .05, .35, 1.35] }, werte: { uZug: 0, uOffen: 0 }, eigen: {
       weg: `vM==20`,
       vor: `const float RR=.232, LL=.060, T24=.26179939; float strecke(){ float s=RR*sin(uZug); return RR*cos(uZug)+sqrt(LL*LL-s*s); }`,
       bewegt: `{ int k=int(aE.w+.5); if(k==KN_RIEGEL||k==KN_LENKER){ float w=floor(atan(p.y,p.x)/T24+.5)*T24, s=strecke(); vec2 e=vec2(cos(w),sin(w));
@@ -83,11 +86,12 @@ export const WELTEN = {
      Augen, Kopf und Körper folgen der Maus nacheinander wie bei einem Lebewesen, die Lider blinzeln, das Rad hält ihn im Gleichgewicht */
   helfer: {
     breite: .98, hell: 1.2,
-    opt: { mitte: [0, .55, 0], ziel: [.09, .53, .03], hoehe: 1.12, pool: [0, 0, .7, 2.3], spiegeltiefe: 4.5, himmel: { rund: [0, 0, .22, 1.2] }, werte: { uPup: 0, uLidO: -.7, uLidU: .9 }, eigen: {
-      vor: `out vec3 vS;`, licht: `vS=vM==7?(uKam-P)*mat3(M):vec3(0.,0.,1.); { int k=int(aE.w+.5); if(k==KN_LIDO_L||k==KN_LIDO_R||k==KN_LIDU_L||k==KN_LIDU_R){                    // die Lider: Licht wie auf der Stirn, zum Ring hin wird es dunkel
+    opt: { mitte: [0, .55, 0], ziel: [.09, .53, .03], hoehe: 1.12, dreht: ['rad', 'f'], pool: [0, -.7, .6, 1.8], wand: [.55, .98, 1.40, .72], wandab: -2.6, spiegeltiefe: 4.5, himmel: { rund: [0, 0, .22, 1.2] }, werte: { uPup: 0, uLidO: -.7, uLidU: .9 }, eigen: {
+      weg: `vM==20`, vor: `out vec3 vS;`, licht: `vS=vM==7?(uKam-P)*mat3(M):vec3(0.,0.,1.); { int k=int(aE.w+.5); if(k==KN_LIDO_L||k==KN_LIDO_R||k==KN_LIDU_L||k==KN_LIDU_R){                    // die Lider: Licht wie auf der Stirn, zum Ring hin wird es dunkel
           float w=k==KN_LIDO_L||k==KN_LIDO_R?uLidO:uLidU, t=smoothstep(.010,.050,p.y*sin(w)+p.z*cos(w)); V=vec4(.78,.30,.30,.80)*t; B=vec4(.10,.03,.03,.10)*t; ao=.25+.75*t; } }
-        if(P.z<-.6&&vM!=13){ float hl=clamp((length(M[0].xyz)-1.)*10.,0.,1.); V*=mix(uHimmel>0.?vec4(.16,.10,.16,.20):vec4(.10,.035,.05,.30),vec4(.34,.20,.10,.55),hl); B*=mix(.16,.45,hl); if(uHimmel>0.) ao*=mix(.38,.7,hl); }   // die vielen Fragen hinten bleiben im Dunkeln; eine beantwortete ist etwas größer (Knochen) und heller`, hilfen: `in vec3 vS;`,
-      eigen: `if(m==13) farbe=vec3(.042);
+        if(P.z<-.6&&vM!=13&&vM!=20){ float hl=clamp((length(M[0].xyz)-1.)*10.,0.,1.); V*=mix(uHimmel>0.?vec4(.16,.10,.16,.20):vec4(.26,.07,.10,.36),vec4(.34,.20,.10,.55),hl); B*=mix(.16,.45,hl); if(uHimmel>0.) ao*=mix(.38,.7,hl); }   // die vielen Fragen hinten bleiben im Dunkeln; eine beantwortete ist etwas größer (Knochen) und heller`, hilfen: `in vec3 vS;`,
+      eigen: `if(m==13){ farbe=vec3(.050); spur=0.; offen*=vec4(.05,0.,0.,.08)*fern(); }
+      if(m==20){ farbe=vec3(.150,.138,.126); f0=vec3(0.); spur=0.; }         // die Rückwand ist matt, nur das Licht läuft darüber aus
       if(m==7){ ao=1.; L*=.55;                                                 // Auge: gewölbtes Glas, dahinter liegt die Iris aus Bernstein und eine Pupille wie ein kleines Objektiv
         const float R=.0520; vec3 q=normalize(vP), S=normalize(vS), d=refract(-S,q,.70); vec2 u=(vP.xy+d.xy*((R*.62-vP.z)/min(d.z,-.10)))/(R*.86);
         float r=length(u), p=fwidth(r)*.7+.004, w=atan(u.y,u.x), fern=1.-smoothstep(.03,.12,p), pu=.53+uPup;
@@ -135,14 +139,14 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
   /* Büro: der große Roboter sitzt nachts am Schreibtisch, liest Briefe, zeigt sie dem Besucher und sortiert sie ein (roboter-buero.js) */
   buero: {
     breite: 1.12, hell: 1.05,
-    opt: { mitte: [0, .5, .2], ziel: [.02, .475, .15], hoehe: 1.0, kapseln: 5, wand: [.16, .74, .95, .56], wandab: -.9, holz: 1, werte: { uLampe: 1 }, eigen: {
+    opt: { mitte: [0, .5, .2], ziel: [.02, .475, .15], hoehe: 1.0, dreht: ['brief'], kapseln: 5, wand: [.16, .74, .95, .56], wandab: -.9, holz: 1.6, maserung: true, werte: { uLampe: 1 }, eigen: {
       bewegt: `{ int k=int(aE.w+.5); if(k==KN_BRIEF_A||k==KN_BRIEF_B) kap=min(kap,4); }`,   // der Brief wirft keinen Schatten auf sich selbst
       licht: `{ int k=int(aE.w+.5); if(k==KN_BRIEF_A||k==KN_BRIEF_B){                          // der Brief wandert: sein Licht hängt nur davon ab, ob er noch im Ständer oder schon im Kasten steckt
           vec3 h=P-vec3(-.358,.192,.392), q=P-vec3(.378,.178,.405); float u=1.-smoothstep(.13,.20,length(h.xz)), s=1.-smoothstep(.12,.17,length(q.xz)), f=mix(1.,.30+.70*smoothstep(.0,.095,h.y),u)*mix(1.,smoothstep(.142,.159,q.y),s);
           V=vec4(1.,.9,.9,1.)*f; B=vec4(.10,.04,.02,.05)*f; ao=(1.-.8*schirm)*f; vec3 r2; float a2; for(int i=0;i<LAMPEN;i++) E[LG[i]]+=.16*lampe(i,P,-N,r2,a2); }
         if(k==KN_WELT){ float u=P.z<-.8?.16:mix(.30,1.,smoothstep(-.62,-.30,P.x)); V.z*=u; B.z*=u; } }   // Papier lässt etwas Gegenlicht durch; das kalte Randlicht gehört dem Roboter, nicht Regal und Tischkante`,
       eigen: `if(vW.z<-.8){ vec2 q=(vW.xy-uWand.xy)/uWand.zw; if(m!=18) dk*=.04+.96*exp(-dot(q,q)); if(m==10) farbe=vec3(.070,.036,.020); if(m==11){ farbe=vec3(.046,.012,.011); f0=vec3(.04); rau=.5; } if(m==21) farbe=vec3(.016,.032,.022); if(m==15) farbe=vec3(.26,.21,.15); if(m==9) farbe*=.7; if(m==5) f0*=.50; }   // Bücher
-      else if(m==9||m==21){ dk*=(.04+.96*exp(-pow(abs(vW.x-.06)/.70,4.)))*smoothstep(-.10,.15,vW.y); if(m==9&&N.y>.9){ lack*=.42; lrau=.30; } }   // der Tisch läuft an den Seiten und nach unten ins Dunkel
+      else if(m==9||m==21){ dk*=(.04+.96*exp(-pow(abs(vW.x-.06)/.70,4.)))*smoothstep(-.10,.15,vW.y); if(m==9&&N.y>.9){ lack*=.55; lrau=.26; } if(N0.y>.9) offen.y*=.22; }   // der Tisch läuft an den Seiten und nach unten ins Dunkel
       if(m==17){ farbe=vec3(.31,.205,.115); lack=0.; rau=.8; }                                       // braune Umschläge
       if(m==19){ farbe=vec3(.001,.022,.011); f0=vec3(.04); rau=.5; geb=0.; lack=1.; lrau=.035; vec3 d=(vW-vec3(.589,.452,.250))*vec3(.80,1.55,1.); float u=clamp(dot(N,V),0.,1.); glut=vec3(.040,.500,.240)*exp(-dot(d,d)/.0078)*(.22+.78*u*u)*min(uHell,1.)*uLampe; }   // Lampenschirm: grünes Glas, innen brennt Licht
       if(m==21&&vW.z>0.){ vec2 q=abs(vW.xz-vec2(.01,.545))-vec2(.294,.164); float d=abs(max(q.x,q.y)), p=max(length(vec2(dFdx(vW.x),dFdy(vW.x))),length(vec2(dFdx(vW.z),dFdy(vW.z)))), k=smoothstep(.0012+p*.7,.0012-p*.7,d)*min(1.,.0024/p); farbe*=1.-k; f0=mix(f0,MS[5].rgb*.8,k); lack*=1.-k; rau=mix(rau,.24,k); }   // Goldlinie im Leder
@@ -153,12 +157,12 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
       quer: [{ az: -13, el: 9 }, { az: -27, el: 12, k: 1.4, hell: .44, y: -.1 }, { az: -36, el: 10, k: 1.6, hell: .40, y: -.1 }],
       hoch: [{ az: -12, el: 9 }, { az: -24, el: 11, k: 1.8, x: 0, y: -.1, hell: .36 }, { az: -36, el: 9, k: 2.0, x: 0, y: -.1, hell: .34 }]
     },
-    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=6'); W.robo = await createSortierer(renderer, W, { small }); },
+    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=7'); W.robo = await createSortierer(renderer, W, { small }); },
     bewege(W, z) {
       const s = W.stand || (W.stand = { an: 1, soll: 1, aus: 0, ruf: 9, wo: null, warm: W.U.uGr.value[1].clone() }); s.ruf += z.dt;
       // Lampe: glimmt kurz nach, beim Einschalten flackert sie einmal; bleibt sie aus, macht er sie nach ein paar Sekunden wieder an
       if (!s.soll) { s.aus += z.dt; if (s.aus > 7 || z.ein < .05) s.soll = 1, s.aus = 0; } s.an += (s.soll - s.an) * (1 - Math.exp(-z.dt * (s.soll ? 11 : 15)));
-      W.U.uLampe.value = s.an; W.U.uGr.value[1].copy(s.warm).multiplyScalar(.05 + .95 * s.an);
+      W.U.uLampe.value = s.an; W.U.uGr.value[1].copy(s.warm).multiplyScalar(.05 + .95 * s.an); W.U.uFeldZ.value.z = W.info.feld.top * (.42 + .58 * s.an);   // auch die Spiegelungen werden dunkler
       z.anruf = z.reduce ? 0 : sstep(0, .35, s.ruf) * (1 - sstep(2.0, 2.5, s.ruf)); z.ruf = s.ruf; W.robo.bewege(z);
     },
     // Tipp auf die Lampe: Licht aus und wieder an; sonst schaut er kurz auf und nickt
@@ -168,13 +172,14 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
      Wege und Zeiten sind vorausberechnet (welten/bau/bahn.py), hier wird nur abgelesen, wo jede Kugel gerade ist */
   bahn: {
     breite: 1.14, hell: 1.15,
-    opt: { mitte: [.04, .5, 0], ziel: [.045, .485, 0], hoehe: 1.06, kapseln: 5, holz: 1, wand: [.10, .62, .95, .80], wandab: -1, pool: [.05, 0, .55, 1.7], spiegeltiefe: 4.5, eigen: {
+    opt: { mitte: [.04, .5, 0], ziel: [.045, .485, 0], hoehe: 1.06, dreht: ['schnecke', 'ritzel', 'b', 'x', 'tor', 'weiche'], kapseln: 5, holz: 1.6, maserung: true, wand: [.10, .62, .95, .80], wandab: -1, pool: [.05, 0, .55, 1.7], spiegeltiefe: 4.5, eigen: {
       bewegt: `{ int k=int(aE.w+.5); if(k>=KN_X0&&k<=KN_B15) kap=0; }`,        // eine Kugel wirft keinen Schatten auf sich selbst
       licht: `{ int k=int(aE.w+.5); if(k>=KN_X0&&k<=KN_B15){ V=vec4(1.); B=vec4(.05); ao=1.; } } if(P.z<-1.) V.yz*=0.;   // die Kantenlichter treffen die Wand nicht`,
       eigen: `if(x>.9&&(m==11||m==5)){                                                 // in den polierten Kugeln spiegelt sich die Grundplatte und das weiche Licht im Raum
           vec3 r=reflect(-V,N); float t=(vW.y-.04)/max(-r.y,.02); vec2 q=vW.xz+r.xz*t-vec2(.04,.01); float drin=r.y<0.?smoothstep(.62,.54,abs(q.x))*smoothstep(.34,.26,abs(q.y)):0.;
           glut=f0*min(uHell,1.2)*(vec3(.150,.070,.036)*drin*(1.-.55*smoothstep(.0,.5,t))+vec3(.050,.058,.070)*smoothstep(-.05,.75,r.y)+vec3(.020,.022,.026)); }
-        if(m==9) dk*=.62;` } },
+        if(m==9){ dk*=.85; if(N0.y>.9) offen.y*=.30; }   // das warme Kantenlicht spiegelt sich nur schwach im Holz
+        if(m==13){ spur=0.; offen*=vec4(.12,0.,0.,.10)*fern(); }` } },
     blicke: {
       quer: [{ az: -17, el: 9 }, { az: -34, el: 13, k: 1.35, hell: .36 }, { az: -50, el: 9, k: 1.5, hell: .34 }],
       hoch: [{ az: -17, el: 9 }, { az: -32, el: 12, k: 1.8, x: 0, y: -.05, hell: .31 }, { az: -48, el: 8, k: 2.0, x: 0, y: -.05, hell: .30 }]
@@ -237,7 +242,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
   /* Abschluss „… wo Sie Zeit sparen“: die Erde in einem Uhrwerk, die Zeiger zeigen die echte Uhrzeit des Besuchers */
   uhr: {
     breite: 1.06, hell: 1.35, dreht: .4,
-    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0, eigen: { licht: `if(uHimmel>0.&&uHinten>0.){ V*=.25; B*=.4; ao*=.55; }` } },   // vor den Abendwolken bleiben die großen Räder dunkel
+    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0, vorab: true, schliff: .0125, sonne: [0, .5], dreht: ['kranz', 'stunde', 'minute', 'kugel', 'ritzel', 'rad_', 'hemm', 'anker', 'unruh', 'gross'], eigen: { licht: `if(uHimmel>0.&&uHinten>0.){ V*=.25; B*=.4; ao*=.55; }`, eigen: `if(m==16){ farbe=mix(vec3(.62,.022,.050),vec3(.12,.002,.010),smoothstep(.35,.95,x)); f0=vec3(.077); }` } },   // vor den Abendwolken bleiben die großen Räder dunkel
     blicke: {
       quer: [{ az: -24, el: 7 }, { az: -34, el: 12, k: 1.12, hell: .7, klar: .6 }, { az: -34, el: 12, k: 1.12, hell: .7 }],
       hoch: [{ az: -22, el: 7 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }]
@@ -251,11 +256,11 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
       // Wer an der Uhr dreht, dreht an der Zeit: Erde, Räder und Zeiger laufen mit und gehen danach auf die echte Uhrzeit zurück
       const D = W.stand || (W.stand = { lauf: { x: 0, v: 0 }, erde: 0, ev: 0 }), g = z.griff ? z.griff.x : 0; feder(D.lauf, 0, 3.4, .22, z.dt); D.ev *= Math.exp(-z.dt * .9); D.erde += D.ev * z.dt; const zug = g * 2.6 + D.lauf.x;
       const j = new Date(), s = z.reduce ? 0 : j.getSeconds() + j.getMilliseconds() / 1000, min = j.getMinutes() + s / 60, h = j.getHours() % 12 + min / 60, R = Math.PI / 180;
-      // Sekundentakt: der Kranz rückt je Sekunde einen Zahn weiter, federt kurz nach
-      const n = Math.floor(s), f = s - n, r = z.reduce ? 0 : 1 - Math.exp(-f * 16) * Math.cos(f * 38), takt = (j.getHours() * 3600 + j.getMinutes() * 60 + n + r) % 86400 * 2.5 + zug * .8;
+      // Halbsekundentakt wie bei einer echten Hemmung: Schwingt die Unruh durch die Mitte, kippt der Anker, und das Hemmungsrad rückt einen halben Zahn weiter
+      const n = Math.floor(s * 2) / 2, f = s - n, r = z.reduce ? 0 : .5 - .5 * Math.exp(-f * 24) * Math.cos(f * 60), takt = (j.getHours() * 3600 + j.getMinutes() * 60 + n + r) % 86400 * 2.5 + zug * .8;
       for (const x of W.info.raeder) W.kn[x.k].rotation.z = (x.w + x.u * takt) % 360 * R;
-      W.kn.stunde.rotation.z = -(h * 30 + zug * 1.6 / 12) * R; W.kn.minute.rotation.z = -(min * 6 + zug * 1.6) * R; W.kn.kugel.rotation.z = -((z.reduce ? n : s) * 6 + zug * 3) * R;
-      W.kn.unruh.rotation.z = z.reduce ? .4 : Math.sin(s * Math.PI * 2) * 2.3;
+      W.kn.stunde.rotation.z = -(h * 30 + zug * 1.6 / 12) * R; W.kn.minute.rotation.z = -(min * 6 + zug * 1.6) * R; W.kn.kugel.rotation.z = -((z.reduce ? Math.floor(s) : s) * 6 + zug * 3) * R;
+      W.kn.unruh.rotation.z = z.reduce ? .4 : Math.sin(s * Math.PI * 2) * 2.3; W.kn.anker.rotation.z = (n % 1 ? 5.5 : -5.5) * (z.reduce ? 1 : 1 - 2 * Math.exp(-f * 50)) * R;
       W.kn.gross_a.rotation.z = z.t * .035 + zug * .12 * R; W.kn.gross_b.rotation.z = -z.t * .045 - zug * .15 * R;
       W.erde.dreh(.6 + (z.reduce ? 0 : z.t * .05) + g * 2.2 * R + D.erde, W.kamera, W.U.uHell.value);
     },

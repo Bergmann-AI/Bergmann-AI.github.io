@@ -10,7 +10,7 @@
    Maße in Metern. Der Roboter schaut nach +z zur Kamera; „rechts“ ist seine rechte Seite (vom Besucher aus links).
    Die Farben werden wie in scene.js als fertige Anzeigewerte geschrieben. */
 import * as THREE from './three.module.min.js';
-import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=6';
+import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=7';
 
 const { MathUtils: M, Vector3, Quaternion, Matrix4, Euler } = THREE;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -47,13 +47,20 @@ export const holeModell = () => modell || (modell = ladeModell());   // der Robo
 export const holeStudio = (renderer, small) => buehne || (buehne = studio(renderer, small ? 256 : 512, pause));
 // nur die Dateien: scene.js holt sie schon, während die Erde noch in den Grafikspeicher wandert
 let daten = null;
-export function holeDaten() {
-  const url = n => new URL(`./roboter/${n}?v=6`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
-  const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
-  return daten || (daten = Promise.all([
-    fetch(url('roboter.json')).then(ok).then(r => r.json()),
-    fetch(url('roboter.bin')).then(ok).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-  ]));
+// Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
+const hole = n => fetch(new URL(`./roboter/${n}?v=7`, import.meta.url).href).then(r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; });
+const holeBin = n => hole(n).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+export const holeDaten = () => daten || (daten = Promise.all([hole('roboter.json').then(r => r.json()), holeBin('roboter.bin')]));
+/* Am Schreibtisch hängen die Arme anders als bei der Auswahl. Dafür haben sie eigene Schatten (bau/tisch.py), die Datei lädt erst mit dem Bereich Büro. Ergebnis: dieselben Netze, nur mit anderem Licht */
+export async function holeTischlicht() {
+  const [{ netze: { arm } }, bin] = await Promise.all([holeModell(), holeBin('roboter-tisch.bin')]), B = new Uint8Array(bin), n = arm.info.n, aus = {}, summe = (ziel, breit, k, o) => { for (let i = 0, x = 0; i < n; i++) { x = (x + B[o + i]) & 255; ziel[i * breit + k] = x; } return pause(); }; if (B.length !== n * 9) throw new Error('Schreibtisch-Licht passt nicht zum Modell');
+  const e = arm.g.r.attributes.aE.array.slice(), aE = new THREE.BufferAttribute(e, 4); await summe(e, 4, 0, 8 * n); for (let i = 0; i < n; i++) e[i * 4 + 3] = e[i * 4];   // freier Himmel, sonst je einer für offen und zeigend
+  for (const [s, ab] of [['r', 0], ['l', 4]]) {
+    const alt = arm.g[s], g = new THREE.BufferGeometry(), l = new Int8Array(n * 4), eigen = { aE }; eigen.aL0 = eigen.aL1 = new THREE.BufferAttribute(l, 4, true);
+    for (let k = 0; k < 4; k++) await summe(l, 4, k, (ab + k) * n);
+    for (const [k, w] of Object.entries(alt.attributes)) g.setAttribute(k, eigen[k] || w); g.setIndex(alt.index); aus[s] = g;
+  }
+  return aus;
 }
 async function ladeModell() {
   const [info, bin] = await holeDaten();
@@ -147,7 +154,7 @@ export const netzwerte = n => ({ uLo: { value: v3() }, uG: { value: v3() }, uKn:
 export const grundwerte = () => ({ uHell: { value: 1 }, uAugen: { value: 0 }, uLid: { value: 0 }, uHoch: { value: v3(0, 1, 0) }, uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() },
   uGr: { value: GRUPPEN.map(f => v3(...f)) }, uUmg: { value: v3(...HIMMEL) }, uBlitz: { value: new THREE.Vector4() }, uBlitzF: { value: v3(0.86, 0.93, 1) },   // Licht je Gruppe, dunkler Himmel ringsum, Widerschein des Schlags
   uHalt: { value: [new THREE.Vector2(), new THREE.Vector2()] }, uRueck: { value: new THREE.Vector2(1, 1) } });
-export function baueFigur({ info, kn, netze }, U, WK, A2, figur) {
+export function baueFigur({ info, kn, netze }, U, WK, A2, figur, arme = netze.arm.g) {
   U.uKopfPunkt.value.fromArray(kn.kopf.p); U.uRueck.value.set(netze.koerper.info.bk, netze.koerper.info.br);
   const innen = new THREE.Group(); innen.position.copy(TAILLE).negate(); figur.add(innen);
   const kopf = new THREE.Group(); kopf.position.fromArray(kn.kopf.p); innen.add(kopf);
@@ -159,7 +166,7 @@ export function baueFigur({ info, kn, netze }, U, WK, A2, figur) {
     w.uKn.value = kno; m.frustumCulled = false; m.renderOrder = stufe; if (li) m.scale.x = -1; m.updateMatrix(); m.matrixAutoUpdate = false; figur.add(m); return m;
   };
   zeichne('koerper', netze.koerper.g, WK, [innen, innen, kopf, ...augen].map(x => x.matrixWorld), 1);   // die Arme zuerst: was sie verdecken, muss der Körper nicht rechnen
-  for (const [n, arm] of [['r', rechts], ['l', links]]) { arm.netz = zeichne('arm', netze.arm.g[n], A2[n], netze.arm.knochen.map(k => arm.N[k].matrixWorld), 0, n === 'l'); arm.kap = [v3(), v3(), v3(), v3()]; }
+  for (const [n, arm] of [['r', rechts], ['l', links]]) { arm.netz = zeichne('arm', arme[n], A2[n], netze.arm.knochen.map(k => arm.N[k].matrixWorld), 0, n === 'l'); arm.kap = [v3(), v3(), v3(), v3()]; }
   return { kn, innen, kopf, augen, rechts, links, handmitte: v3().fromArray(kn._.handmitte), beuge: info.beuge };
 }
 

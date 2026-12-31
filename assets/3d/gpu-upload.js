@@ -24,9 +24,9 @@ export function decode(url) {
 // the same picture lies there twice: .avif (half the bytes, karten.py) and .webp for browsers that do not know AVIF
 // what the page has fetched while the code was still loading (index.html, window.vorab) is taken over from there
 let avif = true;
-export function decodeBest(base) {
-  const webp = () => decode(base + '.webp'), n = base.split('/3d/').pop(), v = window.vorab, early = v && v[n]; if (early) delete v[n];
-  return avif ? (early ? early.then(b => createImageBitmap(b, BITMAP)) : decode(base + '.avif')).catch(() => { avif = false; return webp(); }) : webp();
+export function decodeBest(base, stand = '') {   // stand: '?v=7' bei Dateien, die sich mit dem Code zusammen ändern
+  const webp = () => decode(base + '.webp' + stand), n = base.split('/3d/').pop(), v = window.vorab, early = v && v[n]; if (early) delete v[n];
+  return avif ? (early ? early.then(b => createImageBitmap(b, BITMAP)) : decode(base + '.avif' + stand)).catch(() => { avif = false; return webp(); }) : webp();
 }
 
 export function stripUploader(renderer, bitmap, { rows = 128, repeatS = false, aniso = 1 } = {}) {

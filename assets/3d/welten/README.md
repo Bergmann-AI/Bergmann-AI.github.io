@@ -1,6 +1,6 @@
 # 3D-Welten hinter den Bereichen
 
-Hinter jedem Bereich der Startseite steht eine eigene 3D-Welt (Wunsch des Inhabers, 30.12.2026: „zu jedem Bereich ein passender Hintergrund, es soll sehr anspruchsvoll aussehen, gerne mehr 3D-Figuren“ und „hier und da mal ein paar 3D-Funktionen, die Seite soll die Kunden umhauen, aber schnell laden und flüssig laufen“). Alle Figuren sind selbst konstruiert, ohne fremde Modelle, Marken oder KI-Bilder.
+Hinter jedem Bereich der Startseite steht eine eigene 3D-Welt (Wunsch des Inhabers, 30.12.2026: „zu jedem Bereich ein passender Hintergrund, es soll sehr anspruchsvoll aussehen, gerne mehr 3D-Figuren“ und „hier und da mal ein paar 3D-Funktionen, die Seite soll die Kunden umhauen, aber schnell laden und flüssig laufen“). Seit dem 31.12.2026 sind sie noch einmal feiner gebaut (Wunsch: „Die ganzen 3D-Objekte sollen in einer höheren Qualität sein“). Alle Figuren sind selbst konstruiert, ohne fremde Modelle, Marken oder KI-Bilder.
 
 | Bereich | Welt | Was man sieht | Ziehen oder wischen | Klicken oder tippen |
 |---|---|---|---|---|
@@ -15,8 +15,11 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 
 ## Dateien
 
-- `<name>.bin` (gzip, 0,6 bis 0,9 MB) und `<name>.json`: das fertige Modell mit vorausberechnetem Licht. Jede Welt lädt erst, kurz bevor man sie sieht.
-- `bild/`: Standbilder der Welten, nur für Geräte ohne 3D, mit Datensparmodus oder wenn eine Welt nicht lädt. Quer für Laptop, hoch für Handy, `-wolken` für die Ansicht „Website“.
+- `<name>.bin` (gzip, 0,3 bis 1 MB) und `<name>.json`: das fertige Modell mit vorausberechnetem Licht. Jede Welt lädt erst, kurz bevor man sie sieht.
+- `<name>-feld.webp`: ein grobes Raster um die Figur, in dem steht, wie weit es bis zur nächsten Fläche ist. Damit spiegeln sich benachbarte Teile richtig ineinander (Zahnrad im Messing, Kugel in der Schiene).
+- `<name>-licht.webp` (Büro, Kugelbahn): Schatten auf großen ebenen Flächen als Bild, damit ihre Kanten scharf sind.
+- `holz.webp`: Maserung von echtem, eingescanntem Nussholz. `zimmer.webp`: ein echtes Zimmer, das sich schwach in Metall und Lack spiegelt.
+- `bild/`: Standbilder der Welten, nur für Geräte ohne 3D, mit Datensparmodus oder wenn eine Welt nicht lädt. Quer für Laptop, hoch für Handy, `-wolken` für die Ansicht „Website“. Aufgenommen ohne Text und ohne die Abdunklung dahinter; ändert sich eine Welt sichtbar, neu aufnehmen.
 - `wolken-quer.webp`, `wolken-hoch.webp`: die Abendwolken klein, nur zum Spiegeln in Metall und Boden.
 - `bau/`: baut die Modelle neu.
 
@@ -31,6 +34,7 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 | `textmaske.js` | hält das Bild hinter Buchstaben dunkel, damit Text lesbar bleibt: in den Welten, hinter dem Roboter und vor der Erde allein, solange er noch lädt |
 | `bloom.js` | setzt alles zusammen: Figur scharf, Raum dahinter weich, Filmkorn |
 | `karten.py` | verpackt Erdkarten und Schriftzug als AVIF |
+| `film/wort.py` | zeichnet den Schriftzug des Einstiegs aus der echten Schrift neu |
 
 ## Regeln, damit es flüssig und lesbar bleibt
 
@@ -39,12 +43,27 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 - Lesen geht vor: Neben oder über der Überschrift hat die Figur freien Platz, danach läuft der Text darüber und das Licht wird kleiner. Auf Text, Knöpfen und Links greift das Anfassen nicht, hoch und runter wischen scrollt immer.
 - „Weniger Bewegung“ am Gerät eingestellt: Alles steht still, nichts zum Anfassen.
 
+## Woran man die Qualität sieht (und was man nicht wieder kaputt machen sollte)
+
+- **Ruhiger Glanz:** Die Breite einer Glanzstelle kommt aus der Krümmung der Fläche, genau berechnet statt geschätzt. Dünne Stangen und Goldkanten flimmern dadurch nicht.
+- **Ränder ohne Zacken:** `randreihen()` in `form.py` legt gleichmäßige Punktreihen an den Rand großer Platten, `dicht()` teilt lange Bögen fein auf.
+- **Kein Grau in Ecken:** Punkte, die unter einem anderen Teil liegen, bekommen das Licht ihrer sichtbaren Nachbarn (`_unter` und `fuelle` in `welt.py`), nicht die Dunkelheit darunter.
+- **Boden ohne Kästen:** Das Licht am Boden läuft vor der Figur weich aus (`pool` in `welten-katalog.js`), denn dort beginnt der Text. Ist der Boden an dieser Stelle hell, sieht man um jede Textzeile einen dunklen Hof. Die großen Studiolampen spiegeln sich im Boden kaum und nur nah an der Figur (`fern()` in `welt-material.js`), sonst stehen beim Drehen helle Vierecke am Bildrand.
+- **Weniger Dreiecke, gleiches Bild:** `schlank.py` nimmt heraus, was kleiner als ein Bildpunkt ist. `GROB=0` vor dem Aufruf schaltet das zum Vergleichen ab.
+
+## Quellen
+
+- Formen, Lampen und Schliffe: selbst konstruiert, in `bau/`.
+- `holz.webp`: „Wood027“ von ambientCG, Lizenz CC0. Aufbereitet mit `bau/holz.py`.
+- `zimmer.webp`: „Hotel Room“ von Poly Haven (Greg Zaal), Lizenz CC0. Aufbereitet mit `bau/zimmer.py`.
+- Eine Nennung ist bei CC0 nicht nötig.
+
 ## Neu bauen
 
-Braucht Python 3.13 mit `bpy` (Blender als Paket), `numpy`, `scipy`, `embreex` und `zopfli`. Ein Modell dauert ein bis drei Minuten.
+Braucht Python 3.13 mit `bpy` (Blender als Paket), `numpy`, `scipy`, `embreex`, `numba`, `pillow` und `zopfli`. Ein Modell dauert ein bis drei Minuten.
 
 ```
-python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy numpy scipy embreex zopfli
+python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy numpy scipy embreex numba pillow zopfli
 sh assets/3d/welten/bau/baue.sh /tmp/bl/bin/python            # alle
 sh assets/3d/welten/bau/baue.sh /tmp/bl/bin/python tresor     # nur eine
 ```

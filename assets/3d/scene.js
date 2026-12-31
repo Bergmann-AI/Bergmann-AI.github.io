@@ -20,12 +20,12 @@
    internal resolution step by step when frames come late, the earth first, the robot's layer last.
    ?fps shows the frame rate and both resolutions. */
 import * as THREE from './three.module.min.js';
-import { createFilm, FLIGHT } from './film.js?v=6';
-import { createBloom } from './bloom.js?v=6';
-import { createRobot, holeDaten } from './roboter.js?v=6';
-import { createStage } from './roboter-wahl.js?v=6';
-import { createWelten } from './welten.js?v=6';
-import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=6';
+import { createFilm, FLIGHT } from './film.js?v=7';
+import { createBloom } from './bloom.js?v=7';
+import { createRobot, holeDaten } from './roboter.js?v=7';
+import { createStage } from './roboter-wahl.js?v=7';
+import { createWelten } from './welten.js?v=7';
+import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=7';
 
 const canvas = document.getElementById('earth3d');
 const intro = document.getElementById('intro');
@@ -429,7 +429,7 @@ function start() {
      what frames take when they come in time (a low percentile of recent intervals). */
   const STEPS = [[1, 2], [1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];   // [earth, robot's layer]; step 0: the layer finer than the screen (bloom.js, fine), only for the robot on screens with big pixels
   const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), welt: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
-  function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); if (welten) welten.sparen(k > 4); }   // without the robot his layer keeps its size: nothing is allocated when he comes back; on the two lowest steps the figures lose their reflection in the floor
+  function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); if (welten) welten.sparen(k); }   // without the robot his layer keeps its size: nothing is allocated when he comes back; on the lower steps the figures search less far for what mirrors in them, on the two lowest they lose their reflection in the floor
   if (/[?&]gov=fein\b/.test(location.search)) bloom.setLayer(2);
   function governor(now, ms, robotOn, weltOn) {
     if (reduce || gov.off) return;

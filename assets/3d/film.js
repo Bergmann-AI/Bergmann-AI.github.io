@@ -7,10 +7,10 @@
    runs along the inner edge, a slow light sweep crosses them, and the globe's light spills just outside.
    The word is a signed distance field, so the outline stays sharp at any zoom (set in Playfair Display
    Italic, SIL OFL): film/word-one.webp in one line for screens wider than tall, film/word-two.webp with
-   "Bergmann" over "AI" for phones. R = fine distance (+-8 texels), G = coarse distance (+-64 texels),
-   0.5 on the outline, larger inside. The flight goes into a stem of "AI". */
+   "Bergmann" over "AI" for phones. R = fine distance (+-4 texels), G = coarse distance (+-64 texels),
+   0.5 on the outline, larger inside, measured from the font's outlines (film/wort.py). The flight goes into a stem of "AI". */
 import * as THREE from './three.module.min.js';
-import { decodeBest, canStream, compileAhead } from './gpu-upload.js?v=6';
+import { decodeBest, canStream, compileAhead } from './gpu-upload.js?v=7';
 
 function clamp(x, a = 0, b = 1) { return Math.min(b, Math.max(a, x)); }
 function sstep(a, b, x) { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -20,7 +20,7 @@ const WORDS = {
   one: { file: 'word-one', w: 4096, h: 769, box: [0.01782, 0.09363, 0.98218, 0.90507], focus: [0.88342, 0.48179], width: 0.84 },
   two: { file: 'word-two', w: 3072, h: 1318, box: [0.02376, 0.05463, 0.96582, 0.94461], focus: [0.58936, 0.61874], width: 0.86 }
 };
-const FINE = 8, COARSE = 64;
+const FINE = 4, COARSE = 64;
 // timeline (film S 0..10): the word stands, the flight into the letters (the camera pulls back with it),
 // then the earth holds briefly before the page comes up
 export const FLIGHT = [0.5, 8.6];
@@ -37,6 +37,13 @@ export function createFilm(renderer) {
     vertexShader: `uniform float uTop; varying vec2 vUv;
       void main(){ vUv=uv; float y=mix(-1.,1.-2.*uTop,uv.y); gl_Position=vec4(position.x,y,0.,1.); }`,
     fragmentShader: `uniform sampler2D tImg, tGlow, tWord; uniform vec2 uRes, uP, uFocus, uTexSz; uniform float uAsp, uK, uBg, uLt, uAlpha, uT; varying vec2 vUv;
+      // the word close up: read smoothly over 4x4 texels (cubic B-spline in four taps), or the outline ripples in the flight
+      vec2 word(vec2 uv){
+        float px=uK*uRes.y*.5; if(px<1.5) return texture2D(tWord,uv).rg;
+        vec2 s=uv*uTexSz-.5, f=fract(s), i=s-f, w0=(1.-f)*(1.-f)*(1.-f)/6., w1=(4.-6.*f*f+3.*f*f*f)/6., w3=f*f*f/6., g0=w0+w1, g1=1.-g0, a=(i-.5+w1/g0)/uTexSz, b=(i+1.5+w3/g1)/uTexSz;
+        vec2 c=g0.y*(g0.x*texture2D(tWord,a).rg+g1.x*texture2D(tWord,vec2(b.x,a.y)).rg)+g1.y*(g0.x*texture2D(tWord,vec2(a.x,b.y)).rg+g1.x*texture2D(tWord,b).rg);
+        return px<3.?mix(texture2D(tWord,uv).rg,c,(px-1.5)/1.5):c;
+      }
       void main(){
         vec2 pu=gl_FragCoord.xy/uRes;                 // the live picture lies 1:1 under the canvas
         vec3 img=texture2D(tImg,pu).rgb;
@@ -46,7 +53,7 @@ export function createFilm(renderer) {
           vec2 p=vec2((vUv.x*2.-1.)*uAsp, vUv.y*2.-1.);
           vec2 tx=(p-uP)/uK;
           vec2 wuv=uFocus+vec2(tx.x,-tx.y)/uTexSz;
-          vec2 sd=texture2D(tWord,wuv).rg;
+          vec2 sd=word(wuv);
           float d=(sd.r-.5)*${(2 * FINE).toFixed(1)}, dc=(sd.g-.5)*${(2 * COARSE).toFixed(1)};   // texels, + inside
           float aa=max(fwidth(d),1e-4);
           float m=clamp(d/aa+.5,0.,1.);
@@ -74,8 +81,8 @@ export function createFilm(renderer) {
   /* ---------- the word: decoded off the main thread (ImageBitmap); without that, an <img> decoded ahead ---------- */
   const load = (file, cb) => {
     const base = new URL(`./film/${file}`, import.meta.url).href;
-    const viaImg = () => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => cb(im)); im.src = base + '.webp'; };
-    if (canStream) decodeBest(base).then(cb, viaImg); else viaImg();
+    const viaImg = () => { const im = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => cb(im)); im.src = base + '.webp?v=7'; };
+    if (canStream) decodeBest(base, '?v=7').then(cb, viaImg); else viaImg();
   };
   let word = null, wordTex = null, wordImg = null, name = '', aspect = 1.6;
   function use(n) {

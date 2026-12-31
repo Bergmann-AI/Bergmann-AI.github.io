@@ -4,7 +4,7 @@
    Der Brief führt: Seine Bahn ist vorgegeben, die Hände greifen ihn am oberen Rand (vier Finger vorn, Daumen hinten), Arme und Ellbogen folgen.
    Maße in Metern, Winkel in Grad; +x ist vom Besucher aus rechts. */
 import * as THREE from './three.module.min.js';
-import { holeModell, holeStudio, baueFigur, netzwerte, grundwerte, mische, armKapseln, koerperKapseln, HALTUNG, TAILLE } from './roboter.js?v=6';
+import { holeModell, holeStudio, holeTischlicht, baueFigur, netzwerte, grundwerte, mische, armKapseln, koerperKapseln, HALTUNG, TAILLE } from './roboter.js?v=7';
 
 const { Vector3, Quaternion, Matrix4, Euler } = THREE, D2R = Math.PI / 180;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
@@ -24,10 +24,10 @@ const RAND = 0.013, SEITE = 0.043;             // so weit unter der Oberkante un
 const DAUER = 8.8, REDUZIERT = 4.1;
 
 export async function createSortierer(renderer, W3, { small = false } = {}) {
-  const [m, env] = await Promise.all([holeModell(), holeStudio(renderer, small)]);
+  const [m, env, arme] = await Promise.all([holeModell(), holeStudio(renderer, small), holeTischlicht().catch(() => undefined)]);   // ohne die Schatten für den Schreibtisch nimmt er die von der Auswahl
   const U = grundwerte(), WK = netzwerte(5), A2 = { r: netzwerte(19), l: netzwerte(19) }, figur = new THREE.Group(); Object.assign(U, env.werte);
   U.uGr = W3.U.uGr; U.uUmg = W3.U.uUmg; U.uHell = W3.U.uHell; U.uAugen.value = 1; for (const w of [WK, A2.r, A2.l]) w.uFall.value.set(-2, -1, 1);
-  const R = baueFigur(m, U, WK, A2, figur), info = W3.info, H0 = v3(...info.staender.p), K0 = v3(...info.kasten.p), LAMPE = info.lampe, [, BH] = info.brief; W3.vorn.add(figur); figur.traverse(o => { if (o.material) W3.stoffe.push(o.material); });
+  const R = baueFigur(m, U, WK, A2, figur, arme), info = W3.info, H0 = v3(...info.staender.p), K0 = v3(...info.kasten.p), LAMPE = info.lampe, [, BH] = info.brief; W3.vorn.add(figur); figur.traverse(o => { if (o.material) W3.stoffe.push(o.material); });
   const QH = new Quaternion().setFromAxisAngle(v3(0, 1, 0), info.staender.w * D2R), QK = new Quaternion().setFromAxisAngle(v3(0, 1, 0), info.kasten.w * D2R);
 
   /* ---------- Hilfen ---------- */
@@ -117,7 +117,7 @@ export async function createSortierer(renderer, W3, { small = false } = {}) {
 
     /* Licht: Haltung für das vorausberechnete Licht, die Leselampe als kleiner warmer Schein, Schatten von Armen, Händen und Brief auf den Tisch */
     const kr = R.kopf.rotation, hoehe = clamp((figur.rotation.x + kr.x - 0.235) / 0.485, -1.15, 1.15); U.uHalt.value[0].set(clamp(figur.rotation.y / 0.25, -0.75, 0.75) / 0.7, hoehe); U.uHalt.value[1].set(clamp((figur.rotation.y + kr.y) / 0.7, -1.15, 1.15), hoehe); U.uHoch.value.set(0, 1, 0).applyQuaternion(R.kopf.getWorldQuaternion(q3));
-    U.uBlitz.value.set(LAMPE[0], LAMPE[1], LAMPE[2], 0.020); U.uBlitzF.value.set(1, 0.68, 0.36); koerperKapseln(R, WK, A2, ort);
+    U.uBlitz.value.set(LAMPE[0], LAMPE[1], LAMPE[2], 0.036 * W3.U.uLampe.value); U.uBlitzF.value.set(1, 0.68, 0.36); koerperKapseln(R, WK, A2, ort);
     const A = W3.U.uKaA.value, B = W3.U.uKaB.value; [[R.rechts, 0], [R.links, 2]].forEach(([a, i]) => { for (let j = 0; j < 2; j++) { const p = a.kap[1 + j]; A[i + j].set(p.x, p.y, p.z, j ? 0.036 : 0.033); B[i + j].copy(a.kap[2 + j]); } });
     t1.set(-0.036, 0, 0).applyQuaternion(P1.q).add(P1.p); A[4].set(t1.x, t1.y, t1.z, 0.047); B[4].set(0.036, 0, 0).applyQuaternion(P1.q).add(P1.p); W3.U.uKaN.value = t > 7.1 || t < 0.8 ? 4 : 5;
   }

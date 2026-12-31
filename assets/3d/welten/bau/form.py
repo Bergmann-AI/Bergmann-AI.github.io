@@ -3,7 +3,7 @@ Alles eigene Konstruktion, gerechnet mit numpy (Blender liefert nur das Zerlegen
 y zeigt nach oben, z zur Kamera. Drehkörper stehen auf der y-Achse, Platten liegen in der x-y-Ebene und wachsen nach +z."""
 import math, numpy as np
 from mathutils import Vector
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import delaunay_2d_cdt
 
 # Materialien: dieselbe Reihenfolge wie in welt-material.js
 LACK, SCHWARZ, METALL, GUMMI, MESSING, GOLD, STAHL, GLAS, PAPIER, HOLZ, LEDER, CHROM, LEUCHTE, BODEN, WAND, CREME, RUBIN, EMAIL, WARMWAND, BLAU, BETON, GRUEN = range(22)
@@ -45,9 +45,16 @@ def rund(p, r=0., n=5, zu=False):
         M = b + nrm(u + v) * (q / math.sin(w / 2)); e0, e1 = b + u * s - M, b + v * s - M; o = math.acos(np.clip(nrm(e0) @ nrm(e1), -1, 1))
         for j in range(n + 1): f = j / n; aus.append(M + (math.sin((1 - f) * o) * e0 + math.sin(f * o) * e1) / math.sin(o))
     return [tuple(x) for x in aus]
-def dreh(profil, seg=64, m=0, r=None, n=5, von=0., bis=360.):
-    """Drehkörper um y. profil von unten innen über außen nach oben innen: [(Radius, Höhe[, Rundung])]; gebürstet in Drehrichtung"""
-    p = np.array(rund(profil, r or 0., n)); k = len(p); voll = bis - von >= 359.99; w = np.radians(np.linspace(von, bis, seg, endpoint=not voll) if not voll else np.arange(seg) * 360. / seg); a = len(w)
+def dicht(p, winkel=6., lang=.016):
+    """Fein gerechnete Linie auf wenige Punkte bringen: dicht, wo sie sich krümmt, sonst weit. Je Stück höchstens winkel Grad oder lang Meter"""
+    p = np.asarray(p, float); e = np.diff(p, axis=0); a = np.unwrap(np.arctan2(e[:, 1], e[:, 0])); m = np.concatenate([[0], np.cumsum(np.abs(np.diff(a)) / math.radians(winkel) + np.linalg.norm(e[1:], axis=1) / lang)])
+    i = np.interp(np.linspace(0, m[-1], math.ceil(m[-1]) + 1), m, np.arange(len(m)) + .5); i[0], i[-1] = 0, len(p) - 1; j = np.arange(len(p)); return [(float(np.interp(u, j, p[:, 0])), float(np.interp(u, j, p[:, 1]))) for u in i]
+def dreh(profil, seg=64, m=0, r=None, n=5, von=0., bis=360., lang=2.6):
+    """Drehkörper um y. profil von unten innen über außen nach oben innen: [(Radius, Höhe[, Rundung])]; gebürstet in Drehrichtung
+    lang: so viel länger als breit darf ein Viereck werden, sonst wird die Linie geteilt (schmale Dreiecke machen Streifen im Licht)"""
+    p = np.array(rund(profil, r or 0., n))
+    if lang: q = [p[0]]; [q.extend(a + (b - a) * (np.arange(1, z + 1) / z)[:, None]) for a, b in zip(p[:-1], p[1:]) for z in [max(1, math.ceil(np.linalg.norm(b - a) / max(lang * math.radians((bis - von) / seg) * max(a[0], b[0]), .006) - 1e-6))]]; p = np.array(q)
+    k = len(p); voll = bis - von >= 359.99; w = np.radians(np.linspace(von, bis, seg, endpoint=not voll) if not voll else np.arange(seg) * 360. / seg); a = len(w)
     c, s = np.cos(w)[:, None], np.sin(w)[:, None]; v = np.stack([p[:, 0] * c, np.broadcast_to(p[:, 1], (a, k)), -p[:, 0] * s], -1).reshape(-1, 3); d = np.stack(np.broadcast_arrays(-s, 0 * s, -c), -1); d = np.broadcast_to(d, (a, k, 3)).reshape(-1, 3)
     i, j = np.meshgrid(np.arange(a if voll else a - 1), np.arange(k - 1), indexing='ij'); i2 = (i + 1) % a; q = np.stack([i * k + j, i2 * k + j, i2 * k + j + 1, i * k + j + 1], -1).reshape(-1, 4); t = viereck(q)
     e = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1) > 1e-14; return Netz(v, t[e], m, d)
@@ -60,21 +67,45 @@ def _flaeche(p): x, y = p[:, 0], p[:, 1]; return .5 * float(np.sum(x * np.roll(y
 def versatz(p, d):   # Linie nach innen schieben (Umlauf gegen den Uhrzeigersinn; Löcher laufen andersherum und werden dadurch größer)
     a = p - np.roll(p, 1, 0); b = np.roll(p, -1, 0) - p; a /= np.maximum(np.linalg.norm(a, axis=1), 1e-12)[:, None]; b /= np.maximum(np.linalg.norm(b, axis=1), 1e-12)[:, None]
     na, nb = np.stack([a[:, 1], -a[:, 0]], 1), np.stack([b[:, 1], -b[:, 0]], 1); h = na + nb; c = np.maximum((h * h).sum(1), .35); return p - h * (2 * d / c)[:, None]
-def platte(umriss, loecher=(), dicke=.01, fase=.001, m=0, n=3, m_seite=None, hinten=True):
-    """Platte mit gerundeten Kanten: Umriss (und Löcher) in x-y, vorn bei z = dicke"""
+def innen_(p, L):   # liegt der Punkt im Umriss und in keinem Loch?
+    j = np.zeros(len(p), bool)
+    for l in L:
+        a, b = l, np.roll(l, -1, 0)
+        for i in range(0, len(p), 4000): x, y = p[i:i + 4000, 0][:, None], p[i:i + 4000, 1][:, None]; q = ((a[:, 1] > y) != (b[:, 1] > y)) & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / np.where(b[:, 1] == a[:, 1], 1e-30, b[:, 1] - a[:, 1]) + a[:, 0]); j[i:i + 4000] ^= q.sum(1) % 2 == 1
+    return j
+def fuelle(L, raster):
+    """Fläche mit Löchern in möglichst gleichmäßige Dreiecke teilen, dazu ein Raster aus Punkten im Inneren. Ergebnis: neue Punkte, Dreiecke (Nummern: erst alle Ränder, dann die neuen Punkte)"""
+    P = np.vstack(L); lo, hi = P.min(0), P.max(0); o = np.cumsum([0] + [len(l) for l in L]); K = [(int(o[j] + i), int(o[j] + (i + 1) % len(l))) for j, l in enumerate(L) for i in range(len(l))]; g = np.zeros((0, 2))
+    if isinstance(raster, np.ndarray): g = raster[innen_(raster, L)]   # eigene Punkte im Inneren, z. B. feine Ringe, wo ein Schatten liegt
+    elif raster:
+        x, y = np.meshgrid(np.arange(lo[0] + raster / 2, hi[0], raster), np.arange(lo[1] + raster / 2, hi[1], raster * .866)); x = x + (np.arange(len(x)) % 2)[:, None] * raster / 2; g = np.stack([x.ravel(), y.ravel()], 1); g = g[innen_(g, L)] if len(g) else g
+        if len(g): A, B = P[[a for a, _ in K]], P[[b for _, b in K]]; ab = B - A; q = np.maximum((ab * ab).sum(1), 1e-20); nah = np.concatenate([np.sqrt((((h := g[i:i + 2000])[:, None] - A - np.clip(((h[:, None] - A) * ab).sum(2) / q, 0, 1)[..., None] * ab) ** 2).sum(2)).min(1) for i in range(0, len(g), 2000)]); g = g[nah > raster * .45]
+    v, _, f, ov, _, _ = delaunay_2d_cdt([Vector(p) for p in np.vstack([P, g]).tolist()], K, [], 0, 1e-7, True); v = np.array([tuple(p) for p in v]); n0 = len(P); neu, nr = [], []
+    for i, u in enumerate(ov):   # Punkte wiederfinden; was neu dazukam (Kreuzung zweier Kanten), hinten anhängen
+        if len(u) and min(u) < n0: nr.append(min(u))
+        else: nr.append(n0 + len(neu)); neu.append(v[i])
+    t = np.array([x for x in f if len(x) == 3], int); c = v[t].mean(1); t = t[innen_(c, L)]; return np.array(neu).reshape(-1, 2), np.array(nr)[t]
+def randreihen(umriss, je=.005, tiefen=(.0014, .0034, .0064), raster=.0085):
+    """Für Platten, an deren Rand ein weicher Schatten liegt: Umriss mit gleichmäßig verteilten Punkten und die Punkte im Inneren (raster in platte): erst Reihen gleich weit vom Rand, dahinter ein Raster"""
+    p = np.asarray(umriss, float); p = np.vstack([a + (b - a) * (np.arange(n) / n)[:, None] for a, b in zip(p, np.roll(p, -1, 0)) for n in [max(1, round(np.linalg.norm(b - a) / je))]]); ab = np.roll(p, -1, 0) - p; q = (ab * ab).sum(1)
+    weit = lambda x: np.sqrt(((x[:, None] - p - np.clip(((x[:, None] - p) * ab).sum(2) / q, 0, 1)[..., None] * ab) ** 2).sum(2).min(1)); x, y = np.meshgrid(np.arange(*(p[:, 0].min(), p[:, 0].max()), raster), np.arange(p[:, 1].min(), p[:, 1].max(), raster * .866)); x = x + (np.arange(len(x)) % 2)[:, None] * raster / 2; g = np.stack([x.ravel(), y.ravel()], 1)
+    r = [versatz(p, d) for d in tiefen]; r = [x[weit(x) > .92 * d] for x, d in zip(r, tiefen)]; return p, np.vstack(r + [g[weit(g) > tiefen[-1] + raster * .5]])
+def platte(umriss, loecher=(), dicke=.01, fase=.001, m=0, n=3, m_seite=None, hinten=True, raster=None, m_fase=None):
+    """Platte mit gerundeten Kanten: Umriss (und Löcher) in x-y, vorn bei z = dicke; raster = Abstand der Punkte im Inneren (oder die Punkte selbst); m_fase = eigenes Material der vorderen Kante (poliert, wie bei feinen Uhren)"""
     L = [np.asarray(umriss, float)] + [np.asarray(l, float) for l in loecher]; L = [l if (_flaeche(l) > 0) == (i == 0) else l[::-1] for i, l in enumerate(L)]
+    if raster is None: raster = min(.06, max(.009, math.sqrt(abs(sum(_flaeche(l) for l in L))) / 7))
     st = [(fase * (1 - math.sin(w)), fase * (1 - math.cos(w))) for w in np.linspace(0, math.pi / 2, n + 1)] if fase > 0 else [(0, 0)]   # (nach innen, Abstand zur Vorderkante)
     hoehen = [(a, dicke - b) for a, b in st]; hoehen += [(a, b) for a, b in st[::-1]] if hinten else [(0, 0.)]   # vorn nach hinten
     v, t, ms, o = [], [], [], 0; k = len(hoehen); caps = {0: [], k - 1: []}
     for l in L:
         N = len(l)
         for j, (a, z) in enumerate(hoehen): q = versatz(l, a) if a > 0 else l; v.append(np.column_stack([q, np.full(N, z)]))
-        for j in range(k - 1): i = np.arange(N); i2 = (i + 1) % N; A, B = o + j * N, o + (j + 1) * N; q = np.stack([B + i, B + i2, A + i2, A + i], 1); t.append(viereck(q)); ms.append(np.full(2 * N, m if m_seite is None else m_seite))
+        for j in range(k - 1): i = np.arange(N); i2 = (i + 1) % N; A, B = o + j * N, o + (j + 1) * N; q = np.stack([B + i, B + i2, A + i2, A + i], 1); t.append(viereck(q)); ms.append(np.full(2 * N, m_fase if m_fase is not None and j < n and fase > 0 else m if m_seite is None else m_seite))
         for j in caps: caps[j].append((o + j * N, N, v[-k + j]))
         o += k * N
     for j, c in caps.items():
         if j and not hinten: continue
-        ix = np.concatenate([a + np.arange(N) for a, N, _ in c]); tr = np.array(tessellate_polygon([[Vector((x, y, 0)) for x, y, _ in q] for _, _, q in c]), int).reshape(-1, 3); pt = np.vstack([q for _, _, q in c]); tr = ix[tr]; V = np.vstack(v)
+        neu, tr = fuelle([q[:, :2] for _, _, q in c], raster); ix = np.concatenate([a + np.arange(N) for a, N, _ in c] + [o + np.arange(len(neu))]); v.append(np.column_stack([neu, np.full(len(neu), hoehen[j][1])])); o += len(neu); tr = ix[tr]; V = np.vstack(v)
         e = V[tr]; n_ = np.cross(e[:, 1] - e[:, 0], e[:, 2] - e[:, 0])[:, 2]; tr = tr[np.abs(n_) > 1e-14]; n_ = n_[np.abs(n_) > 1e-14]; w = (n_ > 0) != (j == 0); tr[w] = tr[w][:, ::-1]; t.append(tr); ms.append(np.full(len(tr), m))
     return Netz(np.vstack(v), np.vstack(t), np.concatenate(ms))
 def kasten(b, h, t, r=.004, m=0, ecke=None, n=3): return platte(rechteck(b, h, r if ecke is None else ecke, 6), (), t, r, m, n).an((0, 0, -t / 2))   # Quader mit runden Kanten um die Mitte
@@ -123,9 +154,33 @@ def zahnrad(z, modul, dicke, m=0, bohrung=.004, arme=0, armbreite=.006, kranz=.0
 def speichen(n, ri, ra, breite, r=.004, bauch=0., k=14):   # Löcher zwischen n Speichen (Kreisringstücke mit runden Ecken)
     aus = []
     for i in range(n):
-        w0, w1 = 360 / n * i, 360 / n * (i + 1); a = lambda q: math.degrees(math.asin(min(.95, breite / 2 / q))); A, I = kreis(ra, k, von=w0 + a(ra), bis=w1 - a(ra)), kreis(ri, max(3, k // 2), von=w0 + a(ri), bis=w1 - a(ri))[::-1]
+        w0, w1 = 360 / n * i, 360 / n * (i + 1); b0, b1 = breite if isinstance(breite, tuple) else (breite, breite); a = lambda q: math.degrees(math.asin(min(.95, (b0 + (b1 - b0) * (q - ri) / max(ra - ri, 1e-9)) / 2 / q))); A, I = kreis(ra, k, von=w0 + a(ra), bis=w1 - a(ra)), kreis(ri, max(3, k // 2), von=w0 + a(ri), bis=w1 - a(ri))[::-1]
         e = [tuple(A[0]) + (r,)] + [tuple(x) + (0,) for x in A[1:-1]] + [tuple(A[-1]) + (r,), tuple(I[0]) + (r,)] + [tuple(x) + (0,) for x in I[1:-1]] + [tuple(I[-1]) + (r,)]; aus.append(np.array(rund(e, 0, 4, True)))
     return aus
+def uhrkranz(z, modul, k=2):
+    """Umriss eines Uhrenrads: schlanke Zähne mit spitzbogigem Kopf (k Punkte je Bogen); Teilkreis z * modul / 2"""
+    rt = z * modul / 2; t = 2 * math.pi / z; ri = rt - 1.35 * modul; b = {0: (), 1: (.80,), 2: (.55, 1.05), 3: (.45, .85, 1.22)}[k]; halb = [(-.5, ri), (-.290, ri)] + ([(-.250, ri + .40 * modul)] if k > 2 else []) + [(-.236, rt)] + [(-.236 * math.cos(a) ** .8, rt + 1.02 * modul * math.sin(a)) for a in b]; halb = halb if k else halb[:2] + [(-.13, rt + modul)]; f = halb + ([(0, rt + 1.05 * modul)] if k else []) + [(-a, r) for a, r in halb[:0:-1]]   # k = 0: schlichte Zähne für die unscharfen Räder
+    return np.array([(r * math.cos((i + a) * t), r * math.sin((i + a) * t)) for i in range(z) for a, r in f])
+def feinrad(z, modul, dicke, m=MESSING, m_fase=None, arme=5, arm=(.0080, .0056), kranz=.0085, nabe=.014, bohrung=.004, fase=.0011, rund_=.007, n=1, x=0., k=2):
+    """Rad eines feinen Uhrwerks in der x-y-Ebene: spitzbogige Zähne, sich verjüngende Speichen, polierte Kanten; die Rückseite bleibt offen"""
+    ri = z * modul / 2 - 1.35 * modul - kranz; return platte(uhrkranz(z, modul, k), [kreis(bohrung, 20)] + (speichen(arme, nabe, ri, arm, rund_) if arme else []), dicke, fase, m, n, hinten=False, m_fase=m_fase).buerste(turned).wert(x)
+def riffel(r, z0, z1, n, tiefe, m=0):   # Zylinder um y mit senkrechten Rillen (Münzrand)
+    w = np.arange(2 * n) * math.pi / n; q = np.where(np.arange(2 * n) % 2, r - tiefe, r); a, b = [np.stack([q * np.cos(w), 0 * w + z, -q * np.sin(w)], 1) for z in (z0, z1)]; i = np.arange(2 * n); j = (i + 1) % (2 * n); return Netz(np.vstack([a, b]), viereck(np.stack([i, j, j + 2 * n, i + 2 * n], 1)), m, (0, 1, 0))
+def kannel(profil, n, tiefe, m=0, auslauf=.012):
+    """kannelierte Säule: n runde Rillen längs, oben und unten laufen sie aus; profil = weiche Linie [(Radius, Höhe)]"""
+    p = np.asarray(profil, float)[:, :2]; y0, y1 = p[0, 1], p[-1, 1]; y = np.unique(np.round(np.concatenate([p[:, 1], y0 + auslauf * np.array([0, .25, .5, .75, 1, 1.4]), y1 - auslauf * np.array([0, .25, .5, .75, 1, 1.4])]), 6)); r = np.interp(y, p[:, 1], p[:, 0]); e = np.minimum(y - y0, y1 - y) - auslauf * .30; g = np.sqrt(1 - np.clip(1 - e / (auslauf * .7), 0, 1) ** 2)
+    u = np.array([-.41, -.25, 0, .25, .41]); w = ((np.arange(n)[:, None] + u[None]) * 2 * math.pi / n).ravel(); d = np.tile(np.sqrt(np.maximum(1 - (u / .41) ** 2, 0)), n) * tiefe; R = r[None] - d[:, None] * g[None]; k, a = len(y), len(w)
+    v = np.stack([R * np.cos(w)[:, None], np.broadcast_to(y, R.shape), -R * np.sin(w)[:, None]], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(a), np.arange(k - 1), indexing='ij'); i2 = (i + 1) % a; return Netz(v, viereck(np.stack([i * k + j, i2 * k + j, i2 * k + j + 1, i * k + j + 1], -1).reshape(-1, 4)), m, (0, 1, 0))
+def strahlen(r0, h0, r1, h1, n, tiefe, m=0):   # Kegelring um y mit Kanten wie Sonnenstrahlen, von außen (r0) nach innen (r1)
+    w = np.arange(2 * n) * math.pi / n; h = np.where(np.arange(2 * n) % 2, -tiefe, 0.); a, b = [np.stack([r * np.cos(w), z + h, -r * np.sin(w)], 1) for r, z in ((r0, h0), (r1, h1))]; i = np.arange(2 * n); j = (i + 1) % (2 * n); d = np.stack([np.cos(w), 0 * w, -np.sin(w)], 1); return Netz(np.vstack([a, b]), viereck(np.stack([i, j, j + 2 * n, i + 2 * n], 1)), m, np.vstack([d, d]))
+def roemisch(text, h, dicke=.002, m=GOLD, fase=.0005):
+    """aufgesetzte römische Zahl in der x-y-Ebene, Mitte im Ursprung, Höhe h: kräftige und feine Striche mit Füßchen"""
+    x, teile = 0., []; d, f, s = .170 * h, .070 * h, .058 * h; strich = lambda a, b, w: teile.append(np.array([(a[0] - w / 2, a[1]), (b[0] - w / 2, b[1]), (b[0] + w / 2, b[1]), (a[0] + w / 2, a[1])])[::-1]); fuss = lambda x, y, w: teile.append(np.array([(x - w / 2, y - s / 2), (x + w / 2, y - s / 2), (x + w / 2, y + s / 2), (x - w / 2, y + s / 2)]))
+    for c in text:
+        if c == 'I': strich((x + .17 * h, -h / 2), (x + .17 * h, h / 2), d); [fuss(x + .17 * h, y, .32 * h) for y in (-h / 2 + s / 2, h / 2 - s / 2)]; x += .36 * h
+        elif c == 'V': strich((x + .37 * h, -h / 2), (x + .13 * h, h / 2), d * 1.1); strich((x + .40 * h, -h / 2), (x + .64 * h, h / 2), f); fuss(x + .13 * h, h / 2 - s / 2, .34 * h); fuss(x + .64 * h, h / 2 - s / 2, .25 * h); x += .78 * h
+        else: strich((x + .62 * h, -h / 2), (x + .14 * h, h / 2), d * 1.1); strich((x + .13 * h, -h / 2), (x + .63 * h, h / 2), f); [fuss(x + a * h, y, b * h) for a, b, y in ((.62, .34, -h / 2 + s / 2), (.13, .25, -h / 2 + s / 2), (.14, .34, h / 2 - s / 2), (.63, .25, h / 2 - s / 2))]; x += .78 * h
+    return sum(platte(p, (), dicke, fase, m, 1, hinten=False, raster=0) for p in teile).an((-(x - .02 * h) / 2, 0, 0))
 def turned(v): d = np.stack([-v[:, 1], v[:, 0], 0 * v[:, 0]], 1); return d / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]   # Drehrillen in der x-y-Ebene
 def schlitzschraube(r, h=.6, m=STAHL, dreh_=20.):   # Kopf mit Schlitz, Achse z, sitzt bei z = 0 auf
     b, H = r * .15, r * h; teile = []
