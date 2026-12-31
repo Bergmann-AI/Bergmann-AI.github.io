@@ -18,7 +18,7 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 - `<name>.bin` (gzip, 0,3 bis 1 MB) und `<name>.json`: das fertige Modell mit vorausberechnetem Licht. Jede Welt lädt erst, kurz bevor man sie sieht.
 - `<name>-feld.webp`: ein grobes Raster um die Figur, in dem steht, wie weit es bis zur nächsten Fläche ist. Damit spiegeln sich benachbarte Teile richtig ineinander (Zahnrad im Messing, Kugel in der Schiene).
 - `<name>-licht.webp` (Büro, Kugelbahn): Schatten auf großen ebenen Flächen als Bild, damit ihre Kanten scharf sind.
-- `holz.webp`: Maserung von echtem, eingescanntem Nussholz. `zimmer.webp`: ein echtes Zimmer, das sich schwach in Metall und Lack spiegelt.
+- `holz.webp`: Maserung von echtem, eingescanntem Nussholz. Wie hell es ist, steht je Figur als `maserung` in `welten-katalog.js` (1 = sehr dunkel, 2.4 = Schreibtisch). `zimmer.webp`: ein echtes Zimmer, das sich schwach in Metall und Lack spiegelt.
 - `bild/`: Standbilder der Welten, nur für Geräte ohne 3D, mit Datensparmodus oder wenn eine Welt nicht lädt. Quer für Laptop, hoch für Handy, `-wolken` für die Ansicht „Website“. Aufgenommen ohne Text und ohne die Abdunklung dahinter; ändert sich eine Welt sichtbar, neu aufnehmen.
 - `wolken-quer.webp`, `wolken-hoch.webp`: die Abendwolken klein, nur zum Spiegeln in Metall und Boden.
 - `bau/`: baut die Modelle neu.

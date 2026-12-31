@@ -237,12 +237,12 @@ const bild = (mitte, raum) => `
 
 
 /* U: gemeinsame Werte der Welt; N: Werte dieses Netzes; eigen: { hilfen, eigen, bewegt, licht } = zusätzliche Zeilen für diese Welt, weg = was vor den Abendwolken wegfällt;
-   werte: eigene Zahlen der Welt (float, in beiden Teilen lesbar); namen: Knoten dieses Netzes, im Shader KN_NAME */
+   maserung: eingescanntes Nussholz, die Zahl sagt, wie hell es ist; werte: eigene Zahlen der Welt (float, in beiden Teilen lesbar); namen: Knoten dieses Netzes, im Shader KN_NAME */
 export function weltStoff(info, U, N, knochen, { eigen = {}, kapseln = 0, mitte = [0, .5, 0], raum = 2.1, feld = false, karte = false, maserung = false, schliff = 0, sonne = [0, 0], holz = 1, spur = 7.7, belichtung = 1, spiegeltiefe = 2.6, werte = {}, namen = [], alle = [], tiefe = false, matt = false } = {}) {
   const W = Object.keys(werte).map(w => `uniform float ${w};`).join(' ');
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...U, ...N },
     vertexShader: W + punkt(info.lampen).replace('//VOR', eigen.vor || '').replace('//BEWEGT', eigen.bewegt || '').replace('//LICHT', eigen.licht || '').replace('//WEG', eigen.weg ? '||' + eigen.weg : ''), fragmentShader: tiefe ? 'void main(){}' : bild(mitte, raum).replace('//HILFEN', W + (eigen.hilfen || '')).replace('//EIGEN', eigen.eigen || '') });
   if (tiefe) { m.colorWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = 1; }
-  m.defines = { ...(tiefe ? { TIEFE: 1 } : {}), ...(matt ? { MATT: 1 } : {}), KNOCHEN: knochen, LAMPEN: info.lampen.length, KONTRAST: '1.18', SATT: '1.10', HOLZMASS: z4(holz), SPUR: z4(spur), BELICHTUNG: z4(belichtung), SPIEGELTIEFE: z4(spiegeltiefe), ...(kapseln ? { KAPSELN: kapseln } : {}), ...(feld ? { FELD: 1 } : {}), ...(karte ? { KARTE: 1 } : {}), ...(maserung ? { MASERUNG: '1.' } : {}), ...(schliff && !matt ? { SCHLIFF: z4(schliff), SONNE: `vec2(${sonne.map(z4).join()})` } : {}) }; for (const k of alle) m.defines['KN_' + k.toUpperCase()] = String(namen.indexOf(k));
+  m.defines = { ...(tiefe ? { TIEFE: 1 } : {}), ...(matt ? { MATT: 1 } : {}), KNOCHEN: knochen, LAMPEN: info.lampen.length, KONTRAST: '1.18', SATT: '1.10', HOLZMASS: z4(holz), SPUR: z4(spur), BELICHTUNG: z4(belichtung), SPIEGELTIEFE: z4(spiegeltiefe), ...(kapseln ? { KAPSELN: kapseln } : {}), ...(feld ? { FELD: 1 } : {}), ...(karte ? { KARTE: 1 } : {}), ...(maserung ? { MASERUNG: z4(+maserung) } : {}), ...(schliff && !matt ? { SCHLIFF: z4(schliff), SONNE: `vec2(${sonne.map(z4).join()})` } : {}) }; for (const k of alle) m.defines['KN_' + k.toUpperCase()] = String(namen.indexOf(k));
   return m;
 }

@@ -17,7 +17,7 @@ export const WELTEN = {
   /* Preise: Präzisionswaage, links Gewichte, rechts die Krone der Premium-Angebote */
   waage: {
     breite: 1.12, hell: 1.2,
-    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, holz: 1.6, maserung: true, dreht: ['krone', 'gew'], wand: [.05, .95, .95, 1.0], wandab: -1.5, pool: [0, -.5, .7, 1.75], spiegeltiefe: 5.5, himmel: { rund: [0, 0, .30, 1.25] }, eigen: { weg: `(vM==18||vM==1)&&P.z<-1.5`, eigen: `
+    opt: { mitte: [0, .5, 0], ziel: [0, .47, 0], hoehe: .98, holz: 1.6, maserung: 1.8, dreht: ['krone', 'gew'], wand: [.05, .95, .95, 1.0], wandab: -1.5, pool: [0, -.5, .7, 1.75], spiegeltiefe: 5.5, himmel: { rund: [0, 0, .30, 1.25] }, eigen: { weg: `(vM==18||vM==1)&&P.z<-1.5`, eigen: `
     if(m==13){ spur=0.; offen*=vec4(.20,0.,0.,.10)*fern(); }   // der Boden spiegelt die Lampen nur schwach
     if(m==16){ farbe=mix(vec3(.34,.006,.018),vec3(.050,.001,.004),smoothstep(.30,.95,x)); f0=vec3(.077); }
     if(m==7){ farbe=x>.7?vec3(.46,.55,.26):vec3(.13,.25,.030); }   // Dosenlibelle: grüne Flüssigkeit, helle Blase
@@ -139,7 +139,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
   /* Büro: der große Roboter sitzt nachts am Schreibtisch, liest Briefe, zeigt sie dem Besucher und sortiert sie ein (roboter-buero.js) */
   buero: {
     breite: 1.12, hell: 1.05,
-    opt: { mitte: [0, .5, .2], ziel: [.02, .475, .15], hoehe: 1.0, dreht: ['brief'], kapseln: 5, wand: [.16, .74, .95, .56], wandab: -.9, holz: 1.6, maserung: true, werte: { uLampe: 1 }, eigen: {
+    opt: { mitte: [0, .5, .2], ziel: [.02, .475, .15], hoehe: 1.0, dreht: ['brief'], kapseln: 5, wand: [.16, .74, .95, .56], wandab: -.9, holz: 1.6, maserung: 2.4, werte: { uLampe: 1 }, eigen: {
       bewegt: `{ int k=int(aE.w+.5); if(k==KN_BRIEF_A||k==KN_BRIEF_B) kap=min(kap,4); }`,   // der Brief wirft keinen Schatten auf sich selbst
       licht: `{ int k=int(aE.w+.5); if(k==KN_BRIEF_A||k==KN_BRIEF_B){                          // der Brief wandert: sein Licht hängt nur davon ab, ob er noch im Ständer oder schon im Kasten steckt
           vec3 h=P-vec3(-.358,.192,.392), q=P-vec3(.378,.178,.405); float u=1.-smoothstep(.13,.20,length(h.xz)), s=1.-smoothstep(.12,.17,length(q.xz)), f=mix(1.,.30+.70*smoothstep(.0,.095,h.y),u)*mix(1.,smoothstep(.142,.159,q.y),s);
@@ -172,7 +172,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
      Wege und Zeiten sind vorausberechnet (welten/bau/bahn.py), hier wird nur abgelesen, wo jede Kugel gerade ist */
   bahn: {
     breite: 1.14, hell: 1.15,
-    opt: { mitte: [.04, .5, 0], ziel: [.045, .485, 0], hoehe: 1.06, dreht: ['schnecke', 'ritzel', 'b', 'x', 'tor', 'weiche'], kapseln: 5, holz: 1.6, maserung: true, wand: [.10, .62, .95, .80], wandab: -1, pool: [.05, 0, .55, 1.7], spiegeltiefe: 4.5, eigen: {
+    opt: { mitte: [.04, .5, 0], ziel: [.045, .485, 0], hoehe: 1.06, dreht: ['schnecke', 'ritzel', 'b', 'x', 'tor', 'weiche'], kapseln: 5, holz: 1.6, maserung: 1.8, wand: [.10, .62, .95, .80], wandab: -1, pool: [.05, 0, .55, 1.7], spiegeltiefe: 4.5, eigen: {
       bewegt: `{ int k=int(aE.w+.5); if(k>=KN_X0&&k<=KN_B15) kap=0; }`,        // eine Kugel wirft keinen Schatten auf sich selbst
       licht: `{ int k=int(aE.w+.5); if(k>=KN_X0&&k<=KN_B15){ V=vec4(1.); B=vec4(.05); ao=1.; } } if(P.z<-1.) V.yz*=0.;   // die Kantenlichter treffen die Wand nicht`,
       eigen: `if(x>.9&&(m==11||m==5)){                                                 // in den polierten Kugeln spiegelt sich die Grundplatte und das weiche Licht im Raum
