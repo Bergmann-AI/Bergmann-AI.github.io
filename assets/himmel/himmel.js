@@ -192,9 +192,11 @@
     var covers = Math.max(0, Math.min(s.bottom, vh) - Math.max(s.top, 0)) / vh;
     // der Hinweis der Ansichten (unten links) träte vor den Bildtext: solange die Bühne fast alles füllt, wartet er
     root.classList.toggle('sky-on', covers > 0.6);
+    // (die 3D-Welten der Bereiche und die Figuren vor den lila Wolken bleiben voll da; die Klassen setzt assets/3d/scene.js)
     if (earth) {
+      var welt = earth.classList.contains('ist-himmel') || earth.classList.contains('ist-welt');
       earth.style.transition = 'none';
-      earth.style.opacity = (1 - clamp((covers - 0.12) / 0.55, 0, 1)).toFixed(3);
+      earth.style.opacity = welt ? '' : (1 - clamp((covers - 0.12) / 0.55, 0, 1)).toFixed(3);
     }
     if (!dragging) {
       var k = mode === 'still' ? 1 : 1 - Math.exp(-dt * (mode === 'scroll' ? 10 : 8));
@@ -204,6 +206,8 @@
     var p2 = -prog * W * 0.024;
     if (Math.abs(p2 - pan) > 0.05) { pan = p2; stage.style.setProperty('--sky-pan', pan.toFixed(2) + 'px'); }
     stage.style.setProperty('--sky-tail', tail.toFixed(3));
+    // ohne Fahrt (Handy, weniger Bewegung) wird nur der Fuß dunkel, sobald die Bühne nach oben geht: keine Kante zum nächsten Bereich
+    stage.style.setProperty('--sky-fuss', mode === 'scroll' ? 0 : clamp(-s.top / (vh * 0.22), 0, 1).toFixed(3));
     render();
     caption();
     films_(seenPart > 0.05);
@@ -219,6 +223,16 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) kick(); else rest(); }, { rootMargin: '150% 0px' }).observe(sky);
   } else kick();
+
+  // ---------------------------------------------------------------- Bilder erst holen, wenn sie gebraucht werden (loading="Lazy" im HTML)
+  // Steuert jemand die Karte „Website“ oder „Ganze Seite“ an, kommen sie schon in diesem Moment
+  function holeBilder(auchLila) {
+    var l = Array.prototype.slice.call(sky.querySelectorAll('img')); if (auchLila) l = l.concat(Array.prototype.slice.call(document.querySelectorAll('.lila-bg img')));
+    l.forEach(function (b) { b.loading = 'eager'; });
+  }
+  ['pointerover', 'focusin', 'touchstart'].forEach(function (art) {
+    document.addEventListener(art, function (e) { var k = e.target.closest && e.target.closest('[data-weg-wahl="website"], [data-weg-alles]'); if (k) holeBilder(k.hasAttribute('data-weg-wahl')); }, { passive: true });
+  });
 
   // ---------------------------------------------------------------- Bedienung
   function step(dir) {

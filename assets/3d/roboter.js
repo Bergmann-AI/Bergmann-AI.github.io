@@ -10,7 +10,7 @@
    Maße in Metern. Der Roboter schaut nach +z zur Kamera; „rechts“ ist seine rechte Seite (vom Besucher aus links).
    Die Farben werden wie in scene.js als fertige Anzeigewerte geschrieben. */
 import * as THREE from './three.module.min.js';
-import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=4';
+import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=8';
 
 const { MathUtils: M, Vector3, Quaternion, Matrix4, Euler } = THREE;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -21,14 +21,14 @@ const D2R = Math.PI / 180;
 
 /* ---------- Fingerhaltungen: Beugung in Grad je Gelenk. Daumen d: Richtung von Mittelhand, Grund- und Endglied und wohin
    seine Innenseite zeigt, in Hand-Koordinaten (x zum Daumen, y zu den Fingern, z = Handfläche nach außen) ---------- */
-const HALTUNG = {
+export const HALTUNG = {
   offen: { 2: [5, 9, 6], 3: [3, 8, 6], 4: [6, 10, 7], 5: [9, 13, 9], d: [[0.74, 0.60, 0.30], [0.52, 0.84, 0.16], [0.38, 0.92, 0.06], [-0.35, 0.10, 0.93]], spreiz: 1 },
   zeigen: { 2: [9, 13, 9], 3: [74, 92, 50], 4: [79, 94, 50], 5: [82, 92, 48], d: [[0.30, 0.66, 0.69], [-0.28, 0.70, 0.66], [-0.78, 0.46, 0.42], [-0.62, 0.10, -0.78]], spreiz: 0.12 },
   faust: { 2: [80, 96, 58], 3: [82, 98, 58], 4: [84, 98, 58], 5: [86, 96, 56], d: [[0.30, 0.60, 0.74], [-0.36, 0.60, 0.71], [-0.85, 0.34, 0.40], [-0.60, 0.05, -0.80]], spreiz: 0 },
   ruhe: { 2: [20, 26, 14], 3: [26, 32, 16], 4: [30, 36, 18], 5: [34, 38, 20], d: [[0.60, 0.66, 0.45], [0.26, 0.90, 0.34], [0.10, 0.96, 0.26], [-0.62, 0.05, 0.60]], spreiz: 0.45 }
 };
 const FINGER = [1, 2, 3, 4, 5];
-function mische(liste) {   // [[haltung, gewicht], …]
+export function mische(liste) {   // [[haltung, gewicht], …]
   const r = { spreiz: 0, d: [0, 1, 2, 3].map(() => [0, 0, 0]) }; let s = 0;
   for (const [, g] of liste) s += g;
   for (const i of [2, 3, 4, 5]) r[i] = [0, 0, 0];
@@ -42,13 +42,28 @@ function mische(liste) {   // [[haltung, gewicht], …]
 /* ---------- Laden: gzip im Browser entpackt, dann in kleinen Happen gelesen, damit das Scrollen nicht stockt ---------- */
 const luft = () => new Promise(ok => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
 let t0 = 0; const pause = async () => { if (performance.now() - t0 > 4) { await luft(); t0 = performance.now(); } };
+let modell = null, buehne = null;
+export const holeModell = () => modell || (modell = ladeModell());   // der Roboter bei der Auswahl und der am Schreibtisch (roboter-buero.js) teilen sich Netz und Spiegelbild
+export const holeStudio = (renderer, small) => buehne || (buehne = studio(renderer, small ? 256 : 512, pause));
+// nur die Dateien: scene.js holt sie schon, während die Erde noch in den Grafikspeicher wandert
+let daten = null;
+// Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
+const hole = n => fetch(new URL(`./roboter/${n}?v=8`, import.meta.url).href).then(r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; });
+const holeBin = n => hole(n).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+export const holeDaten = () => daten || (daten = Promise.all([hole('roboter.json').then(r => r.json()), holeBin('roboter.bin')]));
+/* Am Schreibtisch hängen die Arme anders als bei der Auswahl. Dafür haben sie eigene Schatten (bau/tisch.py), die Datei lädt erst mit dem Bereich Büro. Ergebnis: dieselben Netze, nur mit anderem Licht */
+export async function holeTischlicht() {
+  const [{ netze: { arm } }, bin] = await Promise.all([holeModell(), holeBin('roboter-tisch.bin')]), B = new Uint8Array(bin), n = arm.info.n, aus = {}, summe = (ziel, breit, k, o) => { for (let i = 0, x = 0; i < n; i++) { x = (x + B[o + i]) & 255; ziel[i * breit + k] = x; } return pause(); }; if (B.length !== n * 9) throw new Error('Schreibtisch-Licht passt nicht zum Modell');
+  const e = arm.g.r.attributes.aE.array.slice(), aE = new THREE.BufferAttribute(e, 4); await summe(e, 4, 0, 8 * n); for (let i = 0; i < n; i++) e[i * 4 + 3] = e[i * 4];   // freier Himmel, sonst je einer für offen und zeigend
+  for (const [s, ab] of [['r', 0], ['l', 4]]) {
+    const alt = arm.g[s], g = new THREE.BufferGeometry(), l = new Int8Array(n * 4), eigen = { aE }; eigen.aL0 = eigen.aL1 = new THREE.BufferAttribute(l, 4, true);
+    for (let k = 0; k < 4; k++) await summe(l, 4, k, (ab + k) * n);
+    for (const [k, w] of Object.entries(alt.attributes)) g.setAttribute(k, eigen[k] || w); g.setIndex(alt.index); aus[s] = g;
+  }
+  return aus;
+}
 async function ladeModell() {
-  const url = n => new URL(`./roboter/${n}?v=4`, import.meta.url).href;   // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
-  const ok = r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; };
-  const [info, bin] = await Promise.all([
-    fetch(url('roboter.json')).then(ok).then(r => r.json()),
-    fetch(url('roboter.bin')).then(ok).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
-  ]);
+  const [info, bin] = await holeDaten();
   const B = new Uint8Array(bin), netze = {}; let o = 0;
   for (const t of info.gruppen) {
     const n = t.n, pos = new Uint16Array(n * 4), nor = new Int16Array(n * 2), ex = new Uint8Array(n * 4), uv = new Uint16Array(n * 2), rest = new Uint8Array(n * t.b), ix = new Uint32Array(t.i);
@@ -131,6 +146,46 @@ function baueArm(kn) {
   return { wurzel, N, finger, spitze, loese, erreiche, S0, S, E, get beuge() { return beuge; } };
 }
 
+/* ---------- Figur zusammensetzen: Rumpf, Kopf, Augen und zwei Arme. U: gemeinsame Werte, WK und A2: Werte je Netz, figur: Gruppe mit dem Drehpunkt in der Taille ---------- */
+export const TAILLE = v3(0, 0.2, 0), KAPSELN = 6;
+// je Netz: Knochen, Helligkeit je Knochen, Fuß (unten im Dunkeln), Kapseln, die Schatten darauf werfen, Griff (Handhaltung und Ellbogen für das Licht)
+export const netzwerte = n => ({ uLo: { value: v3() }, uG: { value: v3() }, uKn: { value: [] }, uHellK: { value: new Float32Array(n).fill(1) }, uFuss: { value: 0 }, uFall: { value: v3(0.3, 0.52, 1) },
+  uKaA: { value: Array.from({ length: KAPSELN }, () => new THREE.Vector4()) }, uKaB: { value: Array.from({ length: KAPSELN }, () => v3()) }, uKaN: { value: 0 }, uGriff: { value: new THREE.Vector2() } });
+export const grundwerte = () => ({ uHell: { value: 1 }, uAugen: { value: 0 }, uLid: { value: 0 }, uHoch: { value: v3(0, 1, 0) }, uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() },
+  uGr: { value: GRUPPEN.map(f => v3(...f)) }, uUmg: { value: v3(...HIMMEL) }, uBlitz: { value: new THREE.Vector4() }, uBlitzF: { value: v3(0.86, 0.93, 1) },   // Licht je Gruppe, dunkler Himmel ringsum, Widerschein des Schlags
+  uHalt: { value: [new THREE.Vector2(), new THREE.Vector2()] }, uRueck: { value: new THREE.Vector2(1, 1) } });
+export function baueFigur({ info, kn, netze }, U, WK, A2, figur, arme = netze.arm.g) {
+  U.uKopfPunkt.value.fromArray(kn.kopf.p); U.uRueck.value.set(netze.koerper.info.bk, netze.koerper.info.br);
+  const innen = new THREE.Group(); innen.position.copy(TAILLE).negate(); figur.add(innen);
+  const kopf = new THREE.Group(); kopf.position.fromArray(kn.kopf.p); innen.add(kopf);
+  const augen = [1, -1].map(sx => { const g = new THREE.Group(); g.position.set(kn.auge.p[0] * sx - kn.kopf.p[0], kn.auge.p[1] - kn.kopf.p[1], kn.auge.p[2] - kn.kopf.p[2]); kopf.add(g); return g; });
+  const rechts = baueArm(kn), links = baueArm(kn); innen.add(rechts.wurzel); links.wurzel.scale.x = -1; innen.add(links.wurzel);
+  // ein Netz, ein Aufruf: die Knochen bewegt der Shader, das Objekt selbst steht still. Das linke ist gespiegelt, darum dreht sich dort der Umlaufsinn.
+  const zeichne = (name, g, w, kno, stufe, li) => {
+    const n = netze[name], W2 = { ...w, uLo: { value: n.lo }, uG: { value: n.mass } }, m = new THREE.Mesh(g, stoff(name, U, W2, kno.length, info));
+    w.uKn.value = kno; m.frustumCulled = false; m.renderOrder = stufe; if (li) m.scale.x = -1; m.updateMatrix(); m.matrixAutoUpdate = false; figur.add(m); return m;
+  };
+  zeichne('koerper', netze.koerper.g, WK, [innen, innen, kopf, ...augen].map(x => x.matrixWorld), 1);   // die Arme zuerst: was sie verdecken, muss der Körper nicht rechnen
+  for (const [n, arm] of [['r', rechts], ['l', links]]) { arm.netz = zeichne('arm', arme[n], A2[n], netze.arm.knochen.map(k => arm.N[k].matrixWorld), 0, n === 'l'); arm.kap = [v3(), v3(), v3(), v3()]; }
+  return { kn, innen, kopf, augen, rechts, links, handmitte: v3().fromArray(kn._.handmitte), beuge: info.beuge };
+}
+
+// Oberarm, Unterarm und Hand als Kapseln: So fallen ihre Schatten auf Körper, Kopf und den anderen Arm. W, Qh: Handgelenk und Handlage im Arm, ort: Rumpf im Raum
+const DICK = [0.040, 0.033, 0.034], _a = v3(), _b = v3();
+export function armKapseln(R, WK, n, W, Qh, ort) {
+  const arm = n === 'r' ? R.rechts : R.links, sx = n === 'r' ? 1 : -1, P = arm.kap, k0 = n === 'r' ? 0 : 3;
+  P[0].lerpVectors(arm.S, arm.E, 0.3); P[1].copy(arm.E); P[2].copy(W); P[3].set(0, 0.125, 0.006).applyQuaternion(Qh).add(W); for (const p of P) { p.x *= sx; p.applyMatrix4(ort); }
+  for (let i = 0; i < 3; i++) { WK.uKaA.value[k0 + i].set(P[i].x, P[i].y, P[i].z, DICK[i]); WK.uKaB.value[k0 + i].copy(P[i + 1]); }
+}
+export function koerperKapseln(R, WK, A2, ort) {   // auf die Arme: Kopf, Brust und der andere Arm
+  WK.uKaN.value = 6;
+  for (const n of ['r', 'l']) {
+    const u = A2[n], a = (n === 'r' ? R.links : R.rechts).kap, set = (i, p, q, r) => { u.uKaA.value[i].set(p.x, p.y, p.z, r); u.uKaB.value[i].copy(q); };
+    set(0, _a.set(0, 0.093, 0.002).applyMatrix4(R.kopf.matrixWorld), _b.set(0, 0.028, 0.040).applyMatrix4(R.kopf.matrixWorld), 0.074); set(1, _a.set(-0.075, 0.47, 0.020).applyMatrix4(ort), _b.set(0.075, 0.47, 0.020).applyMatrix4(ort), 0.095);
+    for (let i = 0; i < 3; i++) set(2 + i, a[i], a[i + 1], DICK[i]); u.uKaN.value = 5;
+  }
+}
+
 /* ---------- Scheibe: gesprungenes Glas und Splitter nach dem Schlag, feiner Lichtring beim Tippen ---------- */
 function baueScheibe() {
   // gibt nur Licht dazu und lässt die Deckung der Ebene stehen: sonst wäre die Erde dahinter schwarz
@@ -187,16 +242,10 @@ function baueScheibe() {
 /* ====================================================================================================== */
 export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 0.05, 12);
-  const U = { uHell: { value: 1 }, uAugen: { value: 0 }, uLid: { value: 0 }, uHoch: { value: v3(0, 1, 0) }, uKopfDreh: { value: new THREE.Vector4(0, 0, 0, 1) }, uKopfPunkt: { value: v3() },
-    uGr: { value: GRUPPEN.map(f => v3(...f)) }, uUmg: { value: v3(...HIMMEL) }, uBlitz: { value: new THREE.Vector4() },   // Licht je Gruppe, dunkler Himmel ringsum, Widerschein des Schlags
-    uHalt: { value: [new THREE.Vector2(), new THREE.Vector2()] }, uRueck: { value: new THREE.Vector2(1, 1) } };
+  const U = grundwerte();
   const maskeU = { uMaske: { value: null }, uMaskeAlt: { value: null }, uText: { value: new THREE.Vector4(1, 0, 0, 1) } };   // die Textmaske wirkt beim Zusammensetzen (bloom.js)
-  // je Netz: Knochen, Helligkeit je Knochen, Fuß (unten im Dunkeln), Kapseln, die Schatten darauf werfen, Griff (Handhaltung und Ellbogen für das Licht)
-  const KAPSELN = 6, werte = n => ({ uLo: { value: v3() }, uG: { value: v3() }, uKn: { value: [] }, uHellK: { value: new Float32Array(n).fill(1) }, uFuss: { value: 0 }, uFall: { value: v3(0.3, 0.52, 1) },
-    uKaA: { value: Array.from({ length: KAPSELN }, () => new THREE.Vector4()) }, uKaB: { value: Array.from({ length: KAPSELN }, () => v3()) }, uKaN: { value: 0 }, uGriff: { value: new THREE.Vector2() } });
-  const WK = werte(5), A2 = { r: werte(19), l: werte(19) }; WK.uFuss.value = 1;
+  const WK = netzwerte(5), A2 = { r: netzwerte(19), l: netzwerte(19) }; WK.uFuss.value = 1;
   const figur = new THREE.Group(); scene.add(figur);   // Drehpunkt in der Taille
-  const TAILLE = v3(0, 0.2, 0);
   let R = null, laedt = null, fertig = false;
 
   const scheibe = baueScheibe(); scene.add(scheibe.ring, scheibe.riss, scheibe.splitter);
@@ -213,7 +262,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   const F = { kx: feder(0, 1.3), ky: feder(0, 1.3), ax: feder(0, 4), ay: feder(0, 4), rx: feder(0, 0.8), ry: feder(0, 0.8),
     da: feder(0, 0.55, 1), wahl: feder(0, 0.75), zeig: feder(0, 1.6), tipp: feder(0, 6.5, 0.8), hell: feder(1, 0.8), links: feder(0, 0.9) };
   let lidT = 1.5, lidZahl = 0, zeit = 0, auftritt = 0, geschlagen = false, ringT = 9, rissT = 9, tippT = -1, tippOk = null, maus = { x: -0.25, y: 0.1, an: false };
-  const einschlag = v3(), ZU = { offen: 0, ruhe: 0.4, zeigen: 1, faust: 1 }, BEUGE = [0, 1], DICK = [0.040, 0.033, 0.034];   // ZU: wie weit die Hand für das Licht geschlossen ist
+  const einschlag = v3(), ZU = { offen: 0, ruhe: 0.4, zeigen: 1, faust: 1 }, BEUGE = [0, 1];   // ZU: wie weit die Hand für das Licht geschlossen ist
   /* Zwei Arme, die Seitenmitte entscheidet: links davon zeigt seine rechte Hand, rechts davon seine linke (Wunsch des Inhabers).
      g = wie sehr der Arm der Maus folgt, x/y = sein eigenes Ziel; der andere Arm geht in Ruhe. MITTE: kleiner Spielraum gegen Flattern */
   const MITTE = 0.03, H = { r: { g: feder(1, 1.5), x: feder(-0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: -0.25, zy: 0.1 }, l: { g: feder(0, 1.5), x: feder(0.25, 2.6, 0.95), y: feder(0.1, 2.6, 0.95), zx: 0.25, zy: 0.1 } };
@@ -244,21 +293,9 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
 
   function lade() {
     if (laedt) return laedt;
-    laedt = ladeModell().then(async ({ info, kn, netze }) => {
-      const env = await studio(renderer, small ? 256 : 512, pause); Object.assign(U, env.werte); U.uKopfPunkt.value.fromArray(kn.kopf.p); U.uRueck.value.set(netze.koerper.info.bk, netze.koerper.info.br);
-      const innen = new THREE.Group(); innen.position.copy(TAILLE).negate(); figur.add(innen);
-      const kopf = new THREE.Group(); kopf.position.fromArray(kn.kopf.p); innen.add(kopf);
-      const augen = [1, -1].map(sx => { const g = new THREE.Group(); g.position.set(kn.auge.p[0] * sx - kn.kopf.p[0], kn.auge.p[1] - kn.kopf.p[1], kn.auge.p[2] - kn.kopf.p[2]); kopf.add(g); return g; });
-      const rechts = baueArm(kn), links = baueArm(kn); innen.add(rechts.wurzel); links.wurzel.scale.x = -1; innen.add(links.wurzel);
-      // ein Netz, ein Aufruf: die Knochen bewegt der Shader, das Objekt selbst steht still. Das linke ist gespiegelt, darum dreht sich dort der Umlaufsinn.
-      const zeichne = (name, g, w, kno, stufe, li) => {
-        const n = netze[name], W2 = { ...w, uLo: { value: n.lo }, uG: { value: n.mass } }, m = new THREE.Mesh(g, stoff(name, U, W2, kno.length, info));
-        w.uKn.value = kno; m.frustumCulled = false; m.renderOrder = stufe; if (li) m.scale.x = -1; m.updateMatrix(); m.matrixAutoUpdate = false; figur.add(m); return m;
-      };
-      zeichne('koerper', netze.koerper.g, WK, [innen, innen, kopf, ...augen].map(x => x.matrixWorld), 1);   // die Arme zuerst: was sie verdecken, muss der Körper nicht rechnen
-      for (const [n, arm] of [['r', rechts], ['l', links]]) arm.netz = zeichne('arm', netze.arm.g[n], A2[n], netze.arm.knochen.map(k => arm.N[k].matrixWorld), 0, n === 'l');
-      BEUGE.splice(0, 2, ...info.beuge); rechts.kap = [v3(), v3(), v3(), v3()]; links.kap = [v3(), v3(), v3(), v3()];
-      R = { kn, innen, kopf, augen, rechts, links, env, handmitte: v3().fromArray(kn._.handmitte) };
+    laedt = holeModell().then(async m => {
+      const env = await holeStudio(renderer, small); Object.assign(U, env.werte);
+      R = { env, ...baueFigur(m, U, WK, A2, figur) }; BEUGE.splice(0, 2, ...R.beuge);
       fertig = true;
     });
     return laedt;
@@ -376,16 +413,9 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
       arm.loese(W, Qh, pol);
       u.uGriff.value.y = clamp((arm.beuge - BEUGE[0]) / (BEUGE[1] - BEUGE[0]));
       arm.netz.visible = imBild(arm, sx, ort, Qh);
-      // Oberarm, Unterarm und Hand als Kapseln: So fallen ihre Schatten auf Körper, Kopf und den anderen Arm
-      const P = arm.kap; P[0].lerpVectors(arm.S, arm.E, 0.3); P[1].copy(arm.E); P[2].copy(W); P[3].set(0, 0.125, 0.006).applyQuaternion(Qh).add(W); for (const p of P) { p.x *= sx; p.applyMatrix4(ort); }
-      const k0 = n === 'r' ? 0 : 3; for (let i = 0; i < 3; i++) { WK.uKaA.value[k0 + i].set(P[i].x, P[i].y, P[i].z, DICK[i]); WK.uKaB.value[k0 + i].copy(P[i + 1]); }
+      armKapseln(R, WK, n, W, Qh, ort);
     }
-    WK.uKaN.value = 6;
-    for (const n of ['r', 'l']) {   // auf die Arme: Kopf, Brust und der andere Arm
-      const u = A2[n], a = (n === 'r' ? R.links : R.rechts).kap, set = (i, p, q, r) => { u.uKaA.value[i].set(p.x, p.y, p.z, r); u.uKaB.value[i].copy(q); };
-      set(0, sp.set(0, 0.093, 0.002).applyMatrix4(R.kopf.matrixWorld), o.set(0, 0.028, 0.040).applyMatrix4(R.kopf.matrixWorld), 0.074); set(1, sp.set(-0.075, 0.47, 0.020).applyMatrix4(ort), o.set(0.075, 0.47, 0.020).applyMatrix4(ort), 0.095);
-      for (let i = 0; i < 3; i++) set(2 + i, a[i], a[i + 1], DICK[i]); u.uKaN.value = 5;
-    }
+    koerperKapseln(R, WK, A2, ort);
 
     /* Scheibe */
     ringT += dt; rissT += dt;
@@ -404,7 +434,7 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
   }
 
   return {
-    scene, camera, maske: maskeU, resize, lade, update, text, lage(a, b) { maskeU.uText.value.x = a; maskeU.uText.value.y = b; },
+    scene, camera, maske: maskeU, resize, lade, update, text, lage(a, b, dt = 0) { const u = maskeU.uText.value; u.x = a; u.y = b; u.w = Math.min(1, u.w + dt / 0.3); },   // dt: nur wenn er selbst nicht läuft (update)
     get ready() { return fertig; }, get da() { return F.da.x; }, get grain() { return reduce ? 1 : (zeit * 60 | 0) % 97 * 7.13; }, get auftritt() { return auftritt; },
     // Zeiger in Bildkoordinaten -1..1 (y nach oben)
     zeige(x, y) { maus.x = clamp(x, -1.05, 1.05); maus.y = clamp(y, -1.05, 1.05); maus.an = true; },
@@ -417,6 +447,6 @@ export function createRobot(renderer, { small = false, reduce = false } = {}) {
     },
     materialien() { const m = []; scene.traverse(x => { if (x.material) m.push(x.material); }); return m; },
     setze(a) { auftritt = a; F.da.x = 1; F.da.v = 0; },   // nur zum Prüfen
-    dispose() { if (maske) maske.dispose(); if (vorher) vorher.dispose(); scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) x.material.dispose(); }); if (R) R.env.dispose(); }
+    dispose() { if (maske) maske.dispose(); if (vorher) vorher.dispose(); scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) x.material.dispose(); }); if (R) { R.env.dispose(); buehne = null; } }
   };
 }

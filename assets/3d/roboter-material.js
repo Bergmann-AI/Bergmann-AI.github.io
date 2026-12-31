@@ -11,6 +11,7 @@
    Fugen, Lidstrich, Iris und Kabelgeflecht rechnet der Shader aus Abständen: scharf in jeder Größe.
    Farben kommen als fertige Anzeigewerte heraus (wie in scene.js), mit einer Filmkurve (AgX). */
 import * as THREE from './three.module.min.js';
+import { spiegelbild, holeZimmer, spuren, FILM, minus, norm, kreuz, z4, vek } from './filmlicht.js?v=8';
 
 /* ---------- Lampen: dieselben wie in roboter/bau/licht.py. Ort, Ziel, Breite, Höhe, Watt, Gruppe ---------- */
 const LAMPEN = [
@@ -22,56 +23,13 @@ const LAMPEN = [
 ];
 export const GRUPPEN = [[1.00, 0.975, 0.94], [1.00, 0.93, 0.84], [0.35, 0.60, 1.00], [0.84, 0.91, 1.00]];   // Farbe je Gruppe
 export const HIMMEL = [0.025, 0.041, 0.075];   // der dunkle Himmel ringsum (Bestrahlung)
+const RAUMLICHT = 0.06;   // so hell spiegelt sich das Raumfoto in Lack und Metall
 const MITTE = [0, 0.74, 0.05], RAUM = 2.1;   // von hier aus ist das Spiegelbild gezeichnet; so weit stehen die Lampen weg
-const minus = (a, b) => a.map((x, i) => x - b[i]), lang = a => Math.hypot(...a), norm = a => { const l = lang(a); return a.map(x => x / l); }, kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 for (const l of LAMPEN) { l.d = norm(minus(l.z, l.o)); l.u = norm(kreuz(l.d, Math.abs(l.d[1]) < 0.95 ? [0, 1, 0] : [0, 0, -1])); l.v = kreuz(l.u, l.d); l.L = l.w / (Math.PI * l.b * l.h); }
-const z4 = x => x.toFixed(5), vek = a => `vec3(${a.map(z4).join()})`;
 
-/* Spiegelbild: je Stufe die Lampen als weiche Rechtecke, Weichzeichnung = 1,25 Bildpunkte dieser Stufe */
-function spiegelbild(renderer, kante) {
-  const stufen = Math.log2(kante) + 1;   // alle bis 1 × 1: nur eine vollständige Reihe darf man einzeln bemalen
-  const rt = new THREE.WebGLCubeRenderTarget(kante, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, generateMipmaps: false, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
-  rt.texture.mipmaps = Array.from({ length: stufen }, () => ({})); rt.texture.colorSpace = THREE.NoColorSpace;
-  const teile = LAMPEN.map(l => {
-    const m = minus(l.o, MITTE), a = lang(m), d = norm(m), dreh = Math.abs(d[1]) < 0.95 ? [0, 1, 0] : [0, 0, -1], u = norm(kreuz(dreh, d)), v = kreuz(d, u);
-    return `{ float z=dot(r,${vek(d)}); if(z>.02){ vec2 p=vec2(dot(r,${vek(u)}),dot(r,${vek(v)}))/z, q=vec2(${z4(l.b / 2 / a)},${z4(l.h / 2 / a)}), w=vec2(s);
-      vec2 k=st((p+q)/w)-st((p-q)/w); vec2 t=p/max(q,w); float c=k.x*k.y*(1.10-.34*min(dot(t,t),1.4))*smoothstep(.02,.3,z); g.${'xyzw'[l.g]}+=c*${z4(l.L)}; } }`;
-  }).join('\n');
-  const U = { s: { value: 0 }, f: { value: 0 } }, quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, depthTest: false, depthWrite: false,
-    vertexShader: 'out vec2 p; void main(){ p=position.xy; gl_Position=vec4(position.xy,0.,1.); }',
-    fragmentShader: `precision highp float; in vec2 p; out vec4 aus; uniform float s; uniform int f; vec2 st(vec2 x){ return smoothstep(-1.,1.,x); }
-      void main(){ vec3 r=normalize(f==0?vec3(1.,-p.y,-p.x):f==1?vec3(-1.,-p.y,p.x):f==2?vec3(p.x,1.,p.y):f==3?vec3(p.x,-1.,-p.y):f==4?vec3(p.x,-p.y,1.):vec3(-p.x,-p.y,-1.)); vec4 g=vec4(0.);
-        ${teile}
-        g.w+=mix(.008,.050,smoothstep(-.7,1.,r.y));   // der dunkle Raum ringsum
-        aus=g; }` }));
-  quad.frustumCulled = false; const sz = new THREE.Scene(), cam = new THREE.Camera(); sz.add(quad); const vorher = renderer.getRenderTarget();
-  for (let l = 0; l < stufen; l++) {
-    const n = kante >> l; U.s.value = Math.PI / 2 / n * 1.25; rt.viewport.set(0, 0, n, n); rt.scissor.set(0, 0, n, n);
-    for (let f = 0; f < 6; f++) { U.f.value = f; renderer.setRenderTarget(rt, f, l); renderer.render(sz, cam); }
-  }
-  renderer.setRenderTarget(vorher); quad.geometry.dispose(); quad.material.dispose(); rt.stufen = stufen - 3; rt.weich0 = Math.PI / 2 / kante * 1.25; return rt;
-}
-
-/* Feine Spuren: weiche Schlieren, Staub und winzige Wellen im Lack, damit nichts nach Computer aussieht. Kachelt ohne Naht. */
-async function spuren(pause) {
-  const N = 256, d = new Uint8Array(N * N * 4), rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(5);
-  const rausch = f => { const g = Array.from({ length: f * f }, rnd); return (x, y) => { x *= f; y *= f; const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), h = (p, q) => g[(p % f) + (q % f) * f]; return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; }; };
-  const n = [3, 6, 12, 24, 48].map(rausch), w = [rausch(32), rausch(64)], H = new Float32Array(N * N), K = new Float32Array(N * N);
-  for (let i = 0; i < 90; i++) {   // Wischspuren und feine Kratzer: kurze Bögen
-    let x = rnd() * N, y = rnd() * N, a = rnd() * 6.283; const l = 14 + rnd() * 70, k = (rnd() - 0.5) * 0.03, s = 0.10 + rnd() * 0.28;
-    for (let t = 0; t < l; t += 0.5) { x += Math.cos(a) * 0.5; y += Math.sin(a) * 0.5; a += k; const p = ((Math.round(x) % N) + N) % N + (((Math.round(y) % N) + N) % N) * N; K[p] = Math.max(K[p], s * Math.sin(Math.PI * t / l)); }
-  }
-  for (let j = 0; j < N; j++) { for (let i = 0; i < N; i++) H[i + j * N] = w[0](i / N, j / N) + 0.35 * w[1](i / N, j / N); if (j % 16 === 15) await pause(); }
-  for (let j = 0; j < N; j++) { if (j % 8 === 7) await pause(); for (let i = 0; i < N; i++) {
-    const o = i + j * N, x = i / N, y = j / N, dx = H[(i + 1) % N + j * N] - H[(i + N - 1) % N + j * N], dy = H[i + ((j + 1) % N) * N] - H[i + ((j + N - 1) % N) * N];
-    const wolke = 0.5 * n[0](x, y) + 0.25 * n[1](x, y) + 0.13 * n[2](x, y) + 0.08 * n[3](x, y) + 0.04 * n[4](x, y), staub = rnd() > 0.9965 ? 1 : 0;
-    d.set([128 + dx * 220, 128 + dy * 220, Math.min(255, 255 * wolke), 255 * Math.min(1, K[o] + staub * 0.7)], o * 4);
-  } }
-  const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
-}
 export async function studio(renderer, kante = 256, pause = () => {}) {
-  const t = await spuren(pause), rt = spiegelbild(renderer, kante);
-  return { werte: { uEnv: { value: rt.texture }, uStufe: { value: new THREE.Vector3(rt.weich0, rt.stufen - 1, kante / (Math.PI / 2)) }, uSpur: { value: t } }, dispose() { rt.dispose(); t.dispose(); } };
+  const raum = holeZimmer(renderer), t = await spuren(pause), rt = spiegelbild(renderer, kante, LAMPEN, MITTE), z = await raum;
+  return { werte: { uEnv: { value: rt.texture }, uStufe: { value: new THREE.Vector3(rt.weich0, rt.stufen - 1, kante / (Math.PI / 2)) }, uSpur: { value: t }, uZimmer: { value: z }, uZimmerHell: { value: z ? RAUMLICHT : 0 } }, dispose() { rt.dispose(); t.dispose(); } };
 }
 
 /* ---------- Shader ---------- */
@@ -79,9 +37,9 @@ const PUNKT = `
   in vec4 aP, aE, aL0, aL1, aL2, aB; in vec2 aN, aG;
   uniform vec3 uLo, uG; uniform mat4 uKn[KNOCHEN]; uniform float uHellK[KNOCHEN];
   uniform vec4 uKopfDreh; uniform vec3 uKopfPunkt; uniform float uLid, uFuss; uniform vec3 uFall;
-  uniform vec3 uGr[4]; uniform vec3 uUmg; uniform vec4 uBlitz; uniform vec4 uKaA[KAPSELN]; uniform vec3 uKaB[KAPSELN]; uniform int uKaN;
+  uniform vec3 uGr[4]; uniform vec3 uUmg, uBlitzF; uniform vec4 uBlitz; uniform vec4 uKaA[KAPSELN]; uniform vec3 uKaB[KAPSELN]; uniform int uKaN;
   uniform vec2 uHalt[2]; uniform vec2 uRueck; uniform vec2 uGriff;
-  out vec3 vP, vW, vN, vL, vT; out vec4 vF; out vec2 vG; out vec4 vE; flat out ivec2 vM;
+  out vec3 vP, vW, vN, vT; centroid out vec3 vL, vZ; centroid out vec4 vF; out vec2 vG; centroid out vec4 vE; flat out ivec2 vM;   // centroid: Am Rand zählt der bedeckte Teil des Pixels (sonst rechnet die Grafikkarte über die Kante hinaus und dünne Teile werden gestrichelt)
   const vec4 LP[5]=vec4[5](${LAMPEN.map(l => `vec4(${l.o.map(z4).join()},${z4(Math.sqrt(l.b * l.h) * 0.52)})`).join()});   // Ort, halbe Größe
   const vec4 LD[5]=vec4[5](${LAMPEN.map(l => `vec4(${l.d.map(z4).join()},${z4(l.L * l.b * l.h)})`).join()});                 // Richtung, Stärke
   vec3 qd(vec4 q, vec3 v){ return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v); }
@@ -123,8 +81,8 @@ const PUNKT = `
     float zu=(1.-ao); vec3 grund=uGr[0]*.62*o.x+uGr[1]*.10+uGr[2]*.10+uGr[3]*.16;   // Licht von den Nachbarteilen: je enger, desto mehr weiße Flächen ringsum
     vL=uGr[0]*E.x+uGr[1]*E.y+uGr[2]*E.z+uGr[3]*E.w+grund*zu*ao*1.15+uUmg*ao;
     #endif
-    if(uBlitz.w>0.){ vec3 d=uBlitz.xyz-P; float l=dot(d,d)+.004; vL+=vec3(.86,.93,1.)*max(dot(N,d)/sqrt(l)*.8+.2,0.)*uBlitz.w/l*ao; }   // der Schlag auf die Scheibe wirft kurz Licht zurück
-    vW=P; vN=N; vT=m==5?transpose(mat3(M))*(cameraPosition-P):mat3(M)*tg; vM=ivec2(m,k); vF=V;
+    if(uBlitz.w>0.){ vec3 d=uBlitz.xyz-P; float l=dot(d,d)+.004; vL+=uBlitzF*max(dot(N,d)/sqrt(l)*.8+.2,0.)*uBlitz.w/l*ao; }   // der Schlag auf die Scheibe wirft kurz Licht zurück
+    vW=P; vN=vZ=N; vT=m==5?transpose(mat3(M))*(cameraPosition-P):mat3(M)*tg; vM=ivec2(m,k); vF=V;
     hell*=mix(1.,smoothstep(.20,.46,P.y),uFuss);                               // nach unten verschwindet der Rumpf im Dunkeln
     hell*=mix(uFall.z,1.,smoothstep(uFall.x,uFall.y,P.y));                     // hinter den Texten fällt das Licht von den Schultern nach unten ab
     vE=vec4(ao,aP.w,hell,aE.z/255.);
@@ -133,30 +91,25 @@ const PUNKT = `
 
 const LICHT = `
   precision highp float; precision highp int; precision highp samplerCube;
-  in vec3 vP, vW, vN, vL, vT; in vec4 vF; in vec2 vG; in vec4 vE; flat in ivec2 vM; out vec4 aus;
-  uniform samplerCube uEnv; uniform sampler2D uSpur; uniform vec3 uStufe, uGr[4]; uniform float uHell, uAugen, uLid; uniform vec3 uHoch;
-  // Filmkurve AgX (nach Troy Sobotka, Näherung von Benjamin Wrensch) mit etwas mehr Kontrast; Ergebnis sind Anzeigewerte
-  vec3 film(vec3 c){
-    c=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104)*c;
-    c=clamp((log2(max(c,1e-7))+12.47393)/16.5,0.,1.); vec3 x=c*c, y=x*x; c=15.5*y*x-40.14*y*c+31.96*y-6.868*x*c+.4298*x+.1191*c-.00232;
-    c=pow(max(c,0.),vec3(KONTRAST)); float l=dot(c,vec3(.2126,.7152,.0722)); c=l+(c-l)*SATT;
-    return clamp(mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116)*c,0.,1.);
-  }
-  float korn(){ return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5; }
-  // Spiegelung: die Lampen stehen im Raum, nicht im Unendlichen (Kugel um die Mitte); so weich wie die Fläche rau ist oder das Pixel breit
-  vec4 spiegel(vec3 R, float rau){
+  in vec3 vP, vW, vN, vT; centroid in vec3 vL, vZ; centroid in vec4 vF; in vec2 vG; centroid in vec4 vE; flat in ivec2 vM; out vec4 aus;
+  uniform samplerCube uEnv, uZimmer; uniform sampler2D uSpur; uniform vec3 uStufe, uGr[4]; uniform float uHell, uAugen, uLid, uZimmerHell; uniform vec3 uHoch;
+  ${FILM}
+  // Spiegelung: die Lampen stehen im Raum, nicht im Unendlichen (Kugel um die Mitte); breit = so weich wie die Fläche rau ist oder das Pixel breit
+  vec4 spiegel(vec3 R, float breit){
     vec3 o=vW-${vek(MITTE)}; float b=dot(o,R), c=dot(o,o)-${z4(RAUM * RAUM)}; vec3 d=o+R*(-b+sqrt(max(b*b-c,0.)));
-    float w=max(2.2*rau*rau,max(length(dFdx(R)),length(dFdy(R)))*.8); return textureLod(uEnv,d,clamp(log2(w/uStufe.x),0.,uStufe.y));
+    return textureLod(uEnv,d,clamp(log2(breit/uStufe.x),0.,uStufe.y));
   }
+  vec3 zimmer(vec3 R, float breit){ return textureLod(uZimmer,R,clamp(log2(breit/.01534),0.,7.)).rgb*uZimmerHell; }   // das Raumfoto ringsum
   vec3 mische(vec4 g){ return uGr[0]*g.x+uGr[1]*g.y+uGr[2]*g.z+uGr[3]*g.w; }`;
 
 const FUGE = `
   vec3 gN, gpx, gpy, gr1, gr2; float gdet, gDunkel, gSicht;
   void vorbereiten(){ vec3 sx=dFdx(vW), sy=dFdy(vW); gpx=dFdx(vP); gpy=dFdy(vP); gr1=cross(sy,gN); gr2=cross(gN,sx); gdet=dot(sx,gr1); gdet=abs(gdet)<1e-14?1e-14:gdet; gDunkel=0.; gSicht=smoothstep(.03,.20,dot(gN,normalize(cameraPosition-vW))); }   // gSicht: ganz streifend gesehen läuft eine Fuge aus, sonst flimmert sie am Umriss
+  float zelt(float u){ u=clamp(u,-1.,1.); return .5+u-.5*u*abs(u); }   // aufsummierter Zeltfilter: Auch eine Linie schmaler als ein Pixel bleibt überall gleich kräftig und wird nicht zur Strichellinie
   // Fuge zwischen zwei Platten: f = Abstand zur Linie, g = seine Ableitung im Modell, b = halbe Breite, rund = Kantenradius (Meter)
   void fuge(float f, vec3 g, float b, float rund, float maske){
-    vec2 s=vec2(dot(g,gpx),dot(g,gpy)); vec3 gr=(gr1*s.x+gr2*s.y)/gdet; float gl=max(length(gr),1e-4), d=f/gl, px=max(length(s)/gl,1e-6), ad=abs(d); maske*=gSicht;
-    gDunkel=max(gDunkel,maske*min(1.,b*2.2/px)*(1.-smoothstep(max(b-px*.7,0.),b+px*.7,ad)));
+    if(maske<=0.) return; vec2 s=vec2(dot(g,gpx),dot(g,gpy)); vec3 gr=(gr1*s.x+gr2*s.y)/gdet; float gl=max(length(gr),1e-4), d=f/gl, px=max(length(s)/gl,1e-6), ad=abs(d); maske*=gSicht;
+    gDunkel=max(gDunkel,maske*(zelt((ad+b)/px)-zelt((ad-b)/px)));
     float t=clamp(1.-(ad-b)/rund,0.,1.); gN-=gr/gl*clamp(d/(b+px*.75),-1.,1.)*t*t*.85*maske*min(1.,rund/px);   // weicher Übergang in der Mitte: Ein Pixel, das beide Kanten bedeckt, kippt gar nicht
   }
   // Rand einer Platte: d = Abstand (innen negativ), g = Ableitung; außerhalb ist es dunkel, die Kante ist gerundet
@@ -169,7 +122,7 @@ const FUGE = `
 
 const VOLL = `
   void main(){
-    int m=vM.x, k=vM.y; float ao=vE.x, enge=vE.y*vE.y; vec3 V=normalize(cameraPosition-vW); gN=normalize(vN); vec3 N0=gN; vorbereiten();
+    int m=vM.x, k=vM.y; float ao=vE.x, enge=vE.y*vE.y; vec3 V=normalize(cameraPosition-vW); gN=normalize(vZ); vec3 N0=gN; vorbereiten();
     vec2 fw=fwidth(vG); float pix=max(length(gpx),length(gpy));
     // Grundwerte: Farbe, Rückstrahlung senkrecht, Rauheit, Klarlack darüber (Anteil, Rauheit)
     vec3 farbe=vec3(.74,.745,.75), f0=vec3(.04), glut=vec3(0.), L=vL; float rau=.38, lack=1., lrau=.085, gebuerstet=0.;
@@ -179,10 +132,16 @@ const VOLL = `
       float l=x-(.0372+.17*(y-.595)), u=.5958+clamp((x-.030)/.016,0.,1.5)*.0026-y; vec3 gl=vec3(sx,-.17,0.); vec2 w1, w2;
       float d1=ecke(l+.0014,u,.0060,w1), d2=ecke(.0014-l,u,.0070,w2);
       if(d1<d2) platte(d1,gl*w1.x-vec3(0.,1.,0.)*w1.y,.0030); else platte(d2,-gl*w2.x-vec3(0.,1.,0.)*w2.y,.0030);
-    } else if(k==0&&m==0) fuge(x,vec3(sx,0.,0.),.00022,.0015,.62);              // feine Mittelnaht
+    } else if(k==0&&m==0){                                                      // Brust und Bauch: Brustbeinplatte (läuft vom Kragen nach unten schmal zu), darunter gebogene Rippenplatten
+      float t=clamp((y-.405)/.190,0.,1.), b=.0140+.0236*t*t, q=max(x-.0140,0.), neben=step(b,x);
+      fuge(x-b,vec3(sx,-.0472*t/.190,0.),.00036,.0016,1.);
+      if(y>.43) fuge(y-.4660-2.2*q*q,vec3(-4.4*q*sx,1.,0.),.00030,.0014,neben);
+      else { fuge(y-.3330-.8*q*q,vec3(-1.6*q*sx,1.,0.),.00036,.0016,neben); fuge(y-.2600-.8*q*q,vec3(-1.6*q*sx,1.,0.),.00036,.0016,neben); }
+    }
     if(k==2&&m==0){                                                             // Kopf
       float u=clamp((z-.047)/.075,.001,1.), wu=sqrt(u);                         // Fuge vom Ohr über den Kiefer zum Kinn
       fuge(y-.016+.044*wu*(1.5-.5*u),vec3(0.,1.,.44*(1.-u)/wu),.00030,.0013,smoothstep(.0505,.0565,z)*.8);
+      fuge(z-.0210-.36*(y-.045),vec3(0.,-.36,1.),.00028,.0013,smoothstep(.0800,.0880,y)*.8);   // Schädelplatte: von Ohr zu Ohr über den Kopf
       float fl=1.-clamp(dot(gN,V),0.,1.); lrau=.12+.16*fl*fl;                   // zum Rand hin weicher, sonst zeichnet das Streiflicht jede kleine Welle nach
       farbe=mix(farbe,vec3(.56,.545,.585),vE.w*.60); lack=mix(1.,.6,vE.w);      // Lippen: nur ein Hauch dunkler
       // dunkler Lidstrich am Oberlid, nach außen kräftiger und über den Augenwinkel hinaus
@@ -204,6 +163,8 @@ const VOLL = `
     }
     #else
     if(m==0){
+      if(k==0){ fuge(vP.y-ARM1+.0690,vec3(0.,1.,0.),.00040,.0012,1.); fuge(vP.z-.0040,vec3(0.,0.,1.),.00026,.0011,smoothstep(ARM1-.0688,ARM1-.0694,vP.y)); }   // Oberarm: Ringfuge über dem Ellbogen, Längsnaht links und rechts
+      if(k==2){ vec2 u=vP.xy-vec2(.0010,.1320); u.y-=clamp(u.y,-.0300,.0300); float l=max(length(u),1e-5); fuge(l-.0172,vec3(u/l,0.),.00026,.0010,step(0.,vP.z)); }   // Rahmen um den Schlitz mit den Sehnen
       if(k==2){ float o=smoothstep(.0705,.0712,vP.y)*smoothstep(ARM2-.0554,ARM2-.0562,vP.y); fuge(vP.z-.0030,vec3(0.,0.,1.),.00024,.0011,o);          // Unterarm: Längsnaht links und rechts, Ringfugen oben und unten
         fuge(vP.y-.0705,vec3(0.,1.,0.),.00050,.0012,1.); fuge(vP.y-ARM2+.0555,vec3(0.,1.,0.),.00050,.0012,1.); }
       if(k==3&&vP.z<0.){ float u=vP.x+.0040-.06*(vP.y-.05); fuge(abs(u)-.0135,vec3(sign(u),-.06*sign(u),0.),.00030,.0010,smoothstep(.024,.027,vP.y)); }   // Handrücken: drei Platten
@@ -241,8 +202,12 @@ const VOLL = `
       vec2 e=vec2(dot(G,gpx),dot(G,gpy)); gN-=(gr1*e.x+gr2*e.y)/gdet*(m==0?.022:.040);
       float wolke=smoothstep(.46,.72,s.b); lrau+=.075*wolke+.10*s.a; rau+=.05*wolke+.12*s.a; lack*=1.-.22*s.a; farbe=mix(farbe,vec3(.36,.355,.34),s.a*(m==0?.05:.10));
     }
-    gN=normalize(gN); { float w=dot(gN,V); if(w<0.) gN=normalize(gN-V*w*1.01); }
-    float nv=clamp(max(dot(gN,V),.7*fwidth(dot(N0,V))),1e-3,1.), dk=1.-.93*gDunkel;   // am Umriss nur so streifend, wie ein Pixel breit ist, sonst blitzen dort einzelne Punkte
+    // so weit dreht sich die Fläche in einem Pixel: aus der Form gerechnet, nicht aus Nachbar-Pixeln geschätzt (das springt). Winzige Rundungen glänzen weicher: kein Funkeln an Kanten, keine Strichel an dünnen Teilen
+    float il=inversesqrt(max(dot(vN,vN),1e-6)), breit; vec3 nn=vN*il, ax=dFdx(vN)*il, ay=dFdy(vN)*il; ax-=nn*dot(nn,ax); ay-=nn*dot(nn,ay);
+    { float qx=dot(ax,ax), qy=dot(ay,ay), s=min(.5*(qx+qy),.16); breit=min(1.6*sqrt(max(qx,qy)),3.); rau=sqrt(sqrt(rau*rau*rau*rau+s)); lrau=sqrt(sqrt(lrau*lrau*lrau*lrau+s)); }
+    gN=normalize(gN); { vec3 e=gN-N0; breit+=max(length(dFdx(e)),length(dFdy(e)))*1.6; }   // dazu Fugen, Riffeln und feine Wellen
+    { float w=dot(gN,V); if(w<0.) gN=normalize(gN-V*w*1.01); }
+    float nv=clamp(max(dot(gN,V),.7*(abs(dot(ax,V))+abs(dot(ay,V)))),1e-3,1.), dk=1.-.93*gDunkel;   // am Umriss nur so streifend, wie ein Pixel breit ist, sonst blitzen dort einzelne Punkte
     farbe*=dk; L*=dk;
     float glanz=0.; vec4 frei=vF*mix(.35,1.,smoothstep(0.,.55,enge)); frei.w*=ao; vec3 R=reflect(-V,gN), um=L*.16*(1.-ao);   // um: wo die Spiegelung verdeckt ist, spiegelt sich das beleuchtete Nachbarteil
     vec3 Rb=R; if(gebuerstet>0.){ float tl=length(vT); if(tl>.2){ vec3 T=vT/tl, an=normalize(cross(cross(T,V),T)); an*=sign(dot(an,gN)); Rb=reflect(-V,normalize(mix(gN,an,gebuerstet*.5))); } }   // gedrehtes Metall zieht den Glanz quer zu den Rillen
@@ -250,8 +215,9 @@ const VOLL = `
       vec3 q=normalize(vP), S=normalize(vT); vec2 u=q.xy/max(q.z,.2)*1.83-vec2(-.155,.085)-.35*S.xy, w=fwidth(u)*.7+.012, t=1.-smoothstep(vec2(.062,.082)-w,vec2(.062,.082)+w,abs(u)); glanz=t.x*t.y*step(.2,q.z)*uGr[0].g;
     }
     float gl=pow(1.-nv,5.); vec3 F=f0+(max(vec3(1.-rau),f0)-f0)*gl; float FL=lack*(.04+.96*gl);
-    vec3 c=farbe*L*.3183*(1.-FL)*(1.-F*.5)+(mische(spiegel(Rb,rau)*frei)+um)*F*(1.-FL)*dk;
-    if(lack>0.) c+=(mische(spiegel(R,lrau)*frei)+um)*FL*dk;
+    float offen=ao*ao, b1=max(2.2*rau*rau,breit), b2=max(2.2*lrau*lrau,breit); vec3 h1=(lack>0.?vec3(uZimmerHell):zimmer(Rb,b1))*offen, h2=lack>0.?zimmer(R,b2)*offen:h1;   // unter dem Klarlack sieht man vom Raum nur seine mittlere Helligkeit, das spart einen Blick ins Foto
+    vec3 c=farbe*L*.3183*(1.-FL)*(1.-F*.5)+(mische(spiegel(Rb,b1)*frei)+um+h1)*F*(1.-FL)*dk;
+    if(lack>0.) c+=(mische(spiegel(R,b2)*frei)+um+h2)*FL*dk;
     c=film((c+glanz*AUGENLICHT)*vE.z*uHell*BELICHTUNG)+glut*pow(vE.z,.4545);
     aus=vec4(c+korn()/255.,1.);
   }`;

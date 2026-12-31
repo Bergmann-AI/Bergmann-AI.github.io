@@ -5,8 +5,11 @@ import json, gzip, pickle, sys, os, time
 import multiprocessing as mp
 from licht import *
 from passen import *
-GROB = 'GROB' in os.environ; t0 = time.time(); zeit = lambda s: print(s, round(time.time() - t0, 1), 's', flush=True)
-K = pickle.load(open('zwischen/koerper.pkl', 'rb')); A = pickle.load(open('zwischen/arm.pkl', 'rb')); KN = {**K['knoten'], **A['knoten'], '_': {**K['knoten']['_'], **A['knoten']['_'], 'sgn': -1}}
+GROB = 'GROB' in os.environ; ZUG = float(os.environ.get('ZUG', .01)); t0 = time.time(); zeit = lambda s: print(s, round(time.time() - t0, 1), 's', flush=True)
+K = pickle.load(open('zwischen/koerper.pkl', 'rb')); A = pickle.load(open('zwischen/arm.pkl', 'rb')); TEILE = []
+for v in A['teile'].values(): o = TEILE[-1][0].stop if TEILE else 0; TEILE.append((slice(o, o + len(v[1])), v[5]))
+STOFF = np.concatenate([v[3] for v in A['teile'].values()])   # Material je Punkt des Arms
+KN = {**K['knoten'], **A['knoten'], '_': {**K['knoten']['_'], **A['knoten']['_'], 'sgn': -1}}
 KNOCHEN = {'koerper': ['rumpf', 'hals', 'kopf', 'auge_r', 'auge_l'], 'arm': ['oberarm', 'ellbogen', 'unterarm', 'hand'] + ['f%d%d' % (i, k) for i in (1, 2, 3, 4, 5) for k in (1, 2, 3)]}
 WEISS, SCHWARZ, METALL, GUMMI, ROT, AUGE, STAHL, GLANZ = range(8); LIDMASS = .04
 def rot(ax, w): c, s = math.cos(w), math.sin(w); return np.array({'x': [[1, 0, 0], [0, c, -s], [0, s, c]], 'y': [[c, 0, s], [0, 1, 0], [-s, 0, c]], 'z': [[c, -s, 0], [s, c, 0], [0, 0, 1]]}[ax])
@@ -76,16 +79,17 @@ def back_arm(j):
                         i = np.flatnonzero((cn > 0) & wer)
                         if len(i): hit = sz.e.run((sa.p[i] + sa.n[i] * 4e-4).astype('f4'), np.broadcast_to(d, (len(i), 3)).copy(), query='OCCLUDED'); u[i] += cn[i]; f[i] += np.where(hit < 0, cn[i], 0)
                 X.append(np.einsum('nji,j->ni', R, d0)); V.append(np.where(u > 0, f / np.maximum(u, 1e-6), 0)); W.append(u * g * (1.5 if w is WINKEL[0] else 1))
-        X, V, W = np.stack(X, 1), np.stack(V, 1), np.stack(W, 1); X = np.concatenate([X, np.zeros((n_, 1, 3))], 1); V = np.concatenate([V, h[:, None]], 1); W = np.concatenate([W, np.full((n_, 1), .04 * W.max())], 1); p = np.zeros((n_, 4), 'f4')
-        for a in range(0, n_, 8000): p[a:a + 8000] = passe(V[a:a + 8000], W[a:a + 8000], X[a:a + 8000], 40, 4.)
-        aus.append(p); print('Arm', j, seite, 'Abweichung', np.sqrt(((S(p[:, :1] + np.einsum('nmi,ni->nm', X, p[:, 1:])) - V) ** 2 * W).sum() / W.sum()).round(4), flush=True)
+        X, V, W = np.stack(X, 1), np.stack(V, 1), np.stack(W, 1); aus.append([x.astype('f4') for x in (np.concatenate([X, np.zeros((n_, 1, 3))], 1), np.concatenate([V, h[:, None]], 1), np.concatenate([W, np.full((n_, 1), .04 * W.max())], 1))])
     return aus + [h, c]
 def rechne(x): return back_koerper(x[1]) if x[0] == 'k' else back_arm(x[1])
 if __name__ == '__main__':
     HK = [(g, n) for n in NICK for g in GIER]; auf = [('a', 0), ('a', 1)] + [('k', h) for h in RUECK] + [('k', h) for h in HK if h not in RUECK]
     with mp.get_context('fork').Pool(4) as pool: erg = pool.map(rechne, auf, chunksize=1)
-    zeit('Licht'); fa, fk = erg[:2], dict(zip([x[1] for x in auf[2:]], erg[2:])); X = np.array([[g / .7, (n - .235) / .485] for g, n in HK]); E, U = (np.stack([fk[h][k] for h in HK], 1) for k in (0, 1)); H = np.stack([fk[h][3] for h in RUECK], 1); L = {}
-    for l, name in enumerate(('K', 'S', 'B')): i = U[..., l].max(1) > 0; p = np.zeros((len(U), 3), 'f4'); V = np.where(U[..., l] > 1e-5, E[..., l] / np.maximum(U[..., l], 1e-5), 0); p[i] = passe(V[i], U[i][..., l], X, 50, 4.); L[name] = p
+    zeit('Strahlen'); fa = []
+    for j, (r, l, h, c) in enumerate(erg[:2]):
+        P = [passe_ruhig(*x, TEILE, ZUG) for x in (r, l)]; fa.append([runde(p, x[0], x[2], FEIN[STOFF]) for p, x in zip(P, (r, l))] + [h, c]); print('Arm', ('offen', 'zeigend')[j], 'Abweichung', *['%.4f gerundet %.4f' % tuple((lambda f, w: (f.sum() / w.sum()) ** .5)(*abweichung(q, *x)) for q in (p, r_ * (4. / 127))) for p, r_, x in zip(P, fa[j], (r, l))], flush=True)
+    zeit('Arme'); fk = dict(zip([x[1] for x in auf[2:]], erg[2:])); X = np.array([[g / .7, (n - .235) / .485] for g, n in HK]); E, U = (np.stack([fk[h][k] for h in HK], 1) for k in (0, 1)); H = np.stack([fk[h][3] for h in RUECK], 1); L = {}
+    for l, name in enumerate(('K', 'S', 'B')): i = U[..., l].max(1) > 0; p = np.zeros((len(U), 3), 'f4'); V = np.where(U[..., l] > 1e-5, E[..., l] / np.maximum(U[..., l], 1e-5), 0); p[i] = passe(V[i], U[i][..., l], X, 50, 4., ZUG); L[name] = p
     for l, name in ((3, 'F'), (4, 'T')): L[name] = E[..., l].sum(1) / np.maximum(U[..., l].sum(1), 1e-6)
     B = np.stack([fk[h][2] for h in RUECK], 1); m = RUECK.index((0, NICK[1] if not GROB else NICK[0])); farbe = np.array([np.dot(l['f'], (.2126, .7152, .0722)) for l in RIG]); L['BK'] = B[..., 0]; L['BR'] = (B[:, m, 1:] * farbe[1:]).sum(1); L['H'] = H.mean(1); L['HM'] = H.max(1); L['C'] = fk[RUECK[m]][4]
     BG = [float(math.acos(np.dot(nrm(k['ellbogen'].t - k['oberarm'].t), nrm(k['hand'].t - k['ellbogen'].t)))) for k in ARM]; pickle.dump(dict(arm=fa, koerper=L, beuge=BG), open('zwischen/' + ('licht_grob.pkl' if GROB else 'licht.pkl'), 'wb')); zeit('fertig')

@@ -1,7 +1,7 @@
 /* Big pictures onto the GPU without a stall.
-   decode(): fetch + createImageBitmap, so the picture is decoded off the main thread.
+   decode(): fetch + createImageBitmap, so the picture is decoded off the main thread. decodeBest(): the smaller AVIF, else the WebP.
    stripUploader(): the decoded picture goes into immutable texture storage (full mip chain) in
-   horizontal strips, one per step() (call once per frame), and the mip levels are built on the GPU at
+   horizontal strips, one per step() (a few calls per frame), and the mip levels are built on the GPU at
    the end. A 4096 x 2048 picture then costs a few short uploads instead of one long freeze.
    The result is a THREE.Texture with version 0: three never uploads it itself, it only binds the GL
    texture we hand it (rows are stored top first, so sample with v flipped). */
@@ -21,6 +21,13 @@ export function compileAhead(renderer, scene, camera) {
 export function decode(url) {
   return fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => createImageBitmap(b, BITMAP));
 }
+// the same picture lies there twice: .avif (half the bytes, karten.py) and .webp for browsers that do not know AVIF
+// what the page has fetched while the code was still loading (index.html, window.vorab) is taken over from there
+let avif = true;
+export function decodeBest(base, stand = '') {   // stand: '?v=8' bei Dateien, die sich mit dem Code zusammen ändern
+  const webp = () => decode(base + '.webp' + stand), n = base.split('/3d/').pop(), v = window.vorab, early = v && v[n]; if (early) delete v[n];
+  return avif ? (early ? early.then(b => createImageBitmap(b, BITMAP)) : decode(base + '.avif' + stand)).catch(() => { avif = false; return webp(); }) : webp();
+}
 
 export function stripUploader(renderer, bitmap, { rows = 128, repeatS = false, aniso = 1 } = {}) {
   const gl = renderer.getContext();
@@ -37,7 +44,7 @@ export function stripUploader(renderer, bitmap, { rows = 128, repeatS = false, a
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const an = renderer.extensions.get('EXT_texture_filter_anisotropic');
   if (an && aniso > 1) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, aniso);
-  // the strips are cut off the main thread too, two ahead of the upload
+  // the strips are cut off the main thread too, four ahead of the upload
   const cuts = [];
   let next = 0, done = false, failed = false;
   const cut = () => {
@@ -46,7 +53,7 @@ export function stripUploader(renderer, bitmap, { rows = 128, repeatS = false, a
     cuts.push(c);
     createImageBitmap(bitmap, 0, c.top, w, c.n, BITMAP).then(s => { c.s = s; }, () => { failed = true; });
   };
-  cut(); cut();
+  for (let i = 0; i < 4; i++) cut();
   return {
     texture,
     get done() { return done; },
