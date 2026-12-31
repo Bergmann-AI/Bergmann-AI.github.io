@@ -1,7 +1,7 @@
 /* Filmlicht, gemeinsam für den Roboter (roboter-material.js) und die 3D-Welten der Bereiche (welt-material.js):
    das Spiegelbild der Lampen als Würfelkarte, feine Gebrauchsspuren und die Filmkurve. */
 import * as THREE from './three.module.min.js';
-import { decode } from './gpu-upload.js?v=7';
+import { decode } from './gpu-upload.js?v=8';
 
 export const minus = (a, b) => a.map((x, i) => x - b[i]), lang = a => Math.hypot(...a), norm = a => { const l = lang(a); return a.map(x => x / l); }, kreuz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 export const z4 = x => x.toFixed(5), vek = a => `vec3(${a.map(z4).join()})`;
@@ -52,7 +52,7 @@ export function zimmer(renderer, bild, kante = 128) {
 
 // einmal geladen für alle: den Roboter und die Welten. Fehlt das Bild, spiegelt sich eben nur das Licht der Lampen
 let zimmerDa = null;
-export const holeZimmer = renderer => zimmerDa || (zimmerDa = decode(new URL('./welten/zimmer.webp?v=7', import.meta.url).href).then(b => {
+export const holeZimmer = renderer => zimmerDa || (zimmerDa = decode(new URL('./welten/zimmer.webp?v=8', import.meta.url).href).then(b => {
   const t = new THREE.Texture(b); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true;
   const rt = zimmer(renderer, t); t.dispose(); return rt.texture;
 }).catch(() => { zimmerDa = null; return null; }));

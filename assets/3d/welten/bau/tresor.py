@@ -24,7 +24,7 @@ for i in range(N): w = 360 / N * i; W_.dazu(dreh([(.0215, 0), (.0215, .0022), (.
 def tuer(netz, kn='mitte', **k): W_.dazu(netz, kn, **k)
 tuer(dreh([(.3560, -.088), (.3560, .0060, .002), (.3620, .0125, .003), (.4020, .0125, .003), (.4080, .0060, .003), (.4080, -.0400, .002), (.3940, -.0420, .002), (.3940, -.0960, .002), (.3810, -.0980, .002), (.3810, -.1540, .004), (.3700, -.1600)][::-1], 144, STAHL, n=1).an(R=F), fein=.06, eng=.006, winkel=35); tuer(dreh([(0, -.1690), (.0420, -.1690, .003), (.0460, -.1500, .002), (.1900, -.1500), (.1900, -.1545, .0015), (.2010, -.1545, .0015), (.2010, -.1500), (.2960, -.1500, .003), (.3030, -.1600, .003), (.3700, -.1600)], 96, STAHL, n=1).an(R=F), fein=.030, eng=.012, winkel=30)   # Rückseite: weit offen oder gedreht sieht man sie
 for i in range(12): tuer(inbus(.0095, .8, METALL, 14, 1).an(P(.3365, 30 * i + 15, -.1600), ry(180)), fein=.05, winkel=50); tuer(platte(rechteck(.0200, .0860, .0040, 2), (), .0080, .0020, STAHL, 1, hinten=False).an((0, 0, 0), ry(180)).an(P(.2480, 30 * i, -.1500), rz(30 * i)), fein=.030, winkel=40)
-tuer(dreh([(.3560, -.0880), (.2030, -.0880)], 144, METALL).an(R=F).wert(.4), fein=.035, eng=.007)                                          # Boden des Kanals, mit Perlschliff (x = .4, welt-material.js)
+tuer(dreh([(.3560, -.0880), (.2030, -.0880)], 144, METALL).an(R=F).wert(.4), fein=.035, eng=.007)                                          # Boden des Kanals, feingedreht (x = .4, welt-material.js)
 tuer(dreh([(.3340, -.0880), (.3340, -.0060, .002), (.3180, -.0060, .002), (.3180, -.0880)], 144, MESSING, n=2).an(R=F), fein=.04, eng=.006, winkel=32)   # Führungsring, durch ihn laufen die Riegel
 for i in range(N):
     w = 360 / N * i; tuer(platte(rechteck(.0230, .0420, .0040, 2), (), .0060, .0014, MESSING, 1, hinten=False).an((0, 0, -.003)).an(P(.3260, w, -.0030), rz(w)), fein=.05); tuer(dreh([(.0036, 0), (.0031, .0022), (0, .0028)], 8, STAHL).an(R=F).an(P(.3260, w, -.0002) + rz(w) @ np.array([0, .0148, 0])), fein=.05, winkel=40); tuer(dreh([(.0036, 0), (.0031, .0022), (0, .0028)], 8, STAHL).an(R=F).an(P(.3260, w, -.0002) - rz(w) @ np.array([0, .0148, 0])), fein=.05, winkel=40)
@@ -41,7 +41,7 @@ W_.dazu(platte(zahnkranz(96, .2475, .0062, .36, .62, -1), [kreis(.2060, 96)] + [
 for i in range(N): W_.dazu(dreh([(0, -.018), (.0056, -.018), (.0056, -.0070, .001), (.0030, -.0062), (0, -.0062)], 14, STAHL, n=2).an(P(RR, 360 / N * i), F), 'drehring', fein=.05)
 # Mittelplatte: gedrehter Stahl mit Stufe, polierter Fase und Nieten
 tuer(dreh([(.2040, -.088), (.2040, .0100, .002), (.1965, .0170, .003), (.1500, .0170, .002), (.1470, .0205, .001), (.0560, .0205)], 144, STAHL, n=2).an(R=F), fein=.04, eng=.006, winkel=30)
-tuer(dreh([(.1940, .0172), (.1522, .0172)], 144, STAHL).an(R=F).wert(.4), fein=.04, eng=.006)   # polierter Ring mit Perlschliff
+tuer(dreh([(.1940, .0172), (.1522, .0172)], 144, STAHL).an(R=F).wert(.4), fein=.04, eng=.006)   # Ring, feingedreht
 for i in range(16): tuer(dreh([(.0062, .0165), (.0062, .0195, .0022), (0, .0205)], 16, MESSING, n=3).an(P(.1735, 360 / 16 * (i + .5)), F), fein=.05, winkel=60)
 tuer(dreh([(.0560, .0200), (.0560, .0420, .003), (.0440, .0480, .003), (.0440, .0700)], 64, METALL, n=2).an(R=F), fein=.04, winkel=32); tuer(dreh([(.0600, .0200), (.0600, .0260, .0016), (.0550, .0275, .001)], 64, GOLD, n=2).an(R=F), fein=.05, winkel=32)
 # ------------------------------------------------------------------ Handrad mit acht Griffen, wie am Steuer eines Schiffs

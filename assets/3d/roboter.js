@@ -10,7 +10,7 @@
    Maße in Metern. Der Roboter schaut nach +z zur Kamera; „rechts“ ist seine rechte Seite (vom Besucher aus links).
    Die Farben werden wie in scene.js als fertige Anzeigewerte geschrieben. */
 import * as THREE from './three.module.min.js';
-import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=7';
+import { studio, stoff, GRUPPEN, HIMMEL } from './roboter-material.js?v=8';
 
 const { MathUtils: M, Vector3, Quaternion, Matrix4, Euler } = THREE;
 const v3 = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -48,7 +48,7 @@ export const holeStudio = (renderer, small) => buehne || (buehne = studio(render
 // nur die Dateien: scene.js holt sie schon, während die Erde noch in den Grafikspeicher wandert
 let daten = null;
 // Nummer erhöhen, wenn das Modell neu gebaut wird (auch in scene.js): sonst mischt der Browser-Speicher alt und neu
-const hole = n => fetch(new URL(`./roboter/${n}?v=7`, import.meta.url).href).then(r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; });
+const hole = n => fetch(new URL(`./roboter/${n}?v=8`, import.meta.url).href).then(r => { if (!r.ok) throw new Error('Roboter ' + r.status); return r; });
 const holeBin = n => hole(n).then(r => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 export const holeDaten = () => daten || (daten = Promise.all([hole('roboter.json').then(r => r.json()), holeBin('roboter.bin')]));
 /* Am Schreibtisch hängen die Arme anders als bei der Auswahl. Dafür haben sie eigene Schatten (bau/tisch.py), die Datei lädt erst mit dem Bereich Büro. Ergebnis: dieselben Netze, nur mit anderem Licht */

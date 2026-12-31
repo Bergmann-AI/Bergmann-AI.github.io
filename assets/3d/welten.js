@@ -7,11 +7,11 @@
      die Figuren stehen auf einem dunklen Spiegel über den Wolken, hinter Text legt die Leinwand Schatten.
    Was in den Welten steht und wie es sich bewegt: welten-katalog.js. Anfassen, drehen, antippen: griff.js. Laden und Zeichnen: welt.js. Jede Welt lädt erst kurz bevor man sie sieht. */
 import * as THREE from './three.module.min.js';
-import { createWelt, WOLKEN } from './welt.js?v=7';
-import { WELTEN } from './welten-katalog.js?v=7';
-import { zeilenIn, maleMaske } from './textmaske.js?v=7';
-import { compileAhead } from './gpu-upload.js?v=7';
-import { createGriff } from './griff.js?v=7';
+import { createWelt, WOLKEN } from './welt.js?v=8';
+import { WELTEN } from './welten-katalog.js?v=8';
+import { zeilenIn, maleMaske } from './textmaske.js?v=8';
+import { compileAhead } from './gpu-upload.js?v=8';
+import { createGriff } from './griff.js?v=8';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 const warte = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 700 }) : f => setTimeout(f, 60);
@@ -117,5 +117,5 @@ export function createWelten({ renderer, canvas, bloom, small, reduce, firstUse,
   // wer eine Karte der Auswahl ansteuert, bekommt die erste Welt dieser Ansicht schon geladen
   const ERSTE = { chatbot: 'helfer', buero: 'buero', n8n: 'bahn', preise: 'waage', umsehen: 'tresor', website: 'waage' };
   for (const art of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(art, e => { const k = e.target.closest && e.target.closest('[data-weg-wahl]'); if (k && ERSTE[k.dataset.wegWahl]) lade(ERSTE[k.dataset.wegWahl]); }, { passive: true });
-  return { messe: spaeter, bild, sparen(stufe) { sparsam = stufe > 4; suche = [16, 16, 14, 12, 10, 8, 7][stufe]; }, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, griff, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
+  return { messe: spaeter, bild, sparen(stufe) { sparsam = stufe > 4; suche = [16, 16, 14, 12, 10, 8, 7][stufe]; }, vor(s) { for (let i = 0; i < s * 30; i++) bild(1 / 30); }, lade, fertig, griff, get laedt() { for (const e of fertig.values()) if (e.stand === 'laedt') return true; return false; }, get reihe() { return reihe; }, dispose() { fertig.forEach(e => e.w && e.w.dispose()); bereiche.forEach(b => b.bild && b.bild.dispose()); } };
 }

@@ -1,7 +1,7 @@
 """Abschluss „Finden wir heraus, wo Sie Zeit sparen“: eine Erduhr. In einem Zifferring aus schwarzem Lack mit goldenen Ziffern dreht sich die Erde
 (die Kugel zeichnet uhr in welten-katalog.js), Zeiger zeigen die echte Uhrzeit des Besuchers. Darum läuft ein offenes Uhrwerk im Halbsekundentakt:
-Räder mit polierten Kanten auf einer Platine mit Perlschliff, Brücken mit Streifenschliff, Rubinlager, gebläute Schrauben, Hemmungsrad, Anker und Unruh.
-Die Schliffe zeichnet der Shader; hier steht nur, welche Fläche welchen bekommt (Zusatzwert x: .2 Streifen, .3 mattes Gold, .4 Perlen, .5 Sonne)."""
+Räder mit polierten Kanten auf einer feingedrehten Platine, Brücken mit Streifenschliff, Rubinlager, gebläute Schrauben, Hemmungsrad, Anker und Unruh.
+Die Schliffe zeichnet der Shader; hier steht nur, welche Fläche welchen bekommt (Zusatzwert x: .2 Streifen, .3 mattes Gold, .4 gedreht, .5 Sonne)."""
 from welt import *
 M_ = np.array([0, .5, 0])
 W_ = Welt('uhr', [
@@ -12,7 +12,7 @@ W_ = Welt('uhr', [
     dict(o=(.2, 2.6, .2), z=(0, .5, 0), b=1.4, h=.5, w=12, g=3)],
     farben=[(1, .96, .90), (1, .82, .60), (.50, .72, 1), (.93, .96, 1)], himmel=(.009, .012, .020), boden=None, rueckton=(1, .92, .82))
 rng = np.random.default_rng(4); P = lambda r, w: np.array([r * math.cos(math.radians(w)), r * math.sin(math.radians(w)), 0.]); F = rx(90)   # F: Drehkörper mit der Achse zum Betrachter
-STREIFEN, GOLDEN, PERLEN, SONNE = .2, .3, .4, .5
+STREIFEN, GOLDEN, GEDREHT, SONNE = .2, .3, .4, .5
 # ------------------------------------------------------------------ Räderwerk: wo jede Achse sitzt und wie die Zähne ineinandergreifen (Winkel in Grad)
 Z1, MO, M2, M3, M4 = 144, .00619, .0045, .0032, .0036                          # großer Zahnkranz; Module der anderen Paare
 A = P((Z1 + 24) * MO / 2, -142); wA = eingriff(Z1, 0, 24, -142)                 # Minutenrad links unten, dahinter auf derselben Achse das Großbodenrad
@@ -58,7 +58,7 @@ def platine(p, k=.045):   # Abstand zum Rand der Platine (innen negativ): Ring u
 w = np.radians(np.arange(0, 360, .5)); g = np.linspace(.42, .80, 600); d = platine(g[:, None, None] * np.stack([np.cos(w), np.sin(w)], 1)[None]); r = np.array([g[np.flatnonzero(q < 0)[-1]] for q in d.T]); u = np.stack([r * np.cos(w), r * np.sin(w)], 1)
 u = np.stack([np.convolve(np.concatenate([u[-3:, i], u[:, i], u[:3, i]]), np.array([1, 3, 5, 6, 5, 3, 1]) / 24, 'valid') for i in (0, 1)], 1); s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.vstack([u, u[:1]]), axis=0), axis=1))]); q = np.linspace(0, s[-1], 340, endpoint=False); u = np.stack([np.interp(q, s, np.append(u[:, i], u[0, i])) for i in (0, 1)], 1); ZP = -.094
 def auf_platine(p, rand): assert platine(np.asarray(p, float)[:2]) < -rand, f'steht über: {p}'
-W_.dazu(platte(u, [kreis(.372, 120)], .0095, .0024, STAHL, 3, hinten=False, m_fase=CHROM, raster=.018).wert(PERLEN).an(M_ + [0, 0, ZP - .0095]), fein=.05, eng=.009, winkel=28)
+W_.dazu(platte(u, [kreis(.372, 120)], .0095, .0024, STAHL, 3, hinten=False, m_fase=CHROM, raster=.018).wert(GEDREHT).an(M_ + [0, 0, ZP - .0095]), fein=.05, eng=.009, winkel=28)
 def lager(p, z, r=.0062, gross=False):   # Rubin in Goldfassung; große mit drei Schräubchen
     W_.dazu((dreh([(r * 1.62, -.0010), (r * 1.62, .0014, .0006), (r * 1.10, .0014, .0004), (r * 1.02, .0002)], 36, GOLD, n=2) + dreh([(r * 1.04, .0002), (r * .99, .0014, r * .22), (r * .80, .0018, r * .10), (r * .62, .0010, r * .16), (r * .46, .0007), (r * .30, .0010, r * .06), (r * .28, .0004)], 36, RUBIN, n=3).wert(lambda v, r=r: np.clip(np.linalg.norm(v[:, [0, 2]], axis=1) / r, 0, 1)) + dreh([(r * .31, .0004), (r * .24, .0015, .0004), (0, .0018)], 16, CHROM, n=2)).an(M_ + p + [0, 0, z], F), fein=.05, winkel=40)
     if gross: W_.dazu(sum(schlitzschraube(.0030, .45, BLAU, 50 * i + 20).an(M_ + p + P(r * 2.25, 120 * i + 30) + [0, 0, z]) for i in range(3)), fein=.05, winkel=30)

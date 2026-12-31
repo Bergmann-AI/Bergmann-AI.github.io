@@ -20,12 +20,12 @@
    internal resolution step by step when frames come late, the earth first, the robot's layer last.
    ?fps shows the frame rate and both resolutions. */
 import * as THREE from './three.module.min.js';
-import { createFilm, FLIGHT } from './film.js?v=7';
-import { createBloom } from './bloom.js?v=7';
-import { createRobot, holeDaten } from './roboter.js?v=7';
-import { createStage } from './roboter-wahl.js?v=7';
-import { createWelten } from './welten.js?v=7';
-import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=7';
+import { createFilm, FLIGHT } from './film.js?v=8';
+import { createBloom } from './bloom.js?v=8';
+import { createRobot, holeDaten } from './roboter.js?v=8';
+import { createStage } from './roboter-wahl.js?v=8';
+import { createWelten } from './welten.js?v=8';
+import { decodeBest, canStream, stripUploader, compileAhead } from './gpu-upload.js?v=8';
 
 const canvas = document.getElementById('earth3d');
 const intro = document.getElementById('intro');
@@ -61,7 +61,7 @@ function start() {
   // possible, 29.12.2026) and keeps them: no resize on the way to the page. The globe behind the page is
   // soft anyway and drawn at its own, lower resolution (bloom.js).
   const dev = window.devicePixelRatio || 1;
-  let DPR = Math.min(dev, small ? 3 : 2); const BG_DPR = Math.min(dev, small ? 1.5 : 1.75);
+  const DPR = Math.min(dev, small ? 3 : 2), BG_DPR = Math.min(dev, 2);
   renderer.setPixelRatio(DPR);
   renderer.debug.checkShaderErrors = /[?&]debug\b/.test(location.search);   // the shaders are fixed; checking them costs a wait on the GPU
   renderer.setClearColor(0x02040b, 1);
@@ -69,8 +69,8 @@ function start() {
   renderer.autoClear = false;
   // multisampling only where pixels are big enough to show stair steps (a desktop screen at 1x)
   const bloom = createBloom(renderer, small
-    ? { levels: 3, scale: 0.34, msaa: 0, strength: 0.7, threshold: 0.6, sceneScale: BG_DPR / DPR, layerMsaa: DPR >= 2.5 ? 2 : 4 }   // at 3x two samples per pixel are enough for clean edges
-    : { levels: 4, scale: 0.5, msaa: BG_DPR < 1.5 ? 4 : 0, strength: 0.85, threshold: 0.6, sceneScale: BG_DPR / DPR });
+    ? { levels: 3, scale: 0.34, msaa: 0, strength: 0.7, threshold: 0.6, sceneScale: BG_DPR / DPR, layerMsaa: DPR >= 2.5 ? 2 : 4, fein: 3, far: 0.5 }   // at 3x two samples per pixel are enough for clean edges
+    : { levels: 4, scale: 0.5, msaa: BG_DPR < 1.5 ? 4 : 0, strength: 0.85, threshold: 0.6, sceneScale: BG_DPR / DPR, fein: 2, far: 0.58 });
   const film = createFilm(renderer);
   // the robot in front of the earth; without DecompressionStream (old browsers) or on a data saver the page stays as it was
   const robot = root.classList.contains('mit-roboter') ? createRobot(renderer, { small, reduce }) : null;
@@ -419,36 +419,43 @@ function start() {
     sun(sunAlpha(g), sunLight(g), burstK(g) * (1 - 0.5 * depth));
   }
 
-  /* ================= governor: as sharp as possible, as many frames as the screen shows =================
-     Everything starts at the full resolution of the screen (step 1). When frames come late, the internal
-     resolution goes down a step: the earth gives way first, the robot's layer last. Steps 0 to 2 also serve
-     fast screens (120 Hz); below that only 60 frames count, sharpness wins over more. After a calm stretch it
-     tries one step up; if that does not hold, it waits longer before the next try. Step 0 draws the robot's
-     layer finer than the screen: only where pixels are big and the graphics chip has clearly room for it.
-     With and without the robot are two different loads, each keeps its own step. The display's frame time is
-     what frames take when they come in time (a low percentile of recent intervals). */
-  const STEPS = [[1, 2], [1, 1], [0.8, 1], [0.7, 0.86], [0.62, 0.74], [0.55, 0.64], [0.5, 0.55]];   // [earth, robot's layer]; step 0: the layer finer than the screen (bloom.js, fine), only for the robot on screens with big pixels
-  const load = () => ({ step: 1, at: 0, up: -1e9, wait: 4000 }), gov = { hist: [], now: null, robot: load(), welt: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
-  function setStep(k, robotOn) { const [e, r] = STEPS[k]; bloom.setQuality(e); if (robotOn) bloom.setLayer(r); if (welten) welten.sparen(k); }   // without the robot his layer keeps its size: nothing is allocated when he comes back; on the lower steps the figures search less far for what mirrors in them, on the two lowest they lose their reflection in the floor
+  /* ================= governor: the figures keep the full sharpness of the screen, always =================
+     (owner, 31.12.2026: his iPhone showed them at 0.6x, although fewer pixels did not make them faster.)
+     Everything starts at the full resolution of the screen (step 1). When frames come late, only what nobody sees gives
+     way: the picture behind the figure, which is out of focus anyway, how far the parts look for their neighbours in the
+     reflections, the figure's mirror image in the floor. On 3x phones the figure may go down to 2.25x, never lower. Only below
+     24 frames a second there is one more step. Step 0 draws the figure finer than the screen (bloom.js, fine), where the
+     graphics chip has room for it.
+     Going down has to pay off: if the lowest step is hardly faster than step 1, pixels are not what costs time (energy saving
+     with 30 frames, a busy phone), and it goes back up and stays there. A calm second is enough to try one step up.
+     Frames while something loads say nothing about the graphics chip and do not count. Earth, robot and worlds are different
+     loads, each keeps its own step. The display's frame time is what frames take when they come in time (a low percentile). */
+  const TIEF = Math.min(1, 2.25 / DPR), ERDE = DPR < 1.5 ? 0.85 : 0.7, STEPS = [[1, 2, 0, 1], [1, 1, 1, 1], [0.8, 1, 2, 0.9], [0.66, 1, 4, 0.8], [0.55, TIEF, 5, ERDE], [0.5, Math.max(0.75, Math.min(1, 1.5 / DPR)) * TIEF, 6, ERDE]], NOT = STEPS.length - 1;   // [picture behind, figure, saving inside the worlds (welten.js), the earth when she is the picture]
+  const load = () => ({ step: 1, at: 0, up: -1e9, wait: 2500, fest: 0, ruh: 45000, oben: 0, feinNein: 0 }), gov = { hist: [], now: null, lade: 0, robot: load(), welt: load(), earth: load(), off: /[?&]gov=(0|fein)\b/.test(location.search) };   // ?gov=0: fixed resolution, for measuring; ?gov=fein: the finer layer, fixed
+  function setStep(k, figur) { const [e, r, w, erde] = STEPS[k]; bloom.setQuality(figur ? e : erde); if (figur) bloom.setLayer(r); if (welten) welten.sparen(w); }   // without a figure the layer keeps its size: nothing is allocated when it comes back
   if (/[?&]gov=fein\b/.test(location.search)) bloom.setLayer(2);
-  function governor(now, ms, robotOn, weltOn) {
+  function governor(now, ms, figur, weltOn) {
     if (reduce || gov.off) return;
-    const l = weltOn ? gov.welt : robotOn ? gov.robot : gov.earth, h = gov.hist;
-    if (l !== gov.now) { if (robotOn && !l.at) l.step = gov.earth.step; gov.now = l; l.at = now; h.length = 0; setStep(l.step, robotOn); return; }
-    if (ms > 250) { h.length = 0; return; }   // a hidden tab or a long task says nothing about the GPU
+    const l = weltOn ? gov.welt : figur ? gov.robot : gov.earth, h = gov.hist;
+    if (l !== gov.now) { gov.now = l; l.at = now; h.length = 0; setStep(l.step, figur); return; }
+    if (uploads.length || robot && !robotReady || welten && welten.laedt) gov.lade = now;
+    if (ms > 250 || now - gov.lade < 700) { h.length = 0; return; }   // a hidden tab, a long task or loading
     h.push(ms); if (h.length > 60) h.shift();
-    if (h.length < 24) return;
+    if (h.length < 40) return;
     const s = h.slice().sort((a, b) => a - b), goal = l.step < 3 ? clamp(s[Math.floor(s.length * 0.15)], 6.9, 16.9) : 16.9;
-    const late = h.filter(x => x > goal * 1.4).length / h.length, med = s[s.length >> 1];
-    if (late > (uploads.length || !robotReady && robot ? 0.6 : 0.25)) {   // while things still load, single late frames say little about the graphics chip
-      if (l.step < STEPS.length - 1) l.step = Math.min(STEPS.length - 1, l.step + (med > goal * 2.2 ? 2 : 1));
-      else if (late > 0.5 && DPR > 1.25) { DPR = DPR > 2 ? 2 : Math.max(1, DPR * 0.75); renderer.setPixelRatio(DPR); cw = 0; resize(); }   // the last resort: the canvas itself
+    const late = h.filter(x => x > goal * 1.4).length / h.length, med = s[s.length >> 1], mittel = h.reduce((a, b) => a + b, 0) / h.length;
+    if (late > 0.3) {
+      if (now < l.fest) return;
+      if (now - l.up < 5000) { l.wait = Math.min(60000, l.wait * 2.5); l.up = -1e9; if (l.step === 0) l.feinNein++; }   // the last try upwards did not hold
+      if (l.step <= 1) l.oben = mittel;
+      if (l.step < NOT - 1) l.step++;
+      else if (mittel > l.oben * 0.85) { l.step = 1; l.fest = now + l.ruh; l.ruh *= 4; }   // hardly faster than with everything on: sharpness is worth more
+      else if (l.step < NOT && med > 42) l.step++;
       else return;
-      if (now - l.up < 5000) { l.wait = Math.min(120000, l.wait * 2.5); l.up = -1e9; }   // the last try upwards did not hold
-    } else if (late < 0.04 && h.length >= 60 && l.step > 1 && now - l.at > l.wait) { l.step--; l.up = now; }
-    else if (late < 0.04 && h.length >= 40 && l.step === 1 && l !== gov.earth && now - l.at > (l.wait > 4000 ? l.wait : 1200) && bloom.fine > 1 && gpu.room(goal)) { l.step = 0; l.up = now; }
+    } else if (late < 0.1 && h.length >= 60 && l.step > 1 && now - l.at > l.wait) { l.step--; l.up = now; }
+    else if (late < 0.1 && l.step === 1 && l !== gov.earth && l.feinNein < 3 && now >= l.fest && now - l.at > (l.wait > 2500 ? l.wait : 1200) && bloom.fine > 1 && gpu.room(goal)) { l.step = 0; l.up = now; }
     else return;
-    l.at = now; h.length = 0; setStep(l.step, robotOn);
+    l.at = now; h.length = 0; setStep(l.step, figur);
   }
 
   // How long the graphics chip works on a frame, where the browser tells (Chrome, Edge). The finer layer is only tried when there is
@@ -468,13 +475,14 @@ function start() {
     el.style.cssText = 'position:fixed;left:8px;top:84px;z-index:9999;padding:6px 9px;border-radius:8px;background:rgb(0 0 0 / .72);color:#8fe3ff;font:12px/1.35 ui-monospace,Menlo,monospace;pointer-events:none;white-space:pre';
     document.body.append(el);
     const ms = []; let t0 = performance.now(), n = 0;
-    return now => {
+    const zeig = now => {
       n++; ms.push(now - (ms.t || now)); ms.t = now; if (ms.length > 240) ms.shift();
       if (now - t0 < 500) return;
       const h = ms.slice(1).sort((a, b) => a - b), p = f => (h[Math.floor(h.length * f)] || 0).toFixed(1);
-      el.textContent = `${Math.round(n * 1000 / (now - t0))} fps\n${p(0.5)} ms · p95 ${p(0.95)} ms\nErde ${bloom.pixelRatio.toFixed(2)}x · Roboter ${bloom.layerRatio.toFixed(2)}x`;
-      t0 = now; n = 0;
+      el.textContent = `${Math.round(n * 1000 / (now - t0))} fps · ${p(0.5)} ms · p95 ${p(0.95)} ms\nFigur ${bloom.layerRatio.toFixed(2)}x · Bildschirm ${dev}x · Stufe ${gov.now ? gov.now.step : 1}\nHintergrund ${bloom.pixelRatio.toFixed(2)}x · Rechnen ${(zeig.js / n).toFixed(1)} ms`;
+      t0 = now; n = 0; zeig.js = 0;
     };
+    zeig.js = 0; return zeig;
   })() : null;
 
   let visible = !document.hidden, last = performance.now(), born = 0, frames = 0, covered = false, overClouds = false, inWorld = false, robotOn = false, weltOn = false;
@@ -529,7 +537,7 @@ function start() {
       film.render(S, auto, T.value, live.texture, bloom.glow, live.width, live.height);
     } else {
       renderer.setRenderTarget(null); renderer.clear();
-      const probe = robotOn && gov.robot.step === 1 && robot.auftritt > 0.4; if (probe) gpu.begin();   // measured once he fills the picture
+      const probe = robotOn && gov.robot.step === 1 && robot.auftritt > 0.4 || weltOn && gov.welt.step === 1; if (probe) gpu.begin();   // measured once the figure fills the picture
       bloom.render(scene, camera, null, robotOn ? robot : null, W);
       if (probe) gpu.end();
     }
@@ -547,8 +555,9 @@ function start() {
     root.classList.toggle('film-over', S > 10.3);
   }
   // driven by the GSAP ticker when it is there: S (quickTo) is updated first, then drawn, in the same frame
-  if (G) G.ticker.add(() => frame(performance.now()));
-  else { const loop = t => { frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  const bildlauf = t => { frame(t); if (meter) meter.js += performance.now() - t; };
+  if (G) G.ticker.add(() => bildlauf(performance.now()));
+  else { const loop = () => { bildlauf(performance.now()); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); fail(); });
   // free the GPU when the page goes away (kept when it is only parked for back/forward)
   addEventListener('pagehide', e => {

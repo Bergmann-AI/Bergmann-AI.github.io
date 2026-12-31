@@ -157,7 +157,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
       quer: [{ az: -13, el: 9 }, { az: -27, el: 12, k: 1.4, hell: .44, y: -.1 }, { az: -36, el: 10, k: 1.6, hell: .40, y: -.1 }],
       hoch: [{ az: -12, el: 9 }, { az: -24, el: 11, k: 1.8, x: 0, y: -.1, hell: .36 }, { az: -36, el: 9, k: 2.0, x: 0, y: -.1, hell: .34 }]
     },
-    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=7'); W.robo = await createSortierer(renderer, W, { small }); },
+    async nach(W, { renderer, small }) { const { createSortierer } = await import('./roboter-buero.js?v=8'); W.robo = await createSortierer(renderer, W, { small }); },
     bewege(W, z) {
       const s = W.stand || (W.stand = { an: 1, soll: 1, aus: 0, ruf: 9, wo: null, warm: W.U.uGr.value[1].clone() }); s.ruf += z.dt;
       // Lampe: glimmt kurz nach, beim Einschalten flackert sie einmal; bleibt sie aus, macht er sie nach ein paar Sekunden wieder an
@@ -242,7 +242,7 @@ const w = s.arm.x, sw = w * Math.sin(u * 8.5); K.arm.quaternion.slerpQuaternions
   /* Abschluss „… wo Sie Zeit sparen“: die Erde in einem Uhrwerk, die Zeiger zeigen die echte Uhrzeit des Besuchers */
   uhr: {
     breite: 1.06, hell: 1.35, dreht: .4,
-    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0, vorab: true, schliff: .0125, sonne: [0, .5], dreht: ['kranz', 'stunde', 'minute', 'kugel', 'ritzel', 'rad_', 'hemm', 'anker', 'unruh', 'gross'], eigen: { licht: `if(uHimmel>0.&&uHinten>0.){ V*=.25; B*=.4; ao*=.55; }`, eigen: `if(m==16){ farbe=mix(vec3(.62,.022,.050),vec3(.12,.002,.010),smoothstep(.35,.95,x)); f0=vec3(.077); }` } },   // vor den Abendwolken bleiben die großen Räder dunkel
+    opt: { mitte: [0, .5, 0], ziel: [-.03, .475, 0], hoehe: 1.0, vorab: true, schliff: .019, sonne: [0, .5], dreht: ['kranz', 'stunde', 'minute', 'kugel', 'ritzel', 'rad_', 'hemm', 'anker', 'unruh', 'gross'], eigen: { licht: `if(uHimmel>0.&&uHinten>0.){ V*=.25; B*=.4; ao*=.55; }`, eigen: `if(m==16){ farbe=mix(vec3(.62,.022,.050),vec3(.12,.002,.010),smoothstep(.35,.95,x)); f0=vec3(.077); }` } },   // vor den Abendwolken bleiben die großen Räder dunkel
     blicke: {
       quer: [{ az: -24, el: 7 }, { az: -34, el: 12, k: 1.12, hell: .7, klar: .6 }, { az: -34, el: 12, k: 1.12, hell: .7 }],
       hoch: [{ az: -22, el: 7 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }, { az: -36, el: 12, k: 1.5, x: 0, y: .1, hell: .5 }]

@@ -39,7 +39,9 @@ Im Einstieg lässt sich die Erde selbst mit Maus oder Finger drehen (`hand` in `
 ## Regeln, damit es flüssig und lesbar bleibt
 
 - Ein einziges Bildfeld für die ganze Seite, höchstens zwei Welten gleichzeitig, je Welt drei bis fünf Zeichenaufrufe. Schatten und zurückgeworfenes Licht sind vorausberechnet.
-- Kommen Bilder zu spät, sinkt zuerst die Auflösung des Hintergrunds, dann die der Figur (`governor` in `scene.js`). Auf den zwei niedrigsten Stufen fällt auch ihr Spiegelbild im Boden weg (`sparen` in `welten.js`): Das spart fast die Hälfte der Punkte. Zum Nachsehen am Gerät: `/?fps`.
+- Kommen Bilder zu spät, sinkt nur, was man nicht sieht: die Auflösung des unscharfen Hintergrunds, dann fällt das Spiegelbild im Boden weg (`sparen` in `welten.js`, spart fast die Hälfte der Punkte). Die Figur behält die volle Schärfe des Bildschirms. Bringt das Herunterschalten nichts, geht alles zurück auf voll (`governor` in `scene.js`).
+- Zum Nachsehen am Gerät: `/?fps`. „Figur“ muss mindestens so groß sein wie „Bildschirm“ (auf 3x-Handys mindestens 2.25x). „Rechnen“ ist die Zeit des Prozessors je Bild.
+- Keine Muster auf den Figuren, die kleiner als ein paar Pixel werden, und kein Zufall in den Spiegelungen: Beides sieht am Handy aus wie grobe Pixel.
 - Lesen geht vor: Neben oder über der Überschrift hat die Figur freien Platz, danach läuft der Text darüber und das Licht wird kleiner. Auf Text, Knöpfen und Links greift das Anfassen nicht, hoch und runter wischen scrollt immer.
 - „Weniger Bewegung“ am Gerät eingestellt: Alles steht still, nichts zum Anfassen.
 

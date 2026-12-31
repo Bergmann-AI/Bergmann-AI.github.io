@@ -16,9 +16,9 @@
    the picture falls to black. In the view "Website" the owner's evening clouds are the backdrop: they stay a sharp picture
    in the page, the canvas over them is see-through (compSky): figures with their coverage, light added, shade behind text. */
 import * as THREE from './three.module.min.js';
-import { compileAhead } from './gpu-upload.js?v=7';
+import { compileAhead } from './gpu-upload.js?v=8';
 
-export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, strength = 0.85, threshold = 0.5, sceneScale = 1, layerMsaa = 4 } = {}) {
+export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, strength = 0.85, threshold = 0.5, sceneScale = 1, layerMsaa = 4, fein = 2, far: FAR = 0.58 } = {}) {
   const tri = new THREE.BufferGeometry();
   tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
   tri.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
@@ -31,7 +31,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
   const rtLayer = new THREE.WebGLRenderTarget(1, 1, { samples: layerMsaa, depthBuffer: true, resolveDepthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
   const A = [], B = [];
   for (let i = 0; i < levels; i++) { A.push(new THREE.WebGLRenderTarget(1, 1, opt)); B.push(new THREE.WebGLRenderTarget(1, 1, opt)); }
-  const rtHalf = new THREE.WebGLRenderTarget(1, 1, opt), rtSoft = new THREE.WebGLRenderTarget(1, 1, opt), FAR = 0.66;   // the globe out of focus, at half its size; FAR: share of its pixels (each way) that is enough then
+  const rtHalf = new THREE.WebGLRenderTarget(1, 1, opt), rtSoft = new THREE.WebGLRenderTarget(1, 1, opt);   // the globe out of focus, at half its size; FAR: share of its pixels (each way) that is enough then
   const VS = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
   const base = { vertexShader: VS, depthTest: false, depthWrite: false };
   const bright = new THREE.ShaderMaterial({
@@ -90,6 +90,7 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
       vec2 schrift(){ if(uText.z<=0.) return vec2(0.); vec2 o=vec2(vUv.x,(vUv.y*2.-1.)*uText.x+uText.y), t=texture2D(uMaske,o).rg; return uText.w<1.?mix(texture2D(uMaskeAlt,o).rg,t,uText.w*uText.w*(3.-2.*uText.w)):t; }   // where text stands: tight at the letters, wide around the block
       `;
   const withLayer = `${text}uniform sampler2D tL, tSoft, uMaskeA, uMaskeB; uniform vec4 uFeldA, uFeldB; uniform vec3 uNaht; uniform vec2 uKlar; uniform vec3 uFein; uniform vec2 uLens, uSoft;
+      float hell(vec4 c){ return dot(c.rgb,vec3(.3,.6,.1))+.25*c.a; }
       vec4 weich(vec2 u){   // the small soft picture enlarged with a smooth curve (cubic, in four reads), so no pixel grid shows
         vec2 p=u*uSoft-.5, f=fract(p), g=1.-f, a=g*g*g/6., b=(4.-6.*f*f+3.*f*f*f)/6., d=f*f*f/6., m=a+b, n=1.-m, i=p-f, v=(i-.5+b/m)/uSoft, w=(i+1.5+d/n)/uSoft;
         return (texture2D(tSoft,v)*m.x+texture2D(tSoft,vec2(w.x,v.y))*n.x)*m.y+(texture2D(tSoft,vec2(v.x,w.y))*m.x+texture2D(tSoft,w)*n.x)*n.y; }`;
@@ -97,6 +98,12 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
         else if(uFein.z>0.){   // drawn smaller than the canvas: a light sharpening on the way up, held inside the neighbours' range
           vec4 a=texture2D(tL,vUv+vec2(uFein.x,0.)), b=texture2D(tL,vUv-vec2(uFein.x,0.)), d=texture2D(tL,vUv+vec2(0.,uFein.y)), e=texture2D(tL,vUv-vec2(0.,uFein.y));
           r=clamp(r+(r*4.-a-b-d-e)*uFein.z,min(r,min(min(a,b),min(d,e))),max(r,max(max(a,b),max(d,e))));
+        } else {   // as fine as the canvas: four samples leave small steps along flat edges, so hard edges get averaged along their own direction; surfaces stay untouched
+          vec2 h=uFein.xy; vec4 n=vec4(hell(texture2D(tL,vUv+vec2(-.5,.5)*h)),hell(texture2D(tL,vUv+.5*h)),hell(texture2D(tL,vUv-.5*h)),hell(texture2D(tL,vUv+vec2(.5,-.5)*h)));
+          float m=hell(r), lo=min(m,min(min(n.x,n.y),min(n.z,n.w))), hi=max(m,max(max(n.x,n.y),max(n.z,n.w)));
+          if(hi-lo>max(.035,hi*.09)){
+            vec2 d=vec2(n.z+n.w-n.x-n.y,n.x+n.z-n.y-n.w); d=clamp(d/(min(abs(d.x),abs(d.y))+max(dot(n,vec4(.03)),.008)),-8.,8.)*h;
+            vec4 a=.5*(texture2D(tL,vUv-d/6.)+texture2D(tL,vUv+d/6.)), b=.5*a+.25*(texture2D(tL,vUv-d*.5)+texture2D(tL,vUv+d*.5)); float l=hell(b); r=l<lo||l>hi?a:b; }
         }`;
   const compShader = layer => `uniform sampler2D tScene, tGlow; uniform float strength, fade; varying vec2 vUv;
       ${layer ? withLayer : text}
@@ -169,10 +176,11 @@ export function createBloom(renderer, { levels = 4, scale = 0.5, msaa = 0, stren
   }
   // the layer may hold LAYER_MAX pixels (a 4K screen at 2x would need twice that, four samples each)
   const LAYER_MAX = 6.5e6, FINE_MAX = 5.2e6;
-  // on a screen with big pixels (1x to 1.5x) the layer can be drawn finer than the canvas, up to 2x: edges, seams and highlights get smoother
-  const fine = () => { const k = Math.min(2 / renderer.getPixelRatio(), Math.sqrt(FINE_MAX / (size.x * size.y))); return k > 1.15 ? k : 1; };
+  // the layer can be drawn finer than the canvas (up to 2x on a computer, 3x on a phone, whose screen is held closer): edges, seams, chains and highlights get smoother.
+  // On phones with two samples per pixel then instead of four: more places are really computed, and it takes no more memory
+  const fine = () => { const k = Math.min(fein / renderer.getPixelRatio(), Math.sqrt(FINE_MAX / (size.x * size.y))); return k > 1.15 ? k : 1; };
   function sizeLayer() {
-    const k = (layer > 1 ? fine() : layer) * Math.min(1, Math.sqrt(LAYER_MAX / (size.x * size.y))), w = Math.max(1, Math.round(size.x * k)), h = Math.max(1, Math.round(size.y * k)); rtLayer.setSize(w, h);
+    const k = (layer > 1 ? fine() : layer) * Math.min(1, Math.sqrt(LAYER_MAX / (size.x * size.y))), w = Math.max(1, Math.round(size.x * k)), h = Math.max(1, Math.round(size.y * k)), n = fein > 2 && k > 1.01 ? 2 : layerMsaa; if (rtLayer.samples !== n) { rtLayer.dispose(); rtLayer.samples = n; } rtLayer.setSize(w, h);
     const u = compLayer.uniforms, x = Math.max(1, Math.round(sw * FAR / 2)), y = Math.max(1, Math.round(sh * FAR / 2)); rtHalf.setSize(x, y); rtSoft.setSize(x, y); u.uSoft.value.set(x, y); half.uniforms.r.value.set(0.25 / x, 0.25 / y);
     if (k > 1.01) compLayer.uniforms.uFein.value.set(0.25 / size.x, 0.25 / size.y, -1); else compLayer.uniforms.uFein.value.set(1 / w, 1 / h, k < 0.99 ? 0.10 : 0); brightLayer.uniforms.px.value.set(0.25 / A[0].width, 0.25 / A[0].height);
   }

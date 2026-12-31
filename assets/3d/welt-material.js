@@ -6,7 +6,7 @@
    In der Ansicht „Website“ stehen die Figuren vor den lila Abendwolken des Inhabers (uHimmel): Der Raum fällt weg, die Wolken spiegeln sich
    in Metall und Lack und liegen als Spiegelbild im Boden, der nach außen im Himmel verschwindet. */
 import * as THREE from './three.module.min.js';
-import { FILM, z4, vek } from './filmlicht.js?v=7';
+import { FILM, z4, vek } from './filmlicht.js?v=8';
 
 /* ---------- Materialien, Reihenfolge wie in welten/bau/form.py ----------
    Farbe (Streulicht), Rauheit | Rückstrahlung senkrecht, Bürstung | Klarlack, Rauheit des Lacks, Gebrauchsspuren */
@@ -118,21 +118,18 @@ const bild = (mitte, raum) => `
   #endif
   #ifdef FELD
   in vec3 vR; flat in vec4 vQ; uniform highp sampler3D uFeld; uniform sampler3D uFarbe; uniform vec3 uFeldA, uFeldM; uniform vec4 uFeldZ;
-  float korn(); vec3 ruhe(vec3 v){ return v+2.*cross(vQ.xyz,cross(vQ.xyz,v)+vQ.w*v); }
+  vec3 ruhe(vec3 v){ return v+2.*cross(vQ.xyz,cross(vQ.xyz,v)+vQ.w*v); }
+  // kein Zufall im Weg des Strahls: Gestreut sah man in voller Schärfe ein Raster aus Punkten
   // wohin schaut die Spiegelung? Der Strahl läuft durch das Abstandsfeld. rgb: Licht der Nachbarteile, a: freie Sicht in den Raum. Gehen ihm die Schritte aus, verblasst der Fund: Sonst rauscht es dort, wo er mal eben noch trifft und mal nicht
   vec4 nachbarn(vec3 N, vec3 R, float rau){
-    float z=uFeldZ.x, k=max(1.6*rau*rau,.02), nr=max(dot(N,R),0.), j=korn(), weiter=z*(16.-uFeldZ.w)/(uFeldZ.w*uFeldZ.w), t=z*(.5+.3*j), v=1.; vec3 p=(vR+ruhe(N)*z*1.1-uFeldA)*uFeldM, r=ruhe(R)*uFeldM, g=vec3(0.);
+    float z=uFeldZ.x, k=max(1.6*rau*rau,.02), nr=max(dot(N,R),0.), weiter=z*(16.-uFeldZ.w)/(uFeldZ.w*uFeldZ.w), t=z*.5, v=1.; vec3 p=(vR+ruhe(N)*z*1.1-uFeldA)*uFeldM, r=ruhe(R)*uFeldM, g=vec3(0.);
     vec3 a=p+r*t, e=abs(step(0.,r)-p)/max(abs(r),1e-6); float ende=min(e.x,min(e.y,e.z)); if(any(greaterThan(abs(a-.5),vec3(.5)))) return vec4(0.,0.,0.,1.);   // ende: dort verlässt der Strahl das Feld; genau da schaut er noch einmal nach, sonst rauscht der Rand einer Spiegelung
-    for(int i=0;i<int(uFeldZ.w);i++){ vec3 q=p+r*t; float d=texture(uFeld,q).r*uFeldZ.y-.2*z, s=clamp(.5+.5*d/min(k*t+.25*z,.6*z+t*nr),0.,1.); s=mix(s,1.,smoothstep(.5,1.,(float(i)+j)/uFeldZ.w)); if(s<v){ vec3 c=texture(uFarbe,q).rgb; g+=c*c*(v-s); v=s; } if(v<.02||t>=ende) break; t=min(t+max(d*(.94+.12*j),.5*z+weiter*float(i)),ende); }
+    for(int i=0;i<int(uFeldZ.w);i++){ vec3 q=p+r*t; float d=texture(uFeld,q).r*uFeldZ.y-.2*z, s=clamp(.5+.5*d/min(k*t+.25*z,.6*z+t*nr),0.,1.); s=mix(s,1.,smoothstep(.5,1.,float(i)/uFeldZ.w)); if(s<v){ vec3 c=texture(uFarbe,q).rgb; g+=c*c*(v-s); v=s; } if(v<.02||t>=ende) break; t=min(t+max(d*.97,.5*z+weiter*float(i)),ende); }
     return vec4(g*uFeldZ.z,v);
   }
   #endif
   #ifdef MASERUNG
   uniform sampler2D uHolz;
-  #endif
-  #ifdef SCHLIFF
-  vec2 perle(vec2 p){ p/=SCHLIFF; p.y/=.84; float z=floor(p.y+.5); vec2 d=vec2(0.,9.);      // Perlschliff: runde Schliffpunkte überlappen wie Schuppen, der oberste zählt
-    for(int i=0;i<9;i++){ float r=z+1.-float(i/3), h=.5*mod(r,2.), c=floor(p.x-h+.5)+1.-float(i%3)+h; vec2 e=vec2(p.x-c,(p.y-r)*.84); if(dot(e,e)<.5){ d=e; break; } } return d; }
   #endif
   uniform samplerCube uEnv, uZimmer; uniform sampler2D uSpur; uniform float uZimmerHell; uniform vec3 uStufe, uGr[4], uKam, uLeucht, uHandF; uniform vec4 uHand, uPool, uWand; uniform float uHell, uZeit, uKlar, uSpiegel, uGrund, uHinten;
   ${WOLKEN}
@@ -179,11 +176,11 @@ const bild = (mitte, raum) => `
     else if(m==14||m==18||m==20){ vec2 q=(vW.xy-uWand.xy)/uWand.zw; dk*=.05+.95*exp(-dot(q,q)); if(m==20) farbe*=.62+.76*texture(uSpur,vP.xy*.9).b; }   // die Wand liegt im Dunkeln, nur hinter der Figur steht Licht
     vec3 rille=vT;
     #ifdef SCHLIFF
-    if(x>.15&&x<.55&&abs(normalize(cross(gpx,gpy)).z)>.9){                                            // Zierschliffe wie auf feinen Uhrwerken: Der Glanz folgt den Rillen (x: .2 Streifen, .3 mattes Gold, .4 Perlen, .5 Sonne)
+    if(x>.15&&x<.55&&abs(normalize(cross(gpx,gpy)).z)>.9){                                            // Zierschliffe wie auf feinen Uhrwerken: Der Glanz folgt den Rillen (x: .2 Streifen, .3 mattes Gold, .4 gedreht, .5 Sonne). Kein Muster, das kleiner als ein paar Pixel wird: Das sah aus wie grobe Pixel
       vec2 q=vP.xy, t=vec2(0.); float f=max(fwidth(q.x),fwidth(q.y));
-      if(x<.25){ float b=SCHLIFF*.80, u=dot(q,vec2(.62,-.785))/b, k=1.-smoothstep(.20,.70,f/b), w=(fract(u)-.5)*1.7; t=mat2(cos(w),sin(w),-sin(w),cos(w))*vec2(.785,.62); geb=mix(.3,.95,k); rau=.24; }
+      if(x<.25){ float b=SCHLIFF, u=dot(q,vec2(.62,-.785))/b, k=1.-smoothstep(.20,.70,f/b), w=(fract(u)-.5)*1.7; t=mat2(cos(w),sin(w),-sin(w),cos(w))*vec2(.785,.62); geb=mix(.3,.95,k); rau=.24; }
       else if(x<.35){ rau=.30; geb=0.; farbe=vec3(.40,.25,.085); f0*=.85; }
-      else if(x<.45){ vec2 e=perle(q); float d=length(e), k=1.-smoothstep(.12,.50,f/SCHLIFF); t=vec2(-e.y,e.x)/max(d,1e-4); geb=.80*k*smoothstep(.02,.16,d); rau=mix(.40,.29,k); f0*=mix(.66,.50+.46*d,k); }
+      else if(x<.45){ vec2 e=q-SONNE; float d=length(e); t=vec2(-e.y,e.x)/max(d,1e-4); float n=texture(uSpur,vec2(d*2.3,.37)).b; geb=.92; rau=.27+.10*n; f0*=.50+.22*n; }   // auf der Drehbank feingedreht: ruhige Lichtkegel statt Muster
       else { t=normalize(q-SONNE); geb=.90; rau=.30; f0=vec3(.085,.090,.100); lrau=.10; }
       if(geb>0.){ float d=gpx.x*gpy.y-gpx.y*gpy.x; d=abs(d)<1e-16?1e-16:d; rille=normalize((sx*(t.x*gpy.y-t.y*gpy.x)+sy*(gpx.x*t.y-gpx.y*t.x))/d); }
     }

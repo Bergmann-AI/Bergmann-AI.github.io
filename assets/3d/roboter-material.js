@@ -11,7 +11,7 @@
    Fugen, Lidstrich, Iris und Kabelgeflecht rechnet der Shader aus Abständen: scharf in jeder Größe.
    Farben kommen als fertige Anzeigewerte heraus (wie in scene.js), mit einer Filmkurve (AgX). */
 import * as THREE from './three.module.min.js';
-import { spiegelbild, holeZimmer, spuren, FILM, minus, norm, kreuz, z4, vek } from './filmlicht.js?v=7';
+import { spiegelbild, holeZimmer, spuren, FILM, minus, norm, kreuz, z4, vek } from './filmlicht.js?v=8';
 
 /* ---------- Lampen: dieselben wie in roboter/bau/licht.py. Ort, Ziel, Breite, Höhe, Watt, Gruppe ---------- */
 const LAMPEN = [
