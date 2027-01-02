@@ -45,6 +45,14 @@ def ziegel_schatten(namen):
                 h = bpy.data.objects.new('h', O['ziegel_fern'].data); h.matrix_world = Matrix.Translation((c*DX, r*DS, 0)); bpy.context.scene.collection.objects.link(h); H.append(h)
         H.append(kiste(-1, 1, -1, 1, -.07, -.05, 'dunkel', 0)); bpy.context.view_layer.update(); print(n, 'Schatten', round(ecke_ao(O[n], H), 3))
         for h in H: bpy.data.objects.remove(h)
+        if n != 'ziegel_gross':                            # Seitenwände liegen verlegt in der Fuge: dunkel, sonst funkeln sie im Abendlicht
+            me = O[n].data; uv = me.uv_layers['AO'].data; rand = (0., {'ziegel_nah': U_NAH, 'ziegel_l': U_RAND}.get(n, U_FERN)[-1]); k = 0
+            for p in me.polygons:
+                X = [me.vertices[i].co.x for i in p.vertices]
+                if any(max(abs(x-r) for x in X) < 1e-5 for r in rand):
+                    k += 1
+                    for l in p.loop_indices: uv[l].uv = (.06, .06)
+            assert k == 2, (n, 'Seitenwände', k)
     for o in O: o.hide_render = False
 ZIEGEL = {'ziegel_nah': lambda: ziegel(U_NAH, name='ziegel_nah'), 'ziegel_fern': lambda: ziegel(U_FERN, rundung=False, name='ziegel_fern'), 'ziegel_l': lambda: ziegel(U_RAND, rundung=False, name='ziegel_l', kante='l'), 'ziegel_r': lambda: ziegel(U_FERN, rundung=False, name='ziegel_r', kante='r'),
   'ziegel_gross': lambda: ziegel(np.linspace(0, .25, 45), V=[0, .02, .05, .1, .15, .2, .25, .3, .33, .34]+[.344+i*.003 for i in range(14)]+[.39, .40, .41, ZL], hero=True, name='ziegel_gross')}

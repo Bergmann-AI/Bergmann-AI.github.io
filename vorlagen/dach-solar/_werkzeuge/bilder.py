@@ -11,7 +11,7 @@ from PIL import Image
 
 HIER = os.path.dirname(os.path.abspath(__file__)); ZIEL = os.path.join(HIER, '..', 'assets', 'img')
 QUER, HOCH = (1280, 1920, 2560), (780, 1170)
-START = {'w': (1800, 2700, 4050), 'a': (1440, 2160, 2880), 'b': (1250, 2500), 'c': (820, 1640), 'd': (600, 1200), 'e': (588, 1176)}
+START = {'w': (1800, 2700, 4050), 'v': (1920, 2880, 3840), 'a': (1440, 2160, 2880), 'b': (1250, 2500), 'c': (820, 1640), 't': (820, 1640), 'd': (600, 1200), 'e': (588, 1176)}
 AVIF, WEBP, START_AVIF = 66, 80, 76          # das Startbild geht weich ins 3D-Bild über, deshalb feiner
 
 def klein(b, breite): return b if b.width == breite else b.resize((breite, round(b.height * breite / b.width)), Image.LANCZOS)

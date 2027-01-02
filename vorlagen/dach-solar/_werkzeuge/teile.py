@@ -38,19 +38,19 @@ def ziegel(U, V=(0., ZL), rundung=True, hero=False, name='ziegel', kante=None):
         for i in range(n-1): bm.faces.new((a[i], b[i], b[i+1], a[i+1]))
     for i in range(n-1): bm.faces.new((unten[0][i], unten[0][i+1], oben[0][i+1], oben[0][i])); bm.faces.new((oben[-1][i], oben[-1][i+1], unten[-1][i+1], unten[-1][i]))
     for i, s in ((0, 1), (n-1, -1)):                       # Seiten
-        ring = [r_[i] for r_ in oben]+[r_[i] for r_ in unten[::-1]]; bm.faces.new(ring if s < 0 else ring[::-1])
-    o = neu(name, bm, 'ziegel', 38); P = [o]
+        ring = [r_[i] for r_ in oben]+[r_[i] for r_ in unten[::-1]]; bm.faces.new(ring if s > 0 else ring[::-1])      # zeigen nach außen, sonst scheinen die Latten durch die Fugen
+    w = 38 if rundung or hero else 62; o = neu(name, bm, 'ziegel', w); P = [o]      # wenige Stützstellen: Scheitel trotzdem rund
     if hero:                                               # Nasen zum Einhängen, Nagelloch
         for x in (.060, .165): P.append(kiste(x, x+.034, .372, .392, float(zh(x+.017)[0])-.024+kip(.38), float(zh(x+.017)[0])+.004+kip(.38), 'ziegel', .004, 2))
         z = float(zh(.150)[0])+ZD+kip(.398); P.append(zyl((.150, .398, z-.004), (.150, .398, z+.0006), .0032, 'dunkel', 20))
     if kante:                                              # Lappen am Giebel
         x0, x1 = (-.018, .001) if kante == 'l' else (.2245, .2435); zt = .034 if kante == 'l' else .020
         pts = [(.0, -.088), (ZL-.03, -.088), (ZL-.03, zt-.012), (.0, zt+KIPP)]; q = prisma([(a, b) for a, b in pts], 'yz', x0, x1, 'ziegel', .004, 2); P.append(q)
-    if len(P) > 1: o = fuege(P, name); fein(o, 38)
+    if len(P) > 1: o = fuege(P, name); fein(o, w)
     return uv_meter(o, (0, 1, 0))
 U_NAH = [0, .005, .013, .024, .040, .056, .070, .085, .102, .125, .165, .205, .225, .238, .250]
-U_FERN = [0, .012, .040, .068, .102, .165, .228]
-U_RAND = [0, .012, .040, .068, .102, .165, .205, .225, .238, .250]   # Ortgangziegel links: reicht unter den Nachbarn, damit kein Schlitz bleibt
+U_FERN = [0, .012, .026, .040, .054, .070, .102, .165, .228]
+U_RAND = [0, .012, .026, .040, .054, .070, .102, .165, .205, .225, .238, .250]   # Ortgangziegel links: reicht unter den Nachbarn, damit kein Schlitz bleibt
 def firstziegel(name='firstziegel', n=7, ende=False):
     """Firstziegel, lokal: x am First entlang (0 bis .43), Scheitel bei z = 0"""
     P0 = [Vector((-.128, -.128*TT-.004)), Vector((0, .012)), Vector((.128, -.128*TT-.004))]; r = .075; a, b = (P0[0]-P0[1]).normalized(), (P0[2]-P0[1]).normalized(); p, q = P0[1]+a*r, P0[1]+b*r

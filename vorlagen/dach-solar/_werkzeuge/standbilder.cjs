@@ -11,8 +11,8 @@ const WURZEL = path.join(__dirname, '..'), ART = { '.js': 'text/javascript', '.w
 const AN = [1, 1, 1, 1, 1, 1, 0, 0];
 const SZENEN = [['holz', 1.15, 0], ['schichten', 2.06, 0], ['ziegel', 3.4, 0], ['sonne', 4.6, 1.2], ['amsel', 5.6, 2], ['abend', 6.5, 2], ['haus', 7.2, 2],
   ['detail-a', 'A', 1], ['detail-m', 'M', 1], ['detail-s', 'S', 3], ['detail-e', 'E', 1], ['detail-l', 'L', 1], ['sturm', 'STURM', 3], ['anfrage', 'ABEND', 2]];
-/* Der Schriftzug liegt in sechs Seitenverhältnissen vor: So deckt er sich genau mit dem 3D-Bild */
-const START = [['start-w', 2700, 1000, 0, 1.5], ['start-a', 1440, 900, 0], ['start-b', 1250, 1000, 0], ['start-c', 820, 1000, 0], ['start-d', 600, 1200, 1], ['start-e', 588, 1400, 1]];
+/* Der Schriftzug liegt in acht Seitenverhältnissen vor: So deckt er sich genau mit dem 3D-Bild */
+const START = [['start-w', 2700, 1000, 0, 1.5], ['start-v', 1920, 1044, 0], ['start-a', 1440, 900, 0], ['start-b', 1250, 1000, 0], ['start-c', 820, 1000, 0], ['start-t', 820, 1172, 1], ['start-d', 600, 1200, 1], ['start-e', 588, 1400, 1]];
 let auftrag = [...START.map(([n, w, h, hoch, d = 2]) => ({ n, w, h, d, hoch, u: 0, zeit: 0 })), { n: 'vorschau', w: 1200, h: 630, d: 2, hoch: 0, u: 0, zeit: 0 },
   ...SZENEN.map(([n, u, zeit]) => ({ n, w: 1280, h: 720, d: 3, hoch: 0, u, zeit })), ...SZENEN.map(([n, u, zeit]) => ({ n: n + '-hoch', w: 390, h: 844, d: 4.5, hoch: 1, u, zeit }))];
 if (nur) { const N = nur.split(','); auftrag = auftrag.filter(a => N.includes(a.n) || N.includes(a.n.replace(/-hoch$/, ''))); }
