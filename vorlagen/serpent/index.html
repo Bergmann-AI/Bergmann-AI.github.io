@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SERPENT Vorlage</title>
+  <meta name="description" content="Schmuck-Vorlage: Eine schwarze Schlange folgt der Maus, wird zu Gold und legt sich als Armreif ums Handgelenk. Mit 3D-Ansicht zum Drehen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#2f000d">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tinos-serpent.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Vor dem ersten Zeichnen: JS-, Bewegungs- und 3D-Status setzen, damit nichts springt. */
+    (function () {
+      var d = document.documentElement, q = location.search;
+      d.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+      var ok = false;
+      try { var c = document.createElement('canvas'); ok = !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch (e) { ok = false; }
+      if (!ok || /[?&]no3d\b/.test(q)) d.classList.add('no-3d');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "SERPENT" – Nachbau einer Schmuck-Seite aus einem Video (nordicdesigns.co), gewünscht als möglichst gleicher Nachbau.
+  Vor dem Einsatz für einen Kunden Name, Texte, Farben und Bilder ändern. Anleitung: README.md
+  3D-Szene: assets/3d/szene.js (Ablauf) und assets/3d/reif.js (Armreif). Bedienung: assets/js/main.js.
+  Preise, Größen und Texte sind Beispielwerte aus dem Video. Es wird nichts verkauft und nichts gesendet.
+-->
+<!--
+  Design-Detektor (impeccable): bewusste Ausnahmen, gewünscht als möglichst gleicher Nachbau.
+  impeccable-disable kicker-above-heading -- die kleine Zeile über "Viper" gehört zum Vorbild
+  impeccable-disable hero-eyebrow-chip -- die kleine Zeile über "Viper" gehört zum Vorbild
+-->
+<a class="skip" href="#collection">Skip to the collection</a>
+
+<header class="kopf">
+  <a class="logo" href="#top" aria-label="SERPENT, back to the start">SERPENT</a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li><a href="#collection" data-filter="all" class="nav__k">Collection</a></li>
+      <li><a href="#collection" data-filter="bracelets">Bracelets</a></li>
+      <li><a href="#collection" data-filter="rings">Rings</a></li>
+      <li><a href="#story" data-story>Our story</a></li>
+    </ul>
+  </nav>
+  <button class="tasche-knopf" type="button" data-bag aria-haspopup="dialog">
+    <svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true"><path d="M4 9.2h16l1.1 14.3H2.9zM8 11.6V7.2a4 4 0 0 1 8 0v4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Bag (<span data-zahl>0</span>)</span>
+  </button>
+  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menu"><span></span><span></span></button>
+</header>
+<div class="menue" id="menue" hidden>
+  <a href="#collection" data-filter="all">Collection</a>
+  <a href="#collection" data-filter="bracelets">Bracelets</a>
+  <a href="#collection" data-filter="rings">Rings</a>
+  <a href="#story" data-story>Our story</a>
+</div>
+
+<main id="inhalt">
+  <section class="film" id="top" data-big-scene aria-label="From snake to cuff">
+    <div class="buehne">
+      <div class="grund" aria-hidden="true"></div>
+      <h1 class="wort"><span class="nur-vorlesen">SERPENT</span>
+        <svg viewBox="0 0 1285 266" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M153 194Q153 174.4 145.1 160.9Q137.2 147.5 124.4 138.4Q111.6 129.3 90.5 119.1Q67 107.4 54.1 99.1Q41.3 90.8 34.1 79.4Q26.9 68.1 26.9 51.4Q26.9 28.3 39.9 14.9Q52.9 1.5 74.7 1.5Q110.9 1.5 128.4 40.4Q137.2 59.7 142.8 85.1L146.3 83.9L142.8 1.5H138.3L129.8 19.6Q115.4 7.5 103 2.2Q90.5 -3.1 76.1 -3.1Q55.4 -3.1 39 6.2Q22.7 15.5 13.4 31.9Q4.1 48.4 4.1 69.2Q4.1 89.6 12.7 103.8Q21.3 118 34.3 126.9Q47.3 135.8 66.6 144.8Q90.1 155.8 103.1 164.1Q116.1 172.5 123.7 184.2Q131.2 195.9 131.2 212.9Q131.2 237.1 117 251.3Q102.8 265.5 77.5 265.5Q48 265.5 30.1 244Q21.3 233.4 15.9 219Q10.4 204.6 5.2 178.9L2 179.6L6.6 270.1H11.1L18.5 249.2Q29.4 259.1 44.8 264.6Q60.3 270.1 76.8 270.1Q98.6 270.1 116 260.2Q133.3 250.4 143.2 233.2Q153 216 153 194ZM334 184.6 326.2 264H173V261L198.6 257.9V9.1L173 6V3H326.5L330.9 74.1L327.7 74.5L310.2 21.5Q307.4 12.8 304.1 10.2Q300.9 7.5 293.4 7.5H222.7V123.7H269Q276.5 123.7 279.6 120.6Q282.7 117.6 284 108.9L289.3 78.3H293V175.1H289.3L284 144.5Q282.7 135.8 279.6 132.7Q276.5 129.7 269 129.7H222.7V259.5H292.7Q300.2 259.5 303.7 256.6Q307.1 253.8 309.9 245.5L330.6 184.2ZM542 261V264H510.1Q502.7 264 498.9 261.4Q495.2 258.7 491.2 251.1L443.8 157.7Q439.5 149 436.5 146.9Q433.6 144.8 426.2 144.8H403.2V257.9L430.2 261V264H354V261L379.4 257.9V9.1L354 6V3H432.4Q468.9 3 488.1 21Q507.3 38.9 507.3 73Q507.3 99.5 495.5 116.5Q483.8 133.5 461.5 139.9H461.8L518.5 248.1Q522.5 255.7 526.4 258.3Q530.2 261 537.7 261ZM403.2 7.5V139.2H431.4Q456.2 139.2 468.1 123.1Q480.1 107 480.1 73.7Q480.1 40.1 468 23.8Q455.9 7.5 431.4 7.5ZM596.5 150.5V257.9L627 261V264H547V261L572.5 257.9V9.1L547 6V3H625.7Q662.1 3 681.6 21.9Q701 40.8 701 75.2Q701 111.9 681.7 131.2Q662.4 150.5 625.7 150.5ZM596.5 7.5V146H624.8Q650 146 661.5 128.6Q673 111.2 673 73.4Q673 42 662.6 24.8Q652.2 7.5 624.8 7.5ZM878 184.6 870.6 264H725V261L749.4 257.9V9.1L725 6V3H870.9L875 74.1L872.1 74.5L855.4 21.5Q852.7 12.8 849.6 10.2Q846.5 7.5 839.4 7.5H772.2V123.7H816.2Q823.3 123.7 826.3 120.6Q829.3 117.6 830.5 108.9L835.5 78.3H839.1V175.1H835.5L830.5 144.5Q829.3 135.8 826.3 132.7Q823.3 129.7 816.2 129.7H772.2V259.5H838.8Q845.9 259.5 849.2 256.6Q852.5 253.8 855.1 245.5L874.7 184.2ZM1089 3V6L1069.4 9.1Q1062.8 10.2 1060.6 13.6Q1058.5 17 1058.5 26.1V270.1H1055.7L933.3 29.1H932.2V240.9Q932.2 250 933.8 253.6Q935.5 257.2 940.4 257.9L959.7 261V264H900V261L919.6 257.9Q924.5 257.2 926.2 253.6Q927.8 250 927.8 240.9V20.8L926.7 18.5Q922.9 10.9 919.5 8.5Q916.1 6 909.5 6H904.9V3H945.5L1053 211.8H1054.1V26.1Q1054.1 17 1052.5 13.2Q1050.8 9.4 1045.9 9.1L1023.8 6V3ZM1183.2 257.9 1152.2 261V264H1236.4V261L1205.4 257.9V7.2H1247.3Q1254.2 7.2 1257.3 10Q1260.3 12.8 1262.9 21.5L1280.7 79.8L1283 79L1276.7 -3.1H1274.9Q1268.6 0.7 1264.2 1.9Q1259.7 3 1252.8 3H1142.1Q1135.2 3 1130.7 1.9Q1126.3 0.7 1119.9 -3.1H1118.2L1107 79L1109.3 79.8L1129.1 21.5Q1132 12.8 1135.2 10Q1138.3 7.2 1145.2 7.2H1183.2Z"/></svg>
+      </h1>
+      <canvas class="scene" aria-hidden="true"></canvas>
+
+      <div class="held" data-teil="held">
+        <picture class="still still--held" aria-hidden="true"><source media="(max-aspect-ratio: 95/100)" srcset="assets/img/still-held-hoch.webp"><img src="assets/img/still-held.webp" alt="" loading="lazy" width="2200" height="1331"></picture>
+        <div class="held__steine">
+          <p class="held__name" data-stein-name aria-live="polite">Emerald</p>
+          <div class="steine steine--gross" role="radiogroup" aria-label="Eye colour">
+            <button type="button" role="radio" aria-checked="true" data-stein="smaragd" aria-label="Emerald"><img src="assets/img/stein-smaragd.webp" alt="" width="96" height="120"></button>
+            <button type="button" role="radio" aria-checked="false" data-stein="rubin" aria-label="Ruby" tabindex="-1"><img src="assets/img/stein-rubin.webp" alt="" width="96" height="120"></button>
+            <button type="button" role="radio" aria-checked="false" data-stein="diamant" aria-label="Diamond" tabindex="-1"><img src="assets/img/stein-diamant.webp" alt="" width="96" height="120"></button>
+          </div>
+        </div>
+        <a class="hinweis" href="#story" data-story><span>Scroll to reveal</span><i aria-hidden="true"></i></a>
+        <a class="knopf knopf--creme held__shop" href="#collection" data-filter="bracelets">Shop bracelets</a>
+      </div>
+
+      <div class="hand" id="story" data-teil="hand">
+        <picture class="still still--hand" aria-hidden="true"><source media="(max-aspect-ratio: 95/100)" srcset="assets/img/still-hand-hoch.webp"><img src="assets/img/still-hand.webp" alt="" loading="lazy" width="2200" height="1331"></picture>
+        <div class="hand__text">
+          <p class="hand__zeile">The signature cuff</p>
+          <h2 class="hand__titel">Viper</h2>
+          <p class="hand__stoff">18k gold and <span data-stein-klein>emerald</span></p>
+          <button class="knopf knopf--creme" type="button" data-personalize>Personalize</button>
+        </div>
+        <a class="hinweis hinweis--zurueck" href="#top" data-anfang><span>Back to Serpent</span><i aria-hidden="true"></i></a>
+      </div>
+
+      <div class="ansicht" id="viper" data-teil="ansicht">
+        <div class="ansicht__linie" aria-hidden="true"></div>
+        <picture class="still still--reif" aria-hidden="true"><img src="assets/img/still-reif.webp" alt="" loading="lazy" width="1400" height="1178"></picture>
+        <div class="dreh" data-dreh tabindex="0" role="group" aria-label="Viper cuff in 3D. Drag or use the arrow keys to rotate."></div>
+        <div class="werkzeug" role="toolbar" aria-label="View">
+          <span class="werkzeug__hinweis">Drag to rotate</span>
+          <div class="werkzeug__sicht">
+            <button type="button" data-sicht="front" aria-pressed="true">Front</button>
+            <button type="button" data-sicht="side" aria-pressed="false">Side</button>
+            <button type="button" data-sicht="back" aria-pressed="false">Back</button>
+            <button type="button" data-sicht="gem" aria-pressed="false">Gem</button>
+          </div>
+          <span class="werkzeug__strich" aria-hidden="true"></span>
+          <button class="werkzeug__i" type="button" data-zoom="-1" aria-label="Zoom out"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.5 10h13"/></svg></button>
+          <button class="werkzeug__i" type="button" data-zoom="1" aria-label="Zoom in"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.5 10h13M10 3.5v13"/></svg></button>
+          <button class="werkzeug__i" type="button" data-voll aria-pressed="false" aria-label="Large view"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2.5 7V2.5H7M13 2.5h4.500V7M17.500 13v4.500H13M7 17.500H2.500V13"/></svg></button>
+        </div>
+        <form class="wahl" data-wahl aria-label="Personalize the Viper cuff">
+          <h2 class="wahl__titel">Viper</h2>
+          <p class="wahl__art">Signature cuff</p>
+          <p class="wahl__preis">$4,800</p>
+          <div class="wahl__reihe">
+            <span class="wahl__was" id="w-metall">Metal</span>
+            <div>
+              <p class="wahl__wert" data-metall-name aria-live="polite">18k yellow gold</p>
+              <div class="metalle" role="radiogroup" aria-labelledby="w-metall">
+                <button type="button" role="radio" aria-checked="true" data-metall="gelb" aria-label="18k yellow gold"><i></i></button>
+                <button type="button" role="radio" aria-checked="false" data-metall="weiss" aria-label="18k white gold" tabindex="-1"><i></i></button>
+                <button type="button" role="radio" aria-checked="false" data-metall="rose" aria-label="18k rose gold" tabindex="-1"><i></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="wahl__reihe">
+            <span class="wahl__was" id="w-stein">Gemstone</span>
+            <div>
+              <p class="wahl__wert" data-stein-name aria-live="polite">Emerald</p>
+              <div class="steine" role="radiogroup" aria-labelledby="w-stein">
+                <button type="button" role="radio" aria-checked="true" data-stein="smaragd" aria-label="Emerald"><img src="assets/img/stein-smaragd.webp" alt="" width="96" height="120"></button>
+                <button type="button" role="radio" aria-checked="false" data-stein="rubin" aria-label="Ruby" tabindex="-1"><img src="assets/img/stein-rubin.webp" alt="" width="96" height="120"></button>
+                <button type="button" role="radio" aria-checked="false" data-stein="diamant" aria-label="Diamond" tabindex="-1"><img src="assets/img/stein-diamant.webp" alt="" width="96" height="120"></button>
+              </div>
+            </div>
+          </div>
+          <div class="wahl__reihe wahl__reihe--groesse">
+            <span class="wahl__was" id="w-groesse">Size</span>
+            <div>
+              <button class="wahl__hilfe" type="button" aria-expanded="false" aria-controls="groessen">Size guide</button>
+              <div class="groessen" role="radiogroup" aria-labelledby="w-groesse">
+                <button type="button" role="radio" aria-checked="false" data-groesse="S" tabindex="-1">S</button>
+                <button type="button" role="radio" aria-checked="true" data-groesse="M">M</button>
+                <button type="button" role="radio" aria-checked="false" data-groesse="L" tabindex="-1">L</button>
+              </div>
+            </div>
+          </div>
+          <p class="wahl__masse" id="groessen" hidden>Measure your wrist just below the bone. The cuff should sit close without pinching. Between two sizes, take the larger one.</p>
+          <button class="knopf knopf--rot wahl__los" type="submit"><span data-los>Add to bag</span></button>
+        </form>
+      </div>
+      <p class="lade" aria-hidden="true"></p>
+    </div>
+    <div class="nach-buehne" data-nach></div>
+  </section>
+
+  <section class="sammlung" id="collection" aria-labelledby="t-sammlung">
+    <div class="sammlung__kopf">
+      <h2 id="t-sammlung">The collection</h2>
+      <div class="reiter" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All pieces</button>
+        <button type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button>
+        <button type="button" data-filter="rings" aria-pressed="false">Rings</button>
+        <i class="reiter__strich" aria-hidden="true"></i>
+        <button class="reiter__mehr" type="button" aria-expanded="false" aria-controls="filter">Filter <span aria-hidden="true">+</span></button>
+      </div>
+    </div>
+    <div class="filter" id="filter" hidden>
+      <span id="f-stein">Gemstone</span>
+      <div role="group" aria-labelledby="f-stein">
+        <button type="button" data-edel="all" aria-pressed="true">All</button>
+        <button type="button" data-edel="emerald" aria-pressed="false">Emerald</button>
+        <button type="button" data-edel="ruby" aria-pressed="false">Ruby</button>
+      </div>
+    </div>
+    <ul class="karten" data-karten>
+      <li class="karte" data-art="bracelets" data-edelstein="emerald">
+        <a href="#viper" data-viper>
+          <img src="assets/img/karte-viper-960.webp" srcset="assets/img/karte-viper-560.webp 560w, assets/img/karte-viper-960.webp 960w" sizes="(max-width: 760px) 92vw, 32vw" alt="Gold snake cuff with green eyes on red satin" width="960" height="1094" loading="lazy">
+          <span class="karte__zeile"><span>Viper cuff</span><span>$4,800</span></span>
+        </a>
+      </li>
+      <li class="karte" data-art="rings" data-edelstein="ruby">
+        <img src="assets/img/karte-venna-960.webp" srcset="assets/img/karte-venna-560.webp 560w, assets/img/karte-venna-960.webp 960w" sizes="(max-width: 760px) 92vw, 32vw" alt="Silver-coloured snake ring with red eyes on a block of stone" width="960" height="1094" loading="lazy">
+        <button class="knopf knopf--creme karte__los" type="button" data-ring="venna" aria-label="Add Venna ring to bag">Add to bag</button>
+        <span class="karte__zeile"><span>Venna ring</span><span>$1,650</span></span>
+      </li>
+      <li class="karte" data-art="rings" data-edelstein="emerald">
+        <img src="assets/img/karte-coil-960.webp" srcset="assets/img/karte-coil-560.webp 560w, assets/img/karte-coil-960.webp 960w" sizes="(max-width: 760px) 92vw, 32vw" alt="Gold ring of a coiled snake with green eyes on black rock" width="960" height="1094" loading="lazy">
+        <button class="knopf knopf--creme karte__los" type="button" data-ring="coil" aria-label="Add Coil ring to bag">Add to bag</button>
+        <span class="karte__zeile"><span>Coil ring</span><span>$2,100</span></span>
+      </li>
+    </ul>
+    <p class="sammlung__leer" data-leer hidden>Nothing matches this filter. <button type="button" data-filter="all">Show all pieces</button></p>
+  </section>
+</main>
+
+<footer class="fuss">
+  <p>SERPENT is a fictional brand. Nothing is sold here.</p>
+  <nav aria-label="Legal"><a href="impressum.html">Imprint</a><a href="datenschutz.html">Privacy</a></nav>
+</footer>
+
+<dialog class="beutel" id="bag" aria-labelledby="t-bag">
+  <button class="zu" type="button" data-zu aria-label="Close"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4.500 4.500l11 11M15.500 4.500l-11 11"/></svg></button>
+  <p class="beutel__zeile">Shopping bag (<span data-zahl>0</span>)</p>
+  <h2 id="t-bag">Your pieces</h2>
+  <ul class="beutel__liste" data-liste></ul>
+  <p class="beutel__leer" data-beutel-leer>Your bag is empty.</p>
+  <p class="beutel__summe" data-summe-zeile>Subtotal <span data-summe>$0</span></p>
+  <button class="knopf knopf--rot knopf--pfeil" type="button" data-kasse><span>Checkout</span><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><path d="M1 7h23M18.500 1.500L24 7l-5.500 5.500"/></svg></button>
+  <button class="knopf knopf--rot" type="button" data-weiter hidden>View the collection</button>
+</dialog>
+
+<dialog class="kasse" id="checkout" aria-labelledby="t-kasse">
+  <img class="kasse__bild" src="assets/img/tasche-1400.webp" srcset="assets/img/tasche-800.webp 800w, assets/img/tasche-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 53vw" alt="Dark red SERPENT shopping bag with a gold snake as its handle" width="1400" height="1589" loading="lazy">
+  <div class="kasse__rechts">
+    <div class="kasse__kopf">
+      <button type="button" class="kasse__weg" data-zum-beutel><svg viewBox="0 0 22 14" width="20" height="13" aria-hidden="true"><path d="M21 7H2M7.500 1.500L2 7l5.500 5.500"/></svg>Bag</button>
+      <span class="logo" aria-hidden="true">SERPENT</span>
+      <button class="zu" type="button" data-zu aria-label="Close checkout"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4.500 4.500l11 11M15.500 4.500l-11 11"/></svg></button>
+    </div>
+    <div class="kasse__inhalt">
+      <div class="kasse__titel"><h2 id="t-kasse">Checkout</h2><span data-stueck>0 pieces</span></div>
+      <ul class="kasse__liste" data-kassenliste></ul>
+      <div class="kasse__zeile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.500l8.500 4.700v9.600L12 21.500l-8.500-4.700V7.200zM3.500 7.200L12 12l8.500-4.800M12 12v9.500M7.700 4.900l8.500 4.800"/></svg><span>Standard delivery</span><span class="kasse__neben">Complimentary</span></div>
+      <div class="kasse__zeile kasse__zeile--gruss"><button type="button" data-gruss aria-expanded="false" aria-controls="gruss"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.500 8.500h17v4h-17zM5 12.500h14v8.500H5zM12 8.500V21M12 8.300C9 8.300 7 7.300 7 5.400 7 4 8 3.200 9.100 3.200 11 3.200 12 5.500 12 8.300c0-2.800 1-5.100 2.900-5.100C16 3.200 17 4 17 5.400c0 1.900-2 2.900-5 2.900z"/></svg><span data-gruss-text>Add a gift message</span><span class="kasse__plus" aria-hidden="true">+</span></button>
+        <div class="kasse__gruss" id="gruss" hidden><label for="gruss-text">Gift message</label><textarea id="gruss-text" rows="3" maxlength="200"></textarea></div></div>
+      <p class="kasse__summe"><span>Total</span><span data-summe>$0</span></p>
+      <button class="knopf knopf--rot knopf--pfeil" type="button" data-pruefen><span>Review order</span><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><path d="M1 7h23M18.500 1.500L24 7l-5.500 5.500"/></svg></button>
+      <p class="kasse__hinweis" data-hinweis role="status">Checkout preview · No payment or order will be processed</p>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
