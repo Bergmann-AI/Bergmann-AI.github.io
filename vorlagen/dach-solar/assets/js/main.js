@@ -117,7 +117,7 @@
       var zeilen = [], schon = {};
       Array.prototype.forEach.call(f.elements, function (el) {
         if (!el.name || schon[el.name] || (el.type === 'radio' && !el.checked)) return;
-        var wert = el.value.trim(); schon[el.name] = true; if (wert) zeilen.push(el.name + ': ' + wert);
+        var wert = el.value.trim(); schon[el.name] = true; if (wert) zeilen.push(el.name + ': ' + (el.type === 'radio' ? wert.replace(/: (.+)/, ' ($1)') : wert));      // „Licht (Solar und Dachfenster)“ liest sich in der Mail besser
       });
       location.href = 'mailto:' + f.dataset.empfaenger + '?subject=' + encodeURIComponent(f.dataset.betreff) + '&body=' + encodeURIComponent(zeilen.join('\n'));
       [0, 1, 2, 3, 4, 5].forEach(function (nr, i) { setTimeout(function () { licht(nr, true); }, i * 110); });

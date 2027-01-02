@@ -92,6 +92,8 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 
 **Damit es am Handy flüssig läuft:** Die Dachziegel gibt es fein und einfach. Am Handy kommen die feinen nur in den Nahaufnahmen (unter 9 Metern Abstand), Schatten werfen immer die einfachen. Was sicher verdeckt ist, wird gar nicht gezeichnet, zum Beispiel die Dämmung unter der Schalung. Wer die Kamera verschiebt, prüft danach, ob diese Regeln in `szene.js` noch passen.
 
+**Flimmert eine schmale Kante?** Meist ist es das feine Oberflächenrelief. `{ fein: 0 }` beim Bauteil in `szene.js` schaltet es dort ab, so wie beim Rahmen der Solarmodule.
+
 **Das erste Bild** liegt in acht Seitenverhältnissen vor (`start-a` bis `start-w`). So deckt es sich mit der 3D-Szene, und man sieht den Wechsel nicht. Wie weit oben die Buchstaben stehen, regelt `--fuss` in `style.css`. Standbild und 3D-Szene lesen denselben Wert. Am Handy rückt der Name so weit nach oben, dass die Überschrift darunter frei bleibt, auch wenn die Adressleiste zu sehen ist. Wird die Überschrift länger, dort nachrechnen.
 
 Die Dachneigung im Modell ist 52 Grad. Das ist der Breitengrad von Werther. Deshalb steht die Sonne am 20. März mittags genau senkrecht auf dem Dach. Bei einem anderen Ort Uhrzeit und Text in der Szene „Sonne“ anpassen.
