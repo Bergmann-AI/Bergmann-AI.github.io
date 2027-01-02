@@ -77,8 +77,8 @@ async function film() {
     }
     schichten.forEach(([e, t]) => { const an = u > t; if (e._an !== an) { e._an = an; e.classList.toggle('da', an); } });
     if (S && u > 2.5 && u < 4) { const n = S.fertigeZiegel(u); if (zaehler._n !== n) { zaehler._n = n; zaehler.textContent = n.toLocaleString('de-DE'); } }
-    const lauf = weich(.5, .8, u) * (1 - weich(5.80, 5.94, u)), frei = 1 - weich(...(hoch ? [2.02, 2.13] : [2.2, 2.32]), u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u)), ueber = hoch || H <= 540 ? lauf : lauf * frei;      // ganz nah am Dach wäre die Uhr nicht lesbar; mit der Sonne geht auch die Sonnenuhr, der Abend gehört dem Haus
-    zeige(zeitBox, lauf * frei); if (weiter._a !== ueber) { weiter._a = ueber; weiter.style.setProperty('--sicht', ueber.toFixed(3)); weiter.classList.toggle('im-film', ueber > .02); }
+    const lauf = weich(.5, .8, u) * (1 - weich(5.80, 5.94, u)), frei = 1 - weich(...(hoch ? [2.02, 2.13] : [2.2, 2.32]), u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u)), naht = hoch ? 1 : 1 - weich(4.86, 4.94, u) * (1 - weich(5.14, 5.22, u)), ueber = hoch || H <= 540 ? lauf : lauf * frei * naht;      // ganz nah am Dach wären Uhr und Link nicht lesbar, kurz vor der Amsel zieht das Dach hinter dem Link vorbei (auf 4:3 auch hinter der Uhr); mit der Sonne geht auch die Sonnenuhr, der Abend gehört dem Haus
+    zeige(zeitBox, lauf * frei * (breit / hoehe < 1.58 ? naht : 1)); if (weiter._a !== ueber) { weiter._a = ueber; weiter.style.setProperty('--sicht', ueber.toFixed(3)); weiter.classList.toggle('im-film', ueber > .02); }
     const om = u < .34; if (kopf._om !== om) { kopf._om = om; kopf.classList.toggle('ohne-marke', om); }
     imHaus = u > ZEIT.haus[0]; dicht = wahl ? 'SEL'.includes(wahl) : u > (hoch ? 1.6 : 2.12) && u < 3.84; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
   }

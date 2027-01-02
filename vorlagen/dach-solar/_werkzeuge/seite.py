@@ -61,7 +61,7 @@ def szene(n, ton, h2, inhalt, alt, mehr=''):
     </div>'''
 film = (szene('holz', 'hell', 'Das A war von Anfang an ein Dachstuhl.', '<p>Er trägt alles, was jetzt kommt.</p>', 'Ein Haus ohne Dach. Der hölzerne Dachstuhl steht frei.')
         + szene('schichten', 'hell', 'Vier Schichten, die später niemand mehr sieht.', '<ol class="schichten">' + ''.join(f'<li data-schicht><strong>{a}</strong> {b}</li>' for a, b in SCHICHTEN) + '</ol>', 'Der Dachstuhl mit Dämmung, Unterdeckbahn und Latten.')
-        + szene('ziegel', 'hell', 'Ziegel für Ziegel.', '<p class="zaehler" aria-label="1.963 Ziegel"><span data-zaehler aria-hidden="true">1.963</span></p><p>So viele liegen auf diesem Haus. Der erste kam aus dem E.</p>', 'Reihe für Reihe rote Dachziegel auf dem Haus.')
+        + szene('ziegel', 'hell', 'Ziegel für Ziegel.', '<p class="zaehler" aria-label="1.963 Ziegel"><span data-zaehler aria-hidden="true">1.963</span></p><p>So viele liegen auf diesem Haus. <span class="satz">Der erste kam aus dem E.</span></p>', 'Reihe für Reihe rote Dachziegel auf dem Haus.')
         + szene('sonne', 'hell', 'Oben macht die Sonne Strom.', '<p>Am 20. März um 12:34 Uhr steht sie in Werther genau senkrecht auf diesem Dach. Strom kommt auch an allen anderen Tagen, sobald es hell ist.</p>', 'Das fertige Dach mit vierzehn Solarmodulen in der Mittagssonne.')
         + szene('amsel', 'hell', 'Abends gehört das Dach der Amsel.', '<p>Sie singt am liebsten vom höchsten Punkt.</p>', 'Eine Amsel sitzt auf dem Schornstein vor der tief stehenden Sonne.')
         + szene('abend', 'dunkel', 'Feierabend.<br>Das Licht kommt vom&nbsp;Dach.', '<p>Der Speicher hat den Strom vom Mittag aufgehoben. Jetzt macht er das Licht an.</p>', 'Das Haus am Abend. In den Fenstern brennt Licht.'))

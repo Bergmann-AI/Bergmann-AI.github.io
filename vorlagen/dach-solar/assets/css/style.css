@@ -169,7 +169,9 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .ersatz img, .hausbild img { width: 100%; height: 100%; object-fit: cover; }
 .s-ziegel .ersatz img { object-position: 22% 50%; }      /* der fliegende Ziegel hält Abstand zur Überschrift */
 .s-sonne .ersatz img { object-position: 76% 50%; }
-@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .s-sonne .ersatz img { object-position: 26% 50%; } .s-sonne .szene__text h2 { max-width: 5.8em; } }      /* fast quadratisch: Text und Dach nebeneinander */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .s-sonne .ersatz img { object-position: 26% 50%; } .s-sonne .szene__text h2 { max-width: 5.8em; } :is(.s-ziegel, .s-amsel) .szene__text p { max-width: 26vw; } }      /* fast quadratisch: Text und Dach nebeneinander */
+@media (min-aspect-ratio: 4/5) { .film-an .s-amsel { padding-top: 12svh; } }      /* die Sonne zieht über der Überschrift vorbei */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .film-an .s-amsel { padding-top: 18svh; } }
 .film-an .ersatz, .film-an .hausbild { display: none; }
 
 main { position: relative; z-index: 2; display: block; }
@@ -190,6 +192,8 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .szene__text { position: relative; width: min(35vw, 620px); }
 .film-an .szene__text > * { opacity: var(--da, 1); }      /* der Schleier (::before) kommt vor der Schrift und geht nach ihr, siehe ZEIT in film.js */
 .szene__text p { max-width: 34ch; margin-top: 20px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; }
+.s-amsel .szene__text p { text-wrap: balance; }
+.satz { display: inline-block; }      /* ein Satz bleibt zusammen und bricht nur als Ganzes um */
 /* Abenddunst hinter dem letzten Text: In der Dämmerung ist der Himmel weder hell noch dunkel */
 .szene[data-ton="dunkel"] .szene__text::before { content: ""; position: absolute; z-index: -1; inset: -24vh -18vw -24vh calc(-1 * var(--rand)); background: radial-gradient(100% 50% at 0% 50%, rgb(19 26 41 / .44), rgb(19 26 41 / .36) 45%, rgb(19 26 41 / .16) 74%, rgb(19 26 41 / 0)); }
 /* Morgendunst hinter dem Text: nur dort, wo Haus und Text sich nahe kommen (Hochformat und schmale Querformate) */
@@ -197,7 +201,6 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
   .szene__text::before { content: ""; position: absolute; z-index: -1; inset: -18vh -14vw -18vh calc(-1 * var(--rand)); background: radial-gradient(closest-side at 38% 50%, rgb(244 239 231 / .8), rgb(244 239 231 / .5) 55%, rgb(244 239 231 / 0)); }
   .s-amsel .szene__text::before { background: none; }
   .s-sonne .szene__text p { max-width: min(34ch, 26vw); }
-  .szene[data-ton="dunkel"] .szene__text::before { background: radial-gradient(closest-side at 38% 50%, rgb(19 26 41 / .5), rgb(19 26 41 / .3) 55%, rgb(19 26 41 / 0)); }
 }
 
 /* Start */
