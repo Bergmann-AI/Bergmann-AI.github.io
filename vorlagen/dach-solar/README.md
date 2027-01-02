@@ -10,7 +10,7 @@ Für diese Seite wurden keine Fotos und keine Videos gebraucht. Haus, Zimmer, Zi
 | Nr. | Abschnitt | Was passiert |
 |---|---|---|
 | 1 | Einstieg | Der Name AMSEL steht im Morgennebel. Jeder Buchstabe ist ein Bauteil: Dachstuhl, Kaminblech, Fallrohr, Ziegel, Solarzellen |
-| 2 | Dachstuhl | Das A wird zum ersten Balkenpaar. Das Haus wächst aus dem Nebel |
+| 2 | Dachstuhl | Beim Losscrollen fallen die Ziegel aus dem E. Das A wird zum ersten Balkenpaar, das Haus wächst aus dem Nebel |
 | 3 | Schichten | Dämmung, Unterdeckbahn, Konterlatten, Dachlatten |
 | 4 | Ziegel | Der erste Ziegel kommt aus dem E. Danach deckt sich das Dach, die Zahl zählt mit |
 | 5 | Sonne | Die Solarmodule klappen auf. Um 12:34 Uhr blitzt die Sonne darin |
@@ -20,7 +20,7 @@ Für diese Seite wurden keine Fotos und keine Videos gebraucht. Haus, Zimmer, Zi
 | 9 | Dachplaner | Maße, Neigung und Richtung einstellen. Die Zeichnung zeigt Module, Leistung und Sonnenlauf |
 | 10 | Nach dem Sturm | Fünf Schritte, wenn Ziegel im Garten liegen |
 | 11 | Ablauf | Fünf Schritte entlang der Dachlinie |
-| 12 | Fragen | Sieben Antworten, die erste ist aufgeklappt. Darunter öffnet „Frage stellen“ den Chat |
+| 12 | Fragen | Sieben Antworten, die erste ist aufgeklappt. Mit jeder weiteren wächst am Rechner links ein gezeichnetes Gerüst. „Frage stellen“ öffnet den Chat |
 | 13 | Anfrage | Mit jeder Angabe geht im Haus ein Licht an (Ende) |
 
 Am Rechner füllt jeder Abschnitt genau einen Bildschirm.
@@ -28,7 +28,7 @@ Am Rechner füllt jeder Abschnitt genau einen Bildschirm.
 Der Film ist rund sieben Bildschirmhöhen lang. Eine kleine Sonnenuhr läuft mit, der Link „Film überspringen“ führt direkt zu den Leistungen. Beide blenden sich bei Sonnenuntergang aus.
 
 Dazu kommt der Chat-Assistent unten rechts. Er antwortet mit festen Texten aus der Seite. Am Handy ist er nur während des Films zu sehen, danach würde er Text verdecken. Dort öffnet ihn der Knopf bei den Fragen.
-Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt.
+Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt. Der Name steht in zwei Zeilen. Beim Losscrollen versinken S, E und L im Nebel, damit sie nicht über die Überschrift laufen.
 
 **Schalter hinter der Adresse:** `?statisch` zeigt alles als normale Seite mit Bildern (für Screenshots), `?effekt` erzwingt den Film im Test-Browser. In der Browser-Konsole springt `__film.setze(4.6)` an eine Stelle des Films.
 Bei „Bewegung reduzieren“, im Datensparmodus, in sehr alten Browsern und ohne 3D-Technik kommt automatisch die Fassung mit Bildern. Ist ein Gerät zu langsam für den Film, wird zuerst die 3D-Szene gröber gezeichnet, im Notfall übernimmt auch dort die Fassung mit Bildern.
@@ -92,7 +92,7 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 
 **Damit es am Handy flüssig läuft:** Die Dachziegel gibt es fein und einfach. Am Handy kommen die feinen nur in den Nahaufnahmen (unter 9 Metern Abstand), Schatten werfen immer die einfachen. Was sicher verdeckt ist, wird gar nicht gezeichnet, zum Beispiel die Dämmung unter der Schalung. Wer die Kamera verschiebt, prüft danach, ob diese Regeln in `szene.js` noch passen.
 
-**Das erste Bild** liegt in acht Seitenverhältnissen vor (`start-a` bis `start-w`). So deckt es sich mit der 3D-Szene, und man sieht den Wechsel nicht.
+**Das erste Bild** liegt in acht Seitenverhältnissen vor (`start-a` bis `start-w`). So deckt es sich mit der 3D-Szene, und man sieht den Wechsel nicht. Wie weit oben die Buchstaben stehen, regelt `--fuss` in `style.css`. Standbild und 3D-Szene lesen denselben Wert. Am Handy rückt der Name so weit nach oben, dass die Überschrift darunter frei bleibt, auch wenn die Adressleiste zu sehen ist. Wird die Überschrift länger, dort nachrechnen.
 
 Die Dachneigung im Modell ist 52 Grad. Das ist der Breitengrad von Werther. Deshalb steht die Sonne am 20. März mittags genau senkrecht auf dem Dach. Bei einem anderen Ort Uhrzeit und Text in der Szene „Sonne“ anpassen.
 

@@ -21,7 +21,7 @@ const LICHT = [6.22, 6.38, 6.52, 6.62, 6.70, 6.58];
 const KLAR = [-2.5, .6, 0, .0035];
 
 export function drehbuch(hoch, lage) {
-  const f = lage.oeff, start = [lage.kam[0] - lage.abstand, lage.kam[1], 0, lage.abstand, 90, 0, f, lage.vx, (hoch ? .22 : -.02) + lage.tief], weg = spur([[0, ...start], [.26, start[0], start[1], 0, lage.abstand * .985, 90, 0, f, lage.vx, start[8]], ...WEG[hoch ? 'hoch' : 'quer']]);
+  const f = lage.oeff, start = [lage.kam[0] - lage.abstand, lage.kam[1], 0, lage.abstand, 90, 0, f, lage.vx, lage.vy + lage.tief], weg = spur([[0, ...start], [.26, start[0], start[1], 0, lage.abstand * .985, 90, 0, f, lage.vx, start[8]], ...WEG[hoch ? 'hoch' : 'quer']]);
   return u => { const uhr = UHR(u)[0], an = LICHT.map(l => weich(l, l + .05, u)); return { bau: u, uhr, kam: weg(u), nebel: NEBEL(u), dreh: lage.dreh * (1 - weich(.30, 1.05, u)), glanz: hoch ? 0 : 1 - weich(.30, 1.05, u), tiefe: 1 - weich(.30, .85, u), an: [...an, 0, 0], vogel: klemm((u - 5.20) / .30), wolken: weich(3.2, 4.1, u) * (1 - .55 * weich(5.8, 6.5, u)) * .8, glimm: weich(18.5, 18.9, uhr) * .26, sturm: 0 }; };
 }
 const ruhig = { nebel: KLAR, an: [0, 0, 0, 0, 0, 0, 0, 0], vogel: 1, wolken: .6, glimm: 0, sturm: 0 };

@@ -134,9 +134,20 @@
     document.addEventListener('berater:aktion', function (e) { if (e.detail.name === 'thema') waehleThema(e.detail.wert); });
   }
 
-  /* Fragen aus dem Chat oder aus einem Link: die passende Antwort gleich öffnen */
-  function anker() { var f = location.hash.indexOf('#frage-') === 0 && document.getElementById(location.hash.slice(1)); if (f) f.open = true; }
+  /* Fragen, bevor das Gerüst steht: Mit jeder Frage, die jemand zum ersten Mal öffnet, wächst das Gerüst links um eine Stufe. Zuletzt landet die Amsel darauf. */
+  function geruest() {
+    var stufen = $$('[data-geruest] [data-stufe]'), steht = 0;
+    function weiter() { if (stufen[steht]) stufen[steht].classList.add('da'); steht++; }
+    $$('.frage').forEach(function (f) { var gelesen = f.open; if (gelesen) weiter(); f.addEventListener('toggle', function () { if (f.open && !gelesen) { gelesen = true; weiter(); } }); });
+  }
+
+  /* Link auf eine Frage: die Antwort öffnen und genau dorthin. Weil dabei die erste Frage zuklappt, stimmt das Ziel des Browsers nicht mehr. */
+  function anker() {
+    var f = location.hash.indexOf('#frage-') === 0 && document.getElementById(location.hash.slice(1)); if (!f) return;
+    html.classList.add('springt'); f.open = true; f.scrollIntoView(); html.classList.remove('springt');
+  }
 
   if (statisch) $$('img[loading="lazy"]').forEach(function (b) { if (!b.closest('[data-hausbild]')) b.loading = 'eager'; });
-  standbild(); einblenden(); menue(); haus(); formular(); anker(); addEventListener('hashchange', anker);
+  standbild(); einblenden(); menue(); haus(); formular(); geruest(); anker(); addEventListener('hashchange', anker);
+  addEventListener('load', function () { setTimeout(function () { html.style.scrollBehavior = ''; }, 120); });      // im Kopf der Seite gesetzt: Wer über einen Link mit # kommt, startet gleich am Ziel
 })();

@@ -53,13 +53,14 @@ async function film() {
   }
 
   /* ----- Maße */
+  const stab = buehne.appendChild(document.createElement('i')); stab.style.cssText = 'position:absolute;height:var(--fuss)';      // misst, wo laut style.css die Buchstaben im ersten Bild stehen
   let B = 1, H = 1, k = 1, dichte = 1, breit = 1, hoehe = 1, fenster = [{ art: 'film', oben: 0, unten: 1 }], aus = false;
   function messen() {
     merkeLagen(); B = buehne.clientWidth; H = buehne.clientHeight; k = parseFloat(getComputedStyle(html).getPropertyValue('--takt')) || 1; breit = leinwand.clientWidth; hoehe = leinwand.clientHeight;
     const o = s => lagen.find(l => l.el === $(s)), nach = s => lagen[lagen.findIndex(l => l.el === $(s)) + 1].oben;
     fenster = [{ art: 'film', oben: 0, unten: o('#dachplaner').oben }, { art: 'sturm', oben: o('#sturm').oben, unten: nach('#sturm') }, { art: 'abend', oben: o('#anfrage').oben, unten: nach('#anfrage') }];
   }
-  const groesse = () => { S.groesse(breit, hoehe, dichte); buch = D.drehbuch(hoch, S.lage); gemalt = null; };
+  const groesse = () => { S.groesse(breit, hoehe, dichte, stab.getBoundingClientRect().height / hoehe); buch = D.drehbuch(hoch, S.lage); gemalt = null; };
   const lage = () => scrollY / (k * H);
 
   /* ----- Texte über der Szene: Einblenden von, bis, Ausblenden von, bis */

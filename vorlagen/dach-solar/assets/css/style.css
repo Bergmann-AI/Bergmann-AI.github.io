@@ -40,6 +40,7 @@
   --rand: clamp(20px, 4.45vw, 88px);
   --kopf-h: 76px;
   --leiste: 0px;
+  --fuss: 51svh;            /* So weit von oben enden die Buchstaben im ersten Bild. Standbild und 3D-Szene richten sich danach. */
   --takt: .89172;           /* Bildschirmhöhen je Filmschritt. 785 × .89172 = 700: So beginnt jeder Abschnitt nach dem Film auf einem ganzen Bildschirm */
   --bogen: 50% / 34px;
   --feder: cubic-bezier(.34, 1.56, .64, 1);
@@ -140,9 +141,9 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .film-an .leinwand { display: block; position: fixed; left: 0; top: 0; z-index: 0; width: 100%; height: 100lvh; pointer-events: none; opacity: 0; }
 .film-an .leinwand.da { opacity: 1; }
 .standbild { position: absolute; left: 0; top: 0; z-index: 0; width: 100%; height: 100svh; overflow: clip; pointer-events: none; }
-.film-an .standbild { position: fixed; height: 100lvh; z-index: 1; transition: opacity 520ms linear, visibility 0s 520ms; }
+.film-an .standbild { --bild: 100lvh; position: fixed; height: 100lvh; z-index: 1; transition: opacity 520ms linear, visibility 0s 520ms; }
 .film-an .standbild.weg { opacity: 0; visibility: hidden; }
-.standbild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
+.standbild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% calc((100% - var(--bild, 100svh)) * var(--anker, .51) + var(--fuss)); }      /* Im Bild stehen die Buchstaben bei 51 % der Höhe (Hochformat 39 %). Hier rücken sie auf --fuss. */
 /* Der Name taucht aus dem Nebel auf: Der Nebel sinkt von oben nach unten */
 @property --auf { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
 .js:not(.statisch):not(.rm) .standbild img { --auf: 0%; opacity: 0; mask-image: linear-gradient(#000 calc(var(--auf) - 16%), transparent var(--auf)); }
@@ -371,9 +372,28 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 /* ---------- Fragen */
 .fragen { position: relative; min-height: 100svh; background: var(--wand); padding: calc(var(--kopf-h) + 20px) var(--rand) clamp(64px, 9vh, 120px); display: grid; grid-template-columns: calc(100% * 5 / 12 + 10px - 7vw) minmax(0, 1fr); gap: 32px 7vw; align-items: start; align-content: center; }
 .fragen h2 { max-width: 8em; }
-.fragen__chat { margin-top: 36px; }
+.fragen__chat { margin: 36px 0; }
 .fragen__chat p { margin-bottom: 14px; }
 html:not(.js) .fragen__chat { display: none; }      /* der Chat braucht JavaScript */
+/* Links unten wächst ein Gerüst: mit jeder geöffneten Frage eine Stufe. Die Grundlinie liegt auf der Linie der letzten Frage. */
+.fragen__links { align-self: stretch; display: flex; flex-direction: column; align-items: start; }
+.geruest { display: block; width: 100%; max-width: 412px; height: auto; margin-top: auto; border-bottom: 1px solid var(--rand-leise); overflow: visible; }
+.geruest path, .geruest rect { fill: none; stroke: var(--muted); stroke-width: 1.75; }
+.geruest__haus path, .geruest__haus rect, .geruest pattern path { stroke: var(--rand-leise); stroke-width: 1.25; }
+.geruest pattern path { stroke-width: 1; }
+.geruest .geruest__haus .w { fill: var(--wand); }
+.geruest .geruest__haus .z { fill: url(#g-ziegel); }
+.geruest .duenn { stroke-width: 1.25; }
+.geruest .platte { stroke-width: 2.5; }
+.geruest .brett { stroke: var(--accent); stroke-width: 4; }
+.geruest .leiter path { stroke-width: 1.25; }
+.geruest .leiter .sprossen { stroke-width: 7; stroke-dasharray: 1.25 5; }
+.geruest__vogel { color: var(--ink); fill: currentColor; }
+.geruest .rohr, .geruest .brett { stroke-dasharray: var(--l); stroke-dashoffset: var(--l); transition: stroke-dashoffset 420ms var(--ease) var(--d, 0ms); }
+.geruest .da .rohr, .geruest .da .brett { stroke-dashoffset: 0; }
+.geruest .platte, .geruest .leiter, .geruest__vogel { opacity: 0; transition: opacity 260ms ease-out; }
+.geruest .da .leiter { opacity: 1; transition-delay: 380ms; }
+.geruest .da .platte, .geruest .da .geruest__vogel { opacity: 1; }
 .frage { border-top: 1px solid var(--rand-leise); }
 .frage:last-child { border-bottom: 1px solid var(--rand-leise); }
 .frage summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 0; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.008em; cursor: pointer; list-style: none; touch-action: manipulation; transition: color 180ms ease-out; }
@@ -387,6 +407,7 @@ html:not(.js) .fragen__chat { display: none; }      /* der Chat braucht JavaScri
   .frage { interpolate-size: allow-keywords; }
   .frage::details-content { height: 0; overflow: clip; transition: height 300ms var(--ease), content-visibility 300ms allow-discrete; }
   .frage[open]::details-content { height: auto; }
+  .springt .frage::details-content { transition: none; }
 }
 
 /* ---------- Anfrage */
@@ -469,7 +490,8 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .planer__klein { grid-column: 1; }
   .fragen { grid-template-columns: 1fr; }
   .fragen__links { display: contents; }
-  .fragen__chat { order: 1; margin-top: 0; }
+  .fragen__chat { order: 1; margin: 0; }
+  .geruest { display: none; }
   .fragen h2 { max-width: 12em; }
   .fuss { grid-template-columns: 1fr 1fr; }
   .fuss .kopf__marke { grid-column: 1 / -1; }
@@ -502,7 +524,9 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
 /* ---------- Hochformat: Motiv oben, Text unten */
 @media (max-aspect-ratio: 4/5) {
   .skip.im-film { left: calc(var(--rand) + 176px); top: calc(var(--kopf-h) / 2 - 22px); bottom: auto; }
-  .standbild img { object-position: 50% 39%; }
+  /* „SEL“ steht unter „AM“. Beide Zeilen rücken so weit nach oben, dass die Überschrift darunter frei bleibt, auch wenn das Handy seine Adressleiste zeigt.
+     In kurzen Fenstern (Höhe unter 1,62 mal Breite) wird die Überschrift zweizeilig. 30,6vw und 18vw sind drei und zwei Zeilen, 35,9vw ist der Weg von der ersten zur zweiten Buchstabenzeile. */
+  :root { --anker: .39; --titel: 68px; --fuss: min(39svh, 100svh - 330px - 35.9vw); }
   .szene { align-items: end; padding-bottom: calc(var(--leiste) + 30px); }
   .szene__text { width: 100%; }
   h2, .tafel h2 { font-size: clamp(33px, 9vw, 60px); letter-spacing: -.032em; line-height: 1.04; }
@@ -512,16 +536,16 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .film-an .schleier { height: calc(var(--kopf-h) + 96px); }
   body:has(.kopf:is([data-ort="leistungen"], [data-ort="dachplaner"], [data-ort="sturm"], [data-ort="ablauf"], [data-ort="anfrage"])) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }      /* dort würde er Text oder Bedienung verdecken. Bei den Fragen steht er im Abschnitt. */
   .s-start__text { grid-template-columns: 1fr; gap: 14px; padding-bottom: 6px; }
-  .s-start h1 { font-size: clamp(36px, 10vw, 68px); }
+  .s-start h1 { font-size: var(--titel); }
   .s-start__rest { justify-self: start; }
   .s-start__rest p { margin-bottom: 20px; }
   .schichten { margin-top: 16px; }
   .schichten li { padding: 9px 0; font-size: 16px; line-height: 1.36; }
   .schichten li:last-child { padding-right: 72px; }
-  .s-amsel { align-items: start; padding-top: calc(var(--kopf-h) + 62px); }      /* die Amsel sitzt unten, der Text steht im Himmel */
+  .s-amsel { align-items: start; padding-top: calc(var(--kopf-h) + clamp(14px, (100svh - 600px) * 99, 62px)); }      /* die Amsel sitzt unten, der Text steht im Himmel */
   .s-amsel .szene__text::before { content: none; }
   .zaehler { font-size: clamp(64px, 21vw, 150px) !important; }
-  .film-an .tageszeit { width: 74px; left: auto; right: 20px; bottom: auto; top: calc(var(--kopf-h) + 2px); }
+  .film-an .tageszeit { width: 74px; left: auto; right: 20px; bottom: auto; top: calc(var(--kopf-h) + 2px); max-height: clamp(0px, (100svh - 600px) * 99, 90px); overflow: hidden; }      /* auf sehr kurzen Handys braucht die Überschrift den Platz der Uhr */
 
   /* Buchstaben als Reihe, darunter der Text */
   .tafel { padding: 22px 20px 40px; }
@@ -567,6 +591,14 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .skip.im-film::first-letter { text-transform: uppercase; }
   .skip.im-film { right: calc(var(--rand) + 46px); font-size: 15px; }
 }
+@media (max-aspect-ratio: 4/5) and (max-width: 760px) {
+  :root { --titel: min(68px, clamp(8.8vw, 8.8vw + (100svh - 162vw) * 99, 10vw)); --fuss: max(28.3vw + 50px, min(39svh, 100svh - var(--leiste) - 118px - min(208px, clamp(18vw, 18vw + (100svh - 162vw) * 99, 30.6vw)) - 35.9vw)); }
+}
+@media (max-aspect-ratio: 4/5) and (max-width: 350px) { .s-start .s-start__rest p { font-size: 16px; } }
+@media (max-aspect-ratio: 4/5) and (max-height: 480px) {
+  :root { --fuss: max(28.3vw + 50px, 100svh - var(--leiste) - 53.9vw - 52px); }
+  .s-start__rest { display: none; }
+}
 @media (max-aspect-ratio: 4/5) and (max-height: 700px) {
   .haus.hat-wahl h2 { display: none; }
   .wort__ziegel, .wort__marke { height: 48px; }
@@ -592,7 +624,7 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .knopf--kopf { display: inline-flex; }
   .s-start .knoepfe { display: flex; }
   body:has(.kopf:is([data-ort="leistungen"], [data-ort="dachplaner"], [data-ort="sturm"], [data-ort="ablauf"], [data-ort="anfrage"])) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
-  .film-an .haus { width: 46vw; max-height: calc(100svh - var(--kopf-h) - var(--leiste) - 12px); overflow-y: auto; border-radius: 4px; padding-bottom: 20px; }
+  .film-an .haus { width: 46vw; max-height: calc(100svh - var(--kopf-h) - var(--leiste) - 12px); overflow-y: auto; border-radius: 4px; padding-top: 14px; padding-bottom: 12px; }
   .szene { padding-top: calc(var(--kopf-h) - 12px); padding-bottom: calc(var(--leiste) + 6px); }
   .szene__text { width: 44vw; }
   h2, .tafel h2 { font-size: 30px; }
@@ -600,10 +632,11 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .s-sonne .szene__text { width: 36vw; }
   .s-sonne .szene__text p { max-width: 32vw; }
   .s-ziegel .szene__text p, .s-abend .szene__text :is(h2, p) { max-width: 31vw; }      /* Abstand zum Haus */
-  .s-schichten h2, .haus h2 { font-size: 26px; }
+  .s-schichten h2 { font-size: 26px; }
+  .haus h2 { font-size: 22px; margin-bottom: 4px; }
   /* Fünf Arbeiten auf einen Blick, ohne in der Tafel zu scrollen. Was dahintersteckt, zeigt das Antippen. */
   .wort__titel { display: none; }
-  .wort__knopf { min-height: 38px; font-size: 21px; }
+  .wort__knopf { min-height: 36px; font-size: 21px; }
   .wort__ziegel, .wort__marke { width: 28px; height: 32px; }
   .zaehler { font-size: 72px !important; }
   .schichten { margin-top: 12px; }

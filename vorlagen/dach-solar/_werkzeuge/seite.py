@@ -97,6 +97,24 @@ chips = ''.join(f'<label class="chip"><input type="radio" name="Thema" value="{v
 # kleines Haus mit fünf Fenstern: am Handy und in der ruhigen Fassung zeigt es, was in der 3D-Szene passiert
 hauschen = '<svg class="hauschen" viewBox="0 0 72 64" aria-hidden="true"><path class="h-dach" d="M4 34 36 5l32 29"/><path class="h-wand" d="M11 29v31h50V29"/><rect data-licht="0" x="17" y="44" width="10" height="12"/><rect data-licht="1" x="31" y="44" width="10" height="12"/><rect data-licht="2" x="45" y="44" width="10" height="12"/><rect data-licht="3" x="24" y="28" width="9" height="10"/><rect data-licht="4" x="39" y="28" width="9" height="10"/></svg>'
 
+# Haus mit Gerüst bei den Fragen: 30 Punkte sind ein Meter. Mit jeder geöffneten Frage kommt eine Stufe dazu (main.js)
+def geruest_bild():
+    x, y = [36 + 77 * k for k in range(6)], [236, 176, 116, 56]                                    # fünf Felder, drei Lagen
+    def lage(n, von, bis):                                                                          # Rohre, Geländer, Bretter einer Lage
+        u, o = y[n], y[n + 1]; stiele = ''.join(f'M{x[k]} {u}V{o}' for k in range(von + (von > 0), bis + 1)); z = f'<path class="rohr" style="--l:60" d="{stiele}"/>'
+        if n: z += f'<path class="rohr duenn" style="--l:77;--d:160ms" d="' + ''.join(f'M{x[k]} {u - h}H{x[k + 1]}' for h in ((15, 30) if n == 1 else (15, 30, 45, 60)) for k in range(von, bis)) + '"/>'
+        if n < 2: z += f'<path class="brett" style="--l:71;--d:300ms" d="' + ''.join(f'M{x[k] + 3} {o}H{x[k + 1] - 3}' for k in range(von, bis)) + '"/>'
+        if not n: z += f'<path class="platte" d="' + ''.join(f'M{x[k] - 5} 235H{x[k] + 5}' for k in range(von + (von > 0), bis + 1)) + '"/>'
+        return z
+    strebe = lambda k, n: f'<path class="rohr duenn" style="--l:98;--d:220ms" d="M{x[k]} {y[n]}L{x[k + 1]} {y[n + 1]}"/>'
+    def leiter(k, n):
+        a, b, u, o = x[k] + 18, x[k] + 46, y[n] - 2, y[n + 1] - 8; return f'<g class="leiter"><path d="M{a} {u}L{b} {o}M{a + 7} {u}L{b + 7} {o}"/><path class="sprossen" d="M{a + 3.5} {u - 3}L{b + 3.5} {o}"/></g>'
+    stufen = [lage(0, 0, 3) + strebe(0, 0), lage(0, 3, 5) + leiter(3, 0), lage(1, 0, 3) + strebe(1, 1), lage(1, 3, 5) + leiter(4, 1), lage(2, 0, 3), lage(2, 3, 5), '<svg class="geruest__vogel" x="12" y="27.5" width="48" height="29.8" viewBox="0 0 100 62"><use href="#vogel"/></svg>']
+    fenster = ''.join(f'<rect x="{a}" y="{b}" width="{c}" height="{d}"/>' for a, b, c, d in ((92, 126, 24, 30), (156, 126, 24, 30), (276, 126, 24, 30), (340, 126, 24, 30), (88, 188, 32, 28), (152, 188, 32, 28), (272, 188, 32, 28), (336, 188, 32, 28)))
+    haus = f'<g class="geruest__haus"><path class="w" d="M66 236V98H390V236"/><path class="w" d="M54 100V20.5H402V100Z"/><path class="z" d="M54 100V20.5H402V100Z"/><path class="w" d="M300 44V5H326V44Z"/><path d="M297 5H329"/>{fenster}<path d="M212 236V180H244V236"/></g>'
+    return f'<svg class="geruest" data-geruest viewBox="0 0 456 236" aria-hidden="true"><defs><pattern id="g-ziegel" x="54" y="20.5" width="14.5" height="26.5" patternUnits="userSpaceOnUse"><path d="M0 0V8a7.25 5.25 0 0 0 14.5 0V0M7.25 13.25V21.25a7.25 5.25 0 0 0 14.5 0M7.25 21.25a7.25 5.25 0 0 1-14.5 0"/></pattern></defs>{haus}' + ''.join(f'<g data-stufe{" class=" + chr(34) + "da" + chr(34) if n == 0 else ""}>{g}</g>' for n, g in enumerate(stufen)) + '</svg>'
+geruest = geruest_bild()
+
 # ---------------------------------------------------------------- Dachplaner: Bedienung (die Zeichnung macht planer.js)
 giebel = lambda g: f'<svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 {30 - 0} L24 {30 - 20 * math.tan(math.radians(g)):.1f} L44 30"/></svg>'
 neigung = ''.join(f'<label class="neigung"><input type="radio" name="neigung" value="{g}"{" checked" if g == 38 else ""}>{giebel(g)}<span>{t}</span></label>' for g, t in ((25, 'flach'), (38, 'mittel'), (52, 'steil')))
@@ -165,7 +183,7 @@ html = f'''<!doctype html>
     /* Vor dem ersten Zeichnen entscheiden: Film mit 3D (film-an) oder ruhige Fassung mit Bildern. So springt nichts. */
     (function () {{
       var d = document.documentElement, q = location.search, zwang = /[?&]effekt\\b/.test(q);
-      d.classList.add('js');
+      d.classList.add('js'); if (location.hash.length > 1) d.style.scrollBehavior = 'auto';
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
       if ((navigator.webdriver && !zwang) || /[?&]statisch\\b/.test(q)) d.classList.add('statisch');
       var kann = window.CSS && CSS.supports && CSS.supports('height', '1svh') && CSS.supports('overflow', 'clip');      /* sehr alte Browser: ruhige Fassung */
@@ -257,7 +275,8 @@ html = f'''<!doctype html>
 
 <section class="fragen" id="fragen" aria-labelledby="fragen-t" data-ton="fest">
   <div class="fragen__links"><h2 id="fragen-t">Fragen, bevor das Gerüst steht</h2>
-    <div class="fragen__chat"><p>Ihre Frage ist nicht dabei?</p><button class="knopf knopf--neben" type="button" data-berater-open>{i("chat")}Frage stellen</button></div></div>
+    <div class="fragen__chat"><p>Ihre Frage ist nicht dabei?</p><button class="knopf knopf--neben" type="button" data-berater-open>{i("chat")}Frage stellen</button></div>
+    {geruest}</div>
   <div class="fragen__liste">{fragen}</div>
 </section>
 

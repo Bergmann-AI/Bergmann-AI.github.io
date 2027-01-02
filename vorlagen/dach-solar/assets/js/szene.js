@@ -36,12 +36,12 @@ export const WORT = { A: [8.5, AHOCH], M: [1.364, 1.1], S: [.595, .62], E: [1.6,
    M, S, E und L stehen so weit weg, dass sie in echter Größe gleich hoch wirken wie das A (am Handy steht die zweite Zeile als kleines Modell nah vor der Kamera).
    Die Kamera steht etwas höher als die Füße der Buchstaben: So tauchen sie unten in den Nebel ein. dreh und glanz stellen die Sonne für den Anfang so, dass sie sich im L spiegelt, in jedem Fenster an derselben Stelle. */
 const TIEF = .17;
-export function wortLage(seite, hoch) {
+export function wortLage(seite, hoch, fuss = hoch ? .39 : .51) {      // fuss: Hier enden die Buchstaben der ersten Zeile, als Anteil der Leinwand von oben
   const oeff = hoch ? 46 : 40, f = 1 / Math.tan(oeff / 2 * RAD), br = k => WORT[k][0] / WORT[k][1], zeilen = hoch ? [['A', .08, 'M'], ['S', .19, 'E', .2, 'L']] : [['A', .06, 'M', .2, 'S', .19, 'E', .2, 'L']], weit = z => z.reduce((a, q) => a + (typeof q === 'string' ? br(q) : q), 0);
   const max = Math.max(...zeilen.map(weit)), h = (hoch ? .86 : Math.min(.80, .27 / seite * max)) * seite / max, orte = {}; const auge = AFUSS + TIEF * AHOCH; let vx = 0; // h: Buchstabenhöhe als Anteil der Bildhöhe
   zeilen.forEach((z, r) => { let x = -weit(hoch ? zeilen[1] : z) / 2; z.forEach(q => { if (typeof q !== 'string') { x += q; return; } const b = br(q), klein = hoch && r === 1, d = klein ? 1.9 : WORT[q][1] * f / (2 * h), ndc = (x + b / 2) * h * 2 / seite; if (q === 'A') vx = ndc; orte[q] = { d, s: klein ? d * 2 * h / f / WORT[q][1] : 1, x: (ndc - vx) * seite * d / f, y: auge - (TIEF + r * 1.27) * 2 * h * d / f }; x += b; }); });
   const l = orte.L, stiel = (l.x + (.2 - WORT.L[0] / 2) * l.s) / l.d;
-  return { oeff, h, vx, orte, dreh: hoch ? 42 : 5.1 + Math.atan(stiel) / RAD, glanz: Math.atan(.46 * 2 * h / f), tief: TIEF * 2 * h, zeilen: zeilen.length, kam: [DL / 2 - .04 + orte.A.d, auge, 0], abstand: orte.A.d, breite: weit(zeilen[zeilen.length - 1]) * h / seite };
+  return { oeff, h, vx, vy: 1 - 2 * fuss, orte, dreh: hoch ? 42 : 5.1 + Math.atan(stiel) / RAD, glanz: Math.atan(.46 * 2 * h / f), tief: TIEF * 2 * h, zeilen: zeilen.length, kam: [DL / 2 - .04 + orte.A.d, auge, 0], abstand: orte.A.d, breite: weit(zeilen[zeilen.length - 1]) * h / seite };
 }
 
 export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde = () => { } }) {
@@ -132,10 +132,12 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   let lage = wortLage(1.6, hoch), seite = 1.6, alt = {}, breitePx = 0, hoehePx = 0;
   const neuGebaut = (k, ...w) => { const s = w.map(x => x.toFixed(4)).join(); if (alt[k] === s) return false; alt[k] = s; alt.schatten = ''; return true; };
   function stelleWort(u, zeit) {
-    const p = linear(...BAU.wort, u), da = p < 1; [bM, bS, bL, bE].forEach(g => { g.visible = da; }); if (!da) return; const e = p * p; alt.schatten = '';
+    const p = linear(...BAU.wort, u), da = p < 1; [bM, bS, bL, bE].forEach(g => { g.visible = da; }); if (!da) return; const e = p * p, n = hoch ? linear(.03, .36, u) : linear(.08, .50, u); alt.schatten = '';
     const setz = (g, k, hub, dr, seit) => { const o = lage.orte[k], [b, h] = WORT[k], x = lage.kam[0] - o.d; g.rotation.set(dr[0] * e, Math.PI / 2 + dr[1] * e, dr[2] * e + Math.sin(zeit * .5 + o.d) * .0022 * (1 - p)); g.scale.setScalar(o.s); FUSS[k].value.set(o.y, h * o.s, .22); g.position.set(x, o.y + (Math.sin(zeit * .6 + o.d * 2) * .0035 * h + hub * e) * o.s, -o.x + b * o.s / 2 - seit * e * o.s); };
-    setz(bM, 'M', -1.6, [.3, .7, -.35], 2.2); setz(bS, 'S', -1.1, [-.5, .9, .8], 1.4); setz(bL, 'L', -2.6, [.2, -.6, -.25], 3.6); setz(bE, 'E', -.6, [0, .1, 0], 1.8);
-    E_ORT.forEach(([x, y, a, b, c], i) => { const t = klemm(p * 1.9 - a * .55 - (i === 24 ? 0 : .06)), g = t * t; _a.makeTranslation(x + (b - .5) * 1.4 * g, y - g * (1.2 + a * 2.6), .045 + g * (c * 1.6)).multiply(dreh(Math.PI / 2 + g * (a * 5 - 1), g * (b - .5) * 4, g * (c - .5) * 5)); eZ.setze(i, _a); }); eZ.fertig(); eL.visible = p < .6; eL.position.y = -e * 6;
+    /* Am Handy steht die zweite Zeile ganz nah vor der Kamera. Sie fliegt ein kurzes Stück mit und versinkt im Nebel, der so schnell steigt wie die Überschrift darunter: So läuft kein Buchstabe über den Text. */
+    const sinkt = (g, k, ab) => { const o = lage.orte[k], [b, h] = WORT[k], gr = h * o.s, y = o.y + K.position.y - lage.kam[1]; g.visible = n < 1; g.rotation.set(0, Math.PI / 2, Math.sin(zeit * .5 + o.d) * .0022); g.scale.setScalar(o.s); FUSS[k].value.set(y + .30 * u * gr / lage.h, gr, .22); g.position.set(K.position.x - o.d, y + (Math.sin(zeit * .6 + o.d * 2) * .0035 - .55 * weich(ab, 1, n)) * gr, K.position.z - o.x + b * o.s / 2); };
+    setz(bM, 'M', -1.6, [.3, .7, -.35], 2.2); if (hoch) { sinkt(bS, 'S', 0); sinkt(bE, 'E', .3); sinkt(bL, 'L', .12); } else { setz(bS, 'S', -1.1, [-.5, .9, .8], 1.4); setz(bL, 'L', -2.6, [.2, -.6, -.25], 3.6); setz(bE, 'E', -.6, [0, .1, 0], 1.8); }
+    E_ORT.forEach(([x, y, a, b, c], i) => { const t = klemm(n * 1.9 - a * .55 - (i === 24 ? 0 : .06)), g = t * t; _a.makeTranslation(x + (b - .5) * 1.4 * g, y - g * (1.2 + a * 2.6), .045 + g * (c * 1.6)).multiply(dreh(Math.PI / 2 + g * (a * 5 - 1), g * (b - .5) * 4, g * (c - .5) * 5)); eZ.setze(i, _a); }); eZ.fertig(); eL.visible = n < .6; eL.position.y = -n * n * 6;
   }
   function stelleBau(u) {
     if (neuGebaut('sparren', 1)) { for (let i = 0; i < SPARREN; i++) sparren.setze(i, _a.makeTranslation(DL / 2 - .04 - i * SA, 0, 0)); sparren.fertig(); }
@@ -174,7 +176,7 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
     r.render(S, K); feld.kamera = K; return feld;
   }
   const fertigeZiegel = u => { const w = linear(...BAU.ziegel, u) * WMAX; if (w <= 0) return linear(...BAU.held, u) >= .95 ? 1 : 0; let a = 0, b = starts.length; while (a < b) { const m = (a + b) >> 1; if (starts[m] + 1.55 < w) a = m + 1; else b = m; } return a + 1; };
-  function groesse(b, h, dichte) { r.setPixelRatio(dichte); r.setSize(b, h, false); seite = b / h; breitePx = b; hoehePx = h; lage = wortLage(seite, hoch); alt = {}; }
+  function groesse(b, h, dichte, fuss) { r.setPixelRatio(dichte); r.setSize(b, h, false); seite = b / h; breitePx = b; hoehePx = h; lage = wortLage(seite, hoch, fuss); alt = {}; }
   async function vorbereiten(z) { const alle = []; S.traverse(o => { if (!o.visible) { alle.push(o); o.visible = true; } }); if (r.compileAsync) await r.compileAsync(S, K); alle.forEach(o => { o.visible = false; }); Object.values(BILD).concat(uInnen, L.tRausch).forEach(t => t.value && r.initTexture(t.value)); alt = {}; if (z) zeichne(z, 0);
     if (r.info.programs.some(p => !gl.getProgramParameter(p.program, gl.LINK_STATUS))) throw new Error('Grafikkarte lehnt ein 3D-Programm ab'); }      // dann zeigt film.js die Fassung mit Bildern
   return { zeichne, groesse, vorbereiten, fertigeZiegel, ZAHL, neu: () => { alt = {}; }, get lage() { return lage; }, projiziere: v => _v.copy(v).project(K), r, S, K };
