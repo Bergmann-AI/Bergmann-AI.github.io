@@ -9,7 +9,7 @@ ADRESSE = 'Alte Bielefelder Straße, Werther (Westf.)'
 
 # ---------------------------------------------------------------- Zeichen
 def symbol(n):
-    q = lies('../../geruest/index.html'); a = q.index(f'<symbol id="{n}"'); return q[a:q.index('</symbol>', a) + 9]
+    q = lies('symbole.svg'); a = q.index(f'<symbol id="{n}"'); return q[a:q.index('</symbol>', a) + 9]
 i = lambda n, k='': f'<svg class="i{" " + k if k else ""}" aria-hidden="true"><use href="#i-{n}"/></svg>'
 logo_svg = lies('logo.svg').strip(); LOGO_B, LOGO_H = logo_svg.split('viewBox="')[1].split('"')[0].split()[2:4]
 LOGO = f'<svg class="logo" viewBox="0 -0.6 {LOGO_B} 31.2" aria-hidden="true"><use href="#logo"/><use class="logo__amsel" href="#logo-amsel"/></svg>'
