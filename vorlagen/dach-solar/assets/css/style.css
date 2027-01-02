@@ -665,3 +665,13 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .tag { padding: 7px 3px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0s !important; animation: none !important; } }
+
+/* ---------- Hochkontrast (Windows-Einstellung für Sehbehinderte): Regler, Auswahl und die Zahlen der Zeichnung bleiben sichtbar */
+@media (forced-colors: active) {
+  .regler input::-webkit-slider-runnable-track { background: CanvasText; forced-color-adjust: none; }
+  .regler input::-moz-range-track { background: CanvasText; forced-color-adjust: none; }
+  .regler input::-webkit-slider-thumb { background: Highlight; box-shadow: none; forced-color-adjust: none; }
+  .regler input::-moz-range-thumb { background: Highlight; box-shadow: none; forced-color-adjust: none; }
+  label:is(.neigung, .tag, .richtung):has(input:checked), .chip input:checked + span, .wort__knopf[aria-expanded="true"] .wort__ziegel { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .planer svg text { fill: CanvasText; }
+}
