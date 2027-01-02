@@ -168,7 +168,8 @@ html = f'''<!doctype html>
       d.classList.add('js');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
       if ((navigator.webdriver && !zwang) || /[?&]statisch\\b/.test(q)) d.classList.add('statisch');
-      if (d.classList.contains('rm') || d.classList.contains('statisch') || (navigator.connection && navigator.connection.saveData)) return;
+      var kann = window.CSS && CSS.supports && CSS.supports('height', '1svh') && CSS.supports('overflow', 'clip');      /* sehr alte Browser: ruhige Fassung */
+      if (!kann || d.classList.contains('rm') || d.classList.contains('statisch') || (navigator.connection && navigator.connection.saveData)) return;
       try {{ var g = document.createElement('canvas').getContext('webgl2', {{ failIfMajorPerformanceCaveat: !zwang }}); if (g) {{ d.classList.add('film-an'); var v = g.getExtension('WEBGL_lose_context'); if (v) v.loseContext(); }} }} catch (e) {{}}
     }})();
   </script>
@@ -263,13 +264,13 @@ html = f'''<!doctype html>
 <section class="anfrage fenster" id="anfrage" aria-labelledby="anfrage-t" data-fenster="abend" data-ton="dunkel">{bild("anfrage", "Das Haus am Abend mit beleuchteten Fenstern.")}
   <div class="tafel anfrage__tafel" id="formular">
     <div class="anfrage__kopf"><div><h2 id="anfrage-t">Erzählen Sie uns von Ihrem Dach.</h2><p>Mit jeder Angabe geht im Haus ein Licht an.</p></div>{hauschen}</div>
-    <form class="form" data-form data-empfaenger="{MAIL}" data-betreff="Anfrage Dach" data-danke="Alle Lichter sind an. Bitte schicken Sie die Nachricht jetzt noch in Ihrem E-Mail-Programm ab." novalidate>
+    <form class="form" data-form data-empfaenger="{MAIL}" data-betreff="Anfrage Dach" data-danke="Alle Lichter sind an. Bitte schicken Sie die Nachricht jetzt noch in Ihrem E-&#8288;Mail-Programm ab. Es öffnet sich nichts? Dann rufen Sie uns bitte an." novalidate>
       <fieldset class="feld feld--breit"><legend>Worum geht es?</legend><div class="chips">{chips}</div></fieldset>
       {feld("name", "Name", "Ihr Name", "text", "name", "Bitte tragen Sie Ihren Namen ein.")}
       {feld("tel", "Telefon", "Telefon", "tel", "tel", "Bitte tragen Sie Ihre Telefonnummer ein.")}
       {feld("ort", "Ort", "Ort des Hauses", "text", "address-level2", "Bitte tragen Sie den Ort ein.", breit=" feld--breit")}
       <div class="feld feld--breit"><label for="f-text">Was ist Ihnen aufgefallen? <span class="leise">(wenn Sie mögen)</span></label><textarea id="f-text" name="Nachricht" rows="2"></textarea></div>
-      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="klein">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div>
+      <div class="form__ende"><button class="knopf knopf--haupt" type="submit">Termin anfragen</button><p class="klein">Ihr E-&#8288;Mail-Programm öffnet sich mit der fertigen Nachricht. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p></div>
       <div class="form__danke" role="status" data-danke></div>
     </form>
   </div>

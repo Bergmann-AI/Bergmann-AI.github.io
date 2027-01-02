@@ -31,7 +31,7 @@ Dazu kommt der Chat-Assistent unten rechts. Er antwortet mit festen Texten aus d
 Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt.
 
 **Schalter hinter der Adresse:** `?statisch` zeigt alles als normale Seite mit Bildern (für Screenshots), `?effekt` erzwingt den Film im Test-Browser. In der Browser-Konsole springt `__film.setze(4.6)` an eine Stelle des Films.
-Bei „Bewegung reduzieren“, im Datensparmodus und ohne 3D-Technik im Browser kommt automatisch die Fassung mit Bildern. Ist ein Gerät zu langsam für den Film, wird zuerst die 3D-Szene gröber gezeichnet, im Notfall übernimmt auch dort die Fassung mit Bildern.
+Bei „Bewegung reduzieren“, im Datensparmodus, in sehr alten Browsern und ohne 3D-Technik kommt automatisch die Fassung mit Bildern. Ist ein Gerät zu langsam für den Film, wird zuerst die 3D-Szene gröber gezeichnet, im Notfall übernimmt auch dort die Fassung mit Bildern.
 
 ## Für einen Kunden anpassen
 
