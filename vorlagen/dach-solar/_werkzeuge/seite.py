@@ -180,7 +180,7 @@ html = f'''<!doctype html>
   Diese Datei wird von _werkzeuge/seite.py zusammengesetzt, darf aber auch direkt geändert werden.
 -->
 {SPRITE}
-<a class="skip" href="#dachplaner">Animation überspringen</a>
+<a class="skip" href="#leistungen" data-weiter><span>Film </span>überspringen</a>
 
 <div class="standbild" data-standbild>{startbild}</div>
 <canvas class="leinwand" data-leinwand data-big-scene aria-hidden="true"></canvas>

@@ -18,7 +18,7 @@ const TAG = [ // Uhr, Zenit, Horizont (Schattenseite), Horizont (Sonnenseite), G
 ].map(([u, ...f]) => [u, f.map(a => farbe(...a))]);
 export const L = {
   uSonne: { value: new T.Vector3(0, .6, .8) }, uZenit: { value: new T.Color() }, uHoriz: { value: new T.Color() }, uWarm: { value: new T.Color() }, uGuertel: { value: new T.Color() }, uGlut: { value: new T.Color() }, uBodenF: { value: new T.Color() }, uNebelF: { value: new T.Color() }, uSonneF: { value: new T.Color() },
-  uNebel: { value: new T.Vector4(-9, .12, 0, 0) }, uZeit: { value: 0 }, uWolken: { value: 0 }, tRausch: { value: null }, uAn: { value: new Float32Array(8) }, uTagInnen: { value: .1 }, uGlimm: { value: 0 }, uMatt: { value: .5 }, uSterne: { value: 0 }, uSturm: { value: 0 },
+  uNebel: { value: new T.Vector4(-9, .12, 0, 0) }, uZeit: { value: 0 }, uWolken: { value: 0 }, tRausch: { value: null }, uAn: { value: new Float32Array(8) }, uTagInnen: { value: .1 }, uGlimm: { value: 0 }, uMatt: { value: .5 }, uSterne: { value: 0 }, uSturm: { value: 0 }, uRegen: { value: 1 },
 };
 /* Wie stark das weiche Himmelslicht ist: tags wenig (klare Schatten), abends alles */
 const MATT = [[6.4, .85], [7, .66], [8.6, .50], [12.567, .46], [16, .50], [17.6, .56], [18.3, .74], [18.62, .98], [18.95, 1.12], [19.4, 1.25]];

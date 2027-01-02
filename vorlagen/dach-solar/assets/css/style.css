@@ -40,7 +40,7 @@
   --rand: clamp(20px, 4.45vw, 88px);
   --kopf-h: 76px;
   --leiste: 0px;
-  --takt: 1;                /* Bildschirmhöhen je Filmschritt */
+  --takt: .89172;           /* Bildschirmhöhen je Filmschritt. 785 × .89172 = 700: So beginnt jeder Abschnitt nach dem Film auf einem ganzen Bildschirm */
   --bogen: 50% / 34px;
   --feder: cubic-bezier(.34, 1.56, .64, 1);
   --ease: cubic-bezier(.22, .8, .24, 1);
@@ -77,8 +77,14 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .leise { font-weight: 400; color: var(--muted); }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; width: 0; height: 0; }
-.skip { position: fixed; left: 12px; top: -80px; z-index: 90; padding: 12px 18px; background: var(--ink); color: var(--auf-nacht); border-radius: 4px; transition: top 160ms ease-out; }
-.skip:focus { top: 12px; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 90; padding: 12px 18px; background: var(--ink); color: var(--auf-nacht); border-radius: 4px; }
+.skip:focus-visible { top: 12px; transition: top 160ms ease-out; }
+/* Solange der Film läuft, steht derselbe Link sichtbar neben der Uhr (am Handy im Kopf, links vom Menü) */
+.skip.im-film { top: auto; left: calc(var(--rand) + 116px); bottom: calc(clamp(26px, 4.6svh, 48px) - 10.5px); padding: 12px 0; border-radius: 0; background: none; color: var(--ink); opacity: var(--sicht, 1); font-size: 16px; font-weight: 550; line-height: 20px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color 260ms ease-out, text-decoration-thickness 160ms ease-out, transform 160ms var(--ease); }
+.skip.im-film.ist-nacht { color: var(--auf-nacht); }
+.skip.im-film:focus-visible { opacity: 1; outline-color: currentColor; }
+.skip.im-film:active { transform: scale(.97); }
+@media (hover: hover) { .skip.im-film:hover { text-decoration-thickness: 2px; } }
 .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .textlink { color: var(--link); font-weight: 600; text-decoration: underline; }
 @media (hover: hover) { .textlink:hover { color: var(--marke-800); text-decoration-thickness: 2px; } .klein a:hover { color: var(--link); text-decoration-thickness: 2px; } }
@@ -493,7 +499,7 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
 
 /* ---------- Hochformat: Motiv oben, Text unten */
 @media (max-aspect-ratio: 4/5) {
-  :root { --takt: .9; }
+  .skip.im-film { left: calc(var(--rand) + 176px); top: calc(var(--kopf-h) / 2 - 22px); bottom: auto; }
   .standbild img { object-position: 50% 39%; }
   .szene { align-items: end; padding-bottom: calc(var(--leiste) + 30px); }
   .szene__text { width: 100%; }
@@ -556,6 +562,12 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .ersatz { height: 100svh; }
   .szene > .ersatz { height: auto; }
 }
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) { .skip.im-film { left: auto; right: calc(var(--rand) + 56px); } }
+@media (max-width: 345px) {      /* sehr schmal: Uhr weg, nur noch "Überspringen" */
+  .film-an .tageszeit, .skip.im-film span { display: none; }
+  .skip.im-film::first-letter { text-transform: uppercase; }
+  .skip.im-film { right: calc(var(--rand) + 46px); font-size: 15px; }
+}
 @media (max-aspect-ratio: 4/5) and (max-height: 700px) {
   .haus.hat-wahl h2 { display: none; }
   .wort__ziegel, .wort__marke { height: 48px; }
@@ -597,6 +609,7 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .schichten { margin-top: 12px; }
   .schichten li { padding-block: 5px; font-size: 15px; line-height: 1.3; }
   .film-an .tageszeit { display: none; }
+  .skip.im-film { left: calc(var(--rand) + 176px); top: calc(var(--kopf-h) / 2 - 22px); bottom: auto; }
   .s-start__text { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-bottom: 24px; }
   .s-start h1 { font-size: 32px; }
   .s-start__rest { max-width: 330px; }
