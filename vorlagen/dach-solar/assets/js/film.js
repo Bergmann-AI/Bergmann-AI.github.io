@@ -10,7 +10,7 @@ const kopf = $('[data-kopf]'), filmteil = $('[data-film]'), dunst = $('[data-sch
 
 /* ---------- Kopf: Schriftfarbe und Grund richten sich nach dem, was gerade darunter liegt */
 const BALKEN = { hell: '#9aadc7', dunkel: '#1b2333', fest: '#f4efe7', nacht: '#131a29' }, balken = $('meta[name="theme-color"]'), punkteMenue = $$('.nav a');
-let filmTon = 'hell', imHaus = false, dicht = false, gewaehlt = null, KH = 76, lagen = [], szenenLagen = [];
+let filmTon = 'hell', imHaus = false, dicht = false, daemmer = false, gewaehlt = null, KH = 76, lagen = [], szenenLagen = [];
 function merkeLagen() {
   const o = e => e.getBoundingClientRect().top + scrollY; KH = kopf.offsetHeight;
   lagen = $$('main > section, .fuss').map(el => ({ el, oben: o(el), tafel: el.dataset.fenster ? o($('.tafel', el)) : null }));
@@ -23,14 +23,14 @@ function kopfTon() {
   if (m.el === filmteil) { if (film) { if (imHaus) ort = '#leistungen'; } else for (const [e, t] of szenenLagen) if (t <= mitte) ort = '#' + e.id; }
   if (!film) kopf.classList.toggle('ohne-marke', scrollY < innerHeight * .6);                                                    // am Anfang steht der Name groß im Bild
   if (l.el === filmteil) {
-    if (film) { ton = filmTon; schleier = dicht; }
+    if (film) { ton = filmTon; schleier = dicht || daemmer; }
     else { for (const [e, t] of szenenLagen) if (t <= y) ton = e.dataset.ton; fest = scrollY > 24; }
   } else if (l.tafel != null) { fest = l.tafel < scrollY + KH + 6; schleier = !fest; }                                            // die Tafel läuft unter den Kopf
   if (fest) ton = ton === 'dunkel' || ton === 'nacht' ? 'nacht' : 'fest';
   if (kopf.dataset.ton !== ton) { kopf.dataset.ton = ton; balken.content = BALKEN[ton]; }
   if (kopf._fest !== fest) { kopf._fest = fest; kopf.classList.toggle('ist-fest', fest); }
   const zweit = !!gewaehlt && ort === '#leistungen' || ort === '#dachplaner' || ort === '#sturm'; if (kopf._zweit !== zweit) { kopf._zweit = zweit; kopf.classList.toggle('zweite-wahl', zweit); }      // steht dort schon ein Haupt-Knopf, tritt der im Kopf zurück
-  const an = schleier ? (ton === 'dunkel' ? 'dunkel' : 'hell') : ''; if (dunst._an !== an) { dunst._an = an; dunst.dataset.an = an; }
+  const an = !schleier ? '' : ton !== 'dunkel' ? 'hell' : l.el === filmteil && daemmer ? 'abend' : 'dunkel'; if (dunst._an !== an) { dunst._an = an; dunst.dataset.an = an; }
   if (kopf._ort !== ort) { kopf._ort = ort; kopf.dataset.ort = ort.slice(1); kopf.classList.toggle('am-ziel', ort === '#anfrage'); punkteMenue.forEach(a => a.getAttribute('href') === ort ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
 }
 document.addEventListener('haus:wahl', e => { gewaehlt = e.detail || null; if (!html.classList.contains('film-an')) kopfTon(); });
@@ -74,7 +74,7 @@ async function film() {
     }
     schichten.forEach(([e, t]) => { const an = u > t; if (e._an !== an) { e._an = an; e.classList.toggle('da', an); } });
     if (S && u > 2.5 && u < 4) { const n = S.fertigeZiegel(u); if (zaehler._n !== n) { zaehler._n = n; zaehler.textContent = n.toLocaleString('de-DE'); } }
-    const lauf = weich(.5, .8, u) * (1 - weich(6.66, 6.78, u)), frei = 1 - weich(2.2, 2.32, u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u)), ueber = hoch || H <= 540 ? lauf : lauf * frei;      // ganz nah am Dach wäre die Uhr nicht lesbar
+    const lauf = weich(.5, .8, u) * (1 - weich(5.80, 5.94, u)), frei = 1 - weich(2.2, 2.32, u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u)), ueber = hoch || H <= 540 ? lauf : lauf * frei;      // ganz nah am Dach wäre die Uhr nicht lesbar; mit der Sonne geht auch die Sonnenuhr, der Abend gehört dem Haus
     zeige(zeitBox, lauf * frei); if (weiter._a !== ueber) { weiter._a = ueber; weiter.style.setProperty('--sicht', ueber.toFixed(3)); weiter.classList.toggle('im-film', ueber > .02); }
     const om = u < .34; if (kopf._om !== om) { kopf._om = om; kopf.classList.toggle('ohne-marke', om); }
     imHaus = u > ZEIT.haus[0]; dicht = wahl ? 'SEL'.includes(wahl) : u > (hoch ? 1.6 : 2.24) && u < 3.84; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
@@ -83,7 +83,7 @@ async function film() {
   function uhr(h) {
     const m = Math.round(h * 60), t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); if (uhrText._t !== t) { uhrText._t = t; uhrText.textContent = t; }
     const p = (h - 6.45) / (18.62 - 6.45), w = Math.PI * p; sonne.setAttribute('cx', (60 - 54 * Math.cos(w)).toFixed(1)); sonne.setAttribute('cy', (46 - 36 * Math.sin(w)).toFixed(1)); sonne.style.opacity = klemm(Math.min(p, 1 - p) * 30 + .2);
-    const nacht = h > 18.46; filmTon = nacht || wahl === 'S' ? 'dunkel' : 'hell'; if (zeitBox._n !== nacht) { zeitBox._n = nacht; zeitBox.classList.toggle('ist-nacht', nacht); weiter.classList.toggle('ist-nacht', nacht); }
+    const nacht = h > 18.44; filmTon = nacht || wahl === 'S' ? 'dunkel' : 'hell'; daemmer = nacht && h < 18.82;      // Dämmerung: Der Himmel ist weder hell noch dunkel, darum liegt kurz ein dünner Schleier hinter dem Menü
   }
 
   /* ----- Das Haus zum Antippen: fünf Stellen, zu denen die Kamera fährt */
