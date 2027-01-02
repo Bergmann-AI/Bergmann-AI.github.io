@@ -232,7 +232,7 @@ html = f'''<!doctype html>
   </div>
   <div class="planer__bild">
     <div class="planer__oben"><p class="planer__zahl" id="planer-e" role="status"><strong data-module>25</strong> Module, <strong data-kwp>11,0</strong> kWp</p>
-      <fieldset class="tage"><legend class="nur-vorlesen">Tag für den Sonnenlauf</legend><div class="gleitet" data-gleitet>{tage}</div></fieldset></div>
+      <fieldset class="tage"><legend class="nur-vorlesen">Sonnenlauf am</legend><div class="gleitet" data-gleitet>{tage}</div></fieldset></div>
     <svg data-zeichnung viewBox="0 0 960 660" role="img" aria-labelledby="planer-e"></svg>
     <p class="planer__sonne" data-sonnenzeit></p>
   </div>

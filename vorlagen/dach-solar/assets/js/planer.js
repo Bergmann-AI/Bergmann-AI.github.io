@@ -118,6 +118,13 @@
     var z = zeichne(), text = 'Dachplaner: Dachseite ' + meter(z.l) + ' × ' + meter(z.s) + ', Neigung etwa ' + z.n + '°, zeigt nach ' + z.richtung + ', ' + (anzahl === 1 ? '1 Dachfenster' : anzahl + ' Dachfenster') + '. Platz für ' + z.module + ' Module (' + komma(z.module * MODUL.watt / 1000, 1) + ' kWp).';
     document.dispatchEvent(new CustomEvent('masse', { detail: text }));
   });
-  addEventListener('resize', alles); if (document.fonts) document.fonts.ready.then(gleite);
-  alles();
+  /* Hochformat und Handy quer: Nur Zahl und Zeichnung bleiben stehen. Der Tag und der Satz zur Sonne stehen dann bei den
+     Reglern, sonst bliebe auf kleinen Handys kein Platz für sie. */
+  var knapp = matchMedia('(max-aspect-ratio: 4/5), (max-height: 540px)'), tage = $('.tage'), sonnensatz = $('[data-sonnenzeit]');
+  function sortiere() {
+    if (knapp.matches) { $('[data-masse]').before(tage, sonnensatz); } else { $('.planer__oben').append(tage); bild.after(sonnensatz); }
+    $('legend', tage).classList.toggle('nur-vorlesen', !knapp.matches); alles();
+  }
+  knapp.addEventListener('change', sortiere); addEventListener('resize', alles); if (document.fonts) document.fonts.ready.then(gleite);
+  sortiere();
 })();

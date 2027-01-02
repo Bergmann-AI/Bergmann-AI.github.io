@@ -17,9 +17,11 @@
 
   /* Einblenden nacheinander, einmal beim Hereinscrollen */
   function einblenden() {
-    var els = $$('[data-zeigen]');
-    if (statisch || weniger || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('da'); }); return; }
+    var els = $$('[data-zeigen]'), gemeldet = false, alle = function () { els.forEach(function (el) { el.classList.add('da'); }); };
+    if (statisch || weniger || !('IntersectionObserver' in window)) { alle(); return; }
+    setTimeout(function () { if (!gemeldet) alle(); }, 2500);                       // der Browser meldet sich sonst sofort: Bleibt er stumm, steht trotzdem alles da
     var io = new IntersectionObserver(function (eintraege) {
+      gemeldet = true;
       eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (el) { io.observe(el); });
