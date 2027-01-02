@@ -188,6 +188,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .film-an .s-start { opacity: 1; }
 .film-an .szene.ist-an a, .film-an .szene.ist-an button, .film-an .szene.ist-an .tafel { pointer-events: auto; }
 .szene__text { position: relative; width: min(35vw, 620px); }
+.film-an .szene__text > * { opacity: var(--da, 1); }      /* der Schleier (::before) kommt vor der Schrift und geht nach ihr, siehe ZEIT in film.js */
 .szene__text p { max-width: 34ch; margin-top: 20px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; }
 /* Abenddunst hinter dem letzten Text: In der Dämmerung ist der Himmel weder hell noch dunkel */
 .szene[data-ton="dunkel"] .szene__text::before { content: ""; position: absolute; z-index: -1; inset: -24vh -18vw -24vh calc(-1 * var(--rand)); background: radial-gradient(100% 50% at 0% 50%, rgb(19 26 41 / .44), rgb(19 26 41 / .36) 45%, rgb(19 26 41 / .16) 74%, rgb(19 26 41 / 0)); }
@@ -533,6 +534,7 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .szene__text p, .s-sonne .szene__text p { margin-top: 12px; font-size: 18px; max-width: min(36ch, 100% - 72px); }      /* rechts unten sitzt der Chat-Knopf */
   .szene__text::before { inset: -64px calc(-1 * var(--rand)) -240px; background: linear-gradient(rgb(232 226 216 / 0), rgb(232 226 216 / .86) 64px, rgb(232 226 216 / .94)); }
   .szene[data-ton="dunkel"] .szene__text::before { background: linear-gradient(rgb(19 26 41 / 0), rgb(19 26 41 / .74) 64px, rgb(19 26 41 / .9)); }
+  .s-schichten .szene__text::before { background: linear-gradient(rgb(232 226 216 / 0), rgb(232 226 216 / .94) 64px, rgb(232 226 216 / .97)); }      /* hier steht viel Text vor der Hauswand mit Fenstern */
   .film-an .schleier { height: calc(var(--kopf-h) + 96px); }
   body:has(.kopf:is([data-ort="leistungen"], [data-ort="dachplaner"], [data-ort="sturm"], [data-ort="ablauf"], [data-ort="anfrage"])) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }      /* dort würde er Text oder Bedienung verdecken. Bei den Fragen steht er im Abschnitt. */
   .s-start__text { grid-template-columns: 1fr; gap: 14px; padding-bottom: 6px; }

@@ -63,22 +63,24 @@ async function film() {
   const groesse = () => { S.groesse(breit, hoehe, dichte, stab.getBoundingClientRect().height / hoehe); buch = D.drehbuch(hoch, S.lage); gemalt = null; };
   const lage = () => scrollY / (k * H);
 
-  /* ----- Texte über der Szene: Einblenden von, bis, Ausblenden von, bis */
-  const ZEIT = { start: [-2, -1, .10, .34], holz: [.86, 1.02, 1.26, 1.40], schichten: [1.38, 1.52, 2.18, 2.30], ziegel: [3.04, 3.18, 3.72, 3.83], sonne: [3.86, 4.01, 4.80, 4.92], amsel: [5.20, 5.36, 5.78, 5.90], abend: [6.10, 6.26, 6.64, 6.74], haus: [6.75, 6.92, 99, 100] };
+  /* ----- Texte über der Szene: Einblenden von, bis, Ausblenden von, bis.
+     Zuerst kommt der Schleier, dann die Schrift darauf. Beim Gehen ist es umgekehrt. So steht nie Text auf Fenstern oder Ziegeln, egal wo jemand anhält. */
+  const ZEIT = { start: [-2, -1, .10, .34], holz: [.86, 1.02, 1.26, 1.40], schichten: [1.38, 1.52, 2.18, 2.30], ziegel: [3.04, 3.18, 3.72, 3.83], sonne: [3.86, 4.01, 4.70, 4.84], amsel: [5.16, 5.32, 5.72, 5.86], abend: [6.10, 6.26, 6.64, 6.74], haus: [6.75, 6.92, 99, 100] };
   const sz = {}, inhalt = {}; $$('[data-szene]').forEach(e => { sz[e.dataset.szene] = e; inhalt[e.dataset.szene] = $('.szene__text, .s-start__text, .tafel', e); });
   const schichten = $$('[data-schicht]').map((e, i) => [e, [1.44, 1.58, 1.80, 1.96][i]]), zaehler = $('[data-zaehler]'), zeitBox = $('[data-tageszeit]'), sonne = $('[data-sonne]'), uhrText = $('[data-uhr]'), punkte = $('[data-punkte]');
   const setz = (e, t) => { if (e._t !== t) { e._t = t; e.style.transform = t; } }, zeige = (e, a) => { a = a < .004 ? 0 : a > .996 ? 1 : a; if (e._a !== a) { e._a = a; e.style.opacity = a; } };
   function szenen(u) {
     for (const n in ZEIT) {
-      const [a, b, c, d] = ZEIT[n], ein = weich(a, b, u), raus = weich(c, d, u), da = ein * (1 - raus), e = sz[n]; zeige(e, da); const an = da > .5; if (e._an !== an) { e._an = an; e.classList.toggle('ist-an', an); }
+      const [a, b, c, d] = ZEIT[n], paar = n !== 'start' && n !== 'haus', v = paar ? .38 * (b - a) : 0, w = paar ? .38 * (d - c) : 0, ein = weich(a + v, b, u), raus = weich(c, d - w, u), da = ein * (1 - raus), e = sz[n], an = da > .5;
+      zeige(e, paar ? weich(a, b - v, u) * (1 - weich(c + w, d, u)) : da); if (paar && e._s !== da) { e._s = da; inhalt[n].style.setProperty('--da', da.toFixed(3)); } if (e._an !== an) { e._an = an; e.classList.toggle('ist-an', an); }
       setz(inhalt[n], n === 'start' ? `translate3d(0,${(-u * 30).toFixed(2)}svh,0)` : n === 'haus' ? (hoch ? `translate3d(0,${((1 - ein) * 40).toFixed(1)}px,0)` : `translate3d(${((ein - 1) * 28).toFixed(1)}px,0,0)`) : `translate3d(0,${((1 - ein) * 20 - raus * 20).toFixed(1)}px,0)`);
     }
     schichten.forEach(([e, t]) => { const an = u > t; if (e._an !== an) { e._an = an; e.classList.toggle('da', an); } });
     if (S && u > 2.5 && u < 4) { const n = S.fertigeZiegel(u); if (zaehler._n !== n) { zaehler._n = n; zaehler.textContent = n.toLocaleString('de-DE'); } }
-    const lauf = weich(.5, .8, u) * (1 - weich(5.80, 5.94, u)), frei = 1 - weich(2.2, 2.32, u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u)), ueber = hoch || H <= 540 ? lauf : lauf * frei;      // ganz nah am Dach wäre die Uhr nicht lesbar; mit der Sonne geht auch die Sonnenuhr, der Abend gehört dem Haus
+    const lauf = weich(.5, .8, u) * (1 - weich(5.80, 5.94, u)), frei = 1 - weich(...(hoch ? [2.02, 2.13] : [2.2, 2.32]), u) * (1 - weich(...(hoch ? [3.74, 3.86] : [2.94, 3.06]), u)), ueber = hoch || H <= 540 ? lauf : lauf * frei;      // ganz nah am Dach wäre die Uhr nicht lesbar; mit der Sonne geht auch die Sonnenuhr, der Abend gehört dem Haus
     zeige(zeitBox, lauf * frei); if (weiter._a !== ueber) { weiter._a = ueber; weiter.style.setProperty('--sicht', ueber.toFixed(3)); weiter.classList.toggle('im-film', ueber > .02); }
     const om = u < .34; if (kopf._om !== om) { kopf._om = om; kopf.classList.toggle('ohne-marke', om); }
-    imHaus = u > ZEIT.haus[0]; dicht = wahl ? 'SEL'.includes(wahl) : u > (hoch ? 1.6 : 2.24) && u < 3.84; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
+    imHaus = u > ZEIT.haus[0]; dicht = wahl ? 'SEL'.includes(wahl) : u > (hoch ? 1.6 : 2.12) && u < 3.84; const abends = u > 5.95; if (buehne._ab !== abends) { buehne._ab = abends; buehne.classList.toggle('ist-nacht', abends); lader.classList.toggle('ist-nacht', abends); if (!S) filmTon = abends ? 'dunkel' : 'hell'; }
   }
   /* Kleiner Sonnenbogen mit Uhrzeit: läuft mit der Sonne in der Szene */
   function uhr(h) {
