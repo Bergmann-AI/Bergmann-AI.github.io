@@ -110,14 +110,14 @@ const S = { // Name: hell, dunkel, Bild, Wiederholungen je Meter, Rauheit, Metal
   feder: ['#1b1b1e', '#0d0d0f', 'faser', [9, 9], .40, 0], schnabel: ['#f3a02c', '#d97a12', 'ton', [9, 9], .42, 0], rinde: ['#5a4a40', '#33291f', 'ton', [9, 9], .7, 0], glas: ['#07080a', '#07080a', 'ton', [1, 1], .06, 0], pv: ['#0d1220', '#0a0e19', 'ton', [1, 1], .045, 0], platte: ['#d0c9bd', '#bfb7ab', 'ton', [.9, .9], .86, 0], boden: ['#d8d3c9', '#cec8bd', 'ton', [.35, .35], .94, 0],
 };
 const zwischen = new Map();
-/** Baut eine Oberfläche. opt: ziegel (Flug im Shader), atlas ("wand": gebackenes Licht), ecke (Schatten je Eckpunkt), doppelt */
+/** Baut eine Oberfläche. opt: ziegel (Flug im Shader), atlas ("wand": gebackenes Licht), ecke (Schatten je Eckpunkt), doppelt, oben (Oberseite liegt frei) */
 export function stoff(name, opt = {}) {
   const schl = name + JSON.stringify(opt, (k, v) => k === 'hoch' || k === 'offen' ? 1 : k === 'fuss' ? v.name : k === 'tiefe' ? 1 : v); if (zwischen.has(schl)) return zwischen.get(schl);
   const [a, b, bild, m, rau, met] = S[name], mat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: rau, metalness: met, side: opt.doppelt ? T.DoubleSide : T.FrontSide, dithering: true });
   const U = { uA: { value: farbe(a) }, uB: { value: farbe(b) }, uMass: { value: new T.Vector2(...m) }, tBild: BILD[bild], uWelle: opt.ziegel?.welle || { value: 99 }, uFlug: { value: 1.7 }, uBoe: L.uSturm, uUhr: L.uZeit, uAOaus: opt.offen || { value: 1 }, uFein: { value: opt.fein ?? 1 }, uHoch: opt.hoch || { value: 99 }, uFuss: opt.fuss || { value: new T.Vector3() }, uTiefe: opt.tiefe || { value: new T.Vector2() } }; mat.userData.U = U; if (opt.fuss) mat.transparent = true;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, L, U, { tAtlas: BILD.atlas, tBoden: BILD.boden, tBodenAO: BILD.bodenAO });
-    const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'daemmung' ? '#define FASER\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.tiefe ? '#define TIEFE\n' : '') + (opt.grob ? '#define GROB\n' : '') + (opt.fuss ? '#define FUSS\n' : '');
+    const def = (opt.ziegel ? '#define ZIEGEL\n' : '') + (opt.atlas ? '#define ATLAS\n' : '') + (opt.ecke ? '#define ECKE\n' : '') + (name === 'pv' ? '#define PV\n' : '') + (name === 'boden' || opt.boden ? '#define BODEN\n' : '') + (name === 'stein' ? '#define STEIN\n' : '') + (name === 'bahn' ? '#define BAHN\n' : '') + (name === 'daemmung' ? '#define FASER\n' : '') + (name === 'feder' ? '#define FEDER\n' : '') + (opt.hoch ? '#define HOCH\n' : '') + (opt.tiefe ? '#define TIEFE\n' : '') + (opt.grob ? '#define GROB\n' : '') + (opt.fuss ? '#define FUSS\n' : '') + (opt.oben ? '#define OBEN\n' : '');
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${def}attribute vec2 uvA; varying vec3 vWelt; varying vec2 vM, vL; varying float vTon; float wurf(float n) { n = fract((n + 1.) * .1031); n *= n + 33.33; n *= n + n; return fract(n); }\n#ifdef ZIEGEL\n${ZIEGEL}\n#endif`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n#ifdef ZIEGEL\nfloat zt = ziegelZeit(); objectNormal = ziegelNormale(objectNormal, zt);\n#endif`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvM = uv; vL = uvA; vTon = 0.;\n#ifdef ZIEGEL\ntransformed = ziegelOrt(transformed, zt); vTon = aZuf.w; vM += aZuf.xy * 7.; vL = mix(vec2(1.), uvA, zt * zt);\n#endif\n#ifdef BAHN\nvL = vec2(1.); if (uvA.x < 0.) { vL = vec2(0., uv.y * length(modelMatrix[2].xyz)); vM.x *= length(modelMatrix[0].xyz) / 11.25; vM += vec2(.37, .61) * floor(modelMatrix[3].y * 2. + .5); }\n#endif`)
@@ -155,7 +155,11 @@ grund *= .93 + .14 * vTon;
 vec2 bUV = vWelt.xz / 36. + .5; float innen = step(abs(bUV.x - .5), .5) * step(abs(bUV.y - .5), .5); ao = mix(1., texture2D(tBodenAO, bUV).r, innen); vec3 bl = texture2D(tBoden, bUV).rgb * innen; bl *= bl; lampe = WARM * (bl.r * uAn[0] + bl.g * uAn[1] + bl.b * uAn[2]) * 5.; 
 #endif
 #ifdef ATLAS
-{ vec3 at = texture2D(tAtlas, vL).rgb; ao = at.r; at *= at; lampe = WARM * (at.g * max(uAn[0], uAn[1]) + at.b * uAn[2]) * 1.6; }
+{ vec3 at = texture2D(tAtlas, vL).rgb; ao = at.r;
+#ifdef OBEN
+ao = mix(ao, .46, step(.2, (vec4(vNormal, 0.) * viewMatrix).y));   // Oberseite der Bretter: gebacken unter dem fertigen Dach, zu sehen ist sie nur ohne Ziegel
+#endif
+at *= at; lampe = WARM * (at.g * max(uAn[0], uAn[1]) + at.b * uAn[2]) * 1.6; }
 #endif
 #ifdef ECKE
 ao = vL.x;

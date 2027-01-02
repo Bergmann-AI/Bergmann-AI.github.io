@@ -355,7 +355,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .sturm__tafel .klein { margin-top: 18px; }
 
 /* ---------- Ablauf: fünf Schritte unter der Dachlinie */
-.ablauf { --o: 84px; --h: clamp(500px, 100svh - 180px, 940px); background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
+.ablauf { --o: 84px; --h: clamp(500px, 100svh - 180px, 940px); min-height: 100svh; background: linear-gradient(var(--bg) 0 calc(var(--o) + var(--h) - 2px), var(--wand) calc(var(--o) + var(--h) - 2px)); padding: 0 var(--rand); }
 .ablauf__dach { position: absolute; left: 0; right: 0; top: var(--o); width: 100%; height: var(--h); }
 .ablauf__dach .wand { fill: var(--wand); }
 .ablauf__dach .kante { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
