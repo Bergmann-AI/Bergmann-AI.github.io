@@ -25,10 +25,10 @@ Für diese Seite wurden keine Fotos und keine Videos gebraucht. Haus, Zimmer, Zi
 
 Am Rechner füllt jeder Abschnitt genau einen Bildschirm.
 
-Der Film ist rund sieben Bildschirmhöhen lang. Eine kleine Sonnenuhr läuft mit, der Link „Film überspringen“ führt direkt zu den Leistungen. Beide blenden sich bei Sonnenuntergang aus.
+Der Film ist rund sieben Bildschirmhöhen lang. Eine kleine Sonnenuhr läuft mit, der Link „Film überspringen“ führt direkt zu den Leistungen. Beide treten kurz zurück, wenn das Dach dicht dahinter vorbeizieht, und enden mit dem Sonnenuntergang.
 
 Dazu kommt der Chat-Assistent unten rechts. Er antwortet mit festen Texten aus der Seite. Am Handy ist er nur während des Films zu sehen, danach würde er Text verdecken. Dort öffnet ihn der Knopf bei den Fragen.
-Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt. Der Name steht in zwei Zeilen. Beim Losscrollen versinken S, E und L im Nebel, damit sie nicht über die Überschrift laufen.
+Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt. Auf fast quadratischen Bildschirmen (Tablet quer, aufgeklappte Falt-Handys) zeigt die Kamera von selbst mehr in der Breite. Der Name steht in zwei Zeilen. Beim Losscrollen versinken S, E und L im Nebel, damit sie nicht über die Überschrift laufen.
 
 **Schalter hinter der Adresse:** `?statisch` zeigt alles als normale Seite mit Bildern (für Screenshots), `?effekt` erzwingt den Film im Test-Browser. In der Browser-Konsole springt `__film.setze(4.6)` an eine Stelle des Films.
 Bei „Bewegung reduzieren“, im Datensparmodus, in sehr alten Browsern und ohne 3D-Technik kommt automatisch die Fassung mit Bildern. Ist ein Gerät zu langsam für den Film, wird zuerst die 3D-Szene gröber gezeichnet, im Notfall übernimmt auch dort die Fassung mit Bildern.
@@ -91,6 +91,8 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 **Zwei kleine Tricks im ersten Bild**, damit man sie nicht für Fehler hält: Die Sonne ist dort gedreht, damit sie sich in den Solarzellen des L spiegelt (`dreh`). Und die hinteren Balken des A liegen im Schatten des ersten, sonst flimmert es (`tiefe`). Beides klingt ab, sobald der Film losgeht.
 
 **Damit es am Handy flüssig läuft:** Die Dachziegel gibt es fein und einfach. Am Handy kommen die feinen nur in den Nahaufnahmen (unter 9 Metern Abstand), Schatten werfen immer die einfachen. Was sicher verdeckt ist, wird gar nicht gezeichnet, zum Beispiel die Dämmung unter der Schalung. Wer die Kamera verschiebt, prüft danach, ob diese Regeln in `szene.js` noch passen.
+
+**Kamera oder Uhrzeit geändert?** Danach den Film in Ruhe durchscrollen, am Rechner, am Tablet und am Handy: Sonne, Dach und Kamin sollen hinter keiner Überschrift vorbeiziehen. Die Zeiten der Texte stehen in `film.js` bei `ZEIT`.
 
 **Flimmert eine schmale Kante?** Meist ist es das feine Oberflächenrelief. `{ fein: 0 }` beim Bauteil in `szene.js` schaltet es dort ab, so wie beim Rahmen der Solarmodule.
 

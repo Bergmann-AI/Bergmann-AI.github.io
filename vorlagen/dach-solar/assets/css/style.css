@@ -169,7 +169,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .ersatz img, .hausbild img { width: 100%; height: 100%; object-fit: cover; }
 .s-ziegel .ersatz img { object-position: 22% 50%; }      /* der fliegende Ziegel hält Abstand zur Überschrift */
 .s-sonne .ersatz img { object-position: 76% 50%; }
-@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .s-sonne .ersatz img { object-position: 26% 50%; } .s-sonne .szene__text h2 { max-width: 5.8em; } :is(.s-ziegel, .s-amsel) .szene__text p { max-width: 26vw; } }      /* fast quadratisch: Text und Dach nebeneinander */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .s-sonne .ersatz img { object-position: 26% 50%; } .s-sonne .szene__text h2 { max-width: 5.8em; } :is(.s-ziegel, .s-amsel) .szene__text p { max-width: max(26vw, 14.2em); } .s-abend .szene__text p { max-width: max(28vw, 14.2em); } }      /* fast quadratisch: Text und Dach nebeneinander */
 @media (min-aspect-ratio: 4/5) { .film-an .s-amsel { padding-top: 12svh; } }      /* die Sonne zieht über der Überschrift vorbei */
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2) { .film-an .s-amsel { padding-top: 18svh; } }
 .film-an .ersatz, .film-an .hausbild { display: none; }
@@ -245,6 +245,7 @@ main > section[id], .szene[id] { scroll-margin-top: calc(-12px - var(--kopf-h));
 .wort__marke { position: absolute; left: 0; top: 0; z-index: 0; background: var(--accent); opacity: 0; transform: translate(var(--mx, 0), var(--my, 0)); transition: transform 280ms var(--ease), opacity 160ms ease-out; }
 .wort__marke.da { opacity: 1; }
 .wort__knopf > span { position: relative; z-index: 1; }
+.wort__knopf > .nur-vorlesen { position: absolute; }
 .wort__knopf[aria-expanded="true"] .wort__ziegel { background: transparent; color: var(--accent-ink); }
 .wort__rest { flex: 0 0 4.72em; }
 .wort__kurz { display: none; }
@@ -474,7 +475,7 @@ html:not(.js) .fragen__chat { display: none; }      /* der Chat braucht JavaScri
 body .berater-btn { border-radius: 6px; border-color: var(--link); background: color-mix(in srgb, var(--accent) 14%, var(--hell)); color: var(--marke-700); font-size: 17px; font-weight: 650; box-shadow: 0 14px 30px -18px rgb(29 20 10 / .5); transition: transform 260ms var(--feder), background-color 180ms ease-out, color 180ms ease-out, opacity 240ms ease-out, visibility 0s; }
 body .berater-btn:focus-visible { background: var(--accent); color: var(--accent-ink); }
 @media (hover: hover) { body .berater-btn:hover { filter: none; background: var(--accent); color: var(--accent-ink); } }
-body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
+body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-btn, .frage-im-bild body .berater-btn { opacity: 0; visibility: hidden; transition: opacity 200ms ease-out, visibility 0s 200ms; }
 
 /* ---------- Einblenden beim Hineinscrollen */
 .js:not(.statisch):not(.rm) [data-zeigen] { opacity: 0; transform: translateY(14px); transition: opacity 360ms ease-out, transform 460ms var(--ease); transition-delay: calc(var(--n, 0) * 90ms); }
@@ -565,7 +566,7 @@ body:has(.ohne-marke) .berater-btn, body:has(.kopf[data-ort="fragen"]) .berater-
   .wort__ziegel { margin: 0; }
   .wort__rest, .wort__titel { display: none; }
   .wort__kurz { display: block; margin-top: 7px; font-size: min(16px, 4.1vw); font-weight: 550; letter-spacing: -.012em; }
-  .wort__inhalt { grid-row: 2; grid-column: 1 / -1; transition: none; }
+  .wort__inhalt { grid-row: 2; grid-column: 1 / -1; width: 0; min-width: 100%; transition: none; }      /* zählt nicht für die Spaltenbreite, sonst rücken die Ziegel beim Aufklappen */
   .wort__zeile:not(.ist-offen) .wort__inhalt { display: none; }
   .wort__zeile.ist-offen .wort__inhalt { animation: blatt 260ms var(--ease); }
   @keyframes blatt { from { opacity: 0; transform: translateY(8px); } }

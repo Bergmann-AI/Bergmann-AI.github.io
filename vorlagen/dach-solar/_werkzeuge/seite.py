@@ -43,7 +43,7 @@ WORT = [
 def zeile(b, name, titel, merkt, tun, thema):
     mehr = '<a class="textlink" href="#dachplaner">Module ausrechnen</a>' if b == 'L' else ''
     return f'''<li class="wort__zeile" data-zeile="{b}">
-          <h3><button type="button" class="wort__knopf" id="k-{b}" aria-expanded="false" aria-controls="w-{b}" aria-label="{name}: {titel}"><span class="wort__ziegel" aria-hidden="true">{b}</span><span class="wort__rest" aria-hidden="true">{name[1:]}</span><span class="wort__kurz" aria-hidden="true">{name}</span><span class="wort__titel" aria-hidden="true">{titel}</span></button></h3>
+          <h3><button type="button" class="wort__knopf" id="k-{b}" aria-expanded="false" aria-controls="w-{b}"><span class="nur-vorlesen">{name}: {titel}</span><span class="wort__ziegel" aria-hidden="true">{b}</span><span class="wort__rest" aria-hidden="true">{name[1:]}</span><span class="wort__kurz" aria-hidden="true">{name}</span><span class="wort__titel" aria-hidden="true">{titel}</span></button></h3>
           <div class="wort__inhalt" id="w-{b}" role="region" aria-labelledby="k-{b}"><div class="wort__innen">
             <dl><dt>Daran merken Sie es</dt><dd>{merkt}</dd><dt>Das machen wir</dt><dd>{tun}</dd></dl>
             <p class="wort__weiter"><a class="knopf knopf--haupt" href="#anfrage" data-thema="{thema}">Termin anfragen</a>{mehr}</p>
@@ -61,7 +61,7 @@ def szene(n, ton, h2, inhalt, alt, mehr=''):
     </div>'''
 film = (szene('holz', 'hell', 'Das A war von Anfang an ein Dachstuhl.', '<p>Er trägt alles, was jetzt kommt.</p>', 'Ein Haus ohne Dach. Der hölzerne Dachstuhl steht frei.')
         + szene('schichten', 'hell', 'Vier Schichten, die später niemand mehr sieht.', '<ol class="schichten">' + ''.join(f'<li data-schicht><strong>{a}</strong> {b}</li>' for a, b in SCHICHTEN) + '</ol>', 'Der Dachstuhl mit Dämmung, Unterdeckbahn und Latten.')
-        + szene('ziegel', 'hell', 'Ziegel für Ziegel.', '<p class="zaehler" aria-label="1.963 Ziegel"><span data-zaehler aria-hidden="true">1.963</span></p><p>So viele liegen auf diesem Haus. <span class="satz">Der erste kam aus dem E.</span></p>', 'Reihe für Reihe rote Dachziegel auf dem Haus.')
+        + szene('ziegel', 'hell', 'Ziegel für Ziegel.', '<p class="zaehler"><span data-zaehler aria-hidden="true">1.963</span><span class="nur-vorlesen">1.963 Ziegel</span></p><p>So viele liegen auf diesem Haus. <span class="satz">Der erste kam aus dem E.</span></p>', 'Reihe für Reihe rote Dachziegel auf dem Haus.')
         + szene('sonne', 'hell', 'Oben macht die Sonne Strom.', '<p>Am 20. März um 12:34 Uhr steht sie in Werther genau senkrecht auf diesem Dach. Strom kommt auch an allen anderen Tagen, sobald es hell ist.</p>', 'Das fertige Dach mit vierzehn Solarmodulen in der Mittagssonne.')
         + szene('amsel', 'hell', 'Abends gehört das Dach der Amsel.', '<p>Sie singt am liebsten vom höchsten Punkt.</p>', 'Eine Amsel sitzt auf dem Schornstein vor der tief stehenden Sonne.')
         + szene('abend', 'dunkel', 'Feierabend.<br>Das Licht kommt vom&nbsp;Dach.', '<p>Der Speicher hat den Strom vom Mittag aufgehoben. Jetzt macht er das Licht an.</p>', 'Das Haus am Abend. In den Fenstern brennt Licht.'))
@@ -201,7 +201,7 @@ html = f'''<!doctype html>
 {SPRITE}
 <a class="skip" href="#leistungen" data-weiter><span>Film </span>überspringen</a>
 
-<div class="standbild" data-standbild>{startbild}</div>
+<div class="standbild" data-standbild role="region" aria-label="Titelbild">{startbild}</div>
 <canvas class="leinwand" data-leinwand data-big-scene aria-hidden="true"></canvas>
 <div class="schleier" data-schleier aria-hidden="true"></div>
 <div class="lader" data-lader aria-hidden="true"><svg viewBox="0 0 120 84"><path class="lader__dach" d="M8 78 60 10l52 68"/><g data-reihen></g></svg></div>
@@ -305,7 +305,7 @@ html = f'''<!doctype html>
   <p class="klein vorlage-hinweis">Vorlage von Bergmann AI. Name, Adresse, Bürozeiten und Zusagen sind Beispielwerte. Haus, Zimmer und Amsel sind am Computer gebaut und zeigen keine echte Baustelle.</p>
 </footer>
 
-<div class="handyleiste" data-handyleiste><a class="knopf knopf--neben" href="{TEL}">{i("telefon")}Anrufen</a><a class="knopf knopf--haupt" href="#anfrage">Termin anfragen</a></div>
+<nav class="handyleiste" data-handyleiste aria-label="Kontakt"><a class="knopf knopf--neben" href="{TEL}">{i("telefon")}Anrufen</a><a class="knopf knopf--haupt" href="#anfrage">Termin anfragen</a></nav>
 
 <script type="application/json" id="berater-daten">
 {json.dumps(CHAT, ensure_ascii=False, indent=1)}
@@ -350,7 +350,7 @@ def recht(datei, titel, inhalt):
   <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   <p class="klein vorlage-hinweis">Vorlage von Bergmann AI. Name und Adresse sind Beispielwerte.</p>
 </footer>
-<div class="handyleiste"><a class="knopf knopf--neben" href="{TEL}">{i("telefon")}Anrufen</a><a class="knopf knopf--haupt" href="index.html#anfrage">Termin anfragen</a></div>
+<nav class="handyleiste" aria-label="Kontakt"><a class="knopf knopf--neben" href="{TEL}">{i("telefon")}Anrufen</a><a class="knopf knopf--haupt" href="index.html#anfrage">Termin anfragen</a></nav>
 </body>
 </html>
 '''

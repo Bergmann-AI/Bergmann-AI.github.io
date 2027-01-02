@@ -44,6 +44,12 @@
     if (form && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { imFormular = e[e.length - 1].isIntersecting; setze(); }, { rootMargin: '-40% 0px -10% 0px' }).observe(form);
   }
 
+  /* Steht der Knopf "Frage stellen" selbst im Bild, tritt der schwebende zurück: nie zwei gleiche auf einmal */
+  function frage() {
+    var b = $('.fragen__chat'); if (!b || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) { html.classList.toggle('frage-im-bild', e[e.length - 1].isIntersecting); }).observe(b);
+  }
+
   /* Fünf Buchstaben, fünf Arbeiten: immer höchstens eine Zeile offen, der rote Ziegel gleitet zum gewählten Buchstaben.
      Mit 3D fährt die Kamera an die Stelle am Haus (film.js), sonst wechselt das Bild dahinter. */
   function haus() {
@@ -148,6 +154,6 @@
   }
 
   if (statisch) $$('img[loading="lazy"]').forEach(function (b) { if (!b.closest('[data-hausbild]')) b.loading = 'eager'; });
-  standbild(); einblenden(); menue(); haus(); formular(); geruest(); anker(); addEventListener('hashchange', anker);
+  standbild(); einblenden(); menue(); frage(); haus(); formular(); geruest(); anker(); addEventListener('hashchange', anker);
   addEventListener('load', function () { setTimeout(function () { html.style.scrollBehavior = ''; }, 120); });      // im Kopf der Seite gesetzt: Wer über einen Link mit # kommt, startet gleich am Ziel
 })();
