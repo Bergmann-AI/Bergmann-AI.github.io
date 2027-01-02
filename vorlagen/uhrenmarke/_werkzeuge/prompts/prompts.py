@@ -61,7 +61,7 @@ The whole picture is evenly and strongly out of focus, like the background of a 
  dict(id='b6', datei='6-arm-leer', titel='Bild 6: Arm ohne Uhr', ziel='Für den Größen-Check mit 38 und 42 mm. Die Uhr setze ich passend darauf.',
   anhang='Nichts Neues, im selben Chat weitermachen', text="""Create a photorealistic image in landscape format 16:9, highest resolution.
 
-View straight down from above. A man's bare left forearm and relaxed hand lie flat on dark matte stone, back of the hand up, exactly horizontal across the frame, fingers pointing left. The wrist is exactly in the centre of the frame. No watch, no jewellery, no sleeve, no tattoo, no tan line. Natural skin with pores, fine hair and veins, five natural fingers.
+View straight down from above. A man's bare left forearm and relaxed hand lie flat on dark matte stone, back of the hand up, exactly horizontal across the frame. The forearm enters from the left edge, the fingers point to the right. The wrist is exactly in the centre of the frame. No watch, no jewellery, no sleeve, no tattoo, no tan line. Natural skin with pores, fine hair and veins, five natural fingers.
 
 Soft, even daylight from the upper left, gentle shadow, neutral colours. Everything sharp. No text, no watermark, no other objects."""),
 ]
@@ -107,7 +107,7 @@ The camera is locked off on a tripod and does not move at all. City, sky, pool a
 His face and suit stay exactly as in the source image. The watch has a petrol-blue dial, white markers, an orange seconds hand and a steel bracelet.
 
 {ENDE}"""),
- dict(id='c4', datei='clip-4-handgelenk', titel='Clip 4: Nah an die Uhr', start='Bild 3', sek='6', ziel='Danach übernimmt die echte 3D-Uhr.', text=f"""Very slow, smooth dolly-in towards the watch, constant gentle speed, soft start and soft stop. The hand stays almost still, with only a tiny natural movement. The city lights in the background shimmer softly and the light moves slowly across the steel.
+ dict(id='c4', datei='clip-4-handgelenk', titel='Clip 4: Nah an die Uhr', start='Bild 4', sek='6', ziel='Startet bei Nacht, weil es im Film vorher dunkel wird. Danach übernimmt die echte 3D-Uhr.', text=f"""Very slow, smooth dolly-in towards the watch, constant gentle speed, soft start and soft stop. The hand stays almost still, with only a tiny natural movement. The city lights in the background shimmer softly and the light moves slowly across the steel.
 
 Keep the watch exactly as in the source image: same dial, same logo and text, same markers, same hands at the same position, same bracelet.
 

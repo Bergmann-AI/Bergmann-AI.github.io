@@ -3,7 +3,8 @@
   python uhr.py --blick vorne --blatt petrol --out uhr.png --breite 1600 --hoehe 2000 --samples 128
 
 Braucht ein Python mit Blender als Modul:  pip install bpy numpy pillow shapely
-Blicke: vorne, schraeg, seite, nah      Blätter: petrol, champagner, anthrazit
+Blicke: vorne, schraeg, seite, nah, oben      Blätter: petrol, champagner, anthrazit
+--weit legt das Band um ein breites Handgelenk (Ansicht oben für den Größen-Check)
 """
 import argparse, math, os, sys
 import bpy, bmesh
@@ -19,6 +20,7 @@ BLATT = {                       # Mitte, Rand (linear)
     'anthrazit':  ((0.100, 0.100, 0.105), (0.018, 0.018, 0.020)),
 }
 Z_BLATT = 1.7
+BAND_BOGEN = 15.0                # Radius des ersten Bogens im Band; mit --weit 37 (Handgelenk bis 78 mm)
 
 
 # ---------- Netz-Helfer ----------
@@ -324,8 +326,9 @@ def glas(M):
     drehteil('Glas', p, [M['glas']])
 
 
-def bandweg(s, y0=24.0, phi0=math.radians(-36), r1=15.0):
+def bandweg(s, y0=24.0, phi0=math.radians(-36), r1=None):
     """Mittellinie des Bands ab dem Horn: erst enger Bogen über das Handgelenk, dann weiter Bogen bis zur Schließe."""
+    r1 = r1 or BAND_BOGEN
     r2 = y0 + r1 * (math.sin(phi0) + 1)
     l1 = r1 * (phi0 + math.pi / 2)
     y, z = y0, 2.1 + neigung(y0) - 1.35
@@ -429,6 +432,7 @@ BLICKE = {      # Kamera-Ort, Ziel, Brennweite
     'schraeg': ((-165, -60, 262), (2, 0, -10), 150),
     'seite':   ((285, 40, 120), (0, 0, -18), 140),
     'nah':     ((-46, -58, 150), (1.5, 1.5, 1.5), 110),
+    'oben':    ((0, 0, 420), (0, 0, 0), 180),
 }
 
 
@@ -475,8 +479,9 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--blick', default='vorne', choices=BLICKE); a.add_argument('--blatt', default='petrol', choices=BLATT)
     a.add_argument('--out', default='uhr.png'); a.add_argument('--breite', type=int, default=1600); a.add_argument('--hoehe', type=int, default=2000)
-    a.add_argument('--samples', type=int, default=128); a.add_argument('--blend')
+    a.add_argument('--samples', type=int, default=128); a.add_argument('--blend'); a.add_argument('--weit', action='store_true')
     o = a.parse_args()
+    if o.weit: BAND_BOGEN = 37.0
     bauen(o.blatt); studio(o.blick, o.breite, o.hoehe, o.samples)
     if o.blend: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(o.blend))
     bpy.context.scene.render.filepath = os.path.abspath(o.out)

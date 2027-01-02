@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="de" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Uhrenmarke Vorlage: Stahluhren, in 3D zusammengestellt</title>
+  <meta name="description" content="Vorlage für eine Uhrenmarke: Film, der beim Scrollen rückwärts läuft, Stahluhr zum Drehen in 3D, Gravur, Größen-Check für 38 und 42 mm und Anfrage.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#061a1f">
+  <link rel="preload" href="assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/berater.css">
+  <script>
+    /* Vor dem ersten Zeichnen: Film oder Standbilder? Ohne Film (wenig Bewegung gewünscht, Datensparmodus, ?statisch) zeigt die Seite dieselben Stationen als Bilder. */
+    (function () {
+      var d = document.documentElement, q = location.search, c = navigator.connection || {};
+      var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]statisch\b/.test(q);
+      var test = navigator.webdriver && !/[?&]effekt\b/.test(q);
+      d.classList.add('js');
+      if (!ruhig && !test) d.classList.add('bewegt');
+      if (!ruhig && !test && !c.saveData && !/2g/.test(c.effectiveType || '')) d.classList.add('film-an');
+    })();
+  </script>
+</head>
+<body>
+<!--
+  VORLAGE "Uhrenmarke" – Uhrenmarke mit Scroll-Film, 3D-Uhr und Größen-Check.
+  Bilder und Clips: Dateien mit dem festen Namen in _werkzeuge/medien/eingang legen, dann _werkzeuge/medien/einbauen.py starten.
+  Alles zwischen <!- medien:… -> und <!- /medien -> schreibt dieses Werkzeug. Bitte dort nichts von Hand ändern.
+  Marke, Modelle, Maße und Preise sind Beispielwerte. Anleitung: README.md
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-zeichen" viewBox="0 0 24 20"><path d="M0.18 19.48L11.35 0.00L11.86 0.14L2.03 20.00ZM11.55 0.00L23.58 19.28L21.17 20.00L11.05 0.15ZM2.77 15.90L10.88 11.81L11.26 12.50L3.66 17.55ZM11.24 11.80L16.09 14.67L16.02 14.81L10.90 12.51Z"/></symbol>
+  <symbol id="i-wort" viewBox="0 0 244.5 20"><path d="M4.4 0H8.1Q10.1 0 11.6 0.6Q13.1 1.1 13.8 2.2Q14.6 3.3 14.6 4.8Q14.6 6.1 14.2 7Q13.7 7.9 12.9 8.4Q12.2 8.9 11.4 9.1Q12.9 9.3 14 10.1Q15.1 10.8 15.7 11.9Q16.3 13.1 16.3 14.6Q16.3 16.2 15.5 17.5Q14.6 18.7 13 19.3Q11.4 20 9.2 20H6.1Q6.1 20 6.2 19.7Q6.2 19.4 6.2 19.2Q6.2 18.9 6.2 18.9H8.7Q10.1 18.9 11.2 18.4Q12.2 17.9 12.7 16.8Q13.3 15.8 13.3 14.3Q13.3 12.8 12.7 11.9Q12.2 10.9 11.3 10.4Q10.5 9.9 9.4 9.6Q8.4 9.4 7.4 9.4V9.2Q8 9.2 8.8 9Q9.5 8.8 10.2 8.4Q10.9 8 11.3 7.2Q11.7 6.3 11.7 5.1Q11.7 3.7 11.2 2.8Q10.8 1.9 9.9 1.5Q9 1 7.7 1H4.7Q4.7 1 4.6 0.8Q4.6 0.5 4.5 0.3Q4.4 0 4.4 0ZM6.4 0V20H3.7V0ZM3.8 17.9V20H1.5L1.6 19.7Q1.6 19.7 1.8 19.7Q1.9 19.7 1.9 19.7Q2.7 19.7 3.2 19.2Q3.7 18.7 3.7 17.9ZM3.8 2.1H3.7Q3.7 1.3 3.2 0.8Q2.7 0.3 1.9 0.3Q1.9 0.3 1.8 0.3Q1.6 0.3 1.6 0.3L1.5 0H3.8ZM27.7 0V20H25V0ZM35.3 19 35.6 20H27.6V19ZM34.2 9.7V10.6H27.6V9.7ZM35.5 0V1H27.6V0ZM37.2 15 35.7 20H30.6L31.7 19Q33.1 19 34.1 18.5Q35.1 18 35.8 17.1Q36.5 16.2 36.9 15ZM34.2 10.6V12.7H33.9V12.4Q33.9 11.7 33.4 11.1Q32.9 10.6 32.2 10.6V10.6ZM34.2 7.5V9.7H32.2V9.7Q32.9 9.6 33.4 9.1Q33.9 8.6 33.9 7.9V7.5ZM35.5 0.9V3.5H35.2V3.1Q35.2 2.2 34.6 1.6Q34 1 33.1 1V0.9ZM35.5 -0.5V0.3L32 0Q32.6 0 33.3 -0.1Q34 -0.2 34.6 -0.3Q35.2 -0.4 35.5 -0.5ZM25.1 17.9V20H22.8V19.7Q22.8 19.7 23 19.7Q23.2 19.7 23.2 19.7Q23.9 19.7 24.5 19.2Q25 18.7 25 17.9ZM25.1 2.1H25Q25 1.3 24.5 0.8Q23.9 0.3 23.2 0.3Q23.2 0.3 23 0.3Q22.9 0.3 22.9 0.3L22.8 0H25.1ZM48.1 0H52Q53.3 0 54.4 0.3Q55.5 0.7 56.3 1.4Q57.1 2 57.5 3Q58 4 58 5.4Q58 6.7 57.4 7.9Q56.8 9.2 55.7 10Q54.6 10.8 53.2 10.8Q53.8 11.1 54.4 11.7Q55.1 12.4 55.5 13Q55.5 13 55.9 13.5Q56.2 14.1 56.8 14.8Q57.3 15.6 57.9 16.3Q58.4 17.1 58.9 17.5Q59.4 18.2 60 18.7Q60.5 19.2 61.2 19.4Q61.8 19.7 62.6 19.7V20H60.6Q59.3 20 58.2 19.6Q57.1 19.3 56.4 18.7Q55.6 18.1 55.1 17.3Q54.9 17.1 54.6 16.6Q54.2 16.1 53.8 15.4Q53.3 14.7 52.9 14Q52.5 13.3 52.2 12.8Q51.9 12.3 51.8 12.1Q51.3 11.4 50.7 10.8Q50.1 10.3 49.4 10.2V9.9Q49.4 9.9 49.8 10Q50.2 10 50.7 9.9Q51.4 9.9 52.3 9.7Q53.1 9.5 53.8 8.8Q54.5 8.1 54.9 6.9Q54.9 6.6 55 6.1Q55 5.7 55 5.3Q55 3.3 54 2.2Q53.1 1.1 51.5 1Q50.9 1 50.1 1Q49.4 1 48.9 1Q48.4 1 48.3 1Q48.3 1 48.3 0.7Q48.2 0.5 48.1 0.2Q48.1 0 48.1 0ZM48.4 0V20H45.8V0ZM45.9 17.9V20H43.6V19.7Q43.6 19.7 43.8 19.7Q43.9 19.7 43.9 19.7Q44.7 19.7 45.2 19.2Q45.7 18.7 45.8 17.9ZM45.9 2.1H45.8Q45.7 1.3 45.2 0.8Q44.7 0.3 43.9 0.3Q43.9 0.3 43.8 0.3Q43.6 0.3 43.6 0.3V0H45.9ZM48.3 17.9H48.4Q48.4 18.7 49 19.2Q49.5 19.7 50.3 19.7Q50.3 19.7 50.4 19.7Q50.6 19.7 50.6 19.7V20H48.3ZM86.4 12V16.7Q85.7 17.6 84.5 18.4Q83.3 19.3 81.6 19.8Q79.9 20.4 77.7 20.4Q74.6 20.4 72.3 19.1Q69.9 17.8 68.6 15.5Q67.3 13.1 67.3 10Q67.3 6.9 68.6 4.5Q69.9 2.2 72.3 0.9Q74.6 -0.4 77.8 -0.4Q79.3 -0.4 80.7 -0.2Q82 0.1 83.1 0.5Q84.2 0.9 85 1.4L85.4 5.7H85.2Q84.7 4 83.7 2.8Q82.7 1.7 81.3 1.1Q79.8 0.6 78.1 0.6Q75.7 0.6 73.9 1.7Q72.2 2.9 71.2 5Q70.3 7.2 70.3 10.1Q70.3 12.9 71.2 15Q72.1 17.1 73.8 18.2Q75.5 19.4 77.9 19.4Q79 19.4 80.1 19.1Q81.2 18.8 82.2 18.2Q83.1 17.7 83.7 16.8L83.8 12Q83.8 10.7 82.3 10.7H81.9V10.4H88.3V10.7H87.8Q86.3 10.7 86.4 12ZM114.1 -0.4 114.4 1.9 106.8 17.5Q106.8 17.5 106.5 18Q106.3 18.5 106 19.1Q105.8 19.8 105.7 20.5H105.5L104.8 18.4ZM96 17.9V20H92.8V19.7Q92.8 19.7 93 19.7Q93.3 19.7 93.3 19.7Q94 19.7 94.6 19.2Q95.2 18.8 95.3 17.9ZM96.9 18.4Q96.9 18.4 96.9 18.4Q96.9 18.5 96.9 18.5Q96.9 19 97.3 19.4Q97.6 19.7 98.1 19.7H98.5V20H96.7V18.4ZM97.6 -0.4H97.8L98.5 1.7L96.8 20H95.1ZM97.8 -0.4 106.4 16.6 105.5 20.5 97.2 4ZM114.4 -0.4 116.9 20H113.9L112.4 4.1L114.1 -0.4ZM116.1 17.9H116.7Q116.8 18.8 117.4 19.2Q118 19.7 118.8 19.7Q118.8 19.7 119 19.7Q119.2 19.7 119.2 19.7V20H116.1ZM113.8 18.4H114V20H112.2V19.7H112.7Q113.1 19.7 113.5 19.4Q113.8 19 113.8 18.5Q113.8 18.5 113.8 18.4Q113.8 18.4 113.8 18.4ZM133.3 -0.5 142.1 19.8H138.7L132.4 3.2ZM127.2 17.9Q127 18.5 127.1 18.9Q127.3 19.3 127.6 19.5Q127.9 19.7 128.3 19.7H128.5V20H122.7V19.7Q122.7 19.7 122.8 19.7Q122.9 19.7 122.9 19.7Q123.6 19.7 124.3 19.3Q125 18.9 125.4 17.9ZM133.3 -0.5 133.5 2 126.4 19.9H124.5L131.9 2.7Q131.9 2.7 132.1 2.3Q132.3 1.9 132.5 1.4Q132.7 0.8 132.9 0.3Q133.1 -0.2 133.1 -0.5ZM137 12.5V13.5H128.3V12.5ZM138 17.9H141.2Q141.7 18.9 142.4 19.3Q143.1 19.7 143.7 19.7Q143.7 19.7 143.9 19.7Q144 19.7 144 19.7V20H136.7V19.7H136.9Q137.5 19.7 137.9 19.2Q138.3 18.8 138 17.9ZM150.7 -0.4 167.8 17.2 168.1 20.4 150.9 2.8ZM150.7 18V20H148.4V19.7Q148.4 19.7 148.6 19.7Q148.9 19.7 148.9 19.7Q149.6 19.7 150.1 19.2Q150.7 18.7 150.7 18ZM152.9 18Q152.9 18.7 153.4 19.2Q153.9 19.7 154.6 19.7Q154.7 19.7 154.9 19.7Q155.2 19.7 155.2 19.7V20H152.8V18ZM150.7 -0.4 152.9 2.1 152.9 20H150.7V3.1Q150.7 1.6 150.5 0.6Q150.4 -0.4 150.4 -0.4ZM168.1 0V16.7Q168.1 17.7 168.1 18.6Q168.2 19.4 168.3 19.9Q168.3 20.4 168.3 20.4H168.1L165.9 17.9V0ZM170.3 0V0.3Q170.3 0.3 170.1 0.3Q169.8 0.3 169.8 0.3Q169.1 0.3 168.6 0.8Q168.1 1.3 168.1 2H168V0ZM163.5 0H165.9V2H165.9Q165.8 1.3 165.3 0.8Q164.8 0.3 164.1 0.3Q164.1 0.3 163.8 0.3Q163.6 0.3 163.5 0.3ZM178.6 -0.4 195.8 17.2 196.1 20.4 178.9 2.8ZM178.7 18V20H176.3V19.7Q176.3 19.7 176.6 19.7Q176.9 19.7 176.9 19.7Q177.6 19.7 178.1 19.2Q178.6 18.7 178.6 18ZM180.9 18Q180.9 18.7 181.4 19.2Q181.9 19.7 182.6 19.7Q182.6 19.7 182.9 19.7Q183.1 19.7 183.1 19.7V20H180.8V18ZM178.6 -0.4 180.8 2.1 180.9 20H178.6V3.1Q178.6 1.6 178.5 0.6Q178.3 -0.4 178.3 -0.4ZM196 0V16.7Q196 17.7 196.1 18.6Q196.2 19.4 196.2 19.9Q196.3 20.4 196.3 20.4H196.1L193.8 17.9V0ZM198.3 0V0.3Q198.3 0.3 198.1 0.3Q197.8 0.3 197.8 0.3Q197.1 0.3 196.6 0.8Q196.1 1.3 196 2H195.9V0ZM191.5 0H193.9V2H193.8Q193.8 1.3 193.3 0.8Q192.8 0.3 192.1 0.3Q192.1 0.3 191.8 0.3Q191.5 0.3 191.5 0.3ZM220.5 -0.5 229.3 19.8H225.9L219.6 3.2ZM214.4 17.9Q214.2 18.5 214.3 18.9Q214.5 19.3 214.8 19.5Q215.1 19.7 215.5 19.7H215.7V20H209.9V19.7Q209.9 19.7 210 19.7Q210.1 19.7 210.1 19.7Q210.8 19.7 211.5 19.3Q212.2 18.9 212.6 17.9ZM220.5 -0.5 220.7 2 213.6 19.9H211.7L219.1 2.7Q219.1 2.7 219.3 2.3Q219.5 1.9 219.7 1.4Q219.9 0.8 220.1 0.3Q220.3 -0.2 220.3 -0.5ZM224.2 12.5V13.5H215.5V12.5ZM225.2 17.9H228.4Q228.9 18.9 229.6 19.3Q230.3 19.7 230.9 19.7Q230.9 19.7 231.1 19.7Q231.2 19.7 231.2 19.7V20H223.9V19.7H224.1Q224.7 19.7 225.1 19.2Q225.5 18.8 225.2 17.9ZM240.8 0V20H238.2V0ZM238.3 17.9V20H236V19.7Q236 19.7 236.2 19.7Q236.3 19.7 236.3 19.7Q237.1 19.7 237.6 19.2Q238.1 18.7 238.2 17.9ZM238.3 2.1H238.2Q238.1 1.3 237.6 0.8Q237.1 0.3 236.3 0.3Q236.3 0.3 236.2 0.3Q236 0.3 236 0.3V0H238.3ZM240.7 17.9H240.8Q240.9 18.7 241.4 19.2Q241.9 19.7 242.7 19.7Q242.7 19.7 242.8 19.7Q243 19.7 243 19.7V20H240.7ZM240.7 2.1V0H243V0.3Q243 0.3 242.8 0.3Q242.7 0.3 242.7 0.3Q241.9 0.3 241.4 0.8Q240.9 1.3 240.8 2.1Z"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-weg" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-auf" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+</svg>
+<a class="sprung" href="#uhren">Film überspringen</a>
+
+<header class="kopf" data-kopf>
+  <div class="kopf__reihe wrap">
+    <button class="kopf__menue" type="button" aria-haspopup="dialog" data-menue-auf>Menü</button>
+    <nav class="kopf__nav" aria-label="Hauptnavigation">
+      <a href="#uhren">Uhren</a>
+      <a href="#gestalten">Selbst gestalten</a>
+      <a href="#groesse">Größe finden</a>
+    </nav>
+    <a class="kopf__marke" href="#top" aria-label="Bergmann AI, zum Anfang">
+      <svg class="marke-zeichen" aria-hidden="true"><use href="#i-zeichen"/></svg>
+      <svg class="marke-wort" aria-hidden="true"><use href="#i-wort"/></svg>
+    </a>
+    <div class="kopf__rechts">
+      <button class="kopf__frage" type="button" data-berater-open>Frage stellen</button>
+      <a class="kopf__wahl" href="#anfrage">Auswahl <span class="zahl" data-wahl-zahl>0</span></a>
+    </div>
+  </div>
+</header>
+
+<dialog class="menue" id="menue" aria-label="Menü">
+  <button class="menue__zu" type="button" data-menue-zu>Schließen</button>
+  <nav aria-label="Menü">
+    <a href="#uhren">Uhren</a>
+    <a href="#gestalten">Selbst gestalten</a>
+    <a href="#groesse">Größe finden</a>
+    <a href="#anfrage">Anfrage</a>
+  </nav>
+  <button class="knopf knopf--leise" type="button" data-berater-open data-menue-zu>Frage stellen</button>
+</dialog>
+
+<main>
+  <!-- ==================== Film: beginnt unter Wasser und läuft beim Scrollen zurück ==================== -->
+  <section class="film" id="top" data-film data-big-scene aria-label="Film: Ein Abend läuft rückwärts">
+    <div class="film__buehne">
+      <video class="film__video" muted playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+
+      <div class="station station--1" data-station>
+        <div class="station__bild">
+          <!-- medien:1-start -->
+          <picture>
+            <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/1-start-hoch-480.avif 480w, assets/img/1-start-hoch-720.avif 720w, assets/img/1-start-hoch-1080.avif 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/1-start-hoch-480.webp 480w, assets/img/1-start-hoch-720.webp 720w, assets/img/1-start-hoch-1080.webp 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source type="image/avif" srcset="assets/img/1-start-960.avif 960w, assets/img/1-start-1440.avif 1440w, assets/img/1-start-1920.avif 1920w" sizes="max(100vw, 178vh)">
+            <img src="assets/img/1-start-1920.webp" srcset="assets/img/1-start-960.webp 960w, assets/img/1-start-1440.webp 1440w, assets/img/1-start-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" fetchpriority="high" decoding="async" alt="Platzhalter: Gliederpuppe unter Wasser mit der Uhr am Handgelenk, darüber die Stadt am Abend">
+          </picture>
+          <p class="hinweis">Platzhalter: hier kommt Bild 1 hin</p>
+          <!-- /medien -->
+        </div>
+        <div class="station__ebene"><div class="wrap">
+          <div class="station__text">
+            <h1>Die Stahluhr, die den Abend zurückdreht</h1>
+            <p><span class="nur-film">Beim Scrollen läuft der Film rückwärts: aus dem Wasser bis an den Beckenrand. </span>Automatikwerk, 42 mm, wasserdicht bis 10 bar.</p>
+            <a class="knopf" href="#gestalten">Uhr zusammenstellen</a>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="station station--2" data-station>
+        <div class="station__bild">
+          <!-- medien:2-beckenrand -->
+          <picture>
+            <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/2-beckenrand-hoch-480.avif 480w, assets/img/2-beckenrand-hoch-720.avif 720w, assets/img/2-beckenrand-hoch-1080.avif 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/2-beckenrand-hoch-480.webp 480w, assets/img/2-beckenrand-hoch-720.webp 720w, assets/img/2-beckenrand-hoch-1080.webp 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source type="image/avif" srcset="assets/img/2-beckenrand-960.avif 960w, assets/img/2-beckenrand-1440.avif 1440w, assets/img/2-beckenrand-1920.avif 1920w" sizes="max(100vw, 178vh)">
+            <img src="assets/img/2-beckenrand-1920.webp" srcset="assets/img/2-beckenrand-960.webp 960w, assets/img/2-beckenrand-1440.webp 1440w, assets/img/2-beckenrand-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" loading="lazy" decoding="async" alt="Platzhalter: Gliederpuppe am Rand eines Dachpools, dahinter die Stadt am Abend">
+          </picture>
+          <p class="hinweis">Platzhalter: hier kommt Bild 2 hin</p>
+          <!-- /medien -->
+        </div>
+        <div class="station__ebene"><div class="wrap">
+          <div class="station__text">
+            <h2>Sie geht mit ins Wasser</h2>
+            <p>Wasserdicht bis 10 bar. Zum Schwimmen und Schnorcheln bleibt sie am Handgelenk.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="station station--3" data-station>
+        <div class="station__bild">
+          <!-- medien:3-handgelenk-abend -->
+          <picture>
+            <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/3-handgelenk-abend-hoch-480.avif 480w, assets/img/3-handgelenk-abend-hoch-720.avif 720w, assets/img/3-handgelenk-abend-hoch-1080.avif 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/3-handgelenk-abend-hoch-480.webp 480w, assets/img/3-handgelenk-abend-hoch-720.webp 720w, assets/img/3-handgelenk-abend-hoch-1080.webp 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source type="image/avif" srcset="assets/img/3-handgelenk-abend-960.avif 960w, assets/img/3-handgelenk-abend-1440.avif 1440w, assets/img/3-handgelenk-abend-1920.avif 1920w" sizes="max(100vw, 178vh)">
+            <img src="assets/img/3-handgelenk-abend-1920.webp" srcset="assets/img/3-handgelenk-abend-960.webp 960w, assets/img/3-handgelenk-abend-1440.webp 1440w, assets/img/3-handgelenk-abend-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" loading="lazy" decoding="async" alt="Platzhalter: Uhr am Handgelenk einer Gliederpuppe am Abend">
+          </picture>
+          <p class="hinweis">Platzhalter: hier kommt Bild 3 hin</p>
+          <!-- /medien -->
+        </div>
+        <div class="station__bild station__bild--nacht" data-nacht>
+          <!-- medien:4-handgelenk-nacht -->
+          <picture>
+            <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/4-handgelenk-nacht-hoch-480.avif 480w, assets/img/4-handgelenk-nacht-hoch-720.avif 720w, assets/img/4-handgelenk-nacht-hoch-1080.avif 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/4-handgelenk-nacht-hoch-480.webp 480w, assets/img/4-handgelenk-nacht-hoch-720.webp 720w, assets/img/4-handgelenk-nacht-hoch-1080.webp 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+            <source type="image/avif" srcset="assets/img/4-handgelenk-nacht-960.avif 960w, assets/img/4-handgelenk-nacht-1440.avif 1440w, assets/img/4-handgelenk-nacht-1920.avif 1920w" sizes="max(100vw, 178vh)">
+            <img src="assets/img/4-handgelenk-nacht-1920.webp" srcset="assets/img/4-handgelenk-nacht-960.webp 960w, assets/img/4-handgelenk-nacht-1440.webp 1440w, assets/img/4-handgelenk-nacht-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" loading="lazy" decoding="async" alt="Platzhalter: Uhr am Handgelenk einer Gliederpuppe bei Nacht">
+          </picture>
+          <p class="hinweis">Platzhalter: hier kommt Bild 4 hin</p>
+          <!-- /medien -->
+        </div>
+        <div class="station__ebene"><div class="wrap">
+          <div class="station__text">
+            <h2>Im Dunkeln leuchtet die Zeit</h2>
+            <p>Zeiger und Stundenmarken speichern das Licht des Tages. Drehen Sie den Abend zur Nacht.</p>
+            <div class="licht">
+              <span aria-hidden="true">Abend</span>
+              <input type="range" id="licht" min="0" max="100" step="1" value="0" aria-label="Licht von Abend bis Nacht" aria-valuetext="Abend" data-licht>
+              <span aria-hidden="true">Nacht</span>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="film__fuss wrap">
+        <a class="film__weiter" href="#uhren">Direkt zu den Uhren</a>
+        <p class="film__zeit" aria-hidden="true" data-filmzeit>22:10:12</p>
+      </div>
+      <p class="hinweis film__hinweis" data-film-hinweis hidden></p>
+    </div>
+  </section>
+
+  <!-- ==================== Kollektion ==================== -->
+  <section class="uhren" id="uhren" aria-labelledby="t-uhren">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <h2 id="t-uhren">Drei Zifferblätter, eine Uhr</h2>
+        <p>Gehäuse, Werk und Band sind gleich. Sie wählen die Farbe. Jede kostet <strong>1.290&nbsp;€</strong> <span class="beispiel">(Beispielpreis)</span>.</p>
+      </div>
+      <ul class="uhren__reihe" role="list">
+        <li class="uhr" data-uhr="petrol" data-name="Blaue Stunde" data-farbe="Petrol" data-preis="1290">
+          <div class="uhr__bild"><!-- uhr:petrol --><picture><source type="image/avif" srcset="assets/img/uhr-petrol-480.avif 480w, assets/img/uhr-petrol-800.avif 800w, assets/img/uhr-petrol-1200.avif 1200w" sizes="(min-width: 760px) 27vw, 78vw"><img src="assets/img/uhr-petrol-800.webp" srcset="assets/img/uhr-petrol-480.webp 480w, assets/img/uhr-petrol-800.webp 800w, assets/img/uhr-petrol-1200.webp 1200w" sizes="(min-width: 760px) 27vw, 78vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Blaue Stunde: Stahluhr mit Zifferblatt in Petrol, von vorne"></picture></div>
+          <h3>Blaue Stunde</h3>
+          <p>Zifferblatt in Petrol, weiße Schrift</p>
+          <a class="knopf knopf--leise" href="#gestalten" data-waehle="petrol">In 3D ansehen<span class="nur-ton">: Blaue Stunde</span></a>
+        </li>
+        <li class="uhr" data-uhr="champagner" data-name="Goldene Stunde" data-farbe="Champagner" data-preis="1290">
+          <div class="uhr__bild"><!-- uhr:champagner --><picture><source type="image/avif" srcset="assets/img/uhr-champagner-480.avif 480w, assets/img/uhr-champagner-800.avif 800w, assets/img/uhr-champagner-1200.avif 1200w" sizes="(min-width: 760px) 27vw, 78vw"><img src="assets/img/uhr-champagner-800.webp" srcset="assets/img/uhr-champagner-480.webp 480w, assets/img/uhr-champagner-800.webp 800w, assets/img/uhr-champagner-1200.webp 1200w" sizes="(min-width: 760px) 27vw, 78vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Goldene Stunde: Stahluhr mit Zifferblatt in Champagner, von vorne"></picture></div>
+          <h3>Goldene Stunde</h3>
+          <p>Zifferblatt in Champagner, schwarze Schrift</p>
+          <a class="knopf knopf--leise" href="#gestalten" data-waehle="champagner">In 3D ansehen<span class="nur-ton">: Goldene Stunde</span></a>
+        </li>
+        <li class="uhr" data-uhr="anthrazit" data-name="Mitternacht" data-farbe="Anthrazit" data-preis="1290">
+          <div class="uhr__bild"><!-- uhr:anthrazit --><picture><source type="image/avif" srcset="assets/img/uhr-anthrazit-480.avif 480w, assets/img/uhr-anthrazit-800.avif 800w, assets/img/uhr-anthrazit-1200.avif 1200w" sizes="(min-width: 760px) 27vw, 78vw"><img src="assets/img/uhr-anthrazit-800.webp" srcset="assets/img/uhr-anthrazit-480.webp 480w, assets/img/uhr-anthrazit-800.webp 800w, assets/img/uhr-anthrazit-1200.webp 1200w" sizes="(min-width: 760px) 27vw, 78vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Mitternacht: Stahluhr mit Zifferblatt in Anthrazit, von vorne"></picture></div>
+          <h3>Mitternacht</h3>
+          <p>Zifferblatt in Anthrazit, weiße Schrift</p>
+          <a class="knopf knopf--leise" href="#gestalten" data-waehle="anthrazit">In 3D ansehen<span class="nur-ton">: Mitternacht</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== Selbst gestalten: 3D-Uhr vor der Kulisse ==================== -->
+  <section class="gestalten" id="gestalten" aria-labelledby="t-gestalten">
+    <div class="buehne" data-buehne>
+      <div class="buehne__kulisse">
+        <!-- medien:5-kulisse -->
+        <picture>
+          <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/5-kulisse-hoch-480.avif 480w, assets/img/5-kulisse-hoch-720.avif 720w, assets/img/5-kulisse-hoch-1080.avif 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+          <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/5-kulisse-hoch-480.webp 480w, assets/img/5-kulisse-hoch-720.webp 720w, assets/img/5-kulisse-hoch-1080.webp 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+          <source type="image/avif" srcset="assets/img/5-kulisse-960.avif 960w, assets/img/5-kulisse-1440.avif 1440w, assets/img/5-kulisse-1920.avif 1920w" sizes="(min-width: 1000px) max(63vw, 178vh), 100vw">
+          <img src="assets/img/5-kulisse-1920.webp" srcset="assets/img/5-kulisse-960.webp 960w, assets/img/5-kulisse-1440.webp 1440w, assets/img/5-kulisse-1920.webp 1920w" sizes="(min-width: 1000px) max(63vw, 178vh), 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Platzhalter: Unscharfe Lichter einer Stadt bei Nacht über dunklem Wasser">
+        </picture>
+        <p class="hinweis">Platzhalter: hier kommt Bild 5 hin</p>
+        <!-- /medien -->
+        <video class="buehne__video" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" data-kulisse></video>
+      </div>
+      <img class="buehne__still" data-still src="assets/img/uhr-petrol-800.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Blaue Stunde: Stahluhr mit Zifferblatt in Petrol">
+      <canvas class="buehne__3d" data-3d tabindex="0" role="img" aria-label="Ihre Uhr in 3D. Mit den Pfeiltasten drehen."></canvas>
+      <div class="buehne__fuss">
+        <fieldset>
+          <legend class="nur-ton">Ansicht der Uhr</legend>
+          <div class="wahl wahl--dunkel">
+          <label><input type="radio" name="blick" value="dreid" checked><span>3D</span></label>
+          <label><input type="radio" name="blick" value="seite"><span>Seite</span></label>
+          <label><input type="radio" name="blick" value="rueck"><span>Rückseite</span></label>
+          <label><input type="radio" name="blick" value="zerlegt"><span>Zerlegt</span></label>
+          </div>
+        </fieldset>
+        <p class="buehne__ziehen">Zum Drehen ziehen</p>
+      </div>
+      <button class="buehne__pause" type="button" aria-label="Hintergrund anhalten" data-pause hidden><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div>
+
+    <form class="tafel" data-gestalten novalidate>
+      <h2 id="t-gestalten">Stellen Sie Ihre Uhr zusammen</h2>
+
+      <fieldset class="blaetter">
+        <legend>Zifferblatt: <span data-farbname>Petrol</span></legend>
+        <label><input type="radio" name="sorte" value="petrol" checked><img class="blatt" src="assets/img/blatt-petrol.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><span class="blaetter__name">Blaue Stunde</span></label>
+        <label><input type="radio" name="sorte" value="champagner"><img class="blatt" src="assets/img/blatt-champagner.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><span class="blaetter__name">Goldene Stunde</span></label>
+        <label><input type="radio" name="sorte" value="anthrazit"><img class="blatt" src="assets/img/blatt-anthrazit.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><span class="blaetter__name">Mitternacht</span></label>
+      </fieldset>
+
+      <div class="feld">
+        <fieldset>
+          <legend>Durchmesser</legend>
+          <div class="wahl">
+          <label><input type="radio" name="groesse" value="38"><span>38 mm</span></label>
+          <label><input type="radio" name="groesse" value="42" checked><span>42 mm</span></label>
+          </div>
+        </fieldset>
+        <a class="link" href="#groesse">Welche Größe passt mir?</a>
+      </div>
+
+      <div class="feld">
+        <label for="gravur">Gravur auf der Rückseite (freiwillig)</label>
+        <input type="text" id="gravur" name="gravur" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="gravur-rest" data-gravur>
+        <p class="feld__hilfe" id="gravur-rest" data-gravur-rest>Bis zu 20 Zeichen, zum Beispiel ein Datum</p>
+      </div>
+
+      <div class="tafel__kauf">
+        <p class="preis"><span data-summe>1.290&nbsp;€</span> <span class="beispiel">Beispielpreis inkl. MwSt.</span></p>
+        <button class="knopf knopf--breit" type="submit" data-dazu>In die Auswahl legen</button>
+        <p class="tafel__meldung" role="status" data-meldung></p>
+      </div>
+
+      <details class="daten">
+        <summary>Daten der Uhr <svg class="ico" aria-hidden="true"><use href="#i-auf"/></svg></summary>
+        <dl>
+          <div><dt>Gehäuse</dt><dd>Edelstahl, gebürstet und poliert</dd></div>
+          <div><dt>Werk</dt><dd>Automatik, zu sehen in der Ansicht „Zerlegt“</dd></div>
+          <div><dt>Glas</dt><dd>Saphirglas</dd></div>
+          <div><dt>Band</dt><dd>Edelstahl mit Faltschließe</dd></div>
+          <div><dt>Wasserdicht</dt><dd>bis 10 bar</dd></div>
+        </dl>
+        <p class="beispiel">Beispielwerte dieser Vorlage</p>
+      </details>
+    </form>
+  </section>
+
+  <!-- ==================== Größen-Check ==================== -->
+  <section class="groesse" id="groesse" aria-labelledby="t-groesse">
+    <div class="wrap groesse__raster">
+      <div class="groesse__text">
+        <h2 id="t-groesse">38 oder 42 mm? Probieren Sie es an.</h2>
+        <p>Legen Sie ein Maßband eng um Ihr Handgelenk und stellen Sie den Wert ein. Die Uhr liegt dann im richtigen Verhältnis auf dem Arm.</p>
+        <div class="feld">
+          <label for="umfang" class="umfang">Umfang Ihres Handgelenks <output for="umfang" data-umfang-wert>17,5&nbsp;cm</output></label>
+          <input type="range" id="umfang" min="14" max="21" step="0.5" value="17.5" aria-valuetext="17,5 Zentimeter" data-umfang>
+        </div>
+        <fieldset>
+          <legend>Durchmesser der Uhr</legend>
+          <div class="wahl">
+          <label><input type="radio" name="check" value="38"><span>38 mm</span></label>
+          <label><input type="radio" name="check" value="42" checked><span>42 mm</span></label>
+          </div>
+        </fieldset>
+        <p class="groesse__rat" aria-live="polite" data-rat>Die Uhr deckt 80&nbsp;% der Breite. Sie sitzt ausgewogen.</p>
+        <a class="knopf knopf--leise" href="#gestalten" data-uebernehmen>Mit 42 mm weitergestalten</a>
+      </div>
+      <div class="arm" data-arm>
+        <!-- medien:6-arm-leer -->
+        <picture>
+          <source type="image/avif" srcset="assets/img/6-arm-leer-480.avif 480w, assets/img/6-arm-leer-760.avif 760w, assets/img/6-arm-leer-1140.avif 1140w, assets/img/6-arm-leer-1311.avif 1311w" sizes="(min-width: 900px) 58vw, 100vw">
+          <img src="assets/img/6-arm-leer-1311.webp" srcset="assets/img/6-arm-leer-480.webp 480w, assets/img/6-arm-leer-760.webp 760w, assets/img/6-arm-leer-1140.webp 1140w, assets/img/6-arm-leer-1311.webp 1311w" sizes="(min-width: 900px) 58vw, 100vw" width="1311" height="1093" loading="lazy" decoding="async" alt="Platzhalter: Arm einer Gliederpuppe, von oben gesehen">
+        </picture>
+        <p class="hinweis">Platzhalter: hier kommt Bild 6 hin</p>
+        <!-- /medien -->
+        <div class="arm__band"><img class="arm__uhr" data-arm-uhr src="assets/img/oben-petrol-600.webp" width="600" height="1000" loading="lazy" decoding="async" alt="Uhr mit 42 mm Durchmesser auf dem Handgelenk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Ende: Auswahl und Anfrage ==================== -->
+  <section class="anfrage" id="anfrage" aria-labelledby="t-anfrage">
+    <div class="ende">
+      <div class="ende__kulisse">
+        <!-- medien:5-kulisse ende -->
+        <picture>
+          <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/5-kulisse-hoch-480.avif 480w, assets/img/5-kulisse-hoch-720.avif 720w, assets/img/5-kulisse-hoch-1080.avif 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+          <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/5-kulisse-hoch-480.webp 480w, assets/img/5-kulisse-hoch-720.webp 720w, assets/img/5-kulisse-hoch-1080.webp 1080w" sizes="max(100vw, 57vh)" width="1080" height="1920">
+          <source type="image/avif" srcset="assets/img/5-kulisse-960.avif 960w, assets/img/5-kulisse-1440.avif 1440w, assets/img/5-kulisse-1920.avif 1920w" sizes="(min-width: 1000px) max(63vw, 178vh), 100vw">
+          <img src="assets/img/5-kulisse-1920.webp" srcset="assets/img/5-kulisse-960.webp 960w, assets/img/5-kulisse-1440.webp 1440w, assets/img/5-kulisse-1920.webp 1920w" sizes="(min-width: 1000px) max(63vw, 178vh), 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+        </picture>
+        <!-- /medien -->
+      </div>
+      <img class="ende__uhr" data-ende-uhr src="assets/img/schraeg-petrol-800.webp" width="800" height="1000" loading="lazy" decoding="async" alt="">
+      <div class="ende__liste" aria-live="polite" data-liste>
+        <p class="ende__leer">Noch keine Uhr gewählt. <a href="#gestalten">Uhr zusammenstellen</a></p>
+      </div>
+    </div>
+    <form class="tafel" data-anfrage data-mail="anfrage@example.com" data-endpoint="" novalidate>
+      <h2 id="t-anfrage">Fragen Sie Ihre Uhr an</h2>
+      <p class="tafel__lead">Sie kaufen hier noch nichts. Wir schreiben Ihnen, wann Ihre Uhr fertig wäre, und Sie entscheiden danach.</p>
+      <div class="feld">
+        <label for="a-name">Name</label>
+        <input type="text" id="a-name" name="name" autocomplete="name" required aria-describedby="a-name-f">
+        <p class="feld__fehler" id="a-name-f" hidden>Bitte tragen Sie Ihren Namen ein.</p>
+      </div>
+      <div class="feld">
+        <label for="a-mail">E-Mail</label>
+        <input type="email" id="a-mail" name="email" autocomplete="email" inputmode="email" required aria-describedby="a-mail-f">
+        <p class="feld__fehler" id="a-mail-f" hidden>Bitte prüfen Sie die Adresse, zum Beispiel name@beispiel.de.</p>
+      </div>
+      <div class="feld">
+        <label for="a-text">Nachricht (freiwillig)</label>
+        <textarea id="a-text" name="nachricht" rows="3"></textarea>
+      </div>
+      <button class="knopf knopf--breit" type="submit"><span data-senden>Anfrage senden</span></button>
+      <p class="tafel__klein">Ihre Angaben nutzen wir nur für diese Anfrage. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+      <p class="tafel__meldung" role="status" data-status></p>
+    </form>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap fuss__reihe">
+    <a class="kopf__marke" href="#top" aria-label="Bergmann AI, zum Anfang">
+      <svg class="marke-zeichen" aria-hidden="true"><use href="#i-zeichen"/></svg>
+      <svg class="marke-wort" aria-hidden="true"><use href="#i-wort"/></svg>
+    </a>
+    <p>Vorlage. Marke, Modelle, Maße und Preise sind Beispiele. <span data-fuss-medien>Bilder und Film sind Platzhalter.</span></p>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<script type="application/json" id="berater-daten">
+{
+  "name": "Uhrenberatung",
+  "knopf": "Frage stellen",
+  "untertitel": "Automatischer Assistent, keine KI",
+  "untertitel_ki": "KI-Assistent",
+  "begruessung": "Guten Tag. Ich bin der automatische Assistent dieser Seite, keine KI. Ich helfe Ihnen bei Zifferblatt, Größe und Gravur und antworte mit den Angaben von dieser Seite.",
+  "begruessung_ki": "Guten Tag. Ich bin ein KI-Assistent. Ich helfe Ihnen bei Zifferblatt, Größe und Gravur. Was ich nicht sicher weiß, gebe ich weiter.",
+  "hinweis": "Antworten nur aus den Angaben dieser Seite. Was Sie hier tippen, bleibt in Ihrem Browser.",
+  "hinweis_ki": "Ihre Fragen gehen zur Beantwortung an einen KI-Dienst.",
+  "datenschutz": "datenschutz.html",
+  "platzhalter": "Ihre Frage …",
+  "endpoint": "",
+  "frage_feld": "#a-text",
+  "start": ["finden", "groesse", "gravur", "preis"],
+  "themen": {
+    "finden": {
+      "frage": "Welche Uhr passt zu mir?",
+      "stichworte": ["welche uhr", "passt zu mir", "empfehl", "aussuchen", "unterschied", "zifferblatt", "farbe"],
+      "antwort": "Gehäuse, Werk und Band sind bei allen drei gleich. Sie entscheiden nur über die Farbe. Was gefällt Ihnen eher?",
+      "weiter": ["petrol", "champagner", "anthrazit"]
+    },
+    "petrol": {
+      "frage": "Kühl und farbig",
+      "stichworte": ["petrol", "blau", "blaue stunde", "gruen", "kuehl"],
+      "ereignis": "sorte", "wert": "petrol",
+      "antwort": "Dann passt die Blaue Stunde mit dem Zifferblatt in Petrol. Ich habe sie oben für Sie eingestellt.",
+      "aktionen": [{"text": "In 3D ansehen", "springen": "#gestalten"}],
+      "weiter": ["groesse", "gravur", "preis"]
+    },
+    "champagner": {
+      "frage": "Warm und hell",
+      "stichworte": ["champagner", "gold", "goldene stunde", "warm", "hell"],
+      "ereignis": "sorte", "wert": "champagner",
+      "antwort": "Dann passt die Goldene Stunde mit dem Zifferblatt in Champagner. Ich habe sie oben für Sie eingestellt.",
+      "aktionen": [{"text": "In 3D ansehen", "springen": "#gestalten"}],
+      "weiter": ["groesse", "gravur", "preis"]
+    },
+    "anthrazit": {
+      "frage": "Dunkel und schlicht",
+      "stichworte": ["anthrazit", "schwarz", "grau", "mitternacht", "dunkel", "schlicht"],
+      "ereignis": "sorte", "wert": "anthrazit",
+      "antwort": "Dann passt die Mitternacht mit dem Zifferblatt in Anthrazit. Ich habe sie oben für Sie eingestellt.",
+      "aktionen": [{"text": "In 3D ansehen", "springen": "#gestalten"}],
+      "weiter": ["groesse", "gravur", "preis"]
+    },
+    "groesse": {
+      "frage": "38 oder 42 mm?",
+      "stichworte": ["groesse", "gross", "38", "42", "durchmesser", "handgelenk", "passt mir", "klein"],
+      "antwort": "Das hängt von Ihrem Handgelenk ab. Messen Sie den Umfang und stellen Sie ihn im Größen-Check ein. Dort liegt die Uhr im richtigen Verhältnis auf dem Arm.",
+      "aktionen": [{"text": "Zum Größen-Check", "springen": "#groesse", "fokus": "#umfang"}],
+      "weiter": ["finden", "gravur", "wasser"]
+    },
+    "gravur": {
+      "frage": "Kann ich etwas gravieren lassen?",
+      "stichworte": ["gravur", "gravier", "geschenk", "name", "datum", "rueckseite", "text"],
+      "ereignis": "blick", "wert": "rueck",
+      "antwort": "Ja, auf der Rückseite, bis zu 20 Zeichen. Tippen Sie den Text ein, dann sehen Sie ihn sofort auf der Uhr.",
+      "aktionen": [{"text": "Gravur ausprobieren", "springen": "#gestalten", "fokus": "#gravur"}],
+      "weiter": ["groesse", "preis", "anfragen"]
+    },
+    "wasser": {
+      "frage": "Ist die Uhr wasserdicht?",
+      "stichworte": ["wasser", "wasserdicht", "schwimm", "schnorchel", "tauch", "duschen", "bar"],
+      "antwort": "Sie ist bis 10 bar wasserdicht. Damit können Sie schwimmen und schnorcheln. Zum Gerätetauchen ist sie nicht gedacht.",
+      "weiter": ["finden", "groesse", "preis"]
+    },
+    "preis": {
+      "frage": "Was kostet die Uhr?",
+      "stichworte": ["preis", "kost", "teuer", "euro", "bezahl"],
+      "antwort": "Jede der drei Uhren kostet 1.290 €. Das ist ein Beispielpreis dieser Vorlage.",
+      "weiter": ["finden", "anfragen", "gravur"]
+    },
+    "anfragen": {
+      "frage": "Wie läuft die Anfrage?",
+      "stichworte": ["anfrag", "bestell", "kaufen", "lieferzeit", "liefer", "wann", "dauer"],
+      "antwort": "Sie stellen Ihre Uhr zusammen und schicken die Anfrage ab. Damit kaufen Sie noch nichts. Danach bekommen Sie eine Antwort mit dem Termin und entscheiden selbst.",
+      "aktionen": [{"text": "Zur Anfrage", "springen": "#anfrage", "fokus": "#a-name"}],
+      "weiter": ["finden", "groesse", "gravur"]
+    }
+  }
+}
+</script>
+
+<!-- medien:daten --><script type="application/json" id="medien">{"stand":{"1-start":"platzhalter","2-beckenrand":"platzhalter","3-handgelenk-abend":"platzhalter","4-handgelenk-nacht":"platzhalter","5-kulisse":"platzhalter","6-arm-leer":"platzhalter"},"arm":{"oben":0.29,"unten":0.71,"mitte":0.5},"film":{"quer":"assets/video/film.mp4","hoch":"assets/video/film-hoch.mp4","marken":[0.0,5.0,10.0,15.0,19.0],"fps":12,"lichtEnde":"nacht","clips_echt":[false,false,false,false],"hinweise":["Platzhalter: hier kommt Clip 1 hin","Platzhalter: hier kommt Clip 2 hin","Platzhalter: hier kommt Clip 3 hin","Platzhalter: hier kommt Clip 4 hin","Platzhalter: hier kommt Bild 1 hin","Platzhalter: hier kommt Bild 2 hin","Platzhalter: hier kommt Bild 3 hin","Platzhalter: hier kommt Bild 4 hin"]},"kulisse":{"quer":"assets/video/kulisse.mp4","hoch":"assets/video/kulisse-hoch.mp4"},"fuss":"Bilder und Film sind Platzhalter."}</script><!-- /medien -->
+<script src="assets/js/film.js" defer></script>
+<script src="assets/js/seite.js" defer></script>
+<script src="assets/js/berater.js" defer></script>
+</body>
+</html>
