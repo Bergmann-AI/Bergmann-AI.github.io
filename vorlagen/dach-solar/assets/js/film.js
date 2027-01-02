@@ -38,7 +38,7 @@ const ohneFilm = () => { merkeLagen(); kopfTon(); };
 addEventListener('scroll', () => { if (!html.classList.contains('film-an')) kopfTon(); }, { passive: true });
 
 async function film() {
-  const buehne = $('[data-buehne]'), leinwand = $('[data-leinwand]'), stand = $('[data-standbild]'), lader = $('[data-lader]'), haus = $('[data-haus]');
+  const buehne = $('[data-buehne]'), leinwand = $('[data-leinwand]'), stand = $('[data-standbild]'), lader = $('[data-lader]');
   const hoch = innerWidth / innerHeight <= .8, sparsam = hoch || (navigator.deviceMemory || 8) <= 4, art = hoch ? 'hoch' : 'quer';
   let S = null, D = null, buch = null;                    // Szene, Drehbuch und der Ablauf für dieses Bildformat; bis sie da sind, laufen schon die Texte
   html.classList.add('wartet');
@@ -54,9 +54,9 @@ async function film() {
 
   /* ----- Maße */
   const stab = buehne.appendChild(document.createElement('i')); stab.style.cssText = 'position:absolute;height:var(--fuss)';      // misst, wo laut style.css die Buchstaben im ersten Bild stehen
-  let B = 1, H = 1, k = 1, dichte = 1, breit = 1, hoehe = 1, fenster = [{ art: 'film', oben: 0, unten: 1 }], aus = false;
+  let H = 1, k = 1, dichte = 1, breit = 1, hoehe = 1, fenster = [{ art: 'film', oben: 0, unten: 1 }], aus = false;
   function messen() {
-    merkeLagen(); B = buehne.clientWidth; H = buehne.clientHeight; k = parseFloat(getComputedStyle(html).getPropertyValue('--takt')) || 1; breit = leinwand.clientWidth; hoehe = leinwand.clientHeight;
+    merkeLagen(); H = buehne.clientHeight; k = parseFloat(getComputedStyle(html).getPropertyValue('--takt')) || 1; breit = leinwand.clientWidth; hoehe = leinwand.clientHeight;
     const o = s => lagen.find(l => l.el === $(s)), nach = s => lagen[lagen.findIndex(l => l.el === $(s)) + 1].oben;
     fenster = [{ art: 'film', oben: 0, unten: o('#dachplaner').oben }, { art: 'sturm', oben: o('#sturm').oben, unten: nach('#sturm') }, { art: 'abend', oben: o('#anfrage').oben, unten: nach('#anfrage') }];
   }

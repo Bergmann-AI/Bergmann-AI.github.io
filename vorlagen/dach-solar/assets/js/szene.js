@@ -1,7 +1,7 @@
 /* Vorlage "Dach & Solar" – die Szene: ein Haus, fünf Buchstaben, ein Tag.
    film.js sagt, was zu sehen ist (Zustand), diese Datei zeichnet es. Alles hängt nur vom Zustand ab, darum läuft der Film auch rückwärts. */
 import * as T from '../3d/three.module.min.js';
-import { L, HIMMEL, BILD, stoff, stelleUhr, stelleWetter, rauschBild, ziegelTiefe, bildschirm, CT, ST, TT, YE, ZR, Z0, SL } from './stoffe.js';
+import { L, HIMMEL, BILD, stoff, stelleUhr, stelleWetter, rauschBild, ziegelTiefe, bildschirm, CT, ST, YE, ZR, Z0, SL } from './stoffe.js';
 
 export const klemm = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const weich = (a, b, x) => { const t = klemm((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -20,13 +20,13 @@ export function spur(p) {
 /* ---------------------------------------------------------------- Baufortschritt auf der Zeitachse (Bildschirmhöhen) */
 export const BAU = { wort: [.28, 1.05], giebel: [.40, 1.05], daemm: [1.18, 1.64], bahn: [1.52, 1.94], konter: [1.82, 2.08], latte: [1.96, 2.32], einbau: [2.08, 2.44], held: [2.32, 2.80], ziegel: [2.80, 3.70], first: [3.54, 3.82], schiene: [3.68, 3.90], stapel: [3.76, 4.00], auf: [3.98, 4.56], ende: 4.62 };
 const DL = 11.25, SPALTEN = 50, REIHEN = 20, DX = .225, DS = .345, S0 = -.03, SPARREN = 15, SA = (DL - .08) / (SPARREN - 1), GROSS = [[/^(ziegel|first)/, 1 / 8], [/^amsel/, 1 / 20]];
-const KX = -4.28, FX = [-1.55, 2.15], FS = .98, FB = .78, FH = 1.18, HELD = 30, MB = 1.134, MH = 1.762, ML = .02, MX0 = -3.46, MS0 = 2.52, DM = .245, AFUSS = 2.72, AHOCH = ZR - AFUSS;
+const KX = -4.28, FX = [-1.55, 2.15], FS = .98, FH = 1.18, HELD = 30, MB = 1.134, MH = 1.762, ML = .02, MX0 = -3.46, MS0 = 2.52, DM = .245, AFUSS = 2.72, AHOCH = ZR - AFUSS;
 const RAUM = { wohnen: [-4.84, -1.2, -3.44, 2.2, .02, 2.72], kueche: [-1.1, 4.84, -3.44, -.15, .02, 2.72], diele: [.6, 4.84, -.05, 3.44, .02, 2.72], schlafen: [-4.84, -2.45, -2.35, 2.35, 2.94, 5.05], bad: [-2.4, -.62, -3.44, -.2, 2.94, 5.25], kind: [1.1, 3.15, -3.44, -.2, 2.94, 5.25] };
 const FENSTER = { // Fenster: Zimmer, Blickpunkt, Richtung, Platz im Bild (x, y, Größe), Schalter
   w: ['wohnen', [-4.79, -1.15, 1.18], [1, 0, 0], [0, 0, 1024], 0], s1: ['wohnen', [-3.45, -3.39, 1.15], [0, 1, 0], [0, 1024, 512], 0], s2: ['kueche', [.2, -3.39, 1.63], [0, 1, 0], [1024, 0, 768], 1], s3: ['kueche', [3.45, -3.39, 1.33], [0, 1, 0], [512, 1024, 512], 1],
   g: ['schlafen', [-4.79, 0, 4.07], [1, 0, 0], [1024, 768, 768], 2], d1: ['bad', null, null, [1792, 0, 256], 3], d2: ['kind', null, null, [1792, 256, 256], 4], o: ['diele', [4.79, 1.72, 1.12], [-1, 0, 0], [1792, 512, 256], 5] };
 const zu3 = ([x, y, z]) => new T.Vector3(x, z, -y);                      // Blender → three
-const _a = new T.Matrix4(), _b = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(1, 1, 1), _v = new T.Vector3(), NULL = new T.Matrix4().makeScale(0, 0, 0), HOCHACHSE = new T.Vector3(0, 1, 0);
+const _a = new T.Matrix4(), _b = new T.Matrix4(), _e = new T.Euler(), _p = new T.Vector3(), _v = new T.Vector3(), NULL = new T.Matrix4().makeScale(0, 0, 0), HOCHACHSE = new T.Vector3(0, 1, 0);
 function dachM(x, s, d, se = 1, ziel = new T.Matrix4()) { return ziel.set(se, 0, 0, x * se, 0, CT, -ST, Z0 + s * ST + d * CT, 0, se * ST, se * CT, se * (YE - s * CT + d * ST), 0, 0, 0, 1); }
 const dreh = (x, y, z) => _b.makeRotationFromEuler(_e.set(x, y, z));
 
@@ -78,7 +78,9 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
     const g = new T.BoxGeometry(1, 1, 1); g.setAttribute('uvA', g.attributes.uv); const o = new T.InstancedMesh(g, stoff('platte', { boden: 1 }), L_.length); L_.forEach(([x, z, b, t], i) => o.setMatrixAt(i, _a.makeScale(b, .05, t).setPosition(x, .012, z))); o.receiveShadow = true; o.frustumCulled = false; S.add(o); }
   const sonne = new T.DirectionalLight(0xffffff, 1), gs = sparsam ? 1536 : 2048; sonne.castShadow = true; sonne.shadow.mapSize.set(gs, gs); sonne.shadow.radius = sparsam ? 2 : 3; S.add(sonne, sonne.target);
   /* ---- Haus */
-  const uHoch = { value: 99 }, offen = { value: 1 }, fest = [teil('waende', { hoch: uHoch, offen }), teil('decke'), teil('fenster', { hoch: uHoch })], pfetten = teil('pfetten'), schalung = teil('schalung'), rinne = teil('rinne'), schornstein = teil('schornstein'), dachfenster = teil('dachfenster'), schienen = teil('schienen');
+  const uHoch = { value: 99 }, offen = { value: 1 };
+  teil('waende', { hoch: uHoch, offen }); teil('decke'); teil('fenster', { hoch: uHoch });
+  const pfetten = teil('pfetten'), schalung = teil('schalung'), rinne = teil('rinne'), schornstein = teil('schornstein'), dachfenster = teil('dachfenster'), schienen = teil('schienen');
   const uTiefe = { value: new T.Vector2(0, DL / 2) };      // Am Anfang stehen die hinteren Sparren im Schatten des ersten: So liest sich der Dachstuhl als A
   const sparren = viele('sparren', SPARREN, { tiefe: uTiefe }), daemm = viele('daemmung', 144), konter = viele('konter', SPARREN * 2), latten = viele('latte', REIHEN * 2), first = viele('firstziegel', 29), firstEnde = viele('firstende', 2), module = viele('modul', 14, { fein: 0 });      // glatter Rahmen: Ein Relief würde auf den schmalen Kanten flimmern
   /* Fenster: Blick in echte Zimmer (Rundbild je Fenster, auf die Zimmerwände geworfen) */
@@ -129,7 +131,7 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   const blitz = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 q; void main() { q = uv * 2. - 1.; vec4 m = modelViewMatrix * vec4(0., 0., 0., 1.); m.xy += position.xy * length(modelMatrix[0].xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec2 q; uniform float k; void main() { float r = length(q), a = exp(-r * r * 26.) * .9 + exp(-r * 5.2) * .30 * (1. - smoothstep(.6, 1., r)); vec2 s = abs(q); float st = exp(-s.y * 70.) * exp(-s.x * 4.6) + exp(-s.x * 70.) * exp(-s.y * 6.); gl_FragColor = vec4(vec3(1., .95, .85) * (a + st * .42 * (1. - smoothstep(.7, 1., r))) * k, 1.); }' })); blitz.renderOrder = 9; blitz.frustumCulled = false; S.add(blitz);
 
   /* ---------------------------------------------------------------- Zustand → Bild */
-  let lage = wortLage(1.6, hoch), seite = 1.6, weite = 1, alt = {}, breitePx = 0, hoehePx = 0;
+  let lage = wortLage(1.6, hoch), seite = 1.6, weite = 1, alt = {};
   const neuGebaut = (k, ...w) => { const s = w.map(x => x.toFixed(4)).join(); if (alt[k] === s) return false; alt[k] = s; alt.schatten = ''; return true; };
   function stelleWort(u, zeit) {
     const p = linear(...BAU.wort, u), da = p < 1; [bM, bS, bL, bE].forEach(g => { g.visible = da; }); if (!da) return; const e = p * p, n = hoch ? linear(.03, .36, u) : linear(.05, .38, u), m = hoch ? linear(.01, .25, u) : n; alt.schatten = '';
@@ -177,7 +179,7 @@ export async function baue(leinwand, { hoch, sparsam, pfad = 'assets/3d/', melde
   }
   const fertigeZiegel = u => { const w = linear(...BAU.ziegel, u) * WMAX; if (w <= 0) return linear(...BAU.held, u) >= .95 ? 1 : 0; let a = 0, b = starts.length; while (a < b) { const m = (a + b) >> 1; if (starts[m] + 1.55 < w) a = m + 1; else b = m; } return a + 1; };
   /* weite: Auf fast quadratischen Fenstern (Tablet quer) zeigt die Kamera so viel in der Breite wie bei 3:2, statt das Haus seitlich abzuschneiden. */
-  function groesse(b, h, dichte, fuss) { r.setPixelRatio(dichte); r.setSize(b, h, false); seite = b / h; weite = hoch ? 1 : Math.max(1, 1.5 / seite); breitePx = b; hoehePx = h; lage = wortLage(seite, hoch, fuss); alt = {}; }
+  function groesse(b, h, dichte, fuss) { r.setPixelRatio(dichte); r.setSize(b, h, false); seite = b / h; weite = hoch ? 1 : Math.max(1, 1.5 / seite); lage = wortLage(seite, hoch, fuss); alt = {}; }
   async function vorbereiten(z) { const alle = []; S.traverse(o => { if (!o.visible) { alle.push(o); o.visible = true; } }); if (r.compileAsync) await r.compileAsync(S, K); alle.forEach(o => { o.visible = false; }); Object.values(BILD).concat(uInnen, L.tRausch).forEach(t => t.value && r.initTexture(t.value)); alt = {}; if (z) zeichne(z, 0);
     if (r.info.programs.some(p => !gl.getProgramParameter(p.program, gl.LINK_STATUS))) throw new Error('Grafikkarte lehnt ein 3D-Programm ab'); }      // dann zeigt film.js die Fassung mit Bildern
   return { zeichne, groesse, vorbereiten, fertigeZiegel, ZAHL, neu: () => { alt = {}; }, get lage() { return lage; }, projiziere: v => _v.copy(v).project(K), r, S, K };

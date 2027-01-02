@@ -98,7 +98,7 @@
     function licht(nr, da) { if (!!an[nr] === da) return; an[nr] = da; melde('licht', { nr: nr, an: da }); var r = $('[data-licht="' + nr + '"]'); if (r) r.classList.toggle('an', da); }
     function meldung(input) {
       var v = input.value.trim(); if (!v) return input.required ? input.dataset.leer : '';
-      if (input.type === 'tel' && (/[^\d\s()+\/-]/.test(v) || v.replace(/\D/g, '').length < 6)) return 'Bitte prüfen Sie die Nummer: Vorwahl und Rufnummer.';
+      if (input.type === 'tel' && (/[^\d\s()+/-]/.test(v) || v.replace(/\D/g, '').length < 6)) return 'Bitte prüfen Sie die Nummer: Vorwahl und Rufnummer.';
       return '';
     }
     function pruefen(input, zeigen) {
