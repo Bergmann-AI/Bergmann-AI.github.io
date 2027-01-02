@@ -48,6 +48,7 @@ export function rauschBild(n = 128) {                                    // kach
 }
 
 /* ---------------------------------------------------------------- Himmel und Nebel (GLSL) */
+/* Für alle 3D-Programme gilt: smoothstep nur von klein nach groß, pow nie mit negativer Basis. Sonst darf jede Grafikkarte ein anderes Ergebnis liefern, im schlimmsten Fall schwarze Punkte. */
 export const HIMMEL = /* glsl */`
 uniform vec3 uSonne, uSonneF, uZenit, uHoriz, uWarm, uGuertel, uGlut, uBodenF, uNebelF; uniform vec4 uNebel; uniform float uZeit, uWolken, uMatt, uSturm; uniform sampler2D tRausch;
 vec3 himmel(vec3 d, float r) {
@@ -62,7 +63,7 @@ vec3 himmel(vec3 d, float r) {
 float wolken(vec3 d) { vec2 p = d.xz / (max(d.y, 0.) + .16) * vec2(.150, .034) + vec2(uZeit * (.0006 + .010 * uSturm), .37); float n = texture2D(tRausch, p).r * .62 + texture2D(tRausch, p * vec2(2.7, 3.9) + .21 + vec2(uZeit * .006 * uSturm, 0.)).g * .38; return smoothstep(.47 - .13 * uSturm, .74 - .06 * uSturm, n) * smoothstep(.015, .10, d.y) * (1. - .5 * smoothstep(.35, .9, d.y)); }
 vec3 himmelGlanz(vec3 d, float r) {                                       // was sich in einer Fläche spiegelt
   float w = .015 + .55 * r; vec3 c = himmel(d, r); if (uWolken > .001 && r < .35) c = mix(c, uHoriz * .55 + uWarm * .55, wolken(d) * uWolken);
-  return mix(c, uBodenF, smoothstep(w, -w, d.y));
+  return mix(uBodenF, c, smoothstep(-w, w, d.y));
 }
 vec3 himmelMatt(vec3 n) {                                                 // weiches Licht von allen Seiten
   float az = dot(n.xz, uSonne.xz); vec3 hor = mix(uHoriz, uWarm, clamp(.30 + .55 * az, 0., 1.)), oben = mix(hor, uZenit, .46);
@@ -93,7 +94,7 @@ mat3 drehZ(vec3 z, float g) { float a = g * (.5 + z.x * 1.5), b = g * (z.y - .5)
   return mat3(1., 0., 0., 0., ca, sa, 0., -sa, ca) * mat3(cb, 0., -sb, 0., 1., 0., sb, 0., cb) * mat3(cc, sc, 0., -sc, cc, 0., 0., 0., 1.); }
 float ziegelZeit() { return clamp((uWelle - aOrt.w) / uFlug, 0., 1.); }
 /* Sturm (uBoe): Am Ortgang im Westen heben sich einzelne Ziegel, ein paar reißt die Böe weg. Liefert (Hebewinkel, Flug 0 bis 1) */
-vec2 boe() { if (uBoe < .001 || aOrt.z < 0.) return vec2(0.); float ecke = smoothstep(-1.9, -4.9, aOrt.x) * smoothstep(5.4, 2.4, aOrt.y), a = fract(aZuf.x * 7.31 + aZuf.z * 3.7), b = fract(aZuf.y * 5.17 + aZuf.w * 9.1);
+vec2 boe() { if (uBoe < .001 || aOrt.z < 0.) return vec2(0.); float ecke = (1. - smoothstep(-4.9, -1.9, aOrt.x)) * (1. - smoothstep(2.4, 5.4, aOrt.y)), a = fract(aZuf.x * 7.31 + aZuf.z * 3.7), b = fract(aZuf.y * 5.17 + aZuf.w * 9.1);
   float weg = step(a, .085 * ecke), los = step(a, .34 * ecke) * (1. - weg); float s = sin(uUhr * (7. + b * 5.) + a * 90.) * sin(uUhr * 1.3 + b * 7.);
   return vec2(los * uBoe * (.05 + .26 * max(s, 0.) * max(s, 0.) + .06 * b), weg * clamp(uBoe * 1.7 - b * .7, 0., 1.)); }
 vec3 ziegelOrt(vec3 p, float t) { vec3 q = vec3(p.x, -p.z, p.y), m = vec3(.1125, .2, .02); float g = 1. - t, e = g * g * g; vec2 bo = boe(); if (bo.x > 0.) { float cb = cos(bo.x), sb = sin(bo.x); vec2 yz = q.yz - vec2(.39, 0.); q.yz = vec2(yz.x * cb + yz.y * sb, -yz.x * sb + yz.y * cb) + vec2(.39, 0.); } float fg = bo.y * bo.y; if (fg > 0.) q = drehZ(aZuf.zxy, fg * 9.) * (q - m) + m + fg * vec3(9., 3.5 * aZuf.y - 1., 2.6 + 3. * aZuf.x);
@@ -179,7 +180,7 @@ ao = mix(1., ao, uAOaus); diffuseColor.rgb = grund * (1. - .30 * uSturm);`)
 #if defined( RE_IndirectSpecular )
 { vec3 wr = inverseTransformDirection(reflect(-geometryViewDir, normal), viewMatrix); radiance += himmelGlanz(wr, material.roughness)
 #ifdef PV
-* mix(.80, 1., pow(1. - max(dot(normal, geometryViewDir), 0.), 3.))
+* mix(.80, 1., pow(clamp(1. - dot(normal, geometryViewDir), 0., 1.), 3.))
 #endif
 ; iblIrradiance += PI * himmelMatt(inverseTransformDirection(normal, viewMatrix)); }
 #endif`)
@@ -190,7 +191,7 @@ ao = mix(1., ao, uAOaus); diffuseColor.rgb = grund * (1. - .30 * uSturm);`)
 #ifdef PV
 reflectedLight.directSpecular *= .05;
 #endif`)
-      .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n{ vec4 ne = nebel(vWelt); gl_FragColor.rgb = mix(gl_FragColor.rgb, ne.rgb, ne.a);\n#ifdef BODEN\nfloat fe = smoothstep(16., 62., length(vWelt.xz)); vec3 dd = normalize(vWelt - cameraPosition); gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(himmel(normalize(vec3(dd.x, .012, dd.z)), .25), ne.rgb, ne.a), fe);\n#endif\n#ifdef FUSS\nvec2 fq = vec2(vWelt.z, vWelt.y - uFuss.x) / uFuss.y; float fr = texture2D(tRausch, fq * vec2(.11, .20) + uZeit * vec2(.011, .004)).r * .65 + texture2D(tRausch, fq * vec2(.31, .52) - uZeit * vec2(.007, .005)).g * .35; gl_FragColor.a *= smoothstep(.02, uFuss.z, fq.y + (fr - .5) * .30);\n#endif\n}`);
+      .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n{ vec4 ne = nebel(vWelt); gl_FragColor.rgb = mix(gl_FragColor.rgb, ne.rgb, ne.a);\n#ifdef BODEN\nfloat fe = smoothstep(16., 62., length(vWelt.xz)); vec3 dd = normalize(vWelt - cameraPosition); gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(himmel(normalize(vec3(dd.x, .012, dd.z)), .25), ne.rgb, ne.a), fe);\n#endif\n#ifdef FUSS\nvec2 fq = vec2(vWelt.z, vWelt.y - uFuss.x) / uFuss.y; float fr = texture2D(tRausch, fq * vec2(.11, .20) + uZeit * vec2(.011, .004)).r * .65 + texture2D(tRausch, fq * vec2(.31, .52) - uZeit * vec2(.007, .005)).g * .35; gl_FragColor.a *= smoothstep(.02, max(uFuss.z, .03), fq.y + (fr - .5) * .30);\n#endif\n}`);
     if (opt.nach) opt.nach(s);
   };
   mat.customProgramCacheKey = () => 'dach-' + schl; zwischen.set(schl, mat); return mat;

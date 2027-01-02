@@ -25,11 +25,13 @@ Für diese Seite wurden keine Fotos und keine Videos gebraucht. Haus, Zimmer, Zi
 
 Am Rechner füllt jeder Abschnitt genau einen Bildschirm.
 
+Der Film ist rund sieben Bildschirmhöhen lang. Eine kleine Sonnenuhr läuft mit, der Link „Film überspringen“ führt direkt zu den Leistungen. Beide blenden sich bei Sonnenuntergang aus.
+
 Dazu kommt der Chat-Assistent unten rechts. Er antwortet mit festen Texten aus der Seite. Am Handy ist er nur während des Films zu sehen, danach würde er Text verdecken. Dort öffnet ihn der Knopf bei den Fragen.
 Am Handy steht unten die Leiste „Anrufen“ und „Termin anfragen“. Im ersten Bild liegen die beiden Knöpfe ohne Fläche auf dem Nebel. Der Film hat dort einen eigenen Hochformat-Ausschnitt.
 
 **Schalter hinter der Adresse:** `?statisch` zeigt alles als normale Seite mit Bildern (für Screenshots), `?effekt` erzwingt den Film im Test-Browser. In der Browser-Konsole springt `__film.setze(4.6)` an eine Stelle des Films.
-Bei „Bewegung reduzieren“, im Datensparmodus und ohne 3D-Technik im Browser kommt automatisch die Fassung mit Bildern.
+Bei „Bewegung reduzieren“, im Datensparmodus und ohne 3D-Technik im Browser kommt automatisch die Fassung mit Bildern. Ist ein Gerät zu langsam für den Film, wird zuerst die 3D-Szene gröber gezeichnet, im Notfall übernimmt auch dort die Fassung mit Bildern.
 
 ## Für einen Kunden anpassen
 
@@ -78,7 +80,7 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 |---|---|
 | `drehbuch.js` | was wann zu sehen ist: Uhrzeit, Nebel, Licht und Kamerapunkte, getrennt für Quer- und Hochformat |
 | `szene.js`, `stoffe.js` | die 3D-Szene und ihre Oberflächen |
-| `film.js` | verbindet Scrollen, Szene und Texte |
+| `film.js` | verbindet Scrollen, Szene und Texte, regelt die Schärfe nach dem Tempo des Geräts |
 | `planer.js` | Dachplaner mit Zeichnung und Sonnenlauf |
 | `main.js`, `berater.js` | Menü, Formular, Chat |
 
@@ -87,6 +89,10 @@ Nur nötig, wenn sich Name, Haus oder Bilder ändern. Es braucht Python mit `bpy
 **Standbilder am besten mit `xvfb-run -a` aufnehmen** (steht oben in `standbilder.cjs`). Ohne das kann der eingebaute Software-Grafiktreiber einzelne falsche Pünktchen ins Bild setzen. Auf echten Geräten gibt es sie nicht.
 
 **Zwei kleine Tricks im ersten Bild**, damit man sie nicht für Fehler hält: Die Sonne ist dort gedreht, damit sie sich in den Solarzellen des L spiegelt (`dreh`). Und die hinteren Balken des A liegen im Schatten des ersten, sonst flimmert es (`tiefe`). Beides klingt ab, sobald der Film losgeht.
+
+**Damit es am Handy flüssig läuft:** Die Dachziegel gibt es fein und einfach. Am Handy kommen die feinen nur in den Nahaufnahmen (unter 9 Metern Abstand), Schatten werfen immer die einfachen. Was sicher verdeckt ist, wird gar nicht gezeichnet, zum Beispiel die Dämmung unter der Schalung. Wer die Kamera verschiebt, prüft danach, ob diese Regeln in `szene.js` noch passen.
+
+**Das erste Bild** liegt in acht Seitenverhältnissen vor (`start-a` bis `start-w`). So deckt es sich mit der 3D-Szene, und man sieht den Wechsel nicht.
 
 Die Dachneigung im Modell ist 52 Grad. Das ist der Breitengrad von Werther. Deshalb steht die Sonne am 20. März mittags genau senkrecht auf dem Dach. Bei einem anderen Ort Uhrzeit und Text in der Szene „Sonne“ anpassen.
 
